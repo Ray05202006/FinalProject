@@ -9,6 +9,9 @@
 #include "../ai/decision_maker.h"
 #include "../ui/ui_manager.h"
 
+// Deprecated: Turn Manager functionality removed.
+// All phase execution is now handled by game_engine.
+
 static TurnPhase g_current_phase;
 static const TurnRules default_rules = {
     .energy_gain_per_turn = 1,

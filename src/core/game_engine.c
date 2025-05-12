@@ -5,6 +5,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include "character_factory.h"
+#include "deck_manager.h"
 
 int main(int argc, char** argv) {
     initUI();
@@ -33,14 +35,12 @@ void gameMainLoop(GameState* gameState) {
 }
 
 void initializeGame(GameState* gameState) {
-    memset(gameState, 0, sizeof(*gameState));
+    resetGameState(gameState);
     setGameMode(gameState);
-    int count = getPlayerCount(gameState);
-    for (int i = 0; i < count; i++) {
-        initializePlayer(&gameState->players[i]);
-    }
-    initializeDeck(gameState);
+    initializeCardSystem(gameState);
     setupInitialPositions(gameState);
+
+    // Character selection and setup
     characterSelection(gameState);
 }
 
@@ -94,20 +94,62 @@ int promptCharacterSelection(int playerId) {
 }
 
 void characterSelection(GameState* gameState) {
-    int cnt = getPlayerCount(gameState);
-    for (int i = 0; i < cnt; ++i) {
+    int count = getPlayerCount(gameState);
+    for (int i = 0; i < count; ++i) {
         int id = isAIPlayer(i) ? selectAICharacter() : promptCharacterSelection(i);
         player* p = &gameState->players[i];
         setupCharacter(p, id);
-        // Setup deck and initial hand
+        // Setup and shuffle starting deck
         setupStartingDeck(&p->deck);
         shuffleDeck(&p->deck);
-        int cardsToDraw = (i == 0) ? 4 : 6;
-        drawCards(p, cardsToDraw);
-        // Set life and special gate
-        p->life = p->maxlife;
-        p->specialGate = getCharacterSpecialGate(p->character);
+        // Draw initial hand: first player 4, others 6
+        int drawCount = (i == 0) ? 4 : 6;
+        drawCards(p, drawCount);
+        // Reset defense and energy
+        p->defense = 0;
+        p->energy = 0;
     }
+}
+
+void setupCharacter(player* p, int characterId) {
+    p->character = characterId;
+    switch (characterId) {
+        case CHARACTER_RED_HOOD:
+            p->maxlife = 30; p->life = 30; p->maxdefense = 6; p->defense = 0; p->specialGate = 15;
+            break;
+        case CHARACTER_SNOW_WHITE:
+            p->maxlife = 34; p->life = 34; p->maxdefense = 6; p->defense = 0; p->specialGate = 17;
+            break;
+        case CHARACTER_SLEEPING_BEAUTY:
+            p->maxlife = 42; p->life = 42; p->maxdefense = 6; p->defense = 0; p->specialGate = 21;
+            break;
+        case CHARACTER_ALICE:
+            p->maxlife = 32; p->life = 32; p->maxdefense = 6; p->defense = 0; p->specialGate = 16;
+            break;
+        case CHARACTER_MULAN:
+            p->maxlife = 34; p->life = 34; p->maxdefense = 3; p->defense = 0; p->specialGate = 17;
+            break;
+        case CHARACTER_KAGUYA:
+            p->maxlife = 36; p->life = 36; p->maxdefense = 6; p->defense = 0; p->specialGate = 18;
+            break;
+        case CHARACTER_MERMAID:
+            p->maxlife = 36; p->life = 36; p->maxdefense = 3; p->defense = 0; p->specialGate = 18;
+            break;
+        case CHARACTER_MATCH_GIRL:
+            p->maxlife = 36; p->life = 36; p->maxdefense = 6; p->defense = 0; p->specialGate = 18;
+            break;
+        case CHARACTER_DOROTHY:
+            p->maxlife = 32; p->life = 32; p->maxdefense = 6; p->defense = 0; p->specialGate = 16;
+            break;
+        case CHARACTER_SCHEHERAZADE:
+            p->maxlife = 36; p->life = 36; p->maxdefense = 6; p->defense = 0; p->specialGate = 18;
+            break;
+        default:
+            p->maxlife = 30; p->life = 30; p->maxdefense = 6; p->defense = 0; p->specialGate = 15;
+            break;
+    }
+
+    // Prepare deck and initial hand in characterSelection
 }
 
 int getCharacterSpecialGate(int character) {

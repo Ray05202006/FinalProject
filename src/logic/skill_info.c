@@ -1,7 +1,22 @@
+#include "skill_info.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "skill.h"
+
+// Static fallback skill metadata table
+static SkillInfo skillTable[] = {
+    {100, CARD_ATTACK, 1},
+    {101, CARD_ATTACK, 2},
+    {102, CARD_ATTACK, 3},
+    {200, CARD_DEFENSE, 1},
+    {201, CARD_DEFENSE, 2},
+    {202, CARD_DEFENSE, 3},
+    {300, CARD_MOVEMENT, 1},
+    {301, CARD_MOVEMENT, 2},
+    {302, CARD_MOVEMENT, 3},
+    {400, CARD_SKILL, 0}
+};
+static const int skillCount = sizeof(skillTable) / sizeof(SkillInfo);
 
 // Dynamic table pointers for JSON-loaded data
 static SkillInfo* dynamicTable = NULL;
@@ -10,20 +25,10 @@ static int dynamicCount = 0;
 // Initialize skill metadata from JSON config
 static void initializeSkillInfo(void) {
     if (dynamicTable) return;
-    FILE* f = fopen("assets/configs/skills.json", "r");
-    if (!f) return;
-    fseek(f, 0, SEEK_END);
-    long len = ftell(f);
-    rewind(f);
-    char* text = malloc(len + 1);
-    fread(text, 1, len, f);
-    text[len] = '\0';
-    fclose(f);
-    // TODO: parse JSON in 'text' to populate dynamicTable and dynamicCount
-    // For now, fallback to static skillTable
+    // Attempt to load from JSON (fallback to static table)
+    // TODO: parse assets/configs/skills.json
     dynamicTable = skillTable;
     dynamicCount = skillCount;
-    free(text);
 }
 
 SkillInfo getSkillInfo(int id) {
