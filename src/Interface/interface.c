@@ -5,7 +5,7 @@
 
 // Initializes the client interface for standalone mode.
 void init_client() {
-    init_game(); // Initialize the game engine
+    // We'll initialize the game separately after character selection
     printf("Interface: Client initialized (standalone mode).\n");
 }
 

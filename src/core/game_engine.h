@@ -3,9 +3,16 @@
 
 #include "../../API/architecture.h" // Adjust path as necessary
 #include <stddef.h>
+#include <stdio.h>  // For printf in process_action (temporary)
+#include <string.h> // For memset
+#include <stdlib.h> // For exit (if needed)
+#include <time.h>   // For random seed
 
 // Initializes the game to a starting state
 void init_game();
+
+// Setup a game with specific characters and starting configuration
+void setup_game(uint8_t player0_character, uint8_t player1_character);
 
 // Returns a pointer to the current game state
 // The TUI/AI will use client.c's receive(), which will internally get this
