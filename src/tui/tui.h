@@ -12,6 +12,8 @@ void run_tui();
 void close_tui();
 
 // --- Display functions ---
+// Draw a box with given coordinates and dimensions
+void draw_box(int x, int y, int width, int height);
 // Display the current game state
 void display_game_state(game *current_game_state);
 // Display help screen

@@ -33,7 +33,7 @@ void draw_cards(player* p, int count) {
 }
 
 // Function to shuffle a deck (vector)
-static void shuffle_deck(vector* deck) {
+void shuffle_deck(vector* deck) {
     for (uint32_t i = deck->SIZE - 1; i > 0; i--) {
         // Generate a random index between 0 and i (inclusive)
         uint32_t j = rand() % (i + 1);
@@ -74,3 +74,5 @@ void setup_character_special_cards(player* p) {
         pushbackVector(&p->specialDeck, special_card_id);
     }
 }
+
+// If there are Chinese characters or comments, ensure this file is saved in UTF-8 encoding.
