@@ -25,7 +25,7 @@ void init_game() {
         p->life = 20;
         p->maxdefense = 5; // Example value
         p->defense = 0;
-        p->energy = 3;     // Example starting energy
+        p->energy = 0;     // Example starting energy
         p->specialGate = 10; // Example value
 
         // Initialize all vectors

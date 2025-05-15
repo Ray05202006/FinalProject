@@ -73,16 +73,55 @@ void display_game_state(game *current_game_state) {
         case APPEND_DESTINY_TOKEN: strcpy(status_str, "APPEND_DESTINY_TOKEN"); break;
         case SET_TARGET_LOCATE_TO_NEARBY: strcpy(status_str, "SET_TARGET_LOCATE_TO_NEARBY"); break;
         case CHOOSE_MOVE: strcpy(status_str, "CHOOSE_MOVE"); break;
-        // Add all other cases from the enum state in architecture.h
-        // For brevity, only a few are listed here.
-        // Make sure to cover all of them for a complete TUI.
         case BUY_CARD_TYPE: strcpy(status_str, "BUY_CARD_TYPE"); break;
         case REMOVE_HG: strcpy(status_str, "REMOVE_HG"); break;
         case DROP_H: strcpy(status_str, "DROP_H"); break;
         case USE_ATK: strcpy(status_str, "USE_ATK"); break;
         case USE_DEF: strcpy(status_str, "USE_DEF"); break;
         case USE_MOV: strcpy(status_str, "USE_MOV"); break;
-        // ... add more cases as needed ...
+        case USE_POSION: strcpy(status_str, "USE_POSION"); break;
+        case CHOOSE_MOVING_DIR: strcpy(status_str, "CHOOSE_MOVING_DIR"); break;
+        case USE_SKILL: strcpy(status_str, "USE_SKILL"); break;
+        case TRIGGER_COMBO: strcpy(status_str, "TRIGGER_COMBO"); break;
+        case USEBASIC: strcpy(status_str, "USEBASIC"); break;
+        case KNOCKBACK: strcpy(status_str, "KNOCKBACK"); break;
+        case MOVE_TARGET: strcpy(status_str, "MOVE_TARGET"); break;
+        case PUT_TARGET_POSITION: strcpy(status_str, "PUT_TARGET_POSITION"); break;
+        case SHUFFLE_POSION_TO_DECK: strcpy(status_str, "SHUFFLE_POSION_TO_DECK"); break;
+        case CHOOSE_CARD_BACK: strcpy(status_str, "CHOOSE_CARD_BACK"); break;
+        case SLEEP_ATK_HERTSELF: strcpy(status_str, "SLEEP_ATK_HERTSELF"); break;
+        case USE_AWAKEN_TOKEN: strcpy(status_str, "USE_AWAKEN_TOKEN"); break;
+        case LOST_LIFE_FOR_USESKILL: strcpy(status_str, "LOST_LIFE_FOR_USESKILL"); break;
+        case RECYCLE_CARD: strcpy(status_str, "RECYCLE_CARD"); break;
+        case CHOOSECARDS: strcpy(status_str, "CHOOSECARDS"); break;
+        case TAKE_TO_HAND: strcpy(status_str, "TAKE_TO_HAND"); break;
+        case CHANGE_IDENTITY: strcpy(status_str, "CHANGE_IDENTITY"); break;
+        case CHOOSE_MOVE_DIS: strcpy(status_str, "CHOOSE_MOVE_DIS"); break;
+        case SEND_CARD: strcpy(status_str, "SEND_CARD"); break;
+        case GET_KI: strcpy(status_str, "GET_KI"); break;
+        case SPEND_KI_FOR_ATK: strcpy(status_str, "SPEND_KI_FOR_ATK"); break;
+        case SPEND_KI_FOR_DRAW: strcpy(status_str, "SPEND_KI_FOR_DRAW"); break;
+        case SPEND_KI_FOR_MOV: strcpy(status_str, "SPEND_KI_FOR_MOV"); break;
+        case DROP_ONE_DRAW_ONE: strcpy(status_str, "DROP_ONE_DRAW_ONE"); break;
+        case PUT_TO_ANOTHER_SIDE: strcpy(status_str, "PUT_TO_ANOTHER_SIDE"); break;
+        case CHOOSE_MOVE_NEARBY: strcpy(status_str, "CHOOSE_MOVE_NEARBY"); break;
+        case KEEP_OR_BACK: strcpy(status_str, "KEEP_OR_BACK"); break;
+        case LOST_LIFE_FOR_REMOVECARD: strcpy(status_str, "LOST_LIFE_FOR_REMOVECARD"); break;
+        case KAGUYA_MOVE_TARGET: strcpy(status_str, "KAGUYA_MOVE_TARGET"); break;
+        case MOVE_TO_TANTACLE: strcpy(status_str, "MOVE_TO_TANTACLE"); break;
+        case CHOOSE_TANTACLE: strcpy(status_str, "CHOOSE_TANTACLE"); break;
+        case MOVE_TANTACLE: strcpy(status_str, "MOVE_TANTACLE"); break;
+        case DROPCARD_MOVE_TANTACLE: strcpy(status_str, "DROPCARD_MOVE_TANTACLE"); break;
+        case SPEND_ENERGY: strcpy(status_str, "SPEND_ENERGY"); break;
+        case SPEND_LIFE: strcpy(status_str, "SPEND_LIFE"); break;
+        case RECYCLE_MATCH: strcpy(status_str, "RECYCLE_MATCH"); break;
+        case DROP_CARD: strcpy(status_str, "DROP_CARD"); break;
+        case SPEND_COMBO: strcpy(status_str, "SPEND_COMBO"); break;
+        case FLIP_TOKEN_TO_RED: strcpy(status_str, "FLIP_TOKEN_TO_RED"); break;
+        case CHOOSE_TOKEN: strcpy(status_str, "CHOOSE_TOKEN"); break;
+        case TOKEN_GOAL: strcpy(status_str, "TOKEN_GOAL"); break;
+        case GET_ULTRA: strcpy(status_str, "GET_ULTRA"); break;
+        case USE_METAMORPHOSIS: strcpy(status_str, "USE_METAMORPHOSIS"); break;
         default: strcpy(status_str, "UNKNOWN_STATUS"); break;
     }
     mvprintw(6, 2, "Game Status: %s", status_str);
