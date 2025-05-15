@@ -1,3 +1,12 @@
+## Important
+1. You should use C language to implement this game
+2. You should use ncurses to implement TUI
+3. You should use the API we provide to implement the game
+4. You should use the architecture we provide to implement the game
+5. You should use the vector we provide to implement the game
+6. You should not change the API we provide
+7. Player and ai player should use the communication interface to exchange data to engine
+
 ## Task
 This time, I want you to develop Twisted Fables as a standalone version computer game which supports one user.
 That is, you should also develop computer players. 
@@ -5,7 +14,7 @@ I know this is not an easy project, so this semester, you can form a team to com
 here is all thing you should done
 1. 1v1 Game
 2. at least 6 characters(you can choose any of them) 
-3. GUI of this game
+3. TUI(ncurses) of this game
 4. a bot taht can play this game
 
 and this is something you can do as bonus
@@ -26,7 +35,7 @@ this api included:
 4. client.c/client.h
     - api for connecting server
     - for the start of bot, you should call `init_client()` to initalize the client
-    - you can send data to server with function `send(void *data, size_t size)`
+    - you can send data to server with function `send_data(void *data, size_t size)`
     - you can receive data of game by `receive(game *game_status)`
     - when game ending, call `destroy_client()` to free client
     - **you should send a 10 bytes data represent the character you are implement or not**
