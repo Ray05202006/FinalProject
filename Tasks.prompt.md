@@ -15,7 +15,7 @@ here is all thing you should done
 1. 1v1 Game
 2. at least 6 characters(you can choose any of them) 
 3. TUI(ncurses) of this game
-4. a bot taht can play this game
+4. a bot that can play this game
 
 and this is something you can do as bonus
 1. 2v2 Game
