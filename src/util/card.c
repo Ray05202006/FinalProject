@@ -1,11 +1,6 @@
 #include "card.h"
 #include "../core/game_engine.h"
 
-// Function to seed the random number generator
-static void seed_random() {
-    srand((unsigned int)time(NULL));
-}
-
 // Function to draw a specific number of cards from deck to hand
 void draw_cards(player* p, int count) {
     for (int i = 0; i < count; i++) {
@@ -34,6 +29,13 @@ void draw_cards(player* p, int count) {
 
 // Function to shuffle a deck (vector)
 void shuffle_deck(vector* deck) {
+    // Seed random if not already done
+    static bool seeded = false;
+    if (!seeded) {
+        srand((unsigned int)time(NULL));
+        seeded = true;
+    }
+    
     for (uint32_t i = deck->SIZE - 1; i > 0; i--) {
         // Generate a random index between 0 and i (inclusive)
         uint32_t j = rand() % (i + 1);

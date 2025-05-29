@@ -2,7 +2,7 @@
 
 # Compiler and flags
 CC = gcc
-CFLAGS = -Wall -g -I./API -I./src/core -I./src/Interface -I./src/tui # Added include paths
+CFLAGS = -Wall -g -I./API -I./src/core -I./src/Interface -I./src/tui -DSTANDALONE_MODE # Added STANDALONE_MODE flag
 LDFLAGS = -lncurses -lm # Added -lm for math library if vector.c or others need it
 
 # Source files
@@ -12,6 +12,7 @@ SRCS = src/tui/tui_main.c \
        src/tui/tui_input.c \
        src/tui/tui_character.c \
        src/tui/tui_gamemode.c \
+       src/tui/tui_game_loop.c \
        src/Interface/interface.c \
        src/core/game_engine.c \
        src/character/character_manager.c \
@@ -28,6 +29,7 @@ OBJS = $(OBJDIR)/tui_main.o \
        $(OBJDIR)/tui_input.o \
        $(OBJDIR)/tui_character.o \
        $(OBJDIR)/tui_gamemode.o \
+       $(OBJDIR)/tui_game_loop.o \
        $(OBJDIR)/interface_interface.o \
        $(OBJDIR)/core_game_engine.o \
        $(OBJDIR)/character_character_manager.o \
@@ -50,6 +52,10 @@ $(OBJDIR):
 
 # Pattern rule to compile .c files from src/tui into .o files in OBJDIR
 $(OBJDIR)/tui_%.o: src/tui/tui_%.c src/tui/tui.h API/architecture.h src/core/game_engine.h src/Interface/interface.h | $(OBJDIR)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+# Pattern rule for tui_game_loop.c (new file)
+$(OBJDIR)/tui_game_loop.o: src/tui/tui_game_loop.c src/tui/tui.h API/architecture.h src/core/game_engine.h src/Interface/interface.h | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 # Pattern rule to compile .c files from src/Interface into .o files in OBJDIR

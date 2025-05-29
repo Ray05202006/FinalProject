@@ -10,9 +10,9 @@ void init_client() {
 }
 
 // Receives the current game state from the engine in standalone mode.
-void receive_in(game *game_status) {
+void receive(game *game_status) {
     if (game_status == NULL) {
-        fprintf(stderr, "Interface Error: game_status pointer is NULL in receive_in.\n");
+        fprintf(stderr, "Interface Error: game_status pointer is NULL in receive.\n");
         return;
     }
     // Option 1: If game_engine.h provides a direct copy function
@@ -32,9 +32,9 @@ void receive_in(game *game_status) {
 }
 
 // Sends action data to the game engine in standalone mode.
-void send_in(void *data, size_t size) {
+void send_data(void *data, size_t size) {
     if (data == NULL) {
-        fprintf(stderr, "Interface Error: data pointer is NULL in send_in.\n");
+        fprintf(stderr, "Interface Error: data pointer is NULL in send_data.\n");
         return;
     }
     process_action(data, size); // Pass the action directly to the game engine

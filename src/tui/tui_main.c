@@ -33,48 +33,7 @@ void init_tui() {
     refresh();
 }
 
-// Main TUI loop
-void run_tui() {
-    int ch;
-    game current_game_state_buffer; // Buffer to hold the game state
-    bool show_help = false;
-    
-    // Initial receive and display
-    receive_in(&current_game_state_buffer); // Get initial game state
-    display_game_state(&current_game_state_buffer);
-
-    // Main game loop
-    while ((ch = getch()) != 'q') {
-        // Process input based on current game state
-        switch (ch) {
-            case 'h': // Toggle help display
-                show_help = !show_help;
-                if (show_help) {
-                    display_help_screen(&current_game_state_buffer);
-                    show_help = false; // Reset help flag after displaying
-                }
-                break;
-                
-            default:
-                // Handle player input
-                process_player_input(ch, &current_game_state_buffer);
-                break;
-        }
-
-        // Fetch updated game state after input processing
-        receive_in(&current_game_state_buffer);
-        
-        // Display the updated game state
-        if (!show_help) {
-            display_game_state(&current_game_state_buffer);
-        }
-
-        // Handle window resize
-        if (ch == KEY_RESIZE) {
-            display_game_state(&current_game_state_buffer);
-        }
-    }
-}
+// Main TUI loop is implemented in tui_game_loop.c
 
 // Cleanup and close TUI
 void close_tui() {

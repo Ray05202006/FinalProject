@@ -11,7 +11,7 @@ void process_player_input(int ch, game *current_game_state) {
                 if (ch >= '0' && ch <= '9') {
                     int action = ch - '0';
                     // Send the chosen action to the game engine
-                    send_in(&action, sizeof(action));
+                    send_data(&action, sizeof(action));
                 }
                 break;
                 
@@ -22,7 +22,7 @@ void process_player_input(int ch, game *current_game_state) {
                 if (ch >= '0' && ch <= '9') {
                     int card_idx = ch - '0';
                     // Send the chosen card index to the game engine
-                    send_in(&card_idx, sizeof(card_idx));
+                    send_data(&card_idx, sizeof(card_idx));
                 }
                 break;
                 
@@ -37,12 +37,12 @@ void process_player_input(int ch, game *current_game_state) {
                         char skill_type = getch();
                         if (skill_type >= '1' && skill_type <= '3') {
                             card_type = -(skill_type - '0');
-                            send_in(&card_type, sizeof(card_type));
+                            send_data(&card_type, sizeof(card_type));
                         }
                     } else {
                         // Handle basic card types (1-9)
                         card_type = ch - '0';
-                        send_in(&card_type, sizeof(card_type));
+                        send_data(&card_type, sizeof(card_type));
                     }
                 }
                 break;
@@ -51,14 +51,14 @@ void process_player_input(int ch, game *current_game_state) {
             case CHOOSE_MOVING_DIR:
                 if (ch == '0' || ch == '1') {
                     int direction = ch - '0';
-                    send_in(&direction, sizeof(direction));
+                    send_data(&direction, sizeof(direction));
                 }
                 break;
                 
             case USE_SKILL:
                 if (ch >= '1' && ch <= '9') {
                     int card_idx = ch - '0';
-                    send_in(&card_idx, sizeof(card_idx));
+                    send_data(&card_idx, sizeof(card_idx));
                 }
                 break;
                 

@@ -18,10 +18,10 @@
 void init_client();
 
 // Receives the current game state from the engine.
-void receive_in(game *game_status);
+void receive(game *game_status);
 
 // Sends action data to the game engine.
-void send_in(void *data, size_t size);
+void send_data(void *data, size_t size);
 
 // Destroys/cleans up the client interface.
 // In standalone mode, this might do nothing or minimal cleanup.

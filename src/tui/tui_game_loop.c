@@ -1,0 +1,127 @@
+#include "tui.h"
+#include "../Interface/interface.h"
+#include <ncurses.h>
+#include <unistd.h>
+#include <stdbool.h>
+#include <stdlib.h>
+#include <stdio.h>
+
+// Main TUI game loop
+void run_tui() {
+    game game_state;
+    int ch;
+    bool game_running = true;
+    
+    printf("Starting TUI main loop...\n");
+    
+    while (game_running) {
+        // Receive current game state
+        receive(&game_state);
+        
+        // Display the current game state
+        display_game_state(&game_state);
+        
+        // Check for game end conditions
+        bool player0_dead = (game_state.players[0].life == 0);
+        bool player1_dead = (game_state.players[1].life == 0);
+        
+        if (player0_dead || player1_dead) {
+            clear();
+            attron(COLOR_PAIR(1)); // Red text
+            if (player0_dead) {
+                mvprintw(LINES/2, (COLS - 20) / 2, "AI Player Wins!");
+            } else {
+                mvprintw(LINES/2, (COLS - 20) / 2, "You Win!");
+            }
+            attroff(COLOR_PAIR(1));
+            mvprintw(LINES/2 + 2, (COLS - 30) / 2, "Press any key to continue...");
+            refresh();
+            getch();
+            game_running = false;
+            break;
+        }
+        
+        // Handle input only during player's turn
+        if (game_state.now_turn_player_id == 0) { // Human player's turn
+            // Show input prompt
+            attron(COLOR_PAIR(2)); // Green text
+            mvprintw(LINES - 2, 0, "Your turn! Enter command (h for help, q to quit):");
+            attroff(COLOR_PAIR(2));
+            refresh();            
+            // Get input (non-blocking)
+            timeout(100); // 100ms timeout
+            ch = getch();
+            
+            if (ch != ERR) {
+                if (ch == 'q' || ch == 'Q') {
+                    game_running = false;
+                    break;
+                } else if (ch == 'h' || ch == 'H') {
+                    display_help_screen(&game_state);
+                } else {
+                    // Process the input
+                    process_player_input(ch, &game_state);
+                }
+            }
+        } else { // AI player's turn
+            // Show AI thinking message
+            attron(COLOR_PAIR(3)); // Yellow text
+            mvprintw(LINES - 2, 0, "AI is thinking...");
+            attroff(COLOR_PAIR(3));
+            refresh();
+            
+            // Simulate AI decision (for now, just simple logic)
+            usleep(500000); // Wait 0.5 seconds to simulate thinking
+            simulate_ai_turn(&game_state);
+        }
+        
+        // Small delay to prevent excessive CPU usage
+        usleep(50000); // 50ms delay
+    }
+    
+    printf("TUI main loop ended.\n");
+}
+
+// Simple AI simulation function
+void simulate_ai_turn(game* game_state) {
+    // Very basic AI logic - just choose focus (action 0) or end turn (action 10)
+    int32_t ai_action;
+    
+    switch (game_state->status) {
+        case CHOOSE_MOVE:
+            // Simple AI decision: focus if energy < 3, otherwise attack
+            if (game_state->players[1].energy < 3) {
+                ai_action = 0; // Focus
+            } else if (game_state->players[1].hand.SIZE > 0) {
+                ai_action = 1; // Try to attack
+            } else {
+                ai_action = 10; // End turn
+            }
+            send_data(&ai_action, sizeof(ai_action));
+            break;
+            
+        case USE_ATK:
+        case USE_DEF: 
+        case USE_MOV:
+            // AI chooses first available card or stops
+            if (game_state->players[1].hand.SIZE > 0) {
+                ai_action = 1; // Use first card
+            } else {
+                ai_action = 0; // Stop using cards
+            }
+            send_data(&ai_action, sizeof(ai_action));
+            break;
+            
+        case BUY_CARD_TYPE:
+            // AI chooses a random card type
+            ai_action = 1 + (rand() % 3); // Choose attack, defense, or move
+            send_data(&ai_action, sizeof(ai_action));
+            break;
+            
+        default:
+            // For other states, send a default action
+            ai_action = 0;
+            send_data(&ai_action, sizeof(ai_action));
+            break;
+    }
+}

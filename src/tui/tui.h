@@ -8,6 +8,8 @@
 void init_tui();
 // Run the main TUI loop
 void run_tui();
+// Simple AI simulation function  
+void simulate_ai_turn(game* game_state);
 // Cleanup and close the TUI
 void close_tui();
 
