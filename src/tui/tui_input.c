@@ -1,5 +1,4 @@
 #include "tui.h"
-#include <ncurses.h>
 #include "../Interface/interface.h"
 
 // Process player input based on game state

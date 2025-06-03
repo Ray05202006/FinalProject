@@ -314,25 +314,46 @@ void display_game_state(game *current_game_state) {
 void display_help_screen(game *current_game_state) {
     // Clear the screen and show help
     clear();
+    
+    // Title
     attron(COLOR_PAIR(6)); // Cyan text
     mvprintw(0, (COLS - 10) / 2, "HELP MENU");
     attroff(COLOR_PAIR(6));
     
+    // Game Controls section
+    attron(COLOR_PAIR(2)); // Green text for section headers
     mvprintw(2, 2, "Game Controls:");
+    attroff(COLOR_PAIR(2));
     mvprintw(3, 4, "q - Quit game");
     mvprintw(4, 4, "h - Toggle this help screen");
-    mvprintw(5, 4, "1-9 - Select numbered options when available");
-    mvprintw(6, 4, "Arrow Keys - Navigate menus");
-    mvprintw(7, 4, "Enter - Confirm selection");
+    mvprintw(5, 4, "0-9 - Select numbered options when available");
+    mvprintw(6, 4, "Enter - Confirm selection");
     
-    mvprintw(9, 2, "Game Status Information:");
-    mvprintw(10, 4, "Your character and the AI character have different abilities.");
-    mvprintw(11, 4, "Each turn you can choose to focus, use cards, or buy new cards.");
-    mvprintw(12, 4, "Attack cards damage the opponent, Defense cards protect you.");
-    mvprintw(13, 4, "Movement cards help with positioning and special abilities.");
+    // Game moves section  
+    attron(COLOR_PAIR(2)); // Green text for section headers
+    mvprintw(8, 2, "Available Moves (when it's your turn):");
+    attroff(COLOR_PAIR(2));
+    mvprintw(9, 4, "0 - Focus (draw card + gain energy)");
+    mvprintw(10, 4, "1 - Use Attack cards");
+    mvprintw(11, 4, "2 - Use Defense cards");
+    mvprintw(12, 4, "3 - Use Movement cards");
+    mvprintw(13, 4, "6 - Buy new cards");
+    mvprintw(14, 4, "10 - End turn");
     
-    mvprintw(15, 2, "Current Game State:");
-    mvprintw(16, 4, "Mode: %s", 
+    // Game Information section
+    attron(COLOR_PAIR(2)); // Green text for section headers
+    mvprintw(16, 2, "Game Information:");
+    attroff(COLOR_PAIR(2));
+    mvprintw(17, 4, "Each character has unique abilities and special cards.");
+    mvprintw(18, 4, "Attack cards damage opponent, Defense cards protect you.");
+    mvprintw(19, 4, "Movement cards provide positioning and special effects.");
+    mvprintw(20, 4, "Win by reducing opponent's life to 0.");
+    
+    // Current Game State section
+    attron(COLOR_PAIR(2)); // Green text for section headers
+    mvprintw(22, 2, "Current Game State:");
+    attroff(COLOR_PAIR(2));
+    mvprintw(23, 4, "Mode: %s", 
              current_game_state->playerMode == 0 ? "1v1" : 
              current_game_state->playerMode == 1 ? "2v2" : "Unknown");
     
@@ -341,14 +362,29 @@ void display_help_screen(game *current_game_state) {
         "Mulan", "Kaguya", "Mermaid", "Match Girl", "Dorothy", "Scheherazade"
     };
     
-    mvprintw(17, 4, "Your Character: %s (ID: %d)", 
+    mvprintw(24, 4, "Your Character: %s (ID: %d)", 
              current_game_state->players[0].character < 10 ? 
              characters[current_game_state->players[0].character] : "Unknown",
              current_game_state->players[0].character);
     
-    mvprintw(LINES - 2, 2, "Press any key to return to the game...");
+    mvprintw(25, 4, "AI Character: %s (ID: %d)", 
+             current_game_state->players[1].character < 10 ? 
+             characters[current_game_state->players[1].character] : "Unknown",
+             current_game_state->players[1].character);
+    
+    // Return instruction with emphasis
+    attron(COLOR_PAIR(3)); // Yellow text for important message
+    mvprintw(LINES - 2, (COLS - 40) / 2, "Press ANY KEY to return to the game...");
+    attroff(COLOR_PAIR(3));
+    
     refresh();
-    getch(); // Wait for any key press
+    
+    // Wait for any key press (this will now work correctly with timeout disabled)
+    getch();
+    
+    // Clear screen after user presses key to ensure clean return
+    clear();
+    refresh();
 }
 
 // Display character selection results

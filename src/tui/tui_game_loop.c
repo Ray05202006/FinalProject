@@ -57,7 +57,11 @@ void run_tui() {
                     game_running = false;
                     break;
                 } else if (ch == 'h' || ch == 'H') {
+                    // Disable timeout for help screen
+                    timeout(-1); // Blocking mode
                     display_help_screen(&game_state);
+                    // Re-enable timeout after help screen
+                    timeout(100); // Back to non-blocking with 100ms timeout
                 } else {
                     // Process the input
                     process_player_input(ch, &game_state);

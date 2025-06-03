@@ -2,6 +2,7 @@
 #define TUI_H
 
 #include "../../API/architecture.h" // Include game structures
+#include <ncurses.h>
 
 // --- Core TUI functions ---
 // Initialize the TUI system
