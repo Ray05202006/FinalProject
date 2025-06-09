@@ -1,30 +1,21 @@
 [INIT] Engine logging initialized
-[2025-06-09 11:44:35] Basic buy deck initialized
-[2025-06-09 11:44:35] State machine initialized
-[2025-06-09 11:44:35] Game initialized: Player 0 (0) vs Player 1 (7)
-[2025-06-09 11:44:42] Processing CHOOSE_MOVE action: 1
-[2025-06-09 11:44:42] State transition: 5 -> 9
-[2025-06-09 11:44:44] Used attack card 1, total ATK: 1
-[2025-06-09 11:44:44] State transition: 9 -> 9
-[2025-06-09 11:44:45] Used attack card 1, total ATK: 2
-[2025-06-09 11:44:45] State transition: 9 -> 9
-[2025-06-09 11:44:45] Used attack card 3, total ATK: 5
-[2025-06-09 11:44:45] State transition: 9 -> 9
-[2025-06-09 11:44:48] Stopping attack card usage
-[2025-06-09 11:44:48] State transition: 9 -> 5
-[2025-06-09 11:44:50] Processing CHOOSE_MOVE action: 2
-[2025-06-09 11:44:50] State transition: 5 -> 10
-[2025-06-09 11:44:50] Card ID 2 is not a defense or general card (type: 1)
-[2025-06-09 11:44:50] Invalid input for state 10
-[2025-06-09 11:44:50] Card ID 3 is not a defense or general card (type: 1)
-[2025-06-09 11:44:50] Invalid input for state 10
-[2025-06-09 11:44:51] Card ID 2 is not a defense or general card (type: 1)
-[2025-06-09 11:44:51] Invalid input for state 10
-[2025-06-09 11:44:51] Card ID 2 is not a defense or general card (type: 1)
-[2025-06-09 11:44:51] Invalid input for state 10
-[2025-06-09 11:44:51] Card ID 3 is not a defense or general card (type: 1)
-[2025-06-09 11:44:51] Invalid input for state 10
-[2025-06-09 11:44:52] Card ID 2 is not a defense or general card (type: 1)
-[2025-06-09 11:44:52] Invalid input for state 10
-[2025-06-09 11:44:53] Stopping defense card usage
-[2025-06-09 11:44:53] State transition: 10 -> 5
+[2025-06-09 12:25:40] Basic buy deck initialized
+[2025-06-09 12:25:40] State machine initialized
+[2025-06-09 12:25:40] Game initialized: Player 0 (0) vs Player 1 (8)
+[2025-06-09 12:25:40] Processing CHOOSE_MOVE action: 1
+[2025-06-09 12:25:40] State transition: 5 -> 9
+[2025-06-09 12:25:40] Used attack card 1, total ATK: 1
+[2025-06-09 12:25:40] State transition: 9 -> 9
+[2025-06-09 12:25:40] Stopping attack card usage
+[2025-06-09 12:25:40] State transition: 9 -> 5
+[2025-06-09 12:25:41] Processing CHOOSE_MOVE action: 2
+[2025-06-09 12:25:41] State transition: 5 -> 10
+[2025-06-09 12:25:41] Card ID 7 is not a defense or general card (type: 3)
+[2025-06-09 12:25:41] Invalid input for state 10
+[2025-06-09 12:25:41] Stopping defense card usage
+[2025-06-09 12:25:41] State transition: 10 -> 5
+[2025-06-09 12:25:41] Processing CHOOSE_MOVE action: 0
+[2025-06-09 12:25:41] State transition: 5 -> 7
+[2025-06-09 12:25:41] Processing REMOVE_HG (Focus) action: index 1
+[2025-06-09 12:25:41] Focused (removed) card ID 7 from hand
+[2025-06-09 12:25:41] State transition: 7 -> 5

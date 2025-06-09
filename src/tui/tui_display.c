@@ -341,6 +341,14 @@ void display_game_state(game *current_game_state) {
              current_game_state->playerMode == 1 ? "2v2" : "Unknown");
     mvprintw(metadata_row+3, COLS/2, "Relic Mode: %s", 
              current_game_state->relicMode == 0 ? "Off" : "On");
+    
+    // Display current turn accumulated values in top-right corner
+    attron(COLOR_PAIR(3)); // Yellow text for visibility
+    int turn_values_x = COLS - 30; // Adjust based on window width
+    if (turn_values_x < 1) turn_values_x = 1;
+    mvprintw(1, turn_values_x, "ATK:%d DEF:%d MOV:%d", 
+             current_game_state->nowATK, current_game_state->nowDEF, current_game_state->nowMOV);
+    attroff(COLOR_PAIR(3));
 
     attroff(COLOR_PAIR(6));
 
@@ -903,6 +911,14 @@ void display_game_state_with_selection(game *current_game_state, selection_state
              current_game_state->playerMode == 1 ? "2v2" : "Unknown");
     mvprintw(metadata_row+3, COLS/2, "Relic Mode: %s", 
              current_game_state->relicMode == 0 ? "Off" : "On");
+    
+    // Display current turn accumulated values in top-right corner
+    attron(COLOR_PAIR(3)); // Yellow text for visibility
+    int turn_values_x = COLS - 30; // Adjust based on window width
+    if (turn_values_x < 1) turn_values_x = 1;
+    mvprintw(1, turn_values_x, "ATK:%d DEF:%d MOV:%d", 
+             current_game_state->nowATK, current_game_state->nowDEF, current_game_state->nowMOV);
+    attroff(COLOR_PAIR(3));
 
     attroff(COLOR_PAIR(6));
 
@@ -927,10 +943,22 @@ void display_game_state_with_selection(game *current_game_state, selection_state
 
 // Display card details in the bottom area
 void display_card_details(game *current_game_state, selection_state_t *selection) {
+    // Calculate detail area position based on window size
     int detail_start_y = LINES - 10;  // Start 10 lines from bottom
+    
+    // Make sure detail area doesn't overlap with main game area
+    // Main game area ends around line 16-18, so ensure we start after that
+    if (detail_start_y < 19) {
+        detail_start_y = 19;  // Minimum safe position
+    }
     int detail_start_x = 2;
     int detail_width = COLS - 4;
-    int detail_height = 8;
+    int detail_height = LINES - detail_start_y - 3;  // Leave 3 lines for prompts at bottom
+    
+    // Ensure minimum height
+    if (detail_height < 3) {
+        detail_height = 3;
+    }
     
     // Clear the detail area
     for (int y = detail_start_y; y < detail_start_y + detail_height; y++) {
@@ -1159,6 +1187,8 @@ void display_state_prompts(game *current_game_state) {
         case CHOOSE_MOVE:
             mvprintw(prompt_y, 0, "Choose action: 0=Focus 1=Attack 2=Defense 3=Move 4=Skill 6=Buy");
             mvprintw(prompt_y + 1, 0, "For End Turn: Press 1 then 0");
+            mvprintw(prompt_y + 2, 0, "Accumulated this turn: ATK=%d DEF=%d MOV=%d", 
+                    current_game_state->nowATK, current_game_state->nowDEF, current_game_state->nowMOV);
             break;
             
         case USE_ATK:
@@ -1180,7 +1210,8 @@ void display_state_prompts(game *current_game_state) {
             break;
             
         case BUY_CARD_TYPE:
-            mvprintw(prompt_y, 0, "Buy card: 1-3=Basic ATK/DEF/MOV 4=General -1/-2/-3=Skill ATK/DEF/MOV");
+            mvprintw(prompt_y, 0, "Buy card: 1-3=ATK LV1-3  4-6=DEF LV1-3  7-9=MOV LV1-3  10=General  0=Cancel");
+            mvprintw(prompt_y + 1, 0, "Card costs energy/coins (not implemented yet)");
             break;
             
         case USE_SKILL:
@@ -1193,7 +1224,12 @@ void display_state_prompts(game *current_game_state) {
             break;
             
         case REMOVE_HG:
-            mvprintw(prompt_y, 0, "Remove card: Positive=Hand index, Negative=Graveyard index");
+            mvprintw(prompt_y, 0, "Focus (Remove card): 1-%d=Hand  -%d to -1=Graveyard  0=Cancel", 
+                    current_game_state->players[0].hand.SIZE,
+                    current_game_state->players[0].graveyard.SIZE);
+            mvprintw(prompt_y + 1, 0, "Hand: %d cards  Graveyard: %d cards",
+                    current_game_state->players[0].hand.SIZE,
+                    current_game_state->players[0].graveyard.SIZE);
             break;
             
         case DROP_H:

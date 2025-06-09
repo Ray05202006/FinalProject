@@ -135,6 +135,16 @@ void simulate_ai_turn(game* game_state) {
             send_data(&ai_action, sizeof(ai_action));
             break;
             
+        case REMOVE_HG:
+            // AI focuses (removes) first hand card or cancels if no cards
+            if (game_state->players[1].hand.SIZE > 0) {
+                ai_action = 1; // Remove first hand card
+            } else {
+                ai_action = 0; // Cancel focus
+            }
+            send_data(&ai_action, sizeof(ai_action));
+            break;
+            
         default:
             // For other states, send a default action
             ai_action = 0;

@@ -65,14 +65,14 @@ void setup_character_special_cards(player* p) {
 void setup_character_deck(player* p){
     clearVector(&p->deck);
     
-    // Add basic starting cards to deck (using simple card IDs for testing)
+    // Add basic starting cards to deck (using correct card IDs)
     // Each character starts with 10 basic cards
     for (int i = 0; i < 3; i++) {
-        pushbackVector(&p->deck, 1); // Basic attack card (ID 1)
-        pushbackVector(&p->deck, 2); // Basic defense card (ID 2)
-        pushbackVector(&p->deck, 3); // Basic move card (ID 3)
+        pushbackVector(&p->deck, 1); // Basic attack card LV1 (ID 1)
+        pushbackVector(&p->deck, 4); // Basic defense card LV1 (ID 4)
+        pushbackVector(&p->deck, 7); // Basic move card LV1 (ID 7)
     }
-    pushbackVector(&p->deck, 4); // General card (ID 4)
+    pushbackVector(&p->deck, 10); // General card (ID 10)
     
     // Shuffle the deck
     shuffle_deck(&p->deck);

@@ -278,6 +278,14 @@ bool validate_use_mov(game* g, void* input_data);
 void process_use_mov_action(game* g, void* input_data);
 enum state get_next_state_use_mov(game* g, void* input_data);
 
+bool validate_buy_card_type(game* g, void* input_data);
+void process_buy_card_type_action(game* g, void* input_data);
+enum state get_next_state_buy_card_type(game* g, void* input_data);
+
+bool validate_remove_hg(game* g, void* input_data);
+void process_remove_hg_action(game* g, void* input_data);
+enum state get_next_state_remove_hg(game* g, void* input_data);
+
 // Initialize state machine with handlers
 void init_state_machine() {
     // Initialize all handlers to NULL first
@@ -306,6 +314,18 @@ void init_state_machine() {
     state_handlers[USE_MOV].validate_input = validate_use_mov;
     state_handlers[USE_MOV].process_action = process_use_mov_action;
     state_handlers[USE_MOV].get_next_state = get_next_state_use_mov;
+    
+    // Setup BUY_CARD_TYPE state handler
+    state_handlers[BUY_CARD_TYPE].current_state = BUY_CARD_TYPE;
+    state_handlers[BUY_CARD_TYPE].validate_input = validate_buy_card_type;
+    state_handlers[BUY_CARD_TYPE].process_action = process_buy_card_type_action;
+    state_handlers[BUY_CARD_TYPE].get_next_state = get_next_state_buy_card_type;
+    
+    // Setup REMOVE_HG state handler (Focus function)
+    state_handlers[REMOVE_HG].current_state = REMOVE_HG;
+    state_handlers[REMOVE_HG].validate_input = validate_remove_hg;
+    state_handlers[REMOVE_HG].process_action = process_remove_hg_action;
+    state_handlers[REMOVE_HG].get_next_state = get_next_state_remove_hg;
     
     log_engine("State machine initialized");
 }
@@ -684,4 +704,163 @@ enum state get_next_state_use_mov(game* g, void* input_data) {
     }
     
     return USE_MOV;
+}
+
+// ========== BUY_CARD_TYPE State Implementation ==========
+
+bool validate_buy_card_type(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* card_type = (int32_t*)input_data;
+    
+    // Valid card types: -3 to -1 for skill cards, 1-10 for basic cards, 0 for cancel
+    return ((*card_type >= -3 && *card_type <= -1) || 
+            (*card_type >= 1 && *card_type <= 10) || 
+            (*card_type == 0));
+}
+
+void process_buy_card_type_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* card_type = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_type == 0) {
+        log_engine("Canceling card purchase");
+        return;
+    }
+    
+    log_engine("Processing BUY_CARD_TYPE action: type %d", *card_type);
+    
+    // Handle basic card purchase (1-10)
+    if (*card_type >= 1 && *card_type <= 10) {
+        int type_index, level_index;
+        
+        // Map card_type to deck indices
+        if (*card_type >= 1 && *card_type <= 3) {
+            // Attack cards: 1=LV1, 2=LV2, 3=LV3
+            type_index = 0; // Attack
+            level_index = *card_type - 1;
+        } else if (*card_type >= 4 && *card_type <= 6) {
+            // Defense cards: 4=LV1, 5=LV2, 6=LV3
+            type_index = 1; // Defense
+            level_index = *card_type - 4;
+        } else if (*card_type >= 7 && *card_type <= 9) {
+            // Move cards: 7=LV1, 8=LV2, 9=LV3
+            type_index = 2; // Move
+            level_index = *card_type - 7;
+        } else if (*card_type == 10) {
+            // General card
+            type_index = 3; // General
+            level_index = 0; // Only level 1
+        } else {
+            log_engine("Invalid basic card type: %d", *card_type);
+            return;
+        }
+        
+        if (g->basicBuyDeck[type_index][level_index].SIZE > 0) {
+            // Get the card from the buy deck
+            int32_t bought_card = g->basicBuyDeck[type_index][level_index].array[g->basicBuyDeck[type_index][level_index].SIZE - 1];
+            g->basicBuyDeck[type_index][level_index].SIZE--;
+            
+            // Add to player's graveyard (common practice in deck builders)
+            pushbackVector(&current_player->graveyard, bought_card);
+            
+            log_engine("Bought card ID %d (input %d), added to graveyard", bought_card, *card_type);
+        } else {
+            log_engine("No cards available for type %d", *card_type);
+        }
+    }
+    // Handle skill card purchase (-3 to -1)
+    else if (*card_type >= -3 && *card_type <= -1) {
+        log_engine("Skill card purchase not implemented yet (type %d)", *card_type);
+    }
+}
+
+enum state get_next_state_buy_card_type(game* g, void* input_data) {
+    if (!g || !input_data) return BUY_CARD_TYPE;
+    
+    int32_t* card_type = (int32_t*)input_data;
+    
+    if (*card_type == 0) {
+        // Cancel purchase, return to main menu
+        return CHOOSE_MOVE;
+    }
+    
+    // After buying a card, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== REMOVE_HG State Implementation (Focus Function) ==========
+
+bool validate_remove_hg(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_index == 0) return true; // 0 means cancel
+    
+    if (*card_index > 0) {
+        // Positive: remove from hand (1-based index)
+        return (*card_index <= (int32_t)current_player->hand.SIZE);
+    } else {
+        // Negative: remove from graveyard (1-based index)
+        int graveyard_index = -(*card_index);
+        return (graveyard_index <= (int32_t)current_player->graveyard.SIZE);
+    }
+}
+
+void process_remove_hg_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_index == 0) {
+        log_engine("Canceling Focus action");
+        return;
+    }
+    
+    log_engine("Processing REMOVE_HG (Focus) action: index %d", *card_index);
+    
+    if (*card_index > 0) {
+        // Remove from hand (positive index, 1-based)
+        int hand_index = *card_index - 1; // Convert to 0-based
+        int32_t removed_card = current_player->hand.array[hand_index];
+        
+        // Shift remaining cards down
+        for (int i = hand_index; i < (int)current_player->hand.SIZE - 1; i++) {
+            current_player->hand.array[i] = current_player->hand.array[i + 1];
+        }
+        current_player->hand.SIZE--;
+        
+        log_engine("Focused (removed) card ID %d from hand", removed_card);
+    } else {
+        // Remove from graveyard (negative index, 1-based)
+        int graveyard_index = (-(*card_index)) - 1; // Convert to 0-based
+        int32_t removed_card = current_player->graveyard.array[graveyard_index];
+        
+        // Shift remaining cards down
+        for (int i = graveyard_index; i < (int)current_player->graveyard.SIZE - 1; i++) {
+            current_player->graveyard.array[i] = current_player->graveyard.array[i + 1];
+        }
+        current_player->graveyard.SIZE--;
+        
+        log_engine("Focused (removed) card ID %d from graveyard", removed_card);
+    }
+}
+
+enum state get_next_state_remove_hg(game* g, void* input_data) {
+    if (!g || !input_data) return REMOVE_HG;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    
+    if (*card_index == 0) {
+        // Cancel, return to main menu
+        return CHOOSE_MOVE;
+    }
+    
+    // After focusing a card, return to main menu
+    return CHOOSE_MOVE;
 }

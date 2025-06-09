@@ -82,6 +82,31 @@ void process_player_input(int ch, game *current_game_state) {
                 }
                 break;
                 
+            case REMOVE_HG:
+                // Handle Focus (Remove card) state
+                if (ch == '0') {
+                    // Cancel focus
+                    int action = 0;
+                    send_data(&action, sizeof(action));
+                } else if (ch >= '1' && ch <= '9') {
+                    // Remove from hand (positive index)
+                    int card_idx = ch - '0';
+                    send_data(&card_idx, sizeof(card_idx));
+                } else if (ch == '-') {
+                    // Handle negative input for graveyard removal
+                    mvprintw(LINES - 2, 0, "Enter graveyard card index (1-%d): ", 
+                            current_game_state->players[0].graveyard.SIZE);
+                    refresh();
+                    timeout(5000); // 5 second timeout
+                    int grave_ch = getch();
+                    timeout(100); // Reset timeout
+                    if (grave_ch >= '1' && grave_ch <= '9') {
+                        int grave_idx = -(grave_ch - '0'); // Make negative
+                        send_data(&grave_idx, sizeof(grave_idx));
+                    }
+                }
+                break;
+                
             // Default handler for other states
             default:
                 // For unhandled states, display a message
