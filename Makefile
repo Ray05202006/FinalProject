@@ -61,23 +61,8 @@ $(OBJDIR):
 	mkdir -p $(OBJDIR)
 
 # Pattern rules for different source directories
-$(OBJDIR)/%.o: src/tui/%.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/%.o: src/core/%.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/%.o: src/util/%.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/%.o: src/character/%.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/%.o: src/Interface/%.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/%.o: API/%.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
+$(OBJDIR)/%.o: %.c | $(OBJDIR)
+       $(CC) $(CFLAGS) -c -o $@ $<
 
 # Clean up build files
 clean:

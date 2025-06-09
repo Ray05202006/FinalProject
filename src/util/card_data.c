@@ -29,6 +29,7 @@ char* find_json_value(const char* json, const char* key) {
         char* start = pos;
         while (*pos && *pos != '"') pos++;
         if (*pos == '"') {
+            // Allocate memory for the result. Caller is responsible for freeing this memory to avoid leaks.
             char* result = malloc(pos - start + 1);
             strncpy(result, start, pos - start);
             result[pos - start] = '\0';
