@@ -9,6 +9,27 @@ void process_player_input(int ch, game *current_game_state) {
                 // Handle choose move state
                 if (ch >= '0' && ch <= '9') {
                     int action = ch - '0';
+                    
+                    // Special handling for action 1 (might be start of 10)
+                    if (action == 1) {
+                        // Clear the input area and show prompt
+                        mvprintw(LINES - 2, 0, "Action 1 (Attack) or 10 (End Turn)? Press 0 for 10, Enter for 1: ");
+                        refresh();
+                        
+                        timeout(3000); // 3 second timeout
+                        int next_ch = getch();
+                        timeout(100); // Reset timeout
+                        
+                        if (next_ch == '0') {
+                            action = 10; // End turn
+                            mvprintw(LINES - 2, 0, "Ending turn...                                                ");
+                        } else {
+                            action = 1; // Use attack
+                            mvprintw(LINES - 2, 0, "Using attack cards...                                         ");
+                        }
+                        refresh();
+                    }
+                    
                     // Send the chosen action to the game engine
                     send_data(&action, sizeof(action));
                 }

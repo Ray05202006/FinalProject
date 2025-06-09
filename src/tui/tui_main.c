@@ -4,9 +4,11 @@
 #include <time.h>
 #include "../Interface/interface.h"
 #include "../core/game_engine.h"
+#include <locale.h>
 
 // Basic TUI initialization
 void init_tui() {
+    setlocale(LC_ALL,"");
     initscr();            // Start curses mode
     cbreak();             // Line buffering disabled, Pass on everything to me
     noecho();             // Don't echo() while we do getch

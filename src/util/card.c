@@ -47,22 +47,7 @@ void shuffle_deck(vector* deck) {
     }
 }
 
-// Helper function to populate supply decks
-void setup_basicBuyDeck() {
-    // Initialize basic supply decks (cards available for purchase)
-    game* current_game_state = get_current_game_state();
-    for (int type = 0; type < 4; type++) { // Attack, Defense, Move, Generic
-        for (int level = 0; level < 3; level++) { // Levels 1-3
-            clearVector(&current_game_state->basicBuyDeck[type][level]);
-
-            // Add cards to each supply deck (arbitrary number, e.g., 5 per type/level)
-            for (int card = 0; card < 5; card++) {
-                int32_t card_id = (type + 1) * 100 + (level + 1) * 10 + card;
-                pushbackVector(&current_game_state->basicBuyDeck[type][level], card_id);
-            }
-        }
-    }
-}
+// Note: setup_basicBuyDeck() moved to game_engine.c
 // Helper function to setup character special cards
 void setup_character_special_cards(player* p) {
     // Clear special deck first
@@ -72,9 +57,27 @@ void setup_character_special_cards(player* p) {
     // Card IDs for special cards should follow a pattern like:
     // 1000 + (character_id * 10) + card_number
     for (int i = 0; i < 3; i++) {
-        int32_t special_card_id = 1000 + (p->character * 10) + i;
+        int32_t special_card_id = 20 + (p->character * 10) + i;
         pushbackVector(&p->specialDeck, special_card_id);
     }
 }
 
+void setup_character_deck(player* p){
+    clearVector(&p->deck);
+    
+    // Add basic starting cards to deck (using simple card IDs for testing)
+    // Each character starts with 10 basic cards
+    for (int i = 0; i < 3; i++) {
+        pushbackVector(&p->deck, 1); // Basic attack card (ID 1)
+        pushbackVector(&p->deck, 2); // Basic defense card (ID 2)
+        pushbackVector(&p->deck, 3); // Basic move card (ID 3)
+    }
+    pushbackVector(&p->deck, 4); // General card (ID 4)
+    
+    // Shuffle the deck
+    shuffle_deck(&p->deck);
+    
+    // Draw initial hand (6 cards)
+    draw_cards(p, 6);
+}
 // If there are Chinese characters or comments, ensure this file is saved in UTF-8 encoding.

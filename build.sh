@@ -11,7 +11,7 @@ mkdir -p obj
 
 # Compile flags
 CFLAGS="-Wall -g -I./API -I./src/core -I./src/Interface -I./src/tui -DSTANDALONE_MODE"
-LDFLAGS="-lncurses -lm"
+LDFLAGS="-lncursesw -lm"
 
 # Compile all source files
 echo "Compiling source files..."

@@ -1,0 +1,297 @@
+{
+  "basic_cards": {
+    "attack": [
+      {
+        "id": 1,
+        "name": "LV1攻擊牌",
+        "level": 1,
+        "type": "attack",
+        "attack_value": 1,
+        "defense_value": 0,
+        "move_value": 0,
+        "energy_cost": 0,
+        "buy_cost": 0
+      },
+      {
+        "id": 2,
+        "name": "LV2攻擊牌",
+        "level": 2,
+        "type": "attack",
+        "attack_value": 2,
+        "defense_value": 0,
+        "move_value": 0,
+        "energy_cost": 0,
+        "buy_cost": 2
+      },
+      {
+        "id": 3,
+        "name": "LV3攻擊牌",
+        "level": 3,
+        "type": "attack",
+        "attack_value": 3,
+        "defense_value": 0,
+        "move_value": 0,
+        "energy_cost": 0,
+        "buy_cost": 4
+      }
+    ],
+    "defense": [
+      {
+        "id": 4,
+        "name": "LV1防禦牌",
+        "level": 1,
+        "type": "defense",
+        "attack_value": 0,
+        "defense_value": 1,
+        "move_value": 0,
+        "energy_cost": 0,
+        "buy_cost": 0
+      },
+      {
+        "id": 5,
+        "name": "LV2防禦牌",
+        "level": 2,
+        "type": "defense",
+        "attack_value": 0,
+        "defense_value": 2,
+        "move_value": 0,
+        "energy_cost": 0,
+        "buy_cost": 2
+      },
+      {
+        "id": 6,
+        "name": "LV3防禦牌",
+        "level": 3,
+        "type": "defense",
+        "attack_value": 0,
+        "defense_value": 3,
+        "move_value": 0,
+        "energy_cost": 0,
+        "buy_cost": 4
+      }
+    ],
+    "move": [
+      {
+        "id": 7,
+        "name": "LV1移動牌",
+        "level": 1,
+        "type": "move",
+        "attack_value": 0,
+        "defense_value": 0,
+        "move_value": 1,
+        "energy_cost": 0,
+        "buy_cost": 0
+      },
+      {
+        "id": 8,
+        "name": "LV2移動牌",
+        "level": 2,
+        "type": "move",
+        "attack_value": 0,
+        "defense_value": 0,
+        "move_value": 2,
+        "energy_cost": 0,
+        "buy_cost": 2
+      },
+      {
+        "id": 9,
+        "name": "LV3移動牌",
+        "level": 3,
+        "type": "move",
+        "attack_value": 0,
+        "defense_value": 0,
+        "move_value": 3,
+        "energy_cost": 0,
+        "buy_cost": 4
+      }
+    ],
+    "general": [
+      {
+        "id": 10,
+        "name": "通用牌",
+        "level": 1,
+        "type": "general",
+        "attack_value": 1,
+        "defense_value": 1,
+        "move_value": 1,
+        "energy_cost": 0,
+        "buy_cost": 1
+      }
+    ]
+  },
+  "special_cards": {
+    "poison": [
+      {
+        "id": 131,
+        "name": "中毒1",
+        "level": 1,
+        "type": "poison",
+        "attack_value": 0,
+        "defense_value": 0,
+        "move_value": 0,
+        "energy_cost": 0,
+        "effect": "使用時失去1點生命"
+      },
+      {
+        "id": 132,
+        "name": "中毒2",
+        "level": 2,
+        "type": "poison",
+        "attack_value": 0,
+        "defense_value": 0,
+        "move_value": 0,
+        "energy_cost": 0,
+        "effect": "使用時失去2點生命"
+      },
+      {
+        "id": 133,
+        "name": "中毒3",
+        "level": 3,
+        "type": "poison",
+        "attack_value": 0,
+        "defense_value": 0,
+        "move_value": 0,
+        "energy_cost": 0,
+        "effect": "使用時失去3點生命"
+      }
+    ],
+    "match": [
+      {
+        "id": 134,
+        "name": "火柴",
+        "level": 1,
+        "type": "match",
+        "attack_value": 0,
+        "defense_value": 0,
+        "move_value": 0,
+        "energy_cost": 1,
+        "effect": "火柴女孩專用，使用時給予火柴女孩1點能量"
+      }
+    ]
+  },
+  "character_skills": {
+    "little_red_hood": {
+      "attack": [
+        {
+          "id": 11,
+          "name": "快速射擊",
+          "level": 1,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 1,
+          "cost": 0,
+          "effect": "射程1 傷害1+O"
+        },
+        {
+          "id": 12,
+          "name": "精準射擊",
+          "level": 2,
+          "type": "skill_attack",
+          "range": 2,
+          "base_damage": 2,
+          "cost": 2,
+          "effect": "射程2 傷害2+O"
+        },
+        {
+          "id": 13,
+          "name": "致命狙擊",
+          "level": 3,
+          "type": "skill_attack",
+          "range": 3,
+          "base_damage": 3,
+          "cost": 4,
+          "effect": "射程3 傷害3+O"
+        }
+      ],
+      "defense": [
+        {
+          "id": 14,
+          "name": "能量護盾",
+          "level": 1,
+          "type": "skill_defense",
+          "range": 1,
+          "base_damage": 1,
+          "base_defense": 1,
+          "cost": 0,
+          "effect": "射程1 傷害1 防禦1，持續：在你下個回合的開始階段 如果防禦不為0對射程1內的對手造成 2點傷害"
+        },
+        {
+          "id": 15,
+          "name": "電流護盾",
+          "level": 2,
+          "type": "skill_defense",
+          "range": 2,
+          "base_damage": 2,
+          "base_defense": 1,
+          "cost": 2,
+          "effect": "射程2 傷害2 防禦1，持續：在你下個回合的開始階段 如果防禦不為0對射程2內的對手造成 4點傷害"
+        },
+        {
+          "id": 16,
+          "name": "終極護盾",
+          "level": 3,
+          "type": "skill_defense",
+          "range": 3,
+          "base_damage": 3,
+          "base_defense": 1,
+          "cost": 4,
+          "effect": "射程3 傷害3 防禦1，持續：在你下個回合的開始階段 如果防禦不為0對射程3內的對手造成 6點傷害"
+        }
+      ],
+      "move": [
+        {
+          "id": 17,
+          "name": "彈道噴射",
+          "level": 1,
+          "type": "skill_move",
+          "range": 1,
+          "base_damage": 1,
+          "cost": 0,
+          "effect": "射程1 傷害1，將對手擊退至多O格"
+        },
+        {
+          "id": 18,
+          "name": "火力噴射",
+          "level": 2,
+          "type": "skill_move",
+          "range": 2,
+          "base_damage": 2,
+          "cost": 2,
+          "effect": "射程2 傷害2，將對手擊退至多O格"
+        },
+        {
+          "id": 19,
+          "name": "暴怒噴射",
+          "level": 3,
+          "type": "skill_move",
+          "range": 3,
+          "base_damage": 3,
+          "cost": 4,
+          "effect": "射程3 傷害3，將對手擊退至多O格"
+        }
+      ],
+      "special": [
+        {
+          "id": 20,
+          "name": "餓狼吞噬",
+          "type": "special",
+          "effect": "將任意技能供應牌庫頂部兩張加入手牌（可以是同一個牌庫或是不同牌庫）這不是一個購買行動"
+        },
+        {
+          "id": 21,
+          "name": "系統入侵",
+          "type": "special",
+          "effect": "重複你在本回合內剛使用過得一個行動或是一個攻擊技能、移動技能的效果（包含蛻變牌的效果）"
+        },
+        {
+          "id": 22,
+          "name": "復仇之雨",
+          "type": "special",
+          "range": 3,
+          "base_damage": 3,
+          "effect": "射程3 傷害3，將對手擊退至多三格，之後對手必須捨棄三張手牌"
+        }
+      ]
+    }
+  }
+}

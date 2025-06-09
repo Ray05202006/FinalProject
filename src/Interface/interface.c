@@ -37,7 +37,11 @@ void send_data(void *data, size_t size) {
         fprintf(stderr, "Interface Error: data pointer is NULL in send_data.\n");
         return;
     }
-    process_action(data, size); // Pass the action directly to the game engine
+    
+    // Process the input directly - engine manages its own state
+    printf("Interface: Sending action to engine (current state: %d)\n", get_current_state());
+    process_state_input(data);
+    printf("Interface: Action processed, new state: %d\n", get_current_state());
 }
 
 // Destroys/cleans up the client interface for standalone mode.

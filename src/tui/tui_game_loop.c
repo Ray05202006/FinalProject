@@ -9,8 +9,12 @@
 // Main TUI game loop
 void run_tui() {
     game game_state;
+    selection_state_t selection;
     int ch;
     bool game_running = true;
+    
+    // Initialize selection state
+    init_selection_state(&selection);
     
     printf("Starting TUI main loop...\n");
     
@@ -18,8 +22,8 @@ void run_tui() {
         // Receive current game state
         receive(&game_state);
         
-        // Display the current game state
-        display_game_state(&game_state);
+        // Display the current game state with selection
+        display_game_state_with_selection(&game_state, &selection);
         
         // Check for game end conditions
         bool player0_dead = (game_state.players[0].life == 0);
@@ -62,6 +66,15 @@ void run_tui() {
                     display_help_screen(&game_state);
                     // Re-enable timeout after help screen
                     timeout(100); // Back to non-blocking with 100ms timeout
+                } else if (ch == 'n' || ch == 'N') {
+                    // Toggle navigation mode
+                    selection.navigation_mode = !selection.navigation_mode;
+                } else if (selection.navigation_mode && (ch == KEY_UP || ch == KEY_DOWN || ch == KEY_LEFT || ch == KEY_RIGHT)) {
+                    // Process navigation input
+                    process_navigation_input(ch, &selection);
+                } else if (ch == 27) { // ESC key
+                    // Exit navigation mode
+                    selection.navigation_mode = false;
                 } else {
                     // Process the input
                     process_player_input(ch, &game_state);
