@@ -6,46 +6,11 @@
 // Card data storage
 static card_data basic_cards[50];
 static card_data skill_cards[200];
-static card_data special_cards[50];
 static int basic_card_count = 0;
 static int skill_card_count = 0;
-static int special_card_count = 0;
+// Note: special_cards array and special_card_count removed as unused
 
-// Simple JSON parsing helper functions
-char* find_json_value(const char* json, const char* key) {
-    char search_pattern[256];
-    snprintf(search_pattern, sizeof(search_pattern), "\"%s\":", key);
-    
-    char* pos = strstr(json, search_pattern);
-    if (!pos) return NULL;
-    
-    pos += strlen(search_pattern);
-    
-    // Skip whitespace
-    while (*pos == ' ' || *pos == '\t' || *pos == '\n') pos++;
-    
-    if (*pos == '"') {
-        pos++; // Skip opening quote
-        char* start = pos;
-        while (*pos && *pos != '"') pos++;
-        if (*pos == '"') {
-            // Allocate memory for the result. Caller is responsible for freeing this memory to avoid leaks.
-            char* result = malloc(pos - start + 1);
-            strncpy(result, start, pos - start);
-            result[pos - start] = '\0';
-            return result;
-        }
-    } else {
-        char* start = pos;
-        while (*pos && *pos != ',' && *pos != '}' && *pos != ']') pos++;
-        char* result = malloc(pos - start + 1);
-        strncpy(result, start, pos - start);
-        result[pos - start] = '\0';
-        return result;
-    }
-    
-    return NULL;
-}
+// Note: JSON parsing functions removed as unused (hardcoded card data used instead)
 
 // Initialize card data from JSON file
 bool init_card_data() {
@@ -94,14 +59,14 @@ bool init_card_data() {
     
     free(json_content);
     
-    printf("[CARD_DATA] Loaded %d basic cards, %d skill cards, %d special cards\n", 
-           basic_card_count, skill_card_count, special_card_count);
+    printf("[CARD_DATA] Loaded %d basic cards, %d skill cards\n", 
+           basic_card_count, skill_card_count);
     
     return true;
 }
 
-// Get card data by ID
-card_data* get_card_data(int32_t card_id) {
+// Get card data by ID (internal use only)
+static card_data* get_card_data(int32_t card_id) {
     // Search in basic cards
     for (int i = 0; i < basic_card_count; i++) {
         if (basic_cards[i].id == card_id) {
@@ -116,12 +81,7 @@ card_data* get_card_data(int32_t card_id) {
         }
     }
     
-    // Search in special cards
-    for (int i = 0; i < special_card_count; i++) {
-        if (special_cards[i].id == card_id) {
-            return &special_cards[i];
-        }
-    }
+    // Note: special cards search removed as unused
     
     return NULL;
 }
@@ -144,37 +104,14 @@ int get_card_move_value_real(int32_t card_id) {
     return card ? card->move_value : 0;
 }
 
-// Get card buy cost
-int get_card_buy_cost(int32_t card_id) {
-    card_data* card = get_card_data(card_id);
-    return card ? card->buy_cost : 0;
-}
-
 // Get card type
 card_type get_card_type(int32_t card_id) {
     card_data* card = get_card_data(card_id);
     return card ? card->type : CARD_TYPE_UNKNOWN;
 }
 
-// Get card level
-int get_card_level(int32_t card_id) {
-    card_data* card = get_card_data(card_id);
-    return card ? card->level : 0;
-}
-
-// Check if card is basic type
-bool is_basic_card(int32_t card_id) {
-    card_type type = get_card_type(card_id);
-    return (type == CARD_TYPE_ATTACK || type == CARD_TYPE_DEFENSE || 
-            type == CARD_TYPE_MOVE || type == CARD_TYPE_GENERAL);
-}
-
-// Check if card is skill type
-bool is_skill_card(int32_t card_id) {
-    card_type type = get_card_type(card_id);
-    return (type == CARD_TYPE_SKILL_ATTACK || type == CARD_TYPE_SKILL_DEFENSE || 
-            type == CARD_TYPE_SKILL_MOVE);
-}
+// Note: Removed unused functions: get_card_buy_cost, get_card_level, 
+// is_basic_card, is_skill_card
 
 // Get all cards of specific type and level for basic buy deck
 void get_basic_cards_by_type_level(card_type type, int level, int32_t* result, int* count) {

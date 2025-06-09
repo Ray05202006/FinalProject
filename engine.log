@@ -1,21 +1,32 @@
 [INIT] Engine logging initialized
-[2025-06-09 12:25:40] Basic buy deck initialized
-[2025-06-09 12:25:40] State machine initialized
-[2025-06-09 12:25:40] Game initialized: Player 0 (0) vs Player 1 (8)
-[2025-06-09 12:25:40] Processing CHOOSE_MOVE action: 1
-[2025-06-09 12:25:40] State transition: 5 -> 9
-[2025-06-09 12:25:40] Used attack card 1, total ATK: 1
-[2025-06-09 12:25:40] State transition: 9 -> 9
-[2025-06-09 12:25:40] Stopping attack card usage
-[2025-06-09 12:25:40] State transition: 9 -> 5
-[2025-06-09 12:25:41] Processing CHOOSE_MOVE action: 2
-[2025-06-09 12:25:41] State transition: 5 -> 10
-[2025-06-09 12:25:41] Card ID 7 is not a defense or general card (type: 3)
-[2025-06-09 12:25:41] Invalid input for state 10
-[2025-06-09 12:25:41] Stopping defense card usage
-[2025-06-09 12:25:41] State transition: 10 -> 5
-[2025-06-09 12:25:41] Processing CHOOSE_MOVE action: 0
-[2025-06-09 12:25:41] State transition: 5 -> 7
-[2025-06-09 12:25:41] Processing REMOVE_HG (Focus) action: index 1
-[2025-06-09 12:25:41] Focused (removed) card ID 7 from hand
-[2025-06-09 12:25:41] State transition: 7 -> 5
+[2025-06-09 16:43:35] Initial positions: Player 0 at (3,0) position 4, Player 1 at (4,0) position 5
+[2025-06-09 16:43:35] Basic buy deck initialized
+[2025-06-09 16:43:35] State machine initialized
+[2025-06-09 16:43:35] Game initialized: Player 0 (0) vs Player 1 (6)
+[2025-06-09 16:43:57] Processing CHOOSE_MOVE action: 1
+[2025-06-09 16:43:57] State transition: 5 -> 9
+[2025-06-09 16:43:58] Used attack card 1, total ATK: 1
+[2025-06-09 16:43:58] State transition: 9 -> 9
+[2025-06-09 16:43:59] Stopping attack card usage
+[2025-06-09 16:43:59] Enemy in range - applying damage: ATK 1 vs DEF 0
+[2025-06-09 16:43:59] Applied 1 damage to player 1, remaining life: 35
+[2025-06-09 16:43:59] Combat resolved - damage: 1, target life: 35
+[2025-06-09 16:43:59] State transition: 9 -> 5
+[2025-06-09 16:44:04] Processing CHOOSE_MOVE action: 3
+[2025-06-09 16:44:04] State transition: 5 -> 11
+[2025-06-09 16:44:07] Used move card 7, total MOV: 1
+[2025-06-09 16:44:07] State transition: 11 -> 11
+[2025-06-09 16:44:11] Used move card 10, total MOV: 2
+[2025-06-09 16:44:11] State transition: 11 -> 11
+[2025-06-09 16:44:11] Stopping move card usage
+[2025-06-09 16:44:11] State transition: 11 -> 13
+[2025-06-09 16:44:18] Processing CHOOSE_MOVING_DIR action: direction 0, MOV: 2
+[2025-06-09 16:44:18] Player 0 moved from position 4 (3,0) to position 2 (1,0), used 2/2 MOV
+[2025-06-09 16:44:18] State transition: 13 -> 5
+[2025-06-09 16:44:39] Processing CHOOSE_MOVE action: 1
+[2025-06-09 16:44:39] State transition: 5 -> 9
+[2025-06-09 16:44:42] Used attack card 1, total ATK: 1
+[2025-06-09 16:44:42] State transition: 9 -> 9
+[2025-06-09 16:44:44] Stopping attack card usage
+[2025-06-09 16:44:44] No enemy in attack range - attack cancelled
+[2025-06-09 16:44:44] State transition: 9 -> 5

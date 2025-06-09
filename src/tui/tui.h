@@ -4,6 +4,11 @@
 #include "../../API/architecture.h" // Include game structures
 #include <ncurses.h>
 
+// --- TUI Constants ---
+#define TIMEOUT_DURATION_MS 3000  // 3 second timeout for user input
+#define RESET_TIMEOUT_MS 100      // Default timeout for main loop
+#define GRAVEYARD_INPUT_TIMEOUT_MS 5000  // 5 second timeout for graveyard input
+
 // --- Selection state structures ---
 typedef enum {
     BOX_OPPONENT_SKILLS = 0,

@@ -2,6 +2,9 @@
 #include <ncurses.h>
 #include <string.h>
 
+// Forward declaration for combat range checking
+bool is_target_in_range(game* g, int target_player_id);
+
 // Utility function to draw a box with single line characters
 void draw_box(int x, int y, int width, int height) {
     // Draw the corners
@@ -144,11 +147,32 @@ void display_game_state(game *current_game_state) {
     // --- Middle row ---
     
     row = inner_y + 8;
-    int position_width = 15;
     
-    // Position grid
-    draw_box(inner_x, row, position_width, 3);
-    mvprintw(row, inner_x + 2, "角色位置(格子)");
+    // Position grid with horizontal layout
+    int grid_width = 50; // Wider to show horizontal grid
+    draw_box(inner_x, row, grid_width, 3);
+    mvprintw(row, inner_x + 2, "角色位置 (1-9橫排格子)");
+    
+    // Display horizontal grid with player positions
+    int p0_pos = current_game_state->players[0].locate[0] + 1; // Linear position
+    int p1_pos = current_game_state->players[1].locate[0] + 1; // Linear position
+    
+    // Draw the grid: [1][2][3][4][5][6][7][8][9]
+    char grid_display[60] = "";
+    for (int pos = 1; pos <= 9; pos++) {
+        char cell[8];
+        if (pos == p0_pos && pos == p1_pos) {
+            snprintf(cell, sizeof(cell), "[P0P1]"); // Both players (shouldn't happen)
+        } else if (pos == p0_pos) {
+            snprintf(cell, sizeof(cell), "[P0]");
+        } else if (pos == p1_pos) {
+            snprintf(cell, sizeof(cell), "[P1]");
+        } else {
+            snprintf(cell, sizeof(cell), "[%d]", pos);
+        }
+        strcat(grid_display, cell);
+    }
+    mvprintw(row + 1, inner_x + 2, "%s", grid_display);
     
     // --- Fourth row ---
     
@@ -714,11 +738,32 @@ void display_game_state_with_selection(game *current_game_state, selection_state
     // --- Middle row ---
     
     row = inner_y + 8;
-    int position_width = 15;
     
-    // Position grid
-    draw_highlighted_box(inner_x, row, position_width, 3, selection->selected_box == BOX_POSITION_GRID);
-    mvprintw(row, inner_x + 2, "角色位置(格子)");
+    // Position grid with horizontal layout
+    int grid_width = 50; // Wider to show horizontal grid
+    draw_highlighted_box(inner_x, row, grid_width, 3, selection->selected_box == BOX_POSITION_GRID);
+    mvprintw(row, inner_x + 2, "角色位置 (1-9橫排格子)");
+    
+    // Display horizontal grid with player positions
+    int p0_pos = current_game_state->players[0].locate[0] + 1; // Linear position
+    int p1_pos = current_game_state->players[1].locate[0] + 1; // Linear position
+    
+    // Draw the grid: [1][2][3][4][5][6][7][8][9]
+    char grid_display[60] = "";
+    for (int pos = 1; pos <= 9; pos++) {
+        char cell[8];
+        if (pos == p0_pos && pos == p1_pos) {
+            snprintf(cell, sizeof(cell), "[P0P1]"); // Both players (shouldn't happen)
+        } else if (pos == p0_pos) {
+            snprintf(cell, sizeof(cell), "[P0]");
+        } else if (pos == p1_pos) {
+            snprintf(cell, sizeof(cell), "[P1]");
+        } else {
+            snprintf(cell, sizeof(cell), "[%d]", pos);
+        }
+        strcat(grid_display, cell);
+    }
+    mvprintw(row + 1, inner_x + 2, "%s", grid_display);
     
     // --- Fourth row ---
     
@@ -1221,6 +1266,7 @@ void display_state_prompts(game *current_game_state) {
             
         case CHOOSE_MOVING_DIR:
             mvprintw(prompt_y, 0, "Choose movement direction: 0=Left 1=Right");
+            mvprintw(prompt_y + 1, 0, "Movement points: %d", current_game_state->nowMOV);
             break;
             
         case REMOVE_HG:
@@ -1241,7 +1287,6 @@ void display_state_prompts(game *current_game_state) {
             mvprintw(prompt_y, 0, "Select poison card (1-%d):", 
                     current_game_state->players[0].hand.SIZE);
             break;
-            
         default:
             mvprintw(prompt_y, 0, "Current state: %s - Input required", 
                     get_state_name(current_game_state->status));

@@ -1,5 +1,6 @@
 #include "tui.h"
 #include "../Interface/interface.h"
+#include "../core/game_engine.h"
 
 // Process player input based on game state
 void process_player_input(int ch, game *current_game_state) {
@@ -67,10 +68,9 @@ void process_player_input(int ch, game *current_game_state) {
                 }
                 break;
                 
-            // Add handlers for other game states
             case CHOOSE_MOVING_DIR:
                 if (ch == '0' || ch == '1') {
-                    int direction = ch - '0';
+                    int8_t direction = ch - '0';
                     send_data(&direction, sizeof(direction));
                 }
                 break;
@@ -97,9 +97,9 @@ void process_player_input(int ch, game *current_game_state) {
                     mvprintw(LINES - 2, 0, "Enter graveyard card index (1-%d): ", 
                             current_game_state->players[0].graveyard.SIZE);
                     refresh();
-                    timeout(5000); // 5 second timeout
+                    timeout(GRAVEYARD_INPUT_TIMEOUT_MS); // 5 second timeout
                     int grave_ch = getch();
-                    timeout(100); // Reset timeout
+                    timeout(RESET_TIMEOUT_MS); // Reset timeout
                     if (grave_ch >= '1' && grave_ch <= '9') {
                         int grave_idx = -(grave_ch - '0'); // Make negative
                         send_data(&grave_idx, sizeof(grave_idx));

@@ -55,7 +55,7 @@ void setup_character_special_cards(player* p) {
     
     // Add 3 special cards based on character type
     // Card IDs for special cards should follow a pattern like:
-    // 1000 + (character_id * 10) + card_number
+    // 20 + (character_id * 10) + card_number
     for (int i = 0; i < 3; i++) {
         int32_t special_card_id = 20 + (p->character * 10) + i;
         pushbackVector(&p->specialDeck, special_card_id);

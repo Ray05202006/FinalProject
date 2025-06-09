@@ -36,20 +36,16 @@ typedef struct {
 // ========== Initialization Functions ==========
 bool init_card_data();
 
-// ========== Card Data Access Functions ==========
-card_data* get_card_data(int32_t card_id);
-
 // ========== Card Value Functions ==========
 int get_card_attack_value_real(int32_t card_id);
 int get_card_defense_value_real(int32_t card_id);
 int get_card_move_value_real(int32_t card_id);
-int get_card_buy_cost(int32_t card_id);
 
 // ========== Card Property Functions ==========
 card_type get_card_type(int32_t card_id);
-int get_card_level(int32_t card_id);
-bool is_basic_card(int32_t card_id);
-bool is_skill_card(int32_t card_id);
+
+// Note: Removed unused functions: get_card_data, get_card_buy_cost, 
+// get_card_level, is_basic_card, is_skill_card
 
 // ========== Utility Functions ==========
 void get_basic_cards_by_type_level(card_type type, int level, int32_t* result, int* count);

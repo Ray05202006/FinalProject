@@ -53,7 +53,7 @@ void run_tui() {
             attroff(COLOR_PAIR(2));
             refresh();            
             // Get input (non-blocking)
-            timeout(100); // 100ms timeout
+            timeout(RESET_TIMEOUT_MS); // 100ms timeout
             ch = getch();
             
             if (ch != ERR) {
@@ -65,7 +65,7 @@ void run_tui() {
                     timeout(-1); // Blocking mode
                     display_help_screen(&game_state);
                     // Re-enable timeout after help screen
-                    timeout(100); // Back to non-blocking with 100ms timeout
+                    timeout(RESET_TIMEOUT_MS); // Back to non-blocking with 100ms timeout
                 } else if (ch == 'n' || ch == 'N') {
                     // Toggle navigation mode
                     selection.navigation_mode = !selection.navigation_mode;
@@ -142,6 +142,12 @@ void simulate_ai_turn(game* game_state) {
             } else {
                 ai_action = 0; // Cancel focus
             }
+            send_data(&ai_action, sizeof(ai_action));
+            break;
+            
+        case CHOOSE_MOVING_DIR:
+            // AI chooses movement direction - left to move towards player
+            ai_action = 0; // Always choose left to move towards position 5
             send_data(&ai_action, sizeof(ai_action));
             break;
             

@@ -13,6 +13,18 @@ static state_handler state_handlers[USE_METAMORPHOSIS + 1];
 // Logging system
 static FILE* engine_log_file = NULL;
 
+// Position system helper functions (forward declarations)
+int coordinates_to_position(uint8_t x, uint8_t y);
+bool is_valid_position(uint8_t x, uint8_t y);
+
+// Combat system helper functions (forward declarations)
+bool is_target_in_range(game* g, int target_player_id);
+int calculate_final_damage(int attack_value, int defense_value);
+void apply_damage_to_player(game* g, int target_player_id, int damage);
+
+// State machine initialization (forward declaration)
+void init_state_machine();
+
 // Note: init_client and destroy_client are implemented in Interface/interface.c
 
 // ========== Logging System Implementation ==========
@@ -82,6 +94,24 @@ void setup_game(uint8_t player0_character, uint8_t player1_character) {
 
     initialize_character(&current_game_state.players[0], player0_character);
     initialize_character(&current_game_state.players[1], player1_character);
+    
+    // Setup starting decks for both players
+    setup_character_deck(&current_game_state.players[0]);
+    setup_character_deck(&current_game_state.players[1]);
+    
+    // Initialize character positions on the grid (1v1 mode: 1-9 positions)
+    // Linear grid layout: 1 2 3 4 5 6 7 8 9
+    // Players start at positions 4 and 5 (adjacent for testing combat)
+    current_game_state.players[0].locate[0] = 3; // Player 0 starts at position 4
+    current_game_state.players[0].locate[1] = 0; // Y coordinate  
+    current_game_state.players[1].locate[0] = 4; // Player 1 starts at position 5 (adjacent)
+    current_game_state.players[1].locate[1] = 0; // Y coordinate
+    
+    log_engine("Initial positions: Player 0 at (%d,%d) position %d, Player 1 at (%d,%d) position %d",
+               current_game_state.players[0].locate[0], current_game_state.players[0].locate[1],
+               coordinates_to_position(current_game_state.players[0].locate[0], current_game_state.players[0].locate[1]),
+               current_game_state.players[1].locate[0], current_game_state.players[1].locate[1],
+               coordinates_to_position(current_game_state.players[1].locate[0], current_game_state.players[1].locate[1]));
     
     // Initialize game-wide vectors
     current_game_state.tentacle_TOKEN_locate = initVector();
@@ -153,13 +183,16 @@ void next_turn() {
 }
 
 // Check if game has ended
-void check_game_end_condition() {
+bool check_game_end_condition() {
     for (int i = 0; i < 2; i++) {
         if (current_game_state.players[i].life <= 0) {
-            log_engine("Game ended! Player %d wins!", 1 - i);
-            return;
+            log_engine("Game ended! Player %d has been defeated (life: %d)", i, current_game_state.players[i].life);
+            log_engine("Player %d wins the game!", 1 - i);
+            current_game_state.status = CHOOSE_MOVE; // Set to safe state for cleanup
+            return true; // Game has ended
         }
     }
+    return false; // Game continues
 }
 
 // Setup basic buy deck for purchasing cards
@@ -172,80 +205,100 @@ void setup_basicBuyDeck() {
     }
     
     // Attack cards
-    int32_t attack_cards[3];
+    int32_t found_cards[3];
     int count;
     
-    // Level 1-3 Attack cards
-    get_basic_cards_by_type_level(CARD_TYPE_ATTACK, 1, attack_cards, &count);
+    // Level 1-3 Attack cards - reduce to 6 copies to prevent vector overflow
+    get_basic_cards_by_type_level(CARD_TYPE_ATTACK, 1, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            pushbackVector(&current_game_state.basicBuyDeck[0][0], attack_cards[j]); // LV1 attack
+        for (int i = 0; i < 6; i++) {
+            if (current_game_state.basicBuyDeck[0][0].SIZE < 256) {
+                pushbackVector(&current_game_state.basicBuyDeck[0][0], found_cards[j]); // LV1 attack
+            }
         }
     }
     
-    get_basic_cards_by_type_level(CARD_TYPE_ATTACK, 2, attack_cards, &count);
+    get_basic_cards_by_type_level(CARD_TYPE_ATTACK, 2, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            pushbackVector(&current_game_state.basicBuyDeck[0][1], attack_cards[j]); // LV2 attack
+        for (int i = 0; i < 6; i++) {
+            if (current_game_state.basicBuyDeck[0][1].SIZE < 256) {
+                pushbackVector(&current_game_state.basicBuyDeck[0][1], found_cards[j]); // LV2 attack
+            }
         }
     }
     
-    get_basic_cards_by_type_level(CARD_TYPE_ATTACK, 3, attack_cards, &count);
+    get_basic_cards_by_type_level(CARD_TYPE_ATTACK, 3, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            pushbackVector(&current_game_state.basicBuyDeck[0][2], attack_cards[j]); // LV3 attack
+        for (int i = 0; i < 6; i++) {
+            if (current_game_state.basicBuyDeck[0][2].SIZE < 256) {
+                pushbackVector(&current_game_state.basicBuyDeck[0][2], found_cards[j]); // LV3 attack
+            }
         }
     }
     
     // Defense cards
-    get_basic_cards_by_type_level(CARD_TYPE_DEFENSE, 1, attack_cards, &count);
+    get_basic_cards_by_type_level(CARD_TYPE_DEFENSE, 1, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            pushbackVector(&current_game_state.basicBuyDeck[1][0], attack_cards[j]); // LV1 defense
+        for (int i = 0; i < 6; i++) {
+            if (current_game_state.basicBuyDeck[1][0].SIZE < 256) {
+                pushbackVector(&current_game_state.basicBuyDeck[1][0], found_cards[j]); // LV1 defense
+            }
         }
     }
     
-    get_basic_cards_by_type_level(CARD_TYPE_DEFENSE, 2, attack_cards, &count);
+    get_basic_cards_by_type_level(CARD_TYPE_DEFENSE, 2, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            pushbackVector(&current_game_state.basicBuyDeck[1][1], attack_cards[j]); // LV2 defense
+        for (int i = 0; i < 6; i++) {
+            if (current_game_state.basicBuyDeck[1][1].SIZE < 256) {
+                pushbackVector(&current_game_state.basicBuyDeck[1][1], found_cards[j]); // LV2 defense
+            }
         }
     }
     
-    get_basic_cards_by_type_level(CARD_TYPE_DEFENSE, 3, attack_cards, &count);
+    get_basic_cards_by_type_level(CARD_TYPE_DEFENSE, 3, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            pushbackVector(&current_game_state.basicBuyDeck[1][2], attack_cards[j]); // LV3 defense
+        for (int i = 0; i < 6; i++) {
+            if (current_game_state.basicBuyDeck[1][2].SIZE < 256) {
+                pushbackVector(&current_game_state.basicBuyDeck[1][2], found_cards[j]); // LV3 defense
+            }
         }
     }
     
     // Move cards
-    get_basic_cards_by_type_level(CARD_TYPE_MOVE, 1, attack_cards, &count);
+    get_basic_cards_by_type_level(CARD_TYPE_MOVE, 1, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            pushbackVector(&current_game_state.basicBuyDeck[2][0], attack_cards[j]); // LV1 move
+        for (int i = 0; i < 6; i++) {
+            if (current_game_state.basicBuyDeck[2][0].SIZE < 256) {
+                pushbackVector(&current_game_state.basicBuyDeck[2][0], found_cards[j]); // LV1 move
+            }
         }
     }
     
-    get_basic_cards_by_type_level(CARD_TYPE_MOVE, 2, attack_cards, &count);
+    get_basic_cards_by_type_level(CARD_TYPE_MOVE, 2, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            pushbackVector(&current_game_state.basicBuyDeck[2][1], attack_cards[j]); // LV2 move
+        for (int i = 0; i < 6; i++) {
+            if (current_game_state.basicBuyDeck[2][1].SIZE < 256) {
+                pushbackVector(&current_game_state.basicBuyDeck[2][1], found_cards[j]); // LV2 move
+            }
         }
     }
     
-    get_basic_cards_by_type_level(CARD_TYPE_MOVE, 3, attack_cards, &count);
+    get_basic_cards_by_type_level(CARD_TYPE_MOVE, 3, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            pushbackVector(&current_game_state.basicBuyDeck[2][2], attack_cards[j]); // LV3 move
+        for (int i = 0; i < 6; i++) {
+            if (current_game_state.basicBuyDeck[2][2].SIZE < 256) {
+                pushbackVector(&current_game_state.basicBuyDeck[2][2], found_cards[j]); // LV3 move
+            }
         }
     }
     
     // General cards (only level 1)
-    get_basic_cards_by_type_level(CARD_TYPE_GENERAL, 1, attack_cards, &count);
+    get_basic_cards_by_type_level(CARD_TYPE_GENERAL, 1, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            pushbackVector(&current_game_state.basicBuyDeck[3][0], attack_cards[j]); // General
+        for (int i = 0; i < 6; i++) {
+            if (current_game_state.basicBuyDeck[3][0].SIZE < 256) {
+                pushbackVector(&current_game_state.basicBuyDeck[3][0], found_cards[j]); // General
+            }
         }
     }
     
@@ -285,6 +338,14 @@ enum state get_next_state_buy_card_type(game* g, void* input_data);
 bool validate_remove_hg(game* g, void* input_data);
 void process_remove_hg_action(game* g, void* input_data);
 enum state get_next_state_remove_hg(game* g, void* input_data);
+
+bool validate_choose_moving_dir(game* g, void* input_data);
+void process_choose_moving_dir_action(game* g, void* input_data);
+enum state get_next_state_choose_moving_dir(game* g, void* input_data);
+
+bool validate_choose_target(game* g, void* input_data);
+void process_choose_target_action(game* g, void* input_data);
+enum state get_next_state_choose_target(game* g, void* input_data);
 
 // Initialize state machine with handlers
 void init_state_machine() {
@@ -327,6 +388,12 @@ void init_state_machine() {
     state_handlers[REMOVE_HG].process_action = process_remove_hg_action;
     state_handlers[REMOVE_HG].get_next_state = get_next_state_remove_hg;
     
+    // Setup CHOOSE_MOVING_DIR state handler
+    state_handlers[CHOOSE_MOVING_DIR].current_state = CHOOSE_MOVING_DIR;
+    state_handlers[CHOOSE_MOVING_DIR].validate_input = validate_choose_moving_dir;
+    state_handlers[CHOOSE_MOVING_DIR].process_action = process_choose_moving_dir_action;
+    state_handlers[CHOOSE_MOVING_DIR].get_next_state = get_next_state_choose_moving_dir;
+    
     log_engine("State machine initialized");
 }
 
@@ -339,11 +406,7 @@ void process_state_input(void* input_data) {
     
     game* g = &current_game_state; // Use the static game state
     enum state current = g->status;
-    
-    if (current > USE_METAMORPHOSIS) {
-        log_engine("Invalid game state: %d", current);
-        return;
-    }
+
     
     state_handler* handler = &state_handlers[current];
     if (!handler->validate_input || !handler->process_action || !handler->get_next_state) {
@@ -539,6 +602,40 @@ void process_use_atk_action(game* g, void* input_data) {
     
     if (*card_index == 0) {
         log_engine("Stopping attack card usage");
+        
+        // Check if we accumulated attack and if there's an enemy in range
+        if (g->nowATK > 0) {
+            int target_player_id = 1 - g->now_turn_player_id; // Always target opponent
+            
+            // Check if target is in range
+            if (is_target_in_range(g, target_player_id)) {
+                // Execute attack directly
+                player* target = &g->players[target_player_id];
+                log_engine("Enemy in range - applying damage: ATK %d vs DEF %d", g->nowATK, target->defense);
+                
+                // Calculate and apply damage
+                int final_damage = calculate_final_damage(g->nowATK, target->defense);
+                g->totalDamage = final_damage;
+                
+                if (final_damage > 0) {
+                    apply_damage_to_player(g, target_player_id, final_damage);
+                } else {
+                    log_engine("Attack blocked by defense, no damage dealt");
+                }
+                
+                // Reset attack and defense values after combat
+                g->nowATK = 0;
+                target->defense = 0; // Defense is consumed after being used
+                
+                log_engine("Combat resolved - damage: %d, target life: %d", final_damage, target->life);
+                
+                // Check for game end condition
+                check_game_end_condition();
+            } else {
+                log_engine("No enemy in attack range - attack cancelled");
+                g->nowATK = 0; // Reset attack since no valid target
+            }
+        }
         return;
     }
     
@@ -566,8 +663,8 @@ enum state get_next_state_use_atk(game* g, void* input_data) {
     int32_t* card_index = (int32_t*)input_data;
     
     if (*card_index == 0) {
-        // Player chose to stop, check if there are knockback effects
-        // TODO: Check for knockback effects
+        // Player chose to stop using attack cards
+        // Combat is already resolved in process_use_atk_action, so return to main menu
         return CHOOSE_MOVE;
     }
     
@@ -699,8 +796,13 @@ enum state get_next_state_use_mov(game* g, void* input_data) {
     
     if (*card_index == 0) {
         // Check if movement direction selection is needed
-        // TODO: Implement movement direction logic
-        return CHOOSE_MOVE;
+        if (g->nowMOV > 0) {
+            // Player has movement points, need to choose direction
+            return CHOOSE_MOVING_DIR;
+        } else {
+            // No movement points, return to main menu
+            return CHOOSE_MOVE;
+        }
     }
     
     return USE_MOV;
@@ -864,3 +966,171 @@ enum state get_next_state_remove_hg(game* g, void* input_data) {
     // After focusing a card, return to main menu
     return CHOOSE_MOVE;
 }
+
+// ========== Position System Helper Functions ==========
+
+// Convert linear coordinates to 1D grid position (1-9)
+int coordinates_to_position(uint8_t x, uint8_t y) {
+    return x + 1; // Linear grid: x=0 is position 1, x=1 is position 2, etc.
+}
+
+// Note: position_to_coordinates and calculate_distance removed as unused
+
+// Check if a position is valid (within bounds)
+bool is_valid_position(uint8_t x, uint8_t y) {
+    return (x <= 8 && y == 0); // Linear grid: x=0-8, y always 0 for 1v1 mode
+}
+
+// ========== CHOOSE_MOVING_DIR State Implementation ==========
+
+bool validate_choose_moving_dir(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int8_t* direction = (int8_t*)input_data;
+    // Valid directions: 0 (left) or 1 (right)
+    if (*direction != 0 && *direction != 1) return false;
+    
+    // Check if the move would result in collision with opponent
+    player* current_player = &g->players[g->now_turn_player_id];
+    player* opponent = &g->players[1 - g->now_turn_player_id];
+    
+    uint8_t current_x = current_player->locate[0];
+    uint8_t current_y = current_player->locate[1];
+    uint8_t new_x = current_x;
+    uint8_t new_y = current_y;
+    
+    // Calculate final position after movement
+    for (int i = 0; i < g->nowMOV; i++) {
+        if (*direction == 0) { // Left
+            if (new_x > 0) {
+                new_x--;
+            } else {
+                break; // Can't move further left
+            }
+        } else { // Right
+            if (new_x < 8) { // Linear grid: x can be 0-8
+                new_x++;
+            } else {
+                break; // Can't move further right
+            }
+        }
+    }
+    
+    // Check if final position would collide with opponent
+    if (opponent->locate[0] == new_x && opponent->locate[1] == new_y) {
+        log_engine("Move direction %d blocked: target position (%d,%d) occupied by opponent", 
+                   *direction, new_x, new_y);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_choose_moving_dir_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int8_t* direction = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    log_engine("Processing CHOOSE_MOVING_DIR action: direction %d, MOV: %d", *direction, g->nowMOV);
+    
+    // Calculate new position based on direction and movement points
+    uint8_t current_x = current_player->locate[0];
+    uint8_t current_y = current_player->locate[1];
+    uint8_t new_x = current_x;
+    uint8_t new_y = current_y;
+    int moves_made = 0;
+    
+    // Move based on direction and available movement points
+    for (int i = 0; i < g->nowMOV; i++) {
+        if (*direction == 0) { // Left
+            if (new_x > 0) {
+                new_x--;
+                moves_made++;
+            } else {
+                log_engine("Can't move further left from position (%d,%d)", new_x, new_y);
+                break; // Can't move further left
+            }
+        } else { // Right
+            if (new_x < 8) { // Linear grid: x can be 0-8
+                new_x++;
+                moves_made++;
+            } else {
+                log_engine("Can't move further right from position (%d,%d)", new_x, new_y);
+                break; // Can't move further right
+            }
+        }
+    }
+    
+    // Update position (validation already confirmed this is safe)
+    current_player->locate[0] = new_x;
+    current_player->locate[1] = new_y;
+    
+    int old_pos = coordinates_to_position(current_x, current_y);
+    int new_pos = coordinates_to_position(new_x, new_y);
+    
+    if (moves_made > 0) {
+        log_engine("Player %d moved from position %d (%d,%d) to position %d (%d,%d), used %d/%d MOV", 
+                  g->now_turn_player_id, old_pos, current_x, current_y, new_pos, new_x, new_y, moves_made, g->nowMOV);
+    } else {
+        log_engine("Player %d couldn't move from position %d (%d,%d) - blocked by boundary", 
+                  g->now_turn_player_id, old_pos, current_x, current_y);
+    }
+    
+    // Reset movement points after using them
+    g->nowMOV = 0;
+}
+
+enum state get_next_state_choose_moving_dir(game* g, void* input_data) {
+    if (!g || !input_data) return CHOOSE_MOVING_DIR;
+    
+    // After processing movement, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== Combat System Helper Functions ==========
+
+// Calculate distance between two positions on the grid
+int calculate_distance(uint8_t x1, uint8_t y1, uint8_t x2, uint8_t y2) {
+    return abs(x1 - x2) + abs(y1 - y2); // Manhattan distance
+}
+
+// Check if target is within attack range (adjacent positions)
+bool is_target_in_range(game* g, int target_player_id) {
+    if (!g || target_player_id < 0 || target_player_id >= 2) return false;
+    
+    int attacker_id = g->now_turn_player_id;
+    if (attacker_id == target_player_id) return false; // Can't attack yourself
+    
+    uint8_t attacker_x = g->players[attacker_id].locate[0];
+    uint8_t attacker_y = g->players[attacker_id].locate[1];
+    uint8_t target_x = g->players[target_player_id].locate[0];
+    uint8_t target_y = g->players[target_player_id].locate[1];
+    
+    int distance = calculate_distance(attacker_x, attacker_y, target_x, target_y);
+    
+    // Adjacent attack range: distance of 1
+    return distance <= 1;
+}
+
+// Calculate final damage after defense
+int calculate_final_damage(int attack_value, int defense_value) {
+    int final_damage = attack_value - defense_value;
+    return (final_damage > 0) ? final_damage : 0; // Minimum 0 damage
+}
+
+// Apply damage to target player
+void apply_damage_to_player(game* g, int target_player_id, int damage) {
+    if (!g || target_player_id < 0 || target_player_id >= 2 || damage <= 0) return;
+    
+    player* target = &g->players[target_player_id];
+    target->life -= damage;
+    
+    if (target->life < 0) {
+        target->life = 0;
+    }
+    
+    log_engine("Applied %d damage to player %d, remaining life: %d", 
+               damage, target_player_id, target->life);
+}
+
