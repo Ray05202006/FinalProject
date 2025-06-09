@@ -4,6 +4,31 @@
 #include "../../API/architecture.h" // Include game structures
 #include <ncurses.h>
 
+// --- Selection state structures ---
+typedef enum {
+    BOX_OPPONENT_SKILLS = 0,
+    BOX_OPPONENT_HAND,
+    BOX_OPPONENT_DECK,
+    BOX_OPPONENT_GRAVEYARD,
+    BOX_OPPONENT_PLAY_AREA,
+    BOX_OPPONENT_METAMORPHOSIS,
+    BOX_BASIC_DECK,
+    BOX_POSITION_GRID,
+    BOX_PLAYER_PLAY_AREA,
+    BOX_PLAYER_METAMORPHOSIS,
+    BOX_PLAYER_SKILLS,
+    BOX_PLAYER_HAND,
+    BOX_PLAYER_DECK,
+    BOX_PLAYER_GRAVEYARD,
+    BOX_COUNT
+} selected_box_t;
+
+typedef struct {
+    selected_box_t selected_box;
+    int selected_card_index;
+    bool navigation_mode;
+} selection_state_t;
+
 // --- Core TUI functions ---
 // Initialize the TUI system
 void init_tui();
@@ -17,14 +42,28 @@ void close_tui();
 // --- Display functions ---
 // Draw a box with given coordinates and dimensions
 void draw_box(int x, int y, int width, int height);
+// Draw a highlighted box for selected areas
+void draw_highlighted_box(int x, int y, int width, int height, bool is_selected);
+// Display the current game state with selection highlighting
+void display_game_state_with_selection(game *current_game_state, selection_state_t *selection);
 // Display the current game state
 void display_game_state(game *current_game_state);
 // Display help screen
 void display_help_screen(game *current_game_state);
+// Display card details in the bottom area
+void display_card_details(game *current_game_state, selection_state_t *selection);
+// Display state-specific prompts for user guidance
+void display_state_prompts(game *current_game_state);
+// Helper function to get state name as string
+const char* get_state_name(enum state status);
 
 // --- Input handling functions ---
 // Process player input based on game state
 void process_player_input(int key, game *current_game_state);
+// Process navigation input (arrow keys)
+void process_navigation_input(int key, selection_state_t *selection);
+// Initialize selection state
+void init_selection_state(selection_state_t *selection);
 
 // --- Game setup functions ---
 // Choose game mode

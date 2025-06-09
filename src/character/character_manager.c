@@ -16,7 +16,7 @@ void initialize_character(player* p, uint8_t character_id) {
     p->specialDeck = initVector();
     
     // Default values for all characters
-    p->energy = 3; // Starting energy
+    p->energy = 0; // Starting energy
     p->specialGate = 0; // No special gate initially
     
     switch (character_id) {
@@ -135,5 +135,6 @@ void initialize_character(player* p, uint8_t character_id) {
     
     // Initialize character decks, hands, etc. (would be implemented in more detail)
     // For now, this is a placeholder
-    // init_character_deck(p);
+    setup_character_deck(p);
+    setup_character_special_cards(p);
 }

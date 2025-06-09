@@ -10,8 +10,7 @@
 void draw_cards(player* p, int count);
 // Function to shuffle a deck (vector)
 void shuffle_deck(vector* deck);
-// Make setup_basicBuyDeck non-static so it can be called from game_engine.c
-void setup_basicBuyDeck();
+void setup_character_deck(player* p);
 // Make setup_character_special_cards non-static for future use from other files
 void setup_character_special_cards(player* p);
 #endif // CARD_H

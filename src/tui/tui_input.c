@@ -9,6 +9,27 @@ void process_player_input(int ch, game *current_game_state) {
                 // Handle choose move state
                 if (ch >= '0' && ch <= '9') {
                     int action = ch - '0';
+                    
+                    // Special handling for action 1 (might be start of 10)
+                    if (action == 1) {
+                        // Clear the input area and show prompt
+                        mvprintw(LINES - 2, 0, "Action 1 (Attack) or 10 (End Turn)? Press 0 for 10, Enter for 1: ");
+                        refresh();
+                        
+                        timeout(TIMEOUT_DURATION_MS); // 3 second timeout
+                        int next_ch = getch();
+                        timeout(RESET_TIMEOUT_MS); // Reset timeout
+                        
+                        if (next_ch == '0') {
+                            action = 10; // End turn
+                            mvprintw(LINES - 2, 0, "Ending turn...                                                ");
+                        } else {
+                            action = 1; // Use attack
+                            mvprintw(LINES - 2, 0, "Using attack cards...                                         ");
+                        }
+                        refresh();
+                    }
+                    
                     // Send the chosen action to the game engine
                     send_data(&action, sizeof(action));
                 }
@@ -58,6 +79,31 @@ void process_player_input(int ch, game *current_game_state) {
                 if (ch >= '1' && ch <= '9') {
                     int card_idx = ch - '0';
                     send_data(&card_idx, sizeof(card_idx));
+                }
+                break;
+                
+            case REMOVE_HG:
+                // Handle Focus (Remove card) state
+                if (ch == '0') {
+                    // Cancel focus
+                    int action = 0;
+                    send_data(&action, sizeof(action));
+                } else if (ch >= '1' && ch <= '9') {
+                    // Remove from hand (positive index)
+                    int card_idx = ch - '0';
+                    send_data(&card_idx, sizeof(card_idx));
+                } else if (ch == '-') {
+                    // Handle negative input for graveyard removal
+                    mvprintw(LINES - 2, 0, "Enter graveyard card index (1-%d): ", 
+                            current_game_state->players[0].graveyard.SIZE);
+                    refresh();
+                    timeout(5000); // 5 second timeout
+                    int grave_ch = getch();
+                    timeout(100); // Reset timeout
+                    if (grave_ch >= '1' && grave_ch <= '9') {
+                        int grave_idx = -(grave_ch - '0'); // Make negative
+                        send_data(&grave_idx, sizeof(grave_idx));
+                    }
                 }
                 break;
                 

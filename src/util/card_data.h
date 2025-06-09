@@ -1,0 +1,57 @@
+#ifndef CARD_DATA_H
+#define CARD_DATA_H
+
+#include <stdint.h>
+#include <stdbool.h>
+
+// Card type enumeration
+typedef enum {
+    CARD_TYPE_UNKNOWN = 0,
+    CARD_TYPE_ATTACK = 1,
+    CARD_TYPE_DEFENSE = 2,
+    CARD_TYPE_MOVE = 3,
+    CARD_TYPE_GENERAL = 4,
+    CARD_TYPE_SKILL_ATTACK = 5,
+    CARD_TYPE_SKILL_DEFENSE = 6,
+    CARD_TYPE_SKILL_MOVE = 7,
+    CARD_TYPE_SPECIAL = 8,
+    CARD_TYPE_POISON = 9,
+    CARD_TYPE_MATCH = 10,
+    CARD_TYPE_METAMORPHOSIS = 11
+} card_type;
+
+// Card data structure
+typedef struct {
+    int32_t id;
+    char name[64];
+    int level;
+    card_type type;
+    int attack_value;
+    int defense_value;
+    int move_value;
+    int energy_cost;
+    int buy_cost;
+} card_data;
+
+// ========== Initialization Functions ==========
+bool init_card_data();
+
+// ========== Card Data Access Functions ==========
+card_data* get_card_data(int32_t card_id);
+
+// ========== Card Value Functions ==========
+int get_card_attack_value_real(int32_t card_id);
+int get_card_defense_value_real(int32_t card_id);
+int get_card_move_value_real(int32_t card_id);
+int get_card_buy_cost(int32_t card_id);
+
+// ========== Card Property Functions ==========
+card_type get_card_type(int32_t card_id);
+int get_card_level(int32_t card_id);
+bool is_basic_card(int32_t card_id);
+bool is_skill_card(int32_t card_id);
+
+// ========== Utility Functions ==========
+void get_basic_cards_by_type_level(card_type type, int level, int32_t* result, int* count);
+
+#endif // CARD_DATA_H
