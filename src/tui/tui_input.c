@@ -16,9 +16,9 @@ void process_player_input(int ch, game *current_game_state) {
                         mvprintw(LINES - 2, 0, "Action 1 (Attack) or 10 (End Turn)? Press 0 for 10, Enter for 1: ");
                         refresh();
                         
-                        timeout(3000); // 3 second timeout
+                        timeout(TIMEOUT_DURATION_MS); // 3 second timeout
                         int next_ch = getch();
-                        timeout(100); // Reset timeout
+                        timeout(RESET_TIMEOUT_MS); // Reset timeout
                         
                         if (next_ch == '0') {
                             action = 10; // End turn
