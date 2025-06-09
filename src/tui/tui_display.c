@@ -797,9 +797,7 @@ void display_game_state_with_selection(game *current_game_state, selection_state
     // Player hand
     draw_highlighted_box(inner_x + box_width + spacing, row, box_width, 3, selection->selected_box == BOX_PLAYER_HAND);
     mvprintw(row, inner_x + box_width + spacing + 2, "玩家手牌");
-    for (uint32_t i = 0; i < current_game_state->players[0].hand.SIZE && i < 3; ++i) {
-        mvprintw(row+1+i, inner_x + box_width + spacing + 2, "Card ID: %d", current_game_state->players[0].hand.array[i]);
-    }
+    mvprintw(row+1, inner_x + box_width + spacing + 2, "%d cards", current_game_state->players[0].hand.SIZE);
     if (current_game_state->players[0].hand.SIZE == 0) {
         mvprintw(row+1, inner_x + box_width + spacing + 2, "(Empty)");
     }
