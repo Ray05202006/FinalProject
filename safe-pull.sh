@@ -86,6 +86,7 @@ create_backup() {
     
     if git branch "$backup_name" >/dev/null 2>&1; then
         log_success "已建立備份分支: $backup_name"
+        # 只返回分支名稱，不包含顏色代碼
         echo "$backup_name"
     else
         log_error "無法建立備份分支"
@@ -442,8 +443,18 @@ cleanup_and_summary() {
             ;;
         2)
             if [ "$DRY_RUN" = false ]; then
-                git branch -d "$backup_branch" 2>/dev/null || git branch -D "$backup_branch"
-                log_success "備份分支已刪除"
+                # 確保分支名稱是純文本，去除任何可能的顏色代碼
+                local clean_branch_name=$(echo "$backup_branch" | sed 's/\x1b\[[0-9;]*m//g')
+                
+                if git branch -d "$clean_branch_name" 2>/dev/null; then
+                    log_success "備份分支已刪除: $clean_branch_name"
+                elif git branch -D "$clean_branch_name" 2>/dev/null; then
+                    log_success "備份分支已強制刪除: $clean_branch_name"
+                else
+                    log_error "無法刪除備份分支: $clean_branch_name"
+                    echo "您可以手動刪除:"
+                    echo "  git branch -d $clean_branch_name"
+                fi
             else
                 log_info "DRY-RUN: 將刪除備份分支"
             fi
