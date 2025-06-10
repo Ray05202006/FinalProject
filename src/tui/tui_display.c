@@ -1,4 +1,5 @@
 #include "tui.h"
+#include "../util/card_data.h"
 #include <ncurses.h>
 #include <string.h>
 
@@ -98,7 +99,7 @@ void display_game_state(game *current_game_state) {
     
     // Calculate positions relative to the main box
     int inner_x = start_x + 2;
-    int inner_y = start_y + 2;
+    int inner_y = start_y;
     int box_width = (main_width - 10) / 4;   // Width of each small box in the top/bottom rows
     int spacing = 2;                         // Space between boxes
     
@@ -108,30 +109,46 @@ void display_game_state(game *current_game_state) {
     
     // Opponent skill cards
     draw_box(inner_x, row, box_width, 3);
-    mvprintw(row, inner_x + 2, "對手技能牌"); // Ensure the terminal supports UTF-8
+    mvprintw(row, inner_x + 1, "對手技能牌"); // Ensure the terminal supports UTF-8
     
     // Opponent hand
     draw_box(inner_x + box_width + spacing, row, box_width, 3);
     mvprintw(row, inner_x + box_width + spacing + 2, "對手手牌");
+    mvprintw(row+1, inner_x + box_width + spacing + 2, "%d cards", current_game_state->players[1].hand.SIZE);
     
     // Opponent deck
     draw_box(inner_x + (box_width + spacing) * 2, row, box_width, 3);
     mvprintw(row, inner_x + (box_width + spacing) * 2 + 2, "對手Deck");
     mvprintw(row+1, inner_x + (box_width + spacing) * 2 + 2, "%d cards", current_game_state->players[1].deck.SIZE);
     
-    // Opponent graveyard
+    // Opponent graveyard  
     draw_box(inner_x + (box_width + spacing) * 3, row, box_width, 3);
     mvprintw(row, inner_x + (box_width + spacing) * 3 + 2, "對手墓地");
     mvprintw(row+1, inner_x + (box_width + spacing) * 3 + 2, "%d cards", current_game_state->players[1].graveyard.SIZE);
     
     // --- Second row ---
     
-    row = inner_y + 4;
+    row = inner_y + 3;
     int play_area_width = (main_width - 24) / 2;
     
-    // Opponent play area
+    // Opponent status and play area
     draw_box(inner_x, row, play_area_width, 3);
-    mvprintw(row, inner_x + 2, "對手出牌區域");
+    mvprintw(row, inner_x + 2, "對手狀態 & 出牌區域");
+    
+    // Display opponent's current stats prominently
+    player* opponent = &current_game_state->players[1];
+    attron(COLOR_PAIR(1)); // Red for opponent
+    mvprintw(row + 1, inner_x + 2, "HP:%d/%d DEF:%d ATK:%d", 
+             opponent->life, opponent->maxlife, opponent->defense, 
+             current_game_state->now_turn_player_id == 1 ? current_game_state->nowATK : 0);
+    attroff(COLOR_PAIR(1));
+    
+    // Show if opponent has cards in play
+    if (opponent->usecards.SIZE > 0) {
+        mvprintw(row + 2, inner_x + 2, "使用牌數: %d", opponent->usecards.SIZE);
+    } else {
+        mvprintw(row + 2, inner_x + 2, "無已使用卡牌");
+    }
     
     // Opponent metamorphosis cards
     draw_box(inner_x + play_area_width + spacing, row, play_area_width, 3);
@@ -150,12 +167,14 @@ void display_game_state(game *current_game_state) {
     
     // Position grid with horizontal layout
     int grid_width = 50; // Wider to show horizontal grid
-    draw_box(inner_x, row, grid_width, 3);
+    draw_box(inner_x, row, grid_width, 4); // Increase height for attack range info
     mvprintw(row, inner_x + 2, "角色位置 (1-9橫排格子)");
     
     // Display horizontal grid with player positions
     int p0_pos = current_game_state->players[0].locate[0] + 1; // Linear position
     int p1_pos = current_game_state->players[1].locate[0] + 1; // Linear position
+    
+    // Grid display without distance calculation (handled by card selection mode)
     
     // Draw the grid: [1][2][3][4][5][6][7][8][9]
     char grid_display[60] = "";
@@ -184,8 +203,17 @@ void display_game_state(game *current_game_state) {
     // Display cards in play area
     if (current_game_state->players[current_game_state->now_turn_player_id].usecards.SIZE > 0) {
         mvprintw(row + 1, inner_x + 2, "已使用: ");
-        for (int i = 0; i < current_game_state->players[current_game_state->now_turn_player_id].usecards.SIZE && i < 6; i++) {
-            mvprintw(row + 1, inner_x + 8 + i * 6, "ID%d", current_game_state->players[current_game_state->now_turn_player_id].usecards.array[i]);
+        for (int i = 0; i < current_game_state->players[current_game_state->now_turn_player_id].usecards.SIZE && i < 3; i++) {
+            int32_t card_id = current_game_state->players[current_game_state->now_turn_player_id].usecards.array[i];
+            const char* card_name = get_card_name(card_id);
+            int card_level = get_card_level(card_id);
+            
+            // Show abbreviated card name (first 8 chars) with level
+            mvprintw(row + 1, inner_x + 8 + i * 15, "%.8s(LV%d)", card_name, card_level);
+        }
+        if (current_game_state->players[current_game_state->now_turn_player_id].usecards.SIZE > 3) {
+            mvprintw(row + 2, inner_x + 2, "...+%d more", 
+                    current_game_state->players[current_game_state->now_turn_player_id].usecards.SIZE - 3);
         }
     } else {
         mvprintw(row + 1, inner_x + 2, "無已使用卡牌");
@@ -488,7 +516,32 @@ void init_selection_state(selection_state_t *selection) {
 }
 
 // Process navigation input (arrow keys)
-void process_navigation_input(int key, selection_state_t *selection) {
+void process_navigation_input(int key, selection_state_t *selection, game *current_game_state) {
+    // If we're in the player hand box AND in card selection mode, handle card-level navigation
+    if (selection->selected_box == BOX_PLAYER_HAND && current_game_state &&
+        (current_game_state->status == USE_ATK || current_game_state->status == USE_DEF || current_game_state->status == USE_MOV)) {
+        int hand_size = current_game_state->players[0].hand.SIZE;
+        
+        switch (key) {
+            case KEY_LEFT:
+                if (selection->selected_card_index > 0) {
+                    selection->selected_card_index--;
+                }
+                return;
+            case KEY_RIGHT:
+                if (selection->selected_card_index < hand_size - 1) {
+                    selection->selected_card_index++;
+                }
+                return;
+            case KEY_UP:
+            case KEY_DOWN:
+                // Allow moving out of hand with up/down
+                break;
+            default:
+                return;
+        }
+    }
+    
     switch (key) {
         case KEY_UP:
             // Move up in the grid
@@ -679,6 +732,7 @@ void display_game_state_with_selection(game *current_game_state, selection_state
     // Opponent hand
     draw_highlighted_box(inner_x + box_width + spacing, row, box_width, 3, selection->selected_box == BOX_OPPONENT_HAND);
     mvprintw(row, inner_x + box_width + spacing + 2, "對手手牌");
+    mvprintw(row+1, inner_x + box_width + spacing + 2, "%d cards", current_game_state->players[1].hand.SIZE);
     
     // Opponent deck
     draw_highlighted_box(inner_x + (box_width + spacing) * 2, row, box_width, 3, selection->selected_box == BOX_OPPONENT_DECK);
@@ -695,9 +749,24 @@ void display_game_state_with_selection(game *current_game_state, selection_state
     row = inner_y + 4;
     int play_area_width = (main_width - 24) / 2;
     
-    // Opponent play area
+    // Opponent status and play area
     draw_highlighted_box(inner_x, row, play_area_width, 3, selection->selected_box == BOX_OPPONENT_PLAY_AREA);
-    mvprintw(row, inner_x + 2, "對手出牌區域");
+    mvprintw(row, inner_x + 2, "對手狀態 & 出牌區域");
+    
+    // Display opponent's current stats prominently
+    player* opponent = &current_game_state->players[1];
+    attron(COLOR_PAIR(1)); // Red for opponent
+    mvprintw(row + 1, inner_x + 2, "HP:%d/%d DEF:%d ATK:%d", 
+             opponent->life, opponent->maxlife, opponent->defense, 
+             current_game_state->now_turn_player_id == 1 ? current_game_state->nowATK : 0);
+    attroff(COLOR_PAIR(1));
+    
+    // Show if opponent has cards in play
+    if (opponent->usecards.SIZE > 0) {
+        mvprintw(row + 2, inner_x + 2, "使用牌數: %d", opponent->usecards.SIZE);
+    } else {
+        mvprintw(row + 2, inner_x + 2, "無已使用卡牌");
+    }
     
     // Opponent metamorphosis cards
     draw_highlighted_box(inner_x + play_area_width + spacing, row, play_area_width, 3, selection->selected_box == BOX_OPPONENT_METAMORPHOSIS);
@@ -739,17 +808,58 @@ void display_game_state_with_selection(game *current_game_state, selection_state
     
     // Position grid with horizontal layout
     int grid_width = 50; // Wider to show horizontal grid
-    draw_highlighted_box(inner_x, row, grid_width, 3, selection->selected_box == BOX_POSITION_GRID);
+    draw_highlighted_box(inner_x, row, grid_width, 4, selection->selected_box == BOX_POSITION_GRID); // Increase height for attack range info
     mvprintw(row, inner_x + 2, "角色位置 (1-9橫排格子)");
     
     // Display horizontal grid with player positions
     int p0_pos = current_game_state->players[0].locate[0] + 1; // Linear position
     int p1_pos = current_game_state->players[1].locate[0] + 1; // Linear position
     
+    // Calculate distance between players for attack range display
+    int distance = abs(current_game_state->players[0].locate[0] - current_game_state->players[1].locate[0]);
+    bool in_attack_range = distance <= 1;
+    
     // Draw the grid: [1][2][3][4][5][6][7][8][9]
-    char grid_display[60] = "";
+    // Use individual cell rendering to support color highlighting for attack range
+    int current_x = inner_x + 2;
+    
+    // Check if we should show attack range highlighting
+    bool show_attack_range = false;
+    int32_t selected_card_id = 0;
+    int attack_range = 1; // Default attack range
+    
+    // Check if in navigation mode, selecting hand, and in attack state
+    if (selection->navigation_mode && selection->selected_box == BOX_PLAYER_HAND && 
+        current_game_state->status == USE_ATK && current_game_state->players[0].hand.SIZE > 0) {
+        
+        // Get the selected card from hand
+        if (selection->selected_card_index < current_game_state->players[0].hand.SIZE) {
+            selected_card_id = current_game_state->players[0].hand.array[selection->selected_card_index];
+            card_type type = get_card_type(selected_card_id);
+            
+            // Only show range for attack cards
+            if (type == CARD_TYPE_ATTACK || type == CARD_TYPE_GENERAL) {
+                show_attack_range = true;
+                int card_level = get_card_level(selected_card_id);
+                attack_range = card_level; // Range based on card level
+            }
+        }
+    }
+    
     for (int pos = 1; pos <= 9; pos++) {
         char cell[8];
+        bool in_range = false;
+        
+        // Check if this position is in attack range
+        if (show_attack_range && pos != p0_pos) {
+            in_range = (abs(p0_pos - pos) <= attack_range);
+        }
+        
+        // Apply red color highlighting for positions in attack range
+        if (in_range) {
+            attron(COLOR_PAIR(1)); // Red highlighting for attack range
+        }
+        
         if (pos == p0_pos && pos == p1_pos) {
             snprintf(cell, sizeof(cell), "[P0P1]"); // Both players (shouldn't happen)
         } else if (pos == p0_pos) {
@@ -759,9 +869,27 @@ void display_game_state_with_selection(game *current_game_state, selection_state
         } else {
             snprintf(cell, sizeof(cell), "[%d]", pos);
         }
-        strcat(grid_display, cell);
+        
+        // Print the cell at the current position
+        mvprintw(row + 1, current_x, "%s", cell);
+        current_x += strlen(cell);
+        
+        // Turn off color highlighting
+        if (in_range) {
+            attroff(COLOR_PAIR(1));
+        }
     }
-    mvprintw(row + 1, inner_x + 2, "%s", grid_display);
+    
+    // Display attack range information
+    if (in_attack_range) {
+        attron(COLOR_PAIR(1)); // Red for in range
+        mvprintw(row + 2, inner_x + 2, "ATTACK RANGE: YES (Distance: %d)", distance);
+        attroff(COLOR_PAIR(1));
+    } else {
+        attron(COLOR_PAIR(4)); // Blue for out of range
+        mvprintw(row + 2, inner_x + 2, "ATTACK RANGE: NO (Distance: %d, Need: ≤1)", distance);
+        attroff(COLOR_PAIR(4));
+    }
     
     // --- Fourth row ---
     
@@ -773,8 +901,17 @@ void display_game_state_with_selection(game *current_game_state, selection_state
     // Display cards in play area
     if (current_game_state->players[current_game_state->now_turn_player_id].usecards.SIZE > 0) {
         mvprintw(row + 1, inner_x + 2, "已使用: ");
-        for (int i = 0; i < current_game_state->players[current_game_state->now_turn_player_id].usecards.SIZE && i < 6; i++) {
-            mvprintw(row + 1, inner_x + 8 + i * 6, "ID%d", current_game_state->players[current_game_state->now_turn_player_id].usecards.array[i]);
+        for (int i = 0; i < current_game_state->players[current_game_state->now_turn_player_id].usecards.SIZE && i < 3; i++) {
+            int32_t card_id = current_game_state->players[current_game_state->now_turn_player_id].usecards.array[i];
+            const char* card_name = get_card_name(card_id);
+            int card_level = get_card_level(card_id);
+            
+            // Show abbreviated card name (first 8 chars) with level
+            mvprintw(row + 1, inner_x + 8 + i * 15, "%.8s(LV%d)", card_name, card_level);
+        }
+        if (current_game_state->players[current_game_state->now_turn_player_id].usecards.SIZE > 3) {
+            mvprintw(row + 2, inner_x + 2, "...+%d more", 
+                    current_game_state->players[current_game_state->now_turn_player_id].usecards.SIZE - 3);
         }
     } else {
         mvprintw(row + 1, inner_x + 2, "無已使用卡牌");
@@ -966,17 +1103,17 @@ void display_game_state_with_selection(game *current_game_state, selection_state
     // Display card details for the selected box
     display_card_details(current_game_state, selection);
 
-    // Show navigation instructions
-    if (selection->navigation_mode) {
-        attron(COLOR_PAIR(3)); // Yellow text
-        mvprintw(LINES - 3, 0, "Navigation Mode: Use arrow keys to move, Enter to select, Esc to exit");
-        attroff(COLOR_PAIR(3));
-    }
-
     // Display state-specific prompts
     display_state_prompts(current_game_state);
 
-    mvprintw(LINES - 1, 0, "Press 'q' to quit, 'h' for help, 'n' for navigation mode");
+    // Show bottom status line - navigation instructions or general help
+    if (selection->navigation_mode) {
+        attron(COLOR_PAIR(3)); // Yellow text
+        mvprintw(LINES - 1, 0, "Navigation Mode: ↑↓←→ move, Enter select, ESC exit | q=quit h=help");
+        attroff(COLOR_PAIR(3));
+    } else {
+        mvprintw(LINES - 1, 0, "Press 'q' to quit, 'h' for help, 'n' for navigation mode");
+    }
 
     // Refresh the screen to show changes
     refresh();
@@ -985,21 +1122,32 @@ void display_game_state_with_selection(game *current_game_state, selection_state
 // Display card details in the bottom area
 void display_card_details(game *current_game_state, selection_state_t *selection) {
     // Calculate detail area position based on window size
-    int detail_start_y = LINES - 10;  // Start 10 lines from bottom
+    // Prompts now use only LINES-4 (one line), LINES-1 for status, so we need 3 lines at bottom
+    int prompt_area_height = 3;  // One prompt line + status line + padding
+    int detail_end_y = LINES - prompt_area_height;  // End before prompt area
+    
+    // Try to make detail area 6 lines high, but adjust based on available space
+    int desired_detail_height = 6;
+    int detail_start_y = detail_end_y - desired_detail_height;
     
     // Make sure detail area doesn't overlap with main game area
     // Main game area ends around line 16-18, so ensure we start after that
-    if (detail_start_y < 19) {
-        detail_start_y = 19;  // Minimum safe position
+    int min_detail_start = 19;
+    if (detail_start_y < min_detail_start) {
+        detail_start_y = min_detail_start;
     }
-    int detail_start_x = 2;
-    int detail_width = COLS - 4;
-    int detail_height = LINES - detail_start_y - 3;  // Leave 3 lines for prompts at bottom
+    
+    // Recalculate height based on actual positions
+    int detail_height = detail_end_y - detail_start_y;
     
     // Ensure minimum height
     if (detail_height < 3) {
         detail_height = 3;
+        detail_start_y = detail_end_y - detail_height;
     }
+    
+    int detail_start_x = 2;
+    int detail_width = COLS - 4;
     
     // Clear the detail area
     for (int y = detail_start_y; y < detail_start_y + detail_height; y++) {
@@ -1020,26 +1168,90 @@ void display_card_details(game *current_game_state, selection_state_t *selection
     // Display relevant cards based on selected box
     switch (selection->selected_box) {
         case BOX_PLAYER_HAND:
-            attron(COLOR_PAIR(6)); // Cyan text
-            mvprintw(content_y, content_x, "Player Hand (%d cards):", current_game_state->players[0].hand.SIZE);
-            attroff(COLOR_PAIR(6));
             
             if (current_game_state->players[0].hand.SIZE > 0) {
-                // Display cards with better formatting for double-digit indices
-                int cards_per_row = 5; // Reduce to 5 cards per row for better spacing
-                int card_width = 15;   // Increase width per card display for double digits
+                // Display cards with names and stats
+                int cards_per_row = 3; // Reduce to 3 cards per row for card names
+                int card_width = 25;   // Increase width for card names and stats
                 
                 for (uint32_t i = 0; i < current_game_state->players[0].hand.SIZE; i++) {
                     int card_id = current_game_state->players[0].hand.array[i];
-                    int row = i / cards_per_row;
+                    int row = (i / cards_per_row) * 2; // 2 lines per card
                     int col = i % cards_per_row;
                     
                     int display_x = content_x + 2 + (col * card_width);
-                    int display_y = content_y + 1 + row;
+                    int display_y = content_y + row;
                     
-                    if (display_y < detail_start_y + detail_height - 1) { // Make sure we don't overflow
-                        // Format with right-aligned index for consistent spacing
-                        mvprintw(display_y, display_x, "%2d:ID%-3d", i + 1, card_id);
+                    if (display_y + 1 < detail_start_y + detail_height - 1) { // Make sure we don't overflow
+                        // Check if this card is selected
+                        bool is_selected = (i == selection->selected_card_index);
+                        
+                        // Check if this card is valid for current game state
+                        bool is_valid = true;
+                        if (current_game_state->status == USE_ATK || 
+                            current_game_state->status == USE_DEF || 
+                            current_game_state->status == USE_MOV) {
+                            card_type type = get_card_type(card_id);
+                            switch (current_game_state->status) {
+                                case USE_ATK:
+                                    is_valid = (type == CARD_TYPE_ATTACK || type == CARD_TYPE_GENERAL);
+                                    break;
+                                case USE_DEF:
+                                    is_valid = (type == CARD_TYPE_DEFENSE || type == CARD_TYPE_GENERAL);
+                                    break;
+                                case USE_MOV:
+                                    is_valid = (type == CARD_TYPE_MOVE || type == CARD_TYPE_GENERAL);
+                                    break;
+                                default:
+                                    break;
+                            }
+                        }
+                        
+                        // Apply highlighting for selected card
+                        if (is_selected) {
+                            if (is_valid) {
+                                attron(COLOR_PAIR(2)); // Green for valid selected card
+                            } else {
+                                attron(COLOR_PAIR(1)); // Red for invalid selected card
+                            }
+                            attron(A_BOLD);
+                        } else if (!is_valid && (current_game_state->status == USE_ATK || 
+                                               current_game_state->status == USE_DEF || 
+                                               current_game_state->status == USE_MOV)) {
+                            attron(COLOR_PAIR(8)); // Dim for invalid cards
+                        }
+                        
+                        // Show card name
+                        const char* card_name = get_card_name(card_id);
+                        int card_level = get_card_level(card_id);
+                        
+                        if (strlen(card_name) > 20) {
+                            mvprintw(display_y, display_x, "%2d:%.17s...", i + 1, card_name);
+                        } else {
+                            mvprintw(display_y, display_x, "%2d:%s", i + 1, card_name);
+                        }
+                        
+                        // Show level and values on next line
+                        int atk = get_card_attack_value_real(card_id);
+                        int def = get_card_defense_value_real(card_id);
+                        int mov = get_card_move_value_real(card_id);
+                        mvprintw(display_y + 1, display_x, "   LV%d A%d/D%d/M%d", card_level, atk, def, mov);
+                        
+                        // Remove highlighting
+                        if (is_selected) {
+                            attroff(A_BOLD);
+                            if (is_valid) {
+                                attroff(COLOR_PAIR(2));
+                            } else {
+                                attroff(COLOR_PAIR(1));
+                            }
+                        } else if (!is_valid && (current_game_state->status == USE_ATK || 
+                                               current_game_state->status == USE_DEF || 
+                                               current_game_state->status == USE_MOV)) {
+                            attroff(COLOR_PAIR(8));
+                        }
+                        
+                        // Attack range preview is now handled in the main grid rendering function
                     }
                 }
             } else {
@@ -1060,21 +1272,34 @@ void display_card_details(game *current_game_state, selection_state_t *selection
             attroff(COLOR_PAIR(6));
             
             if (current_game_state->players[0].graveyard.SIZE > 0) {
-                // Display cards with better formatting for double-digit indices
-                int cards_per_row = 5; // Reduce to 5 cards per row for better spacing
-                int card_width = 15;   // Increase width per card display for double digits
+                // Display cards with names and stats
+                int cards_per_row = 3; // Reduce to 3 cards per row for card names
+                int card_width = 25;   // Increase width for card names and stats
                 
                 for (uint32_t i = 0; i < current_game_state->players[0].graveyard.SIZE; i++) {
                     int card_id = current_game_state->players[0].graveyard.array[i];
-                    int row = i / cards_per_row;
+                    int row = (i / cards_per_row) * 2; // 2 lines per card
                     int col = i % cards_per_row;
                     
                     int display_x = content_x + 2 + (col * card_width);
                     int display_y = content_y + 1 + row;
                     
-                    if (display_y < detail_start_y + detail_height - 1) { // Make sure we don't overflow
-                        // Format with right-aligned index for consistent spacing
-                        mvprintw(display_y, display_x, "%2d:ID%-3d", i + 1, card_id);
+                    if (display_y + 1 < detail_start_y + detail_height - 1) { // Make sure we don't overflow
+                        // Show card name
+                        const char* card_name = get_card_name(card_id);
+                        int card_level = get_card_level(card_id);
+                        
+                        if (strlen(card_name) > 20) {
+                            mvprintw(display_y, display_x, "%2d:%.17s...", i + 1, card_name);
+                        } else {
+                            mvprintw(display_y, display_x, "%2d:%s", i + 1, card_name);
+                        }
+                        
+                        // Show level and values on next line
+                        int atk = get_card_attack_value_real(card_id);
+                        int def = get_card_defense_value_real(card_id);
+                        int mov = get_card_move_value_real(card_id);
+                        mvprintw(display_y + 1, display_x, "   LV%d A%d/D%d/M%d", card_level, atk, def, mov);
                     }
                 }
             } else {
@@ -1087,6 +1312,16 @@ void display_card_details(game *current_game_state, selection_state_t *selection
             mvprintw(content_y, content_x, "Opponent Hand (%d cards):", current_game_state->players[1].hand.SIZE);
             attroff(COLOR_PAIR(1));
             mvprintw(content_y + 1, content_x + 2, "Opponent cards are hidden");
+            
+            // Show opponent's current stats
+            player* opp = &current_game_state->players[1];
+            mvprintw(content_y + 2, content_x + 2, "Opponent Stats:");
+            attron(COLOR_PAIR(1)); // Red for emphasis
+            mvprintw(content_y + 3, content_x + 4, "Health: %d/%d", opp->life, opp->maxlife);
+            mvprintw(content_y + 4, content_x + 4, "Defense: %d/%d", opp->defense, opp->maxdefense);
+            mvprintw(content_y + 5, content_x + 4, "Current ATK: %d", 
+                     current_game_state->now_turn_player_id == 1 ? current_game_state->nowATK : 0);
+            attroff(COLOR_PAIR(1));
             break;
             
         case BOX_OPPONENT_DECK:
@@ -1102,21 +1337,34 @@ void display_card_details(game *current_game_state, selection_state_t *selection
             attroff(COLOR_PAIR(1));
             
             if (current_game_state->players[1].graveyard.SIZE > 0) {
-                // Display cards with better formatting for double-digit indices
-                int cards_per_row = 5; // Reduce to 5 cards per row for better spacing
-                int card_width = 15;   // Increase width per card display for double digits
+                // Display cards with names and stats
+                int cards_per_row = 3; // Reduce to 3 cards per row for card names
+                int card_width = 25;   // Increase width for card names and stats
                 
                 for (uint32_t i = 0; i < current_game_state->players[1].graveyard.SIZE; i++) {
                     int card_id = current_game_state->players[1].graveyard.array[i];
-                    int row = i / cards_per_row;
+                    int row = (i / cards_per_row) * 2; // 2 lines per card
                     int col = i % cards_per_row;
                     
                     int display_x = content_x + 2 + (col * card_width);
                     int display_y = content_y + 1 + row;
                     
-                    if (display_y < detail_start_y + detail_height - 1) { // Make sure we don't overflow
-                        // Format with right-aligned index for consistent spacing
-                        mvprintw(display_y, display_x, "%2d:ID%-3d", i + 1, card_id);
+                    if (display_y + 1 < detail_start_y + detail_height - 1) { // Make sure we don't overflow
+                        // Show card name
+                        const char* card_name = get_card_name(card_id);
+                        int card_level = get_card_level(card_id);
+                        
+                        if (strlen(card_name) > 20) {
+                            mvprintw(display_y, display_x, "%2d:%.17s...", i + 1, card_name);
+                        } else {
+                            mvprintw(display_y, display_x, "%2d:%s", i + 1, card_name);
+                        }
+                        
+                        // Show level and values on next line
+                        int atk = get_card_attack_value_real(card_id);
+                        int def = get_card_defense_value_real(card_id);
+                        int mov = get_card_move_value_real(card_id);
+                        mvprintw(display_y + 1, display_x, "   LV%d A%d/D%d/M%d", card_level, atk, def, mov);
                     }
                 }
             } else {
@@ -1140,11 +1388,16 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                 attron(COLOR_PAIR(type_colors[type]));
                 mvprintw(content_y + 1, display_x, "%s Cards:", type_names[type]);
                 attroff(COLOR_PAIR(type_colors[type]));
-                
-                for (int level = 0; level < 3; level++) {
-                    mvprintw(content_y + 2 + level, display_x, "LV%d: %d", 
-                            level + 1, current_game_state->basicBuyDeck[type][level].SIZE);
+                if(type == 3) {
+                    mvprintw(content_y + 2, display_x, "TTL: %d", current_game_state->basicBuyDeck[type][0].SIZE);
                 }
+                else{
+                    for (int level = 0; level < 3; level++) {
+                        mvprintw(content_y + 2 + level, display_x, "LV%d: %d", 
+                                level + 1, current_game_state->basicBuyDeck[type][level].SIZE);
+                    }
+                }
+                
             }
             
             // Total card count
@@ -1184,9 +1437,38 @@ void display_card_details(game *current_game_state, selection_state_t *selection
             
         case BOX_OPPONENT_PLAY_AREA:
             attron(COLOR_PAIR(1)); // Red text for opponent
-            mvprintw(content_y, content_x, "Opponent Play Area:");
+            mvprintw(content_y, content_x, "Opponent Status & Play Area:");
             attroff(COLOR_PAIR(1));
-            mvprintw(content_y + 1, content_x + 2, "Opponent's cards currently in play");
+            
+            player* opponent = &current_game_state->players[1];
+            
+            // Health status with color coding
+            mvprintw(content_y + 1, content_x + 2, "Health Status:");
+            if (opponent->life <= opponent->maxlife / 4) {
+                attron(COLOR_PAIR(1)); // Red for critical health
+                mvprintw(content_y + 2, content_x + 4, "CRITICAL: %d/%d HP", opponent->life, opponent->maxlife);
+                attroff(COLOR_PAIR(1));
+            } else if (opponent->life <= opponent->maxlife / 2) {
+                attron(COLOR_PAIR(3)); // Yellow for low health
+                mvprintw(content_y + 2, content_x + 4, "LOW: %d/%d HP", opponent->life, opponent->maxlife);
+                attroff(COLOR_PAIR(3));
+            } else {
+                attron(COLOR_PAIR(2)); // Green for good health
+                mvprintw(content_y + 2, content_x + 4, "HEALTHY: %d/%d HP", opponent->life, opponent->maxlife);
+                attroff(COLOR_PAIR(2));
+            }
+            
+            // Defense and attack info
+            mvprintw(content_y + 3, content_x + 2, "Current Defense: %d/%d", opponent->defense, opponent->maxdefense);
+            mvprintw(content_y + 4, content_x + 2, "Current Attack Power: %d", 
+                     current_game_state->now_turn_player_id == 1 ? current_game_state->nowATK : 0);
+            
+            // Cards in play
+            if (opponent->usecards.SIZE > 0) {
+                mvprintw(content_y + 5, content_x + 2, "Cards in play: %d", opponent->usecards.SIZE);
+            } else {
+                mvprintw(content_y + 5, content_x + 2, "No cards currently in play");
+            }
             break;
             
         case BOX_PLAYER_METAMORPHOSIS:
@@ -1206,10 +1488,29 @@ void display_card_details(game *current_game_state, selection_state_t *selection
             
         case BOX_POSITION_GRID:
             attron(COLOR_PAIR(2)); // Green text
-            mvprintw(content_y, content_x, "Position Grid:");
+            mvprintw(content_y, content_x, "Position Grid & Attack Range:");
             attroff(COLOR_PAIR(2));
-            mvprintw(content_y + 1, content_x + 2, "Character positions on the battlefield");
-            mvprintw(content_y + 2, content_x + 2, "Distance affects attack range and movement");
+            
+            int p0_x = current_game_state->players[0].locate[0];
+            int p1_x = current_game_state->players[1].locate[0];
+            int distance = abs(p0_x - p1_x);
+            bool in_range = distance <= 1;
+            
+            mvprintw(content_y + 1, content_x + 2, "Player 0 position: %d | Player 1 position: %d", p0_x + 1, p1_x + 1);
+            mvprintw(content_y + 2, content_x + 2, "Distance between players: %d positions", distance);
+            
+            if (in_range) {
+                attron(COLOR_PAIR(1)); // Red for in range
+                mvprintw(content_y + 3, content_x + 2, "ATTACK STATUS: IN RANGE - Can attack!");
+                attroff(COLOR_PAIR(1));
+            } else {
+                attron(COLOR_PAIR(4)); // Blue for out of range
+                mvprintw(content_y + 3, content_x + 2, "ATTACK STATUS: OUT OF RANGE - Need distance ≤ 1");
+                attroff(COLOR_PAIR(4));
+            }
+            
+            mvprintw(content_y + 4, content_x + 2, "Attack range: Adjacent positions only (distance = 1)");
+            mvprintw(content_y + 5, content_x + 2, "Use movement cards to get closer for attacks");
             break;
             
         default:
@@ -1224,38 +1525,44 @@ void display_state_prompts(game *current_game_state) {
         return; // Only show prompts during player's turn
     }
     
-    int prompt_y = LINES - 4;
+    int prompt_y = LINES - 3;
     attron(COLOR_PAIR(2)); // Green text for prompts
     
     switch (current_game_state->status) {
         case CHOOSE_MOVE:
-            mvprintw(prompt_y, 0, "Choose action: 0=Focus 1=Attack 2=Defense 3=Move 4=Skill 6=Buy");
-            mvprintw(prompt_y + 1, 0, "For End Turn: Press 1 then 0");
-            mvprintw(prompt_y + 2, 0, "Accumulated this turn: ATK=%d DEF=%d MOV=%d", 
+            mvprintw(prompt_y, 0, "0:Focus 1:ATK 2:DEF 3:MOV 4:SKILL 5:SPECIAL 6:BUY 7:Metamorphosis 8:CharSpecial 9:DropPoison 10:End | ATK=%d DEF=%d MOV=%d", 
                     current_game_state->nowATK, current_game_state->nowDEF, current_game_state->nowMOV);
             break;
             
         case USE_ATK:
-            mvprintw(prompt_y, 0, "Select attack card (1-%d) or 0 to stop:", 
-                    current_game_state->players[0].hand.SIZE);
-            mvprintw(prompt_y + 1, 0, "Current attack power: %d", current_game_state->nowATK);
+            {
+                bool enemy_in_range = is_target_in_range(current_game_state, 1 - current_game_state->now_turn_player_id);
+                if (enemy_in_range) {
+                    attron(COLOR_PAIR(1)); // Red for in range
+                    mvprintw(prompt_y, 0, "Select attack card (1-%d) or 0 to stop | ATK:%d | Enemy IN RANGE", 
+                            current_game_state->players[0].hand.SIZE, current_game_state->nowATK);
+                    attroff(COLOR_PAIR(1));
+                } else {
+                    attron(COLOR_PAIR(4)); // Blue for out of range
+                    mvprintw(prompt_y, 0, "Select attack card (1-%d) or 0 to stop | ATK:%d | Enemy OUT OF RANGE", 
+                            current_game_state->players[0].hand.SIZE, current_game_state->nowATK);
+                    attroff(COLOR_PAIR(4));
+                }
+            }
             break;
             
         case USE_DEF:
-            mvprintw(prompt_y, 0, "Select defense card (1-%d) or 0 to stop:", 
-                    current_game_state->players[0].hand.SIZE);
-            mvprintw(prompt_y + 1, 0, "Current defense: %d", current_game_state->nowDEF);
+            mvprintw(prompt_y, 0, "Select defense card (1-%d) or 0 to stop | Current DEF: %d", 
+                    current_game_state->players[0].hand.SIZE, current_game_state->nowDEF);
             break;
             
         case USE_MOV:
-            mvprintw(prompt_y, 0, "Select move card (1-%d) or 0 to stop:", 
-                    current_game_state->players[0].hand.SIZE);
-            mvprintw(prompt_y + 1, 0, "Current movement: %d", current_game_state->nowMOV);
+            mvprintw(prompt_y, 0, "Select move card (1-%d) or 0 to stop | Current MOV: %d", 
+                    current_game_state->players[0].hand.SIZE, current_game_state->nowMOV);
             break;
             
         case BUY_CARD_TYPE:
             mvprintw(prompt_y, 0, "Buy card: 1-3=ATK LV1-3  4-6=DEF LV1-3  7-9=MOV LV1-3  10=General  0=Cancel");
-            mvprintw(prompt_y + 1, 0, "Card costs energy/coins (not implemented yet)");
             break;
             
         case USE_SKILL:
@@ -1264,15 +1571,13 @@ void display_state_prompts(game *current_game_state) {
             break;
             
         case CHOOSE_MOVING_DIR:
-            mvprintw(prompt_y, 0, "Choose movement direction: 0=Left 1=Right");
-            mvprintw(prompt_y + 1, 0, "Movement points: %d", current_game_state->nowMOV);
+            mvprintw(prompt_y, 0, "Choose movement direction: 0=Left 1=Right | Movement points: %d", current_game_state->nowMOV);
             break;
             
         case REMOVE_HG:
-            mvprintw(prompt_y, 0, "Focus (Remove card): 1-%d=Hand  -%d to -1=Graveyard  0=Cancel", 
+            mvprintw(prompt_y, 0, "Focus: 1-%d=Hand -%d to -1=Graveyard 0=Cancel | Hand:%d Grave:%d", 
                     current_game_state->players[0].hand.SIZE,
-                    current_game_state->players[0].graveyard.SIZE);
-            mvprintw(prompt_y + 1, 0, "Hand: %d cards  Graveyard: %d cards",
+                    current_game_state->players[0].graveyard.SIZE,
                     current_game_state->players[0].hand.SIZE,
                     current_game_state->players[0].graveyard.SIZE);
             break;
@@ -1355,4 +1660,230 @@ const char* get_state_name(enum state status) {
         case USE_METAMORPHOSIS: return "USE_METAMORPHOSIS";
         default: return "UNKNOWN_STATUS";
     }
+}
+
+// Display game state with card selection highlighting
+void display_game_state_with_card_selection(game *current_game_state, card_selection_state_t *card_selection) {
+    // Use the regular display as the base
+    display_game_state(current_game_state);
+    
+    // Add card selection overlay if in card selection mode
+    if (card_selection && card_selection->card_selection_mode) {
+        // Display attack range preview first if in attack mode
+        if (card_selection->card_state == USE_ATK && card_selection->preview_mode) {
+            display_attack_range_preview(current_game_state, card_selection);
+        }
+        
+        // Show simplified card selection info in the bottom area
+        display_simple_card_selection(current_game_state, card_selection);
+        
+        // Show card selection instructions (use bottom line to avoid overlap)
+        attron(COLOR_PAIR(3)); // Yellow text
+        mvprintw(LINES - 1, 0, "卡牌選擇: ←→ 瀏覽, Enter/Space 選擇, 0 停止, ESC 退出 | q=quit h=help");
+        attroff(COLOR_PAIR(3));
+    }
+    
+    refresh();
+}
+
+// Display card selection details in the bottom area
+void display_card_selection_details(game *current_game_state, card_selection_state_t *card_selection) {
+    if (!current_game_state || !card_selection || !card_selection->card_selection_mode) {
+        return;
+    }
+    
+    // Calculate detail area position based on window size
+    // Prompts now use only LINES-4 (one line), LINES-1 for status, so we need 3 lines at bottom
+    int prompt_area_height = 3;  // One prompt line + status line + padding
+    int detail_end_y = LINES - prompt_area_height;  // End before prompt area
+    
+    // Try to make detail area 8 lines high, but adjust based on available space
+    int desired_detail_height = 8;
+    int detail_start_y = detail_end_y - desired_detail_height;
+    
+    // Make sure detail area doesn't overlap with main game area
+    int min_detail_start = 19;
+    if (detail_start_y < min_detail_start) {
+        detail_start_y = min_detail_start;
+    }
+    
+    // Recalculate height based on actual positions
+    int detail_height = detail_end_y - detail_start_y;
+    
+    // Ensure minimum height
+    if (detail_height < 3) {
+        detail_height = 3;
+        detail_start_y = detail_end_y - detail_height;
+    }
+    
+    int detail_start_x = 2;
+    int detail_width = COLS - 4;
+    
+    // Clear the detail area
+    for (int y = detail_start_y; y < detail_start_y + detail_height; y++) {
+        for (int x = detail_start_x; x < detail_start_x + detail_width; x++) {
+            mvaddch(y, x, ' ');
+        }
+    }
+    
+    // Draw border for detail area
+    attron(COLOR_PAIR(4)); // Blue border
+    draw_box(detail_start_x, detail_start_y, detail_width, detail_height);
+    
+    const char* mode_name = (card_selection->card_state == USE_ATK) ? "攻擊卡" :
+                           (card_selection->card_state == USE_DEF) ? "防禦卡" : "移動卡";
+    mvprintw(detail_start_y, detail_start_x + 2, "選擇%s", mode_name);
+    attroff(COLOR_PAIR(4));
+    
+    int content_y = detail_start_y + 1;
+    int content_x = detail_start_x + 2;
+    
+    // Display hand cards with highlighting
+    player* current_player = &current_game_state->players[0];
+    if (current_player->hand.SIZE > 0) {
+        mvprintw(content_y, content_x, "手牌:");
+        
+        int cards_per_row = 4; // 4 cards per row for better visibility
+        int card_width = (detail_width - 4) / cards_per_row;
+        
+        for (uint32_t i = 0; i < current_player->hand.SIZE; i++) {
+            int32_t card_id = current_player->hand.array[i];
+            int row = (i / cards_per_row) * 2; // 2 lines per card
+            int col = i % cards_per_row;
+            
+            int display_x = content_x + (col * card_width);
+            int display_y = content_y + 1 + row;
+            
+            if (display_y + 1 < detail_start_y + detail_height - 1) {
+                const char* card_name = get_card_name(card_id);
+                int card_level = get_card_level(card_id);
+                
+                // Highlight selected card
+                if (i == card_selection->selected_hand_index) {
+                    attron(COLOR_PAIR(3)); // Yellow highlighting
+                    attron(A_BOLD);
+                    
+                    // Check if this card is valid for the current action
+                    bool is_valid = false;
+                    card_type type = get_card_type(card_id);
+                    switch (card_selection->card_state) {
+                        case USE_ATK:
+                            is_valid = (type == CARD_TYPE_ATTACK || type == CARD_TYPE_GENERAL);
+                            break;
+                        case USE_DEF:
+                            is_valid = (type == CARD_TYPE_DEFENSE || type == CARD_TYPE_GENERAL);
+                            break;
+                        case USE_MOV:
+                            is_valid = (type == CARD_TYPE_MOVE || type == CARD_TYPE_GENERAL);
+                            break;
+                        default:
+                            is_valid = false;
+                    }
+                    
+                    if (!is_valid) {
+                        attron(COLOR_PAIR(1)); // Red for invalid cards
+                    }
+                }
+                
+                // Show card name and basic info
+                if (strlen(card_name) > 15) {
+                    mvprintw(display_y, display_x, "%-2d:%.12s...", i + 1, card_name);
+                } else {
+                    mvprintw(display_y, display_x, "%-2d:%s", i + 1, card_name);
+                }
+                
+                // Show level and values on next line
+                int atk = get_card_attack_value_real(card_id);
+                int def = get_card_defense_value_real(card_id);
+                int mov = get_card_move_value_real(card_id);
+                mvprintw(display_y + 1, display_x, "   LV%d A%d/D%d/M%d", card_level, atk, def, mov);
+                
+                if (i == card_selection->selected_hand_index) {
+                    attroff(A_BOLD);
+                    attroff(COLOR_PAIR(3));
+                    attroff(COLOR_PAIR(1));
+                }
+            }
+        }
+    } else {
+        mvprintw(content_y + 1, content_x, "手牌為空");
+    }
+}
+
+// Display attack range preview
+// NOTE: Grid rendering is now handled in the main display function to avoid duplication
+void display_attack_range_preview(game *current_game_state, card_selection_state_t *card_selection) {
+    // This function is now a no-op since attack range highlighting is integrated
+    // into the main grid rendering function to prevent duplicate rendering
+    return;
+}
+
+// Display simplified card selection info that doesn't interfere with layout
+void display_simple_card_selection(game *current_game_state, card_selection_state_t *card_selection) {
+    if (!current_game_state || !card_selection || !card_selection->card_selection_mode) {
+        return;
+    }
+    
+    player* current_player = &current_game_state->players[0];
+    if (current_player->hand.SIZE == 0) {
+        mvprintw(LINES - 2, 0, "手牌為空");
+        return;
+    }
+    
+    // Display selected card info in a single line at the bottom
+    int selected_idx = card_selection->selected_hand_index;
+    if (selected_idx < current_player->hand.SIZE) {
+        int32_t card_id = current_player->hand.array[selected_idx];
+        const char* card_name = get_card_name(card_id);
+        int card_level = get_card_level(card_id);
+        int atk = get_card_attack_value_real(card_id);
+        int def = get_card_defense_value_real(card_id);
+        int mov = get_card_move_value_real(card_id);
+        
+        // Check if this card is valid for the current action
+        bool is_valid = false;
+        card_type type = get_card_type(card_id);
+        switch (card_selection->card_state) {
+            case USE_ATK:
+                is_valid = (type == CARD_TYPE_ATTACK || type == CARD_TYPE_GENERAL);
+                break;
+            case USE_DEF:
+                is_valid = (type == CARD_TYPE_DEFENSE || type == CARD_TYPE_GENERAL);
+                break;
+            case USE_MOV:
+                is_valid = (type == CARD_TYPE_MOVE || type == CARD_TYPE_GENERAL);
+                break;
+            default:
+                is_valid = false;
+        }
+        
+        // Show card info with color coding
+        if (is_valid) {
+            attron(COLOR_PAIR(2)); // Green for valid cards
+        } else {
+            attron(COLOR_PAIR(1)); // Red for invalid cards
+        }
+        
+        const char* mode_name = (card_selection->card_state == USE_ATK) ? "攻擊" :
+                               (card_selection->card_state == USE_DEF) ? "防禦" : "移動";
+        
+        mvprintw(LINES - 2, 0, "選擇%s卡 [%d/%d]: %s LV%d (A%d/D%d/M%d) %s", 
+                mode_name, selected_idx + 1, current_player->hand.SIZE, 
+                card_name, card_level, atk, def, mov,
+                is_valid ? "✓" : "✗");
+        
+        if (is_valid) {
+            attroff(COLOR_PAIR(2));
+        } else {
+            attroff(COLOR_PAIR(1));
+        }
+    }
+}
+
+// Display attack range for a specific selected card
+// NOTE: Grid rendering is now handled in the main display function to avoid duplication
+void display_attack_range_for_selected_card(game *current_game_state, int32_t card_id) {
+    // This function is now a no-op since attack range highlighting is integrated
+    // into the main grid rendering function to prevent duplicate rendering
+    return;
 }

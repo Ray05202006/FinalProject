@@ -2,6 +2,7 @@
 #include "tui_validation.h"
 #include "../Interface/interface.h"
 #include "../core/game_engine.h"
+#include "../util/card_data.h"
 
 // Helper function to get multi-digit input
 int get_multi_digit_input(const char* prompt, int max_value) {
@@ -360,5 +361,135 @@ void process_player_input(int ch, game *current_game_state) {
         mvprintw(LINES - 2, 0, "Waiting for AI to make a move...");
         refresh();
         // The system will automatically handle AI moves
+    }
+}
+
+// Initialize card selection state
+void init_card_selection_state(card_selection_state_t *card_selection) {
+    card_selection->card_selection_mode = false;
+    card_selection->selected_hand_index = 0;
+    card_selection->card_state = CHOOSE_MOVE;
+    card_selection->preview_mode = false;
+}
+
+// Process card selection input
+void process_card_selection_input(int key, game *current_game_state, card_selection_state_t *card_selection) {
+    if (!current_game_state || !card_selection) return;
+    
+    int hand_size = current_game_state->players[0].hand.SIZE;
+    if (hand_size == 0) {
+        // No cards to select, exit card selection mode
+        card_selection->card_selection_mode = false;
+        return;
+    }
+    
+    switch (key) {
+        case KEY_LEFT:
+            // Move to previous card
+            if (card_selection->selected_hand_index > 0) {
+                card_selection->selected_hand_index--;
+            } else {
+                // Wrap around to last card
+                card_selection->selected_hand_index = hand_size - 1;
+            }
+            break;
+            
+        case KEY_RIGHT:
+            // Move to next card
+            if (card_selection->selected_hand_index < hand_size - 1) {
+                card_selection->selected_hand_index++;
+            } else {
+                // Wrap around to first card
+                card_selection->selected_hand_index = 0;
+            }
+            break;
+            
+        case KEY_UP:
+        case KEY_DOWN:
+            // Cycle through card selection (same as left/right for now)
+            if (key == KEY_UP) {
+                if (card_selection->selected_hand_index > 0) {
+                    card_selection->selected_hand_index--;
+                } else {
+                    card_selection->selected_hand_index = hand_size - 1;
+                }
+            } else {
+                if (card_selection->selected_hand_index < hand_size - 1) {
+                    card_selection->selected_hand_index++;
+                } else {
+                    card_selection->selected_hand_index = 0;
+                }
+            }
+            break;
+            
+        case '\n':
+        case '\r':
+        case ' ':
+            // Select the card
+            {
+                int card_idx = card_selection->selected_hand_index + 1; // Convert to 1-based index
+                
+                // Validate the card selection
+                validation_result result = validate_card_index_input(card_idx, current_game_state, card_selection->card_state);
+                if (result.is_valid) {
+                    send_data(&card_idx, sizeof(card_idx));
+                    mvprintw(LINES - 1, 0, "                                                              ");
+                    
+                    // Stay in card selection mode to allow multiple card plays
+                    // User can press ESC to exit or press 0 to stop
+                } else {
+                    mvprintw(LINES - 1, 0, "ERROR: %s", result.error_message);
+                    refresh();
+                }
+            }
+            break;
+            
+        case '0':
+            // Stop using cards (equivalent to pressing 0 in old system)
+            {
+                int stop_action = 0;
+                validation_result result = validate_card_index_input(stop_action, current_game_state, card_selection->card_state);
+                if (result.is_valid) {
+                    send_data(&stop_action, sizeof(stop_action));
+                    mvprintw(LINES - 1, 0, "                                                              ");
+                    card_selection->card_selection_mode = false;
+                } else {
+                    mvprintw(LINES - 1, 0, "ERROR: %s", result.error_message);
+                    refresh();
+                }
+            }
+            break;
+            
+        case 27: // ESC key
+            // Exit card selection mode
+            card_selection->card_selection_mode = false;
+            break;
+            
+        default:
+            // Ignore other keys
+            break;
+    }
+}
+
+// Process card selection when in navigation mode
+void process_card_selection_from_navigation(game *current_game_state, selection_state_t *selection) {
+    if (!current_game_state || !selection) return;
+    
+    if (selection->selected_box != BOX_PLAYER_HAND) return;
+    
+    player* current_player = &current_game_state->players[0];
+    if (current_player->hand.SIZE == 0) return;
+    
+    // Get the selected card index (convert from navigation card index to 1-based game index)
+    int card_idx = selection->selected_card_index + 1;
+    
+    // Validate the card selection
+    validation_result result = validate_card_index_input(card_idx, current_game_state, current_game_state->status);
+    if (result.is_valid) {
+        send_data(&card_idx, sizeof(card_idx));
+        mvprintw(LINES - 1, 0, "                                                              ");
+    } else {
+        mvprintw(LINES - 1, 0, "ERROR: %s", result.error_message);
+        refresh();
     }
 }

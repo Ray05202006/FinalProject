@@ -34,6 +34,14 @@ typedef struct {
     bool navigation_mode;
 } selection_state_t;
 
+// Card selection state for keyboard-based card playing
+typedef struct {
+    bool card_selection_mode;
+    int selected_hand_index;
+    enum state card_state; // USE_ATK, USE_DEF, USE_MOV
+    bool preview_mode; // For showing attack range preview
+} card_selection_state_t;
+
 // --- Core TUI functions ---
 // Initialize the TUI system
 void init_tui();
@@ -66,9 +74,27 @@ const char* get_state_name(enum state status);
 // Process player input based on game state
 void process_player_input(int key, game *current_game_state);
 // Process navigation input (arrow keys)
-void process_navigation_input(int key, selection_state_t *selection);
+void process_navigation_input(int key, selection_state_t *selection, game *current_game_state);
 // Initialize selection state
 void init_selection_state(selection_state_t *selection);
+// Process card selection when in navigation mode
+void process_card_selection_from_navigation(game *current_game_state, selection_state_t *selection);
+
+// --- Card selection functions ---
+// Initialize card selection state
+void init_card_selection_state(card_selection_state_t *card_selection);
+// Process card selection input
+void process_card_selection_input(int key, game *current_game_state, card_selection_state_t *card_selection);
+// Display game state with card selection highlighting
+void display_game_state_with_card_selection(game *current_game_state, card_selection_state_t *card_selection);
+// Calculate and display attack range preview for selected card
+void display_attack_range_preview(game *current_game_state, card_selection_state_t *card_selection);
+// Display card selection details in the bottom area
+void display_card_selection_details(game *current_game_state, card_selection_state_t *card_selection);
+// Display simplified card selection info
+void display_simple_card_selection(game *current_game_state, card_selection_state_t *card_selection);
+// Display attack range for a specific selected card
+void display_attack_range_for_selected_card(game *current_game_state, int32_t card_id);
 
 // --- Game setup functions ---
 // Choose game mode
