@@ -95,16 +95,47 @@ void setup_game(uint8_t player0_character, uint8_t player1_character) {
     initialize_character(&current_game_state.players[0], player0_character);
     initialize_character(&current_game_state.players[1], player1_character);
     
+    // Initialize game-wide vectors
+    current_game_state.tentacle_TOKEN_locate = initVector();
+    current_game_state.relicDeck = initVector();
+    current_game_state.relicGraveyard = initVector();
+    current_game_state.nowShowingCards = initVector();
+
+    // Initialize card data system FIRST
+    if (!init_card_data()) {
+        log_engine("Failed to initialize card data!");
+        return;
+    }
+    
+    // Initialize basicBuyDeck after card data is loaded
+    setup_basicBuyDeck();
+
     // Setup starting decks for both players
     setup_character_deck(&current_game_state.players[0]);
     setup_character_deck(&current_game_state.players[1]);
     
+    // Log the basic buy deck sizes after character deck setup
+    log_engine("After character deck setup:");
+    log_engine("  Attack: LV1=%d, LV2=%d, LV3=%d", 
+               current_game_state.basicBuyDeck[0][0].SIZE, 
+               current_game_state.basicBuyDeck[0][1].SIZE, 
+               current_game_state.basicBuyDeck[0][2].SIZE);
+    log_engine("  Defense: LV1=%d, LV2=%d, LV3=%d", 
+               current_game_state.basicBuyDeck[1][0].SIZE, 
+               current_game_state.basicBuyDeck[1][1].SIZE, 
+               current_game_state.basicBuyDeck[1][2].SIZE);
+    log_engine("  Move: LV1=%d, LV2=%d, LV3=%d", 
+               current_game_state.basicBuyDeck[2][0].SIZE, 
+               current_game_state.basicBuyDeck[2][1].SIZE, 
+               current_game_state.basicBuyDeck[2][2].SIZE);
+    log_engine("  General: LV1=%d", current_game_state.basicBuyDeck[3][0].SIZE);
+    
     // Initialize character positions on the grid (1v1 mode: 1-9 positions)
     // Linear grid layout: 1 2 3 4 5 6 7 8 9
-    // Players start at positions 4 and 5 (adjacent for testing combat)
+    // Players start at positions 4 and 6
     current_game_state.players[0].locate[0] = 3; // Player 0 starts at position 4
     current_game_state.players[0].locate[1] = 0; // Y coordinate  
-    current_game_state.players[1].locate[0] = 4; // Player 1 starts at position 5 (adjacent)
+    current_game_state.players[1].locate[0] = 5; // Player 1 starts at position 6
     current_game_state.players[1].locate[1] = 0; // Y coordinate
     
     log_engine("Initial positions: Player 0 at (%d,%d) position %d, Player 1 at (%d,%d) position %d",
@@ -112,21 +143,6 @@ void setup_game(uint8_t player0_character, uint8_t player1_character) {
                coordinates_to_position(current_game_state.players[0].locate[0], current_game_state.players[0].locate[1]),
                current_game_state.players[1].locate[0], current_game_state.players[1].locate[1],
                coordinates_to_position(current_game_state.players[1].locate[0], current_game_state.players[1].locate[1]));
-    
-    // Initialize game-wide vectors
-    current_game_state.tentacle_TOKEN_locate = initVector();
-    current_game_state.relicDeck = initVector();
-    current_game_state.relicGraveyard = initVector();
-    current_game_state.nowShowingCards = initVector();
-
-    // Initialize card data system
-    if (!init_card_data()) {
-        log_engine("Failed to initialize card data!");
-        return;
-    }
-    
-    // Initialize basicBuyDeck
-    setup_basicBuyDeck();
     
     // Initialize state machine
     init_state_machine();
@@ -208,10 +224,10 @@ void setup_basicBuyDeck() {
     int32_t found_cards[3];
     int count;
     
-    // Level 1-3 Attack cards - reduce to 6 copies to prevent vector overflow
+    // Level 1-3 Attack cards - 18 copies each level
     get_basic_cards_by_type_level(CARD_TYPE_ATTACK, 1, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 18; i++) {
             if (current_game_state.basicBuyDeck[0][0].SIZE < 256) {
                 pushbackVector(&current_game_state.basicBuyDeck[0][0], found_cards[j]); // LV1 attack
             }
@@ -220,7 +236,7 @@ void setup_basicBuyDeck() {
     
     get_basic_cards_by_type_level(CARD_TYPE_ATTACK, 2, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 18; i++) {
             if (current_game_state.basicBuyDeck[0][1].SIZE < 256) {
                 pushbackVector(&current_game_state.basicBuyDeck[0][1], found_cards[j]); // LV2 attack
             }
@@ -229,17 +245,17 @@ void setup_basicBuyDeck() {
     
     get_basic_cards_by_type_level(CARD_TYPE_ATTACK, 3, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 18; i++) {
             if (current_game_state.basicBuyDeck[0][2].SIZE < 256) {
                 pushbackVector(&current_game_state.basicBuyDeck[0][2], found_cards[j]); // LV3 attack
             }
         }
     }
     
-    // Defense cards
+    // Defense cards - 18 copies each level
     get_basic_cards_by_type_level(CARD_TYPE_DEFENSE, 1, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 18; i++) {
             if (current_game_state.basicBuyDeck[1][0].SIZE < 256) {
                 pushbackVector(&current_game_state.basicBuyDeck[1][0], found_cards[j]); // LV1 defense
             }
@@ -248,7 +264,7 @@ void setup_basicBuyDeck() {
     
     get_basic_cards_by_type_level(CARD_TYPE_DEFENSE, 2, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 18; i++) {
             if (current_game_state.basicBuyDeck[1][1].SIZE < 256) {
                 pushbackVector(&current_game_state.basicBuyDeck[1][1], found_cards[j]); // LV2 defense
             }
@@ -257,17 +273,17 @@ void setup_basicBuyDeck() {
     
     get_basic_cards_by_type_level(CARD_TYPE_DEFENSE, 3, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 18; i++) {
             if (current_game_state.basicBuyDeck[1][2].SIZE < 256) {
                 pushbackVector(&current_game_state.basicBuyDeck[1][2], found_cards[j]); // LV3 defense
             }
         }
     }
     
-    // Move cards
+    // Move cards - 18 copies each level
     get_basic_cards_by_type_level(CARD_TYPE_MOVE, 1, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 18; i++) {
             if (current_game_state.basicBuyDeck[2][0].SIZE < 256) {
                 pushbackVector(&current_game_state.basicBuyDeck[2][0], found_cards[j]); // LV1 move
             }
@@ -276,7 +292,7 @@ void setup_basicBuyDeck() {
     
     get_basic_cards_by_type_level(CARD_TYPE_MOVE, 2, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 18; i++) {
             if (current_game_state.basicBuyDeck[2][1].SIZE < 256) {
                 pushbackVector(&current_game_state.basicBuyDeck[2][1], found_cards[j]); // LV2 move
             }
@@ -285,24 +301,41 @@ void setup_basicBuyDeck() {
     
     get_basic_cards_by_type_level(CARD_TYPE_MOVE, 3, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 18; i++) {
             if (current_game_state.basicBuyDeck[2][2].SIZE < 256) {
                 pushbackVector(&current_game_state.basicBuyDeck[2][2], found_cards[j]); // LV3 move
             }
         }
     }
     
-    // General cards (only level 1)
+    // General cards (only level 1) - 18 copies
     get_basic_cards_by_type_level(CARD_TYPE_GENERAL, 1, found_cards, &count);
     for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 18; i++) {
             if (current_game_state.basicBuyDeck[3][0].SIZE < 256) {
                 pushbackVector(&current_game_state.basicBuyDeck[3][0], found_cards[j]); // General
             }
         }
     }
     
-    log_engine("Basic buy deck initialized");
+    // Log the final sizes of all basic buy decks
+    log_engine("Basic buy deck initialized:");
+    log_engine("  Attack: LV1=%d, LV2=%d, LV3=%d", 
+               current_game_state.basicBuyDeck[0][0].SIZE, 
+               current_game_state.basicBuyDeck[0][1].SIZE, 
+               current_game_state.basicBuyDeck[0][2].SIZE);
+    log_engine("  Defense: LV1=%d, LV2=%d, LV3=%d", 
+               current_game_state.basicBuyDeck[1][0].SIZE, 
+               current_game_state.basicBuyDeck[1][1].SIZE, 
+               current_game_state.basicBuyDeck[1][2].SIZE);
+    log_engine("  Move: LV1=%d, LV2=%d, LV3=%d", 
+               current_game_state.basicBuyDeck[2][0].SIZE, 
+               current_game_state.basicBuyDeck[2][1].SIZE, 
+               current_game_state.basicBuyDeck[2][2].SIZE);
+    log_engine("  General: LV1=%d, LV2=%d, LV3=%d", 
+               current_game_state.basicBuyDeck[3][0].SIZE, 
+               current_game_state.basicBuyDeck[3][1].SIZE, 
+               current_game_state.basicBuyDeck[3][2].SIZE);
 }
 
 // Helper function to simulate engine providing state to client
@@ -870,7 +903,7 @@ void process_buy_card_type_action(game* g, void* input_data) {
             
             log_engine("Bought card ID %d (input %d), added to graveyard", bought_card, *card_type);
         } else {
-            log_engine("No cards available for type %d", *card_type);
+            log_engine("No cards available for type %d (basicBuyDeck[%d][%d] is empty)", *card_type, type_index, level_index);
         }
     }
     // Handle skill card purchase (-3 to -1)

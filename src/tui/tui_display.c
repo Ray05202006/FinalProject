@@ -206,9 +206,7 @@ void display_game_state(game *current_game_state) {
     // Player hand
     draw_box(inner_x + box_width + spacing, row, box_width, 3);
     mvprintw(row, inner_x + box_width + spacing + 2, "玩家手牌");
-    for (uint32_t i = 0; i < current_game_state->players[0].hand.SIZE && i < 3; ++i) {
-        mvprintw(row+1+i, inner_x + box_width + spacing + 2, "Card ID: %d", current_game_state->players[0].hand.array[i]);
-    }
+    mvprintw(row+1, inner_x + box_width + spacing + 2, "%d cards", current_game_state->players[0].hand.SIZE);
     if (current_game_state->players[0].hand.SIZE == 0) {
         mvprintw(row+1, inner_x + box_width + spacing + 2, "(Empty)");
     }
@@ -1027,9 +1025,9 @@ void display_card_details(game *current_game_state, selection_state_t *selection
             attroff(COLOR_PAIR(6));
             
             if (current_game_state->players[0].hand.SIZE > 0) {
-                // Display cards horizontally first, then vertically
-                int cards_per_row = 6; // 6 cards per row
-                int card_width = 12;   // Width per card display
+                // Display cards with better formatting for double-digit indices
+                int cards_per_row = 5; // Reduce to 5 cards per row for better spacing
+                int card_width = 15;   // Increase width per card display for double digits
                 
                 for (uint32_t i = 0; i < current_game_state->players[0].hand.SIZE; i++) {
                     int card_id = current_game_state->players[0].hand.array[i];
@@ -1040,7 +1038,8 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     int display_y = content_y + 1 + row;
                     
                     if (display_y < detail_start_y + detail_height - 1) { // Make sure we don't overflow
-                        mvprintw(display_y, display_x, "%d:ID%d", i + 1, card_id);
+                        // Format with right-aligned index for consistent spacing
+                        mvprintw(display_y, display_x, "%2d:ID%-3d", i + 1, card_id);
                     }
                 }
             } else {
@@ -1061,9 +1060,9 @@ void display_card_details(game *current_game_state, selection_state_t *selection
             attroff(COLOR_PAIR(6));
             
             if (current_game_state->players[0].graveyard.SIZE > 0) {
-                // Display cards horizontally first, then vertically
-                int cards_per_row = 6; // 6 cards per row
-                int card_width = 12;   // Width per card display
+                // Display cards with better formatting for double-digit indices
+                int cards_per_row = 5; // Reduce to 5 cards per row for better spacing
+                int card_width = 15;   // Increase width per card display for double digits
                 
                 for (uint32_t i = 0; i < current_game_state->players[0].graveyard.SIZE; i++) {
                     int card_id = current_game_state->players[0].graveyard.array[i];
@@ -1074,7 +1073,8 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     int display_y = content_y + 1 + row;
                     
                     if (display_y < detail_start_y + detail_height - 1) { // Make sure we don't overflow
-                        mvprintw(display_y, display_x, "%d:ID%d", i + 1, card_id);
+                        // Format with right-aligned index for consistent spacing
+                        mvprintw(display_y, display_x, "%2d:ID%-3d", i + 1, card_id);
                     }
                 }
             } else {
@@ -1102,9 +1102,9 @@ void display_card_details(game *current_game_state, selection_state_t *selection
             attroff(COLOR_PAIR(1));
             
             if (current_game_state->players[1].graveyard.SIZE > 0) {
-                // Display cards horizontally first, then vertically
-                int cards_per_row = 6; // 6 cards per row
-                int card_width = 12;   // Width per card display
+                // Display cards with better formatting for double-digit indices
+                int cards_per_row = 5; // Reduce to 5 cards per row for better spacing
+                int card_width = 15;   // Increase width per card display for double digits
                 
                 for (uint32_t i = 0; i < current_game_state->players[1].graveyard.SIZE; i++) {
                     int card_id = current_game_state->players[1].graveyard.array[i];
@@ -1115,7 +1115,8 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     int display_y = content_y + 1 + row;
                     
                     if (display_y < detail_start_y + detail_height - 1) { // Make sure we don't overflow
-                        mvprintw(display_y, display_x, "%d:ID%d", i + 1, card_id);
+                        // Format with right-aligned index for consistent spacing
+                        mvprintw(display_y, display_x, "%2d:ID%-3d", i + 1, card_id);
                     }
                 }
             } else {

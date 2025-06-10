@@ -1,5 +1,14 @@
 [INIT] Engine logging initialized
-[2025-06-09 17:10:13] Initial positions: Player 0 at (3,0) position 4, Player 1 at (4,0) position 5
-[2025-06-09 17:10:13] Basic buy deck initialized
-[2025-06-09 17:10:13] State machine initialized
-[2025-06-09 17:10:13] Game initialized: Player 0 (0) vs Player 1 (8)
+[2025-06-09 22:51:28] Basic buy deck initialized:
+[2025-06-09 22:51:28]   Attack: LV1=18, LV2=18, LV3=18
+[2025-06-09 22:51:28]   Defense: LV1=18, LV2=18, LV3=18
+[2025-06-09 22:51:28]   Move: LV1=18, LV2=18, LV3=18
+[2025-06-09 22:51:28]   General: LV1=18, LV2=0, LV3=0
+[2025-06-09 22:51:28] After character deck setup:
+[2025-06-09 22:51:28]   Attack: LV1=12, LV2=18, LV3=18
+[2025-06-09 22:51:28]   Defense: LV1=12, LV2=18, LV3=18
+[2025-06-09 22:51:28]   Move: LV1=12, LV2=18, LV3=18
+[2025-06-09 22:51:28]   General: LV1=18
+[2025-06-09 22:51:28] Initial positions: Player 0 at (3,0) position 4, Player 1 at (5,0) position 6
+[2025-06-09 22:51:28] State machine initialized
+[2025-06-09 22:51:28] Game initialized: Player 0 (0) vs Player 1 (1)

@@ -3,6 +3,7 @@
         "compare": "c",
         "type_traits": "c",
         "stddef.h": "c",
-        "interface.h": "c"
+        "interface.h": "c",
+        "game_engine.h": "c"
     }
 }

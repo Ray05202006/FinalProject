@@ -9,6 +9,7 @@ LDFLAGS = -lncursesw -lm
 TUI_SRCS = src/tui/tui_main.c \
            src/tui/tui_display.c \
            src/tui/tui_input.c \
+           src/tui/tui_validation.c \
            src/tui/tui_character.c \
            src/tui/tui_gamemode.c \
            src/tui/tui_game_loop.c
@@ -34,6 +35,7 @@ OBJDIR = obj
 OBJS = $(OBJDIR)/tui_main.o \
        $(OBJDIR)/tui_display.o \
        $(OBJDIR)/tui_input.o \
+       $(OBJDIR)/tui_validation.o \
        $(OBJDIR)/tui_character.o \
        $(OBJDIR)/tui_gamemode.o \
        $(OBJDIR)/tui_game_loop.o \
@@ -68,6 +70,9 @@ $(OBJDIR)/tui_display.o: src/tui/tui_display.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 $(OBJDIR)/tui_input.o: src/tui/tui_input.c | $(OBJDIR)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(OBJDIR)/tui_validation.o: src/tui/tui_validation.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 $(OBJDIR)/tui_character.o: src/tui/tui_character.c | $(OBJDIR)

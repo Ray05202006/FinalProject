@@ -24,6 +24,16 @@ void popbackVector(vector* vec) {
     vec->SIZE--;
 }
 
+int32_t popup_vector(vector* vec) {
+    if (vec == NULL || vec->SIZE == 0) {
+        return -1; // 檢查是否為空指針或向量為空，返回-1表示錯誤
+    }
+    
+    int32_t value = vec->array[vec->SIZE - 1];
+    vec->SIZE--;
+    return value;
+}
+
 void clearVector(vector* vec) {
     if (vec == NULL) {
         return; // 檢查是否為空指針
