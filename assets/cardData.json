@@ -211,7 +211,7 @@
           "type": "skill_defense",
           "range": 1,
           "base_damage": 1,
-          "base_defense": 1,
+          "base_defense": 0,
           "cost": 0,
           "effect": "射程1 傷害1 防禦1，持續：在你下個回合的開始階段 如果防禦不為0對射程1內的對手造成 2點傷害"
         },
@@ -222,7 +222,7 @@
           "type": "skill_defense",
           "range": 2,
           "base_damage": 2,
-          "base_defense": 1,
+          "base_defense": 0,
           "cost": 2,
           "effect": "射程2 傷害2 防禦1，持續：在你下個回合的開始階段 如果防禦不為0對射程2內的對手造成 4點傷害"
         },
@@ -233,7 +233,7 @@
           "type": "skill_defense",
           "range": 3,
           "base_damage": 3,
-          "base_defense": 1,
+          "base_defense": 0,
           "cost": 4,
           "effect": "射程3 傷害3 防禦1，持續：在你下個回合的開始階段 如果防禦不為0對射程3內的對手造成 6點傷害"
         }
@@ -290,6 +290,254 @@
           "range": 3,
           "base_damage": 3,
           "effect": "射程3 傷害3，將對手擊退至多三格，之後對手必須捨棄三張手牌"
+        }
+      ]
+    },
+    "snow_white": {
+      "attack": [
+        {
+          "id": 23,
+          "name": "水晶碎片",
+          "level": 1,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 1,
+          "cost": 0,
+          "effect": "射程1 傷害1+O\n將對手牌庫頂1張牌棄入棄牌堆"
+        },
+        {
+          "id": 24,
+          "name": "水晶漩渦",
+          "level": 2,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 2,
+          "cost": 2,
+          "effect": "射程1 傷害2+O\n將對手牌庫頂2張牌棄入棄牌堆"
+        },
+        {
+          "id": 25,
+          "name": "水晶風暴",
+          "level": 3,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 3,
+          "cost": 4,
+          "effect": "射程1 傷害3+O\n將對手牌庫頂3張牌棄入棄牌堆"
+        }
+      ],
+      "defense": [
+        {
+          "id": 26,
+          "name": "玷污的恩惠",
+          "level": 1,
+          "type": "skill_defense",
+          "range": 1,
+          "base_damage": 1,
+          "base_defense": 0,
+          "cost": 0,
+          "effect": "射程1 傷害1\n將中毒牌庫頂部至多O張牌放入對手的棄牌堆中"
+        },
+        {
+          "id": 27,
+          "name": "玷污的盛筵",
+          "level": 2,
+          "type": "skill_defense",
+          "range": 1,
+          "base_damage": 2,
+          "base_defense": 0,
+          "cost": 2,
+          "effect": "射程1 傷害2\n將中毒牌庫頂部至多O張牌放入對手的棄牌堆中"
+        },
+        {
+          "id": 28,
+          "name": "玷污的狂歡",
+          "level": 3,
+          "type": "skill_defense",
+          "range": 1,
+          "base_damage": 3,
+          "base_defense": 0,
+          "cost": 4,
+          "effect": "射程1 傷害3\n將中毒牌庫頂部至多O張牌放入對手的棄牌堆中"
+        }
+      ],
+      "move": [
+        {
+          "id": 29,
+          "name": "破碎的幻想",
+          "level": 1,
+          "type": "skill_move",
+          "range": 0,
+          "base_damage": 1,
+          "cost": 0,
+          "effect": "射程O 傷害1\n將你放置到與對手相鄰的格子"
+        },
+        {
+          "id": 30,
+          "name": "破碎的現實",
+          "level": 2,
+          "type": "skill_move",
+          "range": 1,
+          "base_damage": 2,
+          "cost": 2,
+          "effect": "射程1+O 傷害2\n將你放置到與對手相鄰的格子"
+        },
+        {
+          "id": 31,
+          "name": "破碎的命運",
+          "level": 3,
+          "type": "skill_move",
+          "range": 2,
+          "base_damage": 3,
+          "cost": 4,
+          "effect": "射程2+O 傷害3\n將你放置到與對手相鄰的格子"
+        }
+      ],
+      "special": [
+        {
+          "id": 32,
+          "name": "七蛇之怒",
+          "type": "special",
+          "range": 1,
+          "base_damage": 0,
+          "effect": "射程1 對手失去X點生命\nX等於他棄牌堆中中毒牌的數量"
+        },
+        {
+          "id": 33,
+          "name": "魔鏡之雨",
+          "type": "special",
+          "range": 1,
+          "base_damage": 3,
+          "effect": "射程1 傷害3\n對手必須棄掉他的全部手牌之後抽取4張牌"
+        },
+        {
+          "id": 34,
+          "name": "醞釀之災",
+          "type": "special",
+          "range": 3,
+          "base_damage": 3,
+          "effect": "射程3 傷害3\n你可以選擇將對手棄牌堆中至多3張牌洗入他的牌庫"
+        }
+      ]
+    },
+    "sleeping_beauty": {
+      "attack": [
+        {
+          "id": 35,
+          "name": "心靈震顫",
+          "level": 1,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 0,
+          "cost": 0,
+          "effect": "射程1 傷害O\n你可以同時對自己造成X點傷害來獲得傷害+X\nX至多為1"
+        },
+        {
+          "id": 36,
+          "name": "心靈之怒",
+          "level": 2,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 2,
+          "cost": 2,
+          "effect": "射程1 傷害2×O\n你可以同時對自己造成X點傷害來獲得傷害+X\nX至多為2"
+        },
+        {
+          "id": 37,
+          "name": "心靈狂怒",
+          "level": 3,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 3,
+          "cost": 4,
+          "effect": "射程1 傷害3×O\n你可以同時對自己造成X點傷害來獲得傷害+X\nX至多為3"
+        }
+      ],
+      "defense": [
+        {
+          "id": 38,
+          "name": "爆裂之鎖",
+          "level": 1,
+          "type": "skill_defense",
+          "range": 0,
+          "base_damage": 0,
+          "base_defense": 0,
+          "cost": 0,
+          "effect": "直到本回合結束之前\n接下來的O＋⬖次攻擊行動每一次都會獲得傷害+1\n這些行動不需要連續使用"
+        },
+        {
+          "id": 39,
+          "name": "爆裂之骨",
+          "level": 2,
+          "type": "skill_defense",
+          "range": 0,
+          "base_damage": 0,
+          "base_defense": 0,
+          "cost": 2,
+          "effect": "直到本回合結束之前\n接下來的O＋⬖次攻擊行動每一次都會獲得傷害+2\n這些行動不需要連續使用"
+        },
+        {
+          "id": 40,
+          "name": "爆裂之魂",
+          "level": 3,
+          "type": "skill_defense",
+          "range": 0,
+          "base_damage": 0,
+          "base_defense": 0,
+          "cost": 4,
+          "effect": "直到本回合結束之前\n接下來的O＋⬖次攻擊行動每一次都會獲得傷害+3\n這些行動不需要連續使用"
+        }
+      ],
+      "move": [
+        {
+          "id": 41,
+          "name": "黑暗碰觸",
+          "level": 1,
+          "type": "skill_move",
+          "range": 2,
+          "base_damage": 0,
+          "cost": 0,
+          "effect": "射程2 傷害 O+⬖\n將對手向你的方向移動O格（不算對手的移動行動、不能將他穿過你）"
+        },
+        {
+          "id": 42,
+          "name": "黑暗糾纏",
+          "level": 2,
+          "type": "skill_move",
+          "range": 3,
+          "base_damage": 0,
+          "cost": 2,
+          "effect": "射程3 傷害 O+⬖\n將對手向你的方向移動O格（不算對手的移動行動、不能將他穿過你）"
+        },
+        {
+          "id": 43,
+          "name": "黑暗絞殺",
+          "level": 3,
+          "type": "skill_move",
+          "range": 4,
+          "base_damage": 0,
+          "cost": 4,
+          "effect": "射程4 傷害 O+⬖\n將對手向你的方向移動O格（不算對手的移動行動、不能將他穿過你）"
+        }
+      ],
+      "special": [
+        {
+          "id": 44,
+          "name": "喚醒沉睡",
+          "type": "special",
+          "effect": "無論處於哪一種狀態 立即獲得3個覺醒TOKEN（忽略上限值6）\n如果仍然處於沉睡狀態，你可以立即進入覺醒狀態"
+        },
+        {
+          "id": 45,
+          "name": "白日夢魘",
+          "type": "special",
+          "effect": "持續：直到下個回合開始，每當你的生命因承受傷害（非失去生命）而減少時\n抽取生命減少數量相同的牌（至多六張）"
+        },
+        {
+          "id": 46,
+          "name": "血脈重鑄",
+          "type": "special",
+          "effect": "無論處於哪一種狀態\n花費所有的覺醒TOKEN，每花費一個覺醒TOKEN恢復1點生命"
         }
       ]
     }
