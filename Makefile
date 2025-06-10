@@ -62,23 +62,29 @@ $(TARGET): $(OBJS)
 $(OBJDIR):
 	mkdir -p $(OBJDIR)
 
-# Pattern rule for compiling object files
-$(OBJDIR)/%.o: src/tui/%.c | $(OBJDIR)
+# Generic pattern rule for compiling source files into object files
+$(OBJDIR)/%.o: src/%.c | $(OBJDIR)
+	$(CC) $(CFLAGS) -c -o $@ $<
+	$(CC) $(CFLAGS) -c -o $@ $<
+$(OBJDIR)/card_effects.o: src/core/card_effects.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OBJDIR)/%.o: src/core/%.c | $(OBJDIR)
+$(OBJDIR)/validation.o: src/core/validation.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OBJDIR)/%.o: src/util/%.c | $(OBJDIR)
+$(OBJDIR)/card.o: src/util/card.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OBJDIR)/%.o: src/character/%.c | $(OBJDIR)
+$(OBJDIR)/card_data.o: src/util/card_data.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OBJDIR)/%.o: src/Interface/%.c | $(OBJDIR)
+$(OBJDIR)/character_manager.o: src/character/character_manager.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OBJDIR)/%.o: API/%.c | $(OBJDIR)
+$(OBJDIR)/interface.o: src/Interface/interface.c | $(OBJDIR)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(OBJDIR)/vector.o: API/vector.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 # Clean up build files
