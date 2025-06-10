@@ -62,50 +62,23 @@ $(TARGET): $(OBJS)
 $(OBJDIR):
 	mkdir -p $(OBJDIR)
 
-# Specific compilation rules for different source directories
-$(OBJDIR)/tui_main.o: src/tui/tui_main.c | $(OBJDIR)
+# Pattern rule for compiling object files
+$(OBJDIR)/%.o: src/tui/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OBJDIR)/tui_display.o: src/tui/tui_display.c | $(OBJDIR)
+$(OBJDIR)/%.o: src/core/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OBJDIR)/tui_input.o: src/tui/tui_input.c | $(OBJDIR)
+$(OBJDIR)/%.o: src/util/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OBJDIR)/tui_validation.o: src/tui/tui_validation.c | $(OBJDIR)
+$(OBJDIR)/%.o: src/character/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OBJDIR)/tui_character.o: src/tui/tui_character.c | $(OBJDIR)
+$(OBJDIR)/%.o: src/Interface/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OBJDIR)/tui_gamemode.o: src/tui/tui_gamemode.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/tui_game_loop.o: src/tui/tui_game_loop.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/game_engine.o: src/core/game_engine.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/card_effects.o: src/core/card_effects.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/validation.o: src/core/validation.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/card.o: src/util/card.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/card_data.o: src/util/card_data.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/character_manager.o: src/character/character_manager.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/interface.o: src/Interface/interface.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/vector.o: API/vector.c | $(OBJDIR)
+$(OBJDIR)/%.o: API/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 # Clean up build files
