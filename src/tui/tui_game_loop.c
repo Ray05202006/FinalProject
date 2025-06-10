@@ -13,7 +13,7 @@ void run_tui() {
     card_selection_state_t card_selection;
     int ch;
     bool game_running = true;
-    enum state prev_state = CHOOSE_MOVE; // Track previous state for auto-exit navigation
+    enum state previous_state = CHOOSE_MOVE; // Track previous state for auto-exit navigation
     
     // Initialize selection state
     init_selection_state(&selection);
@@ -34,7 +34,7 @@ void run_tui() {
             }
         }
         // Auto-exit navigation mode when leaving card selection states
-        else if ((prev_state == USE_ATK || prev_state == USE_DEF || prev_state == USE_MOV) && 
+        else if ((previous_state == USE_ATK || previous_state == USE_DEF || previous_state == USE_MOV) && 
                  game_state.status != USE_ATK && game_state.status != USE_DEF && game_state.status != USE_MOV) {
             selection.navigation_mode = false;
         }
@@ -119,7 +119,7 @@ void run_tui() {
         }
         
         // Update previous state for next iteration
-        prev_state = game_state.status;
+        previous_state = game_state.status;
         
         // Small delay to prevent excessive CPU usage
         usleep(50000); // 50ms delay
