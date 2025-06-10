@@ -62,31 +62,10 @@ $(TARGET): $(OBJS)
 $(OBJDIR):
 	mkdir -p $(OBJDIR)
 
-# Specific compilation rules for different source directories
-$(OBJDIR)/tui_main.o: src/tui/tui_main.c | $(OBJDIR)
+# Generic pattern rule for compiling source files into object files
+$(OBJDIR)/%.o: src/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/tui_display.o: src/tui/tui_display.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/tui_input.o: src/tui/tui_input.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/tui_validation.o: src/tui/tui_validation.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/tui_character.o: src/tui/tui_character.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/tui_gamemode.o: src/tui/tui_gamemode.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/tui_game_loop.o: src/tui/tui_game_loop.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR)/game_engine.o: src/core/game_engine.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-
 $(OBJDIR)/card_effects.o: src/core/card_effects.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
