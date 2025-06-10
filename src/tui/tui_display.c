@@ -6,6 +6,106 @@
 // Forward declaration for combat range checking
 bool is_target_in_range(game* g, int target_player_id);
 
+// === Helper functions to reduce code duplication ===
+
+// Common display initialization - returns false if should exit early
+bool init_display_common(game *current_game_state) {
+    // Clear the screen
+    clear();
+
+    if (current_game_state == NULL) {
+        attron(COLOR_PAIR(1)); // Red text
+        mvprintw(LINES / 2, (COLS - 25) / 2, "Error: No game state received!");
+        attroff(COLOR_PAIR(1));
+        mvprintw(LINES - 1, 0, "Press 'q' to quit");
+        refresh();
+        return false;
+    }
+
+    // Draw the top border
+    attron(COLOR_PAIR(3)); // Yellow text
+    mvprintw(0, (COLS - 14) / 2, "Twisted Fables");
+    attroff(COLOR_PAIR(3));
+
+    return true;
+}
+
+// Get character names array (shared constant)
+const char** get_character_names() {
+    static const char *characters[] = {
+        "Little Red Riding Hood", "Snow White", "Sleeping Beauty", "Alice",
+        "Mulan", "Kaguya", "Mermaid", "Match Girl", "Dorothy", "Scheherazade"
+    };
+    return characters;
+}
+
+// Calculate main layout dimensions and positions
+void calculate_main_layout(layout_info_t *layout, bool is_selection_mode) {
+    if (is_selection_mode) {
+        layout->main_width = 150;
+        layout->main_height = 25;
+    } else {
+        layout->main_width = 100;
+        layout->main_height = 12;
+    }
+    
+    layout->start_x = (COLS - layout->main_width) / 2;
+    layout->start_y = 2;
+    layout->inner_x = layout->start_x + 2;
+    layout->inner_y = layout->start_y + 2;
+}
+
+// Calculate detail area position and dimensions
+void calculate_detail_area(detail_area_t *detail, int desired_height) {
+    // Prompts use only LINES-4 (one line), LINES-1 for status, so we need 3 lines at bottom
+    int prompt_area_height = 3;  // One prompt line + status line + padding
+    int detail_end_y = LINES - prompt_area_height;  // End before prompt area
+    
+    // Try to make detail area the desired height, but adjust based on available space
+    int detail_start_y = detail_end_y - desired_height;
+    
+    // Make sure detail area doesn't overlap with main game area
+    // Main game area ends around line 16-18, so ensure we start after that
+    int min_detail_start = 19;
+    if (detail_start_y < min_detail_start) {
+        detail_start_y = min_detail_start;
+    }
+    
+    // Recalculate height based on actual positions
+    int detail_height = detail_end_y - detail_start_y;
+    
+    // Ensure minimum height
+    if (detail_height < 3) {
+        detail_height = 3;
+        detail_start_y = detail_end_y - detail_height;
+    }
+    
+    detail->detail_start_x = 2;
+    detail->detail_start_y = detail_start_y;
+    detail->detail_width = COLS - 4;
+    detail->detail_height = detail_height;
+    detail->content_x = detail->detail_start_x + 2;
+    detail->content_y = detail->detail_start_y + 1;
+}
+
+// Clear and draw detail area border with title
+void draw_detail_area(const detail_area_t *detail, const char *title) {
+    // Clear the detail area
+    for (int y = detail->detail_start_y; y < detail->detail_start_y + detail->detail_height; y++) {
+        for (int x = detail->detail_start_x; x < detail->detail_start_x + detail->detail_width; x++) {
+            mvaddch(y, x, ' ');
+        }
+    }
+    
+    // Draw border for detail area
+    attron(COLOR_PAIR(4)); // Blue border
+    draw_box(detail->detail_start_x, detail->detail_start_y, detail->detail_width, detail->detail_height);
+    mvprintw(detail->detail_start_y, detail->detail_start_x + 2, "%s", title);
+    attroff(COLOR_PAIR(4));
+}
+
+// === End of helper functions ===
+
 // Utility function to draw a box with single line characters
 void draw_box(int x, int y, int width, int height) {
     // Draw the corners
@@ -60,102 +160,83 @@ void draw_highlighted_box(int x, int y, int width, int height, bool is_selected)
 
 // Display game state
 void display_game_state(game *current_game_state) {
-    // Clear the screen
-    clear();
-
-    if (current_game_state == NULL) {
-        attron(COLOR_PAIR(1)); // Red text
-        mvprintw(LINES / 2, (COLS - 25) / 2, "Error: No game state received!");
-        attroff(COLOR_PAIR(1));
-        mvprintw(LINES - 1, 0, "Press 'q' to quit");
-        refresh();
-        return;
+    // Use common initialization
+    if (!init_display_common(current_game_state)) {
+        return; // Early exit on error
     }
 
-    // Draw the top border
-    attron(COLOR_PAIR(3)); // Yellow text
-    mvprintw(0, (COLS - 14) / 2, "Twisted Fables");
-    attroff(COLOR_PAIR(3));
+    // Get character names from shared function
+    const char **characters = get_character_names();
 
-    // Get character names
-    const char *characters[] = {
-        "Little Red Riding Hood", "Snow White", "Sleeping Beauty", "Alice",
-        "Mulan", "Kaguya", "Mermaid", "Match Girl", "Dorothy", "Scheherazade"
-    };
-
-    // Create a centered main box that will contain all the game elements
-    int main_width = 100;
-    int main_height = 12;
-    int start_x = (COLS - main_width) / 2;
-    int start_y = 2;
+    // Calculate layout using helper function
+    layout_info_t layout;
+    calculate_main_layout(&layout, false); // Not selection mode
     
     // Game metadata (outside the main box)
-    int metadata_row = start_y + main_height + 1;
+    int metadata_row = layout.start_y + layout.main_height + 1;
     
     // Draw the main outer box
     attron(COLOR_PAIR(7)); // White text
-    draw_box(start_x, start_y, main_width, main_height);
-    mvprintw(start_y, start_x + (main_width - 3) / 2, "TUI");
+    draw_box(layout.start_x, layout.start_y, layout.main_width, layout.main_height);
+    mvprintw(layout.start_y, layout.start_x + (layout.main_width - 3) / 2, "TUI");
     
-    // Calculate positions relative to the main box
-    int inner_x = start_x + 2;
-    int inner_y = start_y;
-    int box_width = (main_width - 10) / 4;   // Width of each small box in the top/bottom rows
-    int spacing = 2;                         // Space between boxes
+    // Calculate positions for elements
+    int box_width = (layout.main_width - 10) / 4;   // Width of each small box in the top/bottom rows
+    int spacing = 2;                                 // Space between boxes
     
     // --- Top row for opponent (AI) ---
     
-    int row = inner_y;
+    int row = layout.inner_y;
     
     // Opponent skill cards
-    draw_box(inner_x, row, box_width, 3);
-    mvprintw(row, inner_x + 1, "對手技能牌"); // Ensure the terminal supports UTF-8
+    draw_box(layout.inner_x, row, box_width, 3);
+    mvprintw(row, layout.inner_x + 1, "對手技能牌"); // Ensure the terminal supports UTF-8
     
     // Opponent hand
-    draw_box(inner_x + box_width + spacing, row, box_width, 3);
-    mvprintw(row, inner_x + box_width + spacing + 2, "對手手牌");
-    mvprintw(row+1, inner_x + box_width + spacing + 2, "%d cards", current_game_state->players[1].hand.SIZE);
+    draw_box(layout.inner_x + box_width + spacing, row, box_width, 3);
+    mvprintw(row, layout.inner_x + box_width + spacing + 2, "對手手牌");
+    mvprintw(row+1, layout.inner_x + box_width + spacing + 2, "%d cards", current_game_state->players[1].hand.SIZE);
     
     // Opponent deck
-    draw_box(inner_x + (box_width + spacing) * 2, row, box_width, 3);
-    mvprintw(row, inner_x + (box_width + spacing) * 2 + 2, "對手Deck");
-    mvprintw(row+1, inner_x + (box_width + spacing) * 2 + 2, "%d cards", current_game_state->players[1].deck.SIZE);
+    draw_box(layout.inner_x + (box_width + spacing) * 2, row, box_width, 3);
+    mvprintw(row, layout.inner_x + (box_width + spacing) * 2 + 2, "對手Deck");
+    mvprintw(row+1, layout.inner_x + (box_width + spacing) * 2 + 2, "%d cards", current_game_state->players[1].deck.SIZE);
     
     // Opponent graveyard  
-    draw_box(inner_x + (box_width + spacing) * 3, row, box_width, 3);
-    mvprintw(row, inner_x + (box_width + spacing) * 3 + 2, "對手墓地");
-    mvprintw(row+1, inner_x + (box_width + spacing) * 3 + 2, "%d cards", current_game_state->players[1].graveyard.SIZE);
+    draw_box(layout.inner_x + (box_width + spacing) * 3, row, box_width, 3);
+    mvprintw(row, layout.inner_x + (box_width + spacing) * 3 + 2, "對手墓地");
+    mvprintw(row+1, layout.inner_x + (box_width + spacing) * 3 + 2, "%d cards", current_game_state->players[1].graveyard.SIZE);
     
     // --- Second row ---
     
-    row = inner_y + 3;
-    int play_area_width = (main_width - 24) / 2;
+    row = layout.inner_y + 3;
+    int play_area_width = (layout.main_width - 24) / 2;
     
     // Opponent status and play area
-    draw_box(inner_x, row, play_area_width, 3);
-    mvprintw(row, inner_x + 2, "對手狀態 & 出牌區域");
+    draw_box(layout.inner_x, row, play_area_width, 3);
+    mvprintw(row, layout.inner_x + 2, "對手狀態 & 出牌區域");
     
     // Display opponent's current stats prominently
     player* opponent = &current_game_state->players[1];
     attron(COLOR_PAIR(1)); // Red for opponent
-    mvprintw(row + 1, inner_x + 2, "HP:%d/%d DEF:%d ATK:%d", 
+    mvprintw(row + 1, layout.inner_x + 2, "HP:%d/%d DEF:%d ATK:%d", 
              opponent->life, opponent->maxlife, opponent->defense, 
              current_game_state->now_turn_player_id == 1 ? current_game_state->nowATK : 0);
     attroff(COLOR_PAIR(1));
     
     // Show if opponent has cards in play
     if (opponent->usecards.SIZE > 0) {
-        mvprintw(row + 2, inner_x + 2, "使用牌數: %d", opponent->usecards.SIZE);
+        mvprintw(row + 2, layout.inner_x + 2, "使用牌數: %d", opponent->usecards.SIZE);
     } else {
-        mvprintw(row + 2, inner_x + 2, "無已使用卡牌");
+        mvprintw(row + 2, layout.inner_x + 2, "無已使用卡牌");
     }
     
     // Opponent metamorphosis cards
-    draw_box(inner_x + play_area_width + spacing, row, play_area_width, 3);
-    mvprintw(row, inner_x + play_area_width + spacing + 2, "對手已解鎖蛻變牌");
+    draw_box(layout.inner_x + play_area_width + spacing, row, play_area_width, 3);
+    mvprintw(row, layout.inner_x + play_area_width + spacing + 2, "對手已解鎖蛻變牌");
     
     // Basic card deck (right side box)
-    int basic_deck_x = inner_x + 2*play_area_width + 2*spacing;
+    int basic_deck_x = layout.inner_x + 2*play_area_width + 2*spacing;
     int basic_deck_width = 15;
     int basic_deck_height = 6;
     draw_box(basic_deck_x, row, basic_deck_width, basic_deck_height);
@@ -163,12 +244,12 @@ void display_game_state(game *current_game_state) {
     
     // --- Middle row ---
     
-    row = inner_y + 8;
+    row = layout.inner_y + 8;
     
     // Position grid with horizontal layout
     int grid_width = 50; // Wider to show horizontal grid
-    draw_box(inner_x, row, grid_width, 4); // Increase height for attack range info
-    mvprintw(row, inner_x + 2, "角色位置 (1-9橫排格子)");
+    draw_box(layout.inner_x, row, grid_width, 4); // Increase height for attack range info
+    mvprintw(row, layout.inner_x + 2, "角色位置 (1-9橫排格子)");
     
     // Display horizontal grid with player positions
     int p0_pos = current_game_state->players[0].locate[0] + 1; // Linear position
@@ -191,114 +272,114 @@ void display_game_state(game *current_game_state) {
         }
         strcat(grid_display, cell);
     }
-    mvprintw(row + 1, inner_x + 2, "%s", grid_display);
+    mvprintw(row + 1, layout.inner_x + 2, "%s", grid_display);
     
     // --- Fourth row ---
     
-    row = inner_y + 12;
+    row = layout.inner_y + 12;
     
     // Player play area
-    draw_box(inner_x, row, play_area_width, 3);
-    mvprintw(row, inner_x + 2, "玩家出牌區域");
+    draw_box(layout.inner_x, row, play_area_width, 3);
+    mvprintw(row, layout.inner_x + 2, "玩家出牌區域");
     // Display cards in play area
     if (current_game_state->players[current_game_state->now_turn_player_id].usecards.SIZE > 0) {
-        mvprintw(row + 1, inner_x + 2, "已使用: ");
+        mvprintw(row + 1, layout.inner_x + 2, "已使用: ");
         for (int i = 0; i < current_game_state->players[current_game_state->now_turn_player_id].usecards.SIZE && i < 3; i++) {
             int32_t card_id = current_game_state->players[current_game_state->now_turn_player_id].usecards.array[i];
             const char* card_name = get_card_name(card_id);
             int card_level = get_card_level(card_id);
             
             // Show abbreviated card name (first 8 chars) with level
-            mvprintw(row + 1, inner_x + 8 + i * 15, "%.8s(LV%d)", card_name, card_level);
+            mvprintw(row + 1, layout.inner_x + 8 + i * 15, "%.8s(LV%d)", card_name, card_level);
         }
         if (current_game_state->players[current_game_state->now_turn_player_id].usecards.SIZE > 3) {
-            mvprintw(row + 2, inner_x + 2, "...+%d more", 
+            mvprintw(row + 2, layout.inner_x + 2, "...+%d more", 
                     current_game_state->players[current_game_state->now_turn_player_id].usecards.SIZE - 3);
         }
     } else {
-        mvprintw(row + 1, inner_x + 2, "無已使用卡牌");
+        mvprintw(row + 1, layout.inner_x + 2, "無已使用卡牌");
     }
     
     // Player metamorphosis cards
-    draw_box(inner_x + play_area_width + spacing, row, play_area_width, 3);
-    mvprintw(row, inner_x + play_area_width + spacing + 2, "玩家已解鎖蛻變牌");
+    draw_box(layout.inner_x + play_area_width + spacing, row, play_area_width, 3);
+    mvprintw(row, layout.inner_x + play_area_width + spacing + 2, "玩家已解鎖蛻變牌");
     
     // --- Bottom row for player ---
     
-    row = inner_y + 16;
+    row = layout.inner_y + 16;
     
     // Player skill cards
-    draw_box(inner_x, row, box_width, 3);
-    mvprintw(row, inner_x + 2, "玩家技能牌");
+    draw_box(layout.inner_x, row, box_width, 3);
+    mvprintw(row, layout.inner_x + 2, "玩家技能牌");
     
     // Player hand
-    draw_box(inner_x + box_width + spacing, row, box_width, 3);
-    mvprintw(row, inner_x + box_width + spacing + 2, "玩家手牌");
-    mvprintw(row+1, inner_x + box_width + spacing + 2, "%d cards", current_game_state->players[0].hand.SIZE);
+    draw_box(layout.inner_x + box_width + spacing, row, box_width, 3);
+    mvprintw(row, layout.inner_x + box_width + spacing + 2, "玩家手牌");
+    mvprintw(row+1, layout.inner_x + box_width + spacing + 2, "%d cards", current_game_state->players[0].hand.SIZE);
     if (current_game_state->players[0].hand.SIZE == 0) {
-        mvprintw(row+1, inner_x + box_width + spacing + 2, "(Empty)");
+        mvprintw(row+1, layout.inner_x + box_width + spacing + 2, "(Empty)");
     }
     
     // Player deck
-    draw_box(inner_x + (box_width + spacing) * 2, row, box_width, 3);
-    mvprintw(row, inner_x + (box_width + spacing) * 2 + 2, "玩家Deck");
-    mvprintw(row+1, inner_x + (box_width + spacing) * 2 + 2, "%d cards", current_game_state->players[0].deck.SIZE);
+    draw_box(layout.inner_x + (box_width + spacing) * 2, row, box_width, 3);
+    mvprintw(row, layout.inner_x + (box_width + spacing) * 2 + 2, "玩家Deck");
+    mvprintw(row+1, layout.inner_x + (box_width + spacing) * 2 + 2, "%d cards", current_game_state->players[0].deck.SIZE);
     
     // Player graveyard
-    draw_box(inner_x + (box_width + spacing) * 3, row, box_width, 3);
-    mvprintw(row, inner_x + (box_width + spacing) * 3 + 2, "玩家墓地");
-    mvprintw(row+1, inner_x + (box_width + spacing) * 3 + 2, "%d cards", current_game_state->players[0].graveyard.SIZE);
+    draw_box(layout.inner_x + (box_width + spacing) * 3, row, box_width, 3);
+    mvprintw(row, layout.inner_x + (box_width + spacing) * 3 + 2, "玩家墓地");
+    mvprintw(row+1, layout.inner_x + (box_width + spacing) * 3 + 2, "%d cards", current_game_state->players[0].graveyard.SIZE);
     
     // Character-specific information
-    int char_info_row = inner_y + 20;
-    mvprintw(char_info_row, inner_x, "Character Special Abilities:");
+    int char_info_row = layout.inner_y + 20;
+    mvprintw(char_info_row, layout.inner_x, "Character Special Abilities:");
     // Check if the character index is valid based on architecture.h definitions
     if (current_game_state->players[0].character >= 0) {
         switch(current_game_state->players[0].character) {
             case 0: // Little Red Riding Hood
-                mvprintw(char_info_row+1, inner_x, "Saved Cards: %d, %d, %d", 
+                mvprintw(char_info_row+1, layout.inner_x, "Saved Cards: %d, %d, %d", 
                         current_game_state->players[0].redHood.saveCard[0],
                         current_game_state->players[0].redHood.saveCard[1],
                         current_game_state->players[0].redHood.saveCard[2]);
                 break;
             case 1: // Snow White
-                mvprintw(char_info_row+1, inner_x, "Poison Cards: %d", 
+                mvprintw(char_info_row+1, layout.inner_x, "Poison Cards: %d", 
                         current_game_state->players[0].snowWhite.remindPosion.SIZE);
                 break;
             case 2: // Sleeping Beauty
-                mvprintw(char_info_row+1, inner_x, "Awaken Tokens: %d | Status: %s", 
+                mvprintw(char_info_row+1, layout.inner_x, "Awaken Tokens: %d | Status: %s", 
                         current_game_state->players[0].sleepingBeauty.AWAKEN_TOKEN,
                         current_game_state->players[0].sleepingBeauty.AWAKEN ? "Awake" : "Asleep");
                 break;
             case 3: // Alice
-                mvprintw(char_info_row+1, inner_x, "Identity: %s", 
+                mvprintw(char_info_row+1, layout.inner_x, "Identity: %s", 
                         current_game_state->players[0].alice.identity == 0 ? "Red Queen" :
                         current_game_state->players[0].alice.identity == 1 ? "Mad Hatter" :
                         current_game_state->players[0].alice.identity == 2 ? "Cheshire Cat" : "None");
                 break;
             case 4: // Mulan
-                mvprintw(char_info_row+1, inner_x, "Ki Tokens: %d", 
+                mvprintw(char_info_row+1, layout.inner_x, "Ki Tokens: %d", 
                         current_game_state->players[0].mulan.KI_TOKEN);
                 break;
             case 5: // Kaguya
                 break;
             case 6: // Mermaid
-                mvprintw(char_info_row+1, inner_x, "Tentacles: %d", 
+                mvprintw(char_info_row+1, layout.inner_x, "Tentacles: %d", 
                         current_game_state->tentacle_TOKEN_locate.SIZE);
                 break;
             case 7: // Match Girl
-                mvprintw(char_info_row+1, inner_x, "remindMatch: %d",
+                mvprintw(char_info_row+1, layout.inner_x, "remindMatch: %d",
                         current_game_state->players[0].matchGirl.remindMatch);
                 break;
             case 8: // Dorothy
-                mvprintw(char_info_row+1, inner_x, "COMBO_TOKEN: %d", 
+                mvprintw(char_info_row+1, layout.inner_x, "COMBO_TOKEN: %d", 
                         current_game_state->players[0].dorothy.COMBO_TOKEN);
                 break;
             case 9: // Scheherazade
                 break;
         }
     } else {
-        mvprintw(char_info_row+1, inner_x, "Invalid character selected.");
+        mvprintw(char_info_row+1, layout.inner_x, "Invalid character selected.");
     }
 
     attroff(COLOR_PAIR(7));
@@ -1121,49 +1202,10 @@ void display_game_state_with_selection(game *current_game_state, selection_state
 
 // Display card details in the bottom area
 void display_card_details(game *current_game_state, selection_state_t *selection) {
-    // Calculate detail area position based on window size
-    // Prompts now use only LINES-4 (one line), LINES-1 for status, so we need 3 lines at bottom
-    int prompt_area_height = 3;  // One prompt line + status line + padding
-    int detail_end_y = LINES - prompt_area_height;  // End before prompt area
-    
-    // Try to make detail area 6 lines high, but adjust based on available space
-    int desired_detail_height = 6;
-    int detail_start_y = detail_end_y - desired_detail_height;
-    
-    // Make sure detail area doesn't overlap with main game area
-    // Main game area ends around line 16-18, so ensure we start after that
-    int min_detail_start = 19;
-    if (detail_start_y < min_detail_start) {
-        detail_start_y = min_detail_start;
-    }
-    
-    // Recalculate height based on actual positions
-    int detail_height = detail_end_y - detail_start_y;
-    
-    // Ensure minimum height
-    if (detail_height < 3) {
-        detail_height = 3;
-        detail_start_y = detail_end_y - detail_height;
-    }
-    
-    int detail_start_x = 2;
-    int detail_width = COLS - 4;
-    
-    // Clear the detail area
-    for (int y = detail_start_y; y < detail_start_y + detail_height; y++) {
-        for (int x = detail_start_x; x < detail_start_x + detail_width; x++) {
-            mvaddch(y, x, ' ');
-        }
-    }
-    
-    // Draw border for detail area
-    attron(COLOR_PAIR(4)); // Blue border
-    draw_box(detail_start_x, detail_start_y, detail_width, detail_height);
-    mvprintw(detail_start_y, detail_start_x + 2, "Card Details");
-    attroff(COLOR_PAIR(4));
-    
-    int content_y = detail_start_y + 1;
-    int content_x = detail_start_x + 2;
+    // Calculate and draw detail area
+    detail_area_t detail;
+    calculate_detail_area(&detail, 6); // Try to make detail area 6 lines high
+    draw_detail_area(&detail, "Card Details");
     
     // Display relevant cards based on selected box
     switch (selection->selected_box) {
@@ -1179,10 +1221,10 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     int row = (i / cards_per_row) * 2; // 2 lines per card
                     int col = i % cards_per_row;
                     
-                    int display_x = content_x + 2 + (col * card_width);
-                    int display_y = content_y + row;
+                    int display_x = detail.content_x + 2 + (col * card_width);
+                    int display_y = detail.content_y + row;
                     
-                    if (display_y + 1 < detail_start_y + detail_height - 1) { // Make sure we don't overflow
+                    if (display_y + 1 < detail.detail_start_y + detail.detail_height - 1) { // Make sure we don't overflow
                         // Check if this card is selected
                         bool is_selected = (i == selection->selected_card_index);
                         
@@ -1255,20 +1297,20 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     }
                 }
             } else {
-                mvprintw(content_y + 1, content_x + 2, "No cards in hand");
+                mvprintw(detail.content_y + 1, detail.content_x + 2, "No cards in hand");
             }
             break;
             
         case BOX_PLAYER_DECK:
             attron(COLOR_PAIR(6)); // Cyan text
-            mvprintw(content_y, content_x, "Player Deck (%d cards):", current_game_state->players[0].deck.SIZE);
+            mvprintw(detail.content_y, detail.content_x, "Player Deck (%d cards):", current_game_state->players[0].deck.SIZE);
             attroff(COLOR_PAIR(6));
-            mvprintw(content_y + 1, content_x + 2, "Cards are shuffled in deck");
+            mvprintw(detail.content_y + 1, detail.content_x + 2, "Cards are shuffled in deck");
             break;
             
         case BOX_PLAYER_GRAVEYARD:
             attron(COLOR_PAIR(6)); // Cyan text
-            mvprintw(content_y, content_x, "Player Graveyard (%d cards):", current_game_state->players[0].graveyard.SIZE);
+            mvprintw(detail.content_y, detail.content_x, "Player Graveyard (%d cards):", current_game_state->players[0].graveyard.SIZE);
             attroff(COLOR_PAIR(6));
             
             if (current_game_state->players[0].graveyard.SIZE > 0) {
@@ -1281,10 +1323,10 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     int row = (i / cards_per_row) * 2; // 2 lines per card
                     int col = i % cards_per_row;
                     
-                    int display_x = content_x + 2 + (col * card_width);
-                    int display_y = content_y + 1 + row;
+                    int display_x = detail.content_x + 2 + (col * card_width);
+                    int display_y = detail.content_y + 1 + row;
                     
-                    if (display_y + 1 < detail_start_y + detail_height - 1) { // Make sure we don't overflow
+                    if (display_y + 1 < detail.detail_start_y + detail.detail_height - 1) { // Make sure we don't overflow
                         // Show card name
                         const char* card_name = get_card_name(card_id);
                         int card_level = get_card_level(card_id);
@@ -1303,37 +1345,37 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     }
                 }
             } else {
-                mvprintw(content_y + 1, content_x + 2, "No cards in graveyard");
+                mvprintw(detail.content_y + 1, detail.content_x + 2, "No cards in graveyard");
             }
             break;
             
         case BOX_OPPONENT_HAND:
             attron(COLOR_PAIR(1)); // Red text for opponent
-            mvprintw(content_y, content_x, "Opponent Hand (%d cards):", current_game_state->players[1].hand.SIZE);
+            mvprintw(detail.content_y, detail.content_x, "Opponent Hand (%d cards):", current_game_state->players[1].hand.SIZE);
             attroff(COLOR_PAIR(1));
-            mvprintw(content_y + 1, content_x + 2, "Opponent cards are hidden");
+            mvprintw(detail.content_y + 1, detail.content_x + 2, "Opponent cards are hidden");
             
             // Show opponent's current stats
             player* opp = &current_game_state->players[1];
-            mvprintw(content_y + 2, content_x + 2, "Opponent Stats:");
+            mvprintw(detail.content_y + 2, detail.content_x + 2, "Opponent Stats:");
             attron(COLOR_PAIR(1)); // Red for emphasis
-            mvprintw(content_y + 3, content_x + 4, "Health: %d/%d", opp->life, opp->maxlife);
-            mvprintw(content_y + 4, content_x + 4, "Defense: %d/%d", opp->defense, opp->maxdefense);
-            mvprintw(content_y + 5, content_x + 4, "Current ATK: %d", 
+            mvprintw(detail.content_y + 3, detail.content_x + 4, "Health: %d/%d", opp->life, opp->maxlife);
+            mvprintw(detail.content_y + 4, detail.content_x + 4, "Defense: %d/%d", opp->defense, opp->maxdefense);
+            mvprintw(detail.content_y + 5, detail.content_x + 4, "Current ATK: %d", 
                      current_game_state->now_turn_player_id == 1 ? current_game_state->nowATK : 0);
             attroff(COLOR_PAIR(1));
             break;
             
         case BOX_OPPONENT_DECK:
             attron(COLOR_PAIR(1)); // Red text for opponent
-            mvprintw(content_y, content_x, "Opponent Deck (%d cards):", current_game_state->players[1].deck.SIZE);
+            mvprintw(detail.content_y, detail.content_x, "Opponent Deck (%d cards):", current_game_state->players[1].deck.SIZE);
             attroff(COLOR_PAIR(1));
-            mvprintw(content_y + 1, content_x + 2, "Cards are shuffled in deck");
+            mvprintw(detail.content_y + 1, detail.content_x + 2, "Cards are shuffled in deck");
             break;
             
         case BOX_OPPONENT_GRAVEYARD:
             attron(COLOR_PAIR(1)); // Red text for opponent
-            mvprintw(content_y, content_x, "Opponent Graveyard (%d cards):", current_game_state->players[1].graveyard.SIZE);
+            mvprintw(detail.content_y, detail.content_x, "Opponent Graveyard (%d cards):", current_game_state->players[1].graveyard.SIZE);
             attroff(COLOR_PAIR(1));
             
             if (current_game_state->players[1].graveyard.SIZE > 0) {
@@ -1346,10 +1388,10 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     int row = (i / cards_per_row) * 2; // 2 lines per card
                     int col = i % cards_per_row;
                     
-                    int display_x = content_x + 2 + (col * card_width);
-                    int display_y = content_y + 1 + row;
+                    int display_x = detail.content_x + 2 + (col * card_width);
+                    int display_y = detail.content_y + 1 + row;
                     
-                    if (display_y + 1 < detail_start_y + detail_height - 1) { // Make sure we don't overflow
+                    if (display_y + 1 < detail.detail_start_y + detail.detail_height - 1) { // Make sure we don't overflow
                         // Show card name
                         const char* card_name = get_card_name(card_id);
                         int card_level = get_card_level(card_id);
@@ -1368,13 +1410,13 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     }
                 }
             } else {
-                mvprintw(content_y + 1, content_x + 2, "No cards in graveyard");
+                mvprintw(detail.content_y + 1, detail.content_x + 2, "No cards in graveyard");
             }
             break;
             
         case BOX_BASIC_DECK:
             attron(COLOR_PAIR(5)); // Magenta text for basic deck
-            mvprintw(content_y, content_x, "Basic Card Deck Status:");
+            mvprintw(detail.content_y, detail.content_x, "Basic Card Deck Status:");
             attroff(COLOR_PAIR(5));
             
             // Display in compact horizontal format
@@ -1383,17 +1425,17 @@ void display_card_details(game *current_game_state, selection_state_t *selection
             
             int col_width = 15;
             for (int type = 0; type < 4; type++) {
-                int display_x = content_x + 2 + (type * col_width);
+                int display_x = detail.content_x + 2 + (type * col_width);
                 
                 attron(COLOR_PAIR(type_colors[type]));
-                mvprintw(content_y + 1, display_x, "%s Cards:", type_names[type]);
+                mvprintw(detail.content_y + 1, display_x, "%s Cards:", type_names[type]);
                 attroff(COLOR_PAIR(type_colors[type]));
                 if(type == 3) {
-                    mvprintw(content_y + 2, display_x, "TTL: %d", current_game_state->basicBuyDeck[type][0].SIZE);
+                    mvprintw(detail.content_y + 2, display_x, "TTL: %d", current_game_state->basicBuyDeck[type][0].SIZE);
                 }
                 else{
                     for (int level = 0; level < 3; level++) {
-                        mvprintw(content_y + 2 + level, display_x, "LV%d: %d", 
+                        mvprintw(detail.content_y + 2 + level, display_x, "LV%d: %d", 
                                 level + 1, current_game_state->basicBuyDeck[type][level].SIZE);
                     }
                 }
@@ -1408,87 +1450,87 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                 }
             }
             attron(COLOR_PAIR(6)); // Cyan for total
-            mvprintw(content_y + 6, content_x + 2, "Total Basic Cards: %d", total_cards);
+            mvprintw(detail.content_y + 6, detail.content_x + 2, "Total Basic Cards: %d", total_cards);
             attroff(COLOR_PAIR(6));
             break;
             
         case BOX_PLAYER_SKILLS:
             attron(COLOR_PAIR(6)); // Cyan text
-            mvprintw(content_y, content_x, "Player Skill Cards:");
+            mvprintw(detail.content_y, detail.content_x, "Player Skill Cards:");
             attroff(COLOR_PAIR(6));
-            mvprintw(content_y + 1, content_x + 2, "Character-specific powerful cards");
-            mvprintw(content_y + 2, content_x + 2, "These cards have unique abilities");
+            mvprintw(detail.content_y + 1, detail.content_x + 2, "Character-specific powerful cards");
+            mvprintw(detail.content_y + 2, detail.content_x + 2, "These cards have unique abilities");
             break;
             
         case BOX_OPPONENT_SKILLS:
             attron(COLOR_PAIR(1)); // Red text for opponent
-            mvprintw(content_y, content_x, "Opponent Skill Cards:");
+            mvprintw(detail.content_y, detail.content_x, "Opponent Skill Cards:");
             attroff(COLOR_PAIR(1));
-            mvprintw(content_y + 1, content_x + 2, "Opponent's character-specific cards");
+            mvprintw(detail.content_y + 1, detail.content_x + 2, "Opponent's character-specific cards");
             break;
             
         case BOX_PLAYER_PLAY_AREA:
             attron(COLOR_PAIR(6)); // Cyan text
-            mvprintw(content_y, content_x, "Player Play Area:");
+            mvprintw(detail.content_y, detail.content_x, "Player Play Area:");
             attroff(COLOR_PAIR(6));
-            mvprintw(content_y + 1, content_x + 2, "Cards currently in play");
-            mvprintw(content_y + 2, content_x + 2, "Active effects and ongoing abilities");
+            mvprintw(detail.content_y + 1, detail.content_x + 2, "Cards currently in play");
+            mvprintw(detail.content_y + 2, detail.content_x + 2, "Active effects and ongoing abilities");
             break;
             
         case BOX_OPPONENT_PLAY_AREA:
             attron(COLOR_PAIR(1)); // Red text for opponent
-            mvprintw(content_y, content_x, "Opponent Status & Play Area:");
+            mvprintw(detail.content_y, detail.content_x, "Opponent Status & Play Area:");
             attroff(COLOR_PAIR(1));
             
             player* opponent = &current_game_state->players[1];
             
             // Health status with color coding
-            mvprintw(content_y + 1, content_x + 2, "Health Status:");
+            mvprintw(detail.content_y + 1, detail.content_x + 2, "Health Status:");
             if (opponent->life <= opponent->maxlife / 4) {
                 attron(COLOR_PAIR(1)); // Red for critical health
-                mvprintw(content_y + 2, content_x + 4, "CRITICAL: %d/%d HP", opponent->life, opponent->maxlife);
+                mvprintw(detail.content_y + 2, detail.content_x + 4, "CRITICAL: %d/%d HP", opponent->life, opponent->maxlife);
                 attroff(COLOR_PAIR(1));
             } else if (opponent->life <= opponent->maxlife / 2) {
                 attron(COLOR_PAIR(3)); // Yellow for low health
-                mvprintw(content_y + 2, content_x + 4, "LOW: %d/%d HP", opponent->life, opponent->maxlife);
+                mvprintw(detail.content_y + 2, detail.content_x + 4, "LOW: %d/%d HP", opponent->life, opponent->maxlife);
                 attroff(COLOR_PAIR(3));
             } else {
                 attron(COLOR_PAIR(2)); // Green for good health
-                mvprintw(content_y + 2, content_x + 4, "HEALTHY: %d/%d HP", opponent->life, opponent->maxlife);
+                mvprintw(detail.content_y + 2, detail.content_x + 4, "HEALTHY: %d/%d HP", opponent->life, opponent->maxlife);
                 attroff(COLOR_PAIR(2));
             }
             
             // Defense and attack info
-            mvprintw(content_y + 3, content_x + 2, "Current Defense: %d/%d", opponent->defense, opponent->maxdefense);
-            mvprintw(content_y + 4, content_x + 2, "Current Attack Power: %d", 
+            mvprintw(detail.content_y + 3, detail.content_x + 2, "Current Defense: %d/%d", opponent->defense, opponent->maxdefense);
+            mvprintw(detail.content_y + 4, detail.content_x + 2, "Current Attack Power: %d", 
                      current_game_state->now_turn_player_id == 1 ? current_game_state->nowATK : 0);
             
             // Cards in play
             if (opponent->usecards.SIZE > 0) {
-                mvprintw(content_y + 5, content_x + 2, "Cards in play: %d", opponent->usecards.SIZE);
+                mvprintw(detail.content_y + 5, detail.content_x + 2, "Cards in play: %d", opponent->usecards.SIZE);
             } else {
-                mvprintw(content_y + 5, content_x + 2, "No cards currently in play");
+                mvprintw(detail.content_y + 5, detail.content_x + 2, "No cards currently in play");
             }
             break;
             
         case BOX_PLAYER_METAMORPHOSIS:
             attron(COLOR_PAIR(6)); // Cyan text
-            mvprintw(content_y, content_x, "Player Metamorphosis Cards:");
+            mvprintw(detail.content_y, detail.content_x, "Player Metamorphosis Cards:");
             attroff(COLOR_PAIR(6));
-            mvprintw(content_y + 1, content_x + 2, "Unlocked transformation cards");
-            mvprintw(content_y + 2, content_x + 2, "Powerful abilities gained through gameplay");
+            mvprintw(detail.content_y + 1, detail.content_x + 2, "Unlocked transformation cards");
+            mvprintw(detail.content_y + 2, detail.content_x + 2, "Powerful abilities gained through gameplay");
             break;
             
         case BOX_OPPONENT_METAMORPHOSIS:
             attron(COLOR_PAIR(1)); // Red text for opponent
-            mvprintw(content_y, content_x, "Opponent Metamorphosis Cards:");
+            mvprintw(detail.content_y, detail.content_x, "Opponent Metamorphosis Cards:");
             attroff(COLOR_PAIR(1));
-            mvprintw(content_y + 1, content_x + 2, "Opponent's unlocked transformation cards");
+            mvprintw(detail.content_y + 1, detail.content_x + 2, "Opponent's unlocked transformation cards");
             break;
             
         case BOX_POSITION_GRID:
             attron(COLOR_PAIR(2)); // Green text
-            mvprintw(content_y, content_x, "Position Grid & Attack Range:");
+            mvprintw(detail.content_y, detail.content_x, "Position Grid & Attack Range:");
             attroff(COLOR_PAIR(2));
             
             int p0_x = current_game_state->players[0].locate[0];
@@ -1496,25 +1538,25 @@ void display_card_details(game *current_game_state, selection_state_t *selection
             int distance = abs(p0_x - p1_x);
             bool in_range = distance <= 1;
             
-            mvprintw(content_y + 1, content_x + 2, "Player 0 position: %d | Player 1 position: %d", p0_x + 1, p1_x + 1);
-            mvprintw(content_y + 2, content_x + 2, "Distance between players: %d positions", distance);
+            mvprintw(detail.content_y + 1, detail.content_x + 2, "Player 0 position: %d | Player 1 position: %d", p0_x + 1, p1_x + 1);
+            mvprintw(detail.content_y + 2, detail.content_x + 2, "Distance between players: %d positions", distance);
             
             if (in_range) {
                 attron(COLOR_PAIR(1)); // Red for in range
-                mvprintw(content_y + 3, content_x + 2, "ATTACK STATUS: IN RANGE - Can attack!");
+                mvprintw(detail.content_y + 3, detail.content_x + 2, "ATTACK STATUS: IN RANGE - Can attack!");
                 attroff(COLOR_PAIR(1));
             } else {
                 attron(COLOR_PAIR(4)); // Blue for out of range
-                mvprintw(content_y + 3, content_x + 2, "ATTACK STATUS: OUT OF RANGE - Need distance ≤ 1");
+                mvprintw(detail.content_y + 3, detail.content_x + 2, "ATTACK STATUS: OUT OF RANGE - Need distance ≤ 1");
                 attroff(COLOR_PAIR(4));
             }
             
-            mvprintw(content_y + 4, content_x + 2, "Attack range: Adjacent positions only (distance = 1)");
-            mvprintw(content_y + 5, content_x + 2, "Use movement cards to get closer for attacks");
+            mvprintw(detail.content_y + 4, detail.content_x + 2, "Attack range: Adjacent positions only (distance = 1)");
+            mvprintw(detail.content_y + 5, detail.content_x + 2, "Use movement cards to get closer for attacks");
             break;
             
         default:
-            mvprintw(content_y, content_x, "Select a box to view details");
+            mvprintw(detail.content_y, detail.content_x, "Select a box to view details");
             break;
     }
 }
@@ -1692,69 +1734,33 @@ void display_card_selection_details(game *current_game_state, card_selection_sta
         return;
     }
     
-    // Calculate detail area position based on window size
-    // Prompts now use only LINES-4 (one line), LINES-1 for status, so we need 3 lines at bottom
-    int prompt_area_height = 3;  // One prompt line + status line + padding
-    int detail_end_y = LINES - prompt_area_height;  // End before prompt area
-    
-    // Try to make detail area 8 lines high, but adjust based on available space
-    int desired_detail_height = 8;
-    int detail_start_y = detail_end_y - desired_detail_height;
-    
-    // Make sure detail area doesn't overlap with main game area
-    int min_detail_start = 19;
-    if (detail_start_y < min_detail_start) {
-        detail_start_y = min_detail_start;
-    }
-    
-    // Recalculate height based on actual positions
-    int detail_height = detail_end_y - detail_start_y;
-    
-    // Ensure minimum height
-    if (detail_height < 3) {
-        detail_height = 3;
-        detail_start_y = detail_end_y - detail_height;
-    }
-    
-    int detail_start_x = 2;
-    int detail_width = COLS - 4;
-    
-    // Clear the detail area
-    for (int y = detail_start_y; y < detail_start_y + detail_height; y++) {
-        for (int x = detail_start_x; x < detail_start_x + detail_width; x++) {
-            mvaddch(y, x, ' ');
-        }
-    }
-    
-    // Draw border for detail area
-    attron(COLOR_PAIR(4)); // Blue border
-    draw_box(detail_start_x, detail_start_y, detail_width, detail_height);
+    // Calculate and draw detail area
+    detail_area_t detail;
+    calculate_detail_area(&detail, 8); // Try to make detail area 8 lines high
     
     const char* mode_name = (card_selection->card_state == USE_ATK) ? "攻擊卡" :
                            (card_selection->card_state == USE_DEF) ? "防禦卡" : "移動卡";
-    mvprintw(detail_start_y, detail_start_x + 2, "選擇%s", mode_name);
-    attroff(COLOR_PAIR(4));
-    
-    int content_y = detail_start_y + 1;
-    int content_x = detail_start_x + 2;
+    char title[50];
+    snprintf(title, sizeof(title), "選擇%s", mode_name);
+    draw_detail_area(&detail, title);
     
     // Display hand cards with highlighting
     player* current_player = &current_game_state->players[0];
     if (current_player->hand.SIZE > 0) {
-        mvprintw(content_y, content_x, "手牌:");
+        mvprintw(detail.content_y, detail.content_x, "手牌:");
         
         int cards_per_row = 4; // 4 cards per row for better visibility
-        int card_width = (detail_width - 4) / cards_per_row;
+        int card_width = (detail.detail_width - 4) / cards_per_row;
         
         for (uint32_t i = 0; i < current_player->hand.SIZE; i++) {
             int32_t card_id = current_player->hand.array[i];
             int row = (i / cards_per_row) * 2; // 2 lines per card
             int col = i % cards_per_row;
             
-            int display_x = content_x + (col * card_width);
-            int display_y = content_y + 1 + row;
+            int display_x = detail.content_x + (col * card_width);
+            int display_y = detail.content_y + 1 + row;
             
-            if (display_y + 1 < detail_start_y + detail_height - 1) {
+            if (display_y + 1 < detail.detail_start_y + detail.detail_height - 1) {
                 const char* card_name = get_card_name(card_id);
                 int card_level = get_card_level(card_id);
                 
@@ -1806,7 +1812,7 @@ void display_card_selection_details(game *current_game_state, card_selection_sta
             }
         }
     } else {
-        mvprintw(content_y + 1, content_x, "手牌為空");
+        mvprintw(detail.content_y + 1, detail.content_x, "手牌為空");
     }
 }
 

@@ -57,6 +57,37 @@ void close_tui();
 void draw_box(int x, int y, int width, int height);
 // Draw a highlighted box for selected areas
 void draw_highlighted_box(int x, int y, int width, int height, bool is_selected);
+
+// --- Helper functions for reducing code duplication ---
+// Common display initialization (clears screen, checks null pointer, draws title)
+bool init_display_common(game *current_game_state);
+// Get character names array (shared constant)
+const char** get_character_names();
+// Calculate main layout dimensions and positions
+typedef struct {
+    int main_width;
+    int main_height; 
+    int start_x;
+    int start_y;
+    int inner_x;
+    int inner_y;
+} layout_info_t;
+
+// Detail area layout structure
+typedef struct {
+    int detail_start_x;
+    int detail_start_y;
+    int detail_width;
+    int detail_height;
+    int content_x;
+    int content_y;
+} detail_area_t;
+
+void calculate_main_layout(layout_info_t *layout, bool is_selection_mode);
+// Calculate detail area position and dimensions
+void calculate_detail_area(detail_area_t *detail, int desired_height);
+// Clear and draw detail area border with title
+void draw_detail_area(const detail_area_t *detail, const char *title);
 // Display the current game state with selection highlighting
 void display_game_state_with_selection(game *current_game_state, selection_state_t *selection);
 // Display the current game state
