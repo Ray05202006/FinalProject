@@ -10,17 +10,34 @@
 void run_tui() {
     game game_state;
     selection_state_t selection;
+    card_selection_state_t card_selection;
     int ch;
     bool game_running = true;
+    enum state prev_state = CHOOSE_MOVE; // Track previous state for auto-exit navigation
     
     // Initialize selection state
     init_selection_state(&selection);
+    init_card_selection_state(&card_selection);
     
     printf("Starting TUI main loop...\n");
     
     while (game_running) {
         // Receive current game state
         receive(&game_state);
+        
+        // Auto-enter navigation mode for card selection states
+        if (game_state.status == USE_ATK || game_state.status == USE_DEF || game_state.status == USE_MOV) {
+            if (!selection.navigation_mode) {
+                selection.navigation_mode = true;
+                selection.selected_box = BOX_PLAYER_HAND;
+                selection.selected_card_index = 0;
+            }
+        }
+        // Auto-exit navigation mode when leaving card selection states
+        else if ((prev_state == USE_ATK || prev_state == USE_DEF || prev_state == USE_MOV) && 
+                 game_state.status != USE_ATK && game_state.status != USE_DEF && game_state.status != USE_MOV) {
+            selection.navigation_mode = false;
+        }
         
         // Display the current game state with selection
         display_game_state_with_selection(&game_state, &selection);
@@ -53,7 +70,7 @@ void run_tui() {
             attroff(COLOR_PAIR(2));
             refresh();            
             // Get input (non-blocking)
-            timeout(100); // 100ms timeout
+            timeout(RESET_TIMEOUT_MS); // 100ms timeout
             ch = getch();
             
             if (ch != ERR) {
@@ -65,13 +82,22 @@ void run_tui() {
                     timeout(-1); // Blocking mode
                     display_help_screen(&game_state);
                     // Re-enable timeout after help screen
-                    timeout(100); // Back to non-blocking with 100ms timeout
+                    timeout(RESET_TIMEOUT_MS); // Back to non-blocking with 100ms timeout
                 } else if (ch == 'n' || ch == 'N') {
-                    // Toggle navigation mode
-                    selection.navigation_mode = !selection.navigation_mode;
+                    // Toggle navigation mode (only when not in card selection states)
+                    if (game_state.status != USE_ATK && game_state.status != USE_DEF && game_state.status != USE_MOV) {
+                        selection.navigation_mode = !selection.navigation_mode;
+                    }
                 } else if (selection.navigation_mode && (ch == KEY_UP || ch == KEY_DOWN || ch == KEY_LEFT || ch == KEY_RIGHT)) {
                     // Process navigation input
-                    process_navigation_input(ch, &selection);
+                    process_navigation_input(ch, &selection, &game_state);
+                } else if (selection.navigation_mode && (ch == '\n' || ch == '\r')) {
+                    // Handle card selection in navigation mode
+                    if (selection.selected_box == BOX_PLAYER_HAND && 
+                        (game_state.status == USE_ATK || game_state.status == USE_DEF || game_state.status == USE_MOV)) {
+                        // Select card from hand
+                        process_card_selection_from_navigation(&game_state, &selection);
+                    }
                 } else if (ch == 27) { // ESC key
                     // Exit navigation mode
                     selection.navigation_mode = false;
@@ -91,6 +117,9 @@ void run_tui() {
             usleep(500000); // Wait 0.5 seconds to simulate thinking
             simulate_ai_turn(&game_state);
         }
+        
+        // Update previous state for next iteration
+        prev_state = game_state.status;
         
         // Small delay to prevent excessive CPU usage
         usleep(50000); // 50ms delay
@@ -142,6 +171,12 @@ void simulate_ai_turn(game* game_state) {
             } else {
                 ai_action = 0; // Cancel focus
             }
+            send_data(&ai_action, sizeof(ai_action));
+            break;
+            
+        case CHOOSE_MOVING_DIR:
+            // AI chooses movement direction - left to move towards player
+            ai_action = 0; // Always choose left to move towards position 5
             send_data(&ai_action, sizeof(ai_action));
             break;
             

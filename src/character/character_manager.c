@@ -133,8 +133,6 @@ void initialize_character(player* p, uint8_t character_id) {
             break;
     }
     
-    // Initialize character decks, hands, etc. (would be implemented in more detail)
-    // For now, this is a placeholder
-    setup_character_deck(p);
-    setup_character_special_cards(p);
+    // Character-specific initialization complete
+    // Note: setup_character_deck will be called later in setup_game after card data is loaded
 }

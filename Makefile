@@ -9,6 +9,7 @@ LDFLAGS = -lncursesw -lm
 TUI_SRCS = src/tui/tui_main.c \
            src/tui/tui_display.c \
            src/tui/tui_input.c \
+           src/tui/tui_validation.c \
            src/tui/tui_character.c \
            src/tui/tui_gamemode.c \
            src/tui/tui_game_loop.c
@@ -34,6 +35,7 @@ OBJDIR = obj
 OBJS = $(OBJDIR)/tui_main.o \
        $(OBJDIR)/tui_display.o \
        $(OBJDIR)/tui_input.o \
+       $(OBJDIR)/tui_validation.o \
        $(OBJDIR)/tui_character.o \
        $(OBJDIR)/tui_gamemode.o \
        $(OBJDIR)/tui_game_loop.o \
@@ -60,9 +62,30 @@ $(TARGET): $(OBJS)
 $(OBJDIR):
 	mkdir -p $(OBJDIR)
 
-# Pattern rules for different source directories
-$(OBJDIR)/%.o: %.c | $(OBJDIR)
-       $(CC) $(CFLAGS) -c -o $@ $<
+# Generic pattern rule for compiling source files into object files
+$(OBJDIR)/%.o: src/%.c | $(OBJDIR)
+	$(CC) $(CFLAGS) -c -o $@ $<
+	$(CC) $(CFLAGS) -c -o $@ $<
+$(OBJDIR)/card_effects.o: src/core/card_effects.c | $(OBJDIR)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(OBJDIR)/validation.o: src/core/validation.c | $(OBJDIR)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(OBJDIR)/card.o: src/util/card.c | $(OBJDIR)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(OBJDIR)/card_data.o: src/util/card_data.c | $(OBJDIR)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(OBJDIR)/character_manager.o: src/character/character_manager.c | $(OBJDIR)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(OBJDIR)/interface.o: src/Interface/interface.c | $(OBJDIR)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(OBJDIR)/vector.o: API/vector.c | $(OBJDIR)
+	$(CC) $(CFLAGS) -c -o $@ $<
 
 # Clean up build files
 clean:
