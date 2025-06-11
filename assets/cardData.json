@@ -213,7 +213,7 @@
           "base_damage": 1,
           "base_defense": 0,
           "cost": 0,
-          "effect": "射程1 傷害1 防禦1，持續：在你下個回合的開始階段 如果防禦不為0對射程1內的對手造成 2點傷害"
+          "effect": "射程1 傷害1 防禦O，持續：在你下個回合的開始階段 如果防禦不為0對射程1內的對手造成 2點傷害"
         },
         {
           "id": 15,
@@ -222,9 +222,9 @@
           "type": "skill_defense",
           "range": 2,
           "base_damage": 2,
-          "base_defense": 0,
+          "base_defense": 2,
           "cost": 2,
-          "effect": "射程2 傷害2 防禦1，持續：在你下個回合的開始階段 如果防禦不為0對射程2內的對手造成 4點傷害"
+          "effect": "射程2 傷害2 防禦O，持續：在你下個回合的開始階段 如果防禦不為0對射程2內的對手造成 4點傷害"
         },
         {
           "id": 16,
@@ -233,9 +233,9 @@
           "type": "skill_defense",
           "range": 3,
           "base_damage": 3,
-          "base_defense": 0,
+          "base_defense": 3,
           "cost": 4,
-          "effect": "射程3 傷害3 防禦1，持續：在你下個回合的開始階段 如果防禦不為0對射程3內的對手造成 6點傷害"
+          "effect": "射程3 傷害3 防禦O，持續：在你下個回合的開始階段 如果防禦不為0對射程3內的對手造成 6點傷害"
         }
       ],
       "move": [
@@ -303,7 +303,7 @@
           "range": 1,
           "base_damage": 1,
           "cost": 0,
-          "effect": "射程1 傷害1+O\n將對手牌庫頂1張牌棄入棄牌堆"
+          "effect": "射程1 傷害1+O，將對手牌庫頂1張牌棄入棄牌堆"
         },
         {
           "id": 24,
@@ -313,7 +313,7 @@
           "range": 1,
           "base_damage": 2,
           "cost": 2,
-          "effect": "射程1 傷害2+O\n將對手牌庫頂2張牌棄入棄牌堆"
+          "effect": "射程1 傷害2+O，將對手牌庫頂2張牌棄入棄牌堆"
         },
         {
           "id": 25,
@@ -323,7 +323,7 @@
           "range": 1,
           "base_damage": 3,
           "cost": 4,
-          "effect": "射程1 傷害3+O\n將對手牌庫頂3張牌棄入棄牌堆"
+          "effect": "射程1 傷害3+O，將對手牌庫頂3張牌棄入棄牌堆"
         }
       ],
       "defense": [
@@ -334,9 +334,8 @@
           "type": "skill_defense",
           "range": 1,
           "base_damage": 1,
-          "base_defense": 0,
           "cost": 0,
-          "effect": "射程1 傷害1\n將中毒牌庫頂部至多O張牌放入對手的棄牌堆中"
+          "effect": "射程1 傷害1，將中毒牌庫頂部至多O張牌放入對手的棄牌堆中"
         },
         {
           "id": 27,
@@ -345,9 +344,8 @@
           "type": "skill_defense",
           "range": 1,
           "base_damage": 2,
-          "base_defense": 0,
           "cost": 2,
-          "effect": "射程1 傷害2\n將中毒牌庫頂部至多O張牌放入對手的棄牌堆中"
+          "effect": "射程1 傷害2，將中毒牌庫頂部至多O張牌放入對手的棄牌堆中"
         },
         {
           "id": 28,
@@ -356,9 +354,8 @@
           "type": "skill_defense",
           "range": 1,
           "base_damage": 3,
-          "base_defense": 0,
           "cost": 4,
-          "effect": "射程1 傷害3\n將中毒牌庫頂部至多O張牌放入對手的棄牌堆中"
+          "effect": "射程1 傷害3，將中毒牌庫頂部至多O張牌放入對手的棄牌堆中"
         }
       ],
       "move": [
@@ -370,7 +367,7 @@
           "range": 0,
           "base_damage": 1,
           "cost": 0,
-          "effect": "射程O 傷害1\n將你放置到與對手相鄰的格子"
+          "effect": "射程O 傷害1，將你放置到與對手相鄰的格子"
         },
         {
           "id": 30,
@@ -380,7 +377,7 @@
           "range": 1,
           "base_damage": 2,
           "cost": 2,
-          "effect": "射程1+O 傷害2\n將你放置到與對手相鄰的格子"
+          "effect": "射程1+O 傷害2，將你放置到與對手相鄰的格子"
         },
         {
           "id": 31,
@@ -390,7 +387,7 @@
           "range": 2,
           "base_damage": 3,
           "cost": 4,
-          "effect": "射程2+O 傷害3\n將你放置到與對手相鄰的格子"
+          "effect": "射程2+O 傷害3，將你放置到與對手相鄰的格子"
         }
       ],
       "special": [
@@ -399,8 +396,7 @@
           "name": "七蛇之怒",
           "type": "special",
           "range": 1,
-          "base_damage": 0,
-          "effect": "射程1 對手失去X點生命\nX等於他棄牌堆中中毒牌的數量"
+          "effect": "射程1 對手失去X點生命，X等於他棄牌堆中中毒牌的數量"
         },
         {
           "id": 33,
@@ -408,7 +404,7 @@
           "type": "special",
           "range": 1,
           "base_damage": 3,
-          "effect": "射程1 傷害3\n對手必須棄掉他的全部手牌之後抽取4張牌"
+          "effect": "射程1 傷害3，對手必須棄掉他的全部手牌之後抽取4張牌"
         },
         {
           "id": 34,
@@ -416,7 +412,7 @@
           "type": "special",
           "range": 3,
           "base_damage": 3,
-          "effect": "射程3 傷害3\n你可以選擇將對手棄牌堆中至多3張牌洗入他的牌庫"
+          "effect": "射程3 傷害3，你可以選擇將對手棄牌堆中至多3張牌洗入他的牌庫"
         }
       ]
     },
@@ -430,7 +426,7 @@
           "range": 1,
           "base_damage": 0,
           "cost": 0,
-          "effect": "射程1 傷害O\n你可以同時對自己造成X點傷害來獲得傷害+X\nX至多為1"
+          "effect": "射程1 傷害O，你可以同時對自己造成X點傷害來獲得傷害+X，X至多為1"
         },
         {
           "id": 36,
@@ -440,7 +436,7 @@
           "range": 1,
           "base_damage": 2,
           "cost": 2,
-          "effect": "射程1 傷害2×O\n你可以同時對自己造成X點傷害來獲得傷害+X\nX至多為2"
+          "effect": "射程1 傷害2×O，你可以同時對自己造成X點傷害來獲得傷害+X，X至多為2"
         },
         {
           "id": 37,
@@ -450,7 +446,7 @@
           "range": 1,
           "base_damage": 3,
           "cost": 4,
-          "effect": "射程1 傷害3×O\n你可以同時對自己造成X點傷害來獲得傷害+X\nX至多為3"
+          "effect": "射程1 傷害3×O，你可以同時對自己造成X點傷害來獲得傷害+X，X至多為3"
         }
       ],
       "defense": [
@@ -459,33 +455,24 @@
           "name": "爆裂之鎖",
           "level": 1,
           "type": "skill_defense",
-          "range": 0,
-          "base_damage": 0,
-          "base_defense": 0,
           "cost": 0,
-          "effect": "直到本回合結束之前\n接下來的O＋⬖次攻擊行動每一次都會獲得傷害+1\n這些行動不需要連續使用"
+          "effect": "直到本回合結束之前，接下來的O＋⬖次攻擊行動每一次都會獲得傷害+1，這些行動不需要連續使用"
         },
         {
           "id": 39,
           "name": "爆裂之骨",
           "level": 2,
           "type": "skill_defense",
-          "range": 0,
-          "base_damage": 0,
-          "base_defense": 0,
           "cost": 2,
-          "effect": "直到本回合結束之前\n接下來的O＋⬖次攻擊行動每一次都會獲得傷害+2\n這些行動不需要連續使用"
+          "effect": "直到本回合結束之前，接下來的O＋⬖次攻擊行動每一次都會獲得傷害+2，這些行動不需要連續使用"
         },
         {
           "id": 40,
           "name": "爆裂之魂",
           "level": 3,
           "type": "skill_defense",
-          "range": 0,
-          "base_damage": 0,
-          "base_defense": 0,
           "cost": 4,
-          "effect": "直到本回合結束之前\n接下來的O＋⬖次攻擊行動每一次都會獲得傷害+3\n這些行動不需要連續使用"
+          "effect": "直到本回合結束之前，接下來的O＋⬖次攻擊行動每一次都會獲得傷害+3，這些行動不需要連續使用"
         }
       ],
       "move": [
@@ -497,7 +484,7 @@
           "range": 2,
           "base_damage": 0,
           "cost": 0,
-          "effect": "射程2 傷害 O+⬖\n將對手向你的方向移動O格（不算對手的移動行動、不能將他穿過你）"
+          "effect": "射程2 傷害 O+⬖，將對手向你的方向移動O格（不算對手的移動行動、不能將他穿過你）"
         },
         {
           "id": 42,
@@ -507,7 +494,7 @@
           "range": 3,
           "base_damage": 0,
           "cost": 2,
-          "effect": "射程3 傷害 O+⬖\n將對手向你的方向移動O格（不算對手的移動行動、不能將他穿過你）"
+          "effect": "射程3 傷害 O+⬖，將對手向你的方向移動O格（不算對手的移動行動、不能將他穿過你）"
         },
         {
           "id": 43,
@@ -517,7 +504,7 @@
           "range": 4,
           "base_damage": 0,
           "cost": 4,
-          "effect": "射程4 傷害 O+⬖\n將對手向你的方向移動O格（不算對手的移動行動、不能將他穿過你）"
+          "effect": "射程4 傷害 O+⬖，將對手向你的方向移動O格（不算對手的移動行動、不能將他穿過你）"
         }
       ],
       "special": [
@@ -525,21 +512,1134 @@
           "id": 44,
           "name": "喚醒沉睡",
           "type": "special",
-          "effect": "無論處於哪一種狀態 立即獲得3個覺醒TOKEN（忽略上限值6）\n如果仍然處於沉睡狀態，你可以立即進入覺醒狀態"
+          "effect": "無論處於哪一種狀態 立即獲得3個覺醒TOKEN（忽略上限值6），如果仍然處於沉睡狀態，你可以立即進入覺醒狀態"
         },
         {
           "id": 45,
           "name": "白日夢魘",
           "type": "special",
-          "effect": "持續：直到下個回合開始，每當你的生命因承受傷害（非失去生命）而減少時\n抽取生命減少數量相同的牌（至多六張）"
+          "effect": "持續：直到下個回合開始，每當你的生命因承受傷害（非失去生命）而減少時，抽取生命減少數量相同的牌（至多六張）"
         },
         {
           "id": 46,
           "name": "血脈重鑄",
           "type": "special",
-          "effect": "無論處於哪一種狀態\n花費所有的覺醒TOKEN，每花費一個覺醒TOKEN恢復1點生命"
+          "effect": "無論處於哪一種狀態，花費所有的覺醒TOKEN，每花費一個覺醒TOKEN恢復1點生命"
+        }
+      ]
+    },
+    "alice": {
+      "attack": [
+        {
+          "id": 47,
+          "name": "開啟牌局",
+          "level": 1,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 1,
+          "cost": 0,
+          "effect": "射程1 傷害1，對手展示3張基本牌，每有一張他不能或不願意展示你獲得傷害+O，你可以選擇一張展示的牌從基礎供應牌庫獲得一張相同的牌放入棄牌堆，之後你的身份可以變為紅心皇后"
+        },
+        {
+          "id": 48,
+          "name": "扭轉牌局",
+          "level": 2,
+          "type": "skill_attack",
+          "range": 2,
+          "base_damage": 2,
+          "cost": 2,
+          "effect": "射程2 傷害2，對手展示4張基本牌，每有一張他不能或不願意展示你獲得傷害+O，你可以選擇一張展示的牌從基礎供應牌庫獲得一張相同的牌放入棄牌堆，之後你的身份可以變為紅心皇后"
+        },
+        {
+          "id": 49,
+          "name": "操控牌局",
+          "level": 3,
+          "type": "skill_attack",
+          "range": 3,
+          "base_damage": 3,
+          "cost": 4,
+          "effect": "射程3 傷害3，對手展示5張基本牌，每有一張他不能或不願意展示你獲得傷害+O，你可以選擇一張展示的牌從基礎供應牌庫獲得一張相同的牌放入棄牌堆，之後你的身份可以變為紅心皇后"
+        }
+      ],
+      "defense": [
+        {
+          "id": 50,
+          "name": "魔力技巧",
+          "level": 1,
+          "type": "skill_defense",
+          "base_defense": 1,
+          "cost": 0,
+          "effect": "防禦1，可以從手牌、棄牌堆移除1張基本牌，每移除一張牌，將一張等級不高於O的基本牌從基本牌庫放入棄牌堆，之後可以將身份變成瘋帽子"
+        },
+        {
+          "id": 51,
+          "name": "精神幻術",
+          "level": 2,
+          "type": "skill_defense",
+          "base_defense": 2,
+          "cost": 2,
+          "effect": "防禦2，可以從手牌、棄牌堆移除1張基本牌，每移除一張牌，將一張等級不高於O的基本牌從基本牌庫放入棄牌堆，之後可以將身份變成瘋帽子"
+        },
+        {
+          "id": 52,
+          "name": "帽子戲法",
+          "level": 3,
+          "type": "skill_defense",
+          "base_defense": 3,
+          "cost": 4,
+          "effect": "防禦3，可以從手牌、棄牌堆移除1張基本牌，每移除一張牌，將一張等級不高於O的基本牌從基本牌庫放入棄牌堆，之後可以將身份變成瘋帽子"
+        }
+      ],
+      "move": [
+        {
+          "id": 53,
+          "name": "詭異的敏捷",
+          "level": 1,
+          "type": "skill_move",
+          "cost": 0,
+          "effect": "向一個方向移動至多1+O格，在此過程中穿過對手，抽1張牌，之後可以將身份變成柴郡貓"
+        },
+        {
+          "id": 54,
+          "name": "詭異的隱蔽",
+          "level": 2,
+          "type": "skill_move",
+          "cost": 2,
+          "effect": "向一個方向移動至多2+O格，在此過程中穿過對手，抽2張牌，之後可以將身份變成柴郡貓"
+        },
+        {
+          "id": 55,
+          "name": "詭異的詭異",
+          "level": 3,
+          "type": "skill_move",
+          "cost": 4,
+          "effect": "向一個方向移動至多3+O格，在此過程中穿過對手，抽3張牌，之後可以將身份變成柴郡貓"
+        }
+      ],
+      "special": [
+        {
+          "id": 56,
+          "name": "無休止的派對",
+          "type": "special",
+          "effect": "在你本回合結束階段抽取卡牌之後，將你的手牌棄至四張立即開始一個你的新回合（連續使用不能超過三次）"
+        },
+        {
+          "id": 57,
+          "name": "精彩的奇妙日",
+          "type": "special",
+          "effect": "直到本回合結束前，你的攻擊牌、防禦牌、移動牌的值+1(會與遊戲中其他效果累積)"
+        },
+        {
+          "id": 58,
+          "name": "遊戲盡在掌控",
+          "type": "special",
+          "range": 3,
+          "base_damage": 3,
+          "effect": "射程3 傷害3，將你的手牌和/或棄牌堆中的至多5張基本牌洗入對手的牌庫"
+        }
+      ]
+    },
+    "mulan": {
+      "attack": [
+        {
+          "id": 59,
+          "name": "不容小覷",
+          "level": 1,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 1,
+          "cost": 0,
+          "effect": "射程1 傷害1+O，你可以將對手放置到你的另一個相鄰的格子，如果對手位於戰鬥軌道邊緣的格子你可以從他手牌中隨機棄掉一張牌"
+        },
+        {
+          "id": 60,
+          "name": "勢不可擋",
+          "level": 2,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 2,
+          "cost": 2,
+          "effect": "射程1 傷害2+O，你可以將對手放置到你的另一個相鄰的格子，如果對手位於戰鬥軌道邊緣的格子你可以從他手牌中隨機棄掉一張牌"
+        },
+        {
+          "id": 61,
+          "name": "堅不可摧",
+          "level": 3,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 3,
+          "cost": 4,
+          "effect": "射程1 傷害3+O，你可以將對手放置到你的另一個相鄰的格子，如果對手位於戰鬥軌道邊緣的格子你可以從他手牌中隨機棄掉一張牌"
+        }
+      ],
+      "defense": [
+        {
+          "id": 62,
+          "name": "以靜制動",
+          "level": 1,
+          "type": "skill_defense",
+          "cost": 0,
+          "effect": "防禦O，當你在本回合結束階段抽取卡牌時可以花費X點氣來額外抽取X張牌，X至多為1"
+        },
+        {
+          "id": 63,
+          "name": "以柔克剛",
+          "level": 2,
+          "type": "skill_defense",
+          "cost": 2,
+          "effect": "防禦O，當你在本回合結束階段抽取卡牌時可以花費X點氣來額外抽取X張牌，X至多為2"
+        },
+        {
+          "id": 64,
+          "name": "以弱勝強",
+          "level": 3,
+          "type": "skill_defense",
+          "cost": 4,
+          "effect": "防禦O，當你在本回合結束階段抽取卡牌時可以花費X點氣來額外抽取X張牌，X至多為3"
+        }
+      ],
+      "move": [
+        {
+          "id": 65,
+          "name": "永不退縮",
+          "level": 1,
+          "type": "skill_move",
+          "range": 1,
+          "base_damage": 1,
+          "cost": 0,
+          "effect": "射程1 傷害1，將對手擊退O格，之後將你放置到一個與對手相鄰的格子，如果對手位於戰鬥軌道的邊緣，你可以從他的手牌中隨機捨棄一張牌"
+        },
+        {
+          "id": 66,
+          "name": "毫不留情",
+          "level": 2,
+          "type": "skill_move",
+          "range": 1,
+          "base_damage": 2,
+          "cost": 2,
+          "effect": "射程1 傷害2，將對手擊退O格，之後將你放置到一個與對手相鄰的格子，如果對手位於戰鬥軌道的邊緣，你可以從他的手牌中隨機捨棄一張牌"
+        },
+        {
+          "id": 67,
+          "name": "絕不饒恕",
+          "level": 3,
+          "type": "skill_move",
+          "range": 1,
+          "base_damage": 3,
+          "cost": 4,
+          "effect": "射程1 傷害3，將對手擊退O格，之後將你放置到一個與對手相鄰的格子，如果對手位於戰鬥軌道的邊緣，你可以從他的手牌中隨機捨棄一張牌"
+        }
+      ],
+      "special": [
+        {
+          "id": 68,
+          "name": "氣沖雲霄",
+          "type": "special",
+          "effect": "當你在本回合結束階段抽取卡牌時，額外抽取4張牌"
+        },
+        {
+          "id": 69,
+          "name": "直面混沌",
+          "type": "special",
+          "effect": "將你放置到一個與對手相鄰的格子並立即獲得3點氣"
+        },
+        {
+          "id": 70,
+          "name": "雷霆一擊",
+          "type": "special",
+          "range": 1,
+          "effect": "射程1，立即花費你所有的氣來獲得傷害X，X等於你花費的氣的量"
+        }
+      ]
+    },
+    "kaguya": {
+      "attack": [
+        {
+          "id": 71,
+          "name": "領悟的光芒",
+          "level": 1,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 1,
+          "cost": 0,
+          "effect": "射程1 傷害1+O，當前擁有3點防禦即獲得傷害+1"
+        },
+        {
+          "id": 72,
+          "name": "領悟的榮耀",
+          "level": 2,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 2,
+          "cost": 2,
+          "effect": "射程1 傷害2+O，當前擁有3點防禦即獲得傷害+1"
+        },
+        {
+          "id": 73,
+          "name": "領悟的化身",
+          "level": 3,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 3,
+          "cost": 4,
+          "effect": "射程1 傷害3+O，當前擁有3點防禦即獲得傷害+1"
+        }
+      ],
+      "defense": [
+        {
+          "id": 74,
+          "name": "困惑的回聲",
+          "level": 1,
+          "type": "skill_defense",
+          "base_defense": 1,
+          "cost": 0,
+          "effect": "防禦1+O，展示你牌庫頂部的1張牌，如果是一張防禦牌（不能是通用牌）則將他加入手牌，否則，將他棄掉或是放回牌庫頂"
+        },
+        {
+          "id": 75,
+          "name": "久遠的回響",
+          "level": 2,
+          "type": "skill_defense",
+          "base_defense": 2,
+          "cost": 2,
+          "effect": "防禦2+O，展示你牌庫頂部的2張牌，如果是一張防禦牌（不能是通用牌）則將他加入手牌，否則，將他棄掉或是以原本順序放回牌庫頂"
+        },
+        {
+          "id": 76,
+          "name": "神性的召換",
+          "level": 3,
+          "type": "skill_defense",
+          "base_defense": 3,
+          "cost": 4,
+          "effect": "防禦3+O，展示你牌庫頂部的3張牌，如果是一張防禦牌（不能是通用牌）則將他加入手牌，否則，將他棄掉或是以原本順序放回牌庫頂"
+        }
+      ],
+      "move": [
+        {
+          "id": 77,
+          "name": "專注的自省",
+          "level": 1,
+          "type": "skill_move",
+          "range": 0,
+          "base_damage": 1,
+          "cost": 0,
+          "effect": "射程O 傷害1，你可以失去1點生命來移除你手牌或棄牌堆中的一張牌"
+        },
+        {
+          "id": 78,
+          "name": "頓悟的決心",
+          "level": 2,
+          "type": "skill_move",
+          "range": 0,
+          "base_damage": 2,
+          "cost": 2,
+          "effect": "射程O 傷害2，你可以失去1點生命來移除你手牌或棄牌堆中的一張牌，持續：在你下個回合開始階段，如果對手超出射程4-O，對他造成4點傷害"
+        },
+        {
+          "id": 79,
+          "name": "痛徹的淨化",
+          "level": 3,
+          "type": "skill_move",
+          "range": 0,
+          "base_damage": 3,
+          "cost": 4,
+          "effect": "射程O 傷害3，你可以失去1點生命來移除你手牌或棄牌堆中的一張牌，持續：在你下個回合開始階段，如果對手超出射程4-O，對他造成6點傷害"
+        }
+      ],
+      "special": [
+        {
+          "id": 80,
+          "name": "炙熱的竹刀",
+          "type": "special",
+          "effect": "持續：直到你下個回合開始時，你不會承受傷害也不會失去生命"
+        },
+        {
+          "id": 81,
+          "name": "注定的審判",
+          "type": "special",
+          "base_defense": 6,
+          "effect": "防禦6，持續：在你下個回合的開始階段，如果對手的防禦低於你的防禦他失去X點生命，X等於你的防禦與他的防禦之間的差值"
+        },
+        {
+          "id": 82,
+          "name": "躁動的血性",
+          "type": "special",
+          "base_damage": 3,
+          "effect": "將對手放置到一個與你相鄰的格子並造成3點傷害，持續：在你下個回合的開始階段，你可以將對手放置到一個與你相鄰的格子並對他造成3點傷害"
+        }
+      ]
+    },
+    "mermaid": {
+      "attack": [
+        {
+          "id": 83,
+          "name": "海妖的召喚",
+          "level": 1,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 1,
+          "cost": 0,
+          "effect": "射程1 傷害1+O，如果對手位於一個觸手所在的格子傷害+1，如果你位於一個觸手所在的格子能量+1"
+        },
+        {
+          "id": 84,
+          "name": "海妖的歌聲",
+          "level": 2,
+          "type": "skill_attack",
+          "range": 2,
+          "base_damage": 2,
+          "cost": 2,
+          "effect": "射程2 傷害2+O，如果對手位於一個觸手所在的格子傷害+2，如果你位於一個觸手所在的格子能量+2"
+        },
+        {
+          "id": 85,
+          "name": "海妖的尖嘯",
+          "level": 3,
+          "type": "skill_attack",
+          "range": 3,
+          "base_damage": 3,
+          "cost": 4,
+          "effect": "射程3 傷害3+O，如果對手位於一個觸手所在的格子傷害+3，如果你位於一個觸手所在的格子能量+3"
+        }
+      ],
+      "defense": [
+        {
+          "id": 86,
+          "name": "洶湧之怒",
+          "level": 1,
+          "type": "skill_defense",
+          "cost": 0,
+          "effect": "如果對手位於一個觸手所在的格子，對他造成O點傷害，你可以將自己放置到一個觸手所在的格子並獲得防禦1(不能與對手在同一個格子)"
+        },
+        {
+          "id": 87,
+          "name": "噴薄之怒",
+          "level": 2,
+          "type": "skill_defense",
+          "cost": 2,
+          "effect": "如果對手位於一個觸手所在的格子，對他造成O點傷害，你可以將自己放置到一個觸手所在的格子並獲得防禦2(不能與對手在同一個格子)"
+        },
+        {
+          "id": 88,
+          "name": "復仇之怒",
+          "level": 3,
+          "type": "skill_defense",
+          "cost": 4,
+          "effect": "如果對手位於一個觸手所在的格子，對他造成O點傷害，你可以將自己放置到一個觸手所在的格子並獲得防禦3(不能與對手在同一個格子)"
+        }
+      ],
+      "move": [
+        {
+          "id": 89,
+          "name": "深淵的蠶食",
+          "level": 1,
+          "type": "skill_move",
+          "cost": 0,
+          "effect": "選擇一個觸手並將他移動至多O格（至少移動1格），之後如果你位於一個觸手所在的格子則抽取1張牌"
+        },
+        {
+          "id": 90,
+          "name": "深淵的入侵",
+          "level": 2,
+          "type": "skill_move",
+          "cost": 2,
+          "effect": "選擇一個觸手並將他移動至多O格（至少移動1格），之後如果你位於一個觸手所在的格子則抽取2張牌，如果對手位於一個觸手所在的格子，則他必須捨棄1張手牌"
+        },
+        {
+          "id": 91,
+          "name": "深淵的征服",
+          "level": 3,
+          "type": "skill_move",
+          "cost": 4,
+          "effect": "選擇一個觸手並將他移動至多O格（至少移動1格），之後如果你位於一個觸手所在的格子則抽取3張牌，如果對手位於一個觸手所在的格子，則他必須捨棄2張手牌"
+        }
+      ],
+      "special": [
+        {
+          "id": 92,
+          "name": "人魚復興",
+          "type": "special",
+          "effect": "你的生命值上限減少至18，在你的回合結束時，恢復2點生命"
+        },
+        {
+          "id": 93,
+          "name": "遠古甦醒",
+          "type": "special",
+          "effect": "將戰鬥軌道上當前所有觸手移到你的位置上，對手每次對你造成的傷害-X，X等於你角色卡上觸手的數量，你的技能牌永久的變為他們相同等級的需求基本牌，在你回合結束時你必須失去1點生命"
+        },
+        {
+          "id": 94,
+          "name": "淨化之潮",
+          "type": "special",
+          "effect": "當一個觸手因任何原因進入到對手的格子時對手失去1點生命，當對手因任何原因進入到一個觸手所在的格子時，他失去X點生命，X等於這個格子上觸手的數量"
+        }
+      ]
+    },
+    "match_girl": {
+      "attack": [
+        {
+          "id": 95,
+          "name": "虛幻的願望",
+          "level": 1,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 1,
+          "cost": 0,
+          "effect": "射程1 傷害1+O，你可以花費能量強化此傷害，每花費三點能量傷害+1"
+        },
+        {
+          "id": 96,
+          "name": "隱密的期望",
+          "level": 2,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 2,
+          "cost": 2,
+          "effect": "射程1 傷害2+O，你可以花費能量強化此傷害，每花費三點能量傷害+1"
+        },
+        {
+          "id": 97,
+          "name": "無厭的奢望",
+          "level": 3,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 3,
+          "cost": 4,
+          "effect": "射程1 傷害3+O，你可以花費能量強化此傷害，每花費三點能量傷害+1"
+        }
+      ],
+      "defense": [
+        {
+          "id": 98,
+          "name": "惡魔的祭品",
+          "level": 1,
+          "type": "skill_defense",
+          "base_defense": 1,
+          "cost": 0,
+          "effect": "防禦1，可以失去X點生命來抽取X張牌，X至多為1"
+        },
+        {
+          "id": 99,
+          "name": "惡魔的賭注",
+          "level": 2,
+          "type": "skill_defense",
+          "base_defense": 1,
+          "cost": 2,
+          "effect": "防禦1，可以失去X點生命來抽取X張牌，X至多為2"
+        },
+        {
+          "id": 100,
+          "name": "惡魔的契約",
+          "level": 3,
+          "type": "skill_defense",
+          "base_defense": 1,
+          "cost": 4,
+          "effect": "防禦1，可以失去X點生命來抽取X張牌，X至多為3"
+        }
+      ],
+      "move": [
+        {
+          "id": 101,
+          "name": "失重的靈魂",
+          "level": 1,
+          "type": "skill_move",
+          "range": 1,
+          "base_damage": 1,
+          "cost": 0,
+          "effect": "射程1 傷害1，你可以從對手棄牌堆中將至多O張火柴放回到火柴牌庫，每以此放回一張，獲得1點能量"
+        },
+        {
+          "id": 102,
+          "name": "虧欠的靈魂",
+          "level": 2,
+          "type": "skill_move",
+          "range": 2,
+          "base_damage": 2,
+          "cost": 2,
+          "effect": "射程2 傷害2，你可以從對手棄牌堆中將至多O張火柴放回到火柴牌庫，每以此放回一張，獲得2點能量，恢復1點生命"
+        },
+        {
+          "id": 103,
+          "name": "殘破的靈魂",
+          "level": 3,
+          "type": "skill_move",
+          "range": 3,
+          "base_damage": 3,
+          "cost": 4,
+          "effect": "射程3 傷害3，你可以從對手棄牌堆中將至多O張火柴放回到火柴牌庫，每以此放回一張，獲得3點能量，恢復2點生命"
+        }
+      ],
+      "special": [
+        {
+          "id": 104,
+          "name": "地獄烈焰",
+          "type": "special",
+          "range": 1,
+          "effect": "射程1 傷害X，X為你當前擁有的能量數的一半（向上取整）"
+        },
+        {
+          "id": 105,
+          "name": "厄運降臨",
+          "type": "special",
+          "range": 3,
+          "effect": "射程3，棄掉對手牌庫頂部6張牌，每有一張火柴造成一點傷害"
+        },
+        {
+          "id": 106,
+          "name": "貪婪詛咒",
+          "type": "special",
+          "effect": "將火柴牌庫至多三張火柴放至對手牌庫頂"
+        }
+      ]
+    },
+    "dorothy": {
+      "attack": [
+        {
+          "id": 107,
+          "name": "目標確認",
+          "level": 1,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 1,
+          "cost": 0,
+          "effect": "射程1 傷害1+O，將對手擊退O格，如果對手位於戰鬥軌道邊緣而無法後退獲得傷害+X，X為無法後退的格子數量"
+        },
+        {
+          "id": 108,
+          "name": "目標鎖定",
+          "level": 2,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 2,
+          "cost": 2,
+          "effect": "射程1 傷害2+O，將對手擊退O格，如果對手位於戰鬥軌道邊緣而無法後退獲得傷害+X，X為無法後退的格子數量"
+        },
+        {
+          "id": 109,
+          "name": "目標清除",
+          "level": 3,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 3,
+          "cost": 4,
+          "effect": "射程1 傷害3+O，將對手擊退O格，如果對手位於戰鬥軌道邊緣而無法後退獲得傷害+X，X為無法後退的格子數量"
+        }
+      ],
+      "defense": [
+        {
+          "id": 110,
+          "name": "思想刺探",
+          "level": 1,
+          "type": "skill_defense",
+          "range": 6,
+          "cost": 0,
+          "effect": "射程6 傷害O，你可以從手牌中棄掉至多1張基本牌，抽取X+1張牌，X為你棄掉的卡牌數量"
+        },
+        {
+          "id": 111,
+          "name": "深度搜索",
+          "level": 2,
+          "type": "skill_defense",
+          "range": 7,
+          "cost": 2,
+          "effect": "射程7 傷害O，你可以從手牌中棄掉至多2張基本牌，抽取X+1張牌，X為你棄掉的卡牌數量"
+        },
+        {
+          "id": 112,
+          "name": "讀取完畢",
+          "level": 3,
+          "type": "skill_defense",
+          "range": 8,
+          "cost": 4,
+          "effect": "射程8 傷害O，你可以從手牌中棄掉至多3張基本牌，抽取X+1張牌，X為你棄掉的卡牌數量"
+        }
+      ],
+      "move": [
+        {
+          "id": 113,
+          "name": "發現敵蹤",
+          "level": 1,
+          "type": "skill_move",
+          "range": 1,
+          "base_damage": 1,
+          "cost": 0,
+          "effect": "射程1+O 傷害X+1，X等於你與對手之間格子數量"
+        },
+        {
+          "id": 114,
+          "name": "進入視野",
+          "level": 2,
+          "type": "skill_move",
+          "range": 2,
+          "base_damage": 1,
+          "cost": 2,
+          "effect": "射程2+O 傷害X+1，X等於你與對手之間格子數量"
+        },
+        {
+          "id": 115,
+          "name": "使命終結",
+          "level": 3,
+          "type": "skill_move",
+          "range": 3,
+          "base_damage": 1,
+          "cost": 4,
+          "effect": "射程3+O 傷害X+1，X等於你與對手之間格子數量"
+        }
+      ],
+      "special": [
+        {
+          "id": 116,
+          "name": "獅子",
+          "type": "special",
+          "range": 1,
+          "effect": "射程1，花費X個連擊TOKEN，獲得傷害X並獲得X點能量"
+        },
+        {
+          "id": 117,
+          "name": "鐵皮人",
+          "type": "special",
+          "effect": "花費X個連擊TOKEN，恢復X點生命"
+        },
+        {
+          "id": 118,
+          "name": "稻草人",
+          "type": "special",
+          "effect": "花費X個連擊TOKEN，抽取X/2張牌（向上取整）"
+        }
+      ]
+    },
+    "scheherazade": {
+      "attack": [
+        {
+          "id": 119,
+          "name": "消除夢境",
+          "level": 1,
+          "type": "skill_attack",
+          "range": 1,
+          "base_damage": 1,
+          "cost": 0,
+          "effect": "射程1 傷害1+O，你可以將至多1枚藍色命運TOKEN翻轉至紅色"
+        },
+        {
+          "id": 120,
+          "name": "銷毀記憶",
+          "level": 2,
+          "type": "skill_attack",
+          "range": 2,
+          "base_damage": 2,
+          "cost": 2,
+          "effect": "射程2 傷害2+O，你可以將至多2枚藍色命運TOKEN翻轉至紅色"
+        },
+        {
+          "id": 121,
+          "name": "扼殺存在",
+          "level": 3,
+          "type": "skill_attack",
+          "range": 3,
+          "base_damage": 3,
+          "cost": 4,
+          "effect": "射程3 傷害3+O，你可以將至多3枚藍色命運TOKEN翻轉至紅色"
+        }
+      ],
+      "defense": [
+        {
+          "id": 122,
+          "name": "浸沒之網",
+          "level": 1,
+          "type": "skill_defense",
+          "cost": 0,
+          "effect": "防禦O，將至多1枚命運TOKEN移動到另一個任意一個對手可以購買的供應牌庫上，持續：當一個對手購買一張牌時該供應牌庫上每有一枚命運TOKEN則他必須額外花費1點能量"
+        },
+        {
+          "id": 123,
+          "name": "沈迷之網",
+          "level": 2,
+          "type": "skill_defense",
+          "cost": 2,
+          "effect": "防禦O，將至多2枚命運TOKEN移動到另一個任意一個或多個對手可以購買的供應牌庫上，持續：當一個對手購買一張牌時該供應牌庫上每有一枚命運TOKEN則他必須額外花費1點能量"
+        },
+        {
+          "id": 124,
+          "name": "消融之網",
+          "level": 3,
+          "type": "skill_defense",
+          "cost": 4,
+          "effect": "防禦O，將至多3枚命運TOKEN移動到另一個任意一個或多個對手可以購買的供應牌庫上，持續：當一個對手購買一張牌時該供應牌庫上每有一枚命運TOKEN則他必須額外花費1點能量"
+        }
+      ],
+      "move": [
+        {
+          "id": 125,
+          "name": "監視之眼",
+          "level": 1,
+          "type": "skill_move",
+          "range": 1,
+          "base_damage": 1,
+          "cost": 0,
+          "effect": "射程1 傷害1，展示對手牌庫頂部的O張牌，每有一張來源於帶有藍色命運TOKEN的牌庫的牌將該牌庫上的1枚藍色命運TOKEN翻轉至紅色，之後將每張展示的牌棄掉或以原本順序放回"
+        },
+        {
+          "id": 126,
+          "name": "操縱之手",
+          "level": 2,
+          "type": "skill_move",
+          "range": 2,
+          "base_damage": 2,
+          "cost": 2,
+          "effect": "射程2 傷害2，展示對手牌庫頂部的O張牌，每有一張來源於帶有藍色命運TOKEN的牌庫的牌將該牌庫上的1枚藍色命運TOKEN翻轉至紅色，之後將每張展示的牌棄掉或以原本順序放回"
+        },
+        {
+          "id": 127,
+          "name": "支配之腦",
+          "level": 3,
+          "type": "skill_move",
+          "range": 3,
+          "base_damage": 3,
+          "cost": 4,
+          "effect": "射程3 傷害3，展示對手牌庫頂部的O張牌，每有一張來源於帶有藍色命運TOKEN的牌庫的牌將該牌庫上的1枚藍色命運TOKEN翻轉至紅色，之後將每張展示的牌棄掉或以原本順序放回"
+        }
+      ],
+      "special": [
+        {
+          "id": 128,
+          "name": "系統刪除",
+          "type": "special",
+          "range": 3,
+          "base_damage": 3,
+          "effect": "射程3 傷害3，選擇一個帶有命運TOKEN的供應牌庫並檢查對手的牌庫，從對手牌庫中棄掉所有來源於該牌庫的牌並獲得傷害X，X等於以此棄掉的卡牌數量，之後重洗他的牌庫"
+        },
+        {
+          "id": 129,
+          "name": "無法自拔",
+          "type": "special",
+          "range": 3,
+          "base_damage": 3,
+          "effect": "射程3 傷害3，選擇一個帶有命運TOKEN的供應牌庫，在對手棄牌堆中每有一張來源於該供應牌庫的牌則傷害+1(如果該供應牌庫帶有紅色命運TOKEN則傷害+2)"
+        },
+        {
+          "id": 130,
+          "name": "切斷通路",
+          "type": "special",
+          "range": 3,
+          "effect": "射程3 傷害X，將至多3枚藍色命運TOKEN翻轉至紅色，X等於以此翻轉的命運TOKEN的數量"
         }
       ]
     }
+  },
+  "transformation_cards": {
+    "little_red_hood": [
+      {
+        "id": 135,
+        "name": "過載燃燒",
+        "type": "transformation",
+        "character": "little_red_hood",
+        "effect": "當你使用一個移動技能或是攻擊技能時，可以捨棄至多一張技能牌來獲得傷害X，X為你捨棄的技能牌等級"
+      },
+      {
+        "id": 136,
+        "name": "兜帽系統",
+        "type": "transformation",
+        "character": "little_red_hood",
+        "effect": "每當對手對你造成傷害時，可以捨棄至多一張技能牌來將傷害減少X，X為你捨棄的技能牌等級"
+      },
+      {
+        "id": 137,
+        "name": "變異感應",
+        "type": "transformation",
+        "character": "little_red_hood",
+        "effect": "當你使用一個移動技能或是攻擊技能時，可以捨棄至多一張技能牌來獲得射程+X，X為你捨棄的技能牌等級"
+      },
+      {
+        "id": 138,
+        "name": "板載緩存",
+        "type": "transformation",
+        "character": "little_red_hood",
+        "effect": "行動回合時可以將一張手牌存放到此牌上（此牌只能存放至多一張）此牌不會被棄至棄牌堆中，行動回合時可以將存放在此牌上的牌加入你的手牌"
+      }
+    ],
+    "snow_white": [
+      {
+        "id": 139,
+        "name": "水晶之棺",
+        "type": "transformation",
+        "character": "snow_white",
+        "effect": "當你透過一個攻擊行動或是一個攻擊技能對對手造成至少兩點傷害時，將中毒牌庫頂部1張牌放入他的棄牌堆"
+      },
+      {
+        "id": 140,
+        "name": "墮落之劫",
+        "type": "transformation",
+        "character": "snow_white",
+        "effect": "當你要透過一個防禦技能將中毒牌放入對手的棄牌堆時，可以選擇將其中1張中毒牌洗入他的牌庫來代替放入棄牌堆"
+      },
+      {
+        "id": 141,
+        "name": "劇毒之蝕",
+        "type": "transformation",
+        "character": "snow_white",
+        "effect": "當你透過一個移動行動（並非移動技能）穿過對手時，或是對手透過一個移動行動穿過你時，可以將中毒牌庫頂部一張牌放入他的棄牌堆"
+      },
+      {
+        "id": 142,
+        "name": "至純之毒",
+        "type": "transformation",
+        "character": "snow_white",
+        "effect": "當一張中毒牌進入對手的棄牌堆時他額外失去1點生命，此蛻變牌可以累積"
+      }
+    ],
+    "sleeping_beauty": [
+      {
+        "id": 143,
+        "name": "放血療法",
+        "type": "transformation",
+        "character": "sleeping_beauty",
+        "effect": "每回合限一次，當你需要為一個行動或技能打出一張基本牌時，你可以選擇失去2/4/6點生命，將其視作你打出一張Lv1/Lv2/Lv3的基本牌（不能因此獲得能量）"
+      },
+      {
+        "id": 144,
+        "name": "血祭之禮",
+        "type": "transformation",
+        "character": "sleeping_beauty",
+        "effect": "每回合限一次，當你對對手造成至少2/4/6點傷害時，你可以將棄牌堆中一張等級不超過Lv1/Lv2/Lv3的攻擊牌（不能是通用牌）加入你的手牌"
+      },
+      {
+        "id": 145,
+        "name": "精神屏障",
+        "type": "transformation",
+        "character": "sleeping_beauty",
+        "effect": "當你使用一個移動技能時，你可以同時獲得X點防禦，X等於這個技能的等級"
+      },
+      {
+        "id": 146,
+        "name": "強制治療",
+        "type": "transformation",
+        "character": "sleeping_beauty",
+        "effect": "立即恢復5點生命，移除此牌"
+      }
+    ],
+    "alice": [
+      {
+        "id": 147,
+        "name": "砍掉她的頭",
+        "type": "transformation",
+        "character": "alice",
+        "effect": "當你的身份為紅心皇后時，每當你要通過攻擊技能將一張牌放入你的棄牌堆時，你可以將他加入手牌來代替"
+      },
+      {
+        "id": 148,
+        "name": "仙境降臨",
+        "type": "transformation",
+        "character": "alice",
+        "effect": "當你的身份為瘋帽子時，當你將要通過一個防禦技能將牌放入你的棄牌堆時，你可以選擇將其中一張牌加入你的手牌來代替"
+      },
+      {
+        "id": 149,
+        "name": "我們全是瘋子",
+        "type": "transformation",
+        "character": "alice",
+        "effect": "當你的身份為柴郡貓時，通過一個行動穿過對手或是對手穿過你時，可以抽1張牌"
+      },
+      {
+        "id": 150,
+        "name": "開始我的表演",
+        "type": "transformation",
+        "character": "alice",
+        "effect": "當你在回合結束階段抽取卡牌時，額外抽取一張牌，這張蛻變牌可以疊加"
+      }
+    ],
+    "mulan": [
+      {
+        "id": 151,
+        "name": "氣慣全身",
+        "type": "transformation",
+        "character": "mulan",
+        "effect": "當你使用一個攻擊行動或是攻擊技能時，你可以花費X點氣來獲得傷害+X，X至多為3"
+      },
+      {
+        "id": 152,
+        "name": "主宰命運",
+        "type": "transformation",
+        "character": "mulan",
+        "effect": "在你回合結束階段抽取卡牌之後，你可以棄掉1張手牌，之後再抽取1張牌"
+      },
+      {
+        "id": 153,
+        "name": "長驅直入",
+        "type": "transformation",
+        "character": "mulan",
+        "effect": "當你使用一個移動行動時，你可以花費X點氣，向相同方向額外移動X格，X至多為3"
+      },
+      {
+        "id": 154,
+        "name": "暴風前夕",
+        "type": "transformation",
+        "character": "mulan",
+        "effect": "在你的回合開始階段，獲得1點氣，這張蛻變牌的效果可以累積"
+      }
+    ],
+    "kaguya": [
+      {
+        "id": 155,
+        "name": "懲戒時刻",
+        "type": "transformation",
+        "character": "kaguya",
+        "effect": "防禦值上限+1，每回合限一次，在你的回合內，你可以將一張防禦牌當作一張相同等級的攻擊牌來使用"
+      },
+      {
+        "id": 156,
+        "name": "血色月光",
+        "type": "transformation",
+        "character": "kaguya",
+        "effect": "防禦值上限+1，在你的回合的清理階段，每重置3點防禦即抽取1張牌"
+      },
+      {
+        "id": 157,
+        "name": "靈性本能",
+        "type": "transformation",
+        "character": "kaguya",
+        "effect": "防禦值上限+1，每個自己的行動回合限一次：如果對手防禦低於你的防禦，你可以將他向任意方向移動一格"
+      },
+      {
+        "id": 158,
+        "name": "月下沉思",
+        "type": "transformation",
+        "character": "kaguya",
+        "effect": "在你回合結束時獲得防禦2"
+      }
+    ],
+    "mermaid": [
+      {
+        "id": 159,
+        "name": "暴風之蝕",
+        "type": "transformation",
+        "character": "mermaid",
+        "effect": "對手位於一個觸手所在的格子時，你可以忽略射程1的限制對他使用攻擊行動"
+      },
+      {
+        "id": 160,
+        "name": "神秘共鳴",
+        "type": "transformation",
+        "character": "mermaid",
+        "effect": "當你位於一個觸手所在的格子時，對手每次對你造成的傷害-1，每張位於觸手所在格子的遺跡牌都被視為與你在同一個格子"
+      },
+      {
+        "id": 161,
+        "name": "海的女兒",
+        "type": "transformation",
+        "character": "mermaid",
+        "effect": "在使用一個移動行動之後，你可以選擇一個觸手將他移動至多X格，X為該次移動行動的O的一半（向下取整）"
+      },
+      {
+        "id": 162,
+        "name": "暗潮湧動",
+        "type": "transformation",
+        "character": "mermaid",
+        "effect": "立即獲得一個新的觸手並將他放置到你所在的戰鬥軌道的任意格子，如果必殺牌「遠古甦醒」正在生效，則將觸手放到你的角色卡上，之後移除此牌"
+      }
+    ],
+    "match_girl": [
+      {
+        "id": 163,
+        "name": "痛苦的儀式",
+        "type": "transformation",
+        "character": "match_girl",
+        "effect": "當你使用攻擊行動或是攻擊技能時，可以從對手棄牌堆將至多一張火柴放回火柴牌庫，該次傷害+2"
+      },
+      {
+        "id": 164,
+        "name": "放縱的渴望",
+        "type": "transformation",
+        "character": "match_girl",
+        "effect": "當你使用一個防禦技能時，可以從對手棄牌堆將至多1張火柴放回火柴牌庫來額外抽一張牌"
+      },
+      {
+        "id": 165,
+        "name": "魔鬼的凝視",
+        "type": "transformation",
+        "character": "match_girl",
+        "effect": "在你的生命因承受傷害而減少後（非失去生命），可以從對手棄牌堆將至多1張火柴放回火柴牌庫，向任意方向移動一格（並非移動行動）"
+      },
+      {
+        "id": 166,
+        "name": "火焰的捉弄",
+        "type": "transformation",
+        "character": "match_girl",
+        "effect": "當對手使用一張火柴牌時額外獲得一點能量（可與其他蛻變牌累積），火柴牌不能作為攻擊牌使用"
+      },
+      {
+        "id": 167,
+        "name": "欲望的捉弄",
+        "type": "transformation",
+        "character": "match_girl",
+        "effect": "當對手使用一張火柴牌時額外獲得一點能量（可與其他蛻變牌累積），火柴牌不能作為防禦牌使用"
+      },
+      {
+        "id": 168,
+        "name": "命運的捉弄",
+        "type": "transformation",
+        "character": "match_girl",
+        "effect": "當對手使用一張火柴牌時額外獲得一點能量（可與其他蛻變牌累積），火柴牌不能作為移動牌使用"
+      }
+    ],
+    "dorothy": [
+      {
+        "id": 169,
+        "name": "殺戮指令",
+        "type": "transformation",
+        "character": "dorothy",
+        "effect": "在你使用一個攻擊行動後如果你立即使用另一個攻擊行動並造成傷害大於前一個，完成一次連擊並獲得一個連擊TOKEN"
+      },
+      {
+        "id": 170,
+        "name": "超越機器",
+        "type": "transformation",
+        "character": "dorothy",
+        "effect": "每當你完成一次連擊，如果後一個技能的等級高於前一個，額外獲得1個連擊TOKEN（可以與其他蛻變牌效果累積）"
+      },
+      {
+        "id": 171,
+        "name": "獲准極刑",
+        "type": "transformation",
+        "character": "dorothy",
+        "effect": "在你使用任意一個技能之後，你可以從手牌棄掉任意數量的移動牌（或通用牌），將對手移動至多X格，X為你棄掉的所有卡牌O之和（不會打破連擊狀態）"
+      },
+      {
+        "id": 172,
+        "name": "無所遁形",
+        "type": "transformation",
+        "character": "dorothy",
+        "effect": "每當你完成一次連擊，額外獲得1個連擊TOKEN（可以與其他蛻變牌效果累積）"
+      }
+    ],
+    "scheherazade": [
+      {
+        "id": 173,
+        "name": "命運之手",
+        "type": "transformation",
+        "character": "scheherazade",
+        "effect": "當你透過一個攻擊行動對對手造成至少3點傷害時，你可以將至多1枚藍色命運TOKEN翻轉至紅色"
+      },
+      {
+        "id": 174,
+        "name": "改寫欲望",
+        "type": "transformation",
+        "character": "scheherazade",
+        "effect": "當對手購買一張牌時，該牌庫上每有一枚命運TOKEN，對手失去1點生命"
+      },
+      {
+        "id": 175,
+        "name": "重組思想",
+        "type": "transformation",
+        "character": "scheherazade",
+        "effect": "當位於相同軌道的對手在他的回合結束階段抽取卡牌之前，展示他牌庫頂的2張牌，每有一張來源於帶有命運TOKEN的牌庫的牌，則他為該牌庫上的每一枚命運TOKEN失去1點生命並棄掉該牌，之後將其他的牌放回"
+      },
+      {
+        "id": 176,
+        "name": "童話編織者",
+        "type": "transformation",
+        "character": "scheherazade",
+        "effect": "立即獲得一枚新的藍色命運TOKEN並放置到任意一個對手可以購買的供應牌庫上，之後移除此牌"
+      }
+    ]
   }
 }

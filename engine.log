@@ -1,14 +1,20 @@
 [INIT] Engine logging initialized
-[2025-06-09 22:51:28] Basic buy deck initialized:
-[2025-06-09 22:51:28]   Attack: LV1=18, LV2=18, LV3=18
-[2025-06-09 22:51:28]   Defense: LV1=18, LV2=18, LV3=18
-[2025-06-09 22:51:28]   Move: LV1=18, LV2=18, LV3=18
-[2025-06-09 22:51:28]   General: LV1=18, LV2=0, LV3=0
-[2025-06-09 22:51:28] After character deck setup:
-[2025-06-09 22:51:28]   Attack: LV1=12, LV2=18, LV3=18
-[2025-06-09 22:51:28]   Defense: LV1=12, LV2=18, LV3=18
-[2025-06-09 22:51:28]   Move: LV1=12, LV2=18, LV3=18
-[2025-06-09 22:51:28]   General: LV1=18
-[2025-06-09 22:51:28] Initial positions: Player 0 at (3,0) position 4, Player 1 at (5,0) position 6
-[2025-06-09 22:51:28] State machine initialized
-[2025-06-09 22:51:28] Game initialized: Player 0 (0) vs Player 1 (1)
+[2025-06-10 22:48:21] Basic buy deck initialized:
+[2025-06-10 22:48:21]   Attack: LV1=18, LV2=18, LV3=18
+[2025-06-10 22:48:21]   Defense: LV1=18, LV2=18, LV3=18
+[2025-06-10 22:48:21]   Move: LV1=18, LV2=18, LV3=18
+[2025-06-10 22:48:21]   General: LV1=18, LV2=0, LV3=0
+[2025-06-10 22:48:21] After character deck setup:
+[2025-06-10 22:48:21]   Attack: LV1=12, LV2=18, LV3=18
+[2025-06-10 22:48:21]   Defense: LV1=12, LV2=18, LV3=18
+[2025-06-10 22:48:21]   Move: LV1=12, LV2=18, LV3=18
+[2025-06-10 22:48:21]   General: LV1=18
+[2025-06-10 22:48:21] Initial positions: Player 0 at (3,0) position 4, Player 1 at (5,0) position 6
+[2025-06-10 22:48:21] State machine initialized
+[2025-06-10 22:48:21] Game initialized: Player 0 (0) vs Player 1 (1)
+[2025-06-10 22:48:33] Processing CHOOSE_MOVE action: 1
+[2025-06-10 22:48:33] State transition: 5 -> 9
+[2025-06-10 22:48:40] Stopping attack card usage
+[2025-06-10 22:48:40] State transition: 9 -> 5
+[2025-06-10 22:48:56] Processing CHOOSE_MOVE action: 0
+[2025-06-10 22:48:56] State transition: 5 -> 7

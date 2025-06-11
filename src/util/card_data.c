@@ -110,6 +110,18 @@ card_type get_card_type(int32_t card_id) {
     return card ? card->type : CARD_TYPE_UNKNOWN;
 }
 
+// Get card name
+const char* get_card_name(int32_t card_id) {
+    card_data* card = get_card_data(card_id);
+    return card ? card->name : "Unknown Card";
+}
+
+// Get card level
+int get_card_level(int32_t card_id) {
+    card_data* card = get_card_data(card_id);
+    return card ? card->level : 0;
+}
+
 // Note: Removed unused functions: get_card_buy_cost, get_card_level, 
 // is_basic_card, is_skill_card
 
