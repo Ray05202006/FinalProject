@@ -55,4 +55,8 @@ int get_card_move_value(int32_t card_id);
 // ========== Validation ==========
 // (Most validation functions moved to inline state machine validation)
 
+// ========== Combat and Range Functions ==========
+bool is_target_in_range(game* g, int target_player_id);
+int calculate_distance(uint8_t x1, uint8_t y1, uint8_t x2, uint8_t y2);
+
 #endif // GAME_ENGINE_H

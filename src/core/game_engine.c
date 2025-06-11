@@ -366,6 +366,10 @@ bool validate_use_mov(game* g, void* input_data);
 void process_use_mov_action(game* g, void* input_data);
 enum state get_next_state_use_mov(game* g, void* input_data);
 
+bool validate_use_skill(game* g, void* input_data);
+void process_use_skill_action(game* g, void* input_data);
+enum state get_next_state_use_skill(game* g, void* input_data);
+
 bool validate_buy_card_type(game* g, void* input_data);
 void process_buy_card_type_action(game* g, void* input_data);
 enum state get_next_state_buy_card_type(game* g, void* input_data);
@@ -410,6 +414,12 @@ void init_state_machine() {
     state_handlers[USE_MOV].validate_input = validate_use_mov;
     state_handlers[USE_MOV].process_action = process_use_mov_action;
     state_handlers[USE_MOV].get_next_state = get_next_state_use_mov;
+    
+    // Setup USE_SKILL state handler
+    state_handlers[USE_SKILL].current_state = USE_SKILL;
+    state_handlers[USE_SKILL].validate_input = validate_use_skill;
+    state_handlers[USE_SKILL].process_action = process_use_skill_action;
+    state_handlers[USE_SKILL].get_next_state = get_next_state_use_skill;
     
     // Setup BUY_CARD_TYPE state handler
     state_handlers[BUY_CARD_TYPE].current_state = BUY_CARD_TYPE;
@@ -841,6 +851,89 @@ enum state get_next_state_use_mov(game* g, void* input_data) {
     }
     
     return USE_MOV;
+}
+
+// ========== USE_SKILL State Implementation ==========
+
+bool validate_use_skill(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_index == 0) return true; // 0 means stop using cards
+    
+    // Check if card index is valid (1-based)
+    // Total skill cards = attackSkill + defenseSkill + moveSkill
+    int total_skill_cards = current_player->attackSkill.SIZE + 
+                           current_player->defenseSkill.SIZE + 
+                           current_player->moveSkill.SIZE;
+    
+    if (*card_index < 1 || *card_index > total_skill_cards) {
+        log_engine("Invalid skill card index %d (total skill cards: %d)", *card_index, total_skill_cards);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_use_skill_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_index == 0) {
+        log_engine("Stopping skill card usage");
+        return;
+    }
+    
+    // Map index to specific skill deck
+    int32_t card_id = -1;
+    vector* source_deck = NULL;
+    int deck_index = -1;
+    
+    if (*card_index <= current_player->attackSkill.SIZE) {
+        // Attack skill card
+        deck_index = *card_index - 1;
+        card_id = current_player->attackSkill.array[deck_index];
+        source_deck = &current_player->attackSkill;
+        log_engine("Using attack skill card ID %d", card_id);
+    } else if (*card_index <= current_player->attackSkill.SIZE + current_player->defenseSkill.SIZE) {
+        // Defense skill card
+        deck_index = *card_index - current_player->attackSkill.SIZE - 1;
+        card_id = current_player->defenseSkill.array[deck_index];
+        source_deck = &current_player->defenseSkill;
+        log_engine("Using defense skill card ID %d", card_id);
+    } else {
+        // Move skill card
+        deck_index = *card_index - current_player->attackSkill.SIZE - current_player->defenseSkill.SIZE - 1;
+        card_id = current_player->moveSkill.array[deck_index];
+        source_deck = &current_player->moveSkill;
+        log_engine("Using move skill card ID %d", card_id);
+    }
+    
+    if (card_id != -1 && source_deck && deck_index >= 0) {
+        // Add skill card to hand
+        pushbackVector(&current_player->hand, card_id);
+        
+        // Remove from skill deck
+        eraseVector(source_deck, deck_index);
+        
+        log_engine("Skill card ID %d added to hand", card_id);
+    }
+}
+
+enum state get_next_state_use_skill(game* g, void* input_data) {
+    if (!g || !input_data) return USE_SKILL;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    
+    if (*card_index == 0) {
+        return CHOOSE_MOVE;
+    }
+    
+    return USE_SKILL;
 }
 
 // ========== BUY_CARD_TYPE State Implementation ==========

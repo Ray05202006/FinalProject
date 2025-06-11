@@ -220,35 +220,39 @@ void process_player_input(int ch, game *current_game_state) {
             case USE_SKILL:
                 if (ch >= '0' && ch <= '9') {
                     int card_idx;
-                    int hand_size = current_game_state->players[0].hand.SIZE;
+                    int total_skills = current_game_state->players[0].attackSkill.SIZE + 
+                                     current_game_state->players[0].defenseSkill.SIZE + 
+                                     current_game_state->players[0].moveSkill.SIZE;
                     
                     if (ch == '0') {
                         card_idx = 0; // Cancel or stop
-                    } else if (hand_size <= 9) {
-                        card_idx = ch - '0'; // Single digit for small hands
+                    } else if (total_skills <= 9) {
+                        card_idx = ch - '0'; // Single digit for small skill decks
                     } else {
-                        // For larger hands, need multi-digit input
-                        card_idx = get_multi_digit_input("Skill card", hand_size);
+                        // For larger skill decks, need multi-digit input
+                        card_idx = get_multi_digit_input("Skill card", total_skills);
                         if (card_idx == -1) {
                             break; // User cancelled
                         }
                     }
                     
                     // Basic validation for card index
-                    if (card_idx == 0 || card_idx <= hand_size) {
+                    if (card_idx == 0 || card_idx <= total_skills) {
                         send_data(&card_idx, sizeof(card_idx));
                         // Clear any previous error messages
                         mvprintw(LINES - 1, 0, "                                                              ");
                     } else {
-                        mvprintw(LINES - 1, 0, "ERROR: Invalid card index");
+                        mvprintw(LINES - 1, 0, "ERROR: Invalid skill card index");
                         refresh();
                     }
                 } else if (ch == '\n' || ch == '\r') {
-                    // Enter key for multi-digit input when hand size > 9
-                    int hand_size = current_game_state->players[0].hand.SIZE;
-                    if (hand_size > 9) {
-                        int card_idx = get_multi_digit_input("Skill card", hand_size);
-                        if (card_idx != -1 && (card_idx == 0 || card_idx <= hand_size)) {
+                    // Enter key for multi-digit input when skill count > 9
+                    int total_skills = current_game_state->players[0].attackSkill.SIZE + 
+                                     current_game_state->players[0].defenseSkill.SIZE + 
+                                     current_game_state->players[0].moveSkill.SIZE;
+                    if (total_skills > 9) {
+                        int card_idx = get_multi_digit_input("Skill card", total_skills);
+                        if (card_idx != -1 && (card_idx == 0 || card_idx <= total_skills)) {
                             send_data(&card_idx, sizeof(card_idx));
                             mvprintw(LINES - 1, 0, "                                                              ");
                         } else if (card_idx != -1) {
@@ -475,13 +479,18 @@ void process_card_selection_input(int key, game *current_game_state, card_select
 void process_card_selection_from_navigation(game *current_game_state, selection_state_t *selection) {
     if (!current_game_state || !selection) return;
     
-    if (selection->selected_box != BOX_PLAYER_HAND) return;
-    
+    if (selection->highlighted_box != BOX_PLAYER_HAND && 
+        selection->highlighted_box != BOX_PLAYER_ATTACK_SKILLS &&
+        selection->highlighted_box != BOX_PLAYER_DEFENSE_SKILLS &&
+        selection->highlighted_box != BOX_PLAYER_MOVE_SKILLS ) {
+        return;
+    }
+
     player* current_player = &current_game_state->players[0];
     if (current_player->hand.SIZE == 0) return;
     
-    // Get the selected card index (convert from navigation card index to 1-based game index)
-    int card_idx = selection->selected_card_index + 1;
+    // Get the highlighted card index (convert from navigation card index to 1-based game index)
+    int card_idx = selection->highlighted_card_index + 1;
     
     // Validate the card selection
     validation_result result = validate_card_index_input(card_idx, current_game_state, current_game_state->status);

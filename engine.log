@@ -1,20 +1,56 @@
 [INIT] Engine logging initialized
-[2025-06-10 22:48:21] Basic buy deck initialized:
-[2025-06-10 22:48:21]   Attack: LV1=18, LV2=18, LV3=18
-[2025-06-10 22:48:21]   Defense: LV1=18, LV2=18, LV3=18
-[2025-06-10 22:48:21]   Move: LV1=18, LV2=18, LV3=18
-[2025-06-10 22:48:21]   General: LV1=18, LV2=0, LV3=0
-[2025-06-10 22:48:21] After character deck setup:
-[2025-06-10 22:48:21]   Attack: LV1=12, LV2=18, LV3=18
-[2025-06-10 22:48:21]   Defense: LV1=12, LV2=18, LV3=18
-[2025-06-10 22:48:21]   Move: LV1=12, LV2=18, LV3=18
-[2025-06-10 22:48:21]   General: LV1=18
-[2025-06-10 22:48:21] Initial positions: Player 0 at (3,0) position 4, Player 1 at (5,0) position 6
-[2025-06-10 22:48:21] State machine initialized
-[2025-06-10 22:48:21] Game initialized: Player 0 (0) vs Player 1 (1)
-[2025-06-10 22:48:33] Processing CHOOSE_MOVE action: 1
-[2025-06-10 22:48:33] State transition: 5 -> 9
-[2025-06-10 22:48:40] Stopping attack card usage
-[2025-06-10 22:48:40] State transition: 9 -> 5
-[2025-06-10 22:48:56] Processing CHOOSE_MOVE action: 0
-[2025-06-10 22:48:56] State transition: 5 -> 7
+[2025-06-11 17:08:49] Basic buy deck initialized:
+[2025-06-11 17:08:49]   Attack: LV1=54, LV2=54, LV3=54
+[2025-06-11 17:08:49]   Defense: LV1=0, LV2=0, LV3=0
+[2025-06-11 17:08:49]   Move: LV1=0, LV2=0, LV3=0
+[2025-06-11 17:08:49]   General: LV1=0, LV2=0, LV3=0
+[2025-06-11 17:08:49] After character deck setup:
+[2025-06-11 17:08:49]   Attack: LV1=48, LV2=54, LV3=54
+[2025-06-11 17:08:49]   Defense: LV1=0, LV2=0, LV3=0
+[2025-06-11 17:08:49]   Move: LV1=0, LV2=0, LV3=0
+[2025-06-11 17:08:49]   General: LV1=0
+[2025-06-11 17:08:49] Initial positions: Player 0 at (3,0) position 4, Player 1 at (5,0) position 6
+[2025-06-11 17:08:49] State machine initialized
+[2025-06-11 17:08:49] Game initialized: Player 0 (0) vs Player 1 (1)
+
+
+navigation mode改成都要按enter才會確定要改變成選擇的details     
+    方向鍵右:
+        玩家出牌區域->玩家已解鎖蛻變牌->基礎牌庫
+        對手出牌區域->對手已解鎖蛻變牌->基礎牌庫
+        玩家技能牌庫->玩家手牌->玩家deck->玩家墓地
+        對手技能牌庫->對手手牌->對手deck->對手墓地
+    方向鍵左:
+        玩家出牌區域<-已解鎖蛻變牌<-基礎牌庫
+        對手出牌區域<-對手已解鎖蛻變牌<-基礎牌庫
+        玩家技能牌庫<-玩家手牌<-玩家deck<-玩家墓地
+        對手技能牌庫<-對手手牌<-對手deck<-對手墓地
+    方向鍵上:
+        玩家技能牌庫->玩家出牌區域->對手出牌區域->玩家技能牌庫
+        玩家手牌->玩家已解鎖蛻變牌->對手已解鎖蛻變牌->對手手牌
+        玩家deck->對手deck
+        玩家墓地->基礎牌庫->對手墓地
+    方向鍵下:
+        玩家技能牌庫<-玩家出牌區域<-對手出牌區域<-玩家技能牌庫
+        玩家手牌<-玩家已解鎖蛻變牌<-對手已解鎖蛻變牌<-對手手牌
+        玩家deck<-對手deck
+        玩家墓地<-基礎牌庫<-對手墓地
+
+select_kind_skill:  (由玩家在navigation mode選擇技能牌庫按下enter後會進入選擇技能牌庫的模式)
+    預設:ATK
+    方向鍵右:
+        ATK->DEF->MOV
+    方向鍵左:
+        ATK<-DEF<-MOV
+
+select_card:  (由玩家在navigation mode選擇手牌牌庫按下enter後 和 由玩家在select_kind_skill其中一種牌按下enter後會進入的模式)
+    #一頁最多顯示6張牌
+    預設:第一張牌
+    方向鍵右:
+        第一張牌->第二張牌->第三張牌->第四張牌->第五張牌->第六張牌->下一頁
+    方向鍵左:
+        上一頁<-第一張牌<-第二張牌<-第三張牌<-第四張牌<-第五張牌<-第六張牌
+    J:
+        前一頁
+    K:
+        下一頁
