@@ -27,8 +27,8 @@ void run_tui() {
         
         // Auto-enter navigation mode for card selection states
         if (game_state.status == USE_ATK || game_state.status == USE_DEF || game_state.status == USE_MOV) {
-            if (!selection.navigation_mode) {
-                selection.navigation_mode = true;
+            if (selection.current_mode == NAVIGATION_MODE) {
+                selection.current_mode = SELECT_CARD_MODE;
                 selection.selected_box = BOX_PLAYER_HAND;
                 selection.selected_card_index = 0;
             }
@@ -36,7 +36,7 @@ void run_tui() {
         // Auto-exit navigation mode when leaving card selection states
         else if ((previous_state == USE_ATK || previous_state == USE_DEF || previous_state == USE_MOV) && 
                  game_state.status != USE_ATK && game_state.status != USE_DEF && game_state.status != USE_MOV) {
-            selection.navigation_mode = false;
+            selection.current_mode = NAVIGATION_MODE;
         }
         
         // Display the current game state with selection
@@ -86,21 +86,38 @@ void run_tui() {
                 } else if (ch == 'n' || ch == 'N') {
                     // Toggle navigation mode (only when not in card selection states)
                     if (game_state.status != USE_ATK && game_state.status != USE_DEF && game_state.status != USE_MOV) {
-                        selection.navigation_mode = !selection.navigation_mode;
+                        if (selection.current_mode == NAVIGATION_MODE) {
+                            selection.current_mode = SELECT_CARD_MODE;
+                        } else {
+                            selection.current_mode = NAVIGATION_MODE;
+                        }
+                        if (selection.current_mode == NAVIGATION_MODE) {
+                            // Reset details confirmation when entering navigation mode
+                            selection.details_confirmed = false;
+                            mvprintw(LINES - 3, 0, "DEBUG: Entered navigation mode, highlighting %s",
+                                    selection.highlighted_box == BOX_PLAYER_HAND ? "PLAYER_HAND" :
+                                    selection.highlighted_box == BOX_PLAYER_METAMORPHOSIS ? "PLAYER_METAMORPHOSIS" :
+                                    selection.highlighted_box == BOX_BASIC_DECK ? "BASIC_DECK" : "OTHER");
+                        } else {
+                            mvprintw(LINES - 3, 0, "DEBUG: Exited navigation mode");
+                        }
+                        refresh();
                     }
-                } else if (selection.navigation_mode && (ch == KEY_UP || ch == KEY_DOWN || ch == KEY_LEFT || ch == KEY_RIGHT)) {
-                    // Process navigation input
+                } else if ((selection.current_mode == NAVIGATION_MODE ||
+                           selection.current_mode == SELECT_KIND_SKILL_MODE ||
+                           selection.current_mode == SELECT_CARD_MODE) &&
+                          (ch == KEY_UP || ch == KEY_DOWN || ch == KEY_LEFT || ch == KEY_RIGHT ||
+                           ch == 'j' || ch == 'J' || ch == 'k' || ch == 'K')) {
+                    // Process navigation input for all modes
                     process_navigation_input(ch, &selection, &game_state);
-                } else if (selection.navigation_mode && (ch == '\n' || ch == '\r')) {
-                    // Handle card selection in navigation mode
-                    if (selection.selected_box == BOX_PLAYER_HAND && 
-                        (game_state.status == USE_ATK || game_state.status == USE_DEF || game_state.status == USE_MOV)) {
-                        // Select card from hand
-                        process_card_selection_from_navigation(&game_state, &selection);
-                    }
+                } else if ((selection.current_mode == NAVIGATION_MODE ||
+                           selection.current_mode == SELECT_KIND_SKILL_MODE ||
+                           selection.current_mode == SELECT_CARD_MODE) && (ch == '\n' || ch == '\r')) {
+                    // Handle Enter key for all navigation modes
+                    process_navigation_input(ch, &selection, &game_state);
                 } else if (ch == 27) { // ESC key
-                    // Exit navigation mode
-                    selection.navigation_mode = false;
+                    // Handle ESC key for all navigation modes
+                    process_navigation_input(ch, &selection, &game_state);
                 } else {
                     // Process the input
                     process_player_input(ch, &game_state);

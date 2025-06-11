@@ -24,6 +24,7 @@ typedef enum {
 typedef struct {
     int32_t id;
     char name[64];
+    char effect[512];
     int level;
     card_type type;
     int attack_value;
@@ -44,10 +45,10 @@ int get_card_move_value_real(int32_t card_id);
 // ========== Card Property Functions ==========
 card_type get_card_type(int32_t card_id);
 const char* get_card_name(int32_t card_id);
+const char* get_card_effect(int32_t card_id);
 int get_card_level(int32_t card_id);
-
-// Note: Removed unused functions: get_card_data, get_card_buy_cost, 
-// is_basic_card, is_skill_card
+int get_card_buy_cost(int32_t card_id);
+int get_card_energy_cost(int32_t card_id);
 
 // ========== Utility Functions ==========
 void get_basic_cards_by_type_level(card_type type, int level, int32_t* result, int* count);

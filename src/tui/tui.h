@@ -22,16 +22,42 @@ typedef enum {
     BOX_PLAYER_PLAY_AREA,
     BOX_PLAYER_METAMORPHOSIS,
     BOX_PLAYER_SKILLS,
+    BOX_PLAYER_ATTACK_SKILLS,
+    BOX_PLAYER_DEFENSE_SKILLS,
+    BOX_PLAYER_MOVE_SKILLS,
     BOX_PLAYER_HAND,
     BOX_PLAYER_DECK,
     BOX_PLAYER_GRAVEYARD,
     BOX_COUNT
 } selected_box_t;
 
+// Navigation mode enumeration
+typedef enum {
+    NAVIGATION_MODE,
+    SELECT_KIND_SKILL_MODE,
+    SELECT_CARD_MODE
+} navigation_mode_t;
+
+// Skill type enumeration
+typedef enum {
+    SKILL_ATK,
+    SKILL_DEF,
+    SKILL_MOV
+} skill_type_t;
+
 typedef struct {
     selected_box_t selected_box;
     int selected_card_index;
-    bool navigation_mode;
+    navigation_mode_t current_mode;    // Changed from bool navigation_mode
+    // New fields for Enter confirmation mode
+    selected_box_t highlighted_box;    // Box currently highlighted by navigation
+    int highlighted_card_index;        // Card currently highlighted by navigation
+    bool details_confirmed;            // Whether current selection shows details
+    // Pagination support
+    int current_page;
+    int cards_per_page;
+    // New field for skill type selection
+    skill_type_t selected_skill_type;  // Currently selected skill type
 } selection_state_t;
 
 // Card selection state for keyboard-based card playing
@@ -106,6 +132,12 @@ const char* get_state_name(enum state status);
 void process_player_input(int key, game *current_game_state);
 // Process navigation input (arrow keys)
 void process_navigation_input(int key, selection_state_t *selection, game *current_game_state);
+// Process navigation mode input
+void process_navigation_mode_input(int key, selection_state_t *selection, game *current_game_state);
+// Process select kind skill mode input
+void process_select_kind_skill_mode_input(int key, selection_state_t *selection, game *current_game_state);
+// Process select card mode input
+void process_select_card_mode_input(int key, selection_state_t *selection, game *current_game_state);
 // Initialize selection state
 void init_selection_state(selection_state_t *selection);
 // Process card selection when in navigation mode
@@ -121,7 +153,7 @@ void display_game_state_with_card_selection(game *current_game_state, card_selec
 // Calculate and display attack range preview for selected card
 void display_attack_range_preview(game *current_game_state, card_selection_state_t *card_selection);
 // Display card selection details in the bottom area
-void display_card_selection_details(game *current_game_state, card_selection_state_t *card_selection);
+void display_card_selection_details(game *current_game_state, selection_state_t *card_selection);
 // Display simplified card selection info
 void display_simple_card_selection(game *current_game_state, card_selection_state_t *card_selection);
 // Display attack range for a specific selected card

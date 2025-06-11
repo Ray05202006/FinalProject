@@ -61,11 +61,9 @@ void setup_character_skill_cards(player* p) {
     
     // 5. 蛻變牌2 (底層) - 根據cardNumber.json, 蛻變牌2是每個角色的最後一張蛻變牌
     int32_t meta2_id = 138 + (p->character * 4); // 小紅帽138, 白雪142, 睡美人146...
-    for (int i = 0; i < 3; i++) {
-        pushbackVector(&p->attackSkill, meta2_id);
-        pushbackVector(&p->defenseSkill, meta2_id);
-        pushbackVector(&p->moveSkill, meta2_id);
-    }
+    pushbackVector(&p->attackSkill, meta2_id);
+    pushbackVector(&p->defenseSkill, meta2_id);
+    pushbackVector(&p->moveSkill, meta2_id);
     
     // 4. LV3技能牌 (各3張)
     for (int i = 0; i < 3; i++) {
@@ -77,7 +75,7 @@ void setup_character_skill_cards(player* p) {
         pushbackVector(&p->moveSkill, lv3_move);
     }
     
-    // 3. 蛻變牌1 (3張) - 蛻變牌1的ID
+    // 3. 蛻變牌1 (1張) - 蛻變牌1的ID
     int32_t meta1_attack = 135 + (p->character * 4);
     int32_t meta1_defense = 136 + (p->character * 4);
     int32_t meta1_move = 137 + (p->character * 4);
@@ -95,13 +93,7 @@ void setup_character_skill_cards(player* p) {
         pushbackVector(&p->moveSkill, lv2_move);
     }
     
-    // 1. LV1技能牌 (頂層，各1張)
-    int32_t lv1_attack = base_skill_id;      // 攻擊LV1
-    int32_t lv1_defense = base_skill_id + 3; // 防禦LV1
-    int32_t lv1_move = base_skill_id + 6;    // 移動LV1
-    pushbackVector(&p->attackSkill, lv1_attack);
-    pushbackVector(&p->defenseSkill, lv1_defense);
-    pushbackVector(&p->moveSkill, lv1_move);
+    // LV1技能牌不放入技能供應牌庫，會在初始牌組中直接給予
 }
 
 // Note: setup_basicBuyDeck() moved to game_engine.c
@@ -131,27 +123,11 @@ void setup_character_deck(player* p){
     // - LV1技能牌 3張（從技能供應牌庫頂部取出）
     // - 基本牌 9張（從基本供應牌庫取出：攻擊、防禦、移動各3張）
     
-    // 從技能供應牌庫取出LV1技能牌（頂部3張）
-    if (p->attackSkill.SIZE > 0) {
-        int32_t card_id = popup_vector(&p->attackSkill);
-        if (card_id != -1) {
-            pushbackVector(&p->deck, card_id);
-        }
-    }
-    
-    if (p->defenseSkill.SIZE > 0) {
-        int32_t card_id = popup_vector(&p->defenseSkill);
-        if (card_id != -1) {
-            pushbackVector(&p->deck, card_id);
-        }
-    }
-    
-    if (p->moveSkill.SIZE > 0) {
-        int32_t card_id = popup_vector(&p->moveSkill);
-        if (card_id != -1) {
-            pushbackVector(&p->deck, card_id);
-        }
-    }
+    // 直接加入LV1技能牌到初始牌組（不從技能供應牌庫取出）
+    int32_t base_skill_id = 11 + (p->character * 12);
+    pushbackVector(&p->deck, base_skill_id);      // 攻擊LV1
+    pushbackVector(&p->deck, base_skill_id + 3);  // 防禦LV1
+    pushbackVector(&p->deck, base_skill_id + 6);  // 移動LV1
 
     // 從基本供應牌庫取出LV1基本牌（攻擊、防禦、移動各3張）
     for (int i = 0; i < 3; i++) {

@@ -2,7 +2,7 @@
 
 # Compiler and flags
 CC = gcc
-CFLAGS = -Wall -g -I./API -I./src/core -I./src/Interface -I./src/tui -DSTANDALONE_MODE
+CFLAGS = -Wall -g -I./API -I./src/core -I./src/Interface -I./src/tui -I./src/testing -DSTANDALONE_MODE
 LDFLAGS = -lncursesw -lm
 
 # Source files - organized by module
@@ -20,6 +20,7 @@ CORE_SRCS = src/core/game_engine.c \
 
 UTIL_SRCS = src/util/card.c \
             src/util/card_data.c \
+            src/util/json_parser.c \
             src/character/character_manager.c \
             src/Interface/interface.c
 
@@ -44,52 +45,62 @@ OBJS = $(OBJDIR)/tui_main.o \
        $(OBJDIR)/validation.o \
        $(OBJDIR)/card.o \
        $(OBJDIR)/card_data.o \
+       $(OBJDIR)/json_parser.o \
        $(OBJDIR)/character_manager.o \
        $(OBJDIR)/interface.o \
        $(OBJDIR)/vector.o
 
-# Executable name
+# Executable names
 TARGET = tui_test
+TEST_TARGET = test_main
+
+# Testing source files
+TEST_SRCS = src/testing/test_main.c src/testing/test_framework.c
+TEST_OBJS = $(OBJDIR)/test_main.o $(OBJDIR)/test_framework.o
+
+# Core objects needed for testing (excluding tui_main.o)
+CORE_OBJS = $(filter-out $(OBJDIR)/tui_main.o, $(OBJS))
 
 # Default target
-all: $(TARGET)
+all: $(TARGET) $(TEST_TARGET)
 
-# Rule to build the executable
+# Rule to build the main executable
 $(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+
+# Rule to build the test executable
+$(TEST_TARGET): $(TEST_OBJS) $(CORE_OBJS)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
 
 # Create object directory if it doesn't exist
 $(OBJDIR):
 	mkdir -p $(OBJDIR)
 
-# Generic pattern rule for compiling source files into object files
-$(OBJDIR)/%.o: src/%.c | $(OBJDIR)
-	$(CC) $(CFLAGS) -c -o $@ $<
-	$(CC) $(CFLAGS) -c -o $@ $<
-$(OBJDIR)/card_effects.o: src/core/card_effects.c | $(OBJDIR)
+# Pattern rules for compiling different source directories
+$(OBJDIR)/%.o: src/tui/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OBJDIR)/validation.o: src/core/validation.c | $(OBJDIR)
+$(OBJDIR)/%.o: src/core/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OBJDIR)/card.o: src/util/card.c | $(OBJDIR)
+$(OBJDIR)/%.o: src/util/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OBJDIR)/card_data.o: src/util/card_data.c | $(OBJDIR)
+$(OBJDIR)/%.o: src/character/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OBJDIR)/character_manager.o: src/character/character_manager.c | $(OBJDIR)
+$(OBJDIR)/%.o: src/Interface/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OBJDIR)/interface.o: src/Interface/interface.c | $(OBJDIR)
+$(OBJDIR)/%.o: src/testing/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-$(OBJDIR)/vector.o: API/vector.c | $(OBJDIR)
+$(OBJDIR)/%.o: API/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 # Clean up build files
 clean:
-	rm -f $(TARGET) $(OBJDIR)/*.o
+	rm -f $(TARGET) $(TEST_TARGET) $(OBJDIR)/*.o
 	rmdir --ignore-fail-on-non-empty $(OBJDIR)
 
 # Show the current structure

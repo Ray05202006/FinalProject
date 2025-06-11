@@ -1,12 +1,13 @@
 #include "tui_validation.h"
 #include "../util/card_data.h"
+#include "../core/game_engine.h"
 #include <string.h>
 
 // Create a valid result
 validation_result create_valid_result() {
     validation_result result;
     result.is_valid = true;
-    strcpy(result.error_message, "");
+    result.error_message[0] = '\0';
     return result;
 }
 
@@ -141,6 +142,14 @@ validation_result validate_card_index_input(int card_index, game* g, enum state 
                 return create_invalid_result("Selected card is not a move or general card");
             default:
                 return create_invalid_result("Invalid card for current action");
+        }
+    }
+    
+    // Additional validation for attack cards - check if enemy is in range
+    if (current_state == USE_ATK) {
+        int target_player_id = 1 - g->now_turn_player_id; // Opponent
+        if (!is_target_in_range(g, target_player_id)) {
+            return create_invalid_result("Enemy is not in attack range (must be adjacent)");
         }
     }
     
