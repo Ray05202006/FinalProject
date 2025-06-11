@@ -101,7 +101,16 @@ static void parse_single_card(const char* card_json, card_type type, bool is_bas
     }
     
     card.level = find_json_int_value(card_json, "level");
-    card.type = type;
+    
+    // Parse type from JSON instead of using parameter
+    char* type_str = find_json_string_value(card_json, "type");
+    if (type_str) {
+        card.type = parse_card_type(type_str);
+        free(type_str);
+    } else {
+        // Fallback to parameter type if JSON doesn't have type field
+        card.type = type;
+    }
     
     // Parse values based on card type
     if (is_basic) {
@@ -165,26 +174,32 @@ static void parse_card_array(const char* array_start, card_type type, bool is_ba
 
 // Parse basic cards section
 static void parse_basic_cards_from_json(const char* json_section) {
-    // Parse attack cards
-    char* attack_start = strstr(json_section, "\"attack\":");
+    // Find the start of basic_cards object
+    char* basic_cards_obj = strstr(json_section, "\"basic_cards\":");
+    if (!basic_cards_obj) {
+        return;
+    }
+    
+    // Parse attack cards - look within basic_cards object
+    char* attack_start = strstr(basic_cards_obj, "\"attack\":");
     if (attack_start) {
         parse_card_array(attack_start, CARD_TYPE_ATTACK, true);
     }
     
-    // Parse defense cards
-    char* defense_start = strstr(json_section, "\"defense\":");
+    // Parse defense cards - look within basic_cards object
+    char* defense_start = strstr(basic_cards_obj, "\"defense\":");
     if (defense_start) {
         parse_card_array(defense_start, CARD_TYPE_DEFENSE, true);
     }
     
-    // Parse move cards
-    char* move_start = strstr(json_section, "\"move\":");
+    // Parse move cards - look within basic_cards object
+    char* move_start = strstr(basic_cards_obj, "\"move\":");
     if (move_start) {
         parse_card_array(move_start, CARD_TYPE_MOVE, true);
     }
     
-    // Parse general cards
-    char* general_start = strstr(json_section, "\"general\":");
+    // Parse general cards - look within basic_cards object
+    char* general_start = strstr(basic_cards_obj, "\"general\":");
     if (general_start) {
         parse_card_array(general_start, CARD_TYPE_GENERAL, true);
     }

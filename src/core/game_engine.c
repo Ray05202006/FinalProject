@@ -228,7 +228,9 @@ void setup_basicBuyDeck() {
     
     // Level 1-3 Attack cards - 18 copies each level
     get_basic_cards_by_type_level(CARD_TYPE_ATTACK, 1, found_cards, &count);
+    log_engine("DEBUG: Found %d LV1 attack cards", count);
     for (int j = 0; j < count; j++) {
+        log_engine("DEBUG: Adding LV1 attack card ID %d", found_cards[j]);
         for (int i = 0; i < 18; i++) {
             if (current_game_state.basicBuyDeck[0][0].SIZE < MAX_DECK_SIZE) {
                 pushbackVector(&current_game_state.basicBuyDeck[0][0], found_cards[j]); // LV1 attack
@@ -256,7 +258,9 @@ void setup_basicBuyDeck() {
     
     // Defense cards - 18 copies each level
     get_basic_cards_by_type_level(CARD_TYPE_DEFENSE, 1, found_cards, &count);
+    log_engine("DEBUG: Found %d LV1 defense cards", count);
     for (int j = 0; j < count; j++) {
+        log_engine("DEBUG: Adding LV1 defense card ID %d", found_cards[j]);
         for (int i = 0; i < 18; i++) {
             if (current_game_state.basicBuyDeck[1][0].SIZE < MAX_DECK_SIZE) {
                 pushbackVector(&current_game_state.basicBuyDeck[1][0], found_cards[j]); // LV1 defense

@@ -15,9 +15,21 @@ int skill_card_count = 0;
 
 // Initialize card data from JSON file
 bool init_card_data() {
+    // Debug: log initialization start
+    FILE* debug_file = fopen("card_debug.log", "w");
+    if (debug_file) {
+        fprintf(debug_file, "INIT: Starting card data initialization\n");
+        fclose(debug_file);
+    }
+    
     FILE* file = fopen("assets/cardData.json", "r");
     if (!file) {
         printf("[CARD_DATA] Error: Could not open cardData.json\n");
+        debug_file = fopen("card_debug.log", "a");
+        if (debug_file) {
+            fprintf(debug_file, "ERROR: Could not open cardData.json\n");
+            fclose(debug_file);
+        }
         return false;
     }
     
@@ -25,6 +37,12 @@ bool init_card_data() {
     fseek(file, 0, SEEK_END);
     long file_size = ftell(file);
     fseek(file, 0, SEEK_SET);
+    
+    debug_file = fopen("card_debug.log", "a");
+    if (debug_file) {
+        fprintf(debug_file, "INIT: JSON file size: %ld bytes\n", file_size);
+        fclose(debug_file);
+    }
     
     // Read file content
     char* json_content = malloc(file_size + 1);
@@ -37,8 +55,14 @@ bool init_card_data() {
     
     free(json_content);
     
-    printf("[CARD_DATA] Loaded %d basic cards, %d skill cards\n", 
+    printf("[CARD_DATA] Loaded %d basic cards, %d skill cards\n",
            basic_card_count, skill_card_count);
+    
+    debug_file = fopen("card_debug.log", "a");
+    if (debug_file) {
+        fprintf(debug_file, "INIT: Loaded %d basic cards, %d skill cards\n", basic_card_count, skill_card_count);
+        fclose(debug_file);
+    }
     
     return true;
 }
@@ -121,9 +145,25 @@ int get_card_energy_cost(int32_t card_id) {
 // Get all cards of specific type and level for basic buy deck
 void get_basic_cards_by_type_level(card_type type, int level, int32_t* result, int* count) {
     *count = 0;
+    // Debug: write to a debug file since printf might not work in TUI mode
+    FILE* debug_file = fopen("card_debug.log", "a");
+    if (debug_file) {
+        fprintf(debug_file, "DEBUG: Searching for type %d, level %d among %d basic cards\n", type, level, basic_card_count);
+    }
+    
     for (int i = 0; i < basic_card_count && *count < 3; i++) {
+        if (debug_file) {
+            fprintf(debug_file, "DEBUG: Card %d - ID=%d, type=%d, level=%d\n", i, basic_cards[i].id, basic_cards[i].type, basic_cards[i].level);
+        }
         if (basic_cards[i].type == type && basic_cards[i].level == level) {
             result[(*count)++] = basic_cards[i].id;
+            if (debug_file) {
+                fprintf(debug_file, "DEBUG: Found matching card ID %d\n", basic_cards[i].id);
+            }
         }
+    }
+    if (debug_file) {
+        fprintf(debug_file, "DEBUG: Found %d cards of type %d level %d\n", *count, type, level);
+        fclose(debug_file);
     }
 }

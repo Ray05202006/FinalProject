@@ -153,7 +153,7 @@ void display_game_state_with_card_selection(game *current_game_state, card_selec
 // Calculate and display attack range preview for selected card
 void display_attack_range_preview(game *current_game_state, card_selection_state_t *card_selection);
 // Display card selection details in the bottom area
-void display_card_selection_details(game *current_game_state, card_selection_state_t *card_selection);
+void display_card_selection_details(game *current_game_state, selection_state_t *card_selection);
 // Display simplified card selection info
 void display_simple_card_selection(game *current_game_state, card_selection_state_t *card_selection);
 // Display attack range for a specific selected card

@@ -24,7 +24,7 @@ typedef enum {
 typedef struct {
     int32_t id;
     char name[64];
-    char effect[256];
+    char effect[512];
     int level;
     card_type type;
     int attack_value;
