@@ -714,7 +714,7 @@ void display_status_bar_card_select(selection_state_t *selection, game *current_
     mvprintw(LINES - 1, 0, "Card Selection Mode: ←→ select card, J/K page, ESC back | Page %d/%d Card %d",
             selection->current_page + 1,
             (get_total_cards_for_selection(selection, current_game_state) + selection->cards_per_page - 1) / selection->cards_per_page,
-            selection->highlighted_card_index + 1);
+            selection->highlighted_card_index);
     attroff(COLOR_PAIR(3));
 }
 
@@ -833,8 +833,8 @@ void display_game_state_with_selection(game *current_game_state, selection_state
         current_game_state->players[0].hand.SIZE > 0) {
         
         // Get the selected card from hand
-        if (selection->highlighted_card_index < current_game_state->players[0].hand.SIZE) {
-            selected_card_id = current_game_state->players[0].hand.array[selection->highlighted_card_index];
+        if (selection->highlighted_card_index - 1 < current_game_state->players[0].hand.SIZE) {
+            selected_card_id = current_game_state->players[0].hand.array[selection->highlighted_card_index - 1];
             card_type type = get_card_type(selected_card_id);
             
             // Only show range for attack cards

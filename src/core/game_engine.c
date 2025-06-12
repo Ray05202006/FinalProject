@@ -702,6 +702,9 @@ void process_use_atk_action(game* g, void* input_data) {
     // Get card from hand (convert to 0-based index)
     int32_t card_id = current_player->hand.array[*card_index - 1];
     
+    // DEBUG: Log energy before card use
+    log_engine("DEBUG: Energy before using attack card %d: %d", card_id, current_player->energy);
+    
     // Add to attack value
     g->nowATK += get_card_attack_value_real(card_id);
     
@@ -714,7 +717,15 @@ void process_use_atk_action(game* g, void* input_data) {
     }
     current_player->hand.SIZE--;
     
+    // Energy system integration for attack cards
+    uint8_t card_value = get_card_attack_value_real(card_id);
+    energy_handle_basic_card_use(g, g->now_turn_player_id, card_id, card_value);
+    log_engine("DEBUG: Energy system integration added for attack card - energy gained from card value: %d", card_value);
+    
     log_engine("Used attack card %d, total ATK: %d", card_id, g->nowATK);
+    
+    // DEBUG: Log energy after energy system integration
+    log_engine("DEBUG: Energy after using attack card: %d (after energy integration)", current_player->energy);
 }
 
 enum state get_next_state_use_atk(game* g, void* input_data) {
@@ -772,6 +783,9 @@ void process_use_def_action(game* g, void* input_data) {
     
     int32_t card_id = current_player->hand.array[*card_index - 1];
     
+    // DEBUG: Log energy before card use
+    log_engine("DEBUG: Energy before using defense card %d: %d", card_id, current_player->energy);
+    
     g->nowDEF += get_card_defense_value_real(card_id);
     current_player->defense += get_card_defense_value_real(card_id);
     
@@ -782,7 +796,18 @@ void process_use_def_action(game* g, void* input_data) {
     }
     current_player->hand.SIZE--;
     
-    log_engine("Used defense card %d, total DEF: %d, total energe: %d", card_id, g->nowDEF, current_player->energy);
+    // DEBUG: Log if energy functions are being called
+    log_engine("DEBUG: About to call energy functions for defense card");
+    
+    // Energy system integration for defense cards - BUG FIX
+    uint8_t card_value = get_card_defense_value_real(card_id);
+    energy_handle_basic_card_use(g, g->now_turn_player_id, card_id, card_value);
+    log_engine("DEBUG: Energy system integration FIXED - energy gained from card value: %d", card_value);
+    
+    log_engine("Used defense card %d, total DEF: %d, total energy: %d", card_id, g->nowDEF, current_player->energy);
+    
+    // DEBUG: Log energy after energy system integration
+    log_engine("DEBUG: Energy after using defense card: %d (after energy integration)", current_player->energy);
 }
 
 enum state get_next_state_use_def(game* g, void* input_data) {
@@ -837,6 +862,9 @@ void process_use_mov_action(game* g, void* input_data) {
     
     int32_t card_id = current_player->hand.array[*card_index - 1];
     
+    // DEBUG: Log energy before card use
+    log_engine("DEBUG: Energy before using move card %d: %d", card_id, current_player->energy);
+    
     g->nowMOV += get_card_move_value_real(card_id);
     
     pushbackVector(&current_player->usecards, card_id);
@@ -846,7 +874,15 @@ void process_use_mov_action(game* g, void* input_data) {
     }
     current_player->hand.SIZE--;
     
+    // Energy system integration for move cards
+    uint8_t card_value = get_card_move_value_real(card_id);
+    energy_handle_basic_card_use(g, g->now_turn_player_id, card_id, card_value);
+    log_engine("DEBUG: Energy system integration added for move card - energy gained from card value: %d", card_value);
+    
     log_engine("Used move card %d, total MOV: %d", card_id, g->nowMOV);
+    
+    // DEBUG: Log energy after energy system integration
+    log_engine("DEBUG: Energy after using move card: %d (after energy integration)", current_player->energy);
 }
 
 enum state get_next_state_use_mov(game* g, void* input_data) {

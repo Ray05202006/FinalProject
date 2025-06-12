@@ -280,7 +280,7 @@ void process_game_state_input(int ch, game *current_game_state) {
             break;
             
         case USE_METAMORPHOSIS:
-            if (ch >= '0' && ch <= '9' || ch == '\n' || ch == '\r') {
+            if ((ch >= '0' && ch <= '9') || ch == '\n' || ch == '\r') {
                 int meta_idx;
                 int meta_count = current_game_state->players[0].metamorphosis.SIZE;
                 

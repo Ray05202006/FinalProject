@@ -1,33 +1,42 @@
 [INIT] Engine logging initialized
-[2025-06-12 15:07:40] DEBUG: Found 1 LV1 attack cards
-[2025-06-12 15:07:40] DEBUG: Adding LV1 attack card ID 1
-[2025-06-12 15:07:40] DEBUG: Found 1 LV1 defense cards
-[2025-06-12 15:07:40] DEBUG: Adding LV1 defense card ID 4
-[2025-06-12 15:07:40] Basic buy deck initialized:
-[2025-06-12 15:07:40]   Attack: LV1=18, LV2=18, LV3=18
-[2025-06-12 15:07:40]   Defense: LV1=18, LV2=18, LV3=18
-[2025-06-12 15:07:40]   Move: LV1=18, LV2=18, LV3=18
-[2025-06-12 15:07:40]   General: LV1=18, LV2=0, LV3=0
-[2025-06-12 15:07:40] After character deck setup:
-[2025-06-12 15:07:40]   Attack: LV1=12, LV2=18, LV3=18
-[2025-06-12 15:07:40]   Defense: LV1=12, LV2=18, LV3=18
-[2025-06-12 15:07:40]   Move: LV1=12, LV2=18, LV3=18
-[2025-06-12 15:07:40]   General: LV1=18
-[2025-06-12 15:07:40] Initial positions: Player 0 at (3,0) position 4, Player 1 at (5,0) position 6
-[2025-06-12 15:07:40] Energy system initialized
-[2025-06-12 15:07:40] Energy[P0]: Player reset - Amount: 0, Current: 0
-[2025-06-12 15:07:40] Energy[P1]: Player reset - Amount: 0, Current: 0
-[2025-06-12 15:07:40] State machine initialized
-[2025-06-12 15:07:40] Game initialized: Player 0 (0) vs Player 1 (8)
-[2025-06-12 15:07:44] Processing CHOOSE_MOVE action: 2
-[2025-06-12 15:07:44] State transition: 5 -> 10
-[2025-06-12 15:07:46] Used defense card 4, total DEF: 1, total energe: 0
-[2025-06-12 15:07:46] State transition: 10 -> 10
-[2025-06-12 15:07:48] Stopping defense card usage
-[2025-06-12 15:07:48] State transition: 10 -> 5
-[2025-06-12 15:08:02] Processing CHOOSE_MOVE action: 3
-[2025-06-12 15:08:02] State transition: 5 -> 11
-[2025-06-12 15:08:03] Used move card 7, total MOV: 1
-[2025-06-12 15:08:03] State transition: 11 -> 11
-[2025-06-12 15:08:16] Stopping move card usage
-[2025-06-12 15:08:16] State transition: 11 -> 13
+[2025-06-12 15:38:42] DEBUG: Found 1 LV1 attack cards
+[2025-06-12 15:38:42] DEBUG: Adding LV1 attack card ID 1
+[2025-06-12 15:38:42] DEBUG: Found 1 LV1 defense cards
+[2025-06-12 15:38:42] DEBUG: Adding LV1 defense card ID 4
+[2025-06-12 15:38:42] Basic buy deck initialized:
+[2025-06-12 15:38:42]   Attack: LV1=18, LV2=18, LV3=18
+[2025-06-12 15:38:42]   Defense: LV1=18, LV2=18, LV3=18
+[2025-06-12 15:38:42]   Move: LV1=18, LV2=18, LV3=18
+[2025-06-12 15:38:42]   General: LV1=18, LV2=0, LV3=0
+[2025-06-12 15:38:42] After character deck setup:
+[2025-06-12 15:38:42]   Attack: LV1=12, LV2=18, LV3=18
+[2025-06-12 15:38:42]   Defense: LV1=12, LV2=18, LV3=18
+[2025-06-12 15:38:42]   Move: LV1=12, LV2=18, LV3=18
+[2025-06-12 15:38:42]   General: LV1=18
+[2025-06-12 15:38:42] Initial positions: Player 0 at (3,0) position 4, Player 1 at (5,0) position 6
+[2025-06-12 15:38:42] Energy system initialized
+[2025-06-12 15:38:42] Energy[P0]: Player reset - Amount: 0, Current: 0
+[2025-06-12 15:38:42] Energy[P1]: Player reset - Amount: 0, Current: 0
+[2025-06-12 15:38:42] State machine initialized
+[2025-06-12 15:38:42] Game initialized: Player 0 (0) vs Player 1 (4)
+[2025-06-12 15:38:46] Processing CHOOSE_MOVE action: 2
+[2025-06-12 15:38:46] State transition: 5 -> 10
+[2025-06-12 15:38:50] DEBUG: Energy before using defense card 4: 0
+[2025-06-12 15:38:50] DEBUG: About to call energy functions for defense card
+[2025-06-12 15:38:50] Energy[P0]: Attack Card - Amount: 1, Current: 1
+[2025-06-12 15:38:50] DEBUG: Energy system integration FIXED - energy gained from card value: 1
+[2025-06-12 15:38:50] Used defense card 4, total DEF: 1, total energy: 1
+[2025-06-12 15:38:50] DEBUG: Energy after using defense card: 1 (after energy integration)
+[2025-06-12 15:38:50] State transition: 10 -> 10
+[2025-06-12 15:38:53] Stopping defense card usage
+[2025-06-12 15:38:53] State transition: 10 -> 5
+[2025-06-12 15:39:01] Processing CHOOSE_MOVE action: 3
+[2025-06-12 15:39:01] State transition: 5 -> 11
+[2025-06-12 15:39:04] DEBUG: Energy before using move card 7: 1
+[2025-06-12 15:39:04] Energy[P0]: Attack Card - Amount: 1, Current: 2
+[2025-06-12 15:39:04] DEBUG: Energy system integration added for move card - energy gained from card value: 1
+[2025-06-12 15:39:04] Used move card 7, total MOV: 1
+[2025-06-12 15:39:04] DEBUG: Energy after using move card: 2 (after energy integration)
+[2025-06-12 15:39:04] State transition: 11 -> 11
+[2025-06-12 15:39:07] Stopping move card usage
+[2025-06-12 15:39:07] State transition: 11 -> 13
