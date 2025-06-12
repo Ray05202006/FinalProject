@@ -2,11 +2,9 @@
 #define SNOWWHITE_FUNCTIONS_H
 
 #include "../../API/architecture.h"
+#include "../core/game_engine.h"
 
 // ========== Universal Card Effect Integration ==========
-
-// Forward declaration for card_effect_result
-typedef struct card_effect_result card_effect_result;
 
 /**
  * 執行白雪公主的卡牌效果（統一介面）

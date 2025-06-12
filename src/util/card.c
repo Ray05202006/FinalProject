@@ -3,7 +3,7 @@
 
 // Function to draw a specific number of cards from deck to hand
 void draw_cards(player* p, int count) {
-    for (int i = 0; i < count; i++) {
+    for (int i = 1; i <= count; i++) {
         // Check if deck is empty
         if (p->deck.SIZE == 0) {
             // If no cards in graveyard either, can't draw
@@ -12,7 +12,7 @@ void draw_cards(player* p, int count) {
             }
             
             // Move all cards from graveyard to deck and shuffle
-            for (uint32_t j = 0; j < p->graveyard.SIZE; j++) {
+            for (uint32_t j = 1; j <= p->graveyard.SIZE; j++) {
                 pushbackVector(&p->deck, p->graveyard.array[j]);
             }
             clearVector(&p->graveyard);
@@ -21,7 +21,7 @@ void draw_cards(player* p, int count) {
         
         // Draw top card from deck to hand
         if (p->deck.SIZE > 0) {
-            pushbackVector(&p->hand, p->deck.array[p->deck.SIZE - 1]);
+            pushbackVector(&p->hand, p->deck.array[p->deck.SIZE]);
             popbackVector(&p->deck);
         }
     }
@@ -36,7 +36,7 @@ void shuffle_deck(vector* deck) {
         seeded = true;
     }
     
-    for (uint32_t i = deck->SIZE - 1; i > 0; i--) {
+    for (uint32_t i = deck->SIZE; i > 1; i--) {
         // Generate a random index between 0 and i (inclusive)
         uint32_t j = rand() % (i + 1);
         
@@ -59,11 +59,23 @@ void setup_character_skill_cards(player* p) {
     // 根據角色ID計算各類型卡牌的基礎ID
     int32_t base_skill_id = 11 + (p->character * 12); // 技能牌基礎ID
     
-    // 5. 蛻變牌2 (底層) - 根據cardNumber.json, 蛻變牌2是每個角色的最後一張蛻變牌
-    int32_t meta2_id = 138 + (p->character * 4); // 小紅帽138, 白雪142, 睡美人146...
-    pushbackVector(&p->attackSkill, meta2_id);
-    pushbackVector(&p->defenseSkill, meta2_id);
-    pushbackVector(&p->moveSkill, meta2_id);
+    // 2. LV2技能牌 (各2張)
+    for (int i = 0; i < 2; i++) {
+        int32_t lv2_attack = base_skill_id + 1;  // 攻擊LV2
+        int32_t lv2_defense = base_skill_id + 4; // 防禦LV2
+        int32_t lv2_move = base_skill_id + 7;    // 移動LV2
+        pushbackVector(&p->attackSkill, lv2_attack);
+        pushbackVector(&p->defenseSkill, lv2_defense);
+        pushbackVector(&p->moveSkill, lv2_move);
+    }
+
+    // 3. 蛻變牌1 (1張) - 蛻變牌1的ID
+    int32_t meta1_attack = 135 + (p->character * 4);
+    int32_t meta1_defense = 136 + (p->character * 4);
+    int32_t meta1_move = 137 + (p->character * 4);
+    pushbackVector(&p->attackSkill, meta1_attack);
+    pushbackVector(&p->defenseSkill, meta1_defense);
+    pushbackVector(&p->moveSkill, meta1_move);
     
     // 4. LV3技能牌 (各3張)
     for (int i = 0; i < 3; i++) {
@@ -75,23 +87,11 @@ void setup_character_skill_cards(player* p) {
         pushbackVector(&p->moveSkill, lv3_move);
     }
     
-    // 3. 蛻變牌1 (1張) - 蛻變牌1的ID
-    int32_t meta1_attack = 135 + (p->character * 4);
-    int32_t meta1_defense = 136 + (p->character * 4);
-    int32_t meta1_move = 137 + (p->character * 4);
-    pushbackVector(&p->attackSkill, meta1_attack);
-    pushbackVector(&p->defenseSkill, meta1_defense);
-    pushbackVector(&p->moveSkill, meta1_move);
-    
-    // 2. LV2技能牌 (各2張)
-    for (int i = 0; i < 2; i++) {
-        int32_t lv2_attack = base_skill_id + 1;  // 攻擊LV2
-        int32_t lv2_defense = base_skill_id + 4; // 防禦LV2
-        int32_t lv2_move = base_skill_id + 7;    // 移動LV2
-        pushbackVector(&p->attackSkill, lv2_attack);
-        pushbackVector(&p->defenseSkill, lv2_defense);
-        pushbackVector(&p->moveSkill, lv2_move);
-    }
+    // 5. 蛻變牌2 (底層) - 根據cardNumber.json, 蛻變牌2是每個角色的最後一張蛻變牌
+    int32_t meta2_id = 138 + (p->character * 4); // 小紅帽138, 白雪142, 睡美人146...
+    pushbackVector(&p->attackSkill, meta2_id);
+    pushbackVector(&p->defenseSkill, meta2_id);
+    pushbackVector(&p->moveSkill, meta2_id);
     
     // LV1技能牌不放入技能供應牌庫，會在初始牌組中直接給予
 }

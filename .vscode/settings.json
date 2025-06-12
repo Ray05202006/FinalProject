@@ -5,6 +5,7 @@
         "stddef.h": "c",
         "interface.h": "c",
         "game_engine.h": "c",
-        "card_data.h": "c"
+        "card_data.h": "c",
+        "character_manager.h": "c"
     }
 }

@@ -16,17 +16,6 @@
 // ========== Universal Card Effect Framework ==========
 
 /**
- * Card effect execution result
- */
-typedef struct {
-    bool success;
-    int damage_dealt;
-    int healing_done;
-    int energy_consumed;
-    const char* error_message;
-} card_effect_result;
-
-/**
  * Execute any card effect based on card ID and player
  * @param g Game state pointer
  * @param player_id Player using the card
@@ -88,24 +77,25 @@ bool route_card_effect_to_character(game* g, uint8_t player_id, int32_t card_id,
             return execute_red_hood_card_effect(g, player_id, card_id, target_id, params, result);
         case 1: // Snow White
             return execute_snow_white_card_effect(g, player_id, card_id, target_id, params, result);
-        case 2: // Sleeping Beauty
-            return execute_sleeping_beauty_card_effect(g, player_id, card_id, target_id, params, result);
-        case 3: // Alice
-            return execute_alice_card_effect(g, player_id, card_id, target_id, params, result);
-        case 4: // Mulan
-            return execute_mulan_card_effect(g, player_id, card_id, target_id, params, result);
-        case 5: // Kaguya
-            return execute_kaguya_card_effect(g, player_id, card_id, target_id, params, result);
-        case 6: // Mermaid
-            return execute_mermaid_card_effect(g, player_id, card_id, target_id, params, result);
-        case 7: // Match Girl
-            return execute_match_girl_card_effect(g, player_id, card_id, target_id, params, result);
-        case 8: // Dorothy
-            return execute_dorothy_card_effect(g, player_id, card_id, target_id, params, result);
-        case 9: // Scheherazade
-            return execute_scheherazade_card_effect(g, player_id, card_id, target_id, params, result);
+        // 暫時註釋掉未實現的角色功能
+        // case 2: // Sleeping Beauty
+        //     return execute_sleeping_beauty_card_effect(g, player_id, card_id, target_id, params, result);
+        // case 3: // Alice
+        //     return execute_alice_card_effect(g, player_id, card_id, target_id, params, result);
+        // case 4: // Mulan
+        //     return execute_mulan_card_effect(g, player_id, card_id, target_id, params, result);
+        // case 5: // Kaguya
+        //     return execute_kaguya_card_effect(g, player_id, card_id, target_id, params, result);
+        // case 6: // Mermaid
+        //     return execute_mermaid_card_effect(g, player_id, card_id, target_id, params, result);
+        // case 7: // Match Girl
+        //     return execute_match_girl_card_effect(g, player_id, card_id, target_id, params, result);
+        // case 8: // Dorothy
+        //     return execute_dorothy_card_effect(g, player_id, card_id, target_id, params, result);
+        // case 9: // Scheherazade
+        //     return execute_scheherazade_card_effect(g, player_id, card_id, target_id, params, result);
         default:
-            result->error_message = "Unknown character";
+            result->error_message = "Character not implemented yet";
             return false;
     }
 }

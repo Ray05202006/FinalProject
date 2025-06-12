@@ -1,21 +1,63 @@
 [INIT] Engine logging initialized
-[2025-06-12 18:24:37] DEBUG: Found 1 LV1 attack cards
-[2025-06-12 18:24:37] DEBUG: Adding LV1 attack card ID 1
-[2025-06-12 18:24:37] DEBUG: Found 1 LV1 defense cards
-[2025-06-12 18:24:37] DEBUG: Adding LV1 defense card ID 4
-[2025-06-12 18:24:37] Basic buy deck initialized:
-[2025-06-12 18:24:37]   Attack: LV1=18, LV2=18, LV3=18
-[2025-06-12 18:24:37]   Defense: LV1=18, LV2=18, LV3=18
-[2025-06-12 18:24:37]   Move: LV1=18, LV2=18, LV3=18
-[2025-06-12 18:24:37]   General: LV1=18, LV2=0, LV3=0
-[2025-06-12 18:24:37] After character deck setup:
-[2025-06-12 18:24:37]   Attack: LV1=12, LV2=18, LV3=18
-[2025-06-12 18:24:37]   Defense: LV1=12, LV2=18, LV3=18
-[2025-06-12 18:24:37]   Move: LV1=12, LV2=18, LV3=18
-[2025-06-12 18:24:37]   General: LV1=18
-[2025-06-12 18:24:37] Initial positions: Player 0 at (3,0) position 4, Player 1 at (5,0) position 6
-[2025-06-12 18:24:37] Energy system initialized
-[2025-06-12 18:24:37] Energy[P0]: Player reset - Amount: 0, Current: 0
-[2025-06-12 18:24:37] Energy[P1]: Player reset - Amount: 0, Current: 0
-[2025-06-12 18:24:37] State machine initialized
-[2025-06-12 18:24:37] Game initialized: Player 0 (0) vs Player 1 (8)
+[2025-06-12 23:19:00] DEBUG: Found 1 LV1 attack cards
+[2025-06-12 23:19:00] DEBUG: Adding LV1 attack card ID 1
+[2025-06-12 23:19:00] DEBUG: Found 1 LV1 defense cards
+[2025-06-12 23:19:00] DEBUG: Adding LV1 defense card ID 4
+[2025-06-12 23:19:00] Basic buy deck initialized:
+[2025-06-12 23:19:00]   Attack: LV1=18, LV2=18, LV3=18
+[2025-06-12 23:19:00]   Defense: LV1=18, LV2=18, LV3=18
+[2025-06-12 23:19:00]   Move: LV1=18, LV2=18, LV3=18
+[2025-06-12 23:19:00]   General: LV1=18, LV2=0, LV3=0
+[2025-06-12 23:19:00] After character deck setup:
+[2025-06-12 23:19:00]   Attack: LV1=6, LV2=18, LV3=18
+[2025-06-12 23:19:00]   Defense: LV1=6, LV2=18, LV3=18
+[2025-06-12 23:19:00]   Move: LV1=6, LV2=18, LV3=18
+[2025-06-12 23:19:00]   General: LV1=18
+[2025-06-12 23:19:00] Initial positions: Player 0 at (3,0) position 4, Player 1 at (5,0) position 6
+[2025-06-12 23:19:00] Energy system initialized
+[2025-06-12 23:19:00] Energy[P0]: Player reset - Amount: 0, Current: 0
+[2025-06-12 23:19:00] Energy[P1]: Player reset - Amount: 0, Current: 0
+[2025-06-12 23:19:00] State machine initialized
+[2025-06-12 23:19:00] Game initialized: Player 0 (0) vs Player 1 (1)
+[2025-06-12 23:19:00] Processing action phase for player 0
+[2025-06-12 23:19:00] Game setup complete. Players ready to start.
+[2025-06-12 23:19:00] Player 0 Hand Card 1: ID 0
+[2025-06-12 23:19:00] Player 0 Hand Card 2: ID 1
+[2025-06-12 23:19:00] Player 0 Hand Card 3: ID 1
+[2025-06-12 23:19:00] Player 0 Hand Card 4: ID 4
+[2025-06-12 23:19:00] Player 0 Hand Card 5: ID 7
+[2025-06-12 23:19:00] Player 0 Hand Card 6: ID 11
+[2025-06-12 23:19:00] Player 1 Hand Card 1: ID 4
+[2025-06-12 23:19:00] Player 1 Hand Card 2: ID 23
+[2025-06-12 23:19:00] Player 1 Hand Card 3: ID 7
+[2025-06-12 23:19:00] Player 1 Hand Card 4: ID 1
+[2025-06-12 23:19:00] Player 1 Hand Card 5: ID 4
+[2025-06-12 23:19:00] Player 1 Hand Card 6: ID 26
+[2025-06-12 23:19:11] Interface: DEBUG: Received data=1, size=4
+
+[2025-06-12 23:19:11] Interface: Sending action to engine (current state: 5)
+
+[2025-06-12 23:19:11] State 5 not implemented yet
+[2025-06-12 23:19:11] Interface: Action processed, new state: 5
+
+[2025-06-12 23:19:12] Interface: DEBUG: Received data=2, size=4
+
+[2025-06-12 23:19:12] Interface: Sending action to engine (current state: 5)
+
+[2025-06-12 23:19:12] State 5 not implemented yet
+[2025-06-12 23:19:12] Interface: Action processed, new state: 5
+
+[2025-06-12 23:19:13] Interface: DEBUG: Received data=3, size=4
+
+[2025-06-12 23:19:13] Interface: Sending action to engine (current state: 5)
+
+[2025-06-12 23:19:13] State 5 not implemented yet
+[2025-06-12 23:19:13] Interface: Action processed, new state: 5
+
+[2025-06-12 23:19:13] Interface: DEBUG: Received data=4, size=4
+
+[2025-06-12 23:19:13] Interface: Sending action to engine (current state: 5)
+
+[2025-06-12 23:19:13] State 5 not implemented yet
+[2025-06-12 23:19:13] Interface: Action processed, new state: 5
+
