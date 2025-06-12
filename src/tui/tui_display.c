@@ -1,8 +1,10 @@
 #include "tui.h"
+#include "tui_validation.h"
 #include "../util/card_data.h"
 #include <ncurses.h>
 #include <string.h>
 #include <stdio.h>
+
 
 // Forward declaration for combat range checking
 bool is_target_in_range(game* g, int target_player_id);
@@ -438,7 +440,7 @@ selected_box_t get_next_box_vertical(selected_box_t current_box, bool go_down) {
 // Reset card selection state when changing boxes
 void reset_card_selection_state(selection_state_t *selection, selected_box_t old_box) {
     if (old_box != selection->highlighted_box) {
-        selection->highlighted_card_index = 0;
+        selection->highlighted_card_index = 1;  // 1-based
         selection->current_page = 0;
     }
 }
@@ -472,7 +474,6 @@ void process_navigation_mode_input(int key, selection_state_t *selection, game *
         case '\r':
             // Enter key - 根據區域決定行為
             selection->selected_box = selection->highlighted_box;
-            selection->selected_card_index = selection->highlighted_card_index;
             
             if (selection->highlighted_box == BOX_PLAYER_HAND) {
                 // 手牌區域 -> 進入 SELECT_CARD_MODE
@@ -524,17 +525,17 @@ void process_select_kind_skill_mode_input(int key, selection_state_t *selection,
                     case SKILL_ATK: 
                         selection->selected_box= BOX_PLAYER_ATTACK_SKILLS;
                         selection->highlighted_box = BOX_PLAYER_ATTACK_SKILLS;
-                        selection->highlighted_card_index = 0; // Reset card index
+                        selection->highlighted_card_index = 1; // Reset card index (1-based)
                         break;
                     case SKILL_DEF:
                         selection->selected_box = BOX_PLAYER_DEFENSE_SKILLS;
                         selection->highlighted_box = BOX_PLAYER_DEFENSE_SKILLS;
-                        selection->highlighted_card_index = 0; // Reset card index
+                        selection->highlighted_card_index = 1; // Reset card index (1-based)
                         break;
                     case SKILL_MOV:
                         selection->selected_box = BOX_PLAYER_MOVE_SKILLS;
                         selection->highlighted_box = BOX_PLAYER_MOVE_SKILLS;
-                        selection->highlighted_card_index = 0; // Reset card index
+                        selection->highlighted_card_index = 1; // Reset card index (1-based)
                         break;
                 }
             }
@@ -553,7 +554,7 @@ void process_select_card_mode_input(int key, selection_state_t *selection, game 
         // J: 前一頁
         if (selection->current_page > 0) {
             selection->current_page--;
-            selection->highlighted_card_index = 0;
+            selection->highlighted_card_index = 1;  // 1-based
         }
         return;
     } else if (key == 'k' || key == 'K') {
@@ -562,7 +563,7 @@ void process_select_card_mode_input(int key, selection_state_t *selection, game 
         int total_pages = (total_cards + selection->cards_per_page - 1) / selection->cards_per_page;
         if (selection->current_page < total_pages - 1) {
             selection->current_page++;
-            selection->highlighted_card_index = 0;
+            selection->highlighted_card_index = 1;  // 1-based
         }
         return;
     }
@@ -577,47 +578,81 @@ void process_select_card_mode_input(int key, selection_state_t *selection, game 
     
     switch (key) {
         case KEY_RIGHT:
-            if (selection->highlighted_card_index < cards_on_current_page - 1) {
+            if (selection->highlighted_card_index < cards_on_current_page) {
                 selection->highlighted_card_index++;
             } else if (total_pages > 1 && selection->current_page < total_pages - 1) {
                 selection->current_page++;
-                selection->highlighted_card_index = 0;
+                selection->highlighted_card_index = 1;  // 1-based
             }
             break;
         case KEY_LEFT:
-            if (selection->highlighted_card_index > 0) {
+            if (selection->highlighted_card_index > 1) {  // 1-based minimum
                 selection->highlighted_card_index--;
             } else if (total_pages > 1 && selection->current_page > 0) {
                 selection->current_page--;
                 int prev_page_cards = (selection->current_page == total_pages - 2) ?
                                      (total_cards - selection->current_page * selection->cards_per_page) :
                                      selection->cards_per_page;
-                selection->highlighted_card_index = prev_page_cards - 1;
+                selection->highlighted_card_index = prev_page_cards;  // 1-based
             }
             break;
         case '\n':
         case '\r':
             // Enter key in SELECT_CARD_MODE - 顯示詳細資訊
-            selection->details_confirmed = true;
             selection->selected_card_index = selection->highlighted_card_index;
+            if(current_game_state->status == USE_ATK || current_game_state->status == USE_DEF || current_game_state->status == USE_MOV) {
+                log_tui("Selected card index: %d", selection->selected_card_index);
+                validation_result result = validate_card_index_input(selection->selected_card_index, current_game_state);
+                if (result.is_valid) {
+                    send_data(&selection->selected_card_index, sizeof(selection->selected_card_index));
+                    // Clear any previous error messages
+                    mvprintw(LINES - 1, 0, "                                                              ");
+                } else {
+                    // Show error message and don't send invalid input
+                    mvprintw(LINES - 1, 0, "ERROR: %s", result.error_message);
+                    refresh();
+                }
+            }else {
+                selection->details_confirmed = true;
+            }
             break;
         case 27: // ESC key
             if( selection->details_confirmed) {
                 // If details were confirmed, go back to navigation mode
                 selection->current_mode = NAVIGATION_MODE;
+                log_tui("ESC: details_confirmed, returned to NAVIGATION_MODE");
             } else {
-                if( selection->highlighted_box == BOX_PLAYER_HAND) {
-                    // If in player hand, reset to skill selection mode
+                // Check if we're in card selection states (USE_ATK/USE_DEF/USE_MOV)
+                if(current_game_state->status == USE_ATK || 
+                    current_game_state->status == USE_DEF || 
+                    current_game_state->status == USE_MOV) {
+                    // Send 0 to engine to stop using cards
+                    int stop_action = 0;
+                    log_tui("ESC: Sending stop action (0) to engine for %s", 
+                           current_game_state->status == USE_ATK ? "USE_ATK" :
+                           current_game_state->status == USE_DEF ? "USE_DEF" : "USE_MOV");
+                    send_data(&stop_action, sizeof(stop_action));
+                    // Always return to NAVIGATION_MODE after stopping card usage
                     selection->current_mode = NAVIGATION_MODE;
+                    selection->just_sent_stop_action = true;  // Prevent immediate re-entry
+                    log_tui("ESC: Returned to NAVIGATION_MODE after stopping card usage");
                 } else {
-                    // Otherwise, just reset to navigation mode
-                    selection->current_mode = SELECT_KIND_SKILL_MODE;
-                    selection->selected_box = BOX_PLAYER_SKILLS; // Reset highlighted box
+                    // In other modes, use original logic
+                    if( selection->highlighted_box == BOX_PLAYER_HAND && selection->current_mode == SELECT_CARD_MODE) {
+                        selection->current_mode = NAVIGATION_MODE;
+                        log_tui("ESC: From player hand SELECT_CARD_MODE to NAVIGATION_MODE");
+                    } else {
+                        selection->current_mode = SELECT_KIND_SKILL_MODE;
+                        selection->selected_box = BOX_PLAYER_SKILLS;
+                        log_tui("ESC: Reset to SELECT_KIND_SKILL_MODE");
+                    }
                 }
             }
             selection->details_confirmed = false;
             selection->highlighted_box = selection->selected_box; // Reset highlighted box
+            selection->selected_card_index = 1; // Reset selected card index (1-based)
             selection->current_page = 0; // Reset to first page
+            refresh();
             break;
     }
 }
@@ -679,7 +714,7 @@ void display_status_bar_card_select(selection_state_t *selection, game *current_
     mvprintw(LINES - 1, 0, "Card Selection Mode: ←→ select card, J/K page, ESC back | Page %d/%d Card %d",
             selection->current_page + 1,
             (get_total_cards_for_selection(selection, current_game_state) + selection->cards_per_page - 1) / selection->cards_per_page,
-            selection->highlighted_card_index + 1);
+            selection->highlighted_card_index);
     attroff(COLOR_PAIR(3));
 }
 
@@ -688,113 +723,16 @@ void display_status_bar_card_select(selection_state_t *selection, game *current_
 // Initialize selection state
 void init_selection_state(selection_state_t *selection) {
     selection->selected_box = BOX_PLAYER_HAND;
-    selection->selected_card_index = 0;
+    selection->selected_card_index = 1;  // 1-based
     selection->current_mode = NAVIGATION_MODE;
     selection->highlighted_box = BOX_PLAYER_HAND;
-    selection->highlighted_card_index = 0;
+    selection->highlighted_card_index = 1;  // 1-based
     selection->details_confirmed = false;
     selection->current_page = 0;
     selection->cards_per_page = 6;
     selection->selected_skill_type = SKILL_ATK;
+    selection->just_sent_stop_action = false;
 }
-
-// ==================== MAIN DISPLAY FUNCTIONS ====================
-/*
-// Display game state (basic version without selection)
-void display_game_state(game *current_game_state) {
-    if (!init_display_common(current_game_state)) {
-        return;
-    }
-
-    layout_info_t layout;
-    calculate_main_layout(&layout, false);
-    
-    // Game metadata position
-    int metadata_row = layout.start_y + layout.main_height;
-    
-    // Draw the main outer box
-    attron(COLOR_PAIR(7)); // White text
-    draw_box(layout.start_x, layout.start_y, layout.main_width, layout.main_height);
-    mvprintw(layout.start_y, layout.start_x + (layout.main_width - 3) / 2, "TUI");
-    
-    // Calculate positions for elements
-    int box_width = (layout.main_width - 10) / 4;
-    int spacing = 2;
-    int row = layout.inner_y;
-    
-    // Top row - opponent
-    display_card_collection(layout.inner_x, row, "對手技能牌", 0, false);
-    display_card_collection(layout.inner_x + box_width + spacing, row, "對手手牌", current_game_state->players[1].hand.SIZE, false);
-    display_card_collection(layout.inner_x + (box_width + spacing) * 2, row, "對手Deck", current_game_state->players[1].deck.SIZE, false);
-    display_card_collection(layout.inner_x + (box_width + spacing) * 3, row, "對手墓地", current_game_state->players[1].graveyard.SIZE, false);
-    
-    // Second row - opponent status and play area
-    row = layout.inner_y + 3;
-    int play_area_width = (layout.main_width - 24) / 2;
-    
-    draw_box(layout.inner_x, row, play_area_width, 3);
-    mvprintw(row, layout.inner_x + 2, "對手狀態 & 出牌區域");
-    display_player_stats(&current_game_state->players[1], layout.inner_x + 2, row + 1, true, 
-                        current_game_state->now_turn_player_id, current_game_state->nowATK);
-    
-    // Basic deck
-    draw_box(layout.inner_x + 2*play_area_width + 2*spacing, row, 15, 6);
-    mvprintw(row + 3, layout.inner_x + 2*play_area_width + 2*spacing + 2, "基礎牌庫");
-    
-    // Position grid
-    row = layout.inner_y + 8;
-    draw_box(layout.inner_x, row, 50, 4);
-    mvprintw(row, layout.inner_x + 2, "角色位置 (1-9橫排格子)");
-    
-    // Player area
-    row = layout.inner_y + 16;
-    display_card_collection(layout.inner_x, row, "玩家技能牌", 0, false);
-    display_card_collection(layout.inner_x + box_width + spacing, row, "玩家手牌", current_game_state->players[0].hand.SIZE, false);
-    display_card_collection(layout.inner_x + (box_width + spacing) * 2, row, "玩家Deck", current_game_state->players[0].deck.SIZE, false);
-    display_card_collection(layout.inner_x + (box_width + spacing) * 3, row, "玩家墓地", current_game_state->players[0].graveyard.SIZE, false);
-    
-    // Character abilities
-    display_character_abilities(current_game_state, layout.inner_x, layout.inner_y + 20);
-    
-    attroff(COLOR_PAIR(7));
-
-    // Game metadata
-    const char **characters = get_character_names();
-    attron(COLOR_PAIR(6)); // Cyan text
-    mvprintw(metadata_row, 2, "Player 0 (You): %s", characters[current_game_state->players[0].character]);
-    display_player_stats(&current_game_state->players[0], 2, metadata_row+1, false, 
-                        current_game_state->now_turn_player_id, current_game_state->nowATK);
-    
-    mvprintw(metadata_row+2, 2, "Player 1 (AI): %s", characters[current_game_state->players[1].character]);
-    display_player_stats(&current_game_state->players[1], 2, metadata_row+3, true, 
-                        current_game_state->now_turn_player_id, current_game_state->nowATK);
-
-    mvprintw(metadata_row, COLS/2, "Current Turn: Player %d (%s)", 
-             current_game_state->now_turn_player_id,
-             current_game_state->now_turn_player_id == 0 ? "You" : "AI");
-    
-    display_game_status(current_game_state, COLS/2, metadata_row+1);
-
-    mvprintw(metadata_row+2, COLS/2, "Game Mode: %s", 
-             current_game_state->playerMode == 0 ? "1v1" : 
-             current_game_state->playerMode == 1 ? "2v2" : "Unknown");
-    mvprintw(metadata_row+3, COLS/2, "Relic Mode: %s", 
-             current_game_state->relicMode == 0 ? "Off" : "On");
-    
-    // Display current turn values
-    attron(COLOR_PAIR(3));
-    int turn_values_x = COLS - 30;
-    if (turn_values_x < 1) turn_values_x = 1;
-    mvprintw(1, turn_values_x, "ATK:%d DEF:%d MOV:%d", 
-             current_game_state->nowATK, current_game_state->nowDEF, current_game_state->nowMOV);
-    attroff(COLOR_PAIR(3));
-
-    attroff(COLOR_PAIR(6));
-
-    mvprintw(LINES - 1, 0, "Press 'q' to quit, 'h' for help");
-    refresh();
-}
-*/
 
 // Display game state with selection highlighting (main function)
 void display_game_state_with_selection(game *current_game_state, selection_state_t *selection) {
@@ -885,9 +823,44 @@ void display_game_state_with_selection(game *current_game_state, selection_state
     // Grid display without distance calculation (handled by card selection mode)
     
     // Draw the grid: [1][2][3][4][5][6][7][8][9]
-    char grid_display[60] = "";
+    // Check if we should show attack range highlighting
+    bool show_attack_range = false;
+    int32_t selected_card_id = 0;
+    int attack_range = 1; // Default attack range
+    
+    // Check if in navigation mode, selecting hand, and in attack state
+    if (selection->current_mode == SELECT_CARD_MODE && selection->selected_box == BOX_PLAYER_HAND && 
+        current_game_state->players[0].hand.SIZE > 0) {
+        
+        // Get the selected card from hand
+        if (selection->highlighted_card_index - 1 < current_game_state->players[0].hand.SIZE) {
+            selected_card_id = current_game_state->players[0].hand.array[selection->highlighted_card_index - 1];
+            card_type type = get_card_type(selected_card_id);
+            
+            // Only show range for attack cards
+            if (type == CARD_TYPE_ATTACK || type == CARD_TYPE_GENERAL) {
+                show_attack_range = true;
+                int card_level = get_card_level(selected_card_id);
+                attack_range = card_level; // Range based on card level
+            }
+        }
+    }
+    
+    int range_x = layout.inner_x + 2; // Starting position for grid cells
     for (int pos = 1; pos <= 9; pos++) {
         char cell[8];
+        bool in_range = false;
+        
+        // Check if this position is in attack range
+        if (show_attack_range && pos != p0_pos) {
+            in_range = (abs(p0_pos - pos) <= attack_range);
+        }
+        
+        // Apply red color highlighting for positions in attack range
+        if (in_range) {
+            attron(COLOR_PAIR(1)); // Red highlighting for attack range
+        }
+        
         if (pos == p0_pos && pos == p1_pos) {
             snprintf(cell, sizeof(cell), "[P0P1]"); // Both players (shouldn't happen)
         } else if (pos == p0_pos) {
@@ -897,9 +870,16 @@ void display_game_state_with_selection(game *current_game_state, selection_state
         } else {
             snprintf(cell, sizeof(cell), "[%d]", pos);
         }
-        strcat(grid_display, cell);
+        
+        // Print the cell at the current position
+        mvprintw(row + 1, range_x, "%s", cell);
+        range_x += strlen(cell);
+        
+        // Turn off color highlighting
+        if (in_range) {
+            attroff(COLOR_PAIR(1));
+        }
     }
-    mvprintw(row + 1, layout.inner_x + 2, "%s", grid_display);
 
     // Player area
     row = layout.inner_y + 12;
@@ -1100,8 +1080,8 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     int display_x = content_x + col * card_width;
                     int display_y = content_y + row * 3; // 4 lines per row
                     
-                    // Highlight currently selected card
-                    if (display_index == selection->highlighted_card_index) {
+                    // Highlight currently selected card (convert 1-based to 0-based for comparison)
+                    if (display_index == selection->highlighted_card_index - 1) {
                         attron(COLOR_PAIR(3) | A_BOLD); // Yellow highlight
                     }
                     
@@ -1120,7 +1100,7 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     int mov = get_card_move_value_real(card_id);
                     mvprintw(display_y + 1, display_x, "LV%d A%d/D%d/M%d", card_level, atk, def, mov);
                     
-                    if (display_index == selection->highlighted_card_index) {
+                    if (display_index == selection->highlighted_card_index - 1) {
                         attroff(COLOR_PAIR(3) | A_BOLD);
                     }
                 }
@@ -1128,8 +1108,8 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                 mvprintw(content_y + 5, effect_start_x - 15, "%d/%d (J/K換頁)",selection->current_page + 1, total_pages);
                 
                 // Right side: Display effect of selected card
-                if (start_index + selection->highlighted_card_index < current_game_state->players[0].hand.SIZE) {
-                    int32_t selected_card_id = current_game_state->players[0].hand.array[start_index + selection->highlighted_card_index];
+                if (start_index + selection->highlighted_card_index - 1 < current_game_state->players[0].hand.SIZE) {
+                    int32_t selected_card_id = current_game_state->players[0].hand.array[start_index + selection->highlighted_card_index - 1];
                     const char* effect = get_card_effect(selected_card_id);
                     
                     // Draw separator line
@@ -1208,8 +1188,8 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     int display_x = content_x + col * card_width;
                     int display_y = content_y + row * 3; // 4 lines per row
                     
-                    // Highlight currently selected card
-                    if (display_index == selection->highlighted_card_index) {
+                    // Highlight currently selected card (convert 1-based to 0-based for comparison)
+                    if (display_index == selection->highlighted_card_index - 1) {
                         attron(COLOR_PAIR(1) | A_BOLD); // Red highlight for attack skills
                     }
                     
@@ -1228,7 +1208,7 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     int mov = get_card_move_value_real(card_id);
                     mvprintw(display_y + 1, display_x, "LV%d A%d/D%d/M%d", card_level, atk, def, mov);
                     
-                    if (display_index == selection->highlighted_card_index) {
+                    if (display_index == selection->highlighted_card_index - 1) {
                         attroff(COLOR_PAIR(1) | A_BOLD);
                     }
                 }
@@ -1236,8 +1216,8 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                 mvprintw(content_y + 6, effect_start_x - 15, "%d/%d (J/K換頁)",
                         selection->current_page + 1, total_pages);
                 // Right side: Display effect of selected card
-                if (start_index + selection->highlighted_card_index < current_game_state->players[0].attackSkill.SIZE) {
-                    int32_t selected_card_id = current_game_state->players[0].attackSkill.array[start_index + selection->highlighted_card_index];
+                if (start_index + selection->highlighted_card_index - 1 < current_game_state->players[0].attackSkill.SIZE) {
+                    int32_t selected_card_id = current_game_state->players[0].attackSkill.array[start_index + selection->highlighted_card_index - 1];
                     const char* effect = get_card_effect(selected_card_id);
                     
                     // Draw separator line
@@ -1306,8 +1286,8 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     int display_x = content_x + col * card_width;
                     int display_y = content_y + row * 3; // 4 lines per row
                     
-                    // Highlight currently selected card
-                    if (display_index == selection->highlighted_card_index) {
+                    // Highlight currently selected card (convert 1-based to 0-based for comparison)
+                    if (display_index == selection->highlighted_card_index - 1) {
                         attron(COLOR_PAIR(4) | A_BOLD); // Blue highlight for defense skills
                     }
                     
@@ -1326,7 +1306,7 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     int mov = get_card_move_value_real(card_id);
                     mvprintw(display_y + 1, display_x, "LV%d A%d/D%d/M%d", card_level, atk, def, mov);
                     
-                    if (display_index == selection->highlighted_card_index) {
+                    if (display_index == selection->highlighted_card_index - 1) {
                         attroff(COLOR_PAIR(4) | A_BOLD);
                     }
                 }
@@ -1335,8 +1315,8 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                         selection->current_page + 1, total_pages);
                 
                 // Right side: Display effect of selected card
-                if (start_index + selection->highlighted_card_index < current_game_state->players[0].defenseSkill.SIZE) {
-                    int32_t selected_card_id = current_game_state->players[0].defenseSkill.array[start_index + selection->highlighted_card_index];
+                if (start_index + selection->highlighted_card_index - 1 < current_game_state->players[0].defenseSkill.SIZE) {
+                    int32_t selected_card_id = current_game_state->players[0].defenseSkill.array[start_index + selection->highlighted_card_index - 1];
                     const char* effect = get_card_effect(selected_card_id);
                     
                     // Draw separator line
@@ -1405,8 +1385,8 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     int display_x = content_x + col * card_width;
                     int display_y = content_y + row * 3; // 4 lines per row
                     
-                    // Highlight currently selected card
-                    if (display_index == selection->highlighted_card_index) {
+                    // Highlight currently selected card (convert 1-based to 0-based for comparison)
+                    if (display_index == selection->highlighted_card_index - 1) {
                         attron(COLOR_PAIR(2) | A_BOLD); // Green highlight for move skills
                     }
                     
@@ -1425,7 +1405,7 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     int mov = get_card_move_value_real(card_id);
                     mvprintw(display_y + 1, display_x, "LV%d A%d/D%d/M%d", card_level, atk, def, mov);
                     
-                    if (display_index == selection->highlighted_card_index) {
+                    if (display_index == selection->highlighted_card_index - 1) {
                         attroff(COLOR_PAIR(2) | A_BOLD);
                     }
                 }
@@ -1434,8 +1414,8 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                         selection->current_page + 1, total_pages);
                 
                 // Right side: Display effect of selected card
-                if (start_index + selection->highlighted_card_index < current_game_state->players[0].moveSkill.SIZE) {
-                    int32_t selected_card_id = current_game_state->players[0].moveSkill.array[start_index + selection->highlighted_card_index];
+                if (start_index + selection->highlighted_card_index - 1 < current_game_state->players[0].moveSkill.SIZE) {
+                    int32_t selected_card_id = current_game_state->players[0].moveSkill.array[start_index + selection->highlighted_card_index - 1];
                     const char* effect = get_card_effect(selected_card_id);
                     
                     // Draw separator line
@@ -1543,6 +1523,121 @@ void display_state_prompts(game *current_game_state) {
         case USE_ATK:
             mvprintw(prompt_y, 0, "Select attack card or 0 to stop");
             break;
+        case USE_DEF:
+            mvprintw(prompt_y, 0, "Select defense card or 0 to stop");
+            break;
+        case USE_MOV:
+            mvprintw(prompt_y, 0, "Select movement card or 0 to stop");
+            break;
+        case BUY_CARD_TYPE:
+            mvprintw(prompt_y, 0, "Buy card: 1-3:Basic(ATK/DEF/MOV) 4:General -1,-2,-3:Skills(ATK/DEF/MOV) 0:Cancel");
+            break;
+        case USE_METAMORPHOSIS:
+            mvprintw(prompt_y, 0, "Select metamorphosis card (1-based) or 0 to cancel");
+            break;
+        case USE_SKILL:
+            mvprintw(prompt_y, 0, "Select skill card (1-based) or 0 to stop");
+            break;
+        case CHOOSE_MOVING_DIR:
+            mvprintw(prompt_y, 0, "Choose moving direction: 0:Left 1:Right");
+            break;
+        case REMOVE_HG:
+            mvprintw(prompt_y, 0, "Focus: 0:Stop 1-N:Hand card -1-N:Graveyard card");
+            break;
+        case CHOOSE_IDENTITY:
+            mvprintw(prompt_y, 0, "Choose Alice identity: 1:Red Queen 2:Mad Hatter 3:Cheshire Cat");
+            break;
+        case CHANGE_IDENTITY:
+            mvprintw(prompt_y, 0, "Change Alice identity? 0:No 1:Yes");
+            break;
+        case GET_KI:
+            mvprintw(prompt_y, 0, "Get KI: Drop defense/general card (1-N:Hand card 0:Not use)");
+            break;
+        case SPEND_KI_FOR_ATK:
+            mvprintw(prompt_y, 0, "Spend KI for attack metamorphosis (0-N KI tokens)");
+            break;
+        case SPEND_KI_FOR_DRAW:
+            mvprintw(prompt_y, 0, "Spend KI for defense skill (0-N KI tokens)");
+            break;
+        case SPEND_KI_FOR_MOV:
+            mvprintw(prompt_y, 0, "Spend KI for move metamorphosis (0-N KI tokens)");
+            break;
+        case USE_AWAKEN_TOKEN:
+            mvprintw(prompt_y, 0, "Use awaken tokens when using skill (0-3 tokens)");
+            break;
+        case LOST_LIFE_FOR_USESKILL:
+            mvprintw(prompt_y, 0, "Sleeping Beauty metamorphosis: Lose life? 0:None 2:2HP 4:4HP 6:6HP");
+            break;
+        case RECYCLE_CARD:
+            mvprintw(prompt_y, 0, "Sleeping Beauty metamorphosis: Recycle graveyard card (1-N:Card 0:Skip)");
+            break;
+        case CHOOSE_TENTACLE_LOCATION:
+            mvprintw(prompt_y, 0, "Choose tentacle location (1-9)");
+            break;
+        case MOVE_TO_TANTACLE:
+            mvprintw(prompt_y, 0, "Move to tentacle location (1-9)");
+            break;
+        case CHOOSE_TANTACLE:
+            mvprintw(prompt_y, 0, "Choose a tentacle (1-N)");
+            break;
+        case MOVE_TANTACLE:
+            mvprintw(prompt_y, 0, "Move tentacle to new location (1-9)");
+            break;
+        case DROPCARD_MOVE_TANTACLE:
+            mvprintw(prompt_y, 0, "Drop card to move tentacle (1-N:Hand card)");
+            break;
+        case CHOOSECARDS:
+            mvprintw(prompt_y, 0, "Choose a card from showing cards (1-N)");
+            break;
+        case TAKE_TO_HAND:
+            mvprintw(prompt_y, 0, "Take card to hand instead of graveyard? 0:Graveyard 1:Hand");
+            break;
+        case CHOOSE_MOVE_DIS:
+            mvprintw(prompt_y, 0, "Choose moving distance (1-N)");
+            break;
+        case SEND_CARD:
+            mvprintw(prompt_y, 0, "Send card to target: 1-N:Hand -1-N:Graveyard 0:Stop");
+            break;
+        case DROP_ONE_DRAW_ONE:
+            mvprintw(prompt_y, 0, "Drop one card to draw one: 1-N:Hand card 0:Skip");
+            break;
+        case PUT_TO_ANOTHER_SIDE:
+            mvprintw(prompt_y, 0, "Move target to another side? 0:No 1:Yes");
+            break;
+        case CHOOSE_MOVE_NEARBY:
+            mvprintw(prompt_y, 0, "Move next to target: -1:Left 1:Right 0:No move");
+            break;
+        case KEEP_OR_BACK:
+            mvprintw(prompt_y, 0, "Keep the card or drop it? 1:Keep 0:Drop");
+            break;
+        case LOST_LIFE_FOR_REMOVECARD:
+            mvprintw(prompt_y, 0, "Kaguya's skill: Lose life to remove card? 1:Yes 0:No");
+            break;
+        case KAGUYA_MOVE_TARGET:
+            mvprintw(prompt_y, 0, "Kaguya move metamorphosis: Enter distance (1-9) then direction (L/R)");
+            break;
+        case CHOOSE_SPECIAL_CARD: mvprintw(prompt_y, 0, "Choose special card (1-N)"); break;
+        case APPEND_DESTINY_TOKEN: mvprintw(prompt_y, 0, "Append destiny token: 1-10:Basic -1-3:Skills"); break;
+        case SET_TARGET_LOCATE_TO_NEARBY: mvprintw(prompt_y, 0, "Set target location nearby (1-9)"); break;
+        case DROP_H: mvprintw(prompt_y, 0, "Drop hand card (1-N)"); break;
+        case USE_POSION: mvprintw(prompt_y, 0, "Use poison card (1-N)"); break;
+        case TRIGGER_COMBO: mvprintw(prompt_y, 0, "Trigger combo? 0:No 1:Yes"); break;
+        case USEBASIC: mvprintw(prompt_y, 0, "Use basic card from hand (1-N)"); break;
+        case KNOCKBACK: mvprintw(prompt_y, 0, "Knockback distance (0-N)"); break;
+        case MOVE_TARGET: mvprintw(prompt_y, 0, "Move target to location (1-9)"); break;
+        case PUT_TARGET_POSITION: mvprintw(prompt_y, 0, "Number of poison to push (0-N)"); break;
+        case SHUFFLE_POSION_TO_DECK: mvprintw(prompt_y, 0, "Shuffle poison to deck? 0:Graveyard 1:Deck"); break;
+        case CHOOSE_CARD_BACK: mvprintw(prompt_y, 0, "Shuffle card from graveyard to deck (1-N:Card 0:Cancel)"); break;
+        case SLEEP_ATK_HERTSELF: mvprintw(prompt_y, 0, "Sleeping Beauty attack herself (damage amount)"); break;
+        case SPEND_ENERGY: mvprintw(prompt_y, 0, "Spend energy for attack boost (0:Skip N:Amount)"); break;
+        case SPEND_LIFE: mvprintw(prompt_y, 0, "Spend life for draw cards (0:Skip N:Amount)"); break;
+        case RECYCLE_MATCH: mvprintw(prompt_y, 0, "Recycle match from target graveyard (0:Skip N:Amount)"); break;
+        case DROP_CARD: mvprintw(prompt_y, 0, "Drop/save card (1-N:Card 0:End)"); break;
+        case SPEND_COMBO: mvprintw(prompt_y, 0, "Spend combo tokens for ultra skill (0-N)"); break;
+        case FLIP_TOKEN_TO_RED: mvprintw(prompt_y, 0, "Flip token to red: 1-10:Basic -1-3:Skills 0:Skip"); break;
+        case CHOOSE_TOKEN: mvprintw(prompt_y, 0, "Choose destiny token (1-N) or give up (-1)"); break;
+        case TOKEN_GOAL: mvprintw(prompt_y, 0, "Token move goal: 1-10:Basic -1-3:Skills"); break;
+        case GET_ULTRA: mvprintw(prompt_y, 0, "Choose special card when life < gate (1-N)"); break;
         default:
             mvprintw(prompt_y, 0, "Current state: %s", get_state_name(current_game_state->status));
             break;
@@ -1557,28 +1652,62 @@ const char* get_state_name(enum state status) {
         case USE_ATK: return "USE_ATK";
         case USE_DEF: return "USE_DEF";
         case USE_MOV: return "USE_MOV";
+        case BUY_CARD_TYPE: return "BUY_CARD_TYPE";
+        case USE_METAMORPHOSIS: return "USE_METAMORPHOSIS";
+        case USE_SKILL: return "USE_SKILL";
+        case CHOOSE_MOVING_DIR: return "CHOOSE_MOVING_DIR";
+        case REMOVE_HG: return "REMOVE_HG";
+        case CHOOSE_IDENTITY: return "CHOOSE_IDENTITY";
+        case CHANGE_IDENTITY: return "CHANGE_IDENTITY";
+        case GET_KI: return "GET_KI";
+        case SPEND_KI_FOR_ATK: return "SPEND_KI_FOR_ATK";
+        case SPEND_KI_FOR_DRAW: return "SPEND_KI_FOR_DRAW";
+        case SPEND_KI_FOR_MOV: return "SPEND_KI_FOR_MOV";
+        case USE_AWAKEN_TOKEN: return "USE_AWAKEN_TOKEN";
+        case LOST_LIFE_FOR_USESKILL: return "LOST_LIFE_FOR_USESKILL";
+        case RECYCLE_CARD: return "RECYCLE_CARD";
+        case CHOOSE_TENTACLE_LOCATION: return "CHOOSE_TENTACLE_LOCATION";
+        case MOVE_TO_TANTACLE: return "MOVE_TO_TANTACLE";
+        case CHOOSE_TANTACLE: return "CHOOSE_TANTACLE";
+        case MOVE_TANTACLE: return "MOVE_TANTACLE";
+        case DROPCARD_MOVE_TANTACLE: return "DROPCARD_MOVE_TANTACLE";
+        case CHOOSECARDS: return "CHOOSECARDS";
+        case TAKE_TO_HAND: return "TAKE_TO_HAND";
+        case CHOOSE_MOVE_DIS: return "CHOOSE_MOVE_DIS";
+        case SEND_CARD: return "SEND_CARD";
+        case DROP_ONE_DRAW_ONE: return "DROP_ONE_DRAW_ONE";
+        case PUT_TO_ANOTHER_SIDE: return "PUT_TO_ANOTHER_SIDE";
+        case CHOOSE_MOVE_NEARBY: return "CHOOSE_MOVE_NEARBY";
+        case KEEP_OR_BACK: return "KEEP_OR_BACK";
+        case LOST_LIFE_FOR_REMOVECARD: return "LOST_LIFE_FOR_REMOVECARD";
+        case KAGUYA_MOVE_TARGET: return "KAGUYA_MOVE_TARGET";
+        case CHOOSE_SPECIAL_CARD: return "CHOOSE_SPECIAL_CARD";
+        case APPEND_DESTINY_TOKEN: return "APPEND_DESTINY_TOKEN";
+        case SET_TARGET_LOCATE_TO_NEARBY: return "SET_TARGET_LOCATE_TO_NEARBY";
+        case DROP_H: return "DROP_H";
+        case USE_POSION: return "USE_POSION";
+        case TRIGGER_COMBO: return "TRIGGER_COMBO";
+        case USEBASIC: return "USEBASIC";
+        case KNOCKBACK: return "KNOCKBACK";
+        case MOVE_TARGET: return "MOVE_TARGET";
+        case PUT_TARGET_POSITION: return "PUT_TARGET_POSITION";
+        case SHUFFLE_POSION_TO_DECK: return "SHUFFLE_POSION_TO_DECK";
+        case CHOOSE_CARD_BACK: return "CHOOSE_CARD_BACK";
+        case SLEEP_ATK_HERTSELF: return "SLEEP_ATK_HERTSELF";
+        case SPEND_ENERGY: return "SPEND_ENERGY";
+        case SPEND_LIFE: return "SPEND_LIFE";
+        case RECYCLE_MATCH: return "RECYCLE_MATCH";
+        case DROP_CARD: return "DROP_CARD";
+        case SPEND_COMBO: return "SPEND_COMBO";
+        case FLIP_TOKEN_TO_RED: return "FLIP_TOKEN_TO_RED";
+        case CHOOSE_TOKEN: return "CHOOSE_TOKEN";
+        case TOKEN_GOAL: return "TOKEN_GOAL";
+        case GET_ULTRA: return "GET_ULTRA";
         default: return "UNKNOWN_STATUS";
     }
 }
 
 // Compatibility functions (simplified)
-// void display_game_state_with_card_selection(game *current_game_state, card_selection_state_t *card_selection) {
-//     display_game_state(current_game_state);
-//     refresh();
-// }
-
 void display_card_selection_details(game *current_game_state, selection_state_t *card_selection) {
-    // Simplified implementation
-}
-
-void display_attack_range_preview(game *current_game_state, card_selection_state_t *card_selection) {
-    // No-op - integrated into main display
-}
-
-void display_simple_card_selection(game *current_game_state, card_selection_state_t *card_selection) {
-    // Simplified implementation
-}
-
-void display_attack_range_for_selected_card(game *current_game_state, int32_t card_id) {
-    // No-op - integrated into main display
+    // Simplified implementation - functionality integrated into main display
 }

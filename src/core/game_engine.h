@@ -8,6 +8,9 @@
 #include <stdlib.h>
 #include <time.h>
 
+// ========== Energy System Integration ==========
+#include "energy_system.h"
+
 // ========== Core Engine Functions ==========
 void init_client();
 void destroy_client();
@@ -44,8 +47,19 @@ void process_cleanup_phase(game* g);
 void process_action_phase(game* g);
 void process_end_phase(game* g);
 
-// ========== Card Effects ========== 
+// ========== Card Effects ==========
 // (Functions implemented but not yet used - kept for future implementation)
+
+// ========== Energy-Related Card Effects ==========
+void handle_basic_card_energy_gain(game* g, uint8_t player_id, int32_t card_id);
+void handle_match_card_effect(game* g, uint8_t player_id);
+void handle_soul_weightless_effect(game* g, uint8_t player_id, uint8_t matches_recycled);
+void handle_energy_enhanced_attack(game* g, uint8_t player_id, uint8_t base_damage);
+void handle_destiny_token_energy_cost(game* g, uint8_t player_id, int32_t card_id);
+void handle_tentacle_energy_bonus(game* g, uint8_t player_id);
+bool validate_skill_card_energy_cost(game* g, uint8_t player_id, int32_t card_id);
+bool consume_skill_card_energy_cost(game* g, uint8_t player_id, int32_t card_id);
+void use_basic_card_with_energy(game* g, uint8_t player_id, int32_t card_id);
 
 // ========== Card Value Helpers ==========
 int get_card_attack_value(int32_t card_id);

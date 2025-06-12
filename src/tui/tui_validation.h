@@ -11,7 +11,7 @@ typedef struct {
 
 // Main validation functions
 validation_result validate_choose_move_input(int action, game* g);
-validation_result validate_card_index_input(int card_index, game* g, enum state current_state);
+validation_result validate_card_index_input(int card_index, game* g);
 validation_result validate_buy_card_input(int card_type, game* g);
 validation_result validate_direction_input(int8_t direction, game* g);
 validation_result validate_focus_input(int card_index, game* g);

@@ -112,7 +112,7 @@ validation_result validate_choose_move_input(int action, game* g) {
 }
 
 // Validate card index input for USE_ATK, USE_DEF, USE_MOV states
-validation_result validate_card_index_input(int card_index, game* g, enum state current_state) {
+validation_result validate_card_index_input(int card_index, game* g) {
     if (!g) {
         return create_invalid_result("Game state is NULL");
     }
@@ -129,8 +129,9 @@ validation_result validate_card_index_input(int card_index, game* g, enum state 
         return create_invalid_result("Invalid card index - out of range");
     }
     
-    // Get the card ID and validate it's appropriate for the current state
+    // Get the card ID and validate it's appropriate for the current state (convert 1-based to 0-based for array access)
     int32_t card_id = current_player->hand.array[card_index - 1];
+    enum state current_state = g->status;
     
     if (!is_valid_card_for_state(card_id, current_state)) {
         switch (current_state) {
