@@ -50,7 +50,7 @@ enum state get_next_state_use_metamorphosis(game* g, void* input_data);
 // Initialize state machine with handlers
 void init_state_machine(state_handler* state_handlers) {
     // Initialize all handlers to NULL first
-    memset(state_handlers, 0, sizeof(state_handlers));
+    memset(state_handlers, 0, sizeof(state_handler) * (USE_METAMORPHOSIS + 1));
     
     // Setup CHOOSE_MOVE state handler
     state_handlers[CHOOSE_MOVE].current_state = CHOOSE_MOVE;
@@ -184,8 +184,8 @@ bool validate_use_atk(game* g, void* input_data) {
         return false;
     }
     
-    // Get card and check if it's an attack card
-    int32_t card_id = current_player->hand.array[*card_index - 1];
+    // Get card and check if it's an attack card (1-based array access)
+    int32_t card_id = current_player->hand.array[*card_index];
     card_type type = get_card_type(card_id);
     
     if (type != CARD_TYPE_ATTACK && type != CARD_TYPE_GENERAL) {
@@ -241,8 +241,8 @@ void process_use_atk_action(game* g, void* input_data) {
         return;
     }
     
-    // Get card from hand (convert to 0-based index)
-    int32_t card_id = current_player->hand.array[*card_index - 1];
+    // Get card from hand (1-based array access)
+    int32_t card_id = current_player->hand.array[*card_index];
     
     // DEBUG: Log energy before card use
     log_engine("DEBUG: Energy before using attack card %d: %d", card_id, current_player->energy);
@@ -253,14 +253,14 @@ void process_use_atk_action(game* g, void* input_data) {
     // Move card from hand to usecards
     pushbackVector(&current_player->usecards, card_id);
     
-    // Remove from hand
-    for (int i = *card_index - 1; i < current_player->hand.SIZE - 1; i++) {
+    // Remove from hand (1-based: shift elements from card_index position)
+    for (int i = *card_index; i < current_player->hand.SIZE; i++) {
         current_player->hand.array[i] = current_player->hand.array[i + 1];
     }
     current_player->hand.SIZE--;
     
     // Energy system integration for attack cards
-    uint8_t card_value = get_card_attack_value_real(card_id);
+    uint8_t card_value = get_card_level(card_id);
     energy_handle_basic_card_use(g, g->now_turn_player_id, card_id, card_value);
     log_engine("DEBUG: Energy system integration added for attack card - energy gained from card value: %d", card_value);
     
@@ -301,7 +301,7 @@ bool validate_use_def(game* g, void* input_data) {
     }
     
     // Get card and check if it's a defense card
-    int32_t card_id = current_player->hand.array[*card_index - 1];
+    int32_t card_id = current_player->hand.array[*card_index];
     card_type type = get_card_type(card_id);
     
     if (type != CARD_TYPE_DEFENSE && type != CARD_TYPE_GENERAL) {
@@ -323,7 +323,7 @@ void process_use_def_action(game* g, void* input_data) {
         return;
     }
     
-    int32_t card_id = current_player->hand.array[*card_index - 1];
+    int32_t card_id = current_player->hand.array[*card_index];
     
     // DEBUG: Log energy before card use
     log_engine("DEBUG: Energy before using defense card %d: %d", card_id, current_player->energy);
@@ -333,7 +333,7 @@ void process_use_def_action(game* g, void* input_data) {
     
     pushbackVector(&current_player->usecards, card_id);
     
-    for (int i = *card_index - 1; i < current_player->hand.SIZE - 1; i++) {
+    for (int i = *card_index; i < current_player->hand.SIZE; i++) {
         current_player->hand.array[i] = current_player->hand.array[i + 1];
     }
     current_player->hand.SIZE--;
@@ -342,7 +342,7 @@ void process_use_def_action(game* g, void* input_data) {
     log_engine("DEBUG: About to call energy functions for defense card");
     
     // Energy system integration for defense cards - BUG FIX
-    uint8_t card_value = get_card_defense_value_real(card_id);
+    uint8_t card_value = get_card_level(card_id);
     energy_handle_basic_card_use(g, g->now_turn_player_id, card_id, card_value);
     log_engine("DEBUG: Energy system integration FIXED - energy gained from card value: %d", card_value);
     
@@ -380,7 +380,7 @@ bool validate_use_mov(game* g, void* input_data) {
     }
     
     // Get card and check if it's a move card
-    int32_t card_id = current_player->hand.array[*card_index - 1];
+    int32_t card_id = current_player->hand.array[*card_index];
     card_type type = get_card_type(card_id);
     
     if (type != CARD_TYPE_MOVE && type != CARD_TYPE_GENERAL) {
@@ -402,7 +402,7 @@ void process_use_mov_action(game* g, void* input_data) {
         return;
     }
     
-    int32_t card_id = current_player->hand.array[*card_index - 1];
+    int32_t card_id = current_player->hand.array[*card_index];
     
     // DEBUG: Log energy before card use
     log_engine("DEBUG: Energy before using move card %d: %d", card_id, current_player->energy);
@@ -411,13 +411,13 @@ void process_use_mov_action(game* g, void* input_data) {
     
     pushbackVector(&current_player->usecards, card_id);
     
-    for (int i = *card_index - 1; i < current_player->hand.SIZE - 1; i++) {
+    for (int i = *card_index; i < current_player->hand.SIZE; i++) {
         current_player->hand.array[i] = current_player->hand.array[i + 1];
     }
     current_player->hand.SIZE--;
     
     // Energy system integration for move cards
-    uint8_t card_value = get_card_move_value_real(card_id);
+    uint8_t card_value = get_card_level(card_id);
     energy_handle_basic_card_use(g, g->now_turn_player_id, card_id, card_value);
     log_engine("DEBUG: Energy system integration added for move card - energy gained from card value: %d", card_value);
     
@@ -807,11 +807,11 @@ bool validate_usebasic(game* g, void* input_data) {
     }
     
     // Get card and check if it's a basic card
-    int32_t card_id = current_player->hand.array[*card_index - 1];
+    int32_t card_id = current_player->hand.array[*card_index];
     card_type type = get_card_type(card_id);
     card_type type_ref = get_card_type(g->nowUsingCardID);
     
-    if (type != type_ref && type != CARD_TYPE_GENERAL) {
+    if (type != type_ref - 4 && type != CARD_TYPE_GENERAL) {
         log_engine("Card ID %d is not a %d or general card (type: %d)", card_id, type_ref, type);
         return false;
     }
@@ -824,21 +824,31 @@ void process_usebasic_action(game* g, void* input_data) {
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     int32_t card_id = current_player->hand.array[*card_index];
-    card_effect_result* result;
+    card_effect_result result = {0}; // Initialize to zero
 
     if(current_player->character == LITTLE_RED_RIDING_HOOD) {
-        execute_red_hood_card_effect(g, g->now_turn_player_id, card_id, 1 - g->now_turn_player_id, false, result);
+        execute_red_hood_card_effect(g, g->now_turn_player_id, g->nowUsingCardID, 1 - g->now_turn_player_id, false, &result);
     }
 
 
 
 
-    if(result->success && result->error_message == NULL) {
-        g->nowATK += result->damage_dealt;
-        g->players[g->now_turn_player_id].energy -= result->energy_consumed;
-        g->players[g->now_turn_player_id].life += result->healing_done;
+    if(result.success && result.error_message == NULL) {
+        g->nowATK += result.damage_dealt;
+        g->players[g->now_turn_player_id].energy -= result.energy_consumed;
+        g->players[g->now_turn_player_id].life += result.healing_done;
+        if (card_id != -1) {
+            // Add skill card to usecards
+            pushbackVector(&current_player->usecards, card_id);
+            
+            // Remove from nand deck
+            eraseVector(&current_player->hand, *card_index);
+            
+            g->nowUsingCardID = card_id;
+            log_engine("Skill card ID %d used from hand", card_id);
+        }
     } else {
-        log_engine("Card effect execution failed: %s", result->error_message ? result->error_message : "Unknown error");
+        log_engine("Card effect execution failed: %s", result.error_message ? result.error_message : "Unknown error");
         return; // Stop processing if card effect failed
     }
 
@@ -848,8 +858,10 @@ enum state get_next_state_usebasic(game* g, void* input_data) {
     
     int32_t* card_index = (int32_t*)input_data;
     
-    // Continue using basic cards
-    return USEBASIC;
+    // 特例處理
+
+    // return to main menu
+    return CHOOSE_MOVE;
 }
 // ========== USE_METAMORPHOSIS State Implementation ==========
 bool validate_use_metamorphosis(game* g, void* input_data) {

@@ -5,7 +5,6 @@
 #include "../character/character_manager.h"
 #include <stdarg.h>
 
-#define MAX_DECK_SIZE 256
 
 // Static instance of the game state
 static game current_game_state;
@@ -26,7 +25,7 @@ int calculate_final_damage(int attack_value, int defense_value);
 void apply_damage_to_player(game* g, int target_player_id, int damage);
 
 // State machine initialization (forward declaration)
-void init_state_machine(state_handlers);
+void init_state_machine(state_handler* state_handlers);
 
 // Note: init_client and destroy_client are implemented in Interface/interface.c
 
@@ -111,7 +110,7 @@ void setup_game(uint8_t player0_character, uint8_t player1_character) {
     }
     
     // Initialize basicBuyDeck after card data is loaded
-    setup_basicBuyDeck();
+    setup_basicBuyDeck(&current_game_state);
 
     // Setup starting decks for both players
     setup_character_deck(&current_game_state.players[0]);
@@ -155,7 +154,7 @@ void setup_game(uint8_t player0_character, uint8_t player1_character) {
     energy_reset_player(&current_game_state, 1);
     
     // Initialize state machine
-    init_state_machine();
+    init_state_machine(state_handlers);
 
     current_game_state.status = CHOOSE_MOVE; // Initial game state
 
@@ -173,10 +172,10 @@ void setup_game(uint8_t player0_character, uint8_t player1_character) {
            player0_character, player1_character);
     process_action_phase(&current_game_state); // Start the action phase
     log_engine("Game setup complete. Players ready to start.");
-    for(int i = 1; i <= current_game_state.players[0].deck.SIZE; i++) {
+    for(int i = 1; i <= current_game_state.players[0].hand.SIZE; i++) { // 1-based: iterate from 1 to SIZE
         log_engine("Player 0 Hand Card %d: ID %d", i, current_game_state.players[0].hand.array[i]);
     }
-    for(int i = 1; i <= current_game_state.players[1].deck.SIZE; i++) {
+    for(int i = 1; i <= current_game_state.players[1].hand.SIZE; i++) { // 1-based: iterate from 1 to SIZE
         log_engine("Player 1 Hand Card %d: ID %d", i, current_game_state.players[1].hand.array[i]);
     }
 }
@@ -229,136 +228,6 @@ bool check_game_end_condition() {
     return false; // Game continues
 }
 
-// Setup basic buy deck for purchasing cards
-void setup_basicBuyDeck() {
-    // Initialize all basic buy deck vectors
-    for (int card_type = 0; card_type < 4; card_type++) {
-        for (int level = 0; level < 3; level++) {
-            current_game_state.basicBuyDeck[card_type][level] = initVector();
-        }
-    }
-    
-    // Attack cards
-    int32_t found_cards[3];
-    int count;
-    
-    // Level 1-3 Attack cards - 18 copies each level
-    get_basic_cards_by_type_level(CARD_TYPE_ATTACK, 1, found_cards, &count);
-    log_engine("DEBUG: Found %d LV1 attack cards", count);
-    for (int j = 0; j < count; j++) {
-        log_engine("DEBUG: Adding LV1 attack card ID %d", found_cards[j]);
-        for (int i = 0; i < 18; i++) {
-            if (current_game_state.basicBuyDeck[0][0].SIZE < MAX_DECK_SIZE) {
-                pushbackVector(&current_game_state.basicBuyDeck[0][0], found_cards[j]); // LV1 attack
-            }
-        }
-    }
-    
-    get_basic_cards_by_type_level(CARD_TYPE_ATTACK, 2, found_cards, &count);
-    for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            if (current_game_state.basicBuyDeck[0][1].SIZE < MAX_DECK_SIZE) {
-                pushbackVector(&current_game_state.basicBuyDeck[0][1], found_cards[j]); // LV2 attack
-            }
-        }
-    }
-    
-    get_basic_cards_by_type_level(CARD_TYPE_ATTACK, 3, found_cards, &count);
-    for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            if (current_game_state.basicBuyDeck[0][2].SIZE < MAX_DECK_SIZE) {
-                pushbackVector(&current_game_state.basicBuyDeck[0][2], found_cards[j]); // LV3 attack
-            }
-        }
-    }
-    
-    // Defense cards - 18 copies each level
-    get_basic_cards_by_type_level(CARD_TYPE_DEFENSE, 1, found_cards, &count);
-    log_engine("DEBUG: Found %d LV1 defense cards", count);
-    for (int j = 0; j < count; j++) {
-        log_engine("DEBUG: Adding LV1 defense card ID %d", found_cards[j]);
-        for (int i = 0; i < 18; i++) {
-            if (current_game_state.basicBuyDeck[1][0].SIZE < MAX_DECK_SIZE) {
-                pushbackVector(&current_game_state.basicBuyDeck[1][0], found_cards[j]); // LV1 defense
-            }
-        }
-    }
-    
-    get_basic_cards_by_type_level(CARD_TYPE_DEFENSE, 2, found_cards, &count);
-    for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            if (current_game_state.basicBuyDeck[1][1].SIZE < MAX_DECK_SIZE) {
-                pushbackVector(&current_game_state.basicBuyDeck[1][1], found_cards[j]); // LV2 defense
-            }
-        }
-    }
-    
-    get_basic_cards_by_type_level(CARD_TYPE_DEFENSE, 3, found_cards, &count);
-    for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            if (current_game_state.basicBuyDeck[1][2].SIZE < MAX_DECK_SIZE) {
-                pushbackVector(&current_game_state.basicBuyDeck[1][2], found_cards[j]); // LV3 defense
-            }
-        }
-    }
-    
-    // Move cards - 18 copies each level
-    get_basic_cards_by_type_level(CARD_TYPE_MOVE, 1, found_cards, &count);
-    for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            if (current_game_state.basicBuyDeck[2][0].SIZE < MAX_DECK_SIZE) {
-                pushbackVector(&current_game_state.basicBuyDeck[2][0], found_cards[j]); // LV1 move
-            }
-        }
-    }
-    
-    get_basic_cards_by_type_level(CARD_TYPE_MOVE, 2, found_cards, &count);
-    for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            if (current_game_state.basicBuyDeck[2][1].SIZE < MAX_DECK_SIZE) {
-                pushbackVector(&current_game_state.basicBuyDeck[2][1], found_cards[j]); // LV2 move
-            }
-        }
-    }
-    
-    get_basic_cards_by_type_level(CARD_TYPE_MOVE, 3, found_cards, &count);
-    for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            if (current_game_state.basicBuyDeck[2][2].SIZE < MAX_DECK_SIZE) {
-                pushbackVector(&current_game_state.basicBuyDeck[2][2], found_cards[j]); // LV3 move
-            }
-        }
-    }
-    
-    // General cards (only level 1) - 18 copies
-    get_basic_cards_by_type_level(CARD_TYPE_GENERAL, 1, found_cards, &count);
-    for (int j = 0; j < count; j++) {
-        for (int i = 0; i < 18; i++) {
-            if (current_game_state.basicBuyDeck[3][0].SIZE < MAX_DECK_SIZE) {
-                pushbackVector(&current_game_state.basicBuyDeck[3][0], found_cards[j]); // General
-            }
-        }
-    }
-    
-    // Log the final sizes of all basic buy decks
-    log_engine("Basic buy deck initialized:");
-    log_engine("  Attack: LV1=%d, LV2=%d, LV3=%d", 
-               current_game_state.basicBuyDeck[0][0].SIZE, 
-               current_game_state.basicBuyDeck[0][1].SIZE, 
-               current_game_state.basicBuyDeck[0][2].SIZE);
-    log_engine("  Defense: LV1=%d, LV2=%d, LV3=%d", 
-               current_game_state.basicBuyDeck[1][0].SIZE, 
-               current_game_state.basicBuyDeck[1][1].SIZE, 
-               current_game_state.basicBuyDeck[1][2].SIZE);
-    log_engine("  Move: LV1=%d, LV2=%d, LV3=%d", 
-               current_game_state.basicBuyDeck[2][0].SIZE, 
-               current_game_state.basicBuyDeck[2][1].SIZE, 
-               current_game_state.basicBuyDeck[2][2].SIZE);
-    log_engine("  General: LV1=%d, LV2=%d, LV3=%d", 
-               current_game_state.basicBuyDeck[3][0].SIZE, 
-               current_game_state.basicBuyDeck[3][1].SIZE, 
-               current_game_state.basicBuyDeck[3][2].SIZE);
-}
 
 // Helper function to simulate engine providing state to client
 void engine_provide_state_to_client_api(game *target_game_state_buffer) {
@@ -478,7 +347,7 @@ void process_end_phase(game* g) {
     energy_turn_end(g, g->now_turn_player_id);
     
     // Discard all hand cards
-    for (int i = 0; i < current_player->hand.SIZE; i++) {
+    for (int i = 1; i <= current_player->hand.SIZE; i++) { // 1-based: iterate from 1 to SIZE
         pushbackVector(&current_player->graveyard, current_player->hand.array[i]);
     }
     current_player->hand.SIZE = 0;
@@ -488,7 +357,7 @@ void process_end_phase(game* g) {
     
     // Draw 6 cards
     for (int i = 0; i < 6 && current_player->deck.SIZE > 0; i++) {
-        int32_t card = current_player->deck.array[current_player->deck.SIZE - 1];
+        int32_t card = current_player->deck.array[current_player->deck.SIZE]; // 1-based: last card is at SIZE
         current_player->deck.SIZE--;
         pushbackVector(&current_player->hand, card);
     }

@@ -129,8 +129,8 @@ validation_result validate_card_index_input(int card_index, game* g) {
         return create_invalid_result("Invalid card index - out of range");
     }
     
-    // Get the card ID and validate it's appropriate for the current state (convert 1-based to 0-based for array access)
-    int32_t card_id = current_player->hand.array[card_index - 1];
+    // Get the card ID and validate it's appropriate for the current state (1-based array access)
+    int32_t card_id = current_player->hand.array[card_index];
     enum state current_state = g->status;
     
     if (!is_valid_card_for_state(card_id, current_state)) {

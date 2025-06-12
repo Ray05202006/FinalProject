@@ -15,7 +15,7 @@
 void init_client();
 void destroy_client();
 void setup_game(uint8_t player0_character, uint8_t player1_character);
-void setup_basicBuyDeck();
+void setup_basicBuyDeck(game* current_game_state);
 game* get_current_game_state();
 void process_action(void *action_data, size_t size);
 void engine_provide_state_to_client_api(game *target_game_state_buffer);
