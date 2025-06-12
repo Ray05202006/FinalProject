@@ -1518,7 +1518,7 @@ void display_state_prompts(game *current_game_state) {
     
     switch (current_game_state->status) {
         case CHOOSE_MOVE:
-            mvprintw(prompt_y, 0, "Choose your move: 0:Focus 1:ATK 2:DEF 3:MOV 4:SKILL 5:SPECIAL 6:BUY 7:metamorphosis, 8:charactor special move 9:drop poison 10:End");
+            mvprintw(prompt_y, 0, "Choose your move: 0:Focus 1:ATK 2:DEF 3:MOV 4:SKILL 5:SPECIAL 6:BUY 7:metamorphosis, 8:character special move 9:drop poison 10:End");
             break;
         case USE_ATK:
             mvprintw(prompt_y, 0, "Select attack card or 0 to stop");
