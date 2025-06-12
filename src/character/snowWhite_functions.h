@@ -3,139 +3,49 @@
 
 #include "../../API/architecture.h"
 
-// 白雪公主專屬函數聲明
+// ========== Universal Card Effect Integration ==========
+
+// Forward declaration for card_effect_result
+typedef struct card_effect_result card_effect_result;
 
 /**
- * 初始化白雪公主的毒藥系統
- * @param p 玩家指標
- */
-void snowWhite_init_poison_system(player* p);
-
-/**
- * 添加毒藥提醒到向量中
- * @param p 玩家指標
- * @param poison_id 毒藥ID
- * @return 成功返回1，失敗返回0
- */
-int snowWhite_add_poison_remind(player* p, int32_t poison_id);
-
-/**
- * 移除毒藥提醒
- * @param p 玩家指標
- * @param index 毒藥提醒索引
- * @return 成功返回1，失敗返回0
- */
-int snowWhite_remove_poison_remind(player* p, int index);
-
-/**
- * 檢查毒藥提醒列表
- * @param p 玩家指標
- * @return 毒藥提醒數量
- */
-int snowWhite_get_poison_remind_count(player* p);
-
-/**
- * 處理白雪公主的毒藥攻擊技能
- * @param game 遊戲狀態指標
- * @param player_id 使用技能的玩家ID
+ * 執行白雪公主的卡牌效果（統一介面）
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 卡牌ID
  * @param target_id 目標玩家ID
- * @param poison_power 毒藥威力
- * @return 技能效果處理結果
+ * @param params 額外參數
+ * @param result 執行結果
+ * @return 成功返回true，失敗返回false
  */
-int snowWhite_poison_attack(game* g, int player_id, int target_id, int poison_power);
+bool execute_snow_white_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
 
-/**
- * 處理白雪公主的水晶防禦技能
- * @param game 遊戲狀態指標
- * @param player_id 玩家ID
- * @param defense_amount 防禦值
- * @return 技能效果處理結果
- */
-int snowWhite_crystal_defense(game* g, int player_id, int defense_amount);
+// ========== Snow White Card Effect Functions ==========
+bool snowWhite_execute_crystal_fragments(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result);
+bool snowWhite_execute_crystal_whirlpool(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result);
+bool snowWhite_execute_crystal_storm(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result);
+bool snowWhite_execute_tainted_grace(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result);
+bool snowWhite_execute_tainted_feast(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result);
+bool snowWhite_execute_tainted_revelry(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result);
+bool snowWhite_execute_shattered_fantasy(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result);
+bool snowWhite_execute_shattered_reality(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result);
+bool snowWhite_execute_shattered_destiny(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result);
+bool snowWhite_execute_seven_serpents_fury(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result);
+bool snowWhite_execute_magic_mirror_rain(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result);
+bool snowWhite_execute_brewing_disaster(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result);
+bool snowWhite_execute_crystal_coffin(game* g, uint8_t player_id, card_effect_result* result);
+bool snowWhite_execute_fallen_calamity(game* g, uint8_t player_id, card_effect_result* result);
+bool snowWhite_execute_toxic_erosion(game* g, uint8_t player_id, card_effect_result* result);
+bool snowWhite_execute_pure_poison(game* g, uint8_t player_id, card_effect_result* result);
 
-/**
- * 處理白雪公主的水晶治療技能
- * @param game 遊戲狀態指標
- * @param player_id 玩家ID
- * @param heal_amount 治療量
- * @return 技能效果處理結果
- */
-int snowWhite_crystal_heal(game* g, int player_id, int heal_amount);
-
-/**
- * 處理毒藥卡牌的放置效果
- * @param game 遊戲狀態指標
- * @param player_id 使用技能的玩家ID
- * @param target_id 目標玩家ID
- * @param poison_count 毒藥數量
- * @return 放置的毒藥數量
- */
-int snowWhite_place_poison_cards(game* g, int player_id, int target_id, int poison_count);
-
-/**
- * 檢查目標的毒藥狀態
- * @param target 目標玩家指標
- * @return 目標身上的毒藥數量
- */
-int snowWhite_check_poison_status(player* target);
-
-/**
- * 處理毒藥的持續傷害效果
- * @param game 遊戲狀態指標
- * @param player_id 受到毒藥傷害的玩家ID
- * @return 造成的傷害值
- */
-int snowWhite_poison_damage_over_time(game* g, int player_id);
-
-/**
- * 處理白雪公主的毒藥淨化技能
- * @param game 遊戲狀態指標
- * @param player_id 玩家ID
- * @param target_id 目標玩家ID（可以是自己或盟友）
- * @return 淨化的毒藥數量
- */
-int snowWhite_purify_poison(game* g, int player_id, int target_id);
-
-/**
- * 處理白雪公主的毒藥爆發技能
- * @param game 遊戲狀態指標
- * @param player_id 使用技能的玩家ID
- * @param target_id 目標玩家ID
- * @return 爆發傷害值
- */
-int snowWhite_poison_burst(game* g, int player_id, int target_id);
-
-/**
- * 檢查白雪公主是否可以使用特殊技能
- * @param p 玩家指標
- * @param skill_type 技能類型
- * @return 可以使用返回1，否則返回0
- */
-int snowWhite_can_use_skill(player* p, int skill_type);
-
-/**
- * 處理白雪公主的回合結束效果
- * @param game 遊戲狀態指標
- * @param player_id 玩家ID
- */
-void snowWhite_end_turn_effect(game* g, int player_id);
-
-/**
- * 處理白雪公主的蛻變效果
- * @param game 遊戲狀態指標
- * @param player_id 玩家ID
- * @param metamorphosis_id 蛻變卡ID
- * @return 蛻變效果處理結果
- */
-int snowWhite_metamorphosis_effect(game* g, int player_id, int metamorphosis_id);
-
-/**
- * 處理毒藥卡片的洗入牌組效果
- * @param game 遊戲狀態指標
- * @param target_id 目標玩家ID
- * @param poison_count 毒藥數量
- * @return 實際洗入的毒藥數量
- */
-int snowWhite_shuffle_poison_to_deck(game* g, int target_id, int poison_count);
+// ========== Helper Functions ==========
+bool snowWhite_validate_target_in_range(game* g, uint8_t player_id, uint8_t target_id, int range);
+int snowWhite_calculate_o_value(game* g, uint8_t player_id);
+void snowWhite_place_adjacent_to_target(game* g, uint8_t player_id, uint8_t target_id);
+int snowWhite_discard_cards_from_deck(game* g, uint8_t target_id, int count);
+int snowWhite_place_poison_in_discard(game* g, uint8_t player_id, uint8_t target_id, int max_count);
+int snowWhite_count_poison_in_discard(game* g, uint8_t player_id);
+void snowWhite_discard_all_hand_and_draw(game* g, uint8_t player_id, int draw_count);
+int snowWhite_shuffle_graveyard_to_deck(game* g, uint8_t target_id, int max_count);
 
 #endif // SNOWWHITE_FUNCTIONS_H

@@ -80,4 +80,9 @@ void energy_handle_character_specific_effects(game* g, uint8_t player_id, uint8_
 void energy_system_init();
 void energy_system_cleanup();
 
+// ========== 卡牌購買能量系統 ==========
+energy_validation_result energy_validate_card_purchase_cost(game* g, uint8_t player_id, int32_t card_id);
+bool energy_consume_card_purchase_cost(game* g, uint8_t player_id, int32_t card_id);
+bool energy_can_afford_card(game* g, uint8_t player_id, int32_t card_id);
+
 #endif // ENERGY_SYSTEM_H

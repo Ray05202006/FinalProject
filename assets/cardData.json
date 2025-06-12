@@ -9,8 +9,7 @@
         "attack_value": 1,
         "defense_value": 0,
         "move_value": 0,
-        "energy_cost": 0,
-        "buy_cost": 0
+        "energy_cost": 1
       },
       {
         "id": 2,
@@ -20,8 +19,7 @@
         "attack_value": 2,
         "defense_value": 0,
         "move_value": 0,
-        "energy_cost": 0,
-        "buy_cost": 2
+        "energy_cost": 3
       },
       {
         "id": 3,
@@ -31,8 +29,7 @@
         "attack_value": 3,
         "defense_value": 0,
         "move_value": 0,
-        "energy_cost": 0,
-        "buy_cost": 4
+        "energy_cost": 6
       }
     ],
     "defense": [
@@ -44,8 +41,7 @@
         "attack_value": 0,
         "defense_value": 1,
         "move_value": 0,
-        "energy_cost": 0,
-        "buy_cost": 0
+        "energy_cost": 1
       },
       {
         "id": 5,
@@ -55,8 +51,7 @@
         "attack_value": 0,
         "defense_value": 2,
         "move_value": 0,
-        "energy_cost": 0,
-        "buy_cost": 2
+        "energy_cost": 3
       },
       {
         "id": 6,
@@ -66,8 +61,7 @@
         "attack_value": 0,
         "defense_value": 3,
         "move_value": 0,
-        "energy_cost": 0,
-        "buy_cost": 4
+        "energy_cost": 6
       }
     ],
     "move": [
@@ -79,8 +73,7 @@
         "attack_value": 0,
         "defense_value": 0,
         "move_value": 1,
-        "energy_cost": 0,
-        "buy_cost": 0
+        "energy_cost": 1
       },
       {
         "id": 8,
@@ -90,8 +83,7 @@
         "attack_value": 0,
         "defense_value": 0,
         "move_value": 2,
-        "energy_cost": 0,
-        "buy_cost": 2
+        "energy_cost": 3
       },
       {
         "id": 9,
@@ -101,8 +93,7 @@
         "attack_value": 0,
         "defense_value": 0,
         "move_value": 3,
-        "energy_cost": 0,
-        "buy_cost": 4
+        "energy_cost": 6
       }
     ],
     "general": [
@@ -114,8 +105,7 @@
         "attack_value": 1,
         "defense_value": 1,
         "move_value": 1,
-        "energy_cost": 0,
-        "buy_cost": 1
+        "energy_cost": 2
       }
     ]
   },
@@ -164,7 +154,7 @@
         "attack_value": 0,
         "defense_value": 0,
         "move_value": 0,
-        "energy_cost": 1,
+        "energy_cost": 0,
         "effect": "火柴女孩專用，使用時給予火柴女孩1點能量"
       }
     ]
@@ -179,7 +169,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程1 傷害1+O"
         },
         {
@@ -189,7 +179,7 @@
           "type": "skill_attack",
           "range": 2,
           "base_damage": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程2 傷害2+O"
         },
         {
@@ -199,7 +189,7 @@
           "type": "skill_attack",
           "range": 3,
           "base_damage": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程3 傷害3+O"
         }
       ],
@@ -212,7 +202,7 @@
           "range": 1,
           "base_damage": 1,
           "base_defense": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程1 傷害1 防禦O，持續：在你下個回合的開始階段 如果防禦不為0對射程1內的對手造成 2點傷害"
         },
         {
@@ -223,7 +213,7 @@
           "range": 2,
           "base_damage": 2,
           "base_defense": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程2 傷害2 防禦O，持續：在你下個回合的開始階段 如果防禦不為0對射程2內的對手造成 4點傷害"
         },
         {
@@ -234,7 +224,7 @@
           "range": 3,
           "base_damage": 3,
           "base_defense": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程3 傷害3 防禦O，持續：在你下個回合的開始階段 如果防禦不為0對射程3內的對手造成 6點傷害"
         }
       ],
@@ -246,7 +236,7 @@
           "type": "skill_move",
           "range": 1,
           "base_damage": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程1 傷害1，將對手擊退至多O格"
         },
         {
@@ -256,7 +246,7 @@
           "type": "skill_move",
           "range": 2,
           "base_damage": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程2 傷害2，將對手擊退至多O格"
         },
         {
@@ -266,7 +256,7 @@
           "type": "skill_move",
           "range": 3,
           "base_damage": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程3 傷害3，將對手擊退至多O格"
         }
       ],
@@ -302,7 +292,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程1 傷害1+O，將對手牌庫頂1張牌棄入棄牌堆"
         },
         {
@@ -312,7 +302,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程1 傷害2+O，將對手牌庫頂2張牌棄入棄牌堆"
         },
         {
@@ -322,7 +312,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程1 傷害3+O，將對手牌庫頂3張牌棄入棄牌堆"
         }
       ],
@@ -334,7 +324,7 @@
           "type": "skill_defense",
           "range": 1,
           "base_damage": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程1 傷害1，將中毒牌庫頂部至多O張牌放入對手的棄牌堆中"
         },
         {
@@ -344,7 +334,7 @@
           "type": "skill_defense",
           "range": 1,
           "base_damage": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程1 傷害2，將中毒牌庫頂部至多O張牌放入對手的棄牌堆中"
         },
         {
@@ -354,7 +344,7 @@
           "type": "skill_defense",
           "range": 1,
           "base_damage": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程1 傷害3，將中毒牌庫頂部至多O張牌放入對手的棄牌堆中"
         }
       ],
@@ -366,7 +356,7 @@
           "type": "skill_move",
           "range": 0,
           "base_damage": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程O 傷害1，將你放置到與對手相鄰的格子"
         },
         {
@@ -376,7 +366,7 @@
           "type": "skill_move",
           "range": 1,
           "base_damage": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程1+O 傷害2，將你放置到與對手相鄰的格子"
         },
         {
@@ -386,7 +376,7 @@
           "type": "skill_move",
           "range": 2,
           "base_damage": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程2+O 傷害3，將你放置到與對手相鄰的格子"
         }
       ],
@@ -425,7 +415,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 0,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程1 傷害O，你可以同時對自己造成X點傷害來獲得傷害+X，X至多為1"
         },
         {
@@ -435,7 +425,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程1 傷害2×O，你可以同時對自己造成X點傷害來獲得傷害+X，X至多為2"
         },
         {
@@ -445,7 +435,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程1 傷害3×O，你可以同時對自己造成X點傷害來獲得傷害+X，X至多為3"
         }
       ],
@@ -455,7 +445,7 @@
           "name": "爆裂之鎖",
           "level": 1,
           "type": "skill_defense",
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "直到本回合結束之前，接下來的O＋⬖次攻擊行動每一次都會獲得傷害+1，這些行動不需要連續使用"
         },
         {
@@ -463,7 +453,7 @@
           "name": "爆裂之骨",
           "level": 2,
           "type": "skill_defense",
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "直到本回合結束之前，接下來的O＋⬖次攻擊行動每一次都會獲得傷害+2，這些行動不需要連續使用"
         },
         {
@@ -471,7 +461,7 @@
           "name": "爆裂之魂",
           "level": 3,
           "type": "skill_defense",
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "直到本回合結束之前，接下來的O＋⬖次攻擊行動每一次都會獲得傷害+3，這些行動不需要連續使用"
         }
       ],
@@ -483,7 +473,7 @@
           "type": "skill_move",
           "range": 2,
           "base_damage": 0,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程2 傷害 O+⬖，將對手向你的方向移動O格（不算對手的移動行動、不能將他穿過你）"
         },
         {
@@ -493,7 +483,7 @@
           "type": "skill_move",
           "range": 3,
           "base_damage": 0,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程3 傷害 O+⬖，將對手向你的方向移動O格（不算對手的移動行動、不能將他穿過你）"
         },
         {
@@ -503,7 +493,7 @@
           "type": "skill_move",
           "range": 4,
           "base_damage": 0,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程4 傷害 O+⬖，將對手向你的方向移動O格（不算對手的移動行動、不能將他穿過你）"
         }
       ],
@@ -537,7 +527,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程1 傷害1，對手展示3張基本牌，每有一張他不能或不願意展示你獲得傷害+O，你可以選擇一張展示的牌從基礎供應牌庫獲得一張相同的牌放入棄牌堆，之後你的身份可以變為紅心皇后"
         },
         {
@@ -547,7 +537,7 @@
           "type": "skill_attack",
           "range": 2,
           "base_damage": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程2 傷害2，對手展示4張基本牌，每有一張他不能或不願意展示你獲得傷害+O，你可以選擇一張展示的牌從基礎供應牌庫獲得一張相同的牌放入棄牌堆，之後你的身份可以變為紅心皇后"
         },
         {
@@ -557,7 +547,7 @@
           "type": "skill_attack",
           "range": 3,
           "base_damage": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程3 傷害3，對手展示5張基本牌，每有一張他不能或不願意展示你獲得傷害+O，你可以選擇一張展示的牌從基礎供應牌庫獲得一張相同的牌放入棄牌堆，之後你的身份可以變為紅心皇后"
         }
       ],
@@ -568,7 +558,7 @@
           "level": 1,
           "type": "skill_defense",
           "base_defense": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "防禦1，可以從手牌、棄牌堆移除1張基本牌，每移除一張牌，將一張等級不高於O的基本牌從基本牌庫放入棄牌堆，之後可以將身份變成瘋帽子"
         },
         {
@@ -577,7 +567,7 @@
           "level": 2,
           "type": "skill_defense",
           "base_defense": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "防禦2，可以從手牌、棄牌堆移除1張基本牌，每移除一張牌，將一張等級不高於O的基本牌從基本牌庫放入棄牌堆，之後可以將身份變成瘋帽子"
         },
         {
@@ -586,7 +576,7 @@
           "level": 3,
           "type": "skill_defense",
           "base_defense": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "防禦3，可以從手牌、棄牌堆移除1張基本牌，每移除一張牌，將一張等級不高於O的基本牌從基本牌庫放入棄牌堆，之後可以將身份變成瘋帽子"
         }
       ],
@@ -596,7 +586,7 @@
           "name": "詭異的敏捷",
           "level": 1,
           "type": "skill_move",
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "向一個方向移動至多1+O格，在此過程中穿過對手，抽1張牌，之後可以將身份變成柴郡貓"
         },
         {
@@ -604,7 +594,7 @@
           "name": "詭異的隱蔽",
           "level": 2,
           "type": "skill_move",
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "向一個方向移動至多2+O格，在此過程中穿過對手，抽2張牌，之後可以將身份變成柴郡貓"
         },
         {
@@ -612,7 +602,7 @@
           "name": "詭異的詭異",
           "level": 3,
           "type": "skill_move",
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "向一個方向移動至多3+O格，在此過程中穿過對手，抽3張牌，之後可以將身份變成柴郡貓"
         }
       ],
@@ -648,7 +638,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程1 傷害1+O，你可以將對手放置到你的另一個相鄰的格子，如果對手位於戰鬥軌道邊緣的格子你可以從他手牌中隨機棄掉一張牌"
         },
         {
@@ -658,7 +648,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程1 傷害2+O，你可以將對手放置到你的另一個相鄰的格子，如果對手位於戰鬥軌道邊緣的格子你可以從他手牌中隨機棄掉一張牌"
         },
         {
@@ -668,7 +658,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程1 傷害3+O，你可以將對手放置到你的另一個相鄰的格子，如果對手位於戰鬥軌道邊緣的格子你可以從他手牌中隨機棄掉一張牌"
         }
       ],
@@ -678,7 +668,7 @@
           "name": "以靜制動",
           "level": 1,
           "type": "skill_defense",
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "防禦O，當你在本回合結束階段抽取卡牌時可以花費X點氣來額外抽取X張牌，X至多為1"
         },
         {
@@ -686,7 +676,7 @@
           "name": "以柔克剛",
           "level": 2,
           "type": "skill_defense",
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "防禦O，當你在本回合結束階段抽取卡牌時可以花費X點氣來額外抽取X張牌，X至多為2"
         },
         {
@@ -694,7 +684,7 @@
           "name": "以弱勝強",
           "level": 3,
           "type": "skill_defense",
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "防禦O，當你在本回合結束階段抽取卡牌時可以花費X點氣來額外抽取X張牌，X至多為3"
         }
       ],
@@ -706,7 +696,7 @@
           "type": "skill_move",
           "range": 1,
           "base_damage": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程1 傷害1，將對手擊退O格，之後將你放置到一個與對手相鄰的格子，如果對手位於戰鬥軌道的邊緣，你可以從他的手牌中隨機捨棄一張牌"
         },
         {
@@ -716,7 +706,7 @@
           "type": "skill_move",
           "range": 1,
           "base_damage": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程1 傷害2，將對手擊退O格，之後將你放置到一個與對手相鄰的格子，如果對手位於戰鬥軌道的邊緣，你可以從他的手牌中隨機捨棄一張牌"
         },
         {
@@ -726,7 +716,7 @@
           "type": "skill_move",
           "range": 1,
           "base_damage": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程1 傷害3，將對手擊退O格，之後將你放置到一個與對手相鄰的格子，如果對手位於戰鬥軌道的邊緣，你可以從他的手牌中隨機捨棄一張牌"
         }
       ],
@@ -761,7 +751,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程1 傷害1+O，當前擁有3點防禦即獲得傷害+1"
         },
         {
@@ -771,7 +761,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程1 傷害2+O，當前擁有3點防禦即獲得傷害+1"
         },
         {
@@ -781,7 +771,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程1 傷害3+O，當前擁有3點防禦即獲得傷害+1"
         }
       ],
@@ -792,7 +782,7 @@
           "level": 1,
           "type": "skill_defense",
           "base_defense": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "防禦1+O，展示你牌庫頂部的1張牌，如果是一張防禦牌（不能是通用牌）則將他加入手牌，否則，將他棄掉或是放回牌庫頂"
         },
         {
@@ -801,7 +791,7 @@
           "level": 2,
           "type": "skill_defense",
           "base_defense": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "防禦2+O，展示你牌庫頂部的2張牌，如果是一張防禦牌（不能是通用牌）則將他加入手牌，否則，將他棄掉或是以原本順序放回牌庫頂"
         },
         {
@@ -810,7 +800,7 @@
           "level": 3,
           "type": "skill_defense",
           "base_defense": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "防禦3+O，展示你牌庫頂部的3張牌，如果是一張防禦牌（不能是通用牌）則將他加入手牌，否則，將他棄掉或是以原本順序放回牌庫頂"
         }
       ],
@@ -822,7 +812,7 @@
           "type": "skill_move",
           "range": 0,
           "base_damage": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程O 傷害1，你可以失去1點生命來移除你手牌或棄牌堆中的一張牌"
         },
         {
@@ -832,7 +822,7 @@
           "type": "skill_move",
           "range": 0,
           "base_damage": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程O 傷害2，你可以失去1點生命來移除你手牌或棄牌堆中的一張牌，持續：在你下個回合開始階段，如果對手超出射程4-O，對他造成4點傷害"
         },
         {
@@ -842,7 +832,7 @@
           "type": "skill_move",
           "range": 0,
           "base_damage": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程O 傷害3，你可以失去1點生命來移除你手牌或棄牌堆中的一張牌，持續：在你下個回合開始階段，如果對手超出射程4-O，對他造成6點傷害"
         }
       ],
@@ -878,7 +868,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程1 傷害1+O，如果對手位於一個觸手所在的格子傷害+1，如果你位於一個觸手所在的格子能量+1"
         },
         {
@@ -888,7 +878,7 @@
           "type": "skill_attack",
           "range": 2,
           "base_damage": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程2 傷害2+O，如果對手位於一個觸手所在的格子傷害+2，如果你位於一個觸手所在的格子能量+2"
         },
         {
@@ -898,7 +888,7 @@
           "type": "skill_attack",
           "range": 3,
           "base_damage": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程3 傷害3+O，如果對手位於一個觸手所在的格子傷害+3，如果你位於一個觸手所在的格子能量+3"
         }
       ],
@@ -908,7 +898,7 @@
           "name": "洶湧之怒",
           "level": 1,
           "type": "skill_defense",
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "如果對手位於一個觸手所在的格子，對他造成O點傷害，你可以將自己放置到一個觸手所在的格子並獲得防禦1(不能與對手在同一個格子)"
         },
         {
@@ -916,7 +906,7 @@
           "name": "噴薄之怒",
           "level": 2,
           "type": "skill_defense",
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "如果對手位於一個觸手所在的格子，對他造成O點傷害，你可以將自己放置到一個觸手所在的格子並獲得防禦2(不能與對手在同一個格子)"
         },
         {
@@ -924,7 +914,7 @@
           "name": "復仇之怒",
           "level": 3,
           "type": "skill_defense",
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "如果對手位於一個觸手所在的格子，對他造成O點傷害，你可以將自己放置到一個觸手所在的格子並獲得防禦3(不能與對手在同一個格子)"
         }
       ],
@@ -934,7 +924,7 @@
           "name": "深淵的蠶食",
           "level": 1,
           "type": "skill_move",
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "選擇一個觸手並將他移動至多O格（至少移動1格），之後如果你位於一個觸手所在的格子則抽取1張牌"
         },
         {
@@ -942,7 +932,7 @@
           "name": "深淵的入侵",
           "level": 2,
           "type": "skill_move",
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "選擇一個觸手並將他移動至多O格（至少移動1格），之後如果你位於一個觸手所在的格子則抽取2張牌，如果對手位於一個觸手所在的格子，則他必須捨棄1張手牌"
         },
         {
@@ -950,7 +940,7 @@
           "name": "深淵的征服",
           "level": 3,
           "type": "skill_move",
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "選擇一個觸手並將他移動至多O格（至少移動1格），之後如果你位於一個觸手所在的格子則抽取3張牌，如果對手位於一個觸手所在的格子，則他必須捨棄2張手牌"
         }
       ],
@@ -984,7 +974,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程1 傷害1+O，你可以花費能量強化此傷害，每花費三點能量傷害+1"
         },
         {
@@ -994,7 +984,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程1 傷害2+O，你可以花費能量強化此傷害，每花費三點能量傷害+1"
         },
         {
@@ -1004,7 +994,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程1 傷害3+O，你可以花費能量強化此傷害，每花費三點能量傷害+1"
         }
       ],
@@ -1015,7 +1005,7 @@
           "level": 1,
           "type": "skill_defense",
           "base_defense": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "防禦1，可以失去X點生命來抽取X張牌，X至多為1"
         },
         {
@@ -1024,7 +1014,7 @@
           "level": 2,
           "type": "skill_defense",
           "base_defense": 1,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "防禦1，可以失去X點生命來抽取X張牌，X至多為2"
         },
         {
@@ -1033,7 +1023,7 @@
           "level": 3,
           "type": "skill_defense",
           "base_defense": 1,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "防禦1，可以失去X點生命來抽取X張牌，X至多為3"
         }
       ],
@@ -1045,7 +1035,7 @@
           "type": "skill_move",
           "range": 1,
           "base_damage": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程1 傷害1，你可以從對手棄牌堆中將至多O張火柴放回到火柴牌庫，每以此放回一張，獲得1點能量"
         },
         {
@@ -1055,7 +1045,7 @@
           "type": "skill_move",
           "range": 2,
           "base_damage": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程2 傷害2，你可以從對手棄牌堆中將至多O張火柴放回到火柴牌庫，每以此放回一張，獲得2點能量，恢復1點生命"
         },
         {
@@ -1065,7 +1055,7 @@
           "type": "skill_move",
           "range": 3,
           "base_damage": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程3 傷害3，你可以從對手棄牌堆中將至多O張火柴放回到火柴牌庫，每以此放回一張，獲得3點能量，恢復2點生命"
         }
       ],
@@ -1101,7 +1091,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程1 傷害1+O，將對手擊退O格，如果對手位於戰鬥軌道邊緣而無法後退獲得傷害+X，X為無法後退的格子數量"
         },
         {
@@ -1111,7 +1101,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程1 傷害2+O，將對手擊退O格，如果對手位於戰鬥軌道邊緣而無法後退獲得傷害+X，X為無法後退的格子數量"
         },
         {
@@ -1121,7 +1111,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程1 傷害3+O，將對手擊退O格，如果對手位於戰鬥軌道邊緣而無法後退獲得傷害+X，X為無法後退的格子數量"
         }
       ],
@@ -1132,7 +1122,7 @@
           "level": 1,
           "type": "skill_defense",
           "range": 6,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程6 傷害O，你可以從手牌中棄掉至多1張基本牌，抽取X+1張牌，X為你棄掉的卡牌數量"
         },
         {
@@ -1141,7 +1131,7 @@
           "level": 2,
           "type": "skill_defense",
           "range": 7,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程7 傷害O，你可以從手牌中棄掉至多2張基本牌，抽取X+1張牌，X為你棄掉的卡牌數量"
         },
         {
@@ -1150,7 +1140,7 @@
           "level": 3,
           "type": "skill_defense",
           "range": 8,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程8 傷害O，你可以從手牌中棄掉至多3張基本牌，抽取X+1張牌，X為你棄掉的卡牌數量"
         }
       ],
@@ -1162,7 +1152,7 @@
           "type": "skill_move",
           "range": 1,
           "base_damage": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程1+O 傷害X+1，X等於你與對手之間格子數量"
         },
         {
@@ -1172,7 +1162,7 @@
           "type": "skill_move",
           "range": 2,
           "base_damage": 1,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程2+O 傷害X+1，X等於你與對手之間格子數量"
         },
         {
@@ -1182,7 +1172,7 @@
           "type": "skill_move",
           "range": 3,
           "base_damage": 1,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程3+O 傷害X+1，X等於你與對手之間格子數量"
         }
       ],
@@ -1217,7 +1207,7 @@
           "type": "skill_attack",
           "range": 1,
           "base_damage": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程1 傷害1+O，你可以將至多1枚藍色命運TOKEN翻轉至紅色"
         },
         {
@@ -1227,7 +1217,7 @@
           "type": "skill_attack",
           "range": 2,
           "base_damage": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程2 傷害2+O，你可以將至多2枚藍色命運TOKEN翻轉至紅色"
         },
         {
@@ -1237,7 +1227,7 @@
           "type": "skill_attack",
           "range": 3,
           "base_damage": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程3 傷害3+O，你可以將至多3枚藍色命運TOKEN翻轉至紅色"
         }
       ],
@@ -1247,7 +1237,7 @@
           "name": "浸沒之網",
           "level": 1,
           "type": "skill_defense",
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "防禦O，將至多1枚命運TOKEN移動到另一個任意一個對手可以購買的供應牌庫上，持續：當一個對手購買一張牌時該供應牌庫上每有一枚命運TOKEN則他必須額外花費1點能量"
         },
         {
@@ -1255,7 +1245,7 @@
           "name": "沈迷之網",
           "level": 2,
           "type": "skill_defense",
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "防禦O，將至多2枚命運TOKEN移動到另一個任意一個或多個對手可以購買的供應牌庫上，持續：當一個對手購買一張牌時該供應牌庫上每有一枚命運TOKEN則他必須額外花費1點能量"
         },
         {
@@ -1263,7 +1253,7 @@
           "name": "消融之網",
           "level": 3,
           "type": "skill_defense",
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "防禦O，將至多3枚命運TOKEN移動到另一個任意一個或多個對手可以購買的供應牌庫上，持續：當一個對手購買一張牌時該供應牌庫上每有一枚命運TOKEN則他必須額外花費1點能量"
         }
       ],
@@ -1275,7 +1265,7 @@
           "type": "skill_move",
           "range": 1,
           "base_damage": 1,
-          "cost": 0,
+          "energy_cost": 0,
           "effect": "射程1 傷害1，展示對手牌庫頂部的O張牌，每有一張來源於帶有藍色命運TOKEN的牌庫的牌將該牌庫上的1枚藍色命運TOKEN翻轉至紅色，之後將每張展示的牌棄掉或以原本順序放回"
         },
         {
@@ -1285,7 +1275,7 @@
           "type": "skill_move",
           "range": 2,
           "base_damage": 2,
-          "cost": 2,
+          "energy_cost": 2,
           "effect": "射程2 傷害2，展示對手牌庫頂部的O張牌，每有一張來源於帶有藍色命運TOKEN的牌庫的牌將該牌庫上的1枚藍色命運TOKEN翻轉至紅色，之後將每張展示的牌棄掉或以原本順序放回"
         },
         {
@@ -1295,7 +1285,7 @@
           "type": "skill_move",
           "range": 3,
           "base_damage": 3,
-          "cost": 4,
+          "energy_cost": 4,
           "effect": "射程3 傷害3，展示對手牌庫頂部的O張牌，每有一張來源於帶有藍色命運TOKEN的牌庫的牌將該牌庫上的1枚藍色命運TOKEN翻轉至紅色，之後將每張展示的牌棄掉或以原本順序放回"
         }
       ],
