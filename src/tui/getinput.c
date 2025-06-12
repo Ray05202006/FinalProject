@@ -11,6 +11,9 @@ int getinput(int *ch){
     if(strlen(buffer)==0) {
         return -1; // No input
     }
+    if(buffer[0]==10 || buffer[0]=='\n' || buffer[0]=='\r') {
+        return -2;
+    }
     if(buffer[strlen(buffer) - 1] == '\n') {
         buffer[strlen(buffer) - 1] = '\0'; // Remove newline character
     }
