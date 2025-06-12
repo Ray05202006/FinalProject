@@ -15,7 +15,7 @@
 void init_client();
 void destroy_client();
 void setup_game(uint8_t player0_character, uint8_t player1_character);
-void setup_basicBuyDeck();
+void setup_basicBuyDeck(game* current_game_state);
 game* get_current_game_state();
 void process_action(void *action_data, size_t size);
 void engine_provide_state_to_client_api(game *target_game_state_buffer);
@@ -47,8 +47,31 @@ void process_cleanup_phase(game* g);
 void process_action_phase(game* g);
 void process_end_phase(game* g);
 
-// ========== Card Effects ==========
-// (Functions implemented but not yet used - kept for future implementation)
+// ========== Universal Card Effect Framework ==========
+typedef struct {
+    bool success;
+    int damage_dealt;
+    int healing_done;
+    int energy_consumed;
+    const char* error_message;
+} card_effect_result;
+
+card_effect_result execute_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* additional_params);
+bool route_card_effect_to_character(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
+bool execute_card_purchase(game* g, uint8_t player_id, int32_t card_id, uint8_t supply_deck_type);
+void handle_metamorphosis_unlock(game* g, uint8_t player_id, uint8_t supply_deck_type);
+
+// ========== Character-Specific Card Effect Functions ==========
+bool execute_red_hood_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
+bool execute_snow_white_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
+bool execute_sleeping_beauty_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
+bool execute_alice_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
+bool execute_mulan_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
+bool execute_kaguya_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
+bool execute_mermaid_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
+bool execute_match_girl_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
+bool execute_dorothy_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
+bool execute_scheherazade_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
 
 // ========== Energy-Related Card Effects ==========
 void handle_basic_card_energy_gain(game* g, uint8_t player_id, int32_t card_id);

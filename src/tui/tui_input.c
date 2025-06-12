@@ -76,6 +76,10 @@ void process_game_state_input(int ch, game *current_game_state) {
             if (ch >= '0' && ch <= '9') {
                 int action = ch - '0';
                 
+                // DEBUG: Log the input conversion
+                log_tui("DEBUG: Input char='%c', converted action=%d", ch, action);
+                refresh();
+                
                 // Special handling for action 1 (might be start of 10)
                 if (action == 1) {
                     mvprintw(LINES - 2, 0, "Action 1 (Attack) or 10 (End Turn)? Press 0 for 10, Enter for 1: ");
@@ -97,6 +101,9 @@ void process_game_state_input(int ch, game *current_game_state) {
                 
                 validation_result result = validate_choose_move_input(action, current_game_state);
                 if (result.is_valid) {
+                    // DEBUG: Log what we're sending
+                    log_tui("DEBUG: Sending action=%d to engine", action);
+                    refresh();
                     send_data(&action, sizeof(action));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
@@ -163,18 +170,25 @@ void process_game_state_input(int ch, game *current_game_state) {
                 
                 if (ch == '0') {
                     card_idx = 0;
-                } else if (total_skills <= 9) {
-                    card_idx = ch - '0';
                 } else {
-                    card_idx = get_multi_digit_input("Skill card", total_skills);
-                    if (card_idx == -1) {
-                        break;
-                    }
+                    card_idx = ch - '0';
                 }
                 
+                // else if (total_skills <= 9) {
+                //     card_idx = ch - '0';
+                // } else {
+                //     card_idx = get_multi_digit_input("Skill card", total_skills);
+                //     if (card_idx == -1) {
+                //         break;
+                //     }
+                    
+                // }
+                
                 if (card_idx == 0 || card_idx <= total_skills) {
+                    log_tui("USE_SKILL: Selected skill card index %d", card_idx);
                     send_data(&card_idx, sizeof(card_idx));
                     mvprintw(LINES - 1, 0, "                                                              ");
+                    refresh();
                 } else {
                     mvprintw(LINES - 1, 0, "ERROR: Invalid skill card index");
                     refresh();

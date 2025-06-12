@@ -6,8 +6,12 @@
 // External references to card data arrays
 extern card_data basic_cards[];
 extern card_data skill_cards[];
+extern card_data special_cards[];
+extern card_data transformation_cards[];
 extern int basic_card_count;
 extern int skill_card_count;
+extern int special_card_count;
+extern int transformation_card_count;
 
 // Helper function to find string value in JSON
 char* find_json_string_value(const char* json, const char* key) {
@@ -126,12 +130,17 @@ static void parse_single_card(const char* card_json, card_type type, bool is_bas
     } else {
         // For skill cards, use different field names
         card.attack_value = find_json_int_value(card_json, "base_damage");
-        card.defense_value = 0; // Skill cards typically don't have defense
+        card.defense_value = find_json_int_value(card_json, "base_defense");
         card.move_value = find_json_int_value(card_json, "range");
-        card.energy_cost = 0;
-        card.buy_cost = find_json_int_value(card_json, "cost");
+        card.energy_cost = find_json_int_value(card_json, "energy_cost");
+        card.buy_cost = find_json_int_value(card_json, "buy_cost");
         
-        if (skill_card_count < 200) {
+        // Store in appropriate array based on card type
+        if (card.type == CARD_TYPE_METAMORPHOSIS && transformation_card_count < 100) {
+            transformation_cards[transformation_card_count++] = card;
+        } else if ((card.type == CARD_TYPE_POISON || card.type == CARD_TYPE_MATCH || card.type == CARD_TYPE_SPECIAL) && special_card_count < 50) {
+            special_cards[special_card_count++] = card;
+        } else if (skill_card_count < 200) {
             skill_cards[skill_card_count++] = card;
         }
     }
@@ -205,37 +214,104 @@ static void parse_basic_cards_from_json(const char* json_section) {
     }
 }
 
-// Parse skill cards section
-static void parse_skill_cards_from_json(const char* json_section) {
-    // Find characters array
-    char* characters_start = strstr(json_section, "\"characters\":");
-    if (!characters_start) return;
+// Parse character skills section  
+static void parse_character_skills_from_json(const char* json_section) {
+    // Find character_skills object
+    char* character_skills_start = strstr(json_section, "\"character_skills\":");
+    if (!character_skills_start) return;
     
-    // Parse each character's skills
-    char* current_pos = characters_start;
-    while ((current_pos = find_next_json_object(current_pos)) != NULL) {
-        char* character_end = strchr(current_pos, '}');
-        if (!character_end) break;
+    // Parse each character (little_red_hood, snow_white, etc.)
+    char* current_pos = character_skills_start;
+    
+    // List of character names to search for
+    const char* characters[] = {
+        "little_red_hood", "snow_white", "sleeping_beauty", "alice", "mulan",
+        "kaguya", "mermaid", "match_girl", "dorothy", "scheherazade"
+    };
+    
+    for (int i = 0; i < 10; i++) {
+        char pattern[64];
+        snprintf(pattern, sizeof(pattern), "\"%s\":", characters[i]);
         
-        // Find attack skills
-        char* attack_skills = strstr(current_pos, "\"attack\":");
-        if (attack_skills && attack_skills < character_end) {
+        char* char_start = strstr(character_skills_start, pattern);
+        if (!char_start) continue;
+        
+        // Find the end of this character's section
+        char* char_end = char_start;
+        int brace_count = 0;
+        bool in_char_obj = false;
+        
+        while (*char_end) {
+            if (*char_end == '{') {
+                brace_count++;
+                in_char_obj = true;
+            } else if (*char_end == '}') {
+                brace_count--;
+                if (in_char_obj && brace_count == 0) break;
+            }
+            char_end++;
+        }
+        
+        // Parse skills within this character
+        char* attack_skills = strstr(char_start, "\"attack\":");
+        if (attack_skills && attack_skills < char_end) {
             parse_card_array(attack_skills, CARD_TYPE_SKILL_ATTACK, false);
         }
         
-        // Find defense skills
-        char* defense_skills = strstr(current_pos, "\"defense\":");
-        if (defense_skills && defense_skills < character_end) {
+        char* defense_skills = strstr(char_start, "\"defense\":");
+        if (defense_skills && defense_skills < char_end) {
             parse_card_array(defense_skills, CARD_TYPE_SKILL_DEFENSE, false);
         }
         
-        // Find move skills
-        char* move_skills = strstr(current_pos, "\"move\":");
-        if (move_skills && move_skills < character_end) {
+        char* move_skills = strstr(char_start, "\"move\":");
+        if (move_skills && move_skills < char_end) {
             parse_card_array(move_skills, CARD_TYPE_SKILL_MOVE, false);
         }
         
-        current_pos = character_end + 1;
+        char* special_skills = strstr(char_start, "\"special\":");
+        if (special_skills && special_skills < char_end) {
+            parse_card_array(special_skills, CARD_TYPE_SPECIAL, false);
+        }
+    }
+}
+
+// Parse special cards section
+static void parse_special_cards_from_json(const char* json_section) {
+    char* special_cards_start = strstr(json_section, "\"special_cards\":");
+    if (!special_cards_start) return;
+    
+    // Parse poison cards
+    char* poison_start = strstr(special_cards_start, "\"poison\":");
+    if (poison_start) {
+        parse_card_array(poison_start, CARD_TYPE_POISON, false);
+    }
+    
+    // Parse match cards
+    char* match_start = strstr(special_cards_start, "\"match\":");
+    if (match_start) {
+        parse_card_array(match_start, CARD_TYPE_MATCH, false);
+    }
+}
+
+// Parse transformation cards section
+static void parse_transformation_cards_from_json(const char* json_section) {
+    char* transformation_start = strstr(json_section, "\"transformation_cards\":");
+    if (!transformation_start) return;
+    
+    // Parse each character's transformation cards
+    const char* characters[] = {
+        "little_red_hood", "snow_white", "sleeping_beauty", "alice", "mulan",
+        "kaguya", "mermaid", "match_girl", "dorothy", "scheherazade"
+    };
+    
+    for (int i = 0; i < 10; i++) {
+        char pattern[64];
+        snprintf(pattern, sizeof(pattern), "\"%s\":", characters[i]);
+        
+        char* char_start = strstr(transformation_start, pattern);
+        if (char_start) {
+            parse_card_array(char_start, CARD_TYPE_METAMORPHOSIS, false);
+        }
     }
 }
 
@@ -243,20 +319,36 @@ static void parse_skill_cards_from_json(const char* json_section) {
 bool parse_card_data_from_json(const char* json_content) {
     basic_card_count = 0;
     skill_card_count = 0;
+    special_card_count = 0;
+    transformation_card_count = 0;
     
-    // Find the start of each card array
+    // Parse basic cards
     char* basic_cards_start = strstr(json_content, "\"basic_cards\":");
-    char* skill_cards_start = strstr(json_content, "\"skill_cards\":");
-    
     if (basic_cards_start) {
         parse_basic_cards_from_json(basic_cards_start);
         printf("[JSON_PARSER] Parsed %d basic cards\n", basic_card_count);
     }
     
-    if (skill_cards_start) {
-        parse_skill_cards_from_json(skill_cards_start);
+    // Parse character skills  
+    char* character_skills_start = strstr(json_content, "\"character_skills\":");
+    if (character_skills_start) {
+        parse_character_skills_from_json(character_skills_start);
         printf("[JSON_PARSER] Parsed %d skill cards\n", skill_card_count);
     }
     
-    return (basic_card_count > 0 || skill_card_count > 0);
+    // Parse special cards
+    char* special_cards_start = strstr(json_content, "\"special_cards\":");
+    if (special_cards_start) {
+        parse_special_cards_from_json(special_cards_start);
+        printf("[JSON_PARSER] Parsed %d special cards\n", special_card_count);
+    }
+    
+    // Parse transformation cards
+    char* transformation_cards_start = strstr(json_content, "\"transformation_cards\":");
+    if (transformation_cards_start) {
+        parse_transformation_cards_from_json(transformation_cards_start);
+        printf("[JSON_PARSER] Parsed %d transformation cards\n", transformation_card_count);
+    }
+    
+    return (basic_card_count > 0 || skill_card_count > 0 || special_card_count > 0 || transformation_card_count > 0);
 }

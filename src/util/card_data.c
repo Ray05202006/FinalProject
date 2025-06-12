@@ -7,9 +7,12 @@
 // Card data storage
 card_data basic_cards[50];
 card_data skill_cards[200];
+card_data special_cards[50];
+card_data transformation_cards[100];
 int basic_card_count = 0;
 int skill_card_count = 0;
-// Note: special_cards array and special_card_count removed as unused
+int special_card_count = 0;
+int transformation_card_count = 0;
 
 // Note: JSON parsing functions removed as unused (hardcoded card data used instead)
 
@@ -55,12 +58,13 @@ bool init_card_data() {
     
     free(json_content);
     
-    printf("[CARD_DATA] Loaded %d basic cards, %d skill cards\n",
-           basic_card_count, skill_card_count);
+    printf("[CARD_DATA] Loaded %d basic cards, %d skill cards, %d special cards, %d transformation cards\n",
+           basic_card_count, skill_card_count, special_card_count, transformation_card_count);
     
     debug_file = fopen("card_debug.log", "a");
     if (debug_file) {
-        fprintf(debug_file, "INIT: Loaded %d basic cards, %d skill cards\n", basic_card_count, skill_card_count);
+        fprintf(debug_file, "INIT: Loaded %d basic cards, %d skill cards, %d special cards, %d transformation cards\n", 
+                basic_card_count, skill_card_count, special_card_count, transformation_card_count);
         fclose(debug_file);
     }
     
@@ -83,7 +87,19 @@ static card_data* get_card_data(int32_t card_id) {
         }
     }
     
-    // Note: special cards search removed as unused
+    // Search in special cards
+    for (int i = 0; i < special_card_count; i++) {
+        if (special_cards[i].id == card_id) {
+            return &special_cards[i];
+        }
+    }
+    
+    // Search in transformation cards
+    for (int i = 0; i < transformation_card_count; i++) {
+        if (transformation_cards[i].id == card_id) {
+            return &transformation_cards[i];
+        }
+    }
     
     return NULL;
 }

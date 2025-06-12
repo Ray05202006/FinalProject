@@ -1,5 +1,6 @@
 #include "energy_system.h"
 #include "game_engine.h"
+#include "../util/card_data.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -170,9 +171,21 @@ uint8_t energy_calculate_card_cost(game* g, uint8_t player_id, int32_t card_id) 
         return 0;
     }
     
-    // 基本卡牌能量消耗為0，技能牌需要根據卡牌數據計算
-    // 這裡需要與卡牌數據系統整合
-    return 0; // 暫時返回0，待後續整合卡牌數據系統
+    // 獲取卡牌的能量消耗
+    int energy_cost = get_card_energy_cost(card_id);
+    
+    // 基本牌能量消耗為0，技能牌根據cardData.json的energy_cost
+    if (energy_cost < 0) {
+        log_engine("Warning: Invalid energy cost for card %d", card_id);
+        return 0;
+    }
+    
+    // 限制最大消耗值
+    if (energy_cost > 255) {
+        energy_cost = 255;
+    }
+    
+    return (uint8_t)energy_cost;
 }
 
 uint8_t energy_calculate_destiny_token_cost(game* g, uint8_t player_id, int32_t card_id) {
@@ -342,4 +355,95 @@ void energy_handle_character_specific_effects(game* g, uint8_t player_id, uint8_
             // 其他角色暫無特殊能量效果
             break;
     }
+}
+
+// ========== 卡牌購買能量系統 ==========
+
+/**
+ * 驗證購買卡牌的能量成本
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 要購買的卡牌ID
+ * @return 驗證結果
+ */
+energy_validation_result energy_validate_card_purchase_cost(game* g, uint8_t player_id, int32_t card_id) {
+    energy_validation_result result = {0};
+    
+    if (!g || !is_valid_player_id(player_id) || card_id <= 0) {
+        result.error_reason = "Invalid parameters";
+        return result;
+    }
+    
+    player* p = &g->players[player_id];
+    result.available_energy = p->energy;
+    
+    // 獲取卡牌購買成本
+    int buy_cost = get_card_buy_cost(card_id);
+    if (buy_cost < 0) {
+        // 如果沒有buy_cost，使用energy_cost作為購買成本
+        buy_cost = get_card_energy_cost(card_id);
+    }
+    
+    result.required_energy = (buy_cost > 0 && buy_cost <= 255) ? (uint8_t)buy_cost : 0;
+    
+    // 計算Scheherazade命運TOKEN額外成本
+    if (p->character == 9) {
+        result.additional_cost = energy_calculate_destiny_token_cost(g, player_id, card_id);
+        result.required_energy += result.additional_cost;
+    }
+    
+    result.is_valid = (result.available_energy >= result.required_energy);
+    
+    if (!result.is_valid) {
+        result.error_reason = "Insufficient energy for card purchase";
+    }
+    
+    return result;
+}
+
+/**
+ * 處理購買卡牌的能量消耗
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 購買的卡牌ID
+ * @return 成功返回true，失敗返回false
+ */
+bool energy_consume_card_purchase_cost(game* g, uint8_t player_id, int32_t card_id) {
+    if (!g || !is_valid_player_id(player_id) || card_id <= 0) {
+        return false;
+    }
+    
+    energy_validation_result validation = energy_validate_card_purchase_cost(g, player_id, card_id);
+    
+    if (!validation.is_valid) {
+        log_engine("Energy[P%d]: Cannot purchase card %d - %s (need %d, have %d)",
+                   player_id, card_id, validation.error_reason,
+                   validation.required_energy, validation.available_energy);
+        return false;
+    }
+    
+    if (validation.required_energy > 0) {
+        char reason[64];
+        snprintf(reason, sizeof(reason), "Purchase card %d", card_id);
+        
+        if (energy_spend(g, player_id, validation.required_energy, reason)) {
+            log_engine("Energy[P%d]: Successfully purchased card %d for %d energy",
+                       player_id, card_id, validation.required_energy);
+            return true;
+        }
+    }
+    
+    return false;
+}
+
+/**
+ * 檢查玩家是否可以購買指定卡牌
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 卡牌ID
+ * @return 可以購買返回true，否則返回false
+ */
+bool energy_can_afford_card(game* g, uint8_t player_id, int32_t card_id) {
+    energy_validation_result validation = energy_validate_card_purchase_cost(g, player_id, card_id);
+    return validation.is_valid;
 }

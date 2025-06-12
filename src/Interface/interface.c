@@ -38,10 +38,17 @@ void send_data(void *data, size_t size) {
         return;
     }
     
+    // DEBUG: Log what interface receives
+    int* int_data = (int*)data;
+    log_engine("Interface: DEBUG: Received data=%d, size=%zu\n", *int_data, size);
+    printf("Interface: DEBUG: Raw bytes: %02x %02x %02x %02x\n",
+           ((unsigned char*)data)[0], ((unsigned char*)data)[1],
+           ((unsigned char*)data)[2], ((unsigned char*)data)[3]);
+    
     // Process the input directly - engine manages its own state
-    printf("Interface: Sending action to engine (current state: %d)\n", get_current_state());
+    log_engine("Interface: Sending action to engine (current state: %d)\n", get_current_state());
     process_state_input(data);
-    printf("Interface: Action processed, new state: %d\n", get_current_state());
+    log_engine("Interface: Action processed, new state: %d\n", get_current_state());
 }
 
 // Destroys/cleans up the client interface for standalone mode.

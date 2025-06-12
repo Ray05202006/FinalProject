@@ -2,10 +2,24 @@
 
 # Compiler and flags
 CC = gcc
-CFLAGS = -Wall -g -I./API -I./src/core -I./src/Interface -I./src/tui -I./src/testing -DSTANDALONE_MODE
+CFLAGS = -Wall -g -I./API -I./src/character -I./src/core -I./src/Interface -I./src/tui -I./src/testing -DSTANDALONE_MODE
 LDFLAGS = -lncursesw -lm
 
 # Source files - organized by module
+CHARACTER_SRCS = src/character/character_manager.c \
+                 src/character/snowWhite_functions.c \
+                 src/character/redHood_functions.c
+                 # 註釋掉未實現的角色功能
+                 #src/character/dorothy_functions.c \
+                 #src/character/kaguya_functions.c \
+                 #src/character/matchGirl_functions.c \
+                 #src/character/mermaid_functions.c \
+                 #src/character/mulan_functions.c \
+                 #src/character/scheherazade_functions.c \
+                 #src/character/sleepingBeauty_functions.c \
+                 #src/character/alice_functions.c
+
+
 TUI_SRCS = src/tui/tui_main.c \
            src/tui/tui_display.c \
            src/tui/tui_input.c \
@@ -17,7 +31,8 @@ TUI_SRCS = src/tui/tui_main.c \
 CORE_SRCS = src/core/game_engine.c \
             src/core/card_effects.c \
             src/core/energy_system.c \
-            src/core/validation.c
+            src/core/validation.c \
+            src/core/state_machine.c \
 
 UTIL_SRCS = src/util/card.c \
             src/util/card_data.c \
@@ -28,7 +43,7 @@ UTIL_SRCS = src/util/card.c \
 API_SRCS = API/vector.c
 
 # All source files
-SRCS = $(TUI_SRCS) $(CORE_SRCS) $(UTIL_SRCS) $(API_SRCS)
+SRCS = $(CHARACTER_SRCS) $(TUI_SRCS) $(CORE_SRCS) $(UTIL_SRCS) $(API_SRCS)
 
 # Object files directory
 OBJDIR = obj
@@ -43,6 +58,7 @@ OBJS = $(OBJDIR)/tui_main.o \
        $(OBJDIR)/tui_gamemode.o \
        $(OBJDIR)/tui_game_loop.o \
        $(OBJDIR)/game_engine.o \
+       $(OBJDIR)/state_machine.o \
        $(OBJDIR)/card_effects.o \
        $(OBJDIR)/energy_system.o \
        $(OBJDIR)/validation.o \
@@ -50,8 +66,20 @@ OBJS = $(OBJDIR)/tui_main.o \
        $(OBJDIR)/card_data.o \
        $(OBJDIR)/json_parser.o \
        $(OBJDIR)/character_manager.o \
+       $(OBJDIR)/snowWhite_functions.o \
+       $(OBJDIR)/redHood_functions.o \
        $(OBJDIR)/interface.o \
        $(OBJDIR)/vector.o
+       # 註釋掉未實現角色的目標文件
+       #$(OBJDIR)/alice_functions.o \
+       #$(OBJDIR)/dorothy_functions.o \
+       #$(OBJDIR)/kaguya_functions.o \
+       #$(OBJDIR)/matchGirl_functions.o \
+       #$(OBJDIR)/mermaid_functions.o \
+       #$(OBJDIR)/mulan_functions.o \
+       #$(OBJDIR)/scheherazade_functions.o \
+       #$(OBJDIR)/sleepingBeauty_functions.o
+
 
 # Executable names
 TARGET = tui_test
@@ -109,6 +137,7 @@ clean:
 # Show the current structure
 info:
 	@echo "Source files:"
+       @echo "  Character: $(CHARACTER_SRCS)"
 	@echo "  TUI: $(TUI_SRCS)"
 	@echo "  Core: $(CORE_SRCS)"
 	@echo "  Utilities: $(UTIL_SRCS)"

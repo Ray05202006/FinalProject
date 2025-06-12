@@ -11,6 +11,8 @@
 
 #include "vector.h"
 
+#define MAX_DECK_SIZE 256
+
 typedef struct _player {
     int8_t team;  // for 2v2 mode
     uint8_t locate[2];

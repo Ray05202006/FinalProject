@@ -53,4 +53,14 @@ int get_card_energy_cost(int32_t card_id);
 // ========== Utility Functions ==========
 void get_basic_cards_by_type_level(card_type type, int level, int32_t* result, int* count);
 
+// ========== Card Arrays (External Declaration) ==========
+extern card_data basic_cards[];
+extern card_data skill_cards[];
+extern card_data special_cards[];
+extern card_data transformation_cards[];
+extern int basic_card_count;
+extern int skill_card_count;
+extern int special_card_count;
+extern int transformation_card_count;
+
 #endif // CARD_DATA_H

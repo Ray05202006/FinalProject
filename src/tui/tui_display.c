@@ -1067,11 +1067,11 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                 int grid_width = (detail.detail_width - 4) * 3 / 5; // 60% for card grid
                 int effect_start_x = content_x + grid_width + 2;
                 
-                for (int i = start_index; i < end_index; i++) {
+                for (int i = start_index + 1; i <= end_index; i++) {
                     int32_t card_id = current_game_state->players[0].hand.array[i];
                     const char* card_name = get_card_name(card_id);
                     int card_level = get_card_level(card_id);
-                    int display_index = i - start_index;
+                    int display_index = i - start_index - 1;
                     
                     // Calculate grid position (3 columns, 2 rows)
                     int col = display_index % 3;
@@ -1092,7 +1092,7 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     } else {
                         snprintf(display_name, sizeof(display_name), "%s", card_name);
                     }
-                    mvprintw(display_y, display_x, "%-2d:%s", i + 1, display_name);
+                    mvprintw(display_y, display_x, "%-2d:%s", i, display_name);
                     
                     // Display level and attribute values
                     int atk = get_card_attack_value_real(card_id);
@@ -1100,7 +1100,7 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     int mov = get_card_move_value_real(card_id);
                     mvprintw(display_y + 1, display_x, "LV%d A%d/D%d/M%d", card_level, atk, def, mov);
                     
-                    if (display_index == selection->highlighted_card_index - 1) {
+                    if (i == selection->highlighted_card_index) { // Compare 1-based indices directly
                         attroff(COLOR_PAIR(3) | A_BOLD);
                     }
                 }
@@ -1108,8 +1108,8 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                 mvprintw(content_y + 5, effect_start_x - 15, "%d/%d (J/K換頁)",selection->current_page + 1, total_pages);
                 
                 // Right side: Display effect of selected card
-                if (start_index + selection->highlighted_card_index - 1 < current_game_state->players[0].hand.SIZE) {
-                    int32_t selected_card_id = current_game_state->players[0].hand.array[start_index + selection->highlighted_card_index - 1];
+                if (selection->highlighted_card_index <= current_game_state->players[0].hand.SIZE) { // 1-based: check if index is valid
+                    int32_t selected_card_id = current_game_state->players[0].hand.array[selection->highlighted_card_index]; // 1-based: direct access
                     const char* effect = get_card_effect(selected_card_id);
                     
                     // Draw separator line
@@ -1175,11 +1175,11 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                 int grid_width = (detail.detail_width - 4) * 3 / 5; // 60% for card grid
                 int effect_start_x = content_x + grid_width + 2;
                 
-                for (int i = start_index; i < end_index; i++) {
+                for (int i = start_index + 1; i <= end_index; i++) {
                     int32_t card_id = current_game_state->players[0].attackSkill.array[i];
                     const char* card_name = get_card_name(card_id);
                     int card_level = get_card_level(card_id);
-                    int display_index = i - start_index;
+                    int display_index = i - start_index - 1;
                     
                     // Calculate grid position (3 columns, 2 rows)
                     int col = display_index % 3;
@@ -1200,7 +1200,7 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     } else {
                         snprintf(display_name, sizeof(display_name), "%s", card_name);
                     }
-                    mvprintw(display_y, display_x, "%-2d:%s", i + 1, display_name);
+                    mvprintw(display_y, display_x, "%-2d:%s", i, display_name);
                     
                     // Display level and attribute values
                     int atk = get_card_attack_value_real(card_id);
@@ -1216,8 +1216,8 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                 mvprintw(content_y + 6, effect_start_x - 15, "%d/%d (J/K換頁)",
                         selection->current_page + 1, total_pages);
                 // Right side: Display effect of selected card
-                if (start_index + selection->highlighted_card_index - 1 < current_game_state->players[0].attackSkill.SIZE) {
-                    int32_t selected_card_id = current_game_state->players[0].attackSkill.array[start_index + selection->highlighted_card_index - 1];
+                if (start_index + selection->highlighted_card_index < current_game_state->players[0].attackSkill.SIZE) {
+                    int32_t selected_card_id = current_game_state->players[0].attackSkill.array[start_index + selection->highlighted_card_index];
                     const char* effect = get_card_effect(selected_card_id);
                     
                     // Draw separator line
@@ -1273,11 +1273,11 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                 int grid_width = (detail.detail_width - 4) * 3 / 5; // 60% for card grid
                 int effect_start_x = content_x + grid_width + 2;
                 
-                for (int i = start_index; i < end_index; i++) {
+                for (int i = start_index + 1; i <= end_index; i++) {
                     int32_t card_id = current_game_state->players[0].defenseSkill.array[i];
                     const char* card_name = get_card_name(card_id);
                     int card_level = get_card_level(card_id);
-                    int display_index = i - start_index;
+                    int display_index = i - start_index - 1;
                     
                     // Calculate grid position (3 columns, 2 rows)
                     int col = display_index % 3;
@@ -1298,7 +1298,7 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     } else {
                         snprintf(display_name, sizeof(display_name), "%s", card_name);
                     }
-                    mvprintw(display_y, display_x, "%-2d:%s", i + 1, display_name);
+                    mvprintw(display_y, display_x, "%-2d:%s", i, display_name);
                     
                     // Display level and attribute values
                     int atk = get_card_attack_value_real(card_id);
@@ -1315,8 +1315,8 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                         selection->current_page + 1, total_pages);
                 
                 // Right side: Display effect of selected card
-                if (start_index + selection->highlighted_card_index - 1 < current_game_state->players[0].defenseSkill.SIZE) {
-                    int32_t selected_card_id = current_game_state->players[0].defenseSkill.array[start_index + selection->highlighted_card_index - 1];
+                if (start_index + selection->highlighted_card_index < current_game_state->players[0].defenseSkill.SIZE) {
+                    int32_t selected_card_id = current_game_state->players[0].defenseSkill.array[start_index + selection->highlighted_card_index];
                     const char* effect = get_card_effect(selected_card_id);
                     
                     // Draw separator line
@@ -1372,11 +1372,11 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                 int grid_width = (detail.detail_width - 4) * 3 / 5; // 60% for card grid
                 int effect_start_x = content_x + grid_width + 2;
                 
-                for (int i = start_index; i < end_index; i++) {
+                for (int i = start_index + 1; i <= end_index; i++) {
                     int32_t card_id = current_game_state->players[0].moveSkill.array[i];
                     const char* card_name = get_card_name(card_id);
                     int card_level = get_card_level(card_id);
-                    int display_index = i - start_index;
+                    int display_index = i - start_index - 1;
                     
                     // Calculate grid position (3 columns, 2 rows)
                     int col = display_index % 3;
@@ -1397,7 +1397,7 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     } else {
                         snprintf(display_name, sizeof(display_name), "%s", card_name);
                     }
-                    mvprintw(display_y, display_x, "%-2d:%s", i + 1, display_name);
+                    mvprintw(display_y, display_x, "%-2d:%s", i, display_name);
                     
                     // Display level and attribute values
                     int atk = get_card_attack_value_real(card_id);
@@ -1414,8 +1414,8 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                         selection->current_page + 1, total_pages);
                 
                 // Right side: Display effect of selected card
-                if (start_index + selection->highlighted_card_index - 1 < current_game_state->players[0].moveSkill.SIZE) {
-                    int32_t selected_card_id = current_game_state->players[0].moveSkill.array[start_index + selection->highlighted_card_index - 1];
+                if (start_index + selection->highlighted_card_index < current_game_state->players[0].moveSkill.SIZE) {
+                    int32_t selected_card_id = current_game_state->players[0].moveSkill.array[start_index + selection->highlighted_card_index];
                     const char* effect = get_card_effect(selected_card_id);
                     
                     // Draw separator line
@@ -1518,7 +1518,7 @@ void display_state_prompts(game *current_game_state) {
     
     switch (current_game_state->status) {
         case CHOOSE_MOVE:
-            mvprintw(prompt_y, 0, "Choose your move: 0:Focus 1:ATK 2:DEF 3:MOV 6:BUY 10:End");
+            mvprintw(prompt_y, 0, "Choose your move: 0:Focus 1:ATK 2:DEF 3:MOV 4:SKILL 5:SPECIAL 6:BUY 7:metamorphosis, 8:character special move 9:drop poison 10:End");
             break;
         case USE_ATK:
             mvprintw(prompt_y, 0, "Select attack card or 0 to stop");

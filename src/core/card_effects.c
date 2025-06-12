@@ -2,8 +2,165 @@
 #include "energy_system.h"
 #include "../util/card.h"
 #include "../util/card_data.h"
+#include "../character/redHood_functions.h"
+#include "../character/snowWhite_functions.h"
+#include "../character/sleepingBeauty_functions.h"
+#include "../character/alice_functions.h"
+#include "../character/mulan_functions.h"
+#include "../character/kaguya_functions.h"
+#include "../character/mermaid_functions.h"
+#include "../character/matchGirl_functions.h"
+#include "../character/dorothy_functions.h"
+#include "../character/scheherazade_functions.h"
 
-// Card effect implementations
+// ========== Universal Card Effect Framework ==========
+
+/**
+ * Execute any card effect based on card ID and player
+ * @param g Game state pointer
+ * @param player_id Player using the card
+ * @param card_id Card being used
+ * @param target_id Target player (if applicable)
+ * @param additional_params Additional parameters for complex effects
+ * @return Card effect execution result
+ */
+card_effect_result execute_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* additional_params) {
+    card_effect_result result = {0};
+    
+    if (!g || player_id >= 4 || card_id <= 0) {
+        result.error_message = "Invalid parameters";
+        return result;
+    }
+    
+    player* p = &g->players[player_id];
+    card_type type = get_card_type(card_id);
+    
+    // First, validate and consume energy cost for skill cards
+    if (type >= CARD_TYPE_SKILL_ATTACK && type <= CARD_TYPE_SPECIAL) {
+        if (!validate_skill_card_energy_cost(g, player_id, card_id)) {
+            result.error_message = "Insufficient energy";
+            return result;
+        }
+        
+        if (!consume_skill_card_energy_cost(g, player_id, card_id)) {
+            result.error_message = "Failed to consume energy";
+            return result;
+        }
+        
+        result.energy_consumed = get_card_energy_cost(card_id);
+    }
+    
+    // Route to appropriate handler based on card ID and character
+    result.success = route_card_effect_to_character(g, player_id, card_id, target_id, additional_params, &result);
+    
+    return result;
+}
+
+/**
+ * Route card effect to character-specific implementation
+ * @param g Game state pointer
+ * @param player_id Player using the card
+ * @param card_id Card being used
+ * @param target_id Target player
+ * @param params Additional parameters
+ * @param result Result structure to fill
+ * @return Success status
+ */
+bool route_card_effect_to_character(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result) {
+    if (!g || !result) return false;
+    
+    player* p = &g->players[player_id];
+    
+    // Route based on character ID
+    switch (p->character) {
+        case 0: // Little Red Hood
+            return execute_red_hood_card_effect(g, player_id, card_id, target_id, params, result);
+        case 1: // Snow White
+            return execute_snow_white_card_effect(g, player_id, card_id, target_id, params, result);
+        // 暫時註釋掉未實現的角色功能
+        // case 2: // Sleeping Beauty
+        //     return execute_sleeping_beauty_card_effect(g, player_id, card_id, target_id, params, result);
+        // case 3: // Alice
+        //     return execute_alice_card_effect(g, player_id, card_id, target_id, params, result);
+        // case 4: // Mulan
+        //     return execute_mulan_card_effect(g, player_id, card_id, target_id, params, result);
+        // case 5: // Kaguya
+        //     return execute_kaguya_card_effect(g, player_id, card_id, target_id, params, result);
+        // case 6: // Mermaid
+        //     return execute_mermaid_card_effect(g, player_id, card_id, target_id, params, result);
+        // case 7: // Match Girl
+        //     return execute_match_girl_card_effect(g, player_id, card_id, target_id, params, result);
+        // case 8: // Dorothy
+        //     return execute_dorothy_card_effect(g, player_id, card_id, target_id, params, result);
+        // case 9: // Scheherazade
+        //     return execute_scheherazade_card_effect(g, player_id, card_id, target_id, params, result);
+        default:
+            result->error_message = "Character not implemented yet";
+            return false;
+    }
+}
+
+/**
+ * Execute card purchase with energy validation
+ * @param g Game state pointer
+ * @param player_id Player buying the card
+ * @param card_id Card being purchased
+ * @param supply_deck_type Type of supply deck
+ * @return Success status
+ */
+bool execute_card_purchase(game* g, uint8_t player_id, int32_t card_id, uint8_t supply_deck_type) {
+    if (!g || player_id >= 4 || card_id <= 0) {
+        log_engine("[CARD_PURCHASE] Invalid parameters");
+        return false;
+    }
+    
+    // Validate energy cost for purchase
+    if (!energy_can_afford_card(g, player_id, card_id)) {
+        log_engine("[CARD_PURCHASE] Player %d cannot afford card %d", player_id, card_id);
+        return false;
+    }
+    
+    // Consume energy for purchase
+    if (!energy_consume_card_purchase_cost(g, player_id, card_id)) {
+        log_engine("[CARD_PURCHASE] Failed to consume energy for card %d", card_id);
+        return false;
+    }
+    
+    // Add card to player's discard pile
+    player* p = &g->players[player_id];
+    pushbackVector(&p->graveyard, card_id);
+    
+    // Handle metamorphosis unlock for skill decks
+    card_type type = get_card_type(card_id);
+    if (type >= CARD_TYPE_SKILL_ATTACK && type <= CARD_TYPE_SPECIAL) {
+        handle_metamorphosis_unlock(g, player_id, supply_deck_type);
+    }
+    
+    log_engine("[CARD_PURCHASE] Player %d successfully purchased card %d", player_id, card_id);
+    return true;
+}
+
+/**
+ * Handle metamorphosis card unlock when buying from skill decks
+ * @param g Game state pointer
+ * @param player_id Player who made the purchase
+ * @param supply_deck_type Type of skill deck purchased from
+ */
+void handle_metamorphosis_unlock(game* g, uint8_t player_id, uint8_t supply_deck_type) {
+    if (!g || player_id >= 4) return;
+    
+    player* p = &g->players[player_id];
+    
+    // When buying from skill deck, next card (metamorphosis) unlocks to metamorphosis area
+    // This is a simplified implementation - in real game, would need to track supply deck states
+    log_engine("[METAMORPHOSIS] Player %d unlocked metamorphosis card from supply deck %d", 
+               player_id, supply_deck_type);
+    
+    // Add appropriate metamorphosis card to player's metamorphosis vector
+    // This would need more complex logic to determine which metamorphosis card to unlock
+}
+
+// ========== Original Card Effect Implementations ==========
 void use_skill_card(player* p, int32_t card_id) {
     if (!p) return;
     
@@ -200,6 +357,8 @@ void handle_tentacle_energy_bonus(game* g, uint8_t player_id) {
         log_engine("Player %d gained energy bonus for being on tentacle", player_id);
     }
 }
+
+// ========== Card Effect Validation and Consumption ==========
 
 // 處理技能牌的能量消耗驗證
 bool validate_skill_card_energy_cost(game* g, uint8_t player_id, int32_t card_id) {
