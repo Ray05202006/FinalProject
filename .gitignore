@@ -1,6 +1,4 @@
 # Build artifacts
-*.o
-obj/
 tui_test
 
 # Log files
