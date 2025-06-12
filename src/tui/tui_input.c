@@ -133,7 +133,7 @@ void process_player_input(int ch, game *current_game_state) {
                     }
                     
                     // Validate input before sending
-                    validation_result result = validate_card_index_input(card_idx, current_game_state, current_game_state->status);
+                    validation_result result = validate_card_index_input(card_idx, current_game_state);
                     if (result.is_valid) {
                         send_data(&card_idx, sizeof(card_idx));
                         // Clear any previous error messages
@@ -151,7 +151,7 @@ void process_player_input(int ch, game *current_game_state) {
                                                 (current_game_state->status == USE_DEF) ? "Defense card" : "Move card";
                         int card_idx = get_multi_digit_input(state_name, hand_size);
                         if (card_idx != -1) {
-                            validation_result result = validate_card_index_input(card_idx, current_game_state, current_game_state->status);
+                            validation_result result = validate_card_index_input(card_idx, current_game_state);
                             if (result.is_valid) {
                                 send_data(&card_idx, sizeof(card_idx));
                                 mvprintw(LINES - 1, 0, "                                                              ");
@@ -434,7 +434,7 @@ void process_card_selection_input(int key, game *current_game_state, card_select
                 int card_idx = card_selection->selected_hand_index + 1; // Convert to 1-based index
                 
                 // Validate the card selection
-                validation_result result = validate_card_index_input(card_idx, current_game_state, card_selection->card_state);
+                validation_result result = validate_card_index_input(card_idx, current_game_state);
                 if (result.is_valid) {
                     send_data(&card_idx, sizeof(card_idx));
                     mvprintw(LINES - 1, 0, "                                                              ");
@@ -443,6 +443,7 @@ void process_card_selection_input(int key, game *current_game_state, card_select
                     // User can press ESC to exit or press 0 to stop
                 } else {
                     mvprintw(LINES - 1, 0, "ERROR: %s", result.error_message);
+                    log_engine("Card selection error: %s", result.error_message);
                     refresh();
                 }
             }
@@ -452,7 +453,7 @@ void process_card_selection_input(int key, game *current_game_state, card_select
             // Stop using cards (equivalent to pressing 0 in old system)
             {
                 int stop_action = 0;
-                validation_result result = validate_card_index_input(stop_action, current_game_state, card_selection->card_state);
+                validation_result result = validate_card_index_input(stop_action, current_game_state);
                 if (result.is_valid) {
                     send_data(&stop_action, sizeof(stop_action));
                     mvprintw(LINES - 1, 0, "                                                              ");
@@ -493,7 +494,7 @@ void process_card_selection_from_navigation(game *current_game_state, selection_
     int card_idx = selection->highlighted_card_index + 1;
     
     // Validate the card selection
-    validation_result result = validate_card_index_input(card_idx, current_game_state, current_game_state->status);
+    validation_result result = validate_card_index_input(card_idx, current_game_state);
     if (result.is_valid) {
         send_data(&card_idx, sizeof(card_idx));
         mvprintw(LINES - 1, 0, "                                                              ");

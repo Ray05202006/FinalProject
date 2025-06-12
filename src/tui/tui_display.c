@@ -885,9 +885,44 @@ void display_game_state_with_selection(game *current_game_state, selection_state
     // Grid display without distance calculation (handled by card selection mode)
     
     // Draw the grid: [1][2][3][4][5][6][7][8][9]
-    char grid_display[60] = "";
+    // Check if we should show attack range highlighting
+    bool show_attack_range = false;
+    int32_t selected_card_id = 0;
+    int attack_range = 1; // Default attack range
+    
+    // Check if in navigation mode, selecting hand, and in attack state
+    if (selection->current_mode == SELECT_CARD_MODE && selection->selected_box == BOX_PLAYER_HAND && 
+        current_game_state->players[0].hand.SIZE > 0) {
+        
+        // Get the selected card from hand
+        if (selection->highlighted_card_index < current_game_state->players[0].hand.SIZE) {
+            selected_card_id = current_game_state->players[0].hand.array[selection->highlighted_card_index];
+            card_type type = get_card_type(selected_card_id);
+            
+            // Only show range for attack cards
+            if (type == CARD_TYPE_ATTACK || type == CARD_TYPE_GENERAL) {
+                show_attack_range = true;
+                int card_level = get_card_level(selected_card_id);
+                attack_range = card_level; // Range based on card level
+            }
+        }
+    }
+    
+    int range_x = layout.inner_x + 2; // Starting position for grid cells
     for (int pos = 1; pos <= 9; pos++) {
         char cell[8];
+        bool in_range = false;
+        
+        // Check if this position is in attack range
+        if (show_attack_range && pos != p0_pos) {
+            in_range = (abs(p0_pos - pos) <= attack_range);
+        }
+        
+        // Apply red color highlighting for positions in attack range
+        if (in_range) {
+            attron(COLOR_PAIR(1)); // Red highlighting for attack range
+        }
+        
         if (pos == p0_pos && pos == p1_pos) {
             snprintf(cell, sizeof(cell), "[P0P1]"); // Both players (shouldn't happen)
         } else if (pos == p0_pos) {
@@ -897,9 +932,16 @@ void display_game_state_with_selection(game *current_game_state, selection_state
         } else {
             snprintf(cell, sizeof(cell), "[%d]", pos);
         }
-        strcat(grid_display, cell);
+        
+        // Print the cell at the current position
+        mvprintw(row + 1, range_x, "%s", cell);
+        range_x += strlen(cell);
+        
+        // Turn off color highlighting
+        if (in_range) {
+            attroff(COLOR_PAIR(1));
+        }
     }
-    mvprintw(row + 1, layout.inner_x + 2, "%s", grid_display);
 
     // Player area
     row = layout.inner_y + 12;
