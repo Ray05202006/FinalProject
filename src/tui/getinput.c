@@ -14,24 +14,25 @@ int getinput(int *ch){
     if(buffer[strlen(buffer) - 1] == '\n') {
         buffer[strlen(buffer) - 1] = '\0'; // Remove newline character
     }
-    if(strlen(buffer)>1){
-        //是否純數字
-        int is_digit = 1;
-        for(int i = 0; buffer[i]!='\0'; i++) {
-            if(!isdigit((unsigned char)buffer[i])) {
-                is_digit = 0;
-                break;
-            }
-        }
-        if(is_digit) {
-            *ch = atoi(buffer); // Convert to integer
-            return 0; // Success
+
+    if(strlen(buffer)==1){
+        if(isdigit((unsigned char)buffer[0])) {
+            *ch = buffer[0] - '0';  // Convert digit to number
         } else {
-            return -1; // Invalid input
+            *ch = (int)buffer[0];   // Store ASCII value for non-digit
         }
-        
+        return 0;
     }
-    else if(strlen(buffer)==1){
-            *ch = atoi(buffer[0]); // Convert single character to integer
-            return 0; // Success
+    
+    // Handle potential negative numbers
+    char *endptr;
+    long val = strtol(buffer, &endptr, 10);
+    
+    // Check if conversion was successful and entire string was used
+    if (*endptr == '\0') {
+        *ch = (int)val;
+        return 0;
+    }
+    
+    return -1; // Invalid input
 }
