@@ -56,9 +56,9 @@ void get_basic_cards_by_type_level(card_type type, int level, int32_t* result, i
 // ========== O Value Calculation ==========
 /**
  * Calculate the O value for card effects
- * O represents the level of the basic card being used (1, 2, or 3)
+ * O represents the level of the basic card being used
  * @param card_id The ID of the card currently being used
- * @return The level of the card (1-3), or 0 if invalid
+ * @return The level of basic cards (attack/defense/move: 1-3, general: 1), or 0 for non-basic cards
  */
 int calculate_o_value(int32_t card_id);
 

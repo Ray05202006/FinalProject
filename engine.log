@@ -1,433 +1,203 @@
 [INIT] Engine logging initialized
-[2025-06-13 01:29:45] DEBUG: Found 1 LV1 attack cards
-[2025-06-13 01:29:45] DEBUG: Adding LV1 attack card ID 1
-[2025-06-13 01:29:45] DEBUG: Found 1 LV1 defense cards
-[2025-06-13 01:29:45] DEBUG: Adding LV1 defense card ID 4
-[2025-06-13 01:29:45] Basic buy deck initialized:
-[2025-06-13 01:29:45]   Attack: LV1=18, LV2=18, LV3=18
-[2025-06-13 01:29:45]   Defense: LV1=18, LV2=18, LV3=18
-[2025-06-13 01:29:45]   Move: LV1=18, LV2=18, LV3=18
-[2025-06-13 01:29:45]   General: LV1=18, LV2=0, LV3=0
-[2025-06-13 01:29:45] DEBUG: Adding LV1 skill cards for character 0, base_skill_id=11
-[2025-06-13 01:29:45] DEBUG: Adding attack LV1 card ID 11
-[2025-06-13 01:29:45] DEBUG: Adding defense LV1 card ID 14
-[2025-06-13 01:29:45] DEBUG: Adding move LV1 card ID 17
-[2025-06-13 01:29:45] DEBUG: Starting to draw basic cards from buy deck
-[2025-06-13 01:29:45] DEBUG: Draw iteration 1
-[2025-06-13 01:29:45] DEBUG: Attack deck size before draw: 18
-[2025-06-13 01:29:45] DEBUG: Retrieved attack card ID 1
-[2025-06-13 01:29:45] DEBUG: Added attack card ID 1 to deck, deck size now 4
-[2025-06-13 01:29:45] DEBUG: Defense deck size before draw: 18
-[2025-06-13 01:29:45] DEBUG: Retrieved defense card ID 4
-[2025-06-13 01:29:45] DEBUG: Added defense card ID 4 to deck, deck size now 5
-[2025-06-13 01:29:45] DEBUG: Move deck size before draw: 18
-[2025-06-13 01:29:45] DEBUG: Retrieved move card ID 7
-[2025-06-13 01:29:45] DEBUG: Added move card ID 7 to deck, deck size now 6
-[2025-06-13 01:29:45] DEBUG: Draw iteration 2
-[2025-06-13 01:29:45] DEBUG: Attack deck size before draw: 17
-[2025-06-13 01:29:45] DEBUG: Retrieved attack card ID 1
-[2025-06-13 01:29:45] DEBUG: Added attack card ID 1 to deck, deck size now 7
-[2025-06-13 01:29:45] DEBUG: Defense deck size before draw: 17
-[2025-06-13 01:29:45] DEBUG: Retrieved defense card ID 4
-[2025-06-13 01:29:45] DEBUG: Added defense card ID 4 to deck, deck size now 8
-[2025-06-13 01:29:45] DEBUG: Move deck size before draw: 17
-[2025-06-13 01:29:45] DEBUG: Retrieved move card ID 7
-[2025-06-13 01:29:45] DEBUG: Added move card ID 7 to deck, deck size now 9
-[2025-06-13 01:29:45] DEBUG: Draw iteration 3
-[2025-06-13 01:29:45] DEBUG: Attack deck size before draw: 16
-[2025-06-13 01:29:45] DEBUG: Retrieved attack card ID 1
-[2025-06-13 01:29:45] DEBUG: Added attack card ID 1 to deck, deck size now 10
-[2025-06-13 01:29:45] DEBUG: Defense deck size before draw: 16
-[2025-06-13 01:29:45] DEBUG: Retrieved defense card ID 4
-[2025-06-13 01:29:45] DEBUG: Added defense card ID 4 to deck, deck size now 11
-[2025-06-13 01:29:45] DEBUG: Move deck size before draw: 16
-[2025-06-13 01:29:45] DEBUG: Retrieved move card ID 7
-[2025-06-13 01:29:45] DEBUG: Added move card ID 7 to deck, deck size now 12
-[2025-06-13 01:29:45] DEBUG: Player deck size before shuffle: 12
-[2025-06-13 01:29:45] DEBUG: Complete deck contents before shuffle:
-[2025-06-13 01:29:45] DEBUG: Deck[1] = ID 11
-[2025-06-13 01:29:45] DEBUG: Deck[2] = ID 14
-[2025-06-13 01:29:45] DEBUG: Deck[3] = ID 17
-[2025-06-13 01:29:45] DEBUG: Deck[4] = ID 1
-[2025-06-13 01:29:45] DEBUG: Deck[5] = ID 4
-[2025-06-13 01:29:45] DEBUG: Deck[6] = ID 7
-[2025-06-13 01:29:45] DEBUG: Deck[7] = ID 1
-[2025-06-13 01:29:45] DEBUG: Deck[8] = ID 4
-[2025-06-13 01:29:45] DEBUG: Deck[9] = ID 7
-[2025-06-13 01:29:45] DEBUG: Deck[10] = ID 1
-[2025-06-13 01:29:45] DEBUG: Deck[11] = ID 4
-[2025-06-13 01:29:45] DEBUG: Deck[12] = ID 7
-[2025-06-13 01:29:45] DEBUG: Complete deck contents after shuffle:
-[2025-06-13 01:29:45] DEBUG: Deck[1] = ID 14
-[2025-06-13 01:29:45] DEBUG: Deck[2] = ID 1
-[2025-06-13 01:29:45] DEBUG: Deck[3] = ID 4
-[2025-06-13 01:29:45] DEBUG: Deck[4] = ID 1
-[2025-06-13 01:29:45] DEBUG: Deck[5] = ID 1
-[2025-06-13 01:29:45] DEBUG: Deck[6] = ID 7
-[2025-06-13 01:29:45] DEBUG: Deck[7] = ID 17
-[2025-06-13 01:29:45] DEBUG: Deck[8] = ID 7
-[2025-06-13 01:29:45] DEBUG: Deck[9] = ID 7
-[2025-06-13 01:29:45] DEBUG: Deck[10] = ID 11
-[2025-06-13 01:29:45] DEBUG: Deck[11] = ID 4
-[2025-06-13 01:29:45] DEBUG: Deck[12] = ID 4
-[2025-06-13 01:29:45] DEBUG: Starting to draw initial hand of 6 cards
-[2025-06-13 01:29:45] DEBUG: draw_cards called - attempting to draw 6 cards
-[2025-06-13 01:29:45] DEBUG: Initial deck size: 12, hand size: 0
-[2025-06-13 01:29:45] DEBUG: Drawing card 1 of 6
-[2025-06-13 01:29:45] DEBUG: Drawing card from deck[12]: ID 4
-[2025-06-13 01:29:45] DEBUG: Card added to hand, new hand size: 1, new deck size: 11
-[2025-06-13 01:29:45] DEBUG: Drawing card 2 of 6
-[2025-06-13 01:29:45] DEBUG: Drawing card from deck[11]: ID 4
-[2025-06-13 01:29:45] DEBUG: Card added to hand, new hand size: 2, new deck size: 10
-[2025-06-13 01:29:45] DEBUG: Drawing card 3 of 6
-[2025-06-13 01:29:45] DEBUG: Drawing card from deck[10]: ID 11
-[2025-06-13 01:29:45] DEBUG: Card added to hand, new hand size: 3, new deck size: 9
-[2025-06-13 01:29:45] DEBUG: Drawing card 4 of 6
-[2025-06-13 01:29:45] DEBUG: Drawing card from deck[9]: ID 7
-[2025-06-13 01:29:45] DEBUG: Card added to hand, new hand size: 4, new deck size: 8
-[2025-06-13 01:29:45] DEBUG: Drawing card 5 of 6
-[2025-06-13 01:29:45] DEBUG: Drawing card from deck[8]: ID 7
-[2025-06-13 01:29:45] DEBUG: Card added to hand, new hand size: 5, new deck size: 7
-[2025-06-13 01:29:45] DEBUG: Drawing card 6 of 6
-[2025-06-13 01:29:45] DEBUG: Drawing card from deck[7]: ID 17
-[2025-06-13 01:29:45] DEBUG: Card added to hand, new hand size: 6, new deck size: 6
-[2025-06-13 01:29:45] DEBUG: draw_cards completed - final hand size: 6, final deck size: 6
-[2025-06-13 01:29:45] DEBUG: Adding LV1 skill cards for character 6, base_skill_id=83
-[2025-06-13 01:29:45] DEBUG: Adding attack LV1 card ID 83
-[2025-06-13 01:29:45] DEBUG: Adding defense LV1 card ID 86
-[2025-06-13 01:29:45] DEBUG: Adding move LV1 card ID 89
-[2025-06-13 01:29:45] DEBUG: Starting to draw basic cards from buy deck
-[2025-06-13 01:29:45] DEBUG: Draw iteration 1
-[2025-06-13 01:29:45] DEBUG: Attack deck size before draw: 15
-[2025-06-13 01:29:45] DEBUG: Retrieved attack card ID 1
-[2025-06-13 01:29:45] DEBUG: Added attack card ID 1 to deck, deck size now 4
-[2025-06-13 01:29:45] DEBUG: Defense deck size before draw: 15
-[2025-06-13 01:29:45] DEBUG: Retrieved defense card ID 4
-[2025-06-13 01:29:45] DEBUG: Added defense card ID 4 to deck, deck size now 5
-[2025-06-13 01:29:45] DEBUG: Move deck size before draw: 15
-[2025-06-13 01:29:45] DEBUG: Retrieved move card ID 7
-[2025-06-13 01:29:45] DEBUG: Added move card ID 7 to deck, deck size now 6
-[2025-06-13 01:29:45] DEBUG: Draw iteration 2
-[2025-06-13 01:29:45] DEBUG: Attack deck size before draw: 14
-[2025-06-13 01:29:45] DEBUG: Retrieved attack card ID 1
-[2025-06-13 01:29:45] DEBUG: Added attack card ID 1 to deck, deck size now 7
-[2025-06-13 01:29:45] DEBUG: Defense deck size before draw: 14
-[2025-06-13 01:29:45] DEBUG: Retrieved defense card ID 4
-[2025-06-13 01:29:45] DEBUG: Added defense card ID 4 to deck, deck size now 8
-[2025-06-13 01:29:45] DEBUG: Move deck size before draw: 14
-[2025-06-13 01:29:45] DEBUG: Retrieved move card ID 7
-[2025-06-13 01:29:45] DEBUG: Added move card ID 7 to deck, deck size now 9
-[2025-06-13 01:29:45] DEBUG: Draw iteration 3
-[2025-06-13 01:29:45] DEBUG: Attack deck size before draw: 13
-[2025-06-13 01:29:45] DEBUG: Retrieved attack card ID 1
-[2025-06-13 01:29:45] DEBUG: Added attack card ID 1 to deck, deck size now 10
-[2025-06-13 01:29:45] DEBUG: Defense deck size before draw: 13
-[2025-06-13 01:29:45] DEBUG: Retrieved defense card ID 4
-[2025-06-13 01:29:45] DEBUG: Added defense card ID 4 to deck, deck size now 11
-[2025-06-13 01:29:45] DEBUG: Move deck size before draw: 13
-[2025-06-13 01:29:45] DEBUG: Retrieved move card ID 7
-[2025-06-13 01:29:45] DEBUG: Added move card ID 7 to deck, deck size now 12
-[2025-06-13 01:29:45] DEBUG: Player deck size before shuffle: 12
-[2025-06-13 01:29:45] DEBUG: Complete deck contents before shuffle:
-[2025-06-13 01:29:45] DEBUG: Deck[1] = ID 83
-[2025-06-13 01:29:45] DEBUG: Deck[2] = ID 86
-[2025-06-13 01:29:45] DEBUG: Deck[3] = ID 89
-[2025-06-13 01:29:45] DEBUG: Deck[4] = ID 1
-[2025-06-13 01:29:45] DEBUG: Deck[5] = ID 4
-[2025-06-13 01:29:45] DEBUG: Deck[6] = ID 7
-[2025-06-13 01:29:45] DEBUG: Deck[7] = ID 1
-[2025-06-13 01:29:45] DEBUG: Deck[8] = ID 4
-[2025-06-13 01:29:45] DEBUG: Deck[9] = ID 7
-[2025-06-13 01:29:45] DEBUG: Deck[10] = ID 1
-[2025-06-13 01:29:45] DEBUG: Deck[11] = ID 4
-[2025-06-13 01:29:45] DEBUG: Deck[12] = ID 7
-[2025-06-13 01:29:45] DEBUG: Complete deck contents after shuffle:
-[2025-06-13 01:29:45] DEBUG: Deck[1] = ID 1
-[2025-06-13 01:29:45] DEBUG: Deck[2] = ID 1
-[2025-06-13 01:29:45] DEBUG: Deck[3] = ID 7
-[2025-06-13 01:29:45] DEBUG: Deck[4] = ID 83
-[2025-06-13 01:29:45] DEBUG: Deck[5] = ID 4
-[2025-06-13 01:29:45] DEBUG: Deck[6] = ID 7
-[2025-06-13 01:29:45] DEBUG: Deck[7] = ID 7
-[2025-06-13 01:29:45] DEBUG: Deck[8] = ID 89
-[2025-06-13 01:29:45] DEBUG: Deck[9] = ID 86
-[2025-06-13 01:29:45] DEBUG: Deck[10] = ID 4
-[2025-06-13 01:29:45] DEBUG: Deck[11] = ID 1
-[2025-06-13 01:29:45] DEBUG: Deck[12] = ID 4
-[2025-06-13 01:29:45] DEBUG: Starting to draw initial hand of 6 cards
-[2025-06-13 01:29:45] DEBUG: draw_cards called - attempting to draw 6 cards
-[2025-06-13 01:29:45] DEBUG: Initial deck size: 12, hand size: 0
-[2025-06-13 01:29:45] DEBUG: Drawing card 1 of 6
-[2025-06-13 01:29:45] DEBUG: Drawing card from deck[12]: ID 4
-[2025-06-13 01:29:45] DEBUG: Card added to hand, new hand size: 1, new deck size: 11
-[2025-06-13 01:29:45] DEBUG: Drawing card 2 of 6
-[2025-06-13 01:29:45] DEBUG: Drawing card from deck[11]: ID 1
-[2025-06-13 01:29:45] DEBUG: Card added to hand, new hand size: 2, new deck size: 10
-[2025-06-13 01:29:45] DEBUG: Drawing card 3 of 6
-[2025-06-13 01:29:45] DEBUG: Drawing card from deck[10]: ID 4
-[2025-06-13 01:29:45] DEBUG: Card added to hand, new hand size: 3, new deck size: 9
-[2025-06-13 01:29:45] DEBUG: Drawing card 4 of 6
-[2025-06-13 01:29:45] DEBUG: Drawing card from deck[9]: ID 86
-[2025-06-13 01:29:45] DEBUG: Card added to hand, new hand size: 4, new deck size: 8
-[2025-06-13 01:29:45] DEBUG: Drawing card 5 of 6
-[2025-06-13 01:29:45] DEBUG: Drawing card from deck[8]: ID 89
-[2025-06-13 01:29:45] DEBUG: Card added to hand, new hand size: 5, new deck size: 7
-[2025-06-13 01:29:45] DEBUG: Drawing card 6 of 6
-[2025-06-13 01:29:45] DEBUG: Drawing card from deck[7]: ID 7
-[2025-06-13 01:29:45] DEBUG: Card added to hand, new hand size: 6, new deck size: 6
-[2025-06-13 01:29:45] DEBUG: draw_cards completed - final hand size: 6, final deck size: 6
-[2025-06-13 01:29:45] After character deck setup:
-[2025-06-13 01:29:45]   Attack: LV1=12, LV2=18, LV3=18
-[2025-06-13 01:29:45]   Defense: LV1=12, LV2=18, LV3=18
-[2025-06-13 01:29:45]   Move: LV1=12, LV2=18, LV3=18
-[2025-06-13 01:29:45]   General: LV1=18
-[2025-06-13 01:29:45] Initial positions: Player 0 at (3,0) position 4, Player 1 at (5,0) position 6
-[2025-06-13 01:29:45] Energy system initialized
-[2025-06-13 01:29:45] Energy[P0]: Player reset - Amount: 0, Current: 0
-[2025-06-13 01:29:45] Energy[P1]: Player reset - Amount: 0, Current: 0
-[2025-06-13 01:29:45] State machine initialized
-[2025-06-13 01:29:45] Game initialized: Player 0 (0) vs Player 1 (6)
-[2025-06-13 01:29:45] Processing action phase for player 0
-[2025-06-13 01:29:45] Game setup complete. Players ready to start.
-[2025-06-13 01:29:45] Player 0 Hand Card 1: ID 4
-[2025-06-13 01:29:45] Player 0 Hand Card 2: ID 4
-[2025-06-13 01:29:45] Player 0 Hand Card 3: ID 11
-[2025-06-13 01:29:45] Player 0 Hand Card 4: ID 7
-[2025-06-13 01:29:45] Player 0 Hand Card 5: ID 7
-[2025-06-13 01:29:45] Player 0 Hand Card 6: ID 17
-[2025-06-13 01:29:45] Player 1 Hand Card 1: ID 4
-[2025-06-13 01:29:45] Player 1 Hand Card 2: ID 1
-[2025-06-13 01:29:45] Player 1 Hand Card 3: ID 4
-[2025-06-13 01:29:45] Player 1 Hand Card 4: ID 86
-[2025-06-13 01:29:45] Player 1 Hand Card 5: ID 89
-[2025-06-13 01:29:45] Player 1 Hand Card 6: ID 7
-[2025-06-13 01:29:53] Interface: DEBUG: Received data=3, size=4
-
-[2025-06-13 01:29:53] Interface: Sending action to engine (current state: 5)
-
-[2025-06-13 01:29:53] DEBUG: Received input_data at address 0x7ffeb5c07b90
-[2025-06-13 01:29:53] DEBUG: Raw bytes: 03 00 00 00
-[2025-06-13 01:29:53] DEBUG: Interpreted as int32_t: 3
-[2025-06-13 01:29:53] Processing CHOOSE_MOVE action: 3
-[2025-06-13 01:29:53] DEBUG: get_next_state_choose_move received value: 3
-[2025-06-13 01:29:53] State transition: 5 -> 11
-[2025-06-13 01:29:53] Interface: Action processed, new state: 11
-
-[2025-06-13 01:29:54] Interface: DEBUG: Received data=4, size=4
-
-[2025-06-13 01:29:54] Interface: Sending action to engine (current state: 11)
-
-[2025-06-13 01:29:54] DEBUG: Energy before using move card 7: 0
-[2025-06-13 01:29:54] Energy[P0]: Attack Card - Amount: 1, Current: 1
-[2025-06-13 01:29:54] DEBUG: Energy system integration added for move card - energy gained from card value: 1
-[2025-06-13 01:29:54] Used move card 7, total MOV: 1
-[2025-06-13 01:29:54] DEBUG: Energy after using move card: 1 (after energy integration)
-[2025-06-13 01:29:54] State transition: 11 -> 11
-[2025-06-13 01:29:54] Interface: Action processed, new state: 11
-
-[2025-06-13 01:29:56] Interface: DEBUG: Received data=0, size=4
-
-[2025-06-13 01:29:56] Interface: Sending action to engine (current state: 11)
-
-[2025-06-13 01:29:56] Stopping move card usage
-[2025-06-13 01:29:56] State transition: 11 -> 13
-[2025-06-13 01:29:56] Interface: Action processed, new state: 13
-
-[2025-06-13 01:29:57] Interface: DEBUG: Received data=2116423681, size=1
-
-[2025-06-13 01:29:57] Interface: Sending action to engine (current state: 13)
-
-[2025-06-13 01:29:57] Processing CHOOSE_MOVING_DIR action: direction 1, MOV: 1
-[2025-06-13 01:29:57] Player 0 moved from position 4 (3,0) to position 5 (4,0), used 1/1 MOV
-[2025-06-13 01:29:57] State transition: 13 -> 5
-[2025-06-13 01:29:57] Interface: Action processed, new state: 5
-
-[2025-06-13 01:30:06] Interface: DEBUG: Received data=2, size=4
-
-[2025-06-13 01:30:06] Interface: Sending action to engine (current state: 5)
-
-[2025-06-13 01:30:06] DEBUG: Received input_data at address 0x7ffeb5c07b90
-[2025-06-13 01:30:06] DEBUG: Raw bytes: 02 00 00 00
-[2025-06-13 01:30:06] DEBUG: Interpreted as int32_t: 2
-[2025-06-13 01:30:06] Processing CHOOSE_MOVE action: 2
-[2025-06-13 01:30:06] DEBUG: get_next_state_choose_move received value: 2
-[2025-06-13 01:30:06] State transition: 5 -> 10
-[2025-06-13 01:30:06] Interface: Action processed, new state: 10
-
-[2025-06-13 01:30:06] Interface: DEBUG: Received data=2, size=4
-
-[2025-06-13 01:30:06] Interface: Sending action to engine (current state: 10)
-
-[2025-06-13 01:30:06] DEBUG: Energy before using defense card 4: 1
-[2025-06-13 01:30:06] DEBUG: About to call energy functions for defense card
-[2025-06-13 01:30:06] Energy[P0]: Attack Card - Amount: 1, Current: 2
-[2025-06-13 01:30:06] DEBUG: Energy system integration FIXED - energy gained from card value: 1
-[2025-06-13 01:30:06] Used defense card 4, total DEF: 1, total energy: 2
-[2025-06-13 01:30:06] DEBUG: Energy after using defense card: 2 (after energy integration)
-[2025-06-13 01:30:06] State transition: 10 -> 10
-[2025-06-13 01:30:06] Interface: Action processed, new state: 10
-
-[2025-06-13 01:30:08] Interface: DEBUG: Received data=1, size=4
-
-[2025-06-13 01:30:08] Interface: Sending action to engine (current state: 10)
-
-[2025-06-13 01:30:08] DEBUG: Energy before using defense card 4: 2
-[2025-06-13 01:30:08] DEBUG: About to call energy functions for defense card
-[2025-06-13 01:30:08] Energy[P0]: Attack Card - Amount: 1, Current: 3
-[2025-06-13 01:30:08] DEBUG: Energy system integration FIXED - energy gained from card value: 1
-[2025-06-13 01:30:08] Used defense card 4, total DEF: 2, total energy: 3
-[2025-06-13 01:30:08] DEBUG: Energy after using defense card: 3 (after energy integration)
-[2025-06-13 01:30:08] State transition: 10 -> 10
-[2025-06-13 01:30:08] Interface: Action processed, new state: 10
-
-[2025-06-13 01:30:16] Interface: DEBUG: Received data=0, size=4
-
-[2025-06-13 01:30:16] Interface: Sending action to engine (current state: 10)
-
-[2025-06-13 01:30:16] Stopping defense card usage
-[2025-06-13 01:30:16] State transition: 10 -> 5
-[2025-06-13 01:30:16] Interface: Action processed, new state: 5
-
-[2025-06-13 01:30:24] Interface: DEBUG: Received data=4, size=4
-
-[2025-06-13 01:30:24] Interface: Sending action to engine (current state: 5)
-
-[2025-06-13 01:30:24] DEBUG: Received input_data at address 0x7ffeb5c07b90
-[2025-06-13 01:30:24] DEBUG: Raw bytes: 04 00 00 00
-[2025-06-13 01:30:24] DEBUG: Interpreted as int32_t: 4
-[2025-06-13 01:30:24] Processing CHOOSE_MOVE action: 4
-[2025-06-13 01:30:24] DEBUG: get_next_state_choose_move received value: 4
-[2025-06-13 01:30:24] State transition: 5 -> 14
-[2025-06-13 01:30:24] Interface: Action processed, new state: 14
-
-[2025-06-13 01:30:26] Interface: DEBUG: Received data=3, size=4
-
-[2025-06-13 01:30:26] Interface: Sending action to engine (current state: 14)
-
-[2025-06-13 01:30:26] Skill card ID 17 used from hand
-[2025-06-13 01:30:26] State transition: 14 -> 16
-[2025-06-13 01:30:26] Interface: Action processed, new state: 16
-
-[2025-06-13 01:30:28] Interface: DEBUG: Received data=2, size=4
-
-[2025-06-13 01:30:28] Interface: Sending action to engine (current state: 16)
-
-[2025-06-13 01:30:28] [RED_HOOD] Ballistic Jet: P0 → P1, Damage: 1, Knockback: 0
-[2025-06-13 01:30:28] Skill card ID 7 used from hand
-[2025-06-13 01:30:28] State transition: 16 -> 5
-[2025-06-13 01:30:28] Interface: Action processed, new state: 5
-
-[2025-06-13 01:30:55] Interface: DEBUG: Received data=6, size=4
-
-[2025-06-13 01:30:55] Interface: Sending action to engine (current state: 5)
-
-[2025-06-13 01:30:55] DEBUG: Received input_data at address 0x7ffeb5c07b90
-[2025-06-13 01:30:55] DEBUG: Raw bytes: 06 00 00 00
-[2025-06-13 01:30:55] DEBUG: Interpreted as int32_t: 6
-[2025-06-13 01:30:55] Processing CHOOSE_MOVE action: 6
-[2025-06-13 01:30:55] DEBUG: get_next_state_choose_move received value: 6
-[2025-06-13 01:30:55] State transition: 5 -> 6
-[2025-06-13 01:30:55] Interface: Action processed, new state: 6
-
-[2025-06-13 01:31:08] Interface: DEBUG: Received data=4, size=4
-
-[2025-06-13 01:31:08] Interface: Sending action to engine (current state: 6)
-
-[2025-06-13 01:31:08] Processing BUY_CARD_TYPE action: type 4
-[2025-06-13 01:31:08] Bought card ID 4 (input 4), added to graveyard
-[2025-06-13 01:31:08] State transition: 6 -> 5
-[2025-06-13 01:31:08] Interface: Action processed, new state: 5
-
-[2025-06-13 01:31:19] Interface: DEBUG: Received data=0, size=4
-
-[2025-06-13 01:31:19] Interface: Sending action to engine (current state: 5)
-
-[2025-06-13 01:31:19] DEBUG: Received input_data at address 0x7ffeb5c07b90
-[2025-06-13 01:31:19] DEBUG: Raw bytes: 00 00 00 00
-[2025-06-13 01:31:19] DEBUG: Interpreted as int32_t: 0
-[2025-06-13 01:31:19] Processing CHOOSE_MOVE action: 0
-[2025-06-13 01:31:19] DEBUG: get_next_state_choose_move received value: 0
-[2025-06-13 01:31:19] State transition: 5 -> 7
-[2025-06-13 01:31:19] Interface: Action processed, new state: 7
-
-[2025-06-13 01:31:30] Interface: DEBUG: Received data=0, size=4
-
-[2025-06-13 01:31:30] Interface: Sending action to engine (current state: 7)
-
-[2025-06-13 01:31:30] Canceling Focus action
-[2025-06-13 01:31:30] State transition: 7 -> 5
-[2025-06-13 01:31:30] Interface: Action processed, new state: 5
-
-[2025-06-13 01:31:32] Interface: DEBUG: Received data=10, size=4
-
-[2025-06-13 01:31:32] Interface: Sending action to engine (current state: 5)
-
-[2025-06-13 01:31:32] DEBUG: Received input_data at address 0x7ffeb5c07b90
-[2025-06-13 01:31:32] DEBUG: Raw bytes: 0a 00 00 00
-[2025-06-13 01:31:32] DEBUG: Interpreted as int32_t: 10
-[2025-06-13 01:31:32] Processing CHOOSE_MOVE action: 10
-[2025-06-13 01:31:32] DEBUG: get_next_state_choose_move received value: 10
-[2025-06-13 01:31:32] Processing end phase for player 0
-[2025-06-13 01:31:32] Energy[P0]: Turn ended - Energy reset from 3 to 0
-[2025-06-13 01:31:32] Turn changed to player 1
-[2025-06-13 01:31:32] Processing turn start for player 1
-[2025-06-13 01:31:32] Energy[P1]: Turn started - Amount: 0, Current: 0
-[2025-06-13 01:31:32] Processing cleanup phase for player 1
-[2025-06-13 01:31:32] Processing action phase for player 1
-[2025-06-13 01:31:32] State transition: 5 -> 5
-[2025-06-13 01:31:32] Interface: Action processed, new state: 5
-
-[2025-06-13 01:31:33] Interface: DEBUG: Received data=0, size=4
-
-[2025-06-13 01:31:33] Interface: Sending action to engine (current state: 5)
-
-[2025-06-13 01:31:33] DEBUG: Received input_data at address 0x7ffeb5c07d54
-[2025-06-13 01:31:33] DEBUG: Raw bytes: 00 00 00 00
-[2025-06-13 01:31:33] DEBUG: Interpreted as int32_t: 0
-[2025-06-13 01:31:33] Processing CHOOSE_MOVE action: 0
-[2025-06-13 01:31:33] DEBUG: get_next_state_choose_move received value: 0
-[2025-06-13 01:31:33] State transition: 5 -> 7
-[2025-06-13 01:31:33] Interface: Action processed, new state: 7
-
-[2025-06-13 01:31:33] Interface: DEBUG: Received data=1, size=4
-
-[2025-06-13 01:31:33] Interface: Sending action to engine (current state: 7)
-
-[2025-06-13 01:31:33] Processing REMOVE_HG (Focus) action: index 1
-[2025-06-13 01:31:33] Focused (removed) card ID 0 from hand
-[2025-06-13 01:31:33] State transition: 7 -> 5
-[2025-06-13 01:31:33] Interface: Action processed, new state: 5
-
-[2025-06-13 01:31:34] Interface: DEBUG: Received data=0, size=4
-
-[2025-06-13 01:31:34] Interface: Sending action to engine (current state: 5)
-
-[2025-06-13 01:31:34] DEBUG: Received input_data at address 0x7ffeb5c07d54
-[2025-06-13 01:31:34] DEBUG: Raw bytes: 00 00 00 00
-[2025-06-13 01:31:34] DEBUG: Interpreted as int32_t: 0
-[2025-06-13 01:31:34] Processing CHOOSE_MOVE action: 0
-[2025-06-13 01:31:34] DEBUG: get_next_state_choose_move received value: 0
-[2025-06-13 01:31:34] State transition: 5 -> 7
-[2025-06-13 01:31:34] Interface: Action processed, new state: 7
-
-[2025-06-13 01:31:34] Interface: DEBUG: Received data=1, size=4
-
-[2025-06-13 01:31:34] Interface: Sending action to engine (current state: 7)
-
-[2025-06-13 01:31:34] Processing REMOVE_HG (Focus) action: index 1
-[2025-06-13 01:31:34] Focused (removed) card ID 4 from hand
-[2025-06-13 01:31:34] State transition: 7 -> 5
-[2025-06-13 01:31:34] Interface: Action processed, new state: 5
-
-[2025-06-13 01:31:35] Interface: DEBUG: Received data=0, size=4
-
-[2025-06-13 01:31:35] Interface: Sending action to engine (current state: 5)
-
-[2025-06-13 01:31:35] DEBUG: Received input_data at address 0x7ffeb5c07d54
-[2025-06-13 01:31:35] DEBUG: Raw bytes: 00 00 00 00
-[2025-06-13 01:31:35] DEBUG: Interpreted as int32_t: 0
-[2025-06-13 01:31:35] Processing CHOOSE_MOVE action: 0
-[2025-06-13 01:31:35] DEBUG: get_next_state_choose_move received value: 0
-[2025-06-13 01:31:35] State transition: 5 -> 7
-[2025-06-13 01:31:35] Interface: Action processed, new state: 7
-
+[2025-06-13 02:02:13] DEBUG: Found 1 LV1 attack cards
+[2025-06-13 02:02:13] DEBUG: Adding LV1 attack card ID 1
+[2025-06-13 02:02:13] DEBUG: Found 1 LV1 defense cards
+[2025-06-13 02:02:13] DEBUG: Adding LV1 defense card ID 4
+[2025-06-13 02:02:13] Basic buy deck initialized:
+[2025-06-13 02:02:13]   Attack: LV1=18, LV2=18, LV3=18
+[2025-06-13 02:02:13]   Defense: LV1=18, LV2=18, LV3=18
+[2025-06-13 02:02:13]   Move: LV1=18, LV2=18, LV3=18
+[2025-06-13 02:02:13]   General: LV1=18, LV2=0, LV3=0
+[2025-06-13 02:02:13] DEBUG: Adding LV1 skill cards for character 0, base_skill_id=11
+[2025-06-13 02:02:13] DEBUG: Adding attack LV1 card ID 11
+[2025-06-13 02:02:13] DEBUG: Adding defense LV1 card ID 14
+[2025-06-13 02:02:13] DEBUG: Adding move LV1 card ID 17
+[2025-06-13 02:02:13] DEBUG: Starting to draw basic cards from buy deck
+[2025-06-13 02:02:13] DEBUG: Draw iteration 1
+[2025-06-13 02:02:13] DEBUG: Attack deck size before draw: 18
+[2025-06-13 02:02:13] DEBUG: Retrieved attack card ID 1
+[2025-06-13 02:02:13] DEBUG: Added attack card ID 1 to deck, deck size now 4
+[2025-06-13 02:02:13] DEBUG: Defense deck size before draw: 18
+[2025-06-13 02:02:13] DEBUG: Retrieved defense card ID 4
+[2025-06-13 02:02:13] DEBUG: Added defense card ID 4 to deck, deck size now 5
+[2025-06-13 02:02:13] DEBUG: Move deck size before draw: 18
+[2025-06-13 02:02:13] DEBUG: Retrieved move card ID 7
+[2025-06-13 02:02:13] DEBUG: Added move card ID 7 to deck, deck size now 6
+[2025-06-13 02:02:13] DEBUG: Draw iteration 2
+[2025-06-13 02:02:13] DEBUG: Attack deck size before draw: 17
+[2025-06-13 02:02:13] DEBUG: Retrieved attack card ID 1
+[2025-06-13 02:02:13] DEBUG: Added attack card ID 1 to deck, deck size now 7
+[2025-06-13 02:02:13] DEBUG: Defense deck size before draw: 17
+[2025-06-13 02:02:13] DEBUG: Retrieved defense card ID 4
+[2025-06-13 02:02:13] DEBUG: Added defense card ID 4 to deck, deck size now 8
+[2025-06-13 02:02:13] DEBUG: Move deck size before draw: 17
+[2025-06-13 02:02:13] DEBUG: Retrieved move card ID 7
+[2025-06-13 02:02:13] DEBUG: Added move card ID 7 to deck, deck size now 9
+[2025-06-13 02:02:13] DEBUG: Draw iteration 3
+[2025-06-13 02:02:13] DEBUG: Attack deck size before draw: 16
+[2025-06-13 02:02:13] DEBUG: Retrieved attack card ID 1
+[2025-06-13 02:02:13] DEBUG: Added attack card ID 1 to deck, deck size now 10
+[2025-06-13 02:02:13] DEBUG: Defense deck size before draw: 16
+[2025-06-13 02:02:13] DEBUG: Retrieved defense card ID 4
+[2025-06-13 02:02:13] DEBUG: Added defense card ID 4 to deck, deck size now 11
+[2025-06-13 02:02:13] DEBUG: Move deck size before draw: 16
+[2025-06-13 02:02:13] DEBUG: Retrieved move card ID 7
+[2025-06-13 02:02:13] DEBUG: Added move card ID 7 to deck, deck size now 12
+[2025-06-13 02:02:13] DEBUG: Player deck size before shuffle: 12
+[2025-06-13 02:02:13] DEBUG: Complete deck contents before shuffle:
+[2025-06-13 02:02:13] DEBUG: Deck[1] = ID 11
+[2025-06-13 02:02:13] DEBUG: Deck[2] = ID 14
+[2025-06-13 02:02:13] DEBUG: Deck[3] = ID 17
+[2025-06-13 02:02:13] DEBUG: Deck[4] = ID 1
+[2025-06-13 02:02:13] DEBUG: Deck[5] = ID 4
+[2025-06-13 02:02:13] DEBUG: Deck[6] = ID 7
+[2025-06-13 02:02:13] DEBUG: Deck[7] = ID 1
+[2025-06-13 02:02:13] DEBUG: Deck[8] = ID 4
+[2025-06-13 02:02:13] DEBUG: Deck[9] = ID 7
+[2025-06-13 02:02:13] DEBUG: Deck[10] = ID 1
+[2025-06-13 02:02:13] DEBUG: Deck[11] = ID 4
+[2025-06-13 02:02:13] DEBUG: Deck[12] = ID 7
+[2025-06-13 02:02:13] DEBUG: Complete deck contents after shuffle:
+[2025-06-13 02:02:13] DEBUG: Deck[1] = ID 1
+[2025-06-13 02:02:13] DEBUG: Deck[2] = ID 17
+[2025-06-13 02:02:13] DEBUG: Deck[3] = ID 11
+[2025-06-13 02:02:13] DEBUG: Deck[4] = ID 7
+[2025-06-13 02:02:13] DEBUG: Deck[5] = ID 4
+[2025-06-13 02:02:13] DEBUG: Deck[6] = ID 4
+[2025-06-13 02:02:13] DEBUG: Deck[7] = ID 7
+[2025-06-13 02:02:13] DEBUG: Deck[8] = ID 1
+[2025-06-13 02:02:13] DEBUG: Deck[9] = ID 4
+[2025-06-13 02:02:13] DEBUG: Deck[10] = ID 14
+[2025-06-13 02:02:13] DEBUG: Deck[11] = ID 7
+[2025-06-13 02:02:13] DEBUG: Deck[12] = ID 1
+[2025-06-13 02:02:13] DEBUG: Starting to draw initial hand of 6 cards
+[2025-06-13 02:02:13] DEBUG: draw_cards called - attempting to draw 6 cards
+[2025-06-13 02:02:13] DEBUG: Initial deck size: 12, hand size: 0
+[2025-06-13 02:02:13] DEBUG: Drawing card 1 of 6
+[2025-06-13 02:02:13] DEBUG: Drawing card from deck[12]: ID 1
+[2025-06-13 02:02:13] DEBUG: Card added to hand, new hand size: 1, new deck size: 11
+[2025-06-13 02:02:13] DEBUG: Drawing card 2 of 6
+[2025-06-13 02:02:13] DEBUG: Drawing card from deck[11]: ID 7
+[2025-06-13 02:02:13] DEBUG: Card added to hand, new hand size: 2, new deck size: 10
+[2025-06-13 02:02:13] DEBUG: Drawing card 3 of 6
+[2025-06-13 02:02:13] DEBUG: Drawing card from deck[10]: ID 14
+[2025-06-13 02:02:13] DEBUG: Card added to hand, new hand size: 3, new deck size: 9
+[2025-06-13 02:02:13] DEBUG: Drawing card 4 of 6
+[2025-06-13 02:02:13] DEBUG: Drawing card from deck[9]: ID 4
+[2025-06-13 02:02:13] DEBUG: Card added to hand, new hand size: 4, new deck size: 8
+[2025-06-13 02:02:13] DEBUG: Drawing card 5 of 6
+[2025-06-13 02:02:13] DEBUG: Drawing card from deck[8]: ID 1
+[2025-06-13 02:02:13] DEBUG: Card added to hand, new hand size: 5, new deck size: 7
+[2025-06-13 02:02:13] DEBUG: Drawing card 6 of 6
+[2025-06-13 02:02:13] DEBUG: Drawing card from deck[7]: ID 7
+[2025-06-13 02:02:13] DEBUG: Card added to hand, new hand size: 6, new deck size: 6
+[2025-06-13 02:02:13] DEBUG: draw_cards completed - final hand size: 6, final deck size: 6
+[2025-06-13 02:02:13] DEBUG: Adding LV1 skill cards for character 1, base_skill_id=23
+[2025-06-13 02:02:13] DEBUG: Adding attack LV1 card ID 23
+[2025-06-13 02:02:13] DEBUG: Adding defense LV1 card ID 26
+[2025-06-13 02:02:13] DEBUG: Adding move LV1 card ID 29
+[2025-06-13 02:02:13] DEBUG: Starting to draw basic cards from buy deck
+[2025-06-13 02:02:13] DEBUG: Draw iteration 1
+[2025-06-13 02:02:13] DEBUG: Attack deck size before draw: 15
+[2025-06-13 02:02:13] DEBUG: Retrieved attack card ID 1
+[2025-06-13 02:02:13] DEBUG: Added attack card ID 1 to deck, deck size now 4
+[2025-06-13 02:02:13] DEBUG: Defense deck size before draw: 15
+[2025-06-13 02:02:13] DEBUG: Retrieved defense card ID 4
+[2025-06-13 02:02:13] DEBUG: Added defense card ID 4 to deck, deck size now 5
+[2025-06-13 02:02:13] DEBUG: Move deck size before draw: 15
+[2025-06-13 02:02:13] DEBUG: Retrieved move card ID 7
+[2025-06-13 02:02:13] DEBUG: Added move card ID 7 to deck, deck size now 6
+[2025-06-13 02:02:13] DEBUG: Draw iteration 2
+[2025-06-13 02:02:13] DEBUG: Attack deck size before draw: 14
+[2025-06-13 02:02:13] DEBUG: Retrieved attack card ID 1
+[2025-06-13 02:02:13] DEBUG: Added attack card ID 1 to deck, deck size now 7
+[2025-06-13 02:02:13] DEBUG: Defense deck size before draw: 14
+[2025-06-13 02:02:13] DEBUG: Retrieved defense card ID 4
+[2025-06-13 02:02:13] DEBUG: Added defense card ID 4 to deck, deck size now 8
+[2025-06-13 02:02:13] DEBUG: Move deck size before draw: 14
+[2025-06-13 02:02:13] DEBUG: Retrieved move card ID 7
+[2025-06-13 02:02:13] DEBUG: Added move card ID 7 to deck, deck size now 9
+[2025-06-13 02:02:13] DEBUG: Draw iteration 3
+[2025-06-13 02:02:13] DEBUG: Attack deck size before draw: 13
+[2025-06-13 02:02:13] DEBUG: Retrieved attack card ID 1
+[2025-06-13 02:02:13] DEBUG: Added attack card ID 1 to deck, deck size now 10
+[2025-06-13 02:02:13] DEBUG: Defense deck size before draw: 13
+[2025-06-13 02:02:13] DEBUG: Retrieved defense card ID 4
+[2025-06-13 02:02:13] DEBUG: Added defense card ID 4 to deck, deck size now 11
+[2025-06-13 02:02:13] DEBUG: Move deck size before draw: 13
+[2025-06-13 02:02:13] DEBUG: Retrieved move card ID 7
+[2025-06-13 02:02:13] DEBUG: Added move card ID 7 to deck, deck size now 12
+[2025-06-13 02:02:13] DEBUG: Player deck size before shuffle: 12
+[2025-06-13 02:02:13] DEBUG: Complete deck contents before shuffle:
+[2025-06-13 02:02:13] DEBUG: Deck[1] = ID 23
+[2025-06-13 02:02:13] DEBUG: Deck[2] = ID 26
+[2025-06-13 02:02:13] DEBUG: Deck[3] = ID 29
+[2025-06-13 02:02:13] DEBUG: Deck[4] = ID 1
+[2025-06-13 02:02:13] DEBUG: Deck[5] = ID 4
+[2025-06-13 02:02:13] DEBUG: Deck[6] = ID 7
+[2025-06-13 02:02:13] DEBUG: Deck[7] = ID 1
+[2025-06-13 02:02:13] DEBUG: Deck[8] = ID 4
+[2025-06-13 02:02:13] DEBUG: Deck[9] = ID 7
+[2025-06-13 02:02:13] DEBUG: Deck[10] = ID 1
+[2025-06-13 02:02:13] DEBUG: Deck[11] = ID 4
+[2025-06-13 02:02:13] DEBUG: Deck[12] = ID 7
+[2025-06-13 02:02:13] DEBUG: Complete deck contents after shuffle:
+[2025-06-13 02:02:13] DEBUG: Deck[1] = ID 4
+[2025-06-13 02:02:13] DEBUG: Deck[2] = ID 4
+[2025-06-13 02:02:13] DEBUG: Deck[3] = ID 29
+[2025-06-13 02:02:13] DEBUG: Deck[4] = ID 23
+[2025-06-13 02:02:13] DEBUG: Deck[5] = ID 26
+[2025-06-13 02:02:13] DEBUG: Deck[6] = ID 4
+[2025-06-13 02:02:13] DEBUG: Deck[7] = ID 7
+[2025-06-13 02:02:13] DEBUG: Deck[8] = ID 7
+[2025-06-13 02:02:13] DEBUG: Deck[9] = ID 1
+[2025-06-13 02:02:13] DEBUG: Deck[10] = ID 7
+[2025-06-13 02:02:13] DEBUG: Deck[11] = ID 1
+[2025-06-13 02:02:13] DEBUG: Deck[12] = ID 1
+[2025-06-13 02:02:13] DEBUG: Starting to draw initial hand of 6 cards
+[2025-06-13 02:02:13] DEBUG: draw_cards called - attempting to draw 6 cards
+[2025-06-13 02:02:13] DEBUG: Initial deck size: 12, hand size: 0
+[2025-06-13 02:02:13] DEBUG: Drawing card 1 of 6
+[2025-06-13 02:02:13] DEBUG: Drawing card from deck[12]: ID 1
+[2025-06-13 02:02:13] DEBUG: Card added to hand, new hand size: 1, new deck size: 11
+[2025-06-13 02:02:13] DEBUG: Drawing card 2 of 6
+[2025-06-13 02:02:13] DEBUG: Drawing card from deck[11]: ID 1
+[2025-06-13 02:02:13] DEBUG: Card added to hand, new hand size: 2, new deck size: 10
+[2025-06-13 02:02:13] DEBUG: Drawing card 3 of 6
+[2025-06-13 02:02:13] DEBUG: Drawing card from deck[10]: ID 7
+[2025-06-13 02:02:13] DEBUG: Card added to hand, new hand size: 3, new deck size: 9
+[2025-06-13 02:02:13] DEBUG: Drawing card 4 of 6
+[2025-06-13 02:02:13] DEBUG: Drawing card from deck[9]: ID 1
+[2025-06-13 02:02:13] DEBUG: Card added to hand, new hand size: 4, new deck size: 8
+[2025-06-13 02:02:13] DEBUG: Drawing card 5 of 6
+[2025-06-13 02:02:13] DEBUG: Drawing card from deck[8]: ID 7
+[2025-06-13 02:02:13] DEBUG: Card added to hand, new hand size: 5, new deck size: 7
+[2025-06-13 02:02:13] DEBUG: Drawing card 6 of 6
+[2025-06-13 02:02:13] DEBUG: Drawing card from deck[7]: ID 7
+[2025-06-13 02:02:13] DEBUG: Card added to hand, new hand size: 6, new deck size: 6
+[2025-06-13 02:02:13] DEBUG: draw_cards completed - final hand size: 6, final deck size: 6
+[2025-06-13 02:02:13] After character deck setup:
+[2025-06-13 02:02:13]   Attack: LV1=12, LV2=18, LV3=18
+[2025-06-13 02:02:13]   Defense: LV1=12, LV2=18, LV3=18
+[2025-06-13 02:02:13]   Move: LV1=12, LV2=18, LV3=18
+[2025-06-13 02:02:13]   General: LV1=18
+[2025-06-13 02:02:13] Initial positions: Player 0 at (3,0) position 4, Player 1 at (5,0) position 6
+[2025-06-13 02:02:13] Energy system initialized
+[2025-06-13 02:02:13] Energy[P0]: Player reset - Amount: 0, Current: 0
+[2025-06-13 02:02:13] Energy[P1]: Player reset - Amount: 0, Current: 0
+[2025-06-13 02:02:13] State machine initialized
+[2025-06-13 02:02:13] Game initialized: Player 0 (0) vs Player 1 (1)
+[2025-06-13 02:02:13] Processing action phase for player 0
+[2025-06-13 02:02:13] Game setup complete. Players ready to start.
+[2025-06-13 02:02:13] Player 0 Hand Card 1: ID 1
+[2025-06-13 02:02:13] Player 0 Hand Card 2: ID 7
+[2025-06-13 02:02:13] Player 0 Hand Card 3: ID 14
+[2025-06-13 02:02:13] Player 0 Hand Card 4: ID 4
+[2025-06-13 02:02:13] Player 0 Hand Card 5: ID 1
+[2025-06-13 02:02:13] Player 0 Hand Card 6: ID 7
+[2025-06-13 02:02:13] Player 1 Hand Card 1: ID 1
+[2025-06-13 02:02:13] Player 1 Hand Card 2: ID 1
+[2025-06-13 02:02:13] Player 1 Hand Card 3: ID 7
+[2025-06-13 02:02:13] Player 1 Hand Card 4: ID 1
+[2025-06-13 02:02:13] Player 1 Hand Card 5: ID 7
+[2025-06-13 02:02:13] Player 1 Hand Card 6: ID 7
