@@ -14,6 +14,8 @@ void init_tui() {
     noecho();             // Don't echo() while we do getch
     keypad(stdscr, TRUE); // Enable function keys (F1, F2, arrow keys, etc.)
     curs_set(0);          // Hide the cursor
+    init_engine_logging();
+    init_tui_logging();   // Initialize TUI logging system
 
     if (!has_colors()) {
         endwin();
@@ -38,6 +40,7 @@ void init_tui() {
 
 // Cleanup and close TUI
 void close_tui() {
+    close_tui_logging();
     endwin(); // End curses mode
 }
 

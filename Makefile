@@ -16,6 +16,7 @@ TUI_SRCS = src/tui/tui_main.c \
 
 CORE_SRCS = src/core/game_engine.c \
             src/core/card_effects.c \
+            src/core/energy_system.c \
             src/core/validation.c
 
 UTIL_SRCS = src/util/card.c \
@@ -36,12 +37,14 @@ OBJDIR = obj
 OBJS = $(OBJDIR)/tui_main.o \
        $(OBJDIR)/tui_display.o \
        $(OBJDIR)/tui_input.o \
+       $(OBJDIR)/tui_log.o \
        $(OBJDIR)/tui_validation.o \
        $(OBJDIR)/tui_character.o \
        $(OBJDIR)/tui_gamemode.o \
        $(OBJDIR)/tui_game_loop.o \
        $(OBJDIR)/game_engine.o \
        $(OBJDIR)/card_effects.o \
+       $(OBJDIR)/energy_system.o \
        $(OBJDIR)/validation.o \
        $(OBJDIR)/card.o \
        $(OBJDIR)/card_data.o \

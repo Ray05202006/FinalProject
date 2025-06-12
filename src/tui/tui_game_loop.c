@@ -10,16 +10,15 @@
 void run_tui() {
     game game_state;
     selection_state_t selection;
-    card_selection_state_t card_selection;
     int ch;
     bool game_running = true;
     enum state previous_state = CHOOSE_MOVE; // Track previous state for auto-exit navigation
+    selection.current_mode = 0;
     
     // Initialize selection state
     init_selection_state(&selection);
-    init_card_selection_state(&card_selection);
     
-    printf("Starting TUI main loop...\n");
+    log_tui("Starting TUI main loop");
     
     while (game_running) {
         // Receive current game state
@@ -27,16 +26,26 @@ void run_tui() {
         
         // Auto-enter navigation mode for card selection states
         if (game_state.status == USE_ATK || game_state.status == USE_DEF || game_state.status == USE_MOV) {
-            if (selection.current_mode == NAVIGATION_MODE) {
+            if (selection.current_mode == NAVIGATION_MODE && !selection.just_sent_stop_action) {
                 selection.current_mode = SELECT_CARD_MODE;
                 selection.selected_box = BOX_PLAYER_HAND;
-                selection.selected_card_index = 0;
+                selection.highlighted_box = BOX_PLAYER_HAND;
+                selection.selected_card_index = 1;  // 1-based
+                log_tui("Auto-entered SELECT_CARD_MODE for %s", 
+                       game_state.status == USE_ATK ? "USE_ATK" :
+                       game_state.status == USE_DEF ? "USE_DEF" : "USE_MOV");
+            } else if (selection.just_sent_stop_action) {
+                log_tui("Skipped auto-enter due to just_sent_stop_action flag");
             }
         }
         // Auto-exit navigation mode when leaving card selection states
         else if ((previous_state == USE_ATK || previous_state == USE_DEF || previous_state == USE_MOV) && 
                  game_state.status != USE_ATK && game_state.status != USE_DEF && game_state.status != USE_MOV) {
-            selection.current_mode = NAVIGATION_MODE;
+            selection.current_mode = 0;
+            selection.just_sent_stop_action = false;  // Reset flag when state changes
+            log_tui("Game state changed from %s, reset just_sent_stop_action flag", 
+                   previous_state == USE_ATK ? "USE_ATK" :
+                   previous_state == USE_DEF ? "USE_DEF" : "USE_MOV");
         }
         
         // Display the current game state with selection
@@ -86,20 +95,18 @@ void run_tui() {
                 } else if (ch == 'n' || ch == 'N') {
                     // Toggle navigation mode (only when not in card selection states)
                     if (game_state.status != USE_ATK && game_state.status != USE_DEF && game_state.status != USE_MOV) {
-                        if (selection.current_mode == NAVIGATION_MODE) {
-                            selection.current_mode = SELECT_CARD_MODE;
-                        } else {
+                        if (selection.current_mode == 0) {
                             selection.current_mode = NAVIGATION_MODE;
                         }
                         if (selection.current_mode == NAVIGATION_MODE) {
                             // Reset details confirmation when entering navigation mode
                             selection.details_confirmed = false;
-                            mvprintw(LINES - 3, 0, "DEBUG: Entered navigation mode, highlighting %s",
+                            log_tui("Entered navigation mode, highlighting %s",
                                     selection.highlighted_box == BOX_PLAYER_HAND ? "PLAYER_HAND" :
                                     selection.highlighted_box == BOX_PLAYER_METAMORPHOSIS ? "PLAYER_METAMORPHOSIS" :
                                     selection.highlighted_box == BOX_BASIC_DECK ? "BASIC_DECK" : "OTHER");
                         } else {
-                            mvprintw(LINES - 3, 0, "DEBUG: Exited navigation mode");
+                            log_tui("Exited navigation mode");
                         }
                         refresh();
                     }
@@ -119,8 +126,8 @@ void run_tui() {
                     // Handle ESC key for all navigation modes
                     process_navigation_input(ch, &selection, &game_state);
                 } else {
-                    // Process the input
-                    process_player_input(ch, &game_state);
+                    // Process game state specific input and player input
+                    process_game_state_input(ch, &game_state);
                 }
             }
         } else { // AI player's turn
@@ -142,7 +149,13 @@ void run_tui() {
         usleep(50000); // 50ms delay
     }
     
-    printf("TUI main loop ended.\n");
+    log_tui("TUI main loop ended");
+}
+
+// Process player input based on current game state
+void process_player_input(int ch, game *current_game_state) {
+    // For backward compatibility - delegate to game state input
+    process_game_state_input(ch, current_game_state);
 }
 
 // Simple AI simulation function

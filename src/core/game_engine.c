@@ -1,4 +1,5 @@
 #include "game_engine.h"
+#include "energy_system.h"
 #include "../util/card.h"
 #include "../util/card_data.h"
 #include "../character/character_manager.h"
@@ -145,6 +146,13 @@ void setup_game(uint8_t player0_character, uint8_t player1_character) {
                coordinates_to_position(current_game_state.players[0].locate[0], current_game_state.players[0].locate[1]),
                current_game_state.players[1].locate[0], current_game_state.players[1].locate[1],
                coordinates_to_position(current_game_state.players[1].locate[0], current_game_state.players[1].locate[1]));
+    
+    // Initialize energy system
+    energy_system_init();
+    
+    // Initialize energy for both players
+    energy_reset_player(&current_game_state, 0);
+    energy_reset_player(&current_game_state, 1);
     
     // Initialize state machine
     init_state_machine();
@@ -498,6 +506,9 @@ void process_turn_start_phase(game* g) {
     player* current_player = &g->players[g->now_turn_player_id];
     log_engine("Processing turn start for player %d", g->now_turn_player_id);
     
+    // Initialize energy system for this turn
+    energy_turn_start(g, g->now_turn_player_id);
+    
     // Reset turn variables
     g->nowATK = 0;
     g->nowDEF = 0;
@@ -550,8 +561,8 @@ void process_end_phase(game* g) {
     player* current_player = &g->players[g->now_turn_player_id];
     log_engine("Processing end phase for player %d", g->now_turn_player_id);
     
-    // Reset energy to 0
-    current_player->energy = 0;
+    // Process energy system turn end (resets energy to 0)
+    energy_turn_end(g, g->now_turn_player_id);
     
     // Discard all hand cards
     for (int i = 0; i < current_player->hand.SIZE; i++) {
@@ -771,7 +782,7 @@ void process_use_def_action(game* g, void* input_data) {
     }
     current_player->hand.SIZE--;
     
-    log_engine("Used defense card %d, total DEF: %d", card_id, g->nowDEF);
+    log_engine("Used defense card %d, total DEF: %d, total energe: %d", card_id, g->nowDEF, current_player->energy);
 }
 
 enum state get_next_state_use_def(game* g, void* input_data) {

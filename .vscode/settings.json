@@ -4,6 +4,7 @@
         "type_traits": "c",
         "stddef.h": "c",
         "interface.h": "c",
-        "game_engine.h": "c"
+        "game_engine.h": "c",
+        "card_data.h": "c"
     }
 }
