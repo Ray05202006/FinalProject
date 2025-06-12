@@ -1,6 +1,7 @@
 #include "kaguya_functions.h"
 #include "../../API/architecture.h"
 #include "../util/card.h"
+#include "../util/card_data.h"
 
 // 輝夜姬專屬函數實作
 // 輝夜姬有防禦轉攻擊和專屬移動能力
@@ -47,7 +48,8 @@ int kaguya_enlightened_light(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害1+O
-    int damage = 1 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 1 + o_value;
     
     // 當前擁有3點防禦即獲得傷害+1
     if (attacker->defense >= 3) {
@@ -73,7 +75,8 @@ int kaguya_enlightened_glory(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害2+O
-    int damage = 2 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 2 + o_value;
     
     // 當前擁有3點防禦即獲得傷害+1
     if (attacker->defense >= 3) {
@@ -99,7 +102,8 @@ int kaguya_enlightened_avatar(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害3+O
-    int damage = 3 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 3 + o_value;
     
     // 當前擁有3點防禦即獲得傷害+1
     if (attacker->defense >= 3) {
@@ -123,7 +127,8 @@ int kaguya_confused_echo(game* g, int player_id) {
     player* p = &g->players[player_id];
     
     // 防禦1+O
-    int defense = 1 + g->nowDEF;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int defense = 1 + o_value;
     
     // 獲得防禦值
     p->defense += defense;
@@ -148,7 +153,8 @@ int kaguya_ancient_echo(game* g, int player_id) {
     player* p = &g->players[player_id];
     
     // 防禦2+O
-    int defense = 2 + g->nowDEF;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int defense = 2 + o_value;
     
     // 獲得防禦值
     p->defense += defense;
@@ -173,7 +179,8 @@ int kaguya_divine_summon(game* g, int player_id) {
     player* p = &g->players[player_id];
     
     // 防禦3+O
-    int defense = 3 + g->nowDEF;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int defense = 3 + o_value;
     
     // 獲得防禦值
     p->defense += defense;

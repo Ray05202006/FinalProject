@@ -183,3 +183,25 @@ void get_basic_cards_by_type_level(card_type type, int level, int32_t* result, i
         fclose(debug_file);
     }
 }
+
+// Calculate the O value for card effects
+int calculate_o_value(int32_t card_id) {
+    // O represents the level of the basic card being used
+    // For basic cards (attack, defense, move), return the card's level
+    // For skill cards and other cards, we need to determine the context
+    
+    if (card_id == 0) {
+        // No card is being used
+        return 0;
+    }
+    
+    card_data* card = get_card_data(card_id);
+    if (!card) {
+        // Invalid card ID
+        return 0;
+    }
+    
+    // Return the card's level directly
+    // This represents the O value in card effect descriptions
+    return card->level;
+}

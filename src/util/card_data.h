@@ -53,6 +53,15 @@ int get_card_energy_cost(int32_t card_id);
 // ========== Utility Functions ==========
 void get_basic_cards_by_type_level(card_type type, int level, int32_t* result, int* count);
 
+// ========== O Value Calculation ==========
+/**
+ * Calculate the O value for card effects
+ * O represents the level of the basic card being used (1, 2, or 3)
+ * @param card_id The ID of the card currently being used
+ * @return The level of the card (1-3), or 0 if invalid
+ */
+int calculate_o_value(int32_t card_id);
+
 // ========== Card Arrays (External Declaration) ==========
 extern card_data basic_cards[];
 extern card_data skill_cards[];

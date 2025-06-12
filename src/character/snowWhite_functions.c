@@ -116,7 +116,7 @@ int snowWhite_crystal_fragment(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害1+O
-    int damage = 1 + g->nowATK;
+    int damage = 1 + calculate_o_value(g->nowUsingCardID);
     
     // 將對手牌庫頂1張牌棄入棄牌堆
     if (target->deck.SIZE > 0) {
@@ -142,7 +142,7 @@ int snowWhite_crystal_vortex(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害2+O
-    int damage = 2 + g->nowATK;
+    int damage = 2 + calculate_o_value(g->nowUsingCardID);
     
     // 將對手牌庫頂2張牌棄入棄牌堆
     for (int i = 0; i < 2 && target->deck.SIZE > 0; i++) {
@@ -168,7 +168,7 @@ int snowWhite_crystal_storm(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害3+O
-    int damage = 3 + g->nowATK;
+    int damage = 3 + calculate_o_value(g->nowUsingCardID);
     
     // 將對手牌庫頂3張牌棄入棄牌堆
     for (int i = 0; i < 3 && target->deck.SIZE > 0; i++) {
@@ -199,7 +199,8 @@ int snowWhite_tainted_grace(game* g, int player_id, int target_id, int poison_co
     int damage = 1;
     
     // 限制至多O張中毒牌
-    if (poison_count > g->nowDEF) poison_count = g->nowDEF;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    if (poison_count > o_value) poison_count = o_value;
     
     // 將中毒牌放入對手棄牌堆
     snowWhite_place_poison_to_graveyard(p, target, poison_count);
@@ -227,7 +228,8 @@ int snowWhite_tainted_feast(game* g, int player_id, int target_id, int poison_co
     int damage = 2;
     
     // 限制至多O張中毒牌
-    if (poison_count > g->nowDEF) poison_count = g->nowDEF;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    if (poison_count > o_value) poison_count = o_value;
     
     // 將中毒牌放入對手棄牌堆
     snowWhite_place_poison_to_graveyard(p, target, poison_count);
@@ -255,7 +257,8 @@ int snowWhite_tainted_carnival(game* g, int player_id, int target_id, int poison
     int damage = 3;
     
     // 限制至多O張中毒牌
-    if (poison_count > g->nowDEF) poison_count = g->nowDEF;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    if (poison_count > o_value) poison_count = o_value;
     
     // 將中毒牌放入對手棄牌堆
     snowWhite_place_poison_to_graveyard(p, target, poison_count);
@@ -1067,12 +1070,11 @@ bool snowWhite_validate_target_in_range(game* g, uint8_t player_id, uint8_t targ
 }
 
 int snowWhite_calculate_o_value(game* g, uint8_t player_id) {
-    // The O value calculation depends on game context
-    // For defense skills, use current defense value; for others, use attack
+    // The O value represents the level of the basic card being used
     if (!g || player_id >= 4) return 0;
     
-    // This could be context-dependent based on the skill type
-    return g->nowDEF > 0 ? g->nowDEF : g->nowATK;
+    // Use the unified O value calculation function
+    return calculate_o_value(g->nowUsingCardID);
 }
 
 void snowWhite_place_adjacent_to_target(game* g, uint8_t player_id, uint8_t target_id) {

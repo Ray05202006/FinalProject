@@ -1,6 +1,7 @@
 #include "matchGirl_functions.h"
 #include "../../API/architecture.h"
 #include "../util/card.h"
+#include "../util/card_data.h"
 
 // 火柴女孩專屬函數實作
 // 使用 API/architecture.h 中定義的 matchGirl.remindMatch 和 pushedMatch
@@ -88,7 +89,8 @@ int matchGirl_illusory_wish(game* g, int player_id, int target_id, int energy_sp
     player* target = &g->players[target_id];
     
     // 基礎傷害1+O
-    int damage = 1 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 1 + o_value;
     
     // 能量強化：每花費三點能量傷害+1
     int energy_bonus = energy_spent / 3;
@@ -118,7 +120,8 @@ int matchGirl_secret_expectation(game* g, int player_id, int target_id, int ener
     player* target = &g->players[target_id];
     
     // 基礎傷害2+O
-    int damage = 2 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 2 + o_value;
     
     // 能量強化：每花費三點能量傷害+1
     int energy_bonus = energy_spent / 3;
@@ -148,7 +151,8 @@ int matchGirl_endless_desire(game* g, int player_id, int target_id, int energy_s
     player* target = &g->players[target_id];
     
     // 基礎傷害3+O
-    int damage = 3 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 3 + o_value;
     
     // 能量強化：每花費三點能量傷害+1
     int energy_bonus = energy_spent / 3;

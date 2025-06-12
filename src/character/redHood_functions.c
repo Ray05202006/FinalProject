@@ -675,12 +675,11 @@ bool redHood_validate_target_in_range(game* g, uint8_t player_id, uint8_t target
 }
 
 int redHood_calculate_o_value(game* g, uint8_t player_id) {
-    // The O value calculation depends on game context
-    // For now, use a simple calculation based on current attack value
+    // The O value represents the level of the basic card being used
     if (!g || player_id >= 4) return 0;
-    int value = get_card_level(g->nowUsingCardID);
-    // This could be based on various factors like equipped cards, buffs, etc.
-    return g->nowATK; // Use current attack context
+    
+    // Use the unified O value calculation function
+    return calculate_o_value(g->nowUsingCardID);
 }
 
 void redHood_apply_knockback(game* g, uint8_t attacker_id, uint8_t target_id, int distance) {

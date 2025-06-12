@@ -1,6 +1,7 @@
 #include "dorothy_functions.h"
 #include "../../API/architecture.h"
 #include "../util/card.h"
+#include "../util/card_data.h"
 
 // 桃樂絲專屬函數實作
 // 使用 API/architecture.h 中定義的 dorothy.COMBO_TOKEN 和 canCombo
@@ -87,10 +88,11 @@ int dorothy_target_confirm(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害1+O
-    int damage = 1 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 1 + o_value;
     
     // 擊退O格
-    int knockback_distance = g->nowATK;
+    int knockback_distance = o_value;
     int blocked_distance = dorothy_calculate_blocked_knockback(g, target_id, knockback_distance);
     
     // 額外傷害等於無法後退的格子數
@@ -117,10 +119,11 @@ int dorothy_target_lock(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害2+O
-    int damage = 2 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 2 + o_value;
     
     // 擊退O格
-    int knockback_distance = g->nowATK;
+    int knockback_distance = o_value;
     int blocked_distance = dorothy_calculate_blocked_knockback(g, target_id, knockback_distance);
     
     // 額外傷害等於無法後退的格子數
@@ -147,10 +150,11 @@ int dorothy_target_eliminate(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害3+O
-    int damage = 3 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 3 + o_value;
     
     // 擊退O格
-    int knockback_distance = g->nowATK;
+    int knockback_distance = o_value;
     int blocked_distance = dorothy_calculate_blocked_knockback(g, target_id, knockback_distance);
     
     // 額外傷害等於無法後退的格子數

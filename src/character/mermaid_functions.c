@@ -1,6 +1,7 @@
 #include "mermaid_functions.h"
 #include "../../API/architecture.h"
 #include "../util/card.h"
+#include "../util/card_data.h"
 
 // 美人魚專屬函數實作
 // 美人魚有觸手系統和特殊的位置機制
@@ -139,7 +140,8 @@ int mermaid_siren_call(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害1+O
-    int damage = 1 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 1 + o_value;
     
     // 如果對手位於觸手格子，傷害+1
     if (mermaid_is_target_on_tentacle(g, player_id, target_id)) {
@@ -171,7 +173,8 @@ int mermaid_siren_song(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害2+O
-    int damage = 2 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 2 + o_value;
     
     // 如果對手位於觸手格子，傷害+2
     if (mermaid_is_target_on_tentacle(g, player_id, target_id)) {
@@ -203,7 +206,8 @@ int mermaid_siren_scream(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害3+O
-    int damage = 3 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 3 + o_value;
     
     // 如果對手位於觸手格子，傷害+3
     if (mermaid_is_target_on_tentacle(g, player_id, target_id)) {
@@ -239,7 +243,8 @@ int mermaid_surging_fury(game* g, int player_id, int target_id, int move_to_tent
     
     // 如果對手位於觸手格子，對他造成O點傷害
     if (mermaid_is_target_on_tentacle(g, player_id, target_id)) {
-        mermaid_apply_damage(target, g->nowDEF);
+        int o_value = calculate_o_value(g->nowUsingCardID);
+        mermaid_apply_damage(target, o_value);
     }
     
     // 可以選擇移動到觸手位置並獲得防禦1
@@ -274,7 +279,8 @@ int mermaid_erupting_fury(game* g, int player_id, int target_id, int move_to_ten
     
     // 如果對手位於觸手格子，對他造成O點傷害
     if (mermaid_is_target_on_tentacle(g, player_id, target_id)) {
-        mermaid_apply_damage(target, g->nowDEF);
+        int o_value = calculate_o_value(g->nowUsingCardID);
+        mermaid_apply_damage(target, o_value);
     }
     
     // 可以選擇移動到觸手位置並獲得防禦2
@@ -309,7 +315,8 @@ int mermaid_vengeful_fury(game* g, int player_id, int target_id, int move_to_ten
     
     // 如果對手位於觸手格子，對他造成O點傷害
     if (mermaid_is_target_on_tentacle(g, player_id, target_id)) {
-        mermaid_apply_damage(target, g->nowDEF);
+        int o_value = calculate_o_value(g->nowUsingCardID);
+        mermaid_apply_damage(target, o_value);
     }
     
     // 可以選擇移動到觸手位置並獲得防禦3
