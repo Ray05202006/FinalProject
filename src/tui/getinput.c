@@ -12,6 +12,7 @@ int getinput(int *ch){
         return -1; // No input
     }
     if(buffer[0]==10 || buffer[0]=='\n' || buffer[0]=='\r') {
+        *ch = NULL; // No input, return NULL
         return -2;
     }
     if(buffer[strlen(buffer) - 1] == '\n') {
