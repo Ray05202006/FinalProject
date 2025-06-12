@@ -1523,6 +1523,121 @@ void display_state_prompts(game *current_game_state) {
         case USE_ATK:
             mvprintw(prompt_y, 0, "Select attack card or 0 to stop");
             break;
+        case USE_DEF:
+            mvprintw(prompt_y, 0, "Select defense card or 0 to stop");
+            break;
+        case USE_MOV:
+            mvprintw(prompt_y, 0, "Select movement card or 0 to stop");
+            break;
+        case BUY_CARD_TYPE:
+            mvprintw(prompt_y, 0, "Buy card: 1-3:Basic(ATK/DEF/MOV) 4:General -1,-2,-3:Skills(ATK/DEF/MOV) 0:Cancel");
+            break;
+        case USE_METAMORPHOSIS:
+            mvprintw(prompt_y, 0, "Select metamorphosis card (1-based) or 0 to cancel");
+            break;
+        case USE_SKILL:
+            mvprintw(prompt_y, 0, "Select skill card (1-based) or 0 to stop");
+            break;
+        case CHOOSE_MOVING_DIR:
+            mvprintw(prompt_y, 0, "Choose moving direction: 0:Left 1:Right");
+            break;
+        case REMOVE_HG:
+            mvprintw(prompt_y, 0, "Focus: 0:Stop 1-N:Hand card -1-N:Graveyard card");
+            break;
+        case CHOOSE_IDENTITY:
+            mvprintw(prompt_y, 0, "Choose Alice identity: 1:Red Queen 2:Mad Hatter 3:Cheshire Cat");
+            break;
+        case CHANGE_IDENTITY:
+            mvprintw(prompt_y, 0, "Change Alice identity? 0:No 1:Yes");
+            break;
+        case GET_KI:
+            mvprintw(prompt_y, 0, "Get KI: Drop defense/general card (1-N:Hand card 0:Not use)");
+            break;
+        case SPEND_KI_FOR_ATK:
+            mvprintw(prompt_y, 0, "Spend KI for attack metamorphosis (0-N KI tokens)");
+            break;
+        case SPEND_KI_FOR_DRAW:
+            mvprintw(prompt_y, 0, "Spend KI for defense skill (0-N KI tokens)");
+            break;
+        case SPEND_KI_FOR_MOV:
+            mvprintw(prompt_y, 0, "Spend KI for move metamorphosis (0-N KI tokens)");
+            break;
+        case USE_AWAKEN_TOKEN:
+            mvprintw(prompt_y, 0, "Use awaken tokens when using skill (0-3 tokens)");
+            break;
+        case LOST_LIFE_FOR_USESKILL:
+            mvprintw(prompt_y, 0, "Sleeping Beauty metamorphosis: Lose life? 0:None 2:2HP 4:4HP 6:6HP");
+            break;
+        case RECYCLE_CARD:
+            mvprintw(prompt_y, 0, "Sleeping Beauty metamorphosis: Recycle graveyard card (1-N:Card 0:Skip)");
+            break;
+        case CHOOSE_TENTACLE_LOCATION:
+            mvprintw(prompt_y, 0, "Choose tentacle location (1-9)");
+            break;
+        case MOVE_TO_TANTACLE:
+            mvprintw(prompt_y, 0, "Move to tentacle location (1-9)");
+            break;
+        case CHOOSE_TANTACLE:
+            mvprintw(prompt_y, 0, "Choose a tentacle (1-N)");
+            break;
+        case MOVE_TANTACLE:
+            mvprintw(prompt_y, 0, "Move tentacle to new location (1-9)");
+            break;
+        case DROPCARD_MOVE_TANTACLE:
+            mvprintw(prompt_y, 0, "Drop card to move tentacle (1-N:Hand card)");
+            break;
+        case CHOOSECARDS:
+            mvprintw(prompt_y, 0, "Choose a card from showing cards (1-N)");
+            break;
+        case TAKE_TO_HAND:
+            mvprintw(prompt_y, 0, "Take card to hand instead of graveyard? 0:Graveyard 1:Hand");
+            break;
+        case CHOOSE_MOVE_DIS:
+            mvprintw(prompt_y, 0, "Choose moving distance (1-N)");
+            break;
+        case SEND_CARD:
+            mvprintw(prompt_y, 0, "Send card to target: 1-N:Hand -1-N:Graveyard 0:Stop");
+            break;
+        case DROP_ONE_DRAW_ONE:
+            mvprintw(prompt_y, 0, "Drop one card to draw one: 1-N:Hand card 0:Skip");
+            break;
+        case PUT_TO_ANOTHER_SIDE:
+            mvprintw(prompt_y, 0, "Move target to another side? 0:No 1:Yes");
+            break;
+        case CHOOSE_MOVE_NEARBY:
+            mvprintw(prompt_y, 0, "Move next to target: -1:Left 1:Right 0:No move");
+            break;
+        case KEEP_OR_BACK:
+            mvprintw(prompt_y, 0, "Keep the card or drop it? 1:Keep 0:Drop");
+            break;
+        case LOST_LIFE_FOR_REMOVECARD:
+            mvprintw(prompt_y, 0, "Kaguya's skill: Lose life to remove card? 1:Yes 0:No");
+            break;
+        case KAGUYA_MOVE_TARGET:
+            mvprintw(prompt_y, 0, "Kaguya move metamorphosis: Enter distance (1-9) then direction (L/R)");
+            break;
+        case CHOOSE_SPECIAL_CARD: mvprintw(prompt_y, 0, "Choose special card (1-N)"); break;
+        case APPEND_DESTINY_TOKEN: mvprintw(prompt_y, 0, "Append destiny token: 1-10:Basic -1-3:Skills"); break;
+        case SET_TARGET_LOCATE_TO_NEARBY: mvprintw(prompt_y, 0, "Set target location nearby (1-9)"); break;
+        case DROP_H: mvprintw(prompt_y, 0, "Drop hand card (1-N)"); break;
+        case USE_POSION: mvprintw(prompt_y, 0, "Use poison card (1-N)"); break;
+        case TRIGGER_COMBO: mvprintw(prompt_y, 0, "Trigger combo? 0:No 1:Yes"); break;
+        case USEBASIC: mvprintw(prompt_y, 0, "Use basic card from hand (1-N)"); break;
+        case KNOCKBACK: mvprintw(prompt_y, 0, "Knockback distance (0-N)"); break;
+        case MOVE_TARGET: mvprintw(prompt_y, 0, "Move target to location (1-9)"); break;
+        case PUT_TARGET_POSITION: mvprintw(prompt_y, 0, "Number of poison to push (0-N)"); break;
+        case SHUFFLE_POSION_TO_DECK: mvprintw(prompt_y, 0, "Shuffle poison to deck? 0:Graveyard 1:Deck"); break;
+        case CHOOSE_CARD_BACK: mvprintw(prompt_y, 0, "Shuffle card from graveyard to deck (1-N:Card 0:Cancel)"); break;
+        case SLEEP_ATK_HERTSELF: mvprintw(prompt_y, 0, "Sleeping Beauty attack herself (damage amount)"); break;
+        case SPEND_ENERGY: mvprintw(prompt_y, 0, "Spend energy for attack boost (0:Skip N:Amount)"); break;
+        case SPEND_LIFE: mvprintw(prompt_y, 0, "Spend life for draw cards (0:Skip N:Amount)"); break;
+        case RECYCLE_MATCH: mvprintw(prompt_y, 0, "Recycle match from target graveyard (0:Skip N:Amount)"); break;
+        case DROP_CARD: mvprintw(prompt_y, 0, "Drop/save card (1-N:Card 0:End)"); break;
+        case SPEND_COMBO: mvprintw(prompt_y, 0, "Spend combo tokens for ultra skill (0-N)"); break;
+        case FLIP_TOKEN_TO_RED: mvprintw(prompt_y, 0, "Flip token to red: 1-10:Basic -1-3:Skills 0:Skip"); break;
+        case CHOOSE_TOKEN: mvprintw(prompt_y, 0, "Choose destiny token (1-N) or give up (-1)"); break;
+        case TOKEN_GOAL: mvprintw(prompt_y, 0, "Token move goal: 1-10:Basic -1-3:Skills"); break;
+        case GET_ULTRA: mvprintw(prompt_y, 0, "Choose special card when life < gate (1-N)"); break;
         default:
             mvprintw(prompt_y, 0, "Current state: %s", get_state_name(current_game_state->status));
             break;
@@ -1537,6 +1652,57 @@ const char* get_state_name(enum state status) {
         case USE_ATK: return "USE_ATK";
         case USE_DEF: return "USE_DEF";
         case USE_MOV: return "USE_MOV";
+        case BUY_CARD_TYPE: return "BUY_CARD_TYPE";
+        case USE_METAMORPHOSIS: return "USE_METAMORPHOSIS";
+        case USE_SKILL: return "USE_SKILL";
+        case CHOOSE_MOVING_DIR: return "CHOOSE_MOVING_DIR";
+        case REMOVE_HG: return "REMOVE_HG";
+        case CHOOSE_IDENTITY: return "CHOOSE_IDENTITY";
+        case CHANGE_IDENTITY: return "CHANGE_IDENTITY";
+        case GET_KI: return "GET_KI";
+        case SPEND_KI_FOR_ATK: return "SPEND_KI_FOR_ATK";
+        case SPEND_KI_FOR_DRAW: return "SPEND_KI_FOR_DRAW";
+        case SPEND_KI_FOR_MOV: return "SPEND_KI_FOR_MOV";
+        case USE_AWAKEN_TOKEN: return "USE_AWAKEN_TOKEN";
+        case LOST_LIFE_FOR_USESKILL: return "LOST_LIFE_FOR_USESKILL";
+        case RECYCLE_CARD: return "RECYCLE_CARD";
+        case CHOOSE_TENTACLE_LOCATION: return "CHOOSE_TENTACLE_LOCATION";
+        case MOVE_TO_TANTACLE: return "MOVE_TO_TANTACLE";
+        case CHOOSE_TANTACLE: return "CHOOSE_TANTACLE";
+        case MOVE_TANTACLE: return "MOVE_TANTACLE";
+        case DROPCARD_MOVE_TANTACLE: return "DROPCARD_MOVE_TANTACLE";
+        case CHOOSECARDS: return "CHOOSECARDS";
+        case TAKE_TO_HAND: return "TAKE_TO_HAND";
+        case CHOOSE_MOVE_DIS: return "CHOOSE_MOVE_DIS";
+        case SEND_CARD: return "SEND_CARD";
+        case DROP_ONE_DRAW_ONE: return "DROP_ONE_DRAW_ONE";
+        case PUT_TO_ANOTHER_SIDE: return "PUT_TO_ANOTHER_SIDE";
+        case CHOOSE_MOVE_NEARBY: return "CHOOSE_MOVE_NEARBY";
+        case KEEP_OR_BACK: return "KEEP_OR_BACK";
+        case LOST_LIFE_FOR_REMOVECARD: return "LOST_LIFE_FOR_REMOVECARD";
+        case KAGUYA_MOVE_TARGET: return "KAGUYA_MOVE_TARGET";
+        case CHOOSE_SPECIAL_CARD: return "CHOOSE_SPECIAL_CARD";
+        case APPEND_DESTINY_TOKEN: return "APPEND_DESTINY_TOKEN";
+        case SET_TARGET_LOCATE_TO_NEARBY: return "SET_TARGET_LOCATE_TO_NEARBY";
+        case DROP_H: return "DROP_H";
+        case USE_POSION: return "USE_POSION";
+        case TRIGGER_COMBO: return "TRIGGER_COMBO";
+        case USEBASIC: return "USEBASIC";
+        case KNOCKBACK: return "KNOCKBACK";
+        case MOVE_TARGET: return "MOVE_TARGET";
+        case PUT_TARGET_POSITION: return "PUT_TARGET_POSITION";
+        case SHUFFLE_POSION_TO_DECK: return "SHUFFLE_POSION_TO_DECK";
+        case CHOOSE_CARD_BACK: return "CHOOSE_CARD_BACK";
+        case SLEEP_ATK_HERTSELF: return "SLEEP_ATK_HERTSELF";
+        case SPEND_ENERGY: return "SPEND_ENERGY";
+        case SPEND_LIFE: return "SPEND_LIFE";
+        case RECYCLE_MATCH: return "RECYCLE_MATCH";
+        case DROP_CARD: return "DROP_CARD";
+        case SPEND_COMBO: return "SPEND_COMBO";
+        case FLIP_TOKEN_TO_RED: return "FLIP_TOKEN_TO_RED";
+        case CHOOSE_TOKEN: return "CHOOSE_TOKEN";
+        case TOKEN_GOAL: return "TOKEN_GOAL";
+        case GET_ULTRA: return "GET_ULTRA";
         default: return "UNKNOWN_STATUS";
     }
 }
