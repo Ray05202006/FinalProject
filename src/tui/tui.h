@@ -4,6 +4,7 @@
 #include "../../API/architecture.h" // Include game structures
 #include <ncurses.h>
 #include "../Interface/interface.h" // For receive/send_data functions
+#include "getinput.h" // New unified input system
 
 // --- TUI Constants ---
 #define TIMEOUT_DURATION_MS 3000  // 3 second timeout for user input
@@ -154,5 +155,9 @@ void display_character_selection(int player_char, int ai_char);
 void init_tui_logging();
 void close_tui_logging();
 void log_tui(const char* format, ...);
+
+// --- AI functions ---
+void ai_make_decision(game* game_state);
+void simulate_ai_turn(game* game_state);
 
 #endif // TUI_H

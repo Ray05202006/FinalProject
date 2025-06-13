@@ -1,6 +1,7 @@
 #include "mulan_functions.h"
 #include "../../API/architecture.h"
 #include "../util/card.h"
+#include "../util/card_data.h"
 
 // 花木蘭專屬函數實作
 // 花木蘭有氣TOKEN系統和額外抽牌機制
@@ -90,7 +91,8 @@ int mulan_not_underestimate(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害1+O
-    int damage = 1 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 1 + o_value;
     
     // 造成傷害
     mulan_apply_damage(target, damage);
@@ -119,7 +121,8 @@ int mulan_unstoppable(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害2+O
-    int damage = 2 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 2 + o_value;
     
     // 造成傷害
     mulan_apply_damage(target, damage);
@@ -148,7 +151,8 @@ int mulan_indestructible(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害3+O
-    int damage = 3 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 3 + o_value;
     
     // 造成傷害
     mulan_apply_damage(target, damage);
@@ -175,7 +179,8 @@ int mulan_static_control(game* g, int player_id) {
     player* p = &g->players[player_id];
     
     // 防禦O
-    int defense = g->nowDEF;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int defense = o_value;
     
     // 獲得防禦值
     p->defense += defense;
@@ -200,7 +205,8 @@ int mulan_soft_overcome_hard(game* g, int player_id) {
     player* p = &g->players[player_id];
     
     // 防禦O
-    int defense = g->nowDEF;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int defense = o_value;
     
     // 獲得防禦值
     p->defense += defense;
@@ -225,7 +231,8 @@ int mulan_weak_defeat_strong(game* g, int player_id) {
     player* p = &g->players[player_id];
     
     // 防禦O
-    int defense = g->nowDEF;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int defense = o_value;
     
     // 獲得防禦值
     p->defense += defense;
@@ -786,4 +793,47 @@ int mulan_metamorphosis_effect(game* g, int player_id, int metamorphosis_id) {
         default:
             return 0;
     }
+}
+
+/**
+ * 執行花木蘭的卡牌效果（統一介面）
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 卡牌ID
+ * @param target_id 目標玩家ID
+ * @param params 額外參數
+ * @param result 執行結果
+ * @return 成功返回true，失敗返回false
+ */
+bool execute_mulan_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result) {
+    if (!g || !result || player_id >= 4) {
+        if (result) result->error_message = "Invalid parameters";
+        return false;
+    }
+    
+    player* p = &g->players[player_id];
+    player* target = (target_id < 4) ? &g->players[target_id] : NULL;
+    
+    // Initialize result
+    result->success = false;
+    result->damage_dealt = 0;
+    result->healing_done = 0;
+    result->energy_consumed = 0;
+    result->error_message = NULL;
+    
+    // Route based on card ID - 這裡需要根據實際的花木蘭卡牌ID範圍來實現
+    // 暫時返回未實現狀態
+    result->error_message = "Mulan card effects not fully implemented yet";
+    return false;
+    
+    // TODO: 實現具體的花木蘭卡牌效果路由
+    // switch (card_id) {
+    //     // ========== 攻擊技能 ==========
+    //     case MULAN_ATTACK_1:
+    //         return mulan_execute_attack_1(g, player_id, target_id, result);
+    //     // ... 其他技能
+    //     default:
+    //         result->error_message = "Unknown mulan card";
+    //         return false;
+    // }
 }

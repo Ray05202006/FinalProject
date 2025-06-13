@@ -2,6 +2,7 @@
 #define MULAN_FUNCTIONS_H
 
 #include "../../API/architecture.h"
+#include "../core/game_engine.h"
 
 // 花木蘭專屬函數聲明
 
@@ -217,5 +218,61 @@ void mulan_end_turn_effect(game* g, int player_id);
  * @return 蛻變效果處理結果
  */
 int mulan_metamorphosis_effect(game* g, int player_id, int metamorphosis_id);
+
+/**
+ * 檢查玩家是否在邊緣位置
+ * @param p 玩家指標
+ * @return 在邊緣返回1，否則返回0
+ */
+int mulan_is_at_edge(player* p);
+
+/**
+ * 將目標移動到攻擊者相鄰位置
+ * @param g 遊戲狀態指標
+ * @param player_id 攻擊者ID
+ * @param target_id 目標ID
+ */
+void mulan_move_target_adjacent(game* g, int player_id, int target_id);
+
+/**
+ * 擊退目標指定距離
+ * @param g 遊戲狀態指標
+ * @param target_id 目標ID
+ * @param distance 擊退距離
+ */
+void mulan_knockback_target(game* g, int target_id, int distance);
+
+/**
+ * 將攻擊者移動到目標相鄰位置
+ * @param g 遊戲狀態指標
+ * @param player_id 攻擊者ID
+ * @param target_id 目標ID
+ */
+void mulan_move_adjacent_to_target(game* g, int player_id, int target_id);
+
+/**
+ * 從手牌隨機棄置一張卡牌
+ * @param p 玩家指標
+ */
+void mulan_discard_random_card_from_hand(player* p);
+
+/**
+ * 獲取卡牌等級
+ * @param card_id 卡牌ID
+ * @return 卡牌等級
+ */
+int mulan_get_card_level(int card_id);
+
+/**
+ * 執行花木蘭的卡牌效果（統一介面）
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 卡牌ID
+ * @param target_id 目標玩家ID
+ * @param params 額外參數
+ * @param result 執行結果
+ * @return 成功返回true，失敗返回false
+ */
+bool execute_mulan_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
 
 #endif // MULAN_FUNCTIONS_H

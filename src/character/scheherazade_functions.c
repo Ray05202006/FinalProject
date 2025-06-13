@@ -1,6 +1,7 @@
 #include "scheherazade_functions.h"
 #include "../../API/architecture.h"
 #include "../util/card.h"
+#include "../util/card_data.h"
 
 // 山魯佐德專屬函數實作
 // 使用 API/architecture.h 中定義的 scheherazade.destiny_TOKEN_locate 和 destiny_TOKEN_type
@@ -156,7 +157,8 @@ int scheherazade_eliminate_dream(game* g, int player_id, int target_id, int toke
     player* target = &g->players[target_id];
     
     // 基礎傷害1+O
-    int damage = 1 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 1 + o_value;
     
     // 翻轉至多1枚藍色TOKEN
     if (tokens_to_flip > 1) tokens_to_flip = 1;
@@ -183,7 +185,8 @@ int scheherazade_destroy_memory(game* g, int player_id, int target_id, int token
     player* target = &g->players[target_id];
     
     // 基礎傷害2+O
-    int damage = 2 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 2 + o_value;
     
     // 翻轉至多2枚藍色TOKEN
     if (tokens_to_flip > 2) tokens_to_flip = 2;
@@ -210,7 +213,8 @@ int scheherazade_strangle_existence(game* g, int player_id, int target_id, int t
     player* target = &g->players[target_id];
     
     // 基礎傷害3+O
-    int damage = 3 + g->nowATK;
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    int damage = 3 + o_value;
     
     // 翻轉至多3枚藍色TOKEN
     if (tokens_to_flip > 3) tokens_to_flip = 3;
@@ -863,4 +867,36 @@ int scheherazade_metamorphosis_effect(game* g, int player_id, int metamorphosis_
         default:
             return 0;
     }
+}
+
+/**
+ * 執行山魯佐德的卡牌效果（統一介面）
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 卡牌ID
+ * @param target_id 目標玩家ID
+ * @param params 額外參數
+ * @param result 執行結果
+ * @return 成功返回true，失敗返回false
+ */
+bool execute_scheherazade_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result) {
+    if (!g || !result || player_id >= 4) {
+        if (result) result->error_message = "Invalid parameters";
+        return false;
+    }
+    
+    player* p = &g->players[player_id];
+    player* target = (target_id < 4) ? &g->players[target_id] : NULL;
+    
+    // Initialize result
+    result->success = false;
+    result->damage_dealt = 0;
+    result->healing_done = 0;
+    result->energy_consumed = 0;
+    result->error_message = NULL;
+    
+    // Route based on card ID - 這裡需要根據實際的山魯佐德卡牌ID範圍來實現
+    // 暫時返回未實現狀態
+    result->error_message = "Scheherazade card effects not fully implemented yet";
+    return false;
 }

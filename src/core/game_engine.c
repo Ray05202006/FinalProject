@@ -22,7 +22,7 @@ bool is_valid_position(uint8_t x, uint8_t y);
 // Combat system helper functions (forward declarations)
 bool is_target_in_range(game* g, int target_player_id);
 int calculate_final_damage(int attack_value, int defense_value);
-void apply_damage_to_player(game* g, int target_player_id, int damage);
+void apply_damage_to_player(game* g, uint8_t target_player_id, int damage);
 
 // State machine initialization (forward declaration)
 void init_state_machine(state_handler* state_handlers);
@@ -164,6 +164,7 @@ void setup_game(uint8_t player0_character, uint8_t player1_character) {
     current_game_state.nowMOV = 0;
     current_game_state.nowUsingCardID = 0;
     current_game_state.totalDamage = 0;
+    current_game_state.first_action_of_turn = true;
 
     // Clear relics array
     memset(current_game_state.relic, 0, sizeof(current_game_state.relic));
@@ -297,6 +298,7 @@ void process_turn_start_phase(game* g) {
     g->nowMOV = 0;
     g->nowUsingCardID = 0;
     g->totalDamage = 0;
+    g->first_action_of_turn = true;
     
     // Character-specific turn start effects
     switch(current_player->character) {
@@ -395,8 +397,8 @@ int calculate_final_damage(int attack_value, int defense_value) {
 }
 
 // Apply damage to target player
-void apply_damage_to_player(game* g, int target_player_id, int damage) {
-    if (!g || target_player_id < 0 || target_player_id >= 2 || damage <= 0) return;
+void apply_damage_to_player(game* g, uint8_t target_player_id, int damage) {
+    if (!g || target_player_id >= 2 || damage <= 0) return;
     
     player* target = &g->players[target_player_id];
     target->life -= damage;

@@ -1,7 +1,7 @@
 #ifndef TUI_VALIDATION_H
 #define TUI_VALIDATION_H
 
-#include "../API/architecture.h"
+#include "tui.h"
 
 // Input validation result structure
 typedef struct {

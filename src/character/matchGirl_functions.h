@@ -2,6 +2,7 @@
 #define MATCHGIRL_FUNCTIONS_H
 
 #include "../../API/architecture.h"
+#include "../core/game_engine.h"
 
 // 火柴女孩專屬函數聲明
 
@@ -245,10 +246,10 @@ int matchGirl_is_target_adjacent(game* g, int player_id, int target_id);
 
 /**
  * 計算火柴牌庫中的火柴數量
- * @param game 遊戲狀態指標
+ * @param p 玩家指標
  * @return 火柴牌庫中的火柴數量
  */
-int matchGirl_get_match_deck_count(game* g);
+int matchGirl_get_match_deck_count(player* p);
 
 /**
  * 計算對手棄牌堆中的火柴數量
@@ -296,5 +297,17 @@ void matchGirl_end_turn_effect(game* g, int player_id);
  * @return 蛻變效果處理結果
  */
 int matchGirl_metamorphosis_effect(game* g, int player_id, int metamorphosis_id);
+
+/**
+ * 執行火柴女孩的卡牌效果（統一介面）
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 卡牌ID
+ * @param target_id 目標玩家ID
+ * @param params 額外參數
+ * @param result 執行結果
+ * @return 成功返回true，失敗返回false
+ */
+bool execute_match_girl_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
 
 #endif // MATCHGIRL_FUNCTIONS_H

@@ -176,7 +176,7 @@ void calculate_main_layout(layout_info_t *layout, bool is_selection_mode) {
 
 // Calculate detail area position and dimensions
 void calculate_detail_area(detail_area_t *detail, int desired_height) {
-    int prompt_area_height = 3;  // One prompt line + status line + padding
+    int prompt_area_height = 5;  // One prompt line + status line + padding
     int detail_end_y = LINES - prompt_area_height;
     int detail_start_y = detail_end_y - desired_height;
     int min_detail_start = 19;
@@ -475,7 +475,8 @@ void process_navigation_mode_input(int key, selection_state_t *selection, game *
             // Enter key - 根據區域決定行為
             selection->selected_box = selection->highlighted_box;
             
-            if (selection->highlighted_box == BOX_PLAYER_HAND) {
+            if (selection->highlighted_box == BOX_PLAYER_HAND ||
+                selection->highlighted_box == BOX_PLAYER_GRAVEYARD) {
                 // 手牌區域 -> 進入 SELECT_CARD_MODE
                 selection->current_mode = SELECT_CARD_MODE;
                 selection->details_confirmed = false;
@@ -520,7 +521,8 @@ void process_select_kind_skill_mode_input(int key, selection_state_t *selection,
             selection->current_mode = SELECT_CARD_MODE;
             selection->details_confirmed = false;
             // Update highlighted box based on selected skill type
-            if (selection->highlighted_box == BOX_PLAYER_SKILLS) {
+            if (selection->highlighted_box == BOX_PLAYER_SKILLS ||
+                selection->highlighted_box == BOX_OPPONENT_SKILLS) {
                 switch (selection->selected_skill_type) {
                     case SKILL_ATK: 
                         selection->selected_box= BOX_PLAYER_ATTACK_SKILLS;
@@ -600,7 +602,8 @@ void process_select_card_mode_input(int key, selection_state_t *selection, game 
         case '\r':
             // Enter key in SELECT_CARD_MODE - 顯示詳細資訊
             selection->selected_card_index = selection->highlighted_card_index;
-            if(current_game_state->status == USE_ATK || current_game_state->status == USE_DEF || current_game_state->status == USE_MOV) {
+            if(current_game_state->status == USE_ATK || current_game_state->status == USE_DEF || current_game_state->status == USE_MOV ||
+                current_game_state->status == USE_SKILL || current_game_state->status == USEBASIC) {
                 log_tui("Selected card index: %d", selection->selected_card_index);
                 validation_result result = validate_card_index_input(selection->selected_card_index, current_game_state);
                 if (result.is_valid) {
@@ -773,19 +776,29 @@ void display_game_state_with_selection(game *current_game_state, selection_state
     
     // Second row
     row = layout.inner_y + 4;
-    int play_area_width = (layout.main_width - 24) / 2;
+    int play_area_width = (layout.main_width - 30) / 2;
     
     draw_highlighted_box(layout.inner_x, row, play_area_width, 3, selection->highlighted_box == BOX_OPPONENT_PLAY_AREA);
     mvprintw(row, layout.inner_x + 2, "對手狀態 & 出牌區域");
     display_player_stats(&current_game_state->players[1], layout.inner_x + 2, row + 1, true, 
                         current_game_state->now_turn_player_id, current_game_state->nowATK);
+    mvprintw(row + 1, layout.inner_x + 2 +play_area_width / 2, "%d cards", current_game_state->players[1].usecards.SIZE);
     
     draw_highlighted_box(layout.inner_x + play_area_width + spacing, row, play_area_width, 3, selection->highlighted_box == BOX_OPPONENT_METAMORPHOSIS);
     mvprintw(row, layout.inner_x + play_area_width + spacing + 2, "對手已解鎖蛻變牌");
+    // Display each name of metamorphosis cards the player has(最多3張)
+    for (int i = 1; i <= current_game_state->players[1].metamorphosis.SIZE && i < 3; i++) {
+        int card_id = current_game_state->players[1].metamorphosis.array[i];
+        const char *card_name = get_card_name(card_id);
+        mvprintw(row + i, layout.inner_x + play_area_width + spacing + 2, "%s", card_name);
+    }
+    if (current_game_state->players[1].metamorphosis.SIZE == 0) {
+        mvprintw(row + 1, layout.inner_x + play_area_width + spacing + 2, "無已解鎖蛻變牌");
+    }
     
     // Basic deck
-    int basic_deck_x = layout.inner_x + 2*play_area_width + 2*spacing;
-    draw_highlighted_box(basic_deck_x, row, 15, 6, selection->highlighted_box == BOX_BASIC_DECK);
+    int basic_deck_x = layout.main_width - layout.inner_x - 20;
+    draw_highlighted_box(basic_deck_x, row, 18, 7, selection->highlighted_box == BOX_BASIC_DECK);
     mvprintw(row, basic_deck_x + 2, "基礎牌庫");
     // Calculate and display total basic cards
     int total_basic_cards = 0;
@@ -884,10 +897,21 @@ void display_game_state_with_selection(game *current_game_state, selection_state
     // Player area
     row = layout.inner_y + 12;
     draw_highlighted_box(layout.inner_x, row, play_area_width, 3, selection->highlighted_box == BOX_PLAYER_PLAY_AREA);
-    mvprintw(row, layout.inner_x + 2, "玩家出牌區域");
+    mvprintw(row, layout.inner_x + 2, "玩家狀態 & 出牌區域");
+    display_player_stats(&current_game_state->players[0], layout.inner_x + 2, row + 1, true, 
+                        current_game_state->now_turn_player_id, current_game_state->nowATK);
+    mvprintw(row + 1, layout.inner_x + 2 +play_area_width / 2, "%d cards", current_game_state->players[0].usecards.SIZE);
     
     draw_highlighted_box(layout.inner_x + play_area_width + spacing, row, play_area_width, 3, selection->highlighted_box == BOX_PLAYER_METAMORPHOSIS);
     mvprintw(row, layout.inner_x + play_area_width + spacing + 2, "玩家已解鎖蛻變牌");
+    // Display each name of metamorphosis cards the player has(最多3張)
+    for (int i = 1; i <= current_game_state->players[0].metamorphosis.SIZE && i < 3; i++) {
+        mvprintw(row + i, layout.inner_x + play_area_width + spacing + 2, "%s", 
+                 get_card_name(current_game_state->players[0].metamorphosis.array[i]));
+    }
+    if (current_game_state->players[0].metamorphosis.SIZE == 0) {
+        mvprintw(row + 1, layout.inner_x + play_area_width + spacing + 2, "無已解鎖蛻變牌");
+    }
     
     // Bottom row - player with skill type highlighting
     row = layout.inner_y + 16;
@@ -943,25 +967,23 @@ void display_game_state_with_selection(game *current_game_state, selection_state
 
     // Game metadata
     attron(COLOR_PAIR(6));
-    mvprintw(metadata_row, 2, "Player 0 (You): %s", characters[current_game_state->players[0].character]);
-    display_player_stats(&current_game_state->players[0], 2, metadata_row+1, false, 
-                        current_game_state->now_turn_player_id, current_game_state->nowATK);
-    
-    mvprintw(metadata_row+2, 2, "Player 1 (AI): %s", characters[current_game_state->players[1].character]);
-    display_player_stats(&current_game_state->players[1], 2, metadata_row+3, true, 
-                        current_game_state->now_turn_player_id, current_game_state->nowATK);
-
-    mvprintw(metadata_row, COLS/2, "Current Turn: Player %d (%s)", 
+    int metadata_x = layout.start_x + 2;
+    mvprintw(metadata_row, metadata_x, "Current Turn: Player %d (%s)\t\t\tGame Mode: %s\t\t\tRelic Mode: %s", 
              current_game_state->now_turn_player_id,
-             current_game_state->now_turn_player_id == 0 ? "You" : "AI");
-    
-    display_game_status(current_game_state, COLS/2, metadata_row+1);
-
-    mvprintw(metadata_row+2, COLS/2, "Game Mode: %s", 
-             current_game_state->playerMode == 0 ? "1v1" : 
-             current_game_state->playerMode == 1 ? "2v2" : "Unknown");
-    mvprintw(metadata_row+3, COLS/2, "Relic Mode: %s", 
+             current_game_state->now_turn_player_id == 0 ? "You" : "AI",
+             current_game_state->playerMode == 0 ? "1v1" :
+             current_game_state->playerMode == 1 ? "2v2" : "Unknown",
              current_game_state->relicMode == 0 ? "Off" : "On");
+    // metadata_x += 30;
+    
+    // display_game_status(current_game_state, metadata_x, metadata_row);
+    // metadata_x += 30;
+    // mvprintw(metadata_row, metadata_x, "Game Mode: %s", 
+    //          current_game_state->playerMode == 0 ? "1v1" : 
+    //          current_game_state->playerMode == 1 ? "2v2" : "Unknown");
+    // metadata_x += 30;         
+    // mvprintw(metadata_row, metadata_x, "Relic Mode: %s", 
+    //          current_game_state->relicMode == 0 ? "Off" : "On");
     
     // Display current turn values
     attron(COLOR_PAIR(3));
@@ -1156,8 +1178,101 @@ void display_card_details(game *current_game_state, selection_state_t *selection
             break;
             
         case BOX_PLAYER_GRAVEYARD:
-            mvprintw(content_y, content_x, "玩家墓地詳細資訊 (%d 張牌)",
-                    current_game_state->players[0].graveyard.SIZE);
+            if (current_game_state->players[0].graveyard.SIZE > 0) {
+                int total_pages = (current_game_state->players[0].graveyard.SIZE + selection->cards_per_page - 1) / selection->cards_per_page;
+                
+                // Display attack skill cards in 3x2 grid format
+                int start_index = selection->current_page * selection->cards_per_page;
+                int end_index = start_index + selection->cards_per_page;
+                if (end_index > current_game_state->players[0].graveyard.SIZE) {
+                    end_index = current_game_state->players[0].graveyard.SIZE;
+                }
+                
+                // Left side: 3x2 card grid
+                int grid_width = (detail.detail_width - 4) * 3 / 5; // 60% for card grid
+                int effect_start_x = content_x + grid_width + 2;
+                
+                for (int i = start_index + 1; i <= end_index; i++) {
+                    int32_t card_id = current_game_state->players[0].graveyard.array[i];
+                    const char* card_name = get_card_name(card_id);
+                    int card_level = get_card_level(card_id);
+                    int display_index = i - start_index - 1;
+                    
+                    // Calculate grid position (3 columns, 2 rows)
+                    int col = display_index % 3;
+                    int row = display_index / 3;
+                    int card_width = grid_width / 3;
+                    int display_x = content_x + col * card_width;
+                    int display_y = content_y + row * 3; // 4 lines per row
+                    
+                    // Highlight currently selected card (convert 1-based to 0-based for comparison)
+                    if (display_index == selection->highlighted_card_index - 1) {
+                        attron(COLOR_PAIR(1) | A_BOLD); // Red highlight for attack skills
+                    }
+                    
+                    // Display card number and name (truncated if needed)
+                    char display_name[16];
+                    if (strlen(card_name) > 12) {
+                        snprintf(display_name, sizeof(display_name), "%.9s...", card_name);
+                    } else {
+                        snprintf(display_name, sizeof(display_name), "%s", card_name);
+                    }
+                    mvprintw(display_y, display_x, "%-2d:%s", i, display_name);
+                    
+                    // Display level and attribute values
+                    int atk = get_card_attack_value_real(card_id);
+                    int def = get_card_defense_value_real(card_id);
+                    int mov = get_card_move_value_real(card_id);
+                    mvprintw(display_y + 1, display_x, "LV%d A%d/D%d/M%d", card_level, atk, def, mov);
+                    
+                    if (display_index == selection->highlighted_card_index - 1) {
+                        attroff(COLOR_PAIR(1) | A_BOLD);
+                    }
+                }
+                
+                mvprintw(content_y + 6, effect_start_x - 15, "%d/%d (J/K換頁)",
+                        selection->current_page + 1, total_pages);
+                // Right side: Display effect of selected card
+                if (start_index + selection->highlighted_card_index < current_game_state->players[0].graveyard.SIZE) {
+                    int32_t selected_card_id = current_game_state->players[0].graveyard.array[start_index + selection->highlighted_card_index];
+                    const char* effect = get_card_effect(selected_card_id);
+                    
+                    // Draw separator line
+                    for (int y = content_y; y < content_y + 5; y++) {
+                        mvaddch(y, effect_start_x - 1, ACS_VLINE);
+                    }
+                    
+                    // Display effect title
+                    attron(COLOR_PAIR(1)); // Red for attack skills
+                    mvprintw(content_y, effect_start_x, "卡牌效果:");
+                    attroff(COLOR_PAIR(1));
+                    
+                    // Display selected card name
+                    const char* selected_name = get_card_name(selected_card_id);
+                    mvprintw(content_y + 1, effect_start_x, "%s", selected_name);
+                    
+                    // Display effect text with word wrapping
+                    if (effect && strcmp(effect, "No effect description available") != 0) {
+                        int effect_width = detail.detail_width - (effect_start_x - detail.detail_start_x) - 3;
+                        int effect_y = content_y + 3;
+                        
+                        // Simple word wrapping for effect text
+                        int line_len = 0;
+                        int current_y = effect_y;
+                        for (int i = 0; effect[i] != '\0' && current_y < detail.detail_start_y + detail.detail_height - 2; i++) {
+                            if (effect[i] == '\n' || line_len >= effect_width) {
+                                current_y++;
+                                line_len = 0;
+                                if (effect[i] == '\n') continue;
+                            }
+                            mvaddch(current_y, effect_start_x + line_len, effect[i]);
+                            line_len++;
+                        }
+                    } else {
+                        mvprintw(content_y + 3, effect_start_x, "此技能無特殊效果");
+                    }
+                }
+            }
             break;
             
         case BOX_PLAYER_ATTACK_SKILLS:
