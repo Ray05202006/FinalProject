@@ -758,20 +758,11 @@ void process_use_skill_action(game* g, void* input_data) {
         // Remove from hand
         eraseVector(&current_player->hand, *card_index);
         
-        // Update nowUsingCardID
+        // Update nowUsingCardID (store for USEBASIC state)
         g->nowUsingCardID = card_id;
         
-        // Execute card effect using unified system
-        card_effect_result result = execute_card_effect(g, g->now_turn_player_id, card_id, 
-                                                       1 - g->now_turn_player_id, NULL);
-        
-        if (result.success) {
-            log_engine("Skill card ID %d executed successfully: %d damage, %d healing, %d energy consumed", 
-                       card_id, result.damage_dealt, result.healing_done, result.energy_consumed);
-        } else {
-            log_engine("Card effect execution failed: %s", result.error_message ? result.error_message : "Unknown error");
-            return; // Stop processing if card effect failed
-        }
+        // DEBUG: Log skill card selection (effect execution delayed to USEBASIC)
+        log_engine("DEBUG: Skill card %d selected in USE_SKILL state, waiting for basic card requirement", card_id);
         
         log_engine("Skill card ID %d used from hand", card_id);
     }
@@ -785,6 +776,10 @@ enum state get_next_state_use_skill(game* g, void* input_data) {
     if (*card_index == 0) {
         return CHOOSE_MOVE;
     }
+    
+    // DEBUG: Log proper state transition
+    log_engine("DEBUG: Transitioning from USE_SKILL to USEBASIC - skill effect will execute after basic card validation");
+    log_engine("DEBUG: Current nowUsingCardID: %d", g->nowUsingCardID);
     
     return USEBASIC;
 }
@@ -1135,6 +1130,11 @@ bool validate_usebasic(game* g, void* input_data) {
     card_type type = get_card_type(card_id);
     card_type type_ref = get_card_type(g->nowUsingCardID);
     
+    // DEBUG: Log validation attempt before combo execution
+    log_engine("DEBUG: USEBASIC validation - checking basic card requirement before executing combo");
+    log_engine("DEBUG: Basic card %d (type %d) vs skill card %d (type %d)",
+               card_id, type, g->nowUsingCardID, type_ref);
+    
     if (type != type_ref - 4 && type != CARD_TYPE_GENERAL) {
         log_engine("Card ID %d is not a %d or general card (type: %d)", card_id, type_ref, type);
         return false;
@@ -1148,27 +1148,48 @@ void process_usebasic_action(game* g, void* input_data) {
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    if (*card_index < 0 || *card_index >= current_player->hand.SIZE) {
+    if (*card_index < 0) {
         log_engine("Invalid card index %d for basic card usage", *card_index);
         return;
     }
     
-    int32_t card_id = current_player->hand.array[*card_index];
+    int32_t basic_card_id = current_player->hand.array[*card_index];
+    int32_t skill_card_id = g->nowUsingCardID;
+    g->nowUsingCardID = basic_card_id; 
     
-    if (card_id != -1) {
-        // First, add basic card to usecards (this makes it the "previous card" for future effects)
-        pushbackVector(&current_player->usecards, card_id);
+    if (basic_card_id != -1) {
+        // DEBUG: Log skill+basic combo execution
+        log_engine("DEBUG: Executing skill+basic combo: skill %d + basic %d", skill_card_id, basic_card_id);
         
-        // Remove from hand
+        // DEBUG: Log basic card details for O value verification
+        int basic_o_value = calculate_o_value(basic_card_id);
+        log_engine("DEBUG: Basic card %d O value: %d", basic_card_id, basic_o_value);
+        
+        // Add basic card to usecards
+        pushbackVector(&current_player->usecards, basic_card_id);
+        
+        // Remove basic card from hand
         eraseVector(&current_player->hand, *card_index);
         
-        // Update nowUsingCardID
-        g->nowUsingCardID = card_id;
+        // Execute skill card effect first (the main effect)
+        card_effect_result skill_result = execute_card_effect(g, g->now_turn_player_id, skill_card_id,
+                                                            1 - g->now_turn_player_id, NULL);
         
-        // Use unified basic card system with energy integration
-        use_basic_card_with_energy(g, g->now_turn_player_id, card_id);
+        if (skill_result.success) {
+            log_engine("Skill card ID %d executed successfully: %d damage, %d healing, %d energy consumed",
+                       skill_card_id, skill_result.damage_dealt, skill_result.healing_done, skill_result.energy_consumed);
+            
+            // Execute basic card effect as requirement fulfillment
+            use_basic_card_with_energy(g, g->now_turn_player_id, basic_card_id);
+            log_engine("Basic card ID %d used as skill requirement", basic_card_id);
+            
+        } else {
+            log_engine("Skill card execution failed: %s", skill_result.error_message ? skill_result.error_message : "Unknown error");
+            // Note: Basic card still consumed even if skill fails (design decision)
+        }
         
-        log_engine("Basic card ID %d used from hand", card_id);
+        // Reset nowUsingCardID after combo execution
+        g->nowUsingCardID = -1;
     }
 }
 enum state get_next_state_usebasic(game* g, void* input_data) {

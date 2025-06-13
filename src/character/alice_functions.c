@@ -121,7 +121,7 @@ int alice_open_game(game* g, int player_id, int target_id, int revealed_cards, i
     
     // 每有一張對手不能展示的牌獲得傷害+O
     int missing_cards = 3 - revealed_cards;
-    int o_value = calculate_o_value(get_previous_card_id(g, player_id));
+    int o_value = calculate_o_value(g->nowUsingCardID);
     damage += missing_cards * o_value;
     
     // 如果選擇了展示的牌，從基礎供應牌庫獲得相同牌
@@ -161,7 +161,7 @@ int alice_twist_game(game* g, int player_id, int target_id, int revealed_cards, 
     
     // 每有一張對手不能展示的牌獲得傷害+O
     int missing_cards = 4 - revealed_cards;
-    int o_value = calculate_o_value(get_previous_card_id(g, player_id));
+    int o_value = calculate_o_value(g->nowUsingCardID);
     damage += missing_cards * o_value;
     
     // 如果選擇了展示的牌，從基礎供應牌庫獲得相同牌
@@ -201,7 +201,7 @@ int alice_control_game(game* g, int player_id, int target_id, int revealed_cards
     
     // 每有一張對手不能展示的牌獲得傷害+O
     int missing_cards = 5 - revealed_cards;
-    int o_value = calculate_o_value(get_previous_card_id(g, player_id));
+    int o_value = calculate_o_value(g->nowUsingCardID);
     damage += missing_cards * o_value;
     
     // 如果選擇了展示的牌，從基礎供應牌庫獲得相同牌

@@ -8,6 +8,15 @@
 
 // Function declarations
 void test_json_parsing();
+void test_skill_card_state_machine(game* g);
+
+// State machine function declarations (from state_machine.c)
+bool validate_use_skill(game* g, void* input_data);
+void process_use_skill_action(game* g, void* input_data);
+enum state get_next_state_use_skill(game* g, void* input_data);
+bool validate_usebasic(game* g, void* input_data);
+void process_usebasic_action(game* g, void* input_data);
+enum state get_next_state_usebasic(game* g, void* input_data);
 
 void print_usage() {
     printf("Test Framework for Twisted Fables\n");
@@ -21,7 +30,8 @@ void print_usage() {
     printf("  6. high-damage       - Test high damage scenarios\n");
     printf("  7. ai-behavior       - Test AI behavior\n");
     printf("  8. json-parsing      - Test JSON parsing functionality\n");
-    printf("  9. custom            - Custom test scenario\n\n");
+    printf("  9. skill-usage       - Test skill card + basic card combo\n");
+    printf("  10. custom           - Custom test scenario\n\n");
     printf("Options:\n");
     printf("  --interactive        - Run interactive TUI test\n");
     printf("  --automated          - Run automated test sequence\n");
@@ -106,6 +116,11 @@ void run_automated_test_sequence(test_scenario scenario) {
         case TEST_JSON_PARSING:
             printf("[TEST] Testing JSON parsing functionality...\n");
             test_json_parsing();
+            break;
+            
+        case TEST_SKILL_CARD_USAGE:
+            printf("[TEST] Testing skill card + basic card combo execution...\n");
+            test_skill_card_state_machine(g);
             break;
             
         default:
@@ -326,6 +341,8 @@ int main(int argc, char* argv[]) {
         scenario = TEST_AI_BEHAVIOR;
     } else if (strcmp(scenario_name, "json-parsing") == 0) {
         scenario = TEST_JSON_PARSING;
+    } else if (strcmp(scenario_name, "skill-usage") == 0) {
+        scenario = TEST_SKILL_CARD_USAGE;
     } else if (strcmp(scenario_name, "custom") == 0) {
         scenario = TEST_CUSTOM_SCENARIO;
         if (interactive) {
@@ -370,4 +387,140 @@ int main(int argc, char* argv[]) {
     
     printf("Test completed successfully!\n");
     return 0;
+}
+void test_skill_card_state_machine(game* g) {
+    printf("  [TEST] Testing skill card + basic card combo state machine...\n");
+    
+    if (!g) {
+        printf("  [FAIL] Game state is NULL\n");
+        return;
+    }
+    
+    // Initialize card data first
+    if (!init_card_data()) {
+        printf("  [FAIL] Failed to initialize card data\n");
+        return;
+    }
+    
+    // Setup test scenario: player with skill cards and basic cards
+    player* current_player = &g->players[0];
+    
+    // Clear existing hand
+    current_player->hand.SIZE = 0;
+    
+    // Add a skill card (attack skill ID 11 - 快速射擊)
+    pushbackVector(&current_player->hand, 11);
+    
+    // Add corresponding basic attack cards (IDs 1, 2, 3)
+    pushbackVector(&current_player->hand, 1);  // 基本攻擊 LV1
+    pushbackVector(&current_player->hand, 2);  // 基本攻擊 LV2
+    
+    // Set player energy to sufficient level
+    current_player->energy = 10;
+    g->now_turn_player_id = 0;
+    
+    printf("  [TEST] Initial setup:\n");
+    printf("    Player 0 hand size: %d\n", current_player->hand.SIZE);
+    printf("    Player 0 energy: %d\n", current_player->energy);
+    printf("    Cards in hand: ");
+    for (int i = 0; i < current_player->hand.SIZE; i++) {
+        printf("%d ", current_player->hand.array[i]);
+    }
+    printf("\n");
+    
+    // Test USE_SKILL state processing
+    printf("\n  [TEST] Testing USE_SKILL state...\n");
+    
+    // Simulate USE_SKILL state with skill card index 0 (card ID 11)
+    int32_t skill_card_index = 0;
+    
+    // Test validation
+    if (validate_use_skill(g, &skill_card_index)) {
+        printf("    [PASS] USE_SKILL validation passed\n");
+        
+        // Process action
+        printf("    Processing USE_SKILL action...\n");
+        process_use_skill_action(g, &skill_card_index);
+        
+        // Check nowUsingCardID is set
+        if (g->nowUsingCardID == 11) {
+            printf("    [PASS] nowUsingCardID correctly set to %d\n", g->nowUsingCardID);
+        } else {
+            printf("    [FAIL] nowUsingCardID is %d, expected 11\n", g->nowUsingCardID);
+        }
+        
+        // Check hand size decreased
+        if (current_player->hand.SIZE == 1) {
+            printf("    [PASS] Hand size correctly decreased to %d\n", current_player->hand.SIZE);
+        } else {
+            printf("    [FAIL] Hand size is %d, expected 1\n", current_player->hand.SIZE);
+        }
+        
+        // Test state transition
+        enum state next_state = get_next_state_use_skill(g, &skill_card_index);
+        if (next_state == USEBASIC) {
+            printf("    [PASS] State transition to USEBASIC\n");
+        } else {
+            printf("    [FAIL] State transition to %d, expected USEBASIC\n", next_state);
+        }
+        
+    } else {
+        printf("    [FAIL] USE_SKILL validation failed\n");
+        return;
+    }
+    
+    // Test USEBASIC state processing
+    printf("\n  [TEST] Testing USEBASIC state...\n");
+    
+    // Simulate USEBASIC state with basic card index 0 (should be basic card ID 1)
+    int32_t basic_card_index = 0;
+    
+    // Test validation
+    if (validate_usebasic(g, &basic_card_index)) {
+        printf("    [PASS] USEBASIC validation passed\n");
+        
+        // Store initial values for comparison
+        int initial_hand_size = current_player->hand.SIZE;
+        int initial_usecards_size = current_player->usecards.SIZE;
+        
+        // Process action
+        printf("    Processing USEBASIC action (skill+basic combo execution)...\n");
+        process_usebasic_action(g, &basic_card_index);
+        
+        // Check hand size decreased
+        if (current_player->hand.SIZE == initial_hand_size - 1) {
+            printf("    [PASS] Hand size correctly decreased to %d\n", current_player->hand.SIZE);
+        } else {
+            printf("    [FAIL] Hand size is %d, expected %d\n", current_player->hand.SIZE, initial_hand_size - 1);
+        }
+        
+        // Check usecards increased (both skill and basic cards added)
+        if (current_player->usecards.SIZE == initial_usecards_size + 2) {
+            printf("    [PASS] Usecards size correctly increased to %d (skill + basic)\n", current_player->usecards.SIZE);
+        } else {
+            printf("    [FAIL] Usecards size is %d, expected %d\n", current_player->usecards.SIZE, initial_usecards_size + 2);
+        }
+        
+        // Check nowUsingCardID reset
+        if (g->nowUsingCardID == -1) {
+            printf("    [PASS] nowUsingCardID correctly reset to -1\n");
+        } else {
+            printf("    [FAIL] nowUsingCardID is %d, expected -1\n", g->nowUsingCardID);
+        }
+        
+        // Test state transition
+        enum state next_state = get_next_state_usebasic(g, &basic_card_index);
+        if (next_state == CHOOSE_MOVE) {
+            printf("    [PASS] State transition to CHOOSE_MOVE\n");
+        } else {
+            printf("    [FAIL] State transition to %d, expected CHOOSE_MOVE\n", next_state);
+        }
+        
+    } else {
+        printf("    [FAIL] USEBASIC validation failed\n");
+        return;
+    }
+    
+    printf("\n  [TEST] Skill card + basic card combo test completed\n");
+    printf("  [INFO] Check the debug logs above to verify proper timing of effect execution\n");
 }

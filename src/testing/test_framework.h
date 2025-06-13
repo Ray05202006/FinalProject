@@ -16,6 +16,7 @@ typedef enum {
     TEST_HIGH_DAMAGE_SCENARIO,
     TEST_AI_BEHAVIOR,
     TEST_JSON_PARSING,
+    TEST_SKILL_CARD_USAGE,
     TEST_CUSTOM_SCENARIO
 } test_scenario;
 

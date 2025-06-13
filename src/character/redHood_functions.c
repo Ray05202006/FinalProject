@@ -678,8 +678,13 @@ int redHood_calculate_o_value(game* g, uint8_t player_id) {
     // The O value represents the level of the basic card being used
     if (!g || player_id >= 4) return 0;
     
+    // DEBUG: Log what card ID we're calculating O value for
+    log_engine("DEBUG: redHood_calculate_o_value called with nowUsingCardID: %d", g->nowUsingCardID);
+    
     // Use the unified O value calculation function
-    return calculate_o_value(get_previous_card_id(g, 0)); // Use player 0 as default since this is a helper
+    int o_value = calculate_o_value(g->nowUsingCardID);
+    log_engine("DEBUG: redHood_calculate_o_value returning: %d", o_value);
+    return o_value;
 }
 
 void redHood_apply_knockback(game* g, uint8_t attacker_id, uint8_t target_id, int distance) {

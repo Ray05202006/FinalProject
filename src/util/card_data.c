@@ -1,5 +1,6 @@
 #include "card_data.h"
 #include "json_parser.h"
+#include "../core/game_engine.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -202,6 +203,7 @@ int calculate_o_value(int32_t card_id) {
     }
     
     // Check if this is a basic card type that contributes to O value
+    log_engine("DEBUG: calculate_o_value for card ID %d, type: %d", card_id, card->type);
     switch (card->type) {
         case CARD_TYPE_ATTACK:
         case CARD_TYPE_DEFENSE:
@@ -212,6 +214,7 @@ int calculate_o_value(int32_t card_id) {
             return card->level;
         default:
             // For skill cards and other card types, O value is 0
+            log_engine("DEBUG: O value for card ID %d (non-basic card): 0", card_id);
             return 0;
     }
 }
