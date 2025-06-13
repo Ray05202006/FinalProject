@@ -243,7 +243,7 @@ void setup_basicBuyDeck(game* current_game_state) {
     for (int j = 0; j < count; j++) {
         log_engine("DEBUG: Adding LV1 attack card ID %d", found_cards[j]);
         for (int i = 0; i < 18; i++) {
-            if (current_game_state->basicBuyDeck[0][0].SIZE < MAX_DECK_SIZE) {
+            if (current_game_state->basicBuyDeck[0][0].SIZE < 256) {
                 pushbackVector(&current_game_state->basicBuyDeck[0][0], found_cards[j]); // LV1 attack
             }
         }
@@ -252,7 +252,7 @@ void setup_basicBuyDeck(game* current_game_state) {
     get_basic_cards_by_type_level(CARD_TYPE_ATTACK, 2, found_cards, &count);
     for (int j = 0; j < count; j++) {
         for (int i = 0; i < 18; i++) {
-            if (current_game_state->basicBuyDeck[0][1].SIZE < MAX_DECK_SIZE) {
+            if (current_game_state->basicBuyDeck[0][1].SIZE < 256) {
                 pushbackVector(&current_game_state->basicBuyDeck[0][1], found_cards[j]); // LV2 attack
             }
         }
@@ -261,7 +261,7 @@ void setup_basicBuyDeck(game* current_game_state) {
     get_basic_cards_by_type_level(CARD_TYPE_ATTACK, 3, found_cards, &count);
     for (int j = 0; j < count; j++) {
         for (int i = 0; i < 18; i++) {
-            if (current_game_state->basicBuyDeck[0][2].SIZE < MAX_DECK_SIZE) {
+            if (current_game_state->basicBuyDeck[0][2].SIZE < 256) {
                 pushbackVector(&current_game_state->basicBuyDeck[0][2], found_cards[j]); // LV3 attack
             }
         }
@@ -273,7 +273,7 @@ void setup_basicBuyDeck(game* current_game_state) {
     for (int j = 0; j < count; j++) {
         log_engine("DEBUG: Adding LV1 defense card ID %d", found_cards[j]);
         for (int i = 0; i < 18; i++) {
-            if (current_game_state->basicBuyDeck[1][0].SIZE < MAX_DECK_SIZE) {
+            if (current_game_state->basicBuyDeck[1][0].SIZE < 256) {
                 pushbackVector(&current_game_state->basicBuyDeck[1][0], found_cards[j]); // LV1 defense
             }
         }
@@ -282,7 +282,7 @@ void setup_basicBuyDeck(game* current_game_state) {
     get_basic_cards_by_type_level(CARD_TYPE_DEFENSE, 2, found_cards, &count);
     for (int j = 0; j < count; j++) {
         for (int i = 0; i < 18; i++) {
-            if (current_game_state->basicBuyDeck[1][1].SIZE < MAX_DECK_SIZE) {
+            if (current_game_state->basicBuyDeck[1][1].SIZE < 256) {
                 pushbackVector(&current_game_state->basicBuyDeck[1][1], found_cards[j]); // LV2 defense
             }
         }
@@ -291,7 +291,7 @@ void setup_basicBuyDeck(game* current_game_state) {
     get_basic_cards_by_type_level(CARD_TYPE_DEFENSE, 3, found_cards, &count);
     for (int j = 0; j < count; j++) {
         for (int i = 0; i < 18; i++) {
-            if (current_game_state->basicBuyDeck[1][2].SIZE < MAX_DECK_SIZE) {
+            if (current_game_state->basicBuyDeck[1][2].SIZE < 256) {
                 pushbackVector(&current_game_state->basicBuyDeck[1][2], found_cards[j]); // LV3 defense
             }
         }
@@ -301,7 +301,7 @@ void setup_basicBuyDeck(game* current_game_state) {
     get_basic_cards_by_type_level(CARD_TYPE_MOVE, 1, found_cards, &count);
     for (int j = 0; j < count; j++) {
         for (int i = 0; i < 18; i++) {
-            if (current_game_state->basicBuyDeck[2][0].SIZE < MAX_DECK_SIZE) {
+            if (current_game_state->basicBuyDeck[2][0].SIZE < 256) {
                 pushbackVector(&current_game_state->basicBuyDeck[2][0], found_cards[j]); // LV1 move
             }
         }
@@ -310,7 +310,7 @@ void setup_basicBuyDeck(game* current_game_state) {
     get_basic_cards_by_type_level(CARD_TYPE_MOVE, 2, found_cards, &count);
     for (int j = 0; j < count; j++) {
         for (int i = 0; i < 18; i++) {
-            if (current_game_state->basicBuyDeck[2][1].SIZE < MAX_DECK_SIZE) {
+            if (current_game_state->basicBuyDeck[2][1].SIZE < 256) {
                 pushbackVector(&current_game_state->basicBuyDeck[2][1], found_cards[j]); // LV2 move
             }
         }
@@ -319,7 +319,7 @@ void setup_basicBuyDeck(game* current_game_state) {
     get_basic_cards_by_type_level(CARD_TYPE_MOVE, 3, found_cards, &count);
     for (int j = 0; j < count; j++) {
         for (int i = 0; i < 18; i++) {
-            if (current_game_state->basicBuyDeck[2][2].SIZE < MAX_DECK_SIZE) {
+            if (current_game_state->basicBuyDeck[2][2].SIZE < 256) {
                 pushbackVector(&current_game_state->basicBuyDeck[2][2], found_cards[j]); // LV3 move
             }
         }
@@ -329,7 +329,7 @@ void setup_basicBuyDeck(game* current_game_state) {
     get_basic_cards_by_type_level(CARD_TYPE_GENERAL, 1, found_cards, &count);
     for (int j = 0; j < count; j++) {
         for (int i = 0; i < 18; i++) {
-            if (current_game_state->basicBuyDeck[3][0].SIZE < MAX_DECK_SIZE) {
+            if (current_game_state->basicBuyDeck[3][0].SIZE < 256) {
                 pushbackVector(&current_game_state->basicBuyDeck[3][0], found_cards[j]); // General
             }
         }

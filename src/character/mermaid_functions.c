@@ -140,7 +140,7 @@ int mermaid_siren_call(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害1+O
-    int o_value = calculate_o_value(g->nowUsingCardID);
+    int o_value = calculate_o_value(get_previous_card_id(g, player_id));
     int damage = 1 + o_value;
     
     // 如果對手位於觸手格子，傷害+1
@@ -173,7 +173,7 @@ int mermaid_siren_song(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害2+O
-    int o_value = calculate_o_value(g->nowUsingCardID);
+    int o_value = calculate_o_value(get_previous_card_id(g, player_id));
     int damage = 2 + o_value;
     
     // 如果對手位於觸手格子，傷害+2
@@ -206,7 +206,7 @@ int mermaid_siren_scream(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害3+O
-    int o_value = calculate_o_value(g->nowUsingCardID);
+    int o_value = calculate_o_value(get_previous_card_id(g, player_id));
     int damage = 3 + o_value;
     
     // 如果對手位於觸手格子，傷害+3
@@ -243,7 +243,7 @@ int mermaid_surging_fury(game* g, int player_id, int target_id, int move_to_tent
     
     // 如果對手位於觸手格子，對他造成O點傷害
     if (mermaid_is_target_on_tentacle(g, player_id, target_id)) {
-        int o_value = calculate_o_value(g->nowUsingCardID);
+        int o_value = calculate_o_value(get_previous_card_id(g, player_id));
         mermaid_apply_damage(target, o_value);
     }
     
@@ -279,7 +279,7 @@ int mermaid_erupting_fury(game* g, int player_id, int target_id, int move_to_ten
     
     // 如果對手位於觸手格子，對他造成O點傷害
     if (mermaid_is_target_on_tentacle(g, player_id, target_id)) {
-        int o_value = calculate_o_value(g->nowUsingCardID);
+        int o_value = calculate_o_value(get_previous_card_id(g, player_id));
         mermaid_apply_damage(target, o_value);
     }
     
@@ -315,7 +315,7 @@ int mermaid_vengeful_fury(game* g, int player_id, int target_id, int move_to_ten
     
     // 如果對手位於觸手格子，對他造成O點傷害
     if (mermaid_is_target_on_tentacle(g, player_id, target_id)) {
-        int o_value = calculate_o_value(g->nowUsingCardID);
+        int o_value = calculate_o_value(get_previous_card_id(g, player_id));
         mermaid_apply_damage(target, o_value);
     }
     

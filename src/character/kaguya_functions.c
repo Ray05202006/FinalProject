@@ -48,7 +48,7 @@ int kaguya_enlightened_light(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害1+O
-    int o_value = calculate_o_value(g->nowUsingCardID);
+    int o_value = calculate_o_value(get_previous_card_id(g, player_id));
     int damage = 1 + o_value;
     
     // 當前擁有3點防禦即獲得傷害+1
@@ -75,7 +75,7 @@ int kaguya_enlightened_glory(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害2+O
-    int o_value = calculate_o_value(g->nowUsingCardID);
+    int o_value = calculate_o_value(get_previous_card_id(g, player_id));
     int damage = 2 + o_value;
     
     // 當前擁有3點防禦即獲得傷害+1
@@ -102,7 +102,7 @@ int kaguya_enlightened_avatar(game* g, int player_id, int target_id) {
     player* target = &g->players[target_id];
     
     // 基礎傷害3+O
-    int o_value = calculate_o_value(g->nowUsingCardID);
+    int o_value = calculate_o_value(get_previous_card_id(g, player_id));
     int damage = 3 + o_value;
     
     // 當前擁有3點防禦即獲得傷害+1
@@ -127,7 +127,7 @@ int kaguya_confused_echo(game* g, int player_id) {
     player* p = &g->players[player_id];
     
     // 防禦1+O
-    int o_value = calculate_o_value(g->nowUsingCardID);
+    int o_value = calculate_o_value(get_previous_card_id(g, player_id));
     int defense = 1 + o_value;
     
     // 獲得防禦值
@@ -153,7 +153,7 @@ int kaguya_ancient_echo(game* g, int player_id) {
     player* p = &g->players[player_id];
     
     // 防禦2+O
-    int o_value = calculate_o_value(g->nowUsingCardID);
+    int o_value = calculate_o_value(get_previous_card_id(g, player_id));
     int defense = 2 + o_value;
     
     // 獲得防禦值
@@ -179,7 +179,7 @@ int kaguya_divine_summon(game* g, int player_id) {
     player* p = &g->players[player_id];
     
     // 防禦3+O
-    int o_value = calculate_o_value(g->nowUsingCardID);
+    int o_value = calculate_o_value(get_previous_card_id(g, player_id));
     int defense = 3 + o_value;
     
     // 獲得防禦值

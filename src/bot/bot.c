@@ -189,7 +189,8 @@ bool bot_should_focus(game* game_state) {
     player* bot_player = &game_state->players[bot_player_id];
     
     // Focus is only allowed as the first action of the turn
-    if (!game_state->first_action_of_turn) {
+    // Remove first_action_of_turn check - not in architecture
+    if (false) { // Always skip this block
         return false;
     }
     

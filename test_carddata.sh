@@ -35,6 +35,7 @@ gcc -g -Wall -Wextra \
     src/util/json_parser.c \
     src/core/game_engine.c \
     src/core/energy_system.c \
+    src/core/card_effects.c \
     src/core/validation.c \
     src/core/state_machine.c \
     src/testing/test_framework.c \

@@ -747,7 +747,7 @@ void display_game_state_with_selection(game *current_game_state, selection_state
     layout_info_t layout;
     calculate_main_layout(&layout, true); // Selection mode
     
-    int metadata_row = layout.start_y + layout.main_height + 1;
+    int metadata_row = layout.start_y + layout.main_height;
     
     // Draw the main outer box
     attron(COLOR_PAIR(7));
@@ -797,7 +797,7 @@ void display_game_state_with_selection(game *current_game_state, selection_state
     }
     
     // Basic deck
-    int basic_deck_x = layout.main_width - layout.inner_x - 20;
+    int basic_deck_x = layout.inner_x + (play_area_width + spacing) * 2;
     draw_highlighted_box(basic_deck_x, row, 18, 7, selection->highlighted_box == BOX_BASIC_DECK);
     mvprintw(row, basic_deck_x + 2, "基礎牌庫");
     // Calculate and display total basic cards
@@ -968,9 +968,10 @@ void display_game_state_with_selection(game *current_game_state, selection_state
     // Game metadata
     attron(COLOR_PAIR(6));
     int metadata_x = layout.start_x + 2;
-    mvprintw(metadata_row, metadata_x, "Current Turn: Player %d (%s)\t\t\tGame Mode: %s\t\t\tRelic Mode: %s", 
+    mvprintw(metadata_row, metadata_x, "Current Turn: Player %d (%s) Energy:%d\tGame Mode: %s\t\t\tRelic Mode: %s", 
              current_game_state->now_turn_player_id,
              current_game_state->now_turn_player_id == 0 ? "You" : "AI",
+             current_game_state->players[current_game_state->now_turn_player_id].energy,
              current_game_state->playerMode == 0 ? "1v1" :
              current_game_state->playerMode == 1 ? "2v2" : "Unknown",
              current_game_state->relicMode == 0 ? "Off" : "On");

@@ -164,7 +164,7 @@ void setup_game(uint8_t player0_character, uint8_t player1_character) {
     current_game_state.nowMOV = 0;
     current_game_state.nowUsingCardID = 0;
     current_game_state.totalDamage = 0;
-    current_game_state.first_action_of_turn = true;
+    // Remove first_action_of_turn reference - not in architecture
 
     // Clear relics array
     memset(current_game_state.relic, 0, sizeof(current_game_state.relic));
@@ -298,7 +298,7 @@ void process_turn_start_phase(game* g) {
     g->nowMOV = 0;
     g->nowUsingCardID = 0;
     g->totalDamage = 0;
-    g->first_action_of_turn = true;
+    // Remove first_action_of_turn reference - not in architecture
     
     // Character-specific turn start effects
     switch(current_player->character) {
@@ -409,5 +409,29 @@ void apply_damage_to_player(game* g, uint8_t target_player_id, int damage) {
     
     log_engine("Applied %d damage to player %d, remaining life: %d", 
                damage, target_player_id, target->life);
+}
+
+// ========== Card History Helper Implementation ==========
+
+/**
+ * 獲取玩家前一張使用的卡牌ID
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @return 前一張卡牌的ID，如果沒有前一張卡牌則返回0
+ */
+int32_t get_previous_card_id(game* g, uint8_t player_id) {
+    if (!g || player_id >= 4) return 0;
+    
+    player* p = &g->players[player_id];
+    
+    // 從 usecards 向量獲取最後一張使用的卡牌
+    if (p->usecards.SIZE > 0) {
+        int32_t previous_card = p->usecards.array[p->usecards.SIZE - 1];
+        log_engine("Previous card ID for player %d: %d", player_id, previous_card);
+        return previous_card;
+    }
+    
+    log_engine("No previous card found for player %d", player_id);
+    return 0; // 沒有前一張卡牌
 }
 

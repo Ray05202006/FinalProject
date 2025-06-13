@@ -339,13 +339,13 @@ void test_energy_system_integration() {
     initial_energy = g->players[player_id].energy;
     
     bool can_afford = energy_can_afford_card(g, player_id, card_id);
-    printf("\nTesting skill card energy cost:\n");
+    printf("\nTesting skill card energy consumption:\n");
     printf("  Card ID: %d (expected energy cost: 2)\n", card_id);
     printf("  Player energy: %d\n", initial_energy);
     printf("  Can afford: %s\n", can_afford ? "Yes" : "No");
     
     if (can_afford) {
-        energy_consume_card_purchase_cost(g, player_id, card_id);
+        consume_skill_card_energy_cost(g, player_id, card_id);
         final_energy = g->players[player_id].energy;
         printf("  Energy after consumption: %d\n", final_energy);
         test_passed = (final_energy == initial_energy - 2);
@@ -354,7 +354,7 @@ void test_energy_system_integration() {
     }
     
     add_test_result("Skill Card Energy Consumption", test_passed, 
-                   test_passed ? "" : "Energy consumption mismatch");
+                   test_passed ? "" : "Energy consumption for skill card usage mismatch");
 }
 
 void test_card_type_validation() {

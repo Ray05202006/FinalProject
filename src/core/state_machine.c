@@ -199,7 +199,7 @@ bool validate_use_atk(game* g, void* input_data) {
 void process_use_atk_action(game* g, void* input_data) {
     if (!g || !input_data) return;
     
-    g->first_action_of_turn = false;
+    // Remove first_action_of_turn reference - not in architecture
     
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
@@ -317,7 +317,7 @@ bool validate_use_def(game* g, void* input_data) {
 void process_use_def_action(game* g, void* input_data) {
     if (!g || !input_data) return;
     
-    g->first_action_of_turn = false;
+    // Remove first_action_of_turn reference - not in architecture
     
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
@@ -398,7 +398,7 @@ bool validate_use_mov(game* g, void* input_data) {
 void process_use_mov_action(game* g, void* input_data) {
     if (!g || !input_data) return;
     
-    g->first_action_of_turn = false;
+    // Remove first_action_of_turn reference - not in architecture
     
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
@@ -479,7 +479,7 @@ bool validate_use_skill(game* g, void* input_data) {
 void process_use_skill_action(game* g, void* input_data) {
     if (!g || !input_data) return;
     
-    g->first_action_of_turn = false;
+    // Remove first_action_of_turn reference - not in architecture
     
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
@@ -489,17 +489,32 @@ void process_use_skill_action(game* g, void* input_data) {
         return;
     }
     
-    // Map index to specific skill deck
+    // Get card ID from hand
     int32_t card_id = -1;
     if(current_player->hand.SIZE > 0) card_id = current_player->hand.array[*card_index];
+    
     if (card_id != -1) {
-        // Add skill card to usecards
+        // First, add skill card to usecards (this makes it the "previous card" for effects)
         pushbackVector(&current_player->usecards, card_id);
         
-        // Remove from nand deck
+        // Remove from hand
         eraseVector(&current_player->hand, *card_index);
         
+        // Update nowUsingCardID
         g->nowUsingCardID = card_id;
+        
+        // Execute card effect using unified system
+        card_effect_result result = execute_card_effect(g, g->now_turn_player_id, card_id, 
+                                                       1 - g->now_turn_player_id, NULL);
+        
+        if (result.success) {
+            log_engine("Skill card ID %d executed successfully: %d damage, %d healing, %d energy consumed", 
+                       card_id, result.damage_dealt, result.healing_done, result.energy_consumed);
+        } else {
+            log_engine("Card effect execution failed: %s", result.error_message ? result.error_message : "Unknown error");
+            return; // Stop processing if card effect failed
+        }
+        
         log_engine("Skill card ID %d used from hand", card_id);
     }
 }
@@ -532,7 +547,7 @@ bool validate_buy_card_type(game* g, void* input_data) {
 void process_buy_card_type_action(game* g, void* input_data) {
     if (!g || !input_data) return;
     
-    g->first_action_of_turn = false;
+    // Remove first_action_of_turn reference - not in architecture
     
     int32_t* card_type = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
@@ -614,7 +629,8 @@ bool validate_remove_hg(game* g, void* input_data) {
     if (*card_index == 0) return true; // 0 means cancel
     
     // Check if this is the first action of the turn - Focus can only be used as first action
-    if (!g->first_action_of_turn) {
+    // Remove first_action_of_turn check - not in architecture
+    if (false) { // Always skip this block
         log_engine("Focus operation rejected: not the first action of the turn");
         return false;
     }
@@ -842,37 +858,29 @@ void process_usebasic_action(game* g, void* input_data) {
     
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_index < 0 || *card_index >= current_player->hand.SIZE) {
+        log_engine("Invalid card index %d for basic card usage", *card_index);
+        return;
+    }
+    
     int32_t card_id = current_player->hand.array[*card_index];
-    card_effect_result result = {0}; // Initialize to zero
-
-    if(current_player->character == LITTLE_RED_RIDING_HOOD) {
-        execute_red_hood_card_effect(g, g->now_turn_player_id, g->nowUsingCardID, 1 - g->now_turn_player_id, false, &result);
-    } else if(current_player->character == SLEEPING_BEAUTY) {
-        execute_sleeping_beauty_card_effect(g, g->now_turn_player_id, g->nowUsingCardID, 1 - g->now_turn_player_id, false, &result);
+    
+    if (card_id != -1) {
+        // First, add basic card to usecards (this makes it the "previous card" for future effects)
+        pushbackVector(&current_player->usecards, card_id);
+        
+        // Remove from hand
+        eraseVector(&current_player->hand, *card_index);
+        
+        // Update nowUsingCardID
+        g->nowUsingCardID = card_id;
+        
+        // Use unified basic card system with energy integration
+        use_basic_card_with_energy(g, g->now_turn_player_id, card_id);
+        
+        log_engine("Basic card ID %d used from hand", card_id);
     }
-
-
-
-
-    if(result.success && result.error_message == NULL) {
-        g->nowATK += result.damage_dealt;
-        g->players[g->now_turn_player_id].energy -= result.energy_consumed;
-        g->players[g->now_turn_player_id].life += result.healing_done;
-        if (card_id != -1) {
-            // Add skill card to usecards
-            pushbackVector(&current_player->usecards, card_id);
-            
-            // Remove from nand deck
-            eraseVector(&current_player->hand, *card_index);
-            
-            g->nowUsingCardID = card_id;
-            log_engine("Skill card ID %d used from hand", card_id);
-        }
-    } else {
-        log_engine("Card effect execution failed: %s", result.error_message ? result.error_message : "Unknown error");
-        return; // Stop processing if card effect failed
-    }
-
 }
 enum state get_next_state_usebasic(game* g, void* input_data) {
     if (!g || !input_data) return USEBASIC;
@@ -892,7 +900,7 @@ bool validate_use_metamorphosis(game* g, void* input_data) {
 void process_use_metamorphosis_action(game* g, void* input_data) {
     if (!g || !input_data) return;
     
-    g->first_action_of_turn = false;
+    // Remove first_action_of_turn reference - not in architecture
     
     player* current_player = &g->players[g->now_turn_player_id];
     
