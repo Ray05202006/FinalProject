@@ -47,6 +47,82 @@ bool validate_use_metamorphosis(game* g, void* input_data);
 void process_use_metamorphosis_action(game* g, void* input_data);
 enum state get_next_state_use_metamorphosis(game* g, void* input_data);
 
+bool validate_use_posion(game* g, void* input_data);
+void process_use_posion_action(game* g, void* input_data);
+enum state get_next_state_use_posion(game* g, void* input_data);
+
+bool validate_choose_special_card(game* g, void* input_data);
+void process_choose_special_card_action(game* g, void* input_data);
+enum state get_next_state_choose_special_card(game* g, void* input_data);
+
+bool validate_shuffle_posion_to_deck(game* g, void* input_data);
+void process_shuffle_posion_to_deck_action(game* g, void* input_data);
+enum state get_next_state_shuffle_posion_to_deck(game* g, void* input_data);
+
+bool validate_drop_h(game* g, void* input_data);
+void process_drop_h_action(game* g, void* input_data);
+enum state get_next_state_drop_h(game* g, void* input_data);
+
+bool validate_knockback(game* g, void* input_data);
+void process_knockback_action(game* g, void* input_data);
+enum state get_next_state_knockback(game* g, void* input_data);
+
+bool validate_move_target(game* g, void* input_data);
+void process_move_target_action(game* g, void* input_data);
+enum state get_next_state_move_target(game* g, void* input_data);
+
+bool validate_put_target_position(game* g, void* input_data);
+void process_put_target_position_action(game* g, void* input_data);
+enum state get_next_state_put_target_position(game* g, void* input_data);
+
+bool validate_sleep_atk_herself(game* g, void* input_data);
+void process_sleep_atk_herself_action(game* g, void* input_data);
+enum state get_next_state_sleep_atk_herself(game* g, void* input_data);
+
+bool validate_use_awaken_token(game* g, void* input_data);
+void process_use_awaken_token_action(game* g, void* input_data);
+enum state get_next_state_use_awaken_token(game* g, void* input_data);
+
+bool validate_lost_life_for_useskill(game* g, void* input_data);
+void process_lost_life_for_useskill_action(game* g, void* input_data);
+enum state get_next_state_lost_life_for_useskill(game* g, void* input_data);
+
+bool validate_recycle_card(game* g, void* input_data);
+void process_recycle_card_action(game* g, void* input_data);
+enum state get_next_state_recycle_card(game* g, void* input_data);
+
+bool validate_choose_identity(game* g, void* input_data);
+void process_choose_identity_action(game* g, void* input_data);
+enum state get_next_state_choose_identity(game* g, void* input_data);
+
+bool validate_change_identity(game* g, void* input_data);
+void process_change_identity_action(game* g, void* input_data);
+enum state get_next_state_change_identity(game* g, void* input_data);
+
+bool validate_choosecards(game* g, void* input_data);
+void process_choosecards_action(game* g, void* input_data);
+enum state get_next_state_choosecards(game* g, void* input_data);
+
+bool validate_take_to_hand(game* g, void* input_data);
+void process_take_to_hand_action(game* g, void* input_data);
+enum state get_next_state_take_to_hand(game* g, void* input_data);
+
+bool validate_keep_or_back(game* g, void* input_data);
+void process_keep_or_back_action(game* g, void* input_data);
+enum state get_next_state_keep_or_back(game* g, void* input_data);
+
+bool validate_lost_life_for_removecard(game* g, void* input_data);
+void process_lost_life_for_removecard_action(game* g, void* input_data);
+enum state get_next_state_lost_life_for_removecard(game* g, void* input_data);
+
+bool validate_kaguya_move_target(game* g, void* input_data);
+void process_kaguya_move_target_action(game* g, void* input_data);
+enum state get_next_state_kaguya_move_target(game* g, void* input_data);
+
+bool validate_choose_card_back(game* g, void* input_data);
+void process_choose_card_back_action(game* g, void* input_data);
+enum state get_next_state_choose_card_back(game* g, void* input_data);
+
 // Initialize state machine with handlers
 void init_state_machine(state_handler* state_handlers) {
     // Initialize all handlers to NULL first
@@ -108,13 +184,125 @@ void init_state_machine(state_handler* state_handlers) {
     
     // Setup USE_METAMORPHOSIS state handler
     state_handlers[USE_METAMORPHOSIS].current_state = USE_METAMORPHOSIS;
-    state_handlers[USE_METAMORPHOSIS].validate_input = NULL; // No input validation for now
-    state_handlers[USE_METAMORPHOSIS].process_action = NULL; // No action processing for now
-    state_handlers[USE_METAMORPHOSIS].get_next_state = NULL; // No next state for now
+    state_handlers[USE_METAMORPHOSIS].validate_input = validate_use_metamorphosis;
+    state_handlers[USE_METAMORPHOSIS].process_action = process_use_metamorphosis_action;
+    state_handlers[USE_METAMORPHOSIS].get_next_state = get_next_state_use_metamorphosis;
 
-    //
+    // Setup USE_POSION state handler
+    state_handlers[USE_POSION].current_state = USE_POSION;
+    state_handlers[USE_POSION].validate_input = validate_use_posion;
+    state_handlers[USE_POSION].process_action = process_use_posion_action;
+    state_handlers[USE_POSION].get_next_state = get_next_state_use_posion;
     
-    log_engine("State machine initialized");
+    // Setup CHOOSE_SPECIAL_CARD state handler
+    state_handlers[CHOOSE_SPECIAL_CARD].current_state = CHOOSE_SPECIAL_CARD;
+    state_handlers[CHOOSE_SPECIAL_CARD].validate_input = validate_choose_special_card;
+    state_handlers[CHOOSE_SPECIAL_CARD].process_action = process_choose_special_card_action;
+    state_handlers[CHOOSE_SPECIAL_CARD].get_next_state = get_next_state_choose_special_card;
+    
+    // Setup SHUFFLE_POSION_TO_DECK state handler
+    state_handlers[SHUFFLE_POSION_TO_DECK].current_state = SHUFFLE_POSION_TO_DECK;
+    state_handlers[SHUFFLE_POSION_TO_DECK].validate_input = validate_shuffle_posion_to_deck;
+    state_handlers[SHUFFLE_POSION_TO_DECK].process_action = process_shuffle_posion_to_deck_action;
+    state_handlers[SHUFFLE_POSION_TO_DECK].get_next_state = get_next_state_shuffle_posion_to_deck;
+    
+    // Setup DROP_H state handler
+    state_handlers[DROP_H].current_state = DROP_H;
+    state_handlers[DROP_H].validate_input = validate_drop_h;
+    state_handlers[DROP_H].process_action = process_drop_h_action;
+    state_handlers[DROP_H].get_next_state = get_next_state_drop_h;
+    
+    // Setup KNOCKBACK state handler
+    state_handlers[KNOCKBACK].current_state = KNOCKBACK;
+    state_handlers[KNOCKBACK].validate_input = validate_knockback;
+    state_handlers[KNOCKBACK].process_action = process_knockback_action;
+    state_handlers[KNOCKBACK].get_next_state = get_next_state_knockback;
+    
+    // Setup MOVE_TARGET state handler
+    state_handlers[MOVE_TARGET].current_state = MOVE_TARGET;
+    state_handlers[MOVE_TARGET].validate_input = validate_move_target;
+    state_handlers[MOVE_TARGET].process_action = process_move_target_action;
+    state_handlers[MOVE_TARGET].get_next_state = get_next_state_move_target;
+    
+    // Setup PUT_TARGET_POSITION state handler
+    state_handlers[PUT_TARGET_POSITION].current_state = PUT_TARGET_POSITION;
+    state_handlers[PUT_TARGET_POSITION].validate_input = validate_put_target_position;
+    state_handlers[PUT_TARGET_POSITION].process_action = process_put_target_position_action;
+    state_handlers[PUT_TARGET_POSITION].get_next_state = get_next_state_put_target_position;
+    
+    // Setup SLEEP_ATK_HERTSELF state handler (Sleeping Beauty)
+    state_handlers[SLEEP_ATK_HERTSELF].current_state = SLEEP_ATK_HERTSELF;
+    state_handlers[SLEEP_ATK_HERTSELF].validate_input = validate_sleep_atk_herself;
+    state_handlers[SLEEP_ATK_HERTSELF].process_action = process_sleep_atk_herself_action;
+    state_handlers[SLEEP_ATK_HERTSELF].get_next_state = get_next_state_sleep_atk_herself;
+    
+    // Setup USE_AWAKEN_TOKEN state handler (Sleeping Beauty)
+    state_handlers[USE_AWAKEN_TOKEN].current_state = USE_AWAKEN_TOKEN;
+    state_handlers[USE_AWAKEN_TOKEN].validate_input = validate_use_awaken_token;
+    state_handlers[USE_AWAKEN_TOKEN].process_action = process_use_awaken_token_action;
+    state_handlers[USE_AWAKEN_TOKEN].get_next_state = get_next_state_use_awaken_token;
+    
+    // Setup LOST_LIFE_FOR_USESKILL state handler (Sleeping Beauty)
+    state_handlers[LOST_LIFE_FOR_USESKILL].current_state = LOST_LIFE_FOR_USESKILL;
+    state_handlers[LOST_LIFE_FOR_USESKILL].validate_input = validate_lost_life_for_useskill;
+    state_handlers[LOST_LIFE_FOR_USESKILL].process_action = process_lost_life_for_useskill_action;
+    state_handlers[LOST_LIFE_FOR_USESKILL].get_next_state = get_next_state_lost_life_for_useskill;
+    
+    // Setup RECYCLE_CARD state handler (Sleeping Beauty)
+    state_handlers[RECYCLE_CARD].current_state = RECYCLE_CARD;
+    state_handlers[RECYCLE_CARD].validate_input = validate_recycle_card;
+    state_handlers[RECYCLE_CARD].process_action = process_recycle_card_action;
+    state_handlers[RECYCLE_CARD].get_next_state = get_next_state_recycle_card;
+    
+    // Setup CHOOSE_IDENTITY state handler (Alice)
+    state_handlers[CHOOSE_IDENTITY].current_state = CHOOSE_IDENTITY;
+    state_handlers[CHOOSE_IDENTITY].validate_input = validate_choose_identity;
+    state_handlers[CHOOSE_IDENTITY].process_action = process_choose_identity_action;
+    state_handlers[CHOOSE_IDENTITY].get_next_state = get_next_state_choose_identity;
+    
+    // Setup CHANGE_IDENTITY state handler (Alice)
+    state_handlers[CHANGE_IDENTITY].current_state = CHANGE_IDENTITY;
+    state_handlers[CHANGE_IDENTITY].validate_input = validate_change_identity;
+    state_handlers[CHANGE_IDENTITY].process_action = process_change_identity_action;
+    state_handlers[CHANGE_IDENTITY].get_next_state = get_next_state_change_identity;
+    
+    // Setup CHOOSECARDS state handler (Alice)
+    state_handlers[CHOOSECARDS].current_state = CHOOSECARDS;
+    state_handlers[CHOOSECARDS].validate_input = validate_choosecards;
+    state_handlers[CHOOSECARDS].process_action = process_choosecards_action;
+    state_handlers[CHOOSECARDS].get_next_state = get_next_state_choosecards;
+    
+    // Setup TAKE_TO_HAND state handler (Alice)
+    state_handlers[TAKE_TO_HAND].current_state = TAKE_TO_HAND;
+    state_handlers[TAKE_TO_HAND].validate_input = validate_take_to_hand;
+    state_handlers[TAKE_TO_HAND].process_action = process_take_to_hand_action;
+    state_handlers[TAKE_TO_HAND].get_next_state = get_next_state_take_to_hand;
+    
+    // Setup KEEP_OR_BACK state handler (Kaguya)
+    state_handlers[KEEP_OR_BACK].current_state = KEEP_OR_BACK;
+    state_handlers[KEEP_OR_BACK].validate_input = validate_keep_or_back;
+    state_handlers[KEEP_OR_BACK].process_action = process_keep_or_back_action;
+    state_handlers[KEEP_OR_BACK].get_next_state = get_next_state_keep_or_back;
+    
+    // Setup LOST_LIFE_FOR_REMOVECARD state handler (Kaguya)
+    state_handlers[LOST_LIFE_FOR_REMOVECARD].current_state = LOST_LIFE_FOR_REMOVECARD;
+    state_handlers[LOST_LIFE_FOR_REMOVECARD].validate_input = validate_lost_life_for_removecard;
+    state_handlers[LOST_LIFE_FOR_REMOVECARD].process_action = process_lost_life_for_removecard_action;
+    state_handlers[LOST_LIFE_FOR_REMOVECARD].get_next_state = get_next_state_lost_life_for_removecard;
+    
+    // Setup KAGUYA_MOVE_TARGET state handler (Kaguya)
+    state_handlers[KAGUYA_MOVE_TARGET].current_state = KAGUYA_MOVE_TARGET;
+    state_handlers[KAGUYA_MOVE_TARGET].validate_input = validate_kaguya_move_target;
+    state_handlers[KAGUYA_MOVE_TARGET].process_action = process_kaguya_move_target_action;
+    state_handlers[KAGUYA_MOVE_TARGET].get_next_state = get_next_state_kaguya_move_target;
+    
+    // Setup CHOOSE_CARD_BACK state handler (Kaguya)
+    state_handlers[CHOOSE_CARD_BACK].current_state = CHOOSE_CARD_BACK;
+    state_handlers[CHOOSE_CARD_BACK].validate_input = validate_choose_card_back;
+    state_handlers[CHOOSE_CARD_BACK].process_action = process_choose_card_back_action;
+    state_handlers[CHOOSE_CARD_BACK].get_next_state = get_next_state_choose_card_back;
+    
+    log_engine("State machine initialized with Sleeping Beauty, Alice, and Kaguya states");
 }
 
 // ========== CHOOSE_MOVE State Implementation ==========
@@ -954,5 +1142,1460 @@ void process_use_metamorphosis_action(game* g, void* input_data) {
 }
 enum state get_next_state_use_metamorphosis(game* g, void* input_data) {
     // No next state for now, just return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== USE_POSION State Implementation ==========
+
+bool validate_use_posion(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_index == 0) return true; // 0 means stop using cards
+    
+    // Check if card index is valid (1-based)
+    if (*card_index < 1 || *card_index > current_player->hand.SIZE) {
+        log_engine("Invalid card index %d for USE_POSION (hand size: %d)", *card_index, current_player->hand.SIZE);
+        return false;
+    }
+    
+    // Get card and check if it's a poison card (131-133) or special Snow White cards
+    int32_t card_id = current_player->hand.array[*card_index];
+    
+    // Check if it's a poison card (IDs 131-133) or Snow White special cards
+    if ((card_id >= 131 && card_id <= 133) || 
+        (card_id >= 84 && card_id <= 99)) { // Snow White skill cards range
+        return true;
+    }
+    
+    log_engine("Card ID %d is not a poison or Snow White special card", card_id);
+    return false;
+}
+
+void process_use_posion_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_index == 0) {
+        log_engine("Stopping poison card usage");
+        return;
+    }
+    
+    // Get card from hand (1-based array access)
+    int32_t card_id = current_player->hand.array[*card_index];
+    
+    log_engine("Using poison/special card ID %d", card_id);
+    
+    // Add to usecards for effect tracking
+    pushbackVector(&current_player->usecards, card_id);
+    
+    // Remove from hand (1-based: shift elements from card_index position)
+    for (int i = *card_index; i < current_player->hand.SIZE; i++) {
+        current_player->hand.array[i] = current_player->hand.array[i + 1];
+    }
+    current_player->hand.SIZE--;
+    
+    // Update nowUsingCardID for effect processing
+    g->nowUsingCardID = card_id;
+    
+    // Execute the card effect using unified system
+    int target_player_id = 1 - g->now_turn_player_id; // Target opponent
+    card_effect_result result = execute_card_effect(g, g->now_turn_player_id, card_id, 
+                                                   target_player_id, NULL);
+    
+    if (result.success) {
+        log_engine("Poison/special card ID %d executed successfully: %d damage, %d healing, %d energy consumed", 
+                   card_id, result.damage_dealt, result.healing_done, result.energy_consumed);
+    } else {
+        log_engine("Card effect execution failed: %s", result.error_message ? result.error_message : "Unknown error");
+    }
+}
+
+enum state get_next_state_use_posion(game* g, void* input_data) {
+    if (!g || !input_data) return USE_POSION;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    
+    if (*card_index == 0) {
+        // Player chose to stop using poison cards
+        return CHOOSE_MOVE;
+    }
+    
+    // Continue using poison cards or check for special state transitions
+    // Some Snow White cards might require additional states like SHUFFLE_POSION_TO_DECK
+    int32_t card_id = g->nowUsingCardID;
+    
+    // Check if this card requires a special follow-up state
+    if (card_id == 88 || card_id == 91 || card_id == 94) { // Cards that shuffle poison to deck
+        return SHUFFLE_POSION_TO_DECK;
+    }
+    
+    // Continue using poison cards
+    return USE_POSION;
+}
+
+// ========== CHOOSE_SPECIAL_CARD State Implementation ==========
+
+bool validate_choose_special_card(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_index == 0) return true; // 0 means cancel
+    
+    // Check if we have special cards available
+    if (current_player->specialDeck.SIZE == 0) {
+        log_engine("No special cards available");
+        return false;
+    }
+    
+    // Check if card index is valid (1-based)
+    if (*card_index < 1 || *card_index > current_player->specialDeck.SIZE) {
+        log_engine("Invalid special card index %d (special deck size: %d)", *card_index, current_player->specialDeck.SIZE);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_choose_special_card_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_index == 0) {
+        log_engine("Canceling special card usage");
+        return;
+    }
+    
+    // Get card from special deck (1-based access)
+    int32_t card_id = current_player->specialDeck.array[*card_index];
+    
+    log_engine("Using special card ID %d from special deck", card_id);
+    
+    // Move card from special deck to hand
+    pushbackVector(&current_player->hand, card_id);
+    
+    // Remove from special deck (1-based: shift elements)
+    for (int i = *card_index; i < current_player->specialDeck.SIZE; i++) {
+        current_player->specialDeck.array[i] = current_player->specialDeck.array[i + 1];
+    }
+    current_player->specialDeck.SIZE--;
+    
+    log_engine("Special card ID %d moved to hand", card_id);
+}
+
+enum state get_next_state_choose_special_card(game* g, void* input_data) {
+    if (!g || !input_data) return CHOOSE_SPECIAL_CARD;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    
+    if (*card_index == 0) {
+        // Cancel, return to main menu
+        return CHOOSE_MOVE;
+    }
+    
+    // After choosing a special card, return to main menu to use it
+    return CHOOSE_MOVE;
+}
+
+// ========== SHUFFLE_POSION_TO_DECK State Implementation ==========
+
+bool validate_shuffle_posion_to_deck(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* target_choice = (int32_t*)input_data;
+    
+    // 0 = cancel, 1 = confirm shuffling poison to opponent's deck
+    return (*target_choice == 0 || *target_choice == 1);
+}
+
+void process_shuffle_posion_to_deck_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* target_choice = (int32_t*)input_data;
+    
+    if (*target_choice == 0) {
+        log_engine("Canceling poison shuffle to deck");
+        return;
+    }
+    
+    log_engine("Processing SHUFFLE_POSION_TO_DECK action");
+    
+    // Get current player (Snow White) and target
+    player* current_player = &g->players[g->now_turn_player_id];
+    int target_player_id = 1 - g->now_turn_player_id;
+    player* target = &g->players[target_player_id];
+    
+    // Check if current player is Snow White and has poison system
+    if (current_player->character == 1) { // Snow White character ID
+        // Use Snow White's poison system to shuffle poison cards to target's deck
+        int poison_count = 0;
+        
+        // Determine number of poison cards to shuffle based on the card effect
+        // This should be determined by the specific card that triggered this state
+        switch (g->nowUsingCardID) {
+            case 88: // Crystal Whirlpool - shuffle 2 poison cards
+                poison_count = 2;
+                break;
+            case 91: // Tainted Feast - shuffle 3 poison cards
+                poison_count = 3;
+                break;
+            case 94: // Shattered Destiny - shuffle 4 poison cards
+                poison_count = 4;
+                break;
+            default:
+                poison_count = 1; // Default to 1 poison card
+                break;
+        }
+        
+        // Shuffle poison cards to target's deck
+        int actual_shuffled = 0;
+        for (int i = 0; i < poison_count; i++) {
+            if (current_player->snowWhite.remindPosion.SIZE > 0) {
+                // Get a poison card from Snow White's poison system
+                int32_t poison_card = popup_vector(&current_player->snowWhite.remindPosion);
+                
+                // Add to target's deck (should be shuffled, but simplified for now)
+                pushbackVector(&target->deck, poison_card);
+                actual_shuffled++;
+                
+                log_engine("Shuffled poison card ID %d to opponent's deck", poison_card);
+            } else {
+                log_engine("No more poison cards available in Snow White's system");
+                break;
+            }
+        }
+        
+        log_engine("Successfully shuffled %d poison cards to opponent's deck", actual_shuffled);
+    } else {
+        log_engine("Error: SHUFFLE_POSION_TO_DECK called by non-Snow White character %d", current_player->character);
+    }
+}
+
+enum state get_next_state_shuffle_posion_to_deck(game* g, void* input_data) {
+    if (!g || !input_data) return SHUFFLE_POSION_TO_DECK;
+    
+    int32_t* target_choice = (int32_t*)input_data;
+    
+    if (*target_choice == 0) {
+        // Cancel, return to main menu
+        return CHOOSE_MOVE;
+    }
+    
+    // After shuffling poison cards, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== DROP_H State Implementation ==========
+
+bool validate_drop_h(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_index == 0) return true; // 0 means cancel/finish
+    
+    // Check if card index is valid (1-based)
+    if (*card_index < 1 || *card_index > current_player->hand.SIZE) {
+        log_engine("Invalid card index %d for DROP_H (hand size: %d)", *card_index, current_player->hand.SIZE);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_drop_h_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_index == 0) {
+        log_engine("Finishing card drop process");
+        return;
+    }
+    
+    // Get card from hand (1-based access)
+    int32_t card_id = current_player->hand.array[*card_index];
+    
+    log_engine("Dropping card ID %d from hand to graveyard", card_id);
+    
+    // Move card from hand to graveyard
+    pushbackVector(&current_player->graveyard, card_id);
+    
+    // Remove from hand (1-based: shift elements)
+    for (int i = *card_index; i < current_player->hand.SIZE; i++) {
+        current_player->hand.array[i] = current_player->hand.array[i + 1];
+    }
+    current_player->hand.SIZE--;
+    
+    log_engine("Card ID %d dropped to graveyard. Hand size now: %d", card_id, current_player->hand.SIZE);
+}
+
+enum state get_next_state_drop_h(game* g, void* input_data) {
+    if (!g || !input_data) return DROP_H;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    
+    if (*card_index == 0) {
+        // Finished dropping cards, return to main menu
+        return CHOOSE_MOVE;
+    }
+    
+    // Continue dropping cards
+    return DROP_H;
+}
+
+// ========== KNOCKBACK State Implementation ==========
+
+bool validate_knockback(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int8_t* direction = (int8_t*)input_data;
+    
+    // Valid directions: 0 (left) or 1 (right), or -1 for cancel
+    return (*direction == -1 || *direction == 0 || *direction == 1);
+}
+
+void process_knockback_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int8_t* direction = (int8_t*)input_data;
+    
+    if (*direction == -1) {
+        log_engine("Canceling knockback action");
+        return;
+    }
+    
+    // Get target player (usually the opponent)
+    int target_player_id = 1 - g->now_turn_player_id;
+    player* target = &g->players[target_player_id];
+    
+    uint8_t current_x = target->locate[0];
+    uint8_t current_y = target->locate[1];
+    uint8_t new_x = current_x;
+    uint8_t new_y = current_y;
+    
+    log_engine("Knockback target at position (%d,%d) in direction %s", 
+               current_x, current_y, (*direction == 0) ? "left" : "right");
+    
+    // Calculate new position after knockback
+    if (*direction == 0) { // Left
+        if (new_x > 0) {
+            new_x--;
+        } else {
+            log_engine("Cannot knockback further left from position %d", new_x);
+            return;
+        }
+    } else { // Right
+        if (new_x < 8) { // Linear grid: x can be 0-8
+            new_x++;
+        } else {
+            log_engine("Cannot knockback further right from position %d", new_x);
+            return;
+        }
+    }
+    
+    // Update target position
+    target->locate[0] = new_x;
+    target->locate[1] = new_y;
+    
+    int old_pos = coordinates_to_position(current_x, current_y);
+    int new_pos = coordinates_to_position(new_x, new_y);
+    
+    log_engine("Target knocked back from position %d (%d,%d) to position %d (%d,%d)", 
+               old_pos, current_x, current_y, new_pos, new_x, new_y);
+}
+
+enum state get_next_state_knockback(game* g, void* input_data) {
+    if (!g || !input_data) return KNOCKBACK;
+    
+    // After knockback, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== MOVE_TARGET State Implementation ==========
+
+bool validate_move_target(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int8_t* direction = (int8_t*)input_data;
+    
+    // Valid directions: 0 (left), 1 (right), or -1 for cancel
+    return (*direction == -1 || *direction == 0 || *direction == 1);
+}
+
+void process_move_target_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int8_t* direction = (int8_t*)input_data;
+    
+    if (*direction == -1) {
+        log_engine("Canceling move target action");
+        return;
+    }
+    
+    // Get target player (usually the opponent)
+    int target_player_id = 1 - g->now_turn_player_id;
+    player* target = &g->players[target_player_id];
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    uint8_t current_x = target->locate[0];
+    uint8_t current_y = target->locate[1];
+    uint8_t new_x = current_x;
+    uint8_t new_y = current_y;
+    
+    log_engine("Moving target from position (%d,%d) in direction %s", 
+               current_x, current_y, (*direction == 0) ? "left" : "right");
+    
+    // Calculate new position
+    if (*direction == 0) { // Left
+        if (new_x > 0) {
+            new_x--;
+        } else {
+            log_engine("Cannot move target further left from position %d", new_x);
+            return;
+        }
+    } else { // Right
+        if (new_x < 8) { // Linear grid: x can be 0-8
+            new_x++;
+        } else {
+            log_engine("Cannot move target further right from position %d", new_x);
+            return;
+        }
+    }
+    
+    // Check for collision with current player
+    if (current_player->locate[0] == new_x && current_player->locate[1] == new_y) {
+        log_engine("Cannot move target to position (%d,%d) - occupied by current player", new_x, new_y);
+        return;
+    }
+    
+    // Update target position
+    target->locate[0] = new_x;
+    target->locate[1] = new_y;
+    
+    int old_pos = coordinates_to_position(current_x, current_y);
+    int new_pos = coordinates_to_position(new_x, new_y);
+    
+    log_engine("Target moved from position %d (%d,%d) to position %d (%d,%d)", 
+               old_pos, current_x, current_y, new_pos, new_x, new_y);
+}
+
+enum state get_next_state_move_target(game* g, void* input_data) {
+    if (!g || !input_data) return MOVE_TARGET;
+    
+    // After moving target, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== PUT_TARGET_POSITION State Implementation ==========
+
+bool validate_put_target_position(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* position = (int32_t*)input_data;
+    
+    if (*position == 0) return true; // 0 means cancel
+    
+    // Valid positions: 1-9 for linear grid
+    return (*position >= 1 && *position <= 9);
+}
+
+void process_put_target_position_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* position = (int32_t*)input_data;
+    
+    if (*position == 0) {
+        log_engine("Canceling put target position action");
+        return;
+    }
+    
+    // Get target player (usually the opponent)
+    int target_player_id = 1 - g->now_turn_player_id;
+    player* target = &g->players[target_player_id];
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Convert position (1-9) to coordinates
+    uint8_t new_x = (*position) - 1; // Position 1 = x:0, Position 2 = x:1, etc.
+    uint8_t new_y = 0; // Linear grid always has y = 0
+    
+    uint8_t old_x = target->locate[0];
+    uint8_t old_y = target->locate[1];
+    
+    log_engine("Attempting to put target at position %d (%d,%d)", *position, new_x, new_y);
+    
+    // Check for collision with current player
+    if (current_player->locate[0] == new_x && current_player->locate[1] == new_y) {
+        log_engine("Cannot put target at position %d (%d,%d) - occupied by current player", 
+                   *position, new_x, new_y);
+        return;
+    }
+    
+    // Update target position
+    target->locate[0] = new_x;
+    target->locate[1] = new_y;
+    
+    int old_pos = coordinates_to_position(old_x, old_y);
+    
+    log_engine("Target moved from position %d (%d,%d) to position %d (%d,%d)", 
+               old_pos, old_x, old_y, *position, new_x, new_y);
+}
+
+enum state get_next_state_put_target_position(game* g, void* input_data) {
+    if (!g || !input_data) return PUT_TARGET_POSITION;
+    
+    // After putting target at position, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== SLEEPING BEAUTY States Implementation ==========
+
+// Forward declarations for Sleeping Beauty states
+bool validate_sleep_atk_herself(game* g, void* input_data);
+void process_sleep_atk_herself_action(game* g, void* input_data);
+enum state get_next_state_sleep_atk_herself(game* g, void* input_data);
+
+bool validate_use_awaken_token(game* g, void* input_data);
+void process_use_awaken_token_action(game* g, void* input_data);
+enum state get_next_state_use_awaken_token(game* g, void* input_data);
+
+bool validate_lost_life_for_useskill(game* g, void* input_data);
+void process_lost_life_for_useskill_action(game* g, void* input_data);
+enum state get_next_state_lost_life_for_useskill(game* g, void* input_data);
+
+bool validate_recycle_card(game* g, void* input_data);
+void process_recycle_card_action(game* g, void* input_data);
+enum state get_next_state_recycle_card(game* g, void* input_data);
+
+// ========== SLEEP_ATK_HERTSELF State Implementation ==========
+
+bool validate_sleep_atk_herself(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* damage_amount = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Sleeping Beauty
+    if (current_player->character != 2) {
+        log_engine("SLEEP_ATK_HERTSELF can only be used by Sleeping Beauty (character 2)");
+        return false;
+    }
+    
+    // Valid damage amounts: 0 (cancel), or positive values up to current life
+    if (*damage_amount < 0 || *damage_amount > current_player->life) {
+        log_engine("Invalid damage amount %d (current life: %d)", *damage_amount, current_player->life);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_sleep_atk_herself_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* damage_amount = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*damage_amount == 0) {
+        log_engine("Canceling sleep attack on herself");
+        return;
+    }
+    
+    log_engine("Sleeping Beauty attacking herself for %d damage", *damage_amount);
+    
+    // Apply damage to herself
+    if (current_player->life >= *damage_amount) {
+        current_player->life -= *damage_amount;
+        log_engine("Sleeping Beauty lost %d life, remaining life: %d", *damage_amount, current_player->life);
+    } else {
+        log_engine("Not enough life to deal %d damage", *damage_amount);
+        return;
+    }
+    
+    // Check if this triggers any special Sleeping Beauty effects
+    // Based on the attack on herself, she might gain awaken tokens or other benefits
+    if (*damage_amount >= 2) {
+        current_player->sleepingBeauty.AWAKEN_TOKEN += (*damage_amount / 2);
+        log_engine("Gained %d AWAKEN_TOKEN(s) from self-damage", *damage_amount / 2);
+    }
+    
+    // Check for game end condition after self-damage
+    check_game_end_condition();
+}
+
+enum state get_next_state_sleep_atk_herself(game* g, void* input_data) {
+    if (!g || !input_data) return SLEEP_ATK_HERTSELF;
+    
+    // After processing self-attack, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== USE_AWAKEN_TOKEN State Implementation ==========
+
+bool validate_use_awaken_token(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int8_t* token_count = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Sleeping Beauty
+    if (current_player->character != 2) {
+        log_engine("USE_AWAKEN_TOKEN can only be used by Sleeping Beauty (character 2)");
+        return false;
+    }
+    
+    // Valid token counts: 0-3 (at most 3 tokens can be used)
+    if (*token_count < 0 || *token_count > 3) {
+        log_engine("Invalid token count %d (must be 0-3)", *token_count);
+        return false;
+    }
+    
+    // Check if player has enough awaken tokens
+    if (*token_count > current_player->sleepingBeauty.AWAKEN_TOKEN) {
+        log_engine("Not enough AWAKEN_TOKENs: requested %d, available %d", 
+                   *token_count, current_player->sleepingBeauty.AWAKEN_TOKEN);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_use_awaken_token_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int8_t* token_count = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*token_count == 0) {
+        log_engine("Not using any AWAKEN_TOKENs");
+        return;
+    }
+    
+    log_engine("Using %d AWAKEN_TOKEN(s)", *token_count);
+    
+    // Consume the tokens
+    current_player->sleepingBeauty.AWAKEN_TOKEN -= *token_count;
+    
+    // Apply the effect based on token count
+    // Typically awaken tokens enhance skill effects or provide bonuses
+    int bonus_effect = *token_count * 2; // Each token provides +2 to some effect
+    
+    // For skill enhancement, we might modify the current attack/defense/move values
+    if (g->nowUsingCardID != -1) {
+        // Enhance the current skill card effect
+        g->nowATK += bonus_effect;
+        log_engine("Enhanced current skill with +%d ATK from %d AWAKEN_TOKENs", 
+                   bonus_effect, *token_count);
+    } else {
+        // Alternative effect: gain energy or other benefits
+        current_player->energy += *token_count;
+        log_engine("Gained %d energy from %d AWAKEN_TOKENs", *token_count, *token_count);
+    }
+    
+    log_engine("Remaining AWAKEN_TOKENs: %d", current_player->sleepingBeauty.AWAKEN_TOKEN);
+}
+
+enum state get_next_state_use_awaken_token(game* g, void* input_data) {
+    if (!g || !input_data) return USE_AWAKEN_TOKEN;
+    
+    // After using awaken tokens, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== LOST_LIFE_FOR_USESKILL State Implementation ==========
+
+bool validate_lost_life_for_useskill(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int8_t* life_to_lose = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Sleeping Beauty
+    if (current_player->character != 2) {
+        log_engine("LOST_LIFE_FOR_USESKILL can only be used by Sleeping Beauty (character 2)");
+        return false;
+    }
+    
+    // Valid life amounts: 0, 2, 4, 6 (even numbers as specified in architecture)
+    if (*life_to_lose != 0 && *life_to_lose != 2 && *life_to_lose != 4 && *life_to_lose != 6) {
+        log_engine("Invalid life amount %d (must be 0, 2, 4, or 6)", *life_to_lose);
+        return false;
+    }
+    
+    // Check if player has enough life
+    if (*life_to_lose > current_player->life) {
+        log_engine("Not enough life: requested %d, available %d", *life_to_lose, current_player->life);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_lost_life_for_useskill_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int8_t* life_to_lose = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*life_to_lose == 0) {
+        log_engine("Not triggering metamorphosis - no life lost");
+        return;
+    }
+    
+    log_engine("Sleeping Beauty losing %d life for metamorphosis effect", *life_to_lose);
+    
+    // Lose life
+    current_player->life -= *life_to_lose;
+    
+    // Apply metamorphosis effect based on life lost
+    switch (*life_to_lose) {
+        case 2:
+            // Minor metamorphosis effect
+            current_player->energy += 1;
+            log_engine("Lost 2 life - gained 1 energy");
+            break;
+        case 4:
+            // Moderate metamorphosis effect
+            current_player->energy += 2;
+            current_player->sleepingBeauty.AWAKEN_TOKEN += 1;
+            log_engine("Lost 4 life - gained 2 energy and 1 AWAKEN_TOKEN");
+            break;
+        case 6:
+            // Major metamorphosis effect
+            current_player->energy += 3;
+            current_player->sleepingBeauty.AWAKEN_TOKEN += 2;
+            g->nowATK += 3; // Boost current attack
+            log_engine("Lost 6 life - gained 3 energy, 2 AWAKEN_TOKENs, and +3 ATK");
+            break;
+        default:
+            break;
+    }
+    
+    log_engine("Remaining life: %d", current_player->life);
+    
+    // Check for game end condition after life loss
+    check_game_end_condition();
+}
+
+enum state get_next_state_lost_life_for_useskill(game* g, void* input_data) {
+    if (!g || !input_data) return LOST_LIFE_FOR_USESKILL;
+    
+    int8_t* life_to_lose = (int8_t*)input_data;
+    
+    // After metamorphosis, might need to trigger card recycling
+    if (*life_to_lose >= 4) {
+        return RECYCLE_CARD;
+    }
+    
+    // Otherwise return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== RECYCLE_CARD State Implementation ==========
+
+bool validate_recycle_card(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Sleeping Beauty
+    if (current_player->character != 2) {
+        log_engine("RECYCLE_CARD can only be used by Sleeping Beauty (character 2)");
+        return false;
+    }
+    
+    if (*card_index == 0) return true; // 0 means don't recycle
+    
+    // Check if card index is valid (1-based indexing for graveyard)
+    if (*card_index < 1 || *card_index > current_player->graveyard.SIZE) {
+        log_engine("Invalid card index %d for recycling (graveyard size: %d)", 
+                   *card_index, current_player->graveyard.SIZE);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_recycle_card_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_index == 0) {
+        log_engine("Not recycling any card");
+        return;
+    }
+    
+    // Get card from graveyard (1-based access)
+    int32_t recycled_card = current_player->graveyard.array[*card_index - 1];
+    
+    log_engine("Recycling card ID %d from graveyard to hand", recycled_card);
+    
+    // Move card from graveyard to hand
+    pushbackVector(&current_player->hand, recycled_card);
+    
+    // Remove from graveyard (1-based: shift elements)
+    for (int i = *card_index - 1; i < current_player->graveyard.SIZE - 1; i++) {
+        current_player->graveyard.array[i] = current_player->graveyard.array[i + 1];
+    }
+    current_player->graveyard.SIZE--;
+    
+    log_engine("Card ID %d recycled to hand. Graveyard size now: %d, Hand size now: %d", 
+               recycled_card, current_player->graveyard.SIZE, current_player->hand.SIZE);
+}
+
+enum state get_next_state_recycle_card(game* g, void* input_data) {
+    if (!g || !input_data) return RECYCLE_CARD;
+    
+    // After recycling (or choosing not to), return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== ALICE States Implementation ==========
+
+// Forward declarations for Alice states
+bool validate_choose_identity(game* g, void* input_data);
+void process_choose_identity_action(game* g, void* input_data);
+enum state get_next_state_choose_identity(game* g, void* input_data);
+
+bool validate_change_identity(game* g, void* input_data);
+void process_change_identity_action(game* g, void* input_data);
+enum state get_next_state_change_identity(game* g, void* input_data);
+
+bool validate_choosecards(game* g, void* input_data);
+void process_choosecards_action(game* g, void* input_data);
+enum state get_next_state_choosecards(game* g, void* input_data);
+
+bool validate_take_to_hand(game* g, void* input_data);
+void process_take_to_hand_action(game* g, void* input_data);
+enum state get_next_state_take_to_hand(game* g, void* input_data);
+
+// ========== CHOOSE_IDENTITY State Implementation ==========
+
+bool validate_choose_identity(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int8_t* identity = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Alice
+    if (current_player->character != 3) {
+        log_engine("CHOOSE_IDENTITY can only be used by Alice (character 3)");
+        return false;
+    }
+    
+    // Valid identities: 0 (none), 1 (紅心皇后), 2 (瘋帽子), 3 (柴郡貓)
+    if (*identity < 0 || *identity > 3) {
+        log_engine("Invalid identity %d (must be 0-3)", *identity);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_choose_identity_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int8_t* identity = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    log_engine("Alice choosing identity: %d", *identity);
+    
+    // Store the chosen identity
+    uint8_t old_identity = current_player->alice.identity;
+    current_player->alice.identity = *identity;
+    
+    // Apply identity-specific effects
+    switch (*identity) {
+        case 0: // None
+            log_engine("Alice returned to normal form");
+            current_player->alice.riseBasic = 0;
+            break;
+        case 1: // 紅心皇后 (Red Queen)
+            log_engine("Alice transformed into Red Queen");
+            current_player->alice.riseBasic = 2; // Boost basic card values
+            g->nowATK += 1; // Immediate attack bonus
+            break;
+        case 2: // 瘋帽子 (Mad Hatter)
+            log_engine("Alice transformed into Mad Hatter");
+            current_player->alice.riseBasic = 1;
+            current_player->energy += 2; // Energy bonus
+            break;
+        case 3: // 柴郡貓 (Cheshire Cat)
+            log_engine("Alice transformed into Cheshire Cat");
+            current_player->alice.riseBasic = 1;
+            // Draw extra cards
+            if (current_player->deck.SIZE > 0) {
+                int32_t drawn_card = popup_vector(&current_player->deck);
+                pushbackVector(&current_player->hand, drawn_card);
+                log_engine("Drew card ID %d as Cheshire Cat bonus", drawn_card);
+            }
+            break;
+        default:
+            break;
+    }
+    
+    // Check if this is a restart turn ability (specific Alice mechanic)
+    if (old_identity != *identity && current_player->alice.havedrestart == 0) {
+        current_player->alice.restartTurn = 1;
+        log_engine("Alice can restart turn due to identity change");
+    }
+    
+    log_engine("Alice identity changed from %d to %d", old_identity, *identity);
+}
+
+enum state get_next_state_choose_identity(game* g, void* input_data) {
+    if (!g || !input_data) return CHOOSE_IDENTITY;
+    
+    // After choosing identity, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== CHANGE_IDENTITY State Implementation ==========
+
+bool validate_change_identity(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int8_t* change_choice = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Alice
+    if (current_player->character != 3) {
+        log_engine("CHANGE_IDENTITY can only be used by Alice (character 3)");
+        return false;
+    }
+    
+    // Valid choices: 0 (no change), 1 (yes, change)
+    if (*change_choice != 0 && *change_choice != 1) {
+        log_engine("Invalid change choice %d (must be 0 or 1)", *change_choice);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_change_identity_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int8_t* change_choice = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*change_choice == 0) {
+        log_engine("Alice chose not to change identity");
+        return;
+    }
+    
+    log_engine("Alice triggered identity change");
+    
+    // Cycle through identities or choose a specific one based on last used card
+    uint8_t current_identity = current_player->alice.identity;
+    uint8_t new_identity;
+    
+    // Determine new identity based on the card that triggered this change
+    // This logic can be enhanced based on specific card effects
+    if (g->nowUsingCardID != -1) {
+        // Base identity change on card type or specific card ID
+        int card_value = g->nowUsingCardID % 3; // Simple cycling logic
+        new_identity = (card_value == 0) ? 1 : (card_value == 1) ? 2 : 3;
+    } else {
+        // Default cycling through identities
+        new_identity = (current_identity % 3) + 1;
+    }
+    
+    // Apply the identity change
+    current_player->alice.identity = new_identity;
+    
+    // Apply identity-specific effects
+    switch (new_identity) {
+        case 1: // 紅心皇后
+            current_player->alice.riseBasic = 2;
+            g->nowATK += 2;
+            log_engine("Alice changed to Red Queen - gained +2 ATK");
+            break;
+        case 2: // 瘋帽子
+            current_player->alice.riseBasic = 1;
+            current_player->energy += 1;
+            log_engine("Alice changed to Mad Hatter - gained +1 energy");
+            break;
+        case 3: // 柴郡貓
+            current_player->alice.riseBasic = 1;
+            g->nowMOV += 1;
+            log_engine("Alice changed to Cheshire Cat - gained +1 MOV");
+            break;
+        default:
+            break;
+    }
+    
+    log_engine("Alice identity changed from %d to %d", current_identity, new_identity);
+}
+
+enum state get_next_state_change_identity(game* g, void* input_data) {
+    if (!g || !input_data) return CHANGE_IDENTITY;
+    
+    // After changing identity, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== CHOOSECARDS State Implementation ==========
+
+bool validate_choosecards(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* card_id = (int32_t*)input_data;
+    
+    if (*card_id == 0) return true; // 0 means cancel
+    
+    // Check if the card ID is in the nowShowingCards
+    bool card_found = false;
+    for (int i = 0; i < g->nowShowingCards.SIZE; i++) {
+        if (g->nowShowingCards.array[i] == *card_id) {
+            card_found = true;
+            break;
+        }
+    }
+    
+    if (!card_found) {
+        log_engine("Card ID %d not found in showing cards", *card_id);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_choosecards_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* card_id = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_id == 0) {
+        log_engine("No card chosen from showing cards");
+        return;
+    }
+    
+    log_engine("Choosing card ID %d from showing cards", *card_id);
+    
+    // Remove the chosen card from nowShowingCards
+    int card_index = -1;
+    for (int i = 0; i < g->nowShowingCards.SIZE; i++) {
+        if (g->nowShowingCards.array[i] == *card_id) {
+            card_index = i;
+            break;
+        }
+    }
+    
+    if (card_index != -1) {
+        // Remove from showing cards
+        for (int i = card_index; i < g->nowShowingCards.SIZE - 1; i++) {
+            g->nowShowingCards.array[i] = g->nowShowingCards.array[i + 1];
+        }
+        g->nowShowingCards.SIZE--;
+        
+        // Store the chosen card for next state
+        g->nowUsingCardID = *card_id;
+        
+        log_engine("Card ID %d chosen and removed from showing cards", *card_id);
+    }
+}
+
+enum state get_next_state_choosecards(game* g, void* input_data) {
+    if (!g || !input_data) return CHOOSECARDS;
+    
+    int32_t* card_id = (int32_t*)input_data;
+    
+    if (*card_id == 0) {
+        // No card chosen, return to main menu
+        return CHOOSE_MOVE;
+    }
+    
+    // After choosing a card, ask if player wants to take it to hand
+    return TAKE_TO_HAND;
+}
+
+// ========== TAKE_TO_HAND State Implementation ==========
+
+bool validate_take_to_hand(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int8_t* take_choice = (int8_t*)input_data;
+    
+    // Valid choices: 0 (don't take), 1 (take to hand)
+    if (*take_choice != 0 && *take_choice != 1) {
+        log_engine("Invalid take choice %d (must be 0 or 1)", *take_choice);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_take_to_hand_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int8_t* take_choice = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*take_choice == 0) {
+        log_engine("Card not taken to hand - putting in graveyard");
+        
+        // Put the card in graveyard instead
+        if (g->nowUsingCardID != -1) {
+            pushbackVector(&current_player->graveyard, g->nowUsingCardID);
+            log_engine("Card ID %d put in graveyard", g->nowUsingCardID);
+        }
+    } else {
+        log_engine("Taking card to hand");
+        
+        // Add the card to hand
+        if (g->nowUsingCardID != -1) {
+            pushbackVector(&current_player->hand, g->nowUsingCardID);
+            log_engine("Card ID %d added to hand", g->nowUsingCardID);
+        }
+    }
+    
+    // Clear the nowUsingCardID
+    g->nowUsingCardID = -1;
+}
+
+enum state get_next_state_take_to_hand(game* g, void* input_data) {
+    if (!g || !input_data) return TAKE_TO_HAND;
+    
+    // After taking (or not taking) the card, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== KAGUYA States Implementation ==========
+
+// Forward declarations for Kaguya states
+bool validate_keep_or_back(game* g, void* input_data);
+void process_keep_or_back_action(game* g, void* input_data);
+enum state get_next_state_keep_or_back(game* g, void* input_data);
+
+bool validate_lost_life_for_removecard(game* g, void* input_data);
+void process_lost_life_for_removecard_action(game* g, void* input_data);
+enum state get_next_state_lost_life_for_removecard(game* g, void* input_data);
+
+bool validate_kaguya_move_target(game* g, void* input_data);
+void process_kaguya_move_target_action(game* g, void* input_data);
+enum state get_next_state_kaguya_move_target(game* g, void* input_data);
+
+bool validate_choose_card_back(game* g, void* input_data);
+void process_choose_card_back_action(game* g, void* input_data);
+enum state get_next_state_choose_card_back(game* g, void* input_data);
+
+// ========== KEEP_OR_BACK State Implementation ==========
+
+bool validate_keep_or_back(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int8_t* choice = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Kaguya
+    if (current_player->character != 5) {
+        log_engine("KEEP_OR_BACK can only be used by Kaguya (character 5)");
+        return false;
+    }
+    
+    // Valid choices: 0 (drop/back), 1 (keep)
+    if (*choice != 0 && *choice != 1) {
+        log_engine("Invalid choice %d (must be 0 or 1)", *choice);
+        return false;
+    }
+    
+    // Check if there's a card to decide on (stored in nowUsingCardID)
+    if (g->nowUsingCardID == -1) {
+        log_engine("No card to make keep/back decision for");
+        return false;
+    }
+    
+    return true;
+}
+
+void process_keep_or_back_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int8_t* choice = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (g->nowUsingCardID == -1) {
+        log_engine("No card to process keep/back decision for");
+        return;
+    }
+    
+    int32_t card_id = g->nowUsingCardID;
+    
+    if (*choice == 1) {
+        // Keep the card - add to hand
+        pushbackVector(&current_player->hand, card_id);
+        log_engine("Kaguya kept card ID %d in hand", card_id);
+    } else {
+        // Drop/back the card - put in graveyard or back to original location
+        pushbackVector(&current_player->graveyard, card_id);
+        log_engine("Kaguya dropped card ID %d to graveyard", card_id);
+    }
+    
+    // Clear the nowUsingCardID
+    g->nowUsingCardID = -1;
+}
+
+enum state get_next_state_keep_or_back(game* g, void* input_data) {
+    if (!g || !input_data) return KEEP_OR_BACK;
+    
+    // After making decision, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== LOST_LIFE_FOR_REMOVECARD State Implementation ==========
+
+bool validate_lost_life_for_removecard(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int8_t* lost_choice = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Kaguya
+    if (current_player->character != 5) {
+        log_engine("LOST_LIFE_FOR_REMOVECARD can only be used by Kaguya (character 5)");
+        return false;
+    }
+    
+    // Valid choices: 0 (don't lose life), 1 (lose life)
+    if (*lost_choice != 0 && *lost_choice != 1) {
+        log_engine("Invalid lost choice %d (must be 0 or 1)", *lost_choice);
+        return false;
+    }
+    
+    // If choosing to lose life, check if player has enough life
+    if (*lost_choice == 1 && current_player->life <= 1) {
+        log_engine("Not enough life to lose (current life: %d)", current_player->life);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_lost_life_for_removecard_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int8_t* lost_choice = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*lost_choice == 0) {
+        log_engine("Kaguya chose not to lose life for card removal");
+        return;
+    }
+    
+    log_engine("Kaguya loses 1 life for card removal effect");
+    
+    // Lose 1 life
+    current_player->life -= 1;
+    
+    // Apply Kaguya's special effect for losing life
+    // Typically this allows her to remove a card from opponent's hand or deck
+    // For now, give her an energy bonus as compensation
+    current_player->energy += 2;
+    
+    // Trigger special ability: look at opponent's hand and choose to remove a card
+    int target_player_id = 1 - g->now_turn_player_id;
+    player* target = &g->players[target_player_id];
+    
+    if (target->hand.SIZE > 0) {
+        // Remove a random card from opponent's hand (simple implementation)
+        int random_index = target->hand.SIZE / 2; // Take middle card
+        int32_t removed_card = target->hand.array[random_index];
+        
+        // Shift remaining cards
+        for (int i = random_index; i < target->hand.SIZE - 1; i++) {
+            target->hand.array[i] = target->hand.array[i + 1];
+        }
+        target->hand.SIZE--;
+        
+        log_engine("Kaguya's life sacrifice removed card ID %d from opponent's hand", removed_card);
+    }
+    
+    log_engine("Kaguya remaining life: %d, gained 2 energy", current_player->life);
+    
+    // Check for game end condition
+    check_game_end_condition();
+}
+
+enum state get_next_state_lost_life_for_removecard(game* g, void* input_data) {
+    if (!g || !input_data) return LOST_LIFE_FOR_REMOVECARD;
+    
+    // After processing life loss, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== KAGUYA_MOVE_TARGET State Implementation ==========
+
+bool validate_kaguya_move_target(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int8_t* distance = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Kaguya
+    if (current_player->character != 5) {
+        log_engine("KAGUYA_MOVE_TARGET can only be used by Kaguya (character 5)");
+        return false;
+    }
+    
+    // Valid distances: negative for left, positive for right, 0 for no move
+    // Range should be reasonable (-3 to 3)
+    if (*distance < -3 || *distance > 3) {
+        log_engine("Invalid move distance %d (must be -3 to 3)", *distance);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_kaguya_move_target_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int8_t* distance = (int8_t*)input_data;
+    
+    if (*distance == 0) {
+        log_engine("Kaguya chose not to move target");
+        return;
+    }
+    
+    // Get target player (usually opponent)
+    int target_player_id = 1 - g->now_turn_player_id;
+    player* target = &g->players[target_player_id];
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    uint8_t old_x = target->locate[0];
+    uint8_t old_y = target->locate[1];
+    uint8_t new_x = old_x;
+    uint8_t new_y = old_y;
+    
+    log_engine("Kaguya moving target with distance %d", *distance);
+    
+    // Apply movement
+    if (*distance < 0) {
+        // Move left
+        int left_moves = -(*distance);
+        for (int i = 0; i < left_moves && new_x > 0; i++) {
+            new_x--;
+        }
+    } else {
+        // Move right
+        int right_moves = *distance;
+        for (int i = 0; i < right_moves && new_x < 8; i++) {
+            new_x++;
+        }
+    }
+    
+    // Check for collision with current player
+    if (current_player->locate[0] == new_x && current_player->locate[1] == new_y) {
+        log_engine("Cannot move target to position (%d,%d) - occupied by Kaguya", new_x, new_y);
+        return;
+    }
+    
+    // Update target position
+    target->locate[0] = new_x;
+    target->locate[1] = new_y;
+    
+    int old_pos = coordinates_to_position(old_x, old_y);
+    int new_pos = coordinates_to_position(new_x, new_y);
+    
+    log_engine("Kaguya moved target from position %d (%d,%d) to position %d (%d,%d)", 
+               old_pos, old_x, old_y, new_pos, new_x, new_y);
+}
+
+enum state get_next_state_kaguya_move_target(game* g, void* input_data) {
+    if (!g || !input_data) return KAGUYA_MOVE_TARGET;
+    
+    // After moving target, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== CHOOSE_CARD_BACK State Implementation ==========
+
+bool validate_choose_card_back(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Kaguya
+    if (current_player->character != 5) {
+        log_engine("CHOOSE_CARD_BACK can only be used by Kaguya (character 5)");
+        return false;
+    }
+    
+    if (*card_index == 0) return true; // 0 means cancel
+    
+    // Check if card index is valid (1-based indexing for graveyard)
+    if (*card_index < 1 || *card_index > current_player->graveyard.SIZE) {
+        log_engine("Invalid card index %d for choose back (graveyard size: %d)", 
+                   *card_index, current_player->graveyard.SIZE);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_choose_card_back_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_index == 0) {
+        log_engine("Kaguya chose not to put any card back to deck");
+        return;
+    }
+    
+    // Get card from graveyard (1-based access)
+    int32_t card_to_back = current_player->graveyard.array[*card_index - 1];
+    
+    log_engine("Kaguya putting card ID %d back to deck from graveyard", card_to_back);
+    
+    // Move card from graveyard to deck
+    pushbackVector(&current_player->deck, card_to_back);
+    
+    // Remove from graveyard (1-based: shift elements)
+    for (int i = *card_index - 1; i < current_player->graveyard.SIZE - 1; i++) {
+        current_player->graveyard.array[i] = current_player->graveyard.array[i + 1];
+    }
+    current_player->graveyard.SIZE--;
+    
+    // Shuffle the deck (simple implementation - just add to random position)
+    if (current_player->deck.SIZE > 1) {
+        // Simple shuffle: move the added card to a random position
+        int random_pos = current_player->deck.SIZE / 2;
+        int32_t temp = current_player->deck.array[current_player->deck.SIZE - 1];
+        
+        // Shift cards to make room
+        for (int i = current_player->deck.SIZE - 1; i > random_pos; i--) {
+            current_player->deck.array[i] = current_player->deck.array[i - 1];
+        }
+        current_player->deck.array[random_pos] = temp;
+        
+        log_engine("Card shuffled into deck at position %d", random_pos);
+    }
+    
+    log_engine("Card ID %d put back to deck. Graveyard size now: %d, Deck size now: %d", 
+               card_to_back, current_player->graveyard.SIZE, current_player->deck.SIZE);
+}
+
+enum state get_next_state_choose_card_back(game* g, void* input_data) {
+    if (!g || !input_data) return CHOOSE_CARD_BACK;
+    
+    // After putting card back (or choosing not to), return to main menu
     return CHOOSE_MOVE;
 }
