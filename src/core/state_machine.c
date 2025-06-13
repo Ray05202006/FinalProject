@@ -206,6 +206,34 @@ bool validate_dropcard_move_tantacle(game* g, void* input_data);
 void process_dropcard_move_tantacle_action(game* g, void* input_data);
 enum state get_next_state_dropcard_move_tantacle(game* g, void* input_data);
 
+bool validate_append_destiny_token(game* g, void* input_data);
+void process_append_destiny_token_action(game* g, void* input_data);
+enum state get_next_state_append_destiny_token(game* g, void* input_data);
+
+bool validate_flip_token_to_red(game* g, void* input_data);
+void process_flip_token_to_red_action(game* g, void* input_data);
+enum state get_next_state_flip_token_to_red(game* g, void* input_data);
+
+bool validate_choose_token(game* g, void* input_data);
+void process_choose_token_action(game* g, void* input_data);
+enum state get_next_state_choose_token(game* g, void* input_data);
+
+bool validate_token_goal(game* g, void* input_data);
+void process_token_goal_action(game* g, void* input_data);
+enum state get_next_state_token_goal(game* g, void* input_data);
+
+bool validate_set_target_locate_to_nearby(game* g, void* input_data);
+void process_set_target_locate_to_nearby_action(game* g, void* input_data);
+enum state get_next_state_set_target_locate_to_nearby(game* g, void* input_data);
+
+bool validate_send_card(game* g, void* input_data);
+void process_send_card_action(game* g, void* input_data);
+enum state get_next_state_send_card(game* g, void* input_data);
+
+bool validate_choose_move_dis(game* g, void* input_data);
+void process_choose_move_dis_action(game* g, void* input_data);
+enum state get_next_state_choose_move_dis(game* g, void* input_data);
+
 // Initialize state machine with handlers
 void init_state_machine(state_handler* state_handlers) {
     // Initialize all handlers to NULL first
@@ -499,7 +527,49 @@ void init_state_machine(state_handler* state_handlers) {
     state_handlers[DROPCARD_MOVE_TANTACLE].process_action = process_dropcard_move_tantacle_action;
     state_handlers[DROPCARD_MOVE_TANTACLE].get_next_state = get_next_state_dropcard_move_tantacle;
     
-    log_engine("State machine initialized with Sleeping Beauty, Alice, Kaguya, Mulan, Match Girl, Dorothy, and Mermaid states");
+    // Setup APPEND_DESTINY_TOKEN state handler (Scheherazade)
+    state_handlers[APPEND_DESTINY_TOKEN].current_state = APPEND_DESTINY_TOKEN;
+    state_handlers[APPEND_DESTINY_TOKEN].validate_input = validate_append_destiny_token;
+    state_handlers[APPEND_DESTINY_TOKEN].process_action = process_append_destiny_token_action;
+    state_handlers[APPEND_DESTINY_TOKEN].get_next_state = get_next_state_append_destiny_token;
+    
+    // Setup FLIP_TOKEN_TO_RED state handler (Scheherazade)
+    state_handlers[FLIP_TOKEN_TO_RED].current_state = FLIP_TOKEN_TO_RED;
+    state_handlers[FLIP_TOKEN_TO_RED].validate_input = validate_flip_token_to_red;
+    state_handlers[FLIP_TOKEN_TO_RED].process_action = process_flip_token_to_red_action;
+    state_handlers[FLIP_TOKEN_TO_RED].get_next_state = get_next_state_flip_token_to_red;
+    
+    // Setup CHOOSE_TOKEN state handler (Scheherazade)
+    state_handlers[CHOOSE_TOKEN].current_state = CHOOSE_TOKEN;
+    state_handlers[CHOOSE_TOKEN].validate_input = validate_choose_token;
+    state_handlers[CHOOSE_TOKEN].process_action = process_choose_token_action;
+    state_handlers[CHOOSE_TOKEN].get_next_state = get_next_state_choose_token;
+    
+    // Setup TOKEN_GOAL state handler (Scheherazade)
+    state_handlers[TOKEN_GOAL].current_state = TOKEN_GOAL;
+    state_handlers[TOKEN_GOAL].validate_input = validate_token_goal;
+    state_handlers[TOKEN_GOAL].process_action = process_token_goal_action;
+    state_handlers[TOKEN_GOAL].get_next_state = get_next_state_token_goal;
+    
+    // Setup SET_TARGET_LOCATE_TO_NEARBY state handler (Scheherazade)
+    state_handlers[SET_TARGET_LOCATE_TO_NEARBY].current_state = SET_TARGET_LOCATE_TO_NEARBY;
+    state_handlers[SET_TARGET_LOCATE_TO_NEARBY].validate_input = validate_set_target_locate_to_nearby;
+    state_handlers[SET_TARGET_LOCATE_TO_NEARBY].process_action = process_set_target_locate_to_nearby_action;
+    state_handlers[SET_TARGET_LOCATE_TO_NEARBY].get_next_state = get_next_state_set_target_locate_to_nearby;
+    
+    // Setup SEND_CARD state handler (Scheherazade)
+    state_handlers[SEND_CARD].current_state = SEND_CARD;
+    state_handlers[SEND_CARD].validate_input = validate_send_card;
+    state_handlers[SEND_CARD].process_action = process_send_card_action;
+    state_handlers[SEND_CARD].get_next_state = get_next_state_send_card;
+    
+    // Setup CHOOSE_MOVE_DIS state handler (General)
+    state_handlers[CHOOSE_MOVE_DIS].current_state = CHOOSE_MOVE_DIS;
+    state_handlers[CHOOSE_MOVE_DIS].validate_input = validate_choose_move_dis;
+    state_handlers[CHOOSE_MOVE_DIS].process_action = process_choose_move_dis_action;
+    state_handlers[CHOOSE_MOVE_DIS].get_next_state = get_next_state_choose_move_dis;
+    
+    log_engine("State machine initialized with ALL 56 states: Sleeping Beauty, Alice, Kaguya, Mulan, Match Girl, Dorothy, Mermaid, Scheherazade, and General states");
 }
 
 // ========== CHOOSE_MOVE State Implementation ==========
@@ -4167,5 +4237,475 @@ enum state get_next_state_dropcard_move_tantacle(game* g, void* input_data) {
     if (!g || !input_data) return DROPCARD_MOVE_TANTACLE;
     
     // After dropping card and moving tentacle, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== APPEND_DESTINY_TOKEN State Implementation ==========
+
+bool validate_append_destiny_token(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* token_value = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Scheherazade (character 9)
+    if (current_player->character != 9) {
+        log_engine("APPEND_DESTINY_TOKEN can only be used by Scheherazade (character 9)");
+        return false;
+    }
+    
+    // Valid token values: -3 to -1 (skill cards) or 1 to 10 (basic cards)
+    if ((*token_value < -3 || *token_value > 10) || *token_value == 0) {
+        log_engine("Invalid token value %d (must be -3 to -1 or 1 to 10)", *token_value);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_append_destiny_token_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* token_value = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Add new destiny token location (use token_value as location for now)
+    int32_t location = (*token_value > 0) ? *token_value : (-*token_value + 6); // Map negative values to 7-9
+    pushbackVector(&current_player->scheherazade.destiny_TOKEN_locate, location);
+    
+    // Add token type (default to blue = 1)
+    pushbackVector(&current_player->scheherazade.destiny_TOKEN_type, 1);
+    
+    log_engine("Scheherazade appended destiny token with value %d at location %d (total tokens: %d)", 
+               *token_value, location, current_player->scheherazade.destiny_TOKEN_locate.SIZE);
+}
+
+enum state get_next_state_append_destiny_token(game* g, void* input_data) {
+    if (!g || !input_data) return APPEND_DESTINY_TOKEN;
+    
+    // After appending token, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== FLIP_TOKEN_TO_RED State Implementation ==========
+
+bool validate_flip_token_to_red(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int8_t* token_choice = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Scheherazade (character 9)
+    if (current_player->character != 9) {
+        log_engine("FLIP_TOKEN_TO_RED can only be used by Scheherazade (character 9)");
+        return false;
+    }
+    
+    // Check if choice is valid (0 = don't flip, others = token values)
+    if (*token_choice == 0) return true; // Don't flip
+    
+    if ((*token_choice < -3 || *token_choice > 10) || (*token_choice >= -3 && *token_choice <= 0 && *token_choice != -1 && *token_choice != -2 && *token_choice != -3)) {
+        log_engine("Invalid token choice %d for flipping", *token_choice);
+        return false;
+    }
+    
+    // Check if there are tokens to flip
+    if (current_player->scheherazade.destiny_TOKEN_locate.SIZE == 0) {
+        log_engine("No destiny tokens available to flip");
+        return false;
+    }
+    
+    return true;
+}
+
+void process_flip_token_to_red_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int8_t* token_choice = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*token_choice == 0) {
+        log_engine("Scheherazade chose not to flip any token to red");
+        return;
+    }
+    
+    // Find and flip matching token to red
+    bool found = false;
+    for (int i = 0; i < current_player->scheherazade.destiny_TOKEN_locate.SIZE; i++) {
+        // For simplicity, flip the first blue token found
+        if (current_player->scheherazade.destiny_TOKEN_type.array[i] == 1) { // Blue token
+            current_player->scheherazade.destiny_TOKEN_type.array[i] = 2; // Change to red
+            found = true;
+            
+            log_engine("Scheherazade flipped token %d at location %d from blue to red", 
+                       i, current_player->scheherazade.destiny_TOKEN_locate.array[i]);
+            break;
+        }
+    }
+    
+    if (!found) {
+        log_engine("No blue tokens found to flip to red");
+    }
+}
+
+enum state get_next_state_flip_token_to_red(game* g, void* input_data) {
+    if (!g || !input_data) return FLIP_TOKEN_TO_RED;
+    
+    // After flipping token, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== CHOOSE_TOKEN State Implementation ==========
+
+bool validate_choose_token(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int8_t* token_index = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Scheherazade (character 9)
+    if (current_player->character != 9) {
+        log_engine("CHOOSE_TOKEN can only be used by Scheherazade (character 9)");
+        return false;
+    }
+    
+    // Check if giving up (-1) or valid token index
+    if (*token_index == -1) return true; // Give up
+    
+    if (*token_index < 0 || *token_index >= current_player->scheherazade.destiny_TOKEN_locate.SIZE) {
+        log_engine("Invalid token index %d (must be -1 or 0-%d)", 
+                   *token_index, current_player->scheherazade.destiny_TOKEN_locate.SIZE - 1);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_choose_token_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int8_t* token_index = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*token_index == -1) {
+        log_engine("Scheherazade gave up choosing token");
+        current_player->scheherazade.selectToken = -1;
+        return;
+    }
+    
+    // Select the token
+    current_player->scheherazade.selectToken = *token_index;
+    
+    int32_t token_location = current_player->scheherazade.destiny_TOKEN_locate.array[*token_index];
+    int32_t token_type = current_player->scheherazade.destiny_TOKEN_type.array[*token_index];
+    
+    log_engine("Scheherazade selected destiny token %d at location %d (type: %s)", 
+               *token_index, token_location, (token_type == 1) ? "blue" : "red");
+}
+
+enum state get_next_state_choose_token(game* g, void* input_data) {
+    if (!g || !input_data) return CHOOSE_TOKEN;
+    
+    // After choosing token, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== TOKEN_GOAL State Implementation ==========
+
+bool validate_token_goal(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int8_t* goal_location = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Scheherazade (character 9)
+    if (current_player->character != 9) {
+        log_engine("TOKEN_GOAL can only be used by Scheherazade (character 9)");
+        return false;
+    }
+    
+    // Check if a token is selected
+    if (current_player->scheherazade.selectToken == -1) {
+        log_engine("No token selected for moving");
+        return false;
+    }
+    
+    // Valid goal locations: -3 to -1 (skill) or 1 to 10 (basic)
+    if ((*goal_location < -3 || *goal_location > 10) || *goal_location == 0) {
+        log_engine("Invalid goal location %d (must be -3 to -1 or 1 to 10)", *goal_location);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_token_goal_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int8_t* goal_location = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    int selected_token = current_player->scheherazade.selectToken;
+    if (selected_token == -1) {
+        log_engine("No token selected to move");
+        return;
+    }
+    
+    // Get old location
+    int32_t old_location = current_player->scheherazade.destiny_TOKEN_locate.array[selected_token];
+    
+    // Move token to goal location
+    int32_t new_location = (*goal_location > 0) ? *goal_location : (-*goal_location + 6);
+    current_player->scheherazade.destiny_TOKEN_locate.array[selected_token] = new_location;
+    
+    log_engine("Scheherazade moved destiny token %d from location %d to goal location %d", 
+               selected_token, old_location, new_location);
+    
+    // Reset selection
+    current_player->scheherazade.selectToken = -1;
+}
+
+enum state get_next_state_token_goal(game* g, void* input_data) {
+    if (!g || !input_data) return TOKEN_GOAL;
+    
+    // After moving token to goal, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== SET_TARGET_LOCATE_TO_NEARBY State Implementation ==========
+
+bool validate_set_target_locate_to_nearby(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* location = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Scheherazade (character 9)
+    if (current_player->character != 9) {
+        log_engine("SET_TARGET_LOCATE_TO_NEARBY can only be used by Scheherazade (character 9)");
+        return false;
+    }
+    
+    // Valid location range: 1-9
+    if (*location < 1 || *location > 9) {
+        log_engine("Invalid location %d (must be 1-9)", *location);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_set_target_locate_to_nearby_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* location = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Get target player
+    int target_player_id = 1 - g->now_turn_player_id;
+    player* target = &g->players[target_player_id];
+    
+    // Convert location to coordinates (1-9 to 0-8)
+    int pos = *location - 1;
+    uint8_t new_x, new_y;
+    position_to_coordinates(pos, &new_x, &new_y);
+    
+    // Get old position
+    uint8_t old_x = target->locate[0];
+    uint8_t old_y = target->locate[1];
+    int old_pos = coordinates_to_position(old_x, old_y);
+    
+    // Set target to nearby location
+    target->locate[0] = new_x;
+    target->locate[1] = new_y;
+    
+    log_engine("Scheherazade moved target from position %d (%d,%d) to nearby location %d (%d,%d)", 
+               old_pos, old_x, old_y, pos, new_x, new_y);
+}
+
+enum state get_next_state_set_target_locate_to_nearby(game* g, void* input_data) {
+    if (!g || !input_data) return SET_TARGET_LOCATE_TO_NEARBY;
+    
+    // After setting target location, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== SEND_CARD State Implementation ==========
+
+bool validate_send_card(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* card_choice = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Scheherazade (character 9)
+    if (current_player->character != 9) {
+        log_engine("SEND_CARD can only be used by Scheherazade (character 9)");
+        return false;
+    }
+    
+    // 0 means stop sending
+    if (*card_choice == 0) return true;
+    
+    // Positive values: hand (1-based), negative values: graveyard (1-based)
+    if (*card_choice > 0) {
+        // Sending from hand
+        if (*card_choice > current_player->hand.SIZE) {
+            log_engine("Invalid hand card index %d (hand size: %d)", *card_choice, current_player->hand.SIZE);
+            return false;
+        }
+    } else {
+        // Sending from graveyard
+        int graveyard_index = -*card_choice;
+        if (graveyard_index > current_player->graveyard.SIZE) {
+            log_engine("Invalid graveyard card index %d (graveyard size: %d)", graveyard_index, current_player->graveyard.SIZE);
+            return false;
+        }
+    }
+    
+    return true;
+}
+
+void process_send_card_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* card_choice = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_choice == 0) {
+        log_engine("Scheherazade stopped sending cards");
+        return;
+    }
+    
+    // Get target player
+    int target_player_id = 1 - g->now_turn_player_id;
+    player* target = &g->players[target_player_id];
+    
+    int32_t card_id;
+    
+    if (*card_choice > 0) {
+        // Send from hand
+        card_id = current_player->hand.array[*card_choice - 1];
+        eraseVector(&current_player->hand, *card_choice - 1);
+        
+        log_engine("Scheherazade sent card ID %d from hand to target", card_id);
+    } else {
+        // Send from graveyard
+        int graveyard_index = -*card_choice - 1;
+        card_id = current_player->graveyard.array[graveyard_index];
+        eraseVector(&current_player->graveyard, graveyard_index);
+        
+        log_engine("Scheherazade sent card ID %d from graveyard to target", card_id);
+    }
+    
+    // Add card to target's hand
+    pushbackVector(&target->hand, card_id);
+    
+    log_engine("Target received card ID %d (hand size now: %d)", card_id, target->hand.SIZE);
+}
+
+enum state get_next_state_send_card(game* g, void* input_data) {
+    if (!g || !input_data) return SEND_CARD;
+    
+    // After sending card, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== CHOOSE_MOVE_DIS State Implementation ==========
+
+bool validate_choose_move_dis(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int8_t* distance = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Valid distance range depends on the last card used and movement limits
+    // For general validation, allow distances from 0 to the current movement value
+    if (*distance < 0 || *distance > g->nowMOV) {
+        log_engine("Invalid movement distance %d (must be 0-%d based on current MOV)", *distance, g->nowMOV);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_choose_move_dis_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int8_t* distance = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*distance == 0) {
+        log_engine("Player chose not to move (distance: 0)");
+        return;
+    }
+    
+    // Get current position
+    uint8_t current_x = current_player->locate[0];
+    uint8_t current_y = current_player->locate[1];
+    int current_pos = coordinates_to_position(current_x, current_y);
+    
+    // Calculate new position based on distance
+    // For simplicity, move horizontally by the distance (with wrapping)
+    uint8_t new_x = (current_x + *distance) % 3;
+    uint8_t new_y = current_y;
+    
+    // Check if new position is valid and not occupied
+    bool position_valid = true;
+    
+    // Check if position is occupied by opponent
+    for (int p = 0; p < 4; p++) {
+        if (p != g->now_turn_player_id) {
+            if (g->players[p].locate[0] == new_x && g->players[p].locate[1] == new_y) {
+                position_valid = false;
+                log_engine("Target position (%d,%d) is occupied by player %d", new_x, new_y, p);
+                break;
+            }
+        }
+    }
+    
+    if (!position_valid) {
+        // Try alternative positions
+        for (int offset = 1; offset <= 2; offset++) {
+            uint8_t alt_x = (current_x + *distance + offset) % 3;
+            uint8_t alt_y = current_y;
+            
+            bool alt_valid = true;
+            for (int p = 0; p < 4; p++) {
+                if (p != g->now_turn_player_id) {
+                    if (g->players[p].locate[0] == alt_x && g->players[p].locate[1] == alt_y) {
+                        alt_valid = false;
+                        break;
+                    }
+                }
+            }
+            
+            if (alt_valid) {
+                new_x = alt_x;
+                new_y = alt_y;
+                position_valid = true;
+                break;
+            }
+        }
+    }
+    
+    if (position_valid) {
+        // Update player position
+        current_player->locate[0] = new_x;
+        current_player->locate[1] = new_y;
+        
+        int new_pos = coordinates_to_position(new_x, new_y);
+        
+        log_engine("Player moved distance %d from position %d (%d,%d) to position %d (%d,%d)", 
+                   *distance, current_pos, current_x, current_y, new_pos, new_x, new_y);
+    } else {
+        log_engine("No valid position found for movement distance %d", *distance);
+    }
+}
+
+enum state get_next_state_choose_move_dis(game* g, void* input_data) {
+    if (!g || !input_data) return CHOOSE_MOVE_DIS;
+    
+    // After choosing movement distance, return to main menu
     return CHOOSE_MOVE;
 }
