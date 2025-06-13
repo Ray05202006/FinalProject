@@ -46,4 +46,20 @@ int snowWhite_count_poison_in_discard(game* g, uint8_t player_id);
 void snowWhite_discard_all_hand_and_draw(game* g, uint8_t player_id, int draw_count);
 int snowWhite_shuffle_graveyard_to_deck(game* g, uint8_t target_id, int max_count);
 
+/**
+ * 應用傷害給目標（考慮防禦力）
+ * @param target 目標玩家指標
+ * @param damage 傷害值
+ * @return 實際造成的傷害
+ */
+int snowWhite_apply_damage(player* target, int damage);
+
+/**
+ * 抽牌
+ * @param target 玩家指標
+ * @param count 抽牌數量
+ * @return 實際抽到的牌數
+ */
+int snowWhite_draw_cards(player* target, int count);
+
 #endif // SNOWWHITE_FUNCTIONS_H

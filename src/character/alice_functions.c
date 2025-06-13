@@ -820,3 +820,46 @@ int alice_metamorphosis_effect(game* g, int player_id, int metamorphosis_id) {
             return 0;
     }
 }
+
+/**
+ * 執行愛麗絲的卡牌效果（統一介面）
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 卡牌ID
+ * @param target_id 目標玩家ID
+ * @param params 額外參數
+ * @param result 執行結果
+ * @return 成功返回true，失敗返回false
+ */
+bool execute_alice_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result) {
+    if (!g || !result || player_id >= 4) {
+        if (result) result->error_message = "Invalid parameters";
+        return false;
+    }
+    
+    player* p = &g->players[player_id];
+    player* target = (target_id < 4) ? &g->players[target_id] : NULL;
+    
+    // Initialize result
+    result->success = false;
+    result->damage_dealt = 0;
+    result->healing_done = 0;
+    result->energy_consumed = 0;
+    result->error_message = NULL;
+    
+    // Route based on card ID - 這裡需要根據實際的愛麗絲卡牌ID範圍來實現
+    // 暫時返回未實現狀態
+    result->error_message = "Alice card effects not fully implemented yet";
+    return false;
+    
+    // TODO: 實現具體的愛麗絲卡牌效果路由
+    // switch (card_id) {
+    //     // ========== 攻擊技能 ==========
+    //     case ALICE_ATTACK_1:
+    //         return alice_execute_attack_1(g, player_id, target_id, result);
+    //     // ... 其他技能
+    //     default:
+    //         result->error_message = "Unknown alice card";
+    //         return false;
+    // }
+}

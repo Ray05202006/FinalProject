@@ -2,6 +2,7 @@
 #define ALICE_FUNCTIONS_H
 
 #include "../../API/architecture.h"
+#include "../core/game_engine.h"
 
 // 愛麗絲專屬函數聲明
 
@@ -226,5 +227,17 @@ int alice_draw_cards(player* p, int count);
  * @return 是基本牌返回1，否則返回0
  */
 int alice_is_basic_card(int card_id);
+
+/**
+ * 執行愛麗絲的卡牌效果（統一介面）
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 卡牌ID
+ * @param target_id 目標玩家ID
+ * @param params 額外參數
+ * @param result 執行結果
+ * @return 成功返回true，失敗返回false
+ */
+bool execute_alice_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
 
 #endif // ALICE_FUNCTIONS_H

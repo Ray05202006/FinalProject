@@ -96,4 +96,20 @@ int get_card_move_value(int32_t card_id);
 bool is_target_in_range(game* g, int target_player_id);
 int calculate_distance(uint8_t x1, uint8_t y1, uint8_t x2, uint8_t y2);
 
+/**
+ * 計算最終傷害（考慮目標防禦力）
+ * @param base_damage 基礎傷害
+ * @param target_defense 目標防禦力
+ * @return 最終傷害值
+ */
+int calculate_final_damage(int base_damage, int target_defense);
+
+/**
+ * 對玩家造成傷害
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param damage 傷害值
+ */
+void apply_damage_to_player(game* g, uint8_t player_id, int damage);
+
 #endif // GAME_ENGINE_H

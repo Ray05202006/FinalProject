@@ -42,4 +42,12 @@ int redHood_calculate_o_value(game* g, uint8_t player_id);
 void redHood_apply_knockback(game* g, uint8_t attacker_id, uint8_t target_id, int distance);
 void redHood_set_shield_persistent_effect(game* g, uint8_t player_id, int range, int damage);
 
+/**
+ * 應用傷害給目標（考慮防禦力）
+ * @param target 目標玩家指標
+ * @param damage 傷害值
+ * @return 實際造成的傷害
+ */
+int redHood_apply_damage(player* target, int damage);
+
 #endif // REDHOOD_FUNCTIONS_H
