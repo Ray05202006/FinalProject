@@ -4,6 +4,7 @@
 #include "../../API/architecture.h" // Include game structures
 #include <ncurses.h>
 #include "../Interface/interface.h" // For receive/send_data functions
+#include "getinput.h" // New unified input system
 
 // --- TUI Constants ---
 #define TIMEOUT_DURATION_MS 3000  // 3 second timeout for user input

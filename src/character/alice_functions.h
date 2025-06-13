@@ -15,8 +15,9 @@ void alice_init_identity_system(player* p);
  * 設置愛麗絲的身份
  * @param p 玩家指標
  * @param identity 身份類型 (0:無 1:紅心皇后 2:瘋帽子 3:柴郡貓)
+ * @return 設置成功返回1，否則返回0
  */
-void alice_set_identity(player* p, int identity);
+int alice_set_identity(player* p, int identity);
 
 /**
  * 獲取愛麗絲的當前身份
@@ -197,5 +198,33 @@ void alice_end_turn_effect(game* g, int player_id);
  * @return 蛻變效果處理結果
  */
 int alice_metamorphosis_effect(game* g, int player_id, int metamorphosis_id);
+
+// 輔助函數聲明
+
+/**
+ * 移動並檢查是否穿過對手
+ * @param game 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param target_id 目標玩家ID
+ * @param distance 移動距離
+ * @param direction 移動方向 (0:左 1:右)
+ * @return 是否穿過對手
+ */
+int alice_move_and_check_pass(game* g, int player_id, int target_id, int distance, int direction);
+
+/**
+ * 抽牌
+ * @param p 玩家指標
+ * @param count 抽牌數量
+ * @return 實際抽到的牌數
+ */
+int alice_draw_cards(player* p, int count);
+
+/**
+ * 檢查卡牌是否為基本牌
+ * @param card_id 卡牌ID
+ * @return 是基本牌返回1，否則返回0
+ */
+int alice_is_basic_card(int card_id);
 
 #endif // ALICE_FUNCTIONS_H

@@ -16,6 +16,9 @@ void init_tui() {
     curs_set(0);          // Hide the cursor
     init_engine_logging();
     init_tui_logging();   // Initialize TUI logging system
+    
+    // Initialize the unified input system
+    init_input_system();
 
     if (!has_colors()) {
         endwin();
@@ -40,6 +43,8 @@ void init_tui() {
 
 // Cleanup and close TUI
 void close_tui() {
+    // Cleanup the unified input system
+    cleanup_input_system();
     close_tui_logging();
     endwin(); // End curses mode
 }

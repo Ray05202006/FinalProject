@@ -245,10 +245,10 @@ int matchGirl_is_target_adjacent(game* g, int player_id, int target_id);
 
 /**
  * 計算火柴牌庫中的火柴數量
- * @param game 遊戲狀態指標
+ * @param p 玩家指標
  * @return 火柴牌庫中的火柴數量
  */
-int matchGirl_get_match_deck_count(game* g);
+int matchGirl_get_match_deck_count(player* p);
 
 /**
  * 計算對手棄牌堆中的火柴數量

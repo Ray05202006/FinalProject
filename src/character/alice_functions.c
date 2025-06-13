@@ -1,5 +1,6 @@
 #include "alice_functions.h"
 #include "../../API/architecture.h"
+#include "../../API/vector.h"
 #include "../util/card.h"
 #include "../util/card_data.h"
 
