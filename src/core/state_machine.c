@@ -123,6 +123,34 @@ bool validate_choose_card_back(game* g, void* input_data);
 void process_choose_card_back_action(game* g, void* input_data);
 enum state get_next_state_choose_card_back(game* g, void* input_data);
 
+bool validate_get_ki(game* g, void* input_data);
+void process_get_ki_action(game* g, void* input_data);
+enum state get_next_state_get_ki(game* g, void* input_data);
+
+bool validate_spend_ki_for_atk(game* g, void* input_data);
+void process_spend_ki_for_atk_action(game* g, void* input_data);
+enum state get_next_state_spend_ki_for_atk(game* g, void* input_data);
+
+bool validate_spend_ki_for_draw(game* g, void* input_data);
+void process_spend_ki_for_draw_action(game* g, void* input_data);
+enum state get_next_state_spend_ki_for_draw(game* g, void* input_data);
+
+bool validate_spend_ki_for_mov(game* g, void* input_data);
+void process_spend_ki_for_mov_action(game* g, void* input_data);
+enum state get_next_state_spend_ki_for_mov(game* g, void* input_data);
+
+bool validate_drop_one_draw_one(game* g, void* input_data);
+void process_drop_one_draw_one_action(game* g, void* input_data);
+enum state get_next_state_drop_one_draw_one(game* g, void* input_data);
+
+bool validate_put_to_another_side(game* g, void* input_data);
+void process_put_to_another_side_action(game* g, void* input_data);
+enum state get_next_state_put_to_another_side(game* g, void* input_data);
+
+bool validate_choose_move_nearby(game* g, void* input_data);
+void process_choose_move_nearby_action(game* g, void* input_data);
+enum state get_next_state_choose_move_nearby(game* g, void* input_data);
+
 // Initialize state machine with handlers
 void init_state_machine(state_handler* state_handlers) {
     // Initialize all handlers to NULL first
@@ -302,7 +330,49 @@ void init_state_machine(state_handler* state_handlers) {
     state_handlers[CHOOSE_CARD_BACK].process_action = process_choose_card_back_action;
     state_handlers[CHOOSE_CARD_BACK].get_next_state = get_next_state_choose_card_back;
     
-    log_engine("State machine initialized with Sleeping Beauty, Alice, and Kaguya states");
+    // Setup GET_KI state handler (Mulan)
+    state_handlers[GET_KI].current_state = GET_KI;
+    state_handlers[GET_KI].validate_input = validate_get_ki;
+    state_handlers[GET_KI].process_action = process_get_ki_action;
+    state_handlers[GET_KI].get_next_state = get_next_state_get_ki;
+    
+    // Setup SPEND_KI_FOR_ATK state handler (Mulan)
+    state_handlers[SPEND_KI_FOR_ATK].current_state = SPEND_KI_FOR_ATK;
+    state_handlers[SPEND_KI_FOR_ATK].validate_input = validate_spend_ki_for_atk;
+    state_handlers[SPEND_KI_FOR_ATK].process_action = process_spend_ki_for_atk_action;
+    state_handlers[SPEND_KI_FOR_ATK].get_next_state = get_next_state_spend_ki_for_atk;
+    
+    // Setup SPEND_KI_FOR_DRAW state handler (Mulan)
+    state_handlers[SPEND_KI_FOR_DRAW].current_state = SPEND_KI_FOR_DRAW;
+    state_handlers[SPEND_KI_FOR_DRAW].validate_input = validate_spend_ki_for_draw;
+    state_handlers[SPEND_KI_FOR_DRAW].process_action = process_spend_ki_for_draw_action;
+    state_handlers[SPEND_KI_FOR_DRAW].get_next_state = get_next_state_spend_ki_for_draw;
+    
+    // Setup SPEND_KI_FOR_MOV state handler (Mulan)
+    state_handlers[SPEND_KI_FOR_MOV].current_state = SPEND_KI_FOR_MOV;
+    state_handlers[SPEND_KI_FOR_MOV].validate_input = validate_spend_ki_for_mov;
+    state_handlers[SPEND_KI_FOR_MOV].process_action = process_spend_ki_for_mov_action;
+    state_handlers[SPEND_KI_FOR_MOV].get_next_state = get_next_state_spend_ki_for_mov;
+    
+    // Setup DROP_ONE_DRAW_ONE state handler (Mulan)
+    state_handlers[DROP_ONE_DRAW_ONE].current_state = DROP_ONE_DRAW_ONE;
+    state_handlers[DROP_ONE_DRAW_ONE].validate_input = validate_drop_one_draw_one;
+    state_handlers[DROP_ONE_DRAW_ONE].process_action = process_drop_one_draw_one_action;
+    state_handlers[DROP_ONE_DRAW_ONE].get_next_state = get_next_state_drop_one_draw_one;
+    
+    // Setup PUT_TO_ANOTHER_SIDE state handler (Mulan)
+    state_handlers[PUT_TO_ANOTHER_SIDE].current_state = PUT_TO_ANOTHER_SIDE;
+    state_handlers[PUT_TO_ANOTHER_SIDE].validate_input = validate_put_to_another_side;
+    state_handlers[PUT_TO_ANOTHER_SIDE].process_action = process_put_to_another_side_action;
+    state_handlers[PUT_TO_ANOTHER_SIDE].get_next_state = get_next_state_put_to_another_side;
+    
+    // Setup CHOOSE_MOVE_NEARBY state handler (Mulan)
+    state_handlers[CHOOSE_MOVE_NEARBY].current_state = CHOOSE_MOVE_NEARBY;
+    state_handlers[CHOOSE_MOVE_NEARBY].validate_input = validate_choose_move_nearby;
+    state_handlers[CHOOSE_MOVE_NEARBY].process_action = process_choose_move_nearby_action;
+    state_handlers[CHOOSE_MOVE_NEARBY].get_next_state = get_next_state_choose_move_nearby;
+    
+    log_engine("State machine initialized with Sleeping Beauty, Alice, Kaguya, and Mulan states");
 }
 
 // ========== CHOOSE_MOVE State Implementation ==========
@@ -2597,5 +2667,538 @@ enum state get_next_state_choose_card_back(game* g, void* input_data) {
     if (!g || !input_data) return CHOOSE_CARD_BACK;
     
     // After putting card back (or choosing not to), return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== MULAN States Implementation ==========
+
+// Forward declarations for Mulan states
+bool validate_get_ki(game* g, void* input_data);
+void process_get_ki_action(game* g, void* input_data);
+enum state get_next_state_get_ki(game* g, void* input_data);
+
+bool validate_spend_ki_for_atk(game* g, void* input_data);
+void process_spend_ki_for_atk_action(game* g, void* input_data);
+enum state get_next_state_spend_ki_for_atk(game* g, void* input_data);
+
+bool validate_spend_ki_for_draw(game* g, void* input_data);
+void process_spend_ki_for_draw_action(game* g, void* input_data);
+enum state get_next_state_spend_ki_for_draw(game* g, void* input_data);
+
+bool validate_spend_ki_for_mov(game* g, void* input_data);
+void process_spend_ki_for_mov_action(game* g, void* input_data);
+enum state get_next_state_spend_ki_for_mov(game* g, void* input_data);
+
+bool validate_drop_one_draw_one(game* g, void* input_data);
+void process_drop_one_draw_one_action(game* g, void* input_data);
+enum state get_next_state_drop_one_draw_one(game* g, void* input_data);
+
+bool validate_put_to_another_side(game* g, void* input_data);
+void process_put_to_another_side_action(game* g, void* input_data);
+enum state get_next_state_put_to_another_side(game* g, void* input_data);
+
+bool validate_choose_move_nearby(game* g, void* input_data);
+void process_choose_move_nearby_action(game* g, void* input_data);
+enum state get_next_state_choose_move_nearby(game* g, void* input_data);
+
+// ========== GET_KI State Implementation ==========
+
+bool validate_get_ki(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Mulan
+    if (current_player->character != 4) {
+        log_engine("GET_KI can only be used by Mulan (character 4)");
+        return false;
+    }
+    
+    if (*card_index == 0) return true; // 0 means not use
+    
+    // Check if card index is valid (1-based indexing for hand)
+    if (*card_index < 1 || *card_index > current_player->hand.SIZE) {
+        log_engine("Invalid card index %d for GET_KI (hand size: %d)", 
+                   *card_index, current_player->hand.SIZE);
+        return false;
+    }
+    
+    // Get card and check if it's a defense or general card (can be dropped for KI)
+    int32_t card_id = current_player->hand.array[*card_index - 1];
+    card_type type = get_card_type(card_id);
+    
+    if (type != CARD_TYPE_DEFENSE && type != CARD_TYPE_GENERAL) {
+        log_engine("Card ID %d is not a defense or general card (type: %d)", card_id, type);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_get_ki_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_index == 0) {
+        log_engine("Mulan chose not to get KI");
+        return;
+    }
+    
+    // Get card from hand (1-based access)
+    int32_t card_id = current_player->hand.array[*card_index - 1];
+    
+    log_engine("Mulan dropping card ID %d to get KI", card_id);
+    
+    // Move card from hand to graveyard
+    pushbackVector(&current_player->graveyard, card_id);
+    
+    // Remove from hand (1-based: shift elements)
+    for (int i = *card_index - 1; i < current_player->hand.SIZE - 1; i++) {
+        current_player->hand.array[i] = current_player->hand.array[i + 1];
+    }
+    current_player->hand.SIZE--;
+    
+    // Get KI based on card type and level
+    card_type type = get_card_type(card_id);
+    int ki_gained = 0;
+    
+    if (type == CARD_TYPE_DEFENSE) {
+        ki_gained = get_card_level(card_id); // Defense cards give KI equal to level
+    } else if (type == CARD_TYPE_GENERAL) {
+        ki_gained = 2; // General cards give 2 KI
+    }
+    
+    current_player->mulan.KI_TOKEN += ki_gained;
+    
+    log_engine("Mulan gained %d KI TOKEN(s), total: %d", ki_gained, current_player->mulan.KI_TOKEN);
+}
+
+enum state get_next_state_get_ki(game* g, void* input_data) {
+    if (!g || !input_data) return GET_KI;
+    
+    // After getting (or not getting) KI, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== SPEND_KI_FOR_ATK State Implementation ==========
+
+bool validate_spend_ki_for_atk(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* ki_amount = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Mulan
+    if (current_player->character != 4) {
+        log_engine("SPEND_KI_FOR_ATK can only be used by Mulan (character 4)");
+        return false;
+    }
+    
+    // Valid KI amounts: 0 (not use) or positive values up to available KI
+    if (*ki_amount < 0 || *ki_amount > current_player->mulan.KI_TOKEN) {
+        log_engine("Invalid KI amount %d (available: %d)", *ki_amount, current_player->mulan.KI_TOKEN);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_spend_ki_for_atk_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* ki_amount = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*ki_amount == 0) {
+        log_engine("Mulan chose not to spend KI for attack");
+        return;
+    }
+    
+    log_engine("Mulan spending %d KI for attack metamorphosis", *ki_amount);
+    
+    // Consume KI tokens
+    current_player->mulan.KI_TOKEN -= *ki_amount;
+    
+    // Apply attack boost based on KI spent
+    int attack_boost = *ki_amount * 2; // Each KI gives +2 attack
+    g->nowATK += attack_boost;
+    
+    log_engine("Mulan gained +%d ATK from %d KI, total ATK: %d", 
+               attack_boost, *ki_amount, g->nowATK);
+    
+    log_engine("Remaining KI: %d", current_player->mulan.KI_TOKEN);
+}
+
+enum state get_next_state_spend_ki_for_atk(game* g, void* input_data) {
+    if (!g || !input_data) return SPEND_KI_FOR_ATK;
+    
+    // After spending KI for attack, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== SPEND_KI_FOR_DRAW State Implementation ==========
+
+bool validate_spend_ki_for_draw(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* ki_amount = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Mulan
+    if (current_player->character != 4) {
+        log_engine("SPEND_KI_FOR_DRAW can only be used by Mulan (character 4)");
+        return false;
+    }
+    
+    // Valid KI amounts: 0 (not use) or positive values up to available KI
+    if (*ki_amount < 0 || *ki_amount > current_player->mulan.KI_TOKEN) {
+        log_engine("Invalid KI amount %d (available: %d)", *ki_amount, current_player->mulan.KI_TOKEN);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_spend_ki_for_draw_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* ki_amount = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*ki_amount == 0) {
+        log_engine("Mulan chose not to spend KI for drawing");
+        return;
+    }
+    
+    log_engine("Mulan spending %d KI for defense skill (drawing cards)", *ki_amount);
+    
+    // Consume KI tokens
+    current_player->mulan.KI_TOKEN -= *ki_amount;
+    
+    // Draw cards based on KI spent
+    int cards_to_draw = *ki_amount; // Each KI allows drawing 1 card
+    int cards_drawn = 0;
+    
+    for (int i = 0; i < cards_to_draw && current_player->deck.SIZE > 0; i++) {
+        int32_t drawn_card = popup_vector(&current_player->deck);
+        pushbackVector(&current_player->hand, drawn_card);
+        cards_drawn++;
+        log_engine("Drew card ID %d", drawn_card);
+    }
+    
+    log_engine("Mulan drew %d cards using %d KI", cards_drawn, *ki_amount);
+    log_engine("Remaining KI: %d", current_player->mulan.KI_TOKEN);
+}
+
+enum state get_next_state_spend_ki_for_draw(game* g, void* input_data) {
+    if (!g || !input_data) return SPEND_KI_FOR_DRAW;
+    
+    // After spending KI for drawing, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== SPEND_KI_FOR_MOV State Implementation ==========
+
+bool validate_spend_ki_for_mov(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* ki_amount = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Mulan
+    if (current_player->character != 4) {
+        log_engine("SPEND_KI_FOR_MOV can only be used by Mulan (character 4)");
+        return false;
+    }
+    
+    // Valid KI amounts: 0 (not use) or positive values up to available KI
+    if (*ki_amount < 0 || *ki_amount > current_player->mulan.KI_TOKEN) {
+        log_engine("Invalid KI amount %d (available: %d)", *ki_amount, current_player->mulan.KI_TOKEN);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_spend_ki_for_mov_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* ki_amount = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*ki_amount == 0) {
+        log_engine("Mulan chose not to spend KI for movement");
+        return;
+    }
+    
+    log_engine("Mulan spending %d KI for move metamorphosis", *ki_amount);
+    
+    // Consume KI tokens
+    current_player->mulan.KI_TOKEN -= *ki_amount;
+    
+    // Apply movement boost based on KI spent
+    int movement_boost = *ki_amount; // Each KI gives +1 movement
+    g->nowMOV += movement_boost;
+    
+    log_engine("Mulan gained +%d MOV from %d KI, total MOV: %d", 
+               movement_boost, *ki_amount, g->nowMOV);
+    
+    log_engine("Remaining KI: %d", current_player->mulan.KI_TOKEN);
+}
+
+enum state get_next_state_spend_ki_for_mov(game* g, void* input_data) {
+    if (!g || !input_data) return SPEND_KI_FOR_MOV;
+    
+    // After spending KI for movement, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== DROP_ONE_DRAW_ONE State Implementation ==========
+
+bool validate_drop_one_draw_one(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Mulan
+    if (current_player->character != 4) {
+        log_engine("DROP_ONE_DRAW_ONE can only be used by Mulan (character 4)");
+        return false;
+    }
+    
+    if (*card_index == 0) return true; // 0 means not do it
+    
+    // Check if card index is valid (1-based indexing for hand)
+    if (*card_index < 1 || *card_index > current_player->hand.SIZE) {
+        log_engine("Invalid card index %d for DROP_ONE_DRAW_ONE (hand size: %d)", 
+                   *card_index, current_player->hand.SIZE);
+        return false;
+    }
+    
+    // Check if there are cards in deck to draw
+    if (current_player->deck.SIZE == 0) {
+        log_engine("No cards in deck to draw");
+        return false;
+    }
+    
+    return true;
+}
+
+void process_drop_one_draw_one_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*card_index == 0) {
+        log_engine("Mulan chose not to drop and draw");
+        return;
+    }
+    
+    // Get card from hand (1-based access)
+    int32_t dropped_card = current_player->hand.array[*card_index - 1];
+    
+    log_engine("Mulan dropping card ID %d and drawing one", dropped_card);
+    
+    // Move card from hand to graveyard
+    pushbackVector(&current_player->graveyard, dropped_card);
+    
+    // Remove from hand (1-based: shift elements)
+    for (int i = *card_index - 1; i < current_player->hand.SIZE - 1; i++) {
+        current_player->hand.array[i] = current_player->hand.array[i + 1];
+    }
+    current_player->hand.SIZE--;
+    
+    // Draw one card
+    if (current_player->deck.SIZE > 0) {
+        int32_t drawn_card = popup_vector(&current_player->deck);
+        pushbackVector(&current_player->hand, drawn_card);
+        log_engine("Drew card ID %d", drawn_card);
+    }
+    
+    log_engine("Drop-draw completed. Hand size: %d", current_player->hand.SIZE);
+}
+
+enum state get_next_state_drop_one_draw_one(game* g, void* input_data) {
+    if (!g || !input_data) return DROP_ONE_DRAW_ONE;
+    
+    // After drop-draw (or choosing not to), return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== PUT_TO_ANOTHER_SIDE State Implementation ==========
+
+bool validate_put_to_another_side(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int8_t* choice = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Mulan
+    if (current_player->character != 4) {
+        log_engine("PUT_TO_ANOTHER_SIDE can only be used by Mulan (character 4)");
+        return false;
+    }
+    
+    // Valid choices: 0 (no), 1 (yes)
+    if (*choice != 0 && *choice != 1) {
+        log_engine("Invalid choice %d (must be 0 or 1)", *choice);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_put_to_another_side_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int8_t* choice = (int8_t*)input_data;
+    
+    if (*choice == 0) {
+        log_engine("Mulan chose not to move target to another side");
+        return;
+    }
+    
+    // Get target player (usually opponent)
+    int target_player_id = 1 - g->now_turn_player_id;
+    player* target = &g->players[target_player_id];
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    uint8_t current_x = target->locate[0];
+    uint8_t current_y = target->locate[1];
+    uint8_t new_x = current_x;
+    uint8_t new_y = current_y;
+    
+    log_engine("Mulan moving target to another side");
+    
+    // Move to the opposite side of the grid
+    // If target is on left half (x < 4.5), move to right; otherwise move to left
+    if (current_x < 4) {
+        // Move to right side
+        new_x = 8 - current_x; // Mirror position
+    } else {
+        // Move to left side
+        new_x = 8 - current_x; // Mirror position
+    }
+    
+    // Ensure new position is valid and not occupied
+    if (current_player->locate[0] == new_x && current_player->locate[1] == new_y) {
+        // If target position is occupied, find nearest available position
+        for (int offset = 1; offset <= 4; offset++) {
+            // Try right first
+            if (new_x + offset <= 8 && 
+                !(current_player->locate[0] == new_x + offset && current_player->locate[1] == new_y)) {
+                new_x = new_x + offset;
+                break;
+            }
+            // Try left
+            if (new_x - offset >= 0 && 
+                !(current_player->locate[0] == new_x - offset && current_player->locate[1] == new_y)) {
+                new_x = new_x - offset;
+                break;
+            }
+        }
+    }
+    
+    // Update target position
+    target->locate[0] = new_x;
+    target->locate[1] = new_y;
+    
+    int old_pos = coordinates_to_position(current_x, current_y);
+    int new_pos = coordinates_to_position(new_x, new_y);
+    
+    log_engine("Target moved to another side from position %d (%d,%d) to position %d (%d,%d)", 
+               old_pos, current_x, current_y, new_pos, new_x, new_y);
+}
+
+enum state get_next_state_put_to_another_side(game* g, void* input_data) {
+    if (!g || !input_data) return PUT_TO_ANOTHER_SIDE;
+    
+    // After moving (or not moving) target, return to main menu
+    return CHOOSE_MOVE;
+}
+
+// ========== CHOOSE_MOVE_NEARBY State Implementation ==========
+
+bool validate_choose_move_nearby(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int8_t* direction = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if current player is Mulan
+    if (current_player->character != 4) {
+        log_engine("CHOOSE_MOVE_NEARBY can only be used by Mulan (character 4)");
+        return false;
+    }
+    
+    // Valid directions: -1 (left), 0 (no move), 1 (right)
+    if (*direction < -1 || *direction > 1) {
+        log_engine("Invalid direction %d (must be -1, 0, or 1)", *direction);
+        return false;
+    }
+    
+    return true;
+}
+
+void process_choose_move_nearby_action(game* g, void* input_data) {
+    if (!g || !input_data) return;
+    
+    int8_t* direction = (int8_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (*direction == 0) {
+        log_engine("Mulan chose not to move nearby");
+        return;
+    }
+    
+    // Get target player to move nearby to
+    int target_player_id = 1 - g->now_turn_player_id;
+    player* target = &g->players[target_player_id];
+    
+    uint8_t target_x = target->locate[0];
+    uint8_t target_y = target->locate[1];
+    uint8_t new_x = current_player->locate[0];
+    uint8_t new_y = current_player->locate[1];
+    
+    log_engine("Mulan moving nearby to target at (%d,%d), direction: %d", target_x, target_y, *direction);
+    
+    // Calculate new position next to target
+    if (*direction == -1) {
+        // Move to left of target
+        new_x = (target_x > 0) ? target_x - 1 : target_x + 1; // If can't go left, go right
+    } else if (*direction == 1) {
+        // Move to right of target
+        new_x = (target_x < 8) ? target_x + 1 : target_x - 1; // If can't go right, go left
+    }
+    new_y = target_y; // Same y coordinate
+    
+    // Check if new position is valid and not occupied by target
+    if (new_x == target_x && new_y == target_y) {
+        log_engine("Cannot move to target's exact position");
+        return;
+    }
+    
+    // Update current player position
+    uint8_t old_x = current_player->locate[0];
+    uint8_t old_y = current_player->locate[1];
+    current_player->locate[0] = new_x;
+    current_player->locate[1] = new_y;
+    
+    int old_pos = coordinates_to_position(old_x, old_y);
+    int new_pos = coordinates_to_position(new_x, new_y);
+    
+    log_engine("Mulan moved from position %d (%d,%d) to nearby position %d (%d,%d)", 
+               old_pos, old_x, old_y, new_pos, new_x, new_y);
+}
+
+enum state get_next_state_choose_move_nearby(game* g, void* input_data) {
+    if (!g || !input_data) return CHOOSE_MOVE_NEARBY;
+    
+    // After moving (or not moving) nearby, return to main menu
     return CHOOSE_MOVE;
 }
