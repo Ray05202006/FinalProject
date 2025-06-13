@@ -105,21 +105,9 @@ void run_tui() {
                     timeout(RESET_TIMEOUT_MS); // Back to non-blocking with 100ms timeout
                 } else if (ch == 'n' || ch == 'N') {
                     // Toggle navigation mode (only when not in card selection states)
-                    if (game_state.status != USE_ATK && game_state.status != USE_DEF && game_state.status != USE_MOV) {
                         if (selection.current_mode == 0) {
                             selection.current_mode = NAVIGATION_MODE;
                         }
-                        if (selection.current_mode == NAVIGATION_MODE) {
-                            // Reset details confirmation when entering navigation mode
-                            selection.details_confirmed = false;
-                            log_tui("Entered navigation mode, highlighting %s",
-                                    selection.highlighted_box == BOX_PLAYER_HAND ? "PLAYER_HAND" :
-                                    selection.highlighted_box == BOX_PLAYER_METAMORPHOSIS ? "PLAYER_METAMORPHOSIS" :
-                                    selection.highlighted_box == BOX_BASIC_DECK ? "BASIC_DECK" : "OTHER");
-                        } else {
-                            log_tui("Exited navigation mode");
-                        }
-                    }
                 } else if ((selection.current_mode == NAVIGATION_MODE ||
                            selection.current_mode == SELECT_KIND_SKILL_MODE ||
                            selection.current_mode == SELECT_CARD_MODE) &&
