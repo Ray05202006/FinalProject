@@ -112,4 +112,6 @@ int calculate_final_damage(int base_damage, int target_defense);
  */
 void apply_damage_to_player(game* g, uint8_t player_id, int damage);
 
+extern bool first_action_of_turn;
+
 #endif // GAME_ENGINE_H
