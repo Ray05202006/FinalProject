@@ -199,6 +199,8 @@ bool validate_use_atk(game* g, void* input_data) {
 void process_use_atk_action(game* g, void* input_data) {
     if (!g || !input_data) return;
     
+    g->first_action_of_turn = false;
+    
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
@@ -315,6 +317,8 @@ bool validate_use_def(game* g, void* input_data) {
 void process_use_def_action(game* g, void* input_data) {
     if (!g || !input_data) return;
     
+    g->first_action_of_turn = false;
+    
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
@@ -393,6 +397,8 @@ bool validate_use_mov(game* g, void* input_data) {
 
 void process_use_mov_action(game* g, void* input_data) {
     if (!g || !input_data) return;
+    
+    g->first_action_of_turn = false;
     
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
@@ -473,6 +479,8 @@ bool validate_use_skill(game* g, void* input_data) {
 void process_use_skill_action(game* g, void* input_data) {
     if (!g || !input_data) return;
     
+    g->first_action_of_turn = false;
+    
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
@@ -523,6 +531,8 @@ bool validate_buy_card_type(game* g, void* input_data) {
 
 void process_buy_card_type_action(game* g, void* input_data) {
     if (!g || !input_data) return;
+    
+    g->first_action_of_turn = false;
     
     int32_t* card_type = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
@@ -603,6 +613,12 @@ bool validate_remove_hg(game* g, void* input_data) {
     
     if (*card_index == 0) return true; // 0 means cancel
     
+    // Check if this is the first action of the turn - Focus can only be used as first action
+    if (!g->first_action_of_turn) {
+        log_engine("Focus operation rejected: not the first action of the turn");
+        return false;
+    }
+    
     if (*card_index > 0) {
         // Positive: remove from hand (1-based index)
         return (*card_index <= (int32_t)current_player->hand.SIZE);
@@ -663,7 +679,10 @@ enum state get_next_state_remove_hg(game* g, void* input_data) {
         return CHOOSE_MOVE;
     }
     
-    // After focusing a card, return to main menu
+    // After successfully focusing a card, end the turn and switch to next player
+    next_turn();
+    
+    // Return CHOOSE_MOVE state for the next player
     return CHOOSE_MOVE;
 }
 
@@ -828,6 +847,8 @@ void process_usebasic_action(game* g, void* input_data) {
 
     if(current_player->character == LITTLE_RED_RIDING_HOOD) {
         execute_red_hood_card_effect(g, g->now_turn_player_id, g->nowUsingCardID, 1 - g->now_turn_player_id, false, &result);
+    } else if(current_player->character == SLEEPING_BEAUTY) {
+        execute_sleeping_beauty_card_effect(g, g->now_turn_player_id, g->nowUsingCardID, 1 - g->now_turn_player_id, false, &result);
     }
 
 
@@ -870,6 +891,8 @@ bool validate_use_metamorphosis(game* g, void* input_data) {
 }
 void process_use_metamorphosis_action(game* g, void* input_data) {
     if (!g || !input_data) return;
+    
+    g->first_action_of_turn = false;
     
     player* current_player = &g->players[g->now_turn_player_id];
     

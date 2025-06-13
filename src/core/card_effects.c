@@ -77,9 +77,9 @@ bool route_card_effect_to_character(game* g, uint8_t player_id, int32_t card_id,
             return execute_red_hood_card_effect(g, player_id, card_id, target_id, params, result);
         case 1: // Snow White
             return execute_snow_white_card_effect(g, player_id, card_id, target_id, params, result);
+        case 2: // Sleeping Beauty
+            return execute_sleeping_beauty_card_effect(g, player_id, card_id, target_id, params, result);
         // 暫時註釋掉未實現的角色功能
-        // case 2: // Sleeping Beauty
-        //     return execute_sleeping_beauty_card_effect(g, player_id, card_id, target_id, params, result);
         // case 3: // Alice
         //     return execute_alice_card_effect(g, player_id, card_id, target_id, params, result);
         // case 4: // Mulan
@@ -392,4 +392,260 @@ bool consume_skill_card_energy_cost(game* g, uint8_t player_id, int32_t card_id)
     }
     
     return result.is_valid;
+}
+
+// ========== Sleeping Beauty Card Effect Implementation ==========
+
+// Forward declarations for Sleeping Beauty helper functions
+bool execute_sleeping_beauty_attack_skill(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
+bool execute_sleeping_beauty_defense_skill(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
+bool execute_sleeping_beauty_move_skill(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
+bool execute_sleeping_beauty_special_skill(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
+bool execute_sleeping_beauty_transformation(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
+
+/**
+ * Execute Sleeping Beauty card effects based on card ID
+ * @param g Game state pointer
+ * @param player_id Player using the card
+ * @param card_id Card being used (35-46 for skills, 143-146 for transformations)
+ * @param target_id Target player (for attack/move skills)
+ * @param params Additional parameters (self_damage for attack skills)
+ * @param result Result structure to fill
+ * @return Success status
+ */
+bool execute_sleeping_beauty_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result) {
+    if (!g || !result || player_id >= 4) return false;
+    
+    player* p = &g->players[player_id];
+    if (p->character != 2) { // Must be Sleeping Beauty
+        result->error_message = "Card can only be used by Sleeping Beauty";
+        return false;
+    }
+    
+    // Card ID routing for Sleeping Beauty
+    if (card_id >= 35 && card_id <= 37) {
+        // Attack Skills: Heart Tremor (35), Heart Fury (36), Heart Rage (37)
+        return execute_sleeping_beauty_attack_skill(g, player_id, card_id, target_id, params, result);
+    } else if (card_id >= 38 && card_id <= 40) {
+        // Defense Skills: Burst Lock (38), Burst Bone (39), Burst Soul (40)
+        return execute_sleeping_beauty_defense_skill(g, player_id, card_id, target_id, params, result);
+    } else if (card_id >= 41 && card_id <= 43) {
+        // Move Skills: Dark Touch (41), Dark Entangle (42), Dark Strangle (43)
+        return execute_sleeping_beauty_move_skill(g, player_id, card_id, target_id, params, result);
+    } else if (card_id >= 44 && card_id <= 46) {
+        // Special Skills: Awaken Sleep (44), Day Nightmare (45), Blood Recast (46)
+        return execute_sleeping_beauty_special_skill(g, player_id, card_id, target_id, params, result);
+    } else if (card_id >= 143 && card_id <= 146) {
+        // Transformation Cards: Bloodletting Therapy (143), Blood Sacrifice (144), Mental Barrier (145), Forced Treatment (146)
+        return execute_sleeping_beauty_transformation(g, player_id, card_id, target_id, params, result);
+    } else {
+        result->error_message = "Invalid Sleeping Beauty card ID";
+        return false;
+    }
+}
+
+/**
+ * Execute Sleeping Beauty attack skills with self-harm mechanics
+ */
+bool execute_sleeping_beauty_attack_skill(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result) {
+    if (!g || !result) return false;
+    
+    // Get self-damage parameter (defaults to 0 if not provided)
+    int self_damage = 0;
+    if (params) {
+        self_damage = *((int*)params);
+    }
+    
+    // Validate range
+    if (!is_target_in_range(g, target_id)) {
+        result->error_message = "Target out of range";
+        return false;
+    }
+    
+    int damage_dealt = 0;
+    switch (card_id) {
+        case 35: // Heart Tremor - Range 1, Damage O, optional self-damage +1 for +damage
+            damage_dealt = sleepingBeauty_mind_tremor(g, player_id, target_id, self_damage);
+            break;
+        case 36: // Heart Fury - Range 1, Damage 2×O, optional self-damage +2 for +damage
+            damage_dealt = sleepingBeauty_mind_fury(g, player_id, target_id, self_damage);
+            break;
+        case 37: // Heart Rage - Range 1, Damage 3×O, optional self-damage +3 for +damage
+            damage_dealt = sleepingBeauty_mind_rage(g, player_id, target_id, self_damage);
+            break;
+        default:
+            result->error_message = "Invalid attack skill";
+            return false;
+    }
+    
+    result->damage_dealt = damage_dealt;
+    result->success = true;
+    log_engine("Sleeping Beauty P%d used attack skill %d, dealt %d damage (self-damage: %d)", 
+               player_id, card_id, damage_dealt, self_damage);
+    return true;
+}
+
+/**
+ * Execute Sleeping Beauty defense skills with attack enhancement
+ */
+bool execute_sleeping_beauty_defense_skill(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result) {
+    if (!g || !result) return false;
+    
+    int enhanced_attacks = 0;
+    switch (card_id) {
+        case 38: // Burst Lock - Next O+⬖ attacks get +1 damage
+            enhanced_attacks = sleepingBeauty_explosive_lock(g, player_id);
+            break;
+        case 39: // Burst Bone - Next O+⬖ attacks get +2 damage
+            enhanced_attacks = sleepingBeauty_explosive_bone(g, player_id);
+            break;
+        case 40: // Burst Soul - Next O+⬖ attacks get +3 damage
+            enhanced_attacks = sleepingBeauty_explosive_soul(g, player_id);
+            break;
+        default:
+            result->error_message = "Invalid defense skill";
+            return false;
+    }
+    
+    result->success = true;
+    log_engine("Sleeping Beauty P%d used defense skill %d, enhanced next %d attacks", 
+               player_id, card_id, enhanced_attacks);
+    return true;
+}
+
+/**
+ * Execute Sleeping Beauty move skills with pull mechanics
+ */
+bool execute_sleeping_beauty_move_skill(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result) {
+    if (!g || !result) return false;
+    
+    // Validate range based on skill
+    int required_range = (card_id == 41) ? 2 : (card_id == 42) ? 3 : 4;
+    int distance = calculate_distance(g->players[player_id].locate[0], g->players[player_id].locate[1],
+                                     g->players[target_id].locate[0], g->players[target_id].locate[1]);
+    
+    if (distance > required_range) {
+        result->error_message = "Target out of range";
+        return false;
+    }
+    
+    int damage_dealt = 0;
+    switch (card_id) {
+        case 41: // Dark Touch - Range 2, Damage O+⬖, pull opponent O grids
+            damage_dealt = sleepingBeauty_dark_touch(g, player_id, target_id);
+            break;
+        case 42: // Dark Entangle - Range 3, Damage O+⬖, pull opponent O grids
+            damage_dealt = sleepingBeauty_dark_entangle(g, player_id, target_id);
+            break;
+        case 43: // Dark Strangle - Range 4, Damage O+⬖, pull opponent O grids
+            damage_dealt = sleepingBeauty_dark_strangle(g, player_id, target_id);
+            break;
+        default:
+            result->error_message = "Invalid move skill";
+            return false;
+    }
+    
+    result->damage_dealt = damage_dealt;
+    result->success = true;
+    log_engine("Sleeping Beauty P%d used move skill %d, dealt %d damage and pulled target", 
+               player_id, card_id, damage_dealt);
+    return true;
+}
+
+/**
+ * Execute Sleeping Beauty special skills with Awaken system
+ */
+bool execute_sleeping_beauty_special_skill(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result) {
+    if (!g || !result) return false;
+    
+    switch (card_id) {
+        case 44: // Awaken Sleep - Gain 3 Awaken tokens, enter awaken state if sleeping
+            sleepingBeauty_awaken_sleep(g, player_id);
+            result->success = true;
+            log_engine("Sleeping Beauty P%d used Awaken Sleep, gained 3 awaken tokens", player_id);
+            break;
+            
+        case 45: // Day Nightmare - Persistent effect for damage-triggered card draw
+            sleepingBeauty_daymare(g, player_id);
+            result->success = true;
+            log_engine("Sleeping Beauty P%d used Day Nightmare, set persistent effect", player_id);
+            break;
+            
+        case 46: // Blood Recast - Spend all Awaken tokens to heal 1 life per token
+            {
+                int healing = sleepingBeauty_blood_reforge(g, player_id);
+                result->healing_done = healing;
+                result->success = true;
+                log_engine("Sleeping Beauty P%d used Blood Recast, healed %d life", player_id, healing);
+            }
+            break;
+            
+        default:
+            result->error_message = "Invalid special skill";
+            return false;
+    }
+    
+    return true;
+}
+
+/**
+ * Execute Sleeping Beauty transformation cards with passive effects
+ */
+bool execute_sleeping_beauty_transformation(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result) {
+    if (!g || !result) return false;
+    
+    switch (card_id) {
+        case 143: // Bloodletting Therapy - Once per turn, lose 2/4/6 life for Lv1/2/3 basic card
+            {
+                int life_cost = params ? *((int*)params) : 2; // Default to 2 life
+                int card_level = sleepingBeauty_bloodletting_therapy(g, player_id, life_cost);
+                if (card_level > 0) {
+                    result->success = true;
+                    log_engine("Sleeping Beauty P%d used Bloodletting Therapy, lost %d life for Lv%d basic card", 
+                               player_id, life_cost, card_level);
+                } else {
+                    result->error_message = "Bloodletting Therapy already used this turn or invalid life cost";
+                    return false;
+                }
+            }
+            break;
+            
+        case 144: // Blood Sacrifice - When dealing 2+/4+/6+ damage, retrieve attack card from graveyard
+            {
+                int damage_dealt = params ? *((int*)params) : 0;
+                int success = sleepingBeauty_blood_sacrifice(g, player_id, damage_dealt);
+                result->success = (success > 0);
+                if (success) {
+                    log_engine("Sleeping Beauty P%d used Blood Sacrifice, retrieved attack card from graveyard", player_id);
+                } else {
+                    result->error_message = "No suitable attack card in graveyard or insufficient damage";
+                    return false;
+                }
+            }
+            break;
+            
+        case 145: // Mental Barrier - When using move skill, gain defense equal to skill level
+            {
+                int skill_level = params ? *((int*)params) : 1;
+                int defense_gained = sleepingBeauty_mental_barrier(g, player_id, skill_level);
+                result->success = true;
+                log_engine("Sleeping Beauty P%d used Mental Barrier, gained %d defense", player_id, defense_gained);
+            }
+            break;
+            
+        case 146: // Forced Treatment - Immediately heal 5 life, remove this card
+            {
+                int healing = sleepingBeauty_forced_healing(g, player_id);
+                result->healing_done = healing;
+                result->success = true;
+                log_engine("Sleeping Beauty P%d used Forced Treatment, healed %d life", player_id, healing);
+            }
+            break;
+            
+        default:
+            result->error_message = "Invalid transformation card";
+            return false;
+    }
+    
+    return true;
 }

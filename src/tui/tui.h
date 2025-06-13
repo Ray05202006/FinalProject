@@ -155,4 +155,8 @@ void init_tui_logging();
 void close_tui_logging();
 void log_tui(const char* format, ...);
 
+// --- AI functions ---
+void ai_make_decision(game* game_state);
+void simulate_ai_turn(game* game_state);
+
 #endif // TUI_H

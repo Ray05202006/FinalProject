@@ -2,7 +2,7 @@
 
 # Compiler and flags
 CC = gcc
-CFLAGS = -Wall -g -I./API -I./src/character -I./src/core -I./src/Interface -I./src/tui -I./src/testing -DSTANDALONE_MODE
+CFLAGS = -Wall -g -I./API -I./src/character -I./src/core -I./src/Interface -I./src/tui -I./src/testing -I./src/bot -DSTANDALONE_MODE
 LDFLAGS = -lncursesw -lm
 
 # Source files - organized by module
@@ -28,6 +28,9 @@ TUI_SRCS = src/tui/tui_main.c \
            src/tui/tui_gamemode.c \
            src/tui/tui_game_loop.c
 
+BOT_SRCS = src/bot/bot.c \
+           src/bot/bot_strategy.c
+
 CORE_SRCS = src/core/game_engine.c \
             src/core/card_effects.c \
             src/core/energy_system.c \
@@ -43,7 +46,7 @@ UTIL_SRCS = src/util/card.c \
 API_SRCS = API/vector.c
 
 # All source files
-SRCS = $(CHARACTER_SRCS) $(TUI_SRCS) $(CORE_SRCS) $(UTIL_SRCS) $(API_SRCS)
+SRCS = $(CHARACTER_SRCS) $(TUI_SRCS) $(BOT_SRCS) $(CORE_SRCS) $(UTIL_SRCS) $(API_SRCS)
 
 # Object files directory
 OBJDIR = obj
@@ -68,6 +71,9 @@ OBJS = $(OBJDIR)/tui_main.o \
        $(OBJDIR)/character_manager.o \
        $(OBJDIR)/snowWhite_functions.o \
        $(OBJDIR)/redHood_functions.o \
+       $(OBJDIR)/sleepingBeauty_functions.o \
+       $(OBJDIR)/bot.o \
+       $(OBJDIR)/bot_strategy.o \
        $(OBJDIR)/interface.o \
        $(OBJDIR)/vector.o
        # 註釋掉未實現角色的目標文件
@@ -77,8 +83,7 @@ OBJS = $(OBJDIR)/tui_main.o \
        #$(OBJDIR)/matchGirl_functions.o \
        #$(OBJDIR)/mermaid_functions.o \
        #$(OBJDIR)/mulan_functions.o \
-       #$(OBJDIR)/scheherazade_functions.o \
-       #$(OBJDIR)/sleepingBeauty_functions.o
+       #$(OBJDIR)/scheherazade_functions.o
 
 
 # Executable names
@@ -129,6 +134,9 @@ $(OBJDIR)/%.o: src/testing/%.c | $(OBJDIR)
 $(OBJDIR)/%.o: API/%.c | $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
+$(OBJDIR)/%.o: src/bot/%.c | $(OBJDIR)
+	$(CC) $(CFLAGS) -c -o $@ $<
+
 # Clean up build files
 clean:
 	rm -f $(TARGET) $(TEST_TARGET) $(OBJDIR)/*.o
@@ -140,6 +148,7 @@ info:
        @echo "  Character: $(CHARACTER_SRCS)"
 	@echo "  TUI: $(TUI_SRCS)"
 	@echo "  Core: $(CORE_SRCS)"
+	@echo "  Bot: $(BOT_SRCS)"
 	@echo "  Utilities: $(UTIL_SRCS)"
 	@echo "  API: $(API_SRCS)"
 	@echo "Object files: $(OBJS)"

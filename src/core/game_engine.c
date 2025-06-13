@@ -164,6 +164,7 @@ void setup_game(uint8_t player0_character, uint8_t player1_character) {
     current_game_state.nowMOV = 0;
     current_game_state.nowUsingCardID = 0;
     current_game_state.totalDamage = 0;
+    current_game_state.first_action_of_turn = true;
 
     // Clear relics array
     memset(current_game_state.relic, 0, sizeof(current_game_state.relic));
@@ -297,6 +298,7 @@ void process_turn_start_phase(game* g) {
     g->nowMOV = 0;
     g->nowUsingCardID = 0;
     g->totalDamage = 0;
+    g->first_action_of_turn = true;
     
     // Character-specific turn start effects
     switch(current_player->character) {

@@ -1,5 +1,6 @@
 #include "tui.h"
 #include "../Interface/interface.h"
+#include "../bot/bot.h"
 #include <ncurses.h>
 #include <unistd.h>
 #include <stdbool.h>
@@ -18,9 +19,20 @@ void run_tui() {
     // Initialize selection state
     init_selection_state(&selection);
     
+    // Initialize AI bot
+    bot_config_t bot_config = {
+        .difficulty = BOT_DIFFICULTY_MEDIUM,
+        .player_id = 1,
+        .character_id = 0,
+        .aggressive_mode = false,
+        .conservative_mode = false
+    };
+    init_bot(&bot_config);
+    
     log_tui("Starting TUI main loop");
     
     while (game_running) {
+        refresh();
         // Receive current game state
         receive(&game_state);
         
@@ -65,7 +77,6 @@ void run_tui() {
             }
             attroff(COLOR_PAIR(1));
             mvprintw(LINES/2 + 2, (COLS - 30) / 2, "Press any key to continue...");
-            refresh();
             getch();
             game_running = false;
             break;
@@ -108,7 +119,6 @@ void run_tui() {
                         } else {
                             log_tui("Exited navigation mode");
                         }
-                        refresh();
                     }
                 } else if ((selection.current_mode == NAVIGATION_MODE ||
                            selection.current_mode == SELECT_KIND_SKILL_MODE ||
@@ -135,19 +145,22 @@ void run_tui() {
             attron(COLOR_PAIR(3)); // Yellow text
             mvprintw(LINES - 2, 0, "AI is thinking...");
             attroff(COLOR_PAIR(3));
-            refresh();
             
-            // Simulate AI decision (for now, just simple logic)
+            // Use AI bot decision (enhanced logic)
             usleep(500000); // Wait 0.5 seconds to simulate thinking
-            simulate_ai_turn(&game_state);
+            ai_make_decision(&game_state);
         }
         
+        refresh();
         // Update previous state for next iteration
         previous_state = game_state.status;
         
         // Small delay to prevent excessive CPU usage
         usleep(50000); // 50ms delay
     }
+    
+    // Cleanup AI bot
+    cleanup_bot();
     
     log_tui("TUI main loop ended");
 }
@@ -158,7 +171,13 @@ void process_player_input(int ch, game *current_game_state) {
     process_game_state_input(ch, current_game_state);
 }
 
-// Simple AI simulation function
+// Enhanced AI decision function using bot module
+void ai_make_decision(game* game_state) {
+    int32_t decision = get_bot_decision(game_state);
+    send_data(&decision, sizeof(decision));
+}
+
+// Simple AI simulation function (kept for backward compatibility)
 void simulate_ai_turn(game* game_state) {
     // Very basic AI logic - just choose focus (action 0) or end turn (action 10)
     int32_t ai_action;

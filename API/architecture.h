@@ -245,6 +245,8 @@ typedef struct _game {
     int32_t nowUsingCardID;
     vector nowShowingCards;
     int32_t totalDamage;
+    // action tracking
+    bool first_action_of_turn;
 } game;
 
 #endif

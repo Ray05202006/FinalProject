@@ -475,7 +475,8 @@ void process_navigation_mode_input(int key, selection_state_t *selection, game *
             // Enter key - 根據區域決定行為
             selection->selected_box = selection->highlighted_box;
             
-            if (selection->highlighted_box == BOX_PLAYER_HAND) {
+            if (selection->highlighted_box == BOX_PLAYER_HAND ||
+                selection->highlighted_box == BOX_PLAYER_GRAVEYARD) {
                 // 手牌區域 -> 進入 SELECT_CARD_MODE
                 selection->current_mode = SELECT_CARD_MODE;
                 selection->details_confirmed = false;
@@ -520,7 +521,8 @@ void process_select_kind_skill_mode_input(int key, selection_state_t *selection,
             selection->current_mode = SELECT_CARD_MODE;
             selection->details_confirmed = false;
             // Update highlighted box based on selected skill type
-            if (selection->highlighted_box == BOX_PLAYER_SKILLS) {
+            if (selection->highlighted_box == BOX_PLAYER_SKILLS ||
+                selection->highlighted_box == BOX_OPPONENT_SKILLS) {
                 switch (selection->selected_skill_type) {
                     case SKILL_ATK: 
                         selection->selected_box= BOX_PLAYER_ATTACK_SKILLS;
@@ -1156,8 +1158,101 @@ void display_card_details(game *current_game_state, selection_state_t *selection
             break;
             
         case BOX_PLAYER_GRAVEYARD:
-            mvprintw(content_y, content_x, "玩家墓地詳細資訊 (%d 張牌)",
-                    current_game_state->players[0].graveyard.SIZE);
+            if (current_game_state->players[0].graveyard.SIZE > 0) {
+                int total_pages = (current_game_state->players[0].graveyard.SIZE + selection->cards_per_page - 1) / selection->cards_per_page;
+                
+                // Display attack skill cards in 3x2 grid format
+                int start_index = selection->current_page * selection->cards_per_page;
+                int end_index = start_index + selection->cards_per_page;
+                if (end_index > current_game_state->players[0].graveyard.SIZE) {
+                    end_index = current_game_state->players[0].graveyard.SIZE;
+                }
+                
+                // Left side: 3x2 card grid
+                int grid_width = (detail.detail_width - 4) * 3 / 5; // 60% for card grid
+                int effect_start_x = content_x + grid_width + 2;
+                
+                for (int i = start_index + 1; i <= end_index; i++) {
+                    int32_t card_id = current_game_state->players[0].graveyard.array[i];
+                    const char* card_name = get_card_name(card_id);
+                    int card_level = get_card_level(card_id);
+                    int display_index = i - start_index - 1;
+                    
+                    // Calculate grid position (3 columns, 2 rows)
+                    int col = display_index % 3;
+                    int row = display_index / 3;
+                    int card_width = grid_width / 3;
+                    int display_x = content_x + col * card_width;
+                    int display_y = content_y + row * 3; // 4 lines per row
+                    
+                    // Highlight currently selected card (convert 1-based to 0-based for comparison)
+                    if (display_index == selection->highlighted_card_index - 1) {
+                        attron(COLOR_PAIR(1) | A_BOLD); // Red highlight for attack skills
+                    }
+                    
+                    // Display card number and name (truncated if needed)
+                    char display_name[16];
+                    if (strlen(card_name) > 12) {
+                        snprintf(display_name, sizeof(display_name), "%.9s...", card_name);
+                    } else {
+                        snprintf(display_name, sizeof(display_name), "%s", card_name);
+                    }
+                    mvprintw(display_y, display_x, "%-2d:%s", i, display_name);
+                    
+                    // Display level and attribute values
+                    int atk = get_card_attack_value_real(card_id);
+                    int def = get_card_defense_value_real(card_id);
+                    int mov = get_card_move_value_real(card_id);
+                    mvprintw(display_y + 1, display_x, "LV%d A%d/D%d/M%d", card_level, atk, def, mov);
+                    
+                    if (display_index == selection->highlighted_card_index - 1) {
+                        attroff(COLOR_PAIR(1) | A_BOLD);
+                    }
+                }
+                
+                mvprintw(content_y + 6, effect_start_x - 15, "%d/%d (J/K換頁)",
+                        selection->current_page + 1, total_pages);
+                // Right side: Display effect of selected card
+                if (start_index + selection->highlighted_card_index < current_game_state->players[0].graveyard.SIZE) {
+                    int32_t selected_card_id = current_game_state->players[0].graveyard.array[start_index + selection->highlighted_card_index];
+                    const char* effect = get_card_effect(selected_card_id);
+                    
+                    // Draw separator line
+                    for (int y = content_y; y < content_y + 5; y++) {
+                        mvaddch(y, effect_start_x - 1, ACS_VLINE);
+                    }
+                    
+                    // Display effect title
+                    attron(COLOR_PAIR(1)); // Red for attack skills
+                    mvprintw(content_y, effect_start_x, "卡牌效果:");
+                    attroff(COLOR_PAIR(1));
+                    
+                    // Display selected card name
+                    const char* selected_name = get_card_name(selected_card_id);
+                    mvprintw(content_y + 1, effect_start_x, "%s", selected_name);
+                    
+                    // Display effect text with word wrapping
+                    if (effect && strcmp(effect, "No effect description available") != 0) {
+                        int effect_width = detail.detail_width - (effect_start_x - detail.detail_start_x) - 3;
+                        int effect_y = content_y + 3;
+                        
+                        // Simple word wrapping for effect text
+                        int line_len = 0;
+                        int current_y = effect_y;
+                        for (int i = 0; effect[i] != '\0' && current_y < detail.detail_start_y + detail.detail_height - 2; i++) {
+                            if (effect[i] == '\n' || line_len >= effect_width) {
+                                current_y++;
+                                line_len = 0;
+                                if (effect[i] == '\n') continue;
+                            }
+                            mvaddch(current_y, effect_start_x + line_len, effect[i]);
+                            line_len++;
+                        }
+                    } else {
+                        mvprintw(content_y + 3, effect_start_x, "此技能無特殊效果");
+                    }
+                }
+            }
             break;
             
         case BOX_PLAYER_ATTACK_SKILLS:
