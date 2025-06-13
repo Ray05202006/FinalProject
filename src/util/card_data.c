@@ -208,6 +208,7 @@ int calculate_o_value(int32_t card_id) {
         case CARD_TYPE_MOVE:
         case CARD_TYPE_GENERAL:
             // For basic cards, O represents their level
+            log_engine("DEBUG: O value for card ID %d is its level: %d", card_id, card->level);
             return card->level;
         default:
             // For skill cards and other card types, O value is 0

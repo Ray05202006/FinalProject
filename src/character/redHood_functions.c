@@ -679,7 +679,7 @@ int redHood_calculate_o_value(game* g, uint8_t player_id) {
     if (!g || player_id >= 4) return 0;
     
     // Use the unified O value calculation function
-    return calculate_o_value(g->nowUsingCardID);
+    return calculate_o_value(get_previous_card_id(g, 0)); // Use player 0 as default since this is a helper
 }
 
 void redHood_apply_knockback(game* g, uint8_t attacker_id, uint8_t target_id, int distance) {

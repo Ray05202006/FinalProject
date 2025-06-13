@@ -89,6 +89,9 @@ int get_card_attack_value(int32_t card_id);
 int get_card_defense_value(int32_t card_id);
 int get_card_move_value(int32_t card_id);
 
+// ========== Card History Helper ==========
+int32_t get_previous_card_id(game* g, uint8_t player_id);
+
 // ========== Validation ==========
 // (Most validation functions moved to inline state machine validation)
 
