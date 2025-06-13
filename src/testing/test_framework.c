@@ -177,6 +177,27 @@ bool setup_test_scenario(test_scenario scenario) {
             printf("[TEST] JSON parsing test - using default configuration\n");
             break;
             
+        case TEST_SKILL_CARD_USAGE:
+            // Set up players with skill cards and basic cards for combo testing
+            current_config.modify_player_stats = true;
+            current_config.player_position[0] = 3; // Position 4
+            current_config.player_position[1] = 4; // Position 5 (adjacent)
+            current_config.player_life[0] = 30;
+            current_config.player_life[1] = 30;
+            current_config.player_energy[0] = 10;
+            current_config.player_energy[1] = 10;
+            
+            // Give player skill and basic cards for testing
+            current_config.modify_starting_deck = true;
+            current_config.starting_deck_size = 4;
+            current_config.starting_deck_cards[0] = 11; // Skill card (快速射擊)
+            current_config.starting_deck_cards[1] = 1;  // Basic attack LV1
+            current_config.starting_deck_cards[2] = 2;  // Basic attack LV2
+            current_config.starting_deck_cards[3] = 10; // General card
+            
+            printf("[TEST] Skill card usage test - configured with skill and basic cards\n");
+            break;
+            
         default:
             printf("[TEST] Unknown test scenario: %d\n", scenario);
             return false;

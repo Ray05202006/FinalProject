@@ -1,5 +1,8 @@
-# Build artifacts
+# Build artifacts .o
 tui_test
+# Compiled source files
+*.o
+obj/
 
 # Log files
 *.log
