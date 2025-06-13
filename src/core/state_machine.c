@@ -600,7 +600,38 @@ void process_buy_card_type_action(game* g, void* input_data) {
     }
     // Handle skill card purchase (-3 to -1)
     else if (*card_type >= -3 && *card_type <= -1) {
-        log_engine("Skill card purchase not implemented yet (type %d)", *card_type);
+        switch (*card_type)  // Using switch for clarity
+        {   
+        case -1: // Attack skill
+            if(g->players[g->now_turn_player_id].attackSkill.SIZE > 0) {
+                int32_t bought_card = popup_vector(&g->players[g->now_turn_player_id].attackSkill);
+                pushbackVector(&current_player->graveyard, bought_card);
+                log_engine("Bought attack skill card ID %d, added to graveyard", bought_card);
+            } else {
+                log_engine("No attack skill cards available");
+            }
+            break;
+        case -2: // Defense skill
+            if(g->players[g->now_turn_player_id].defenseSkill.SIZE > 0) {
+                int32_t bought_card = popup_vector(&g->players[g->now_turn_player_id].defenseSkill);
+                pushbackVector(&current_player->graveyard, bought_card);
+                log_engine("Bought defense skill card ID %d, added to graveyard", bought_card);
+            } else {
+                log_engine("No defense skill cards available");
+            }
+            break;
+        case -3: // Move skill
+            if(g->players[g->now_turn_player_id].moveSkill.SIZE > 0) {
+                int32_t bought_card = popup_vector(&g->players[g->now_turn_player_id].moveSkill);
+                pushbackVector(&current_player->graveyard, bought_card);
+                log_engine("Bought move skill card ID %d, added to graveyard", bought_card);
+            } else {
+                log_engine("No move skill cards available");
+            }
+            break;
+        default:
+            break;
+        }
     }
 }
 
