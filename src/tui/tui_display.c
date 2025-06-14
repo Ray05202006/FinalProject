@@ -1151,7 +1151,7 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     
                     // Display effect text with word wrapping
                     if (effect && strcmp(effect, "No effect description available") != 0) {
-        int effect_width = detail.detail_width - (effect_start_x - detail.detail_start_x) - 3;
+        int effect_width = (detail.detail_width - 4) * 1 / 5 - 2; // 60% width for effect text
         int effect_y = content_y + 3;
 
         wchar_t wide_effect[1024];
@@ -1162,26 +1162,16 @@ void display_card_details(game *current_game_state, selection_state_t *selection
         int line_len = 0;    // 每行已使用寬字元數
 
         for (int i = 0; wide_effect[i] != L'\0'; i++) {
-            if (wide_effect[i] == L'\n' || line_len >= effect_width) {
-                // 顯示這一行
-                mvaddnwstr(current_y, effect_start_x, &wide_effect[line_start], line_len);
-                current_y++;
-                line_start = (wide_effect[i] == L'\n') ? i + 1 : i;
-                line_len = 0;
+        if (wide_effect[i] == L'\n' || line_len >= effect_width) {
+            current_y++; // 換行
+            line_len = 0;
 
-                if (current_y >= detail.detail_start_y + detail.detail_height - 2) {
-                    break; // 超出顯示範圍
-                }
-                continue;
-            }
-            line_len++;
+            if (wide_effect[i] == L'\n') continue; // 如果是字串裡的換行，跳過這個字
         }
 
-        // 顯示最後一行（如果還有剩下的文字）
-        if (line_len > 0 && current_y < detail.detail_start_y + detail.detail_height - 2) {
-            mvaddnwstr(current_y, effect_start_x, &wide_effect[line_start], line_len);
+        mvaddnwstr(current_y, effect_start_x + line_len, &wide_effect[i], 1); // 顯示一個字
+        line_len++;
         }
-
     } else {
         mvaddwstr(content_y + 3, effect_start_x, L"此卡牌無特殊效果");
     }
