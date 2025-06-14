@@ -1151,24 +1151,40 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                     
                     // Display effect text with word wrapping
                     if (effect && strcmp(effect, "No effect description available") != 0) {
-                        int effect_width = detail.detail_width - (effect_start_x - detail.detail_start_x) - 3;
-                        int effect_y = content_y + 3;
-                        
-                        // Simple word wrapping for effect text
-                        int line_len = 0;
-                        int current_y = effect_y;
-                        for (int i = 0; effect[i] != '\0' && current_y < detail.detail_start_y + detail.detail_height - 2; i++) {
-                            if (effect[i] == '\n' || line_len >= effect_width) {
-                                current_y++;
-                                line_len = 0;
-                                if (effect[i] == '\n') continue;
-                            }
-                            mvaddch(current_y, effect_start_x + line_len, effect[i]);
-                            line_len++;
-                        }
-                    } else {
-                        mvprintw(content_y + 3, effect_start_x, "此卡牌無特殊效果");
-                    }
+        int effect_width = detail.detail_width - (effect_start_x - detail.detail_start_x) - 3;
+        int effect_y = content_y + 3;
+
+        wchar_t wide_effect[1024];
+        mbstowcs(wide_effect, effect, sizeof(wide_effect) / sizeof(wchar_t)); // UTF-8 轉寬字元
+
+        int current_y = effect_y;
+        int line_start = 0; // 每行的起始 index
+        int line_len = 0;    // 每行已使用寬字元數
+
+        for (int i = 0; wide_effect[i] != L'\0'; i++) {
+            if (wide_effect[i] == L'\n' || line_len >= effect_width) {
+                // 顯示這一行
+                mvaddnwstr(current_y, effect_start_x, &wide_effect[line_start], line_len);
+                current_y++;
+                line_start = (wide_effect[i] == L'\n') ? i + 1 : i;
+                line_len = 0;
+
+                if (current_y >= detail.detail_start_y + detail.detail_height - 2) {
+                    break; // 超出顯示範圍
+                }
+                continue;
+            }
+            line_len++;
+        }
+
+        // 顯示最後一行（如果還有剩下的文字）
+        if (line_len > 0 && current_y < detail.detail_start_y + detail.detail_height - 2) {
+            mvaddnwstr(current_y, effect_start_x, &wide_effect[line_start], line_len);
+        }
+
+    } else {
+        mvaddwstr(content_y + 3, effect_start_x, L"此卡牌無特殊效果");
+    }
                 }
             }
             break;
