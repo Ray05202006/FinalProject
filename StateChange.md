@@ -33,7 +33,7 @@ USE_SKILL → 選擇技能牌
 │   ├─ 能量護盾 (14): 射程1, 傷害1, 防禦O + 持續效果
 │   ├─ 電流護盾 (15): 射程2, 傷害2, 防禦O + 持續效果
 │   └─ 終極護盾 (16): 射程3, 傷害3, 防禦O + 持續效果
-├─ 移動技能 (card_id 17-19) [✅ 已實作]
+├─ 移動技能 (card_id 17-19) [✅ 已實作] -> KNOCKBACK (將對手擊退至多O格, 可選擇擊退距離)
 │   ├─ 彈道噴射 (17): 射程1, 傷害1, 擊退O格
 │   ├─ 火力噴射 (18): 射程2, 傷害2, 擊退O格 (記錄行動)
 │   └─ 暴怒噴射 (19): 射程3, 傷害3, 擊退O格
@@ -424,21 +424,26 @@ CHOOSE_MOVE_NEARBY → 選擇移動到目標旁邊(-1/0/1)
 4. **輸入 0 通常表示取消或結束當前操作**
 5. **技能使用可能觸發多個後續狀態**
 
-睡美人相關狀態轉換：
+睡美人角色狀態轉換系統：
 
 ```
-USE_SKILL → 選擇技能牌
-├─ 放血療法LOST_LIFE_FOR_USESKILL (每回合限一次, choose lose 0(not trigger),2,4,6 life) 
-│   ├─ 選擇0 -> USEBASIC
-│   ├─ 選擇2/4/6 life
-│   ├─ 睡美人覺醒技能(防禦、移動) → USE_AWAKEN_TOKEN (覺醒狀態)
-│   |   └─ 移動技能 -> 將對手向你的方向移動O格（不算對手的移動行動、不能將他穿過你）
-|   |       └─ 精神屏障: 當你使用一個移動技能時，你可以同時獲得X點防禦(X等於這個技能的等級)
-│   └─ 睡美人攻擊技能 → SLEEP_ATK_HERTSELF (0-X, X至多為該技能的level) → CHOOSE_MOVE
+USE_SKILL → 技能牌選擇階段
+├─ 放血療法 LOST_LIFE_FOR_USESKILL (每回合限制一次，選擇失去生命值：0/2/4/6)
+│   ├─ 選擇0點生命 → USEBASIC (不觸發特殊效果)
+│   ├─ 選擇2/4/6點生命值 → 觸發對應等級效果
+│   ├─ 覺醒技能分支 USE_AWAKEN_TOKEN (覺醒狀態才會觸發)
+│   │   ├─ 防禦技能 → 精神屏障被動效果
+│   │   └─ 移動技能 → 強制移動對手O格位置
+│   │       └─ 精神屏障觸發：獲得X點防禦值 (X=技能等級) (沉睡狀態、覺醒狀態都會觸發)
+│   │           └─ 移動限制：不可穿越玩家位置，不消耗對手移動行動
+│   └─ 攻擊技能分支 → SLEEP_ATK_HERTSELF (自我傷害0-X點，X≤技能等級)
+│       └─ CHOOSE_MOVE (選擇移動階段)
 
-血祭之禮: 每回合限一次 當你對對手造成至少2/4/6點傷害時，你可以將棄牌堆中一張等級不超過 Lv1/Lv2/Lv3的攻擊牌（不能是通用牌）加入你的手牌(透過更新totalDamage來觸發)
-
-強制治療: 立即恢復5點生命並移除此牌
+血祭之禮被動技能觸發機制：
+├─ 觸發條件：每回合限一次，對對手造成傷害≥2/4/6點
+├─ 效果等級：Lv1(2傷害)/Lv2(4傷害)/Lv3(6傷害)
+├─ 回收限制：從棄牌堆選擇攻擊牌，等級≤對應上限，排除通用牌
+└─ 觸發檢測：透過totalDamage累積值自動判定
 ```
 
 
@@ -447,9 +452,10 @@ USE_SKILL → 選擇技能牌
 ```
 USE_SKILL → 選擇技能牌
 ├─ 需要基本牌配合 → USEBASIC
-│   ├─ 愛麗絲防禦技能
-│   |   └─ 仙境降臨 -> TAKE_TO_HAND (選擇拿取或棄掉)
-│   |       ├─ 選擇拿取(1) -> CHOOSE_MOVE
+│   ├─ 愛麗絲防禦技能 -> REMOVE_HG (選擇移除的牌)
+│   |   ├─ 每移除一張牌，將一張等級不高於O的基本牌從基本牌庫放入棄牌堆
+│   |   └─ 仙境降臨 -> TAKE_TO_HAND (get card instead put it from graveyards (return 0 or 1))
+│   |       ├─ 選擇加入手牌(1) -> CHOOSE_MOVE
 │   |       └─ 選擇棄掉(0) -> CHOOSE_MOVE
 │   ├─ 愛麗絲攻擊技能 → 對手展示3/4/5張基本牌 -> CHOOSECARDS (choose a card from nowShowingCards(return card id))
     └─ 技能處理完 -> CHANGE_IDENTITY (攻擊: 紅心皇后, 防禦: 瘋帽子, 移動: 柴郡貓)
@@ -459,11 +465,75 @@ CHANGE_IDENTITY → 選擇是否變換身份(0/1)
 
 開始我的表演: 當你在回合結束階段抽取卡牌時，額外抽取一張牌，這張蛻變牌可以疊加
 
-遊戲盡在掌控: 立即恢復5點生命並移除此牌
+遊戲盡在掌控: 將你的手牌和/或棄牌堆中的至多5張基本牌洗入對手的牌庫
+└─ SEND_CARD(negtive:graveyard, positive:hand, value:index of card, **1 base**, 0 is stop sending)
+    ├─ 選擇牌 → 繼續 SEND_CARD
+    └─ 選擇0 → CHOOSE_MOVE
+
 ```
      
+花木蘭相關狀態轉換：
+
+```
+USE_MOV
+└─ 選擇移動牌 -> SPEND_KI_FOR_ATK (有長驅直入才能使用)
+   └─ 輸入使用的氣數量 (0-X, X至多為該卡level)
+
+USE_SKILL → 選擇技能牌
+├─ 需要基本牌配合 → USEBASIC
+│   ├─ 花木蘭攻擊技能 -> SPEND_KI_FOR_ATK (有氣慣全身才能使用)
+│   │   └─ 輸入使用的氣數量 (0-X, X至多為該卡level) → PUT_TO_ANOTHER_SIDE (是否移到另一側相鄰)
+    │       └─ 選擇(0/1) -> CHOOSE_MOVE
+│   ├─ 花木蘭移動技能 -> 處理擊退 -> CHOOSE_MOVE_NEARBY (一定要移動)
+│   |   └─ 選擇移動到目標旁邊(-1/1) -> CHOOSE_MOVE
+│   └─ 花木蘭防禦技能 -> SPEND_KI_FOR_DRAW
+
+主宰命運: 在你回合結束階段抽取卡牌之後，你可以棄掉1張手牌，之後再抽取1張牌
+└─ 回合結束階段抽取卡牌之後 → DROP_ONE_DRAW_ONE 
+    ├─ 選擇棄掉的牌 → 抽一張牌 → CHOOSE_MOVE
+    └─ 選擇0(不執行) → CHOOSE_MOVE
+
+直面混沌: 將你放置到一個與對手相鄰的格子並立即獲得3點氣 -> CHOOSE_MOVE_NEARBY
+└─ 選擇移動到目標旁邊(-1/1) -> CHOOSE_MOVE
+
+在你對手的回合每當他對你造成傷害時（包含0點傷害）-> GET_KI
+└─ 選擇棄掉的防禦/通用牌
+    ├─ 選擇卡牌 → 傷害減少X並獲得X點氣(X等於這張棄掉的牌的等級)
+    └─ 選擇0 → CHOOSE_MOVE
+```
 
 
+輝夜姬相關狀態轉換：
+
+```
+CHOOSE_MOVE → 根據選擇(0-10)轉換到：
+├─ 0: 專注 → REMOVE_HG → 下一玩家回合
+...
+├─ 7: metamorphosis → USE_METAMORPHOSIS
+
+
+USE_SKILL → 選擇技能牌
+├─ 需要基本牌配合 → USEBASIC
+│   └─ 輝夜姬防禦技能
+│       ├─ 如果是一張防禦牌 -> 加入手牌
+│       └─ 如果不是一張防禦牌 -> KEEP_OR_BACK (選擇放回牌庫頂或是棄掉)
+└─ 輝夜姬移動技能 → LOST_LIFE_FOR_REMOVECARD
+
+LOST_LIFE_FOR_REMOVECARD → 選擇是否失去生命(0/1)
+└─ 選擇 0
+└─ 選擇 1 → REMOVE_HG
+
+USE_METAMORPHOSIS → 選擇蛻變牌 (只能選擇靈性本能)
+└─ KAGUYA_MOVE_TARGET (每個自己的行動回合限一次：如果對手防禦低於你的防禦，你可已將他向任意方向移動一格)
+
+月下沉思: 在你回合結束時 獲得防禦2 (可疊加)
+
+躁動的血性 -> CHOOSE_MOVE_NEARBY (一定要移動)
+    └─持續：在你下個回合的開始階段 -> CHOOSE_MOVE_NEARBY(-1/0/1, 你可以將對手放置到一個與你相鄰的格子並對他造成3點傷害)
+
+在你的生命因承受來自對手的傷害（不是失去生命）而減少時 -> DROP_ONE_DRAW_ONE (你可以從手牌捨棄至多1張攻擊牌（或是通用牌）來對對手造成X點傷害之後抽取1張牌, X等於這張棄掉的牌的等級)
+
+```
 
 snowwhite的move skill使用後(USE_SKILL -> USEBASIC -> )要進入CHOOSE_MOVE_NEARBY讓玩家選擇與對手相鄰的格子(一定要移動)
 CHOOSE_MOVE_NEARBY            int8_t       move to the locate next to target(-1:left, 1:right, 0:no move)

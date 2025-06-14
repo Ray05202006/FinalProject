@@ -3,8 +3,10 @@
 #include "../util/card.h"
 #include "../util/card_data.h"
 #include "../character/redHood_functions.h"
-#include "../character/character_manager.h"
 #include "../character/redHood_functions.h"
+#include "../character/character_manager.h"
+#include "../character/alice_functions.h"
+#include "persistent_effects.h"
 #include <stdarg.h>
 
 
@@ -294,6 +296,8 @@ void process_turn_start_phase(game* g) {
     // 🔥 被動效果回合開始重置（在所有其他初始化之前）
     if (current_player->character == 0) { // Little Red Hood
         redHood_turn_start_reset(g, g->now_turn_player_id);
+    } else if (current_player->character == 3) { // Alice
+        alice_reset_passive_states(current_player);
     }
     // TODO: 其他角色的被動效果重置可以在這裡添加
     
@@ -307,6 +311,9 @@ void process_turn_start_phase(game* g) {
     g->nowUsingCardID = 0;
     g->totalDamage = 0;
     // Remove first_action_of_turn reference - not in architecture
+    
+    // 處理持續效果觸發（在角色特定效果之前）
+    process_turn_start_persistent_effects(g, g->now_turn_player_id);
     
     // Character-specific turn start effects
     switch(current_player->character) {
@@ -341,8 +348,8 @@ void process_cleanup_phase(game* g) {
     player* current_player = &g->players[g->now_turn_player_id];
     log_engine("Processing cleanup phase for player %d", g->now_turn_player_id);
     
-    // Discard non-continuous cards from play area
-    current_player->usecards.SIZE = 0;
+    // 使用新的場區清理系統替換暴力清理
+    cleanup_play_area(g, g->now_turn_player_id, CLEANUP_PHASE);
     
     // Reset defense to 0
     current_player->defense = 0;
@@ -368,19 +375,24 @@ void process_end_phase(game* g) {
     if (!g) return;
     
     player* current_player = &g->players[g->now_turn_player_id];
+    player* opponent = &g->players[1 - g->now_turn_player_id];
     log_engine("Processing end phase for player %d", g->now_turn_player_id);
     
     // Process energy system turn end (resets energy to 0)
     energy_turn_end(g, g->now_turn_player_id);
     
-    // Discard all hand cards
+    // Discard all hand cards (使用安全的棄牌堆新增)
     for (int i = 1; i <= current_player->hand.SIZE; i++) { // 1-based: iterate from 1 to SIZE
-        pushbackVector(&current_player->graveyard, current_player->hand.array[i]);
+        int card_id = current_player->hand.array[i];
+        add_to_graveyard_with_poison_check(current_player, opponent, card_id);
     }
     current_player->hand.SIZE = 0;
     
-    // Clean up play area (keep continuous effects)
-    current_player->usecards.SIZE = 0;
+    // 使用新的場區清理系統
+    cleanup_play_area(g, g->now_turn_player_id, END_PHASE);
+    
+    // Check and execute Alice passive effects before drawing
+    alice_check_and_execute_passives(g, g->now_turn_player_id);
     
     // Draw 6 cards
     for (int i = 0; i < 6 && current_player->deck.SIZE > 0; i++) {

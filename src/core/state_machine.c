@@ -788,6 +788,27 @@ void process_use_def_action(game* g, void* input_data) {
     // DEBUG: Log energy before card use
     log_engine("DEBUG: Energy before using defense card %d: %d", card_id, current_player->energy);
     
+    // 檢查是否為Alice防禦技能 (ID: 50, 51, 52)
+    if (current_player->character == 0 && (card_id == 50 || card_id == 51 || card_id == 52)) {
+        log_engine("Detected Alice defense skill card %d, routing to REMOVE_HG state", card_id);
+        
+        // 設置nowUsingCardID以供REMOVE_HG狀態使用
+        g->nowUsingCardID = card_id;
+        
+        // 從手牌移除防禦技能牌
+        pushbackVector(&current_player->usecards, card_id);
+        for (int i = *card_index; i < current_player->hand.SIZE; i++) {
+            current_player->hand.array[i] = current_player->hand.array[i + 1];
+        }
+        current_player->hand.SIZE--;
+        
+        // 轉換到REMOVE_HG狀態
+        g->status = REMOVE_HG;
+        log_engine("State changed to REMOVE_HG for Alice defense skill processing");
+        return;
+    }
+    
+    // 原有的一般防禦技能處理邏輯
     g->nowDEF += get_card_defense_value_real(card_id);
     current_player->defense += get_card_defense_value_real(card_id);
     
@@ -1110,6 +1131,43 @@ bool validate_remove_hg(game* g, void* input_data) {
     
     if (*card_index == 0) return true; // 0 means cancel
     
+    // 檢查是否為Alice防禦技能的REMOVE_HG操作
+    if (current_player->character == 0 && (g->nowUsingCardID == 50 || g->nowUsingCardID == 51 || g->nowUsingCardID == 52)) {
+        log_engine("Validating Alice defense skill REMOVE_HG operation");
+        
+        if (*card_index > 0) {
+            // Positive: remove from hand (1-based index)
+            if (*card_index > (int32_t)current_player->hand.SIZE) {
+                log_engine("Invalid hand index %d, hand size: %d", *card_index, current_player->hand.SIZE);
+                return false;
+            }
+            // 檢查是否為基本牌
+            int32_t card_id = current_player->hand.array[*card_index - 1];
+            extern int alice_is_basic_card(int card_id);
+            if (!alice_is_basic_card(card_id)) {
+                log_engine("Card %d is not a basic card, Alice defense skill can only remove basic cards", card_id);
+                return false;
+            }
+            return true;
+        } else {
+            // Negative: remove from graveyard (1-based index)
+            int graveyard_index = -(*card_index);
+            if (graveyard_index > (int32_t)current_player->graveyard.SIZE) {
+                log_engine("Invalid graveyard index %d, graveyard size: %d", graveyard_index, current_player->graveyard.SIZE);
+                return false;
+            }
+            // 檢查是否為基本牌
+            int32_t card_id = current_player->graveyard.array[graveyard_index - 1];
+            extern int alice_is_basic_card(int card_id);
+            if (!alice_is_basic_card(card_id)) {
+                log_engine("Card %d is not a basic card, Alice defense skill can only remove basic cards", card_id);
+                return false;
+            }
+            return true;
+        }
+    }
+    
+    // 原有的一般Focus操作驗證邏輯
     // Check if this is the first action of the turn - Focus can only be used as first action
     // Remove first_action_of_turn check - not in architecture
     if (false) { // Always skip this block
@@ -1134,10 +1192,79 @@ void process_remove_hg_action(game* g, void* input_data) {
     player* current_player = &g->players[g->now_turn_player_id];
     
     if (*card_index == 0) {
-        log_engine("Canceling Focus action");
+        // 檢查是否為Alice防禦技能的取消操作
+        if (current_player->character == 0 && (g->nowUsingCardID == 50 || g->nowUsingCardID == 51 || g->nowUsingCardID == 52)) {
+            log_engine("Canceling Alice defense skill action");
+            // 應用防禦值但不執行基本牌庫操作
+            g->nowDEF += get_card_defense_value_real(g->nowUsingCardID);
+            current_player->defense += get_card_defense_value_real(g->nowUsingCardID);
+            log_engine("Applied defense value %d from Alice defense skill %d", get_card_defense_value_real(g->nowUsingCardID), g->nowUsingCardID);
+        } else {
+            log_engine("Canceling Focus action");
+        }
         return;
     }
     
+    // 檢查是否為Alice防禦技能的REMOVE_HG操作
+    if (current_player->character == 0 && (g->nowUsingCardID == 50 || g->nowUsingCardID == 51 || g->nowUsingCardID == 52)) {
+        log_engine("Processing Alice defense skill REMOVE_HG action: index %d, skill card ID %d", *card_index, g->nowUsingCardID);
+        
+        int32_t removed_card = 0;
+        
+        if (*card_index > 0) {
+            // Remove from hand (positive index, 1-based)
+            int hand_index = *card_index - 1; // Convert to 0-based
+            removed_card = current_player->hand.array[hand_index];
+            
+            // Shift remaining cards down
+            for (int i = hand_index; i < (int)current_player->hand.SIZE - 1; i++) {
+                current_player->hand.array[i] = current_player->hand.array[i + 1];
+            }
+            current_player->hand.SIZE--;
+            
+            log_engine("Alice defense skill removed card ID %d from hand", removed_card);
+        } else {
+            // Remove from graveyard (negative index, 1-based)
+            int graveyard_index = (-(*card_index)) - 1; // Convert to 0-based
+            removed_card = current_player->graveyard.array[graveyard_index];
+            
+            // Shift remaining cards down
+            for (int i = graveyard_index; i < (int)current_player->graveyard.SIZE - 1; i++) {
+                current_player->graveyard.array[i] = current_player->graveyard.array[i + 1];
+            }
+            current_player->graveyard.SIZE--;
+            
+            log_engine("Alice defense skill removed card ID %d from graveyard", removed_card);
+        }
+        
+        // 應用防禦值
+        g->nowDEF += get_card_defense_value_real(g->nowUsingCardID);
+        current_player->defense += get_card_defense_value_real(g->nowUsingCardID);
+        log_engine("Applied defense value %d from Alice defense skill %d", get_card_defense_value_real(g->nowUsingCardID), g->nowUsingCardID);
+        
+        // 執行Alice防禦技能的基本牌庫操作
+        extern void alice_defense_skill_basic_deck_operation(game* g, int player_id, int32_t skill_card_id);
+        alice_defense_skill_basic_deck_operation(g, g->now_turn_player_id, g->nowUsingCardID);
+        
+        // 檢查是否需要轉換到TAKE_TO_HAND狀態（仙境降臨）
+        if (g->nowUsingCardID == 52) { // 假設52是仙境降臨的ID
+            // 仙境降臨特殊效果：get card instead put it from graveyards
+            // 設置nowUsingCardID為剛移除的基本牌（如果有的話）
+            if (removed_card > 0 && alice_is_basic_card(removed_card)) {
+                g->nowUsingCardID = removed_card;
+                log_engine("Alice wonderland arrival: setting nowUsingCardID to removed card %d for TAKE_TO_HAND", removed_card);
+                g->status = TAKE_TO_HAND;
+                log_engine("Alice wonderland arrival: transitioning to TAKE_TO_HAND state");
+                return;
+            } else {
+                log_engine("Alice wonderland arrival: no basic card removed, skipping TAKE_TO_HAND");
+            }
+        }
+        
+        return;
+    }
+    
+    // 原有的一般Focus操作處理邏輯
     log_engine("Processing REMOVE_HG (Focus) action: index %d", *card_index);
     
     if (*card_index > 0) {
@@ -1394,10 +1521,22 @@ enum state get_next_state_usebasic(game* g, void* input_data) {
     if (!g || !input_data) return USEBASIC;
     
     int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
     
-    // 特例處理
-
-    // return to main menu
+    // Check if Snow White used a move skill that requires CHOOSE_MOVE_NEARBY
+    if (current_player->character == 1) { // Snow White
+        int32_t used_card_id = g->nowUsingCardID;
+        
+        // Check if this is one of Snow White's move skills (破碎的幻想/現實/命運)
+        if (used_card_id == 29 || used_card_id == 30 || used_card_id == 31) {
+            log_engine("Snow White move skill %d used, transitioning to CHOOSE_MOVE_NEARBY", used_card_id);
+            return CHOOSE_MOVE_NEARBY;
+        }
+    }
+    
+    // Other special cases could be added here
+    
+    // Default return to main menu
     return CHOOSE_MOVE;
 }
 // ========== USE_METAMORPHOSIS State Implementation ==========
@@ -4717,9 +4856,9 @@ bool validate_send_card(game* g, void* input_data) {
     int32_t* card_choice = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    // Check if current player is Scheherazade (character 9)
-    if (current_player->character != 9) {
-        log_engine("SEND_CARD can only be used by Scheherazade (character 9)");
+    // Check if current player is Alice (character 3) or Scheherazade (character 9)
+    if (current_player->character != 3 && current_player->character != 9) {
+        log_engine("SEND_CARD can only be used by Alice (character 3) or Scheherazade (character 9)");
         return false;
     }
     
