@@ -60,7 +60,11 @@ void test_mulan_defensive_counter_mechanism(game* g) {
            g->players[1].character, g->players[1].life, 
            g->players[1].locate[0], g->players[1].locate[1], g->players[1].mulan.KI_TOKEN);
     
-    // Display Mulan's hand (note: vector uses 1-based indexing)
+    // Display Mulan's hand
+    // Note: The `hand.array` vector uses 1-based indexing instead of the standard 0-based indexing.
+    // This means the first element is at index 1, and the loop iterates from 1 to `hand.SIZE`.
+    // Be cautious when working with this array to avoid off-by-one errors. Always adhere to the
+    // 1-based indexing convention when accessing or iterating over `hand.array`.
     printf("  Mulan's hand: ");
     for (int i = 1; i <= g->players[1].hand.SIZE; i++) {
         printf("ID%d ", g->players[1].hand.array[i]);
