@@ -277,11 +277,6 @@ void register_persistent_effects(game* g, player* p, persistent_effect* effects,
     
     // 修復：加入邊界檢查防止陣列越界
     for (int i = 0; i < count && manager->effect_count < 32; i++) {
-        if (manager->effect_count >= 32) {
-            log_error("致命錯誤：持續效果管理器已滿，跳過效果 %d", i);
-            break;
-        }
-        
         manager->effects[manager->effect_count] = effects[i];
         manager->effect_count++;
         
