@@ -1563,6 +1563,27 @@ enum state get_next_state_usebasic(game* g, void* input_data) {
         }
     }
     
+    // Check if Mermaid used a skill that requires special state transitions
+    if (current_player->character == 8) { // Mermaid
+        int32_t used_card_id = g->nowUsingCardID;
+        
+        // Attack skills: Place tentacle → CHOOSE_TENTACLE_LOCATION
+        if (used_card_id >= 55 && used_card_id <= 57) { // Mermaid attack skills (海妖的召喚/歌聲/尖嘯)
+            log_engine("Mermaid attack skill %d used, transitioning to CHOOSE_TENTACLE_LOCATION", used_card_id);
+            return CHOOSE_TENTACLE_LOCATION;
+        }
+        // Defense skills: Move to tentacle → MOVE_TO_TANTACLE
+        else if (used_card_id >= 58 && used_card_id <= 60) { // Mermaid defense skills (海潮屏障/深海庇護/潮汐護盾)
+            log_engine("Mermaid defense skill %d used, transitioning to MOVE_TO_TANTACLE", used_card_id);
+            return MOVE_TO_TANTACLE;
+        }
+        // Move skills: Control tentacle → CHOOSE_TANTACLE
+        else if (used_card_id >= 61 && used_card_id <= 63) { // Mermaid move skills (潮流控制/海流操縱/深淵召喚)
+            log_engine("Mermaid move skill %d used, transitioning to CHOOSE_TANTACLE", used_card_id);
+            return CHOOSE_TANTACLE;
+        }
+    }
+    
     // Other special cases could be added here
     
     // Default return to main menu
@@ -1666,6 +1687,27 @@ enum state get_next_state_use_metamorphosis(game* g, void* input_data) {
         if (save_slot != -1 && current_player->redHood.saveCard[save_slot] == 0) {
             // Need to store a card, go to DROP_CARD state
             return DROP_CARD;
+        }
+    }
+    
+    // Check if this is Mermaid's metamorphosis skills
+    if (current_player->character == 8) { // Mermaid
+        switch (card_id) {
+            case 154: // 深海呼喚: 棄一張牌移動觸手
+                log_engine("Mermaid Deep Sea Calling used, transitioning to DROPCARD_MOVE_TANTACLE");
+                return DROPCARD_MOVE_TANTACLE;
+                
+            case 155: // 潮汐掌控: 可以在觸手間瞬移
+                log_engine("Mermaid Tidal Control used, transitioning to MOVE_TO_TANTACLE");
+                return MOVE_TO_TANTACLE;
+                
+            case 156: // 深淵領域: 所有觸手位置視為相鄰 (passive effect)
+                log_engine("Mermaid Abyssal Domain used, passive effect activated");
+                // This is a passive effect, no special state transition needed
+                return CHOOSE_MOVE;
+                
+            default:
+                break;
         }
     }
     
@@ -4587,9 +4629,8 @@ void process_choose_tantacle_action(game* g, void* input_data) {
 enum state get_next_state_choose_tantacle(game* g, void* input_data) {
     if (!g || !input_data) return CHOOSE_TANTACLE;
     
-    // After choosing tentacle, could lead to specific tentacle actions
-    // For now, return to main menu
-    return CHOOSE_MOVE;
+    // After choosing tentacle, proceed to move the selected tentacle
+    return MOVE_TANTACLE;
 }
 
 // ========== MOVE_TANTACLE State Implementation ==========

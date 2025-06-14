@@ -316,50 +316,38 @@ KEEP_OR_BACK → 選擇保留或棄掉展示的牌(0/1)
 
 #### 6.6 美人魚
 ```
-MOVE_TO_TANTACLE → 選擇移動到的位置
-└─ 選擇後 → CHOOSE_MOVE
+USE_SKILL → 選擇技能牌
+├─ 需要基本牌配合 → USEBASIC
+│   ├─ 美人魚攻擊技能 → 放置觸手 -> CHOOSE_TENTACLE_LOCATION (選擇觸手位置 0-8)
+│   │   └─ 技能處理完 -> CHOOSE_MOVE
+│   ├─ 美人魚防禦技能 → 移動到觸手位置 -> MOVE_TO_TANTACLE (選擇目標位置，必須是觸手位置或當前位置)
+│   │   └─ 技能處理完 -> CHOOSE_MOVE
+│   └─ 美人魚移動技能 → 操控觸手移動 -> CHOOSE_TANTACLE (選擇要操控的觸手)
+│       └─ 選擇觸手後 -> MOVE_TANTACLE (移動觸手到新位置)
+│           └─ 技能處理完 -> CHOOSE_MOVE
 
-CHOOSE_TANTACLE → 選擇一個觸手
-└─ 選擇後 → MOVE_TANTACLE
-    └─ 選擇新位置 → CHOOSE_MOVE
+USE_METAMORPHOSIS → 選擇蛻變牌
+├─ 深海呼喚: 棄一張牌移動觸手 -> DROPCARD_MOVE_TANTACLE (選擇要棄的牌，1 base，0結束)
+│   ├─ 選擇牌 → 觸手自動移動一格
+│   └─ 選擇0 → CHOOSE_MOVE
+├─ 潮汐掌控: 可以在觸手間瞬移 -> MOVE_TO_TANTACLE (teleport)
+│   └─ 瞬移完成 -> CHOOSE_MOVE
+└─ 深淵領域: 所有觸手位置視為相鄰 (passive effect)
+    └─ 效果啟動 -> CHOOSE_MOVE
 
-DROPCARD_MOVE_TANTACLE → 選擇棄掉的移動牌
-└─ 選擇後 → MOVE_TANTACLE (觸手移動)
-```
+觸手系統規則：
+- 每個觸手佔據一個格子位置 (0-8)
+- 觸手不能與玩家或其他觸手重疊
+- 美人魚可以透過技能在觸手間移動
+- 觸手可以透過技能重新定位
+- 最多同時存在3個觸手 (根據實作限制)
 
-#### 6.7 火柴女孩
-```
-SPEND_ENERGY → 輸入花費的能量數
-└─ 確認後 → CHOOSE_MOVE
-
-SPEND_LIFE → 輸入失去的生命數
-└─ 確認後 → CHOOSE_MOVE
-
-RECYCLE_MATCH → 輸入回收的火柴數
-└─ 確認後 → CHOOSE_MOVE
-```
-
-#### 6.8 桃樂絲
-```
-SPEND_COMBO → 輸入使用的連擊TOKEN數
-└─ 確認後 → CHOOSE_MOVE
-```
-
-#### 6.9 山魯佐德
-```
-APPEND_DESTINY_TOKEN → 選擇放置的命運TOKEN類型
-└─ 選擇後 → CHOOSE_MOVE
-
-FLIP_TOKEN_TO_RED → 選擇翻轉的TOKEN
-├─ 選擇TOKEN → 繼續選擇
-└─ 選擇0 → CHOOSE_MOVE
-
-CHOOSE_TOKEN → 選擇一個命運TOKEN
-├─ 選擇TOKEN → TOKEN_GOAL
-└─ 選擇-1(放棄) → CHOOSE_MOVE
-
-TOKEN_GOAL → 選擇TOKEN移動目標
-└─ 選擇後 → CHOOSE_MOVE
+特殊狀態說明：
+CHOOSE_TENTACLE_LOCATION  - 選擇新觸手的放置位置
+MOVE_TO_TANTACLE         - 移動到指定觸手位置或當前位置
+CHOOSE_TANTACLE          - 選擇要操作的特定觸手
+MOVE_TANTACLE           - 移動選中的觸手到新位置
+DROPCARD_MOVE_TANTACLE  - 棄牌以移動觸手
 ```
 
 ### 七、通用狀態轉換
@@ -540,6 +528,10 @@ USE_METAMORPHOSIS → 選擇蛻變牌 (只能選擇靈性本能)
 在你的生命因承受來自對手的傷害（不是失去生命）而減少時 -> DROP_ONE_DRAW_ONE (你可以從手牌捨棄至多1張攻擊牌（或是通用牌）來對對手造成X點傷害之後抽取1張牌, X等於這張棄掉的牌的等級)
 
 ```
+
+
+
+
 
 snowwhite的move skill使用後(USE_SKILL -> USEBASIC -> )要進入CHOOSE_MOVE_NEARBY讓玩家選擇與對手相鄰的格子(一定要移動)
 CHOOSE_MOVE_NEARBY            int8_t       move to the locate next to target(-1:left, 1:right, 0:no move)

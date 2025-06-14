@@ -40,3 +40,6 @@ CRITICAL_CLEANUP_SYSTEM_FIXES_REPORT.md
 test_cleanup_fixes_simple
 test_cleanup_fixes_simple.c
 PLAY_AREA_CLEANUP_INTEGRATION_REPORT.md
+test_mermaid_states.c
+test_mermaid_states
+simple_mermaid_test.c
