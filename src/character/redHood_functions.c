@@ -3,6 +3,17 @@
 #include "../util/card.h"
 #include "../util/card_data.h"
 
+// ========== Cache Mapping Static Variables ==========
+
+// 板載緩存映射表：[player_id][slot]
+static cache_mapping red_hood_cache_mapping[4][3];
+
+// 待處理的緩存槽位（用於DROP_CARD狀態）
+static int pending_cache_slot[4] = {-1, -1, -1, -1};
+
+// 系統入侵：行動追蹤記錄
+static last_action_record last_actions[4];
+
 // ========== Universal Card Effect Implementation ==========
 
 // 小紅帽專屬函數實作
@@ -386,6 +397,9 @@ bool redHood_execute_fast_shoot(game* g, uint8_t player_id, uint8_t target_id, c
     result->damage_dealt = redHood_apply_damage(&g->players[target_id], total_damage);
     result->success = true;
     
+    // 記錄行動供系統入侵使用
+    redHood_record_action(player_id, 11, target_id, result->damage_dealt, 0, 0, false, 0);
+    
     log_engine("[RED_HOOD] Fast Shoot: P%d → P%d, Damage: %d", player_id, target_id, result->damage_dealt);
     return true;
 }
@@ -404,6 +418,9 @@ bool redHood_execute_precise_shoot(game* g, uint8_t player_id, uint8_t target_id
     result->damage_dealt = redHood_apply_damage(&g->players[target_id], total_damage);
     result->success = true;
     
+    // 記錄行動供系統入侵使用
+    redHood_record_action(player_id, 12, target_id, result->damage_dealt, 0, 0, false, 0);
+    
     log_engine("[RED_HOOD] Precise Shoot: P%d → P%d, Damage: %d", player_id, target_id, result->damage_dealt);
     return true;
 }
@@ -421,6 +438,9 @@ bool redHood_execute_lethal_snipe(game* g, uint8_t player_id, uint8_t target_id,
     
     result->damage_dealt = redHood_apply_damage(&g->players[target_id], total_damage);
     result->success = true;
+    
+    // 記錄行動供系統入侵使用
+    redHood_record_action(player_id, 13, target_id, result->damage_dealt, 0, 0, false, 0);
     
     log_engine("[RED_HOOD] Lethal Snipe: P%d → P%d, Damage: %d", player_id, target_id, result->damage_dealt);
     return true;
@@ -541,6 +561,9 @@ bool redHood_execute_fire_jet(game* g, uint8_t player_id, uint8_t target_id, car
     int o_value = redHood_calculate_o_value(g, player_id);
     redHood_apply_knockback(g, player_id, target_id, o_value);
     
+    // 記錄行動供系統入侵使用（包含擊退效果）
+    redHood_record_action(player_id, 18, target_id, result->damage_dealt, 0, 0, true, o_value);
+    
     result->success = true;
     log_engine("[RED_HOOD] Fire Jet: P%d → P%d, Damage: %d, Knockback: %d", 
                player_id, target_id, result->damage_dealt, o_value);
@@ -586,12 +609,17 @@ bool redHood_execute_wolf_devour(game* g, uint8_t player_id, card_effect_result*
 bool redHood_execute_system_invasion(game* g, uint8_t player_id, card_effect_result* result) {
     // 重複你在本回合內剛使用過得一個行動或是一個攻擊技能、移動技能的效果（包含蛻變牌的效果）
     
-    // This requires tracking the last action used this turn
-    // For now, mark as successful but would need more complex implementation
+    log_engine("[RED_HOOD] System Invasion: P%d attempting to copy last action", player_id);
     
-    log_engine("[RED_HOOD] System Invasion: P%d repeated last action", player_id);
-    result->success = true;
-    return true;
+    // 使用新的複製機制
+    if (redHood_copy_last_action(g, player_id, result)) {
+        log_engine("[RED_HOOD] System Invasion: successfully copied last action for P%d", player_id);
+        return true;
+    } else {
+        log_engine("[RED_HOOD] System Invasion: failed to copy last action for P%d - %s", 
+                   player_id, result->error_message ? result->error_message : "unknown error");
+        return false;
+    }
 }
 
 bool redHood_execute_vengeance_rain(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result) {
@@ -654,10 +682,10 @@ bool redHood_execute_mutation_sensing(game* g, uint8_t player_id, card_effect_re
 }
 
 bool redHood_execute_onboard_cache(game* g, uint8_t player_id, card_effect_result* result) {
-    // 行動回合時可以將一張手牌存放到此牌上（此牌只能存放至多一張）此牌不會被棄至棄牌堆中，行動回合時可以將存放在此牌上的牌加入你的手牌
-    // This requires state management for the cached card
+    // 板載緩存邏輯應該在USE_METAMORPHOSIS狀態處理，而不是在這裡
+    // 這個函數只是標記蛻變效果已啟動
     
-    log_engine("[RED_HOOD] Onboard Cache transformation activated for P%d", player_id);
+    log_engine("[RED_HOOD] Onboard Cache transformation effect marked for P%d", player_id);
     result->success = true;
     return true;
 }
@@ -711,4 +739,291 @@ void redHood_set_shield_persistent_effect(game* g, uint8_t player_id, int range,
     // For now, just log the effect
     log_engine("[RED_HOOD] Shield persistent effect set: P%d, Range: %d, Damage: %d", 
                player_id, range, damage);
+}
+
+// ========== Cache Management Implementation ==========
+
+/**
+ * 初始化指定玩家的緩存映射表
+ * @param player_id 玩家ID
+ */
+void redHood_init_cache_mapping(uint8_t player_id) {
+    if (player_id >= 4) return;
+    
+    for (int i = 0; i < 3; i++) {
+        red_hood_cache_mapping[player_id][i].metamorphosis_index = -1;
+        red_hood_cache_mapping[player_id][i].save_slot = -1;
+        red_hood_cache_mapping[player_id][i].is_active = false;
+    }
+    
+    pending_cache_slot[player_id] = -1;
+    log_engine("[RED_HOOD] Cache mapping initialized for P%d", player_id);
+}
+
+/**
+ * 查找指定蛻變索引對應的緩存槽位
+ * @param player_id 玩家ID
+ * @param metamorphosis_index 蛻變索引
+ * @return 緩存槽位索引，-1表示未找到
+ */
+int redHood_find_cache_slot_for_metamorphosis(uint8_t player_id, int metamorphosis_index) {
+    if (player_id >= 4) return -1;
+    
+    for (int i = 0; i < 3; i++) {
+        if (red_hood_cache_mapping[player_id][i].is_active && 
+            red_hood_cache_mapping[player_id][i].metamorphosis_index == metamorphosis_index) {
+            return red_hood_cache_mapping[player_id][i].save_slot;
+        }
+    }
+    return -1;
+}
+
+/**
+ * 為指定蛻變索引分配新的緩存槽位
+ * @param player_id 玩家ID  
+ * @param metamorphosis_index 蛻變索引
+ * @return 分配的緩存槽位索引，-1表示無可用槽位
+ */
+int redHood_allocate_new_cache_slot(uint8_t player_id, int metamorphosis_index) {
+    if (player_id >= 4) return -1;
+    
+    for (int i = 0; i < 3; i++) {
+        if (!red_hood_cache_mapping[player_id][i].is_active) {
+            red_hood_cache_mapping[player_id][i].metamorphosis_index = metamorphosis_index;
+            red_hood_cache_mapping[player_id][i].save_slot = i;
+            red_hood_cache_mapping[player_id][i].is_active = true;
+            
+            log_engine("[RED_HOOD] Allocated cache slot %d for P%d metamorphosis %d", 
+                       i, player_id, metamorphosis_index);
+            return i;
+        }
+    }
+    
+    log_engine("[RED_HOOD] No available cache slot for P%d", player_id);
+    return -1;
+}
+
+/**
+ * 清除指定蛻變索引的緩存槽位映射
+ * @param player_id 玩家ID
+ * @param metamorphosis_index 蛻變索引
+ */
+void redHood_clear_cache_slot(uint8_t player_id, int metamorphosis_index) {
+    if (player_id >= 4) return;
+    
+    for (int i = 0; i < 3; i++) {
+        if (red_hood_cache_mapping[player_id][i].is_active && 
+            red_hood_cache_mapping[player_id][i].metamorphosis_index == metamorphosis_index) {
+            red_hood_cache_mapping[player_id][i].metamorphosis_index = -1;
+            red_hood_cache_mapping[player_id][i].save_slot = -1;
+            red_hood_cache_mapping[player_id][i].is_active = false;
+            
+            log_engine("[RED_HOOD] Cleared cache slot %d for P%d", i, player_id);
+            break;
+        }
+    }
+}
+
+/**
+ * 獲取玩家的待處理緩存槽位
+ * @param player_id 玩家ID
+ * @return 待處理槽位索引，-1表示無待處理槽位
+ */
+int redHood_get_pending_cache_slot(uint8_t player_id) {
+    if (player_id >= 4) return -1;
+    return pending_cache_slot[player_id];
+}
+
+/**
+ * 設置玩家的待處理緩存槽位
+ * @param player_id 玩家ID
+ * @param slot 槽位索引
+ */
+void redHood_set_pending_cache_slot(uint8_t player_id, int slot) {
+    if (player_id >= 4) return;
+    pending_cache_slot[player_id] = slot;
+}
+
+/**
+ * 處理DROP_CARD狀態的卡片儲存到緩存
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_index 手牌索引（1 base）
+ * @return 成功返回true
+ */
+bool redHood_store_card_to_cache(game* g, uint8_t player_id, int32_t card_index) {
+    if (!g || player_id >= 4 || card_index <= 0) return false;
+    
+    player* p = &g->players[player_id];
+    int slot = redHood_get_pending_cache_slot(player_id);
+    
+    if (slot == -1 || slot >= 3) {
+        log_engine("[RED_HOOD] Invalid pending cache slot for P%d", player_id);
+        return false;
+    }
+    
+    if (card_index > p->hand.SIZE) {
+        log_engine("[RED_HOOD] Invalid card index %d for P%d", card_index, player_id);
+        return false;
+    }
+    
+    // 將卡片從手牌移到緩存
+    int32_t card_id = p->hand.array[card_index - 1]; // Convert to 0 base
+    eraseVector(&p->hand, card_index - 1);
+    p->redHood.saveCard[slot] = card_id;
+    
+    // 清除待處理狀態
+    redHood_set_pending_cache_slot(player_id, -1);
+    
+    log_engine("[RED_HOOD] Stored card %d to cache slot %d for P%d", card_id, slot, player_id);
+    return true;
+}
+
+// ========== System Invasion Implementation ==========
+
+/**
+ * 初始化指定玩家的行動追蹤
+ * @param player_id 玩家ID
+ */
+void redHood_init_action_tracking(uint8_t player_id) {
+    if (player_id >= 4) return;
+    
+    last_actions[player_id].card_id = 0;
+    last_actions[player_id].target_id = 0;
+    last_actions[player_id].damage = 0;
+    last_actions[player_id].shield_gained = 0;
+    last_actions[player_id].energy_cost = 0;
+    last_actions[player_id].has_knockback = false;
+    last_actions[player_id].knockback_distance = 0;
+    last_actions[player_id].is_valid = false;
+    
+    log_engine("[RED_HOOD] Action tracking initialized for P%d", player_id);
+}
+
+/**
+ * 記錄玩家的行動
+ * @param player_id 玩家ID
+ * @param card_id 使用的卡片ID
+ * @param target_id 目標玩家ID
+ * @param damage 造成的傷害
+ * @param shield_gained 獲得的盾值
+ * @param energy_cost 能量消耗
+ * @param has_knockback 是否有擊退
+ * @param knockback_distance 擊退距離
+ */
+void redHood_record_action(uint8_t player_id, int32_t card_id, uint8_t target_id, 
+                          int damage, int shield_gained, int energy_cost, 
+                          bool has_knockback, int knockback_distance) {
+    if (player_id >= 4) return;
+    
+    last_actions[player_id].card_id = card_id;
+    last_actions[player_id].target_id = target_id;
+    last_actions[player_id].damage = damage;
+    last_actions[player_id].shield_gained = shield_gained;
+    last_actions[player_id].energy_cost = energy_cost;
+    last_actions[player_id].has_knockback = has_knockback;
+    last_actions[player_id].knockback_distance = knockback_distance;
+    last_actions[player_id].is_valid = true;
+    
+    log_engine("[RED_HOOD] Action recorded for P%d: card %d, damage %d, shield %d", 
+               player_id, card_id, damage, shield_gained);
+}
+
+/**
+ * 複製玩家的最後一個行動（系統入侵效果）
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param result 執行結果
+ * @return 成功返回true
+ */
+bool redHood_copy_last_action(game* g, uint8_t player_id, card_effect_result* result) {
+    if (!g || !result || player_id >= 4) return false;
+    
+    last_action_record* record = &last_actions[player_id];
+    
+    if (!record->is_valid) {
+        result->error_message = "No valid action to copy";
+        return false;
+    }
+    
+    player* p = &g->players[player_id];
+    
+    log_engine("[RED_HOOD] System Invasion: copying last action for P%d", player_id);
+    log_engine("[RED_HOOD] Original action: card %d, damage %d, shield %d", 
+               record->card_id, record->damage, record->shield_gained);
+    
+    // 複製傷害效果
+    if (record->damage > 0 && record->target_id < 4) {
+        // 檢查距離限制（系統入侵需要驗證距離）
+        int original_range = get_card_range_from_id(record->card_id);
+        if (original_range > 0) {
+            if (!redHood_validate_target_in_range(g, player_id, record->target_id, original_range)) {
+                result->error_message = "Target out of range for copied action";
+                return false;
+            }
+        }
+        
+        // 應用傷害（包含蛻變牌的加成）
+        result->damage_dealt = redHood_apply_damage(&g->players[record->target_id], record->damage);
+        
+        log_engine("[RED_HOOD] System Invasion: applied %d damage to P%d", 
+                   result->damage_dealt, record->target_id);
+    }
+    
+    // 複製防禦效果
+    if (record->shield_gained > 0) {
+        p->defense += record->shield_gained;
+        log_engine("[RED_HOOD] System Invasion: gained %d defense", record->shield_gained);
+    }
+    
+    // 複製擊退效果
+    if (record->has_knockback && record->target_id < 4) {
+        redHood_apply_knockback(g, player_id, record->target_id, record->knockback_distance);
+        log_engine("[RED_HOOD] System Invasion: applied knockback %d to P%d", 
+                   record->knockback_distance, record->target_id);
+    }
+    
+    // 注意：複製時不消耗額外能量（根據需求說明）
+    result->energy_consumed = 0;
+    
+    // 複製基本牌時不產生額外能量
+    if (is_basic_card(record->card_id)) {
+        log_engine("[RED_HOOD] System Invasion: copied basic card, no energy gain");
+    }
+    
+    result->success = true;
+    return true;
+}
+
+/**
+ * 獲取卡片的射程（輔助函數）
+ * @param card_id 卡片ID
+ * @return 射程值，0表示無射程限制
+ */
+int get_card_range_from_id(int32_t card_id) {
+    // 根據小紅帽的卡片ID返回對應射程
+    // 這裡需要根據實際的卡片資料來實作
+    switch (card_id) {
+        case 11: return 1; // 快速射擊
+        case 12: return 2; // 精準射擊  
+        case 13: return 3; // 致命狙擊
+        case 14: return 1; // 能量護盾
+        case 15: return 2; // 電流護盾
+        case 16: return 3; // 終極護盾
+        case 17: return 1; // 彈道噴射
+        case 18: return 2; // 火力噴射
+        case 19: return 3; // 暴怒噴射
+        case 22: return 3; // 復仇之雨
+        default: return 0; // 無射程限制或未知卡片
+    }
+}
+
+/**
+ * 檢查是否為基本牌
+ * @param card_id 卡片ID
+ * @return 是基本牌返回true
+ */
+bool is_basic_card(int32_t card_id) {
+    // 基本牌的ID範圍通常是1-10
+    return (card_id >= 1 && card_id <= 10);
 }

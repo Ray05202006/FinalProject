@@ -36,6 +36,42 @@ bool redHood_execute_hood_system(game* g, uint8_t player_id, card_effect_result*
 bool redHood_execute_mutation_sensing(game* g, uint8_t player_id, card_effect_result* result);
 bool redHood_execute_onboard_cache(game* g, uint8_t player_id, card_effect_result* result);
 
+// ========== Cache Mapping Structure ==========
+typedef struct {
+    int metamorphosis_index;  // 在metamorphosis vector中的索引
+    int save_slot;           // 對應的saveCard槽位 (0-2)
+    bool is_active;          // 是否為板載緩存
+} cache_mapping;
+
+// ========== Cache Management Functions ==========
+int redHood_find_cache_slot_for_metamorphosis(uint8_t player_id, int metamorphosis_index);
+int redHood_allocate_new_cache_slot(uint8_t player_id, int metamorphosis_index);
+void redHood_clear_cache_slot(uint8_t player_id, int metamorphosis_index);
+void redHood_init_cache_mapping(uint8_t player_id);
+int redHood_get_pending_cache_slot(uint8_t player_id);
+void redHood_set_pending_cache_slot(uint8_t player_id, int slot);
+bool redHood_store_card_to_cache(game* g, uint8_t player_id, int32_t card_index);
+
+// ========== System Invasion Functions ==========
+typedef struct {
+    int32_t card_id;          // 最後使用的卡片ID
+    uint8_t target_id;        // 目標玩家ID  
+    int damage;               // 造成的傷害
+    int shield_gained;        // 獲得的盾值
+    int energy_cost;          // 能量消耗
+    bool has_knockback;       // 是否有擊退
+    int knockback_distance;   // 擊退距離
+    bool is_valid;            // 是否有效
+} last_action_record;
+
+void redHood_init_action_tracking(uint8_t player_id);
+void redHood_record_action(uint8_t player_id, int32_t card_id, uint8_t target_id, 
+                          int damage, int shield_gained, int energy_cost, 
+                          bool has_knockback, int knockback_distance);
+bool redHood_copy_last_action(game* g, uint8_t player_id, card_effect_result* result);
+int get_card_range_from_id(int32_t card_id);
+bool is_basic_card(int32_t card_id);
+
 // ========== Helper Functions ==========
 bool redHood_validate_target_in_range(game* g, uint8_t player_id, uint8_t target_id, int range);
 int redHood_calculate_o_value(game* g, uint8_t player_id);

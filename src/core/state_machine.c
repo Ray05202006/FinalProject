@@ -3,6 +3,7 @@
 #include "../util/card.h"
 #include "../util/card_data.h"
 #include "../character/character_manager.h"
+#include "../character/redHood_functions.h"
 
 // Position conversion helper functions
 void position_to_coordinates(int position, uint8_t* x, uint8_t* y) {
@@ -1401,35 +1402,94 @@ enum state get_next_state_usebasic(game* g, void* input_data) {
 }
 // ========== USE_METAMORPHOSIS State Implementation ==========
 bool validate_use_metamorphosis(game* g, void* input_data) {
-    // No input validation needed for now
+    if (!g || !input_data) return false;
+    
+    int32_t* metamorphosis_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Check if metamorphosis index is valid (0-based)
+    if (*metamorphosis_index < 0 || *metamorphosis_index >= current_player->metamorphosis.SIZE) {
+        log_engine("Invalid metamorphosis index %d for P%d (metamorphosis count: %d)", 
+                   *metamorphosis_index, g->now_turn_player_id, current_player->metamorphosis.SIZE);
+        return false;
+    }
+    
     return true;
 }
 void process_use_metamorphosis_action(game* g, void* input_data) {
     if (!g || !input_data) return;
     
-    // Remove first_action_of_turn reference - not in architecture
-    
+    int32_t* metamorphosis_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
+    uint8_t player_id = g->now_turn_player_id;
     
-    // Metamorphosis logic: transform player into a different state
-    // For now, just log the action
-    log_engine("Processing USE_METAMORPHOSIS action for player %d", g->now_turn_player_id);
+    // Get the metamorphosis card ID
+    int32_t card_id = current_player->metamorphosis.array[*metamorphosis_index];
     
-    // Example transformation: reset all values to 0
-    g->nowATK = 0;
-    g->nowDEF = 0;
-    g->nowMOV = 0;
+    log_engine("Processing USE_METAMORPHOSIS action for P%d, index %d, card_id %d", 
+               player_id, *metamorphosis_index, card_id);
     
-    // Reset player's position (optional)
-    current_player->locate[0] = 0; // Reset to starting position
-    current_player->locate[1] = 0; // Reset to starting position
-    
-    log_engine("Player %d transformed - ATK: %d, DEF: %d, MOV: %d, position: (%d,%d)", 
-               g->now_turn_player_id, g->nowATK, g->nowDEF, g->nowMOV, 
-               current_player->locate[0], current_player->locate[1]);
+    // Check if this is a Red Hood player and the card is Onboard Cache (138)
+    if (current_player->character == 0 && card_id == 138) {
+        // 板載緩存邏輯
+        int save_slot = redHood_find_cache_slot_for_metamorphosis(player_id, *metamorphosis_index);
+        
+        if (save_slot == -1) {
+            // 第一次使用，分配新槽位
+            save_slot = redHood_allocate_new_cache_slot(player_id, *metamorphosis_index);
+            
+            if (save_slot == -1) {
+                log_engine("[RED_HOOD] No available cache slot for P%d", player_id);
+                return;
+            }
+        }
+        
+        if (current_player->redHood.saveCard[save_slot] != 0) {
+            // 有儲存卡片，取出來
+            int32_t saved_card = current_player->redHood.saveCard[save_slot];
+            pushbackVector(&current_player->hand, saved_card);
+            current_player->redHood.saveCard[save_slot] = 0;
+            
+            log_engine("[RED_HOOD] Retrieved card %d from cache slot %d for P%d", 
+                       saved_card, save_slot, player_id);
+        } else {
+            // 沒有儲存卡片，設置待處理槽位，準備進入DROP_CARD
+            redHood_set_pending_cache_slot(player_id, save_slot);
+            
+            log_engine("[RED_HOOD] Set pending cache slot %d for P%d, will enter DROP_CARD", 
+                       save_slot, player_id);
+        }
+    } else {
+        // 其他蛻變效果的處理
+        card_effect_result result;
+        if (route_card_effect_to_character(g, player_id, card_id, player_id, NULL, &result)) {
+            log_engine("Metamorphosis card %d executed successfully for P%d", card_id, player_id);
+        } else {
+            log_engine("Failed to execute metamorphosis card %d for P%d", card_id, player_id);
+        }
+    }
 }
 enum state get_next_state_use_metamorphosis(game* g, void* input_data) {
-    // No next state for now, just return to main menu
+    if (!g || !input_data) return CHOOSE_MOVE;
+    
+    int32_t* metamorphosis_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
+    uint8_t player_id = g->now_turn_player_id;
+    
+    // Get the metamorphosis card ID
+    int32_t card_id = current_player->metamorphosis.array[*metamorphosis_index];
+    
+    // Check if this is Red Hood's Onboard Cache and needs to store a card
+    if (current_player->character == 0 && card_id == 138) {
+        int save_slot = redHood_find_cache_slot_for_metamorphosis(player_id, *metamorphosis_index);
+        
+        if (save_slot != -1 && current_player->redHood.saveCard[save_slot] == 0) {
+            // Need to store a card, go to DROP_CARD state
+            return DROP_CARD;
+        }
+    }
+    
+    // Default: return to main menu
     return CHOOSE_MOVE;
 }
 
@@ -1705,25 +1765,41 @@ void process_drop_h_action(game* g, void* input_data) {
     
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
+    uint8_t player_id = g->now_turn_player_id;
     
     if (*card_index == 0) {
         log_engine("Finishing card drop process");
         return;
     }
     
-    // Get card from hand (1-based access)
-    int32_t card_id = current_player->hand.array[*card_index];
+    // Check if this is for Red Hood's onboard cache
+    if (current_player->character == 0) {
+        int pending_slot = redHood_get_pending_cache_slot(player_id);
+        
+        if (pending_slot != -1) {
+            // This is for onboard cache storage
+            if (redHood_store_card_to_cache(g, player_id, *card_index)) {
+                log_engine("[RED_HOOD] Card stored to cache slot %d for P%d", pending_slot, player_id);
+                return;
+            } else {
+                log_engine("[RED_HOOD] Failed to store card to cache for P%d", player_id);
+                // Fall through to normal drop behavior
+            }
+        }
+    }
+    
+    // Normal drop behavior (to graveyard)
+    
+    // Get card from hand (1-based access, but array is 0-based)
+    int32_t card_id = current_player->hand.array[*card_index - 1];
     
     log_engine("Dropping card ID %d from hand to graveyard", card_id);
     
     // Move card from hand to graveyard
     pushbackVector(&current_player->graveyard, card_id);
     
-    // Remove from hand (1-based: shift elements)
-    for (int i = *card_index; i < current_player->hand.SIZE; i++) {
-        current_player->hand.array[i] = current_player->hand.array[i + 1];
-    }
-    current_player->hand.SIZE--;
+    // Remove from hand using eraseVector (0-based)
+    eraseVector(&current_player->hand, *card_index - 1);
     
     log_engine("Card ID %d dropped to graveyard. Hand size now: %d", card_id, current_player->hand.SIZE);
 }

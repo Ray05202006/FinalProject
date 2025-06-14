@@ -3,6 +3,7 @@
 #include "../util/card.h"
 #include "../util/card_data.h"
 #include "../character/character_manager.h"
+#include "../character/redHood_functions.h"
 #include <stdarg.h>
 
 
@@ -302,6 +303,14 @@ void process_turn_start_phase(game* g) {
     
     // Character-specific turn start effects
     switch(current_player->character) {
+        case 0: // Red Hood
+            // Initialize action tracking for system invasion
+            redHood_init_action_tracking(g->now_turn_player_id);
+            // Initialize cache mapping if not already done
+            if (redHood_find_cache_slot_for_metamorphosis(g->now_turn_player_id, 0) == -1) {
+                redHood_init_cache_mapping(g->now_turn_player_id);
+            }
+            break;
         case 2: // Sleeping Beauty
             if (current_player->sleepingBeauty.dayNightmareDrawRemind) {
                 // Process day nightmare effect
