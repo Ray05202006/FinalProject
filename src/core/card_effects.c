@@ -105,11 +105,11 @@ bool route_card_effect_to_character(game* g, uint8_t player_id, int32_t card_id,
             return execute_mulan_card_effect(g, player_id, card_id, target_id, params, result);
         case 5: // Kaguya
             return execute_kaguya_card_effect(g, player_id, card_id, target_id, params, result);
-        case 6: // Mermaid
+        case 8: // Mermaid 
             return execute_mermaid_card_effect(g, player_id, card_id, target_id, params, result);
-        case 7: // Match Girl
+        case 6: // Match Girl
             return execute_match_girl_card_effect(g, player_id, card_id, target_id, params, result);
-        case 8: // Dorothy
+        case 7: // Dorothy
             return execute_dorothy_card_effect(g, player_id, card_id, target_id, params, result);
         case 9: // Scheherazade
             return execute_scheherazade_card_effect(g, player_id, card_id, target_id, params, result);

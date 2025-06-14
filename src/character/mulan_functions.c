@@ -629,8 +629,8 @@ void mulan_discard_random_card_from_hand(player* p) {
  * @return 是防禦或通用牌返回1，否則返回0
  */
 int mulan_is_defense_or_general_card(int card_id) {
-    // 假設ID 4-6為防禦牌，10-12為通用牌
-    return ((card_id >= 4 && card_id <= 6) || (card_id >= 10 && card_id <= 12));
+    card_type type = get_card_type(card_id);
+    return (type == CARD_TYPE_DEFENSE || type == CARD_TYPE_GENERAL);
 }
 
 /**
@@ -826,14 +826,132 @@ bool execute_mulan_card_effect(game* g, uint8_t player_id, int32_t card_id, uint
     result->error_message = "Mulan card effects not fully implemented yet";
     return false;
     
-    // TODO: 實現具體的花木蘭卡牌效果路由
-    // switch (card_id) {
-    //     // ========== 攻擊技能 ==========
-    //     case MULAN_ATTACK_1:
-    //         return mulan_execute_attack_1(g, player_id, target_id, result);
-    //     // ... 其他技能
-    //     default:
-    //         result->error_message = "Unknown mulan card";
-    //         return false;
-    // }
+    switch (card_id) {
+        // ========== Attack Skills ==========
+        case 11: // 不容小覷 (Not Underestimate)
+            result->damage_dealt = mulan_not_underestimate(g, player_id, target_id);
+            result->success = true;
+            return true;
+            
+        case 12: // 勢不可擋 (Unstoppable)
+            result->damage_dealt = mulan_unstoppable(g, player_id, target_id);
+            result->success = true;
+            return true;
+            
+        case 13: // 堅不可摧 (Indestructible)
+            result->damage_dealt = mulan_indestructible(g, player_id, target_id);
+            result->success = true;
+            return true;
+            
+        // ========== Defense Skills ==========
+        case 14: // 以靜制動 (Static Control)
+            result->healing_done = mulan_static_control(g, player_id);
+            result->success = true;
+            return true;
+            
+        case 15: // 以柔克剛 (Soft Overcome Hard)
+            result->healing_done = mulan_soft_overcome_hard(g, player_id);
+            result->success = true;
+            return true;
+            
+        case 16: // 以弱勝強 (Weak Defeat Strong)
+            result->healing_done = mulan_weak_defeat_strong(g, player_id);
+            result->success = true;
+            return true;
+            
+        // ========== Move Skills ==========
+        case 17: // 永不退縮 (Never Retreat)
+            result->damage_dealt = mulan_never_retreat(g, player_id, target_id);
+            result->success = true;
+            return true;
+            
+        case 18: // 毫不留情 (No Mercy)
+            result->damage_dealt = mulan_no_mercy(g, player_id, target_id);
+            result->success = true;
+            return true;
+            
+        case 19: // 絕不饒恕 (Never Forgive)
+            result->damage_dealt = mulan_never_forgive(g, player_id, target_id);
+            result->success = true;
+            return true;
+            
+        // ========== Special Skills ==========
+        case 20: // 氣沖雲霄 (Ki to Sky)
+            result->success = (mulan_ki_to_sky(g, player_id) == 1);
+            return result->success;
+            
+        case 21: // 直面混沌 (Face Chaos)
+            result->success = (mulan_face_chaos(g, player_id, target_id) == 1);
+            return result->success;
+            
+        case 22: // 雷霆一擊 (Thunder Strike)
+            result->damage_dealt = mulan_thunder_strike(g, player_id, target_id);
+            result->energy_consumed = mulan_get_ki_count(&g->players[player_id]); // All ki was spent
+            result->success = true;
+            return true;
+            
+        // ========== Transformation Cards ==========
+        case 135: // 氣慣全身 (Ki Throughout Body)
+            result->success = (mulan_metamorphosis_effect(g, player_id, 0) == 1);
+            return result->success;
+            
+        case 136: // 暴風前夕 (Before Storm)
+            result->success = (mulan_metamorphosis_effect(g, player_id, 1) == 1);
+            return result->success;
+            
+        case 137: // 主宰命運 (Master Destiny)
+            result->success = (mulan_metamorphosis_effect(g, player_id, 2) == 1);
+            return result->success;
+            
+        case 138: // 長驅直入 (Drive Straight In)
+            result->success = (mulan_metamorphosis_effect(g, player_id, 3) == 1);
+            return result->success;
+            
+        default:
+            result->error_message = "Unknown Mulan card";
+            return false;
+    }
+}
+
+/**
+ * 檢查花木蘭是否可以進行防禦反擊（受到傷害時棄置防禦/一般牌來減傷和獲得氣TOKEN）
+ * @param p 花木蘭玩家指標
+ * @return 可以進行防禦反擊返回1，否則返回0
+ */
+int mulan_can_defensive_counter(player* p) {
+    if (!p || p->character != 4) return 0; // 必須是花木蘭
+    
+    // 檢查手牌中是否有防禦牌或一般牌可以棄置 (note: vector uses 1-based indexing)
+    for (int i = 1; i <= p->hand.SIZE; i++) {
+        int32_t card_id = p->hand.array[i];
+        if (mulan_is_defense_or_general_card(card_id)) {
+            return 1; // 找到可以棄置的卡牌
+        }
+    }
+    
+    return 0; // 沒有可以棄置的卡牌
+}
+
+/**
+ * 處理花木蘭的防禦反擊傷害處理邏輯
+ * @param g 遊戲狀態指標
+ * @param target_player_id 受到傷害的花木蘭玩家ID
+ * @param damage 原始傷害值
+ * @return -1表示需要玩家選擇，>=0表示處理後的傷害值
+ */
+int mulan_apply_damage_with_defensive_counter_check(game* g, uint8_t target_player_id, int damage) {
+    if (!g || target_player_id >= 4) return damage;
+    
+    player* target = &g->players[target_player_id];
+    
+    // 檢查是否為花木蘭且可以進行防禦反擊
+    if (target->character != 4 || !mulan_can_defensive_counter(target)) {
+        return damage; // 不是花木蘭或無法防禦反擊，直接返回原始傷害
+    }
+    
+    // 暫時儲存傷害值在totalDamage中（類似其他角色的做法）
+    g->totalDamage = damage;
+    
+    // 返回-1表示需要玩家選擇是否使用防禦反擊
+    return -1;
 }

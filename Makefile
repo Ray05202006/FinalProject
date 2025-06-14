@@ -112,7 +112,7 @@ $(TEST_TARGET): $(TEST_OBJS) $(CORE_OBJS)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
 
 # Rule to build the cleanup system test
-$(CLEANUP_TEST_TARGET): test_cleanup_system.c $(CORE_OBJS)
+$(CLEANUP_TEST_TARGET): src/testing/test_cleanup_system.c $(CORE_OBJS)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
 
 # Test targets

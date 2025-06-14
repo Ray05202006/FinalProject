@@ -2,6 +2,7 @@
 #include "../../API/architecture.h"
 #include "../util/card.h"
 #include "../util/card_data.h"
+#include "../core/persistent_effects.h"
 
 // 輝夜姬專屬函數實作
 // 輝夜姬有防禦轉攻擊和專屬移動能力
@@ -530,6 +531,16 @@ int kaguya_is_attack_or_general_card(int card_id) {
 }
 
 /**
+ * 檢查卡牌是否為攻擊牌
+ * @param card_id 卡牌ID
+ * @return 是攻擊牌返回1，否則返回0
+ */
+int kaguya_is_attack_card(int card_id) {
+    // 使用卡牌系統函數檢查是否為攻擊牌
+    return (get_card_type(card_id) == CARD_TYPE_ATTACK);
+}
+
+/**
  * 獲取卡牌等級
  * @param card_id 卡牌ID
  * @return 卡牌等級
@@ -802,19 +813,552 @@ bool execute_kaguya_card_effect(game* g, uint8_t player_id, int32_t card_id, uin
     result->energy_consumed = 0;
     result->error_message = NULL;
     
-    // Route based on card ID - 這裡需要根據實際的輝夜姬卡牌ID範圍來實現
-    // 暫時返回未實現狀態
-    result->error_message = "Kaguya card effects not fully implemented yet";
-    return false;
+    // 檢查是否為輝夜姬
+    if (p->character != 5) {
+        result->error_message = "Player is not Kaguya";
+        return false;
+    }
     
-    // TODO: 實現具體的輝夜姬卡牌效果路由
-    // switch (card_id) {
-    //     // ========== 攻擊技能 ==========
-    //     case KAGUYA_ATTACK_1:
-    //         return kaguya_execute_attack_1(g, player_id, target_id, result);
-    //     // ... 其他技能
-    //     default:
-    //         result->error_message = "Unknown kaguya card";
-    //         return false;
-    // }
+    // Route based on card ID
+    switch (card_id) {
+        // ========== 攻擊技能卡片 ==========
+        case 108: // 領悟的光芒 - 攻擊技能等級1
+            if (target) {
+                result->damage_dealt = kaguya_enlightened_light(g, player_id, target_id);
+                result->success = true;
+                log_engine("Kaguya used Enlightened Light, dealt %d damage", result->damage_dealt);
+            } else {
+                result->error_message = "No valid target for attack skill";
+            }
+            break;
+            
+        case 109: // 領悟的榮耀 - 攻擊技能等級2
+            if (target) {
+                result->damage_dealt = kaguya_enlightened_glory(g, player_id, target_id);
+                result->success = true;
+                log_engine("Kaguya used Enlightened Glory, dealt %d damage", result->damage_dealt);
+            } else {
+                result->error_message = "No valid target for attack skill";
+            }
+            break;
+            
+        case 110: // 領悟的化身 - 攻擊技能等級3
+            if (target) {
+                result->damage_dealt = kaguya_enlightened_avatar(g, player_id, target_id);
+                result->success = true;
+                log_engine("Kaguya used Enlightened Avatar, dealt %d damage", result->damage_dealt);
+            } else {
+                result->error_message = "No valid target for attack skill";
+            }
+            break;
+            
+        // ========== 防禦技能卡片 ==========
+        case 111: // 靈性本能 - 防禦技能等級1
+            result->success = kaguya_execute_spiritual_instinct(g, player_id, target_id, result);
+            break;
+            
+        case 112: // 躁動血性 - 防禦技能等級2
+            result->success = kaguya_execute_restless_bloodlust(g, player_id, target_id, result);
+            break;
+            
+        case 113: // 注定審判 - 防禦技能等級3
+            result->success = kaguya_execute_destined_judgment(g, player_id, target_id, result);
+            break;
+            
+        // ========== 移動技能卡片 ==========
+        case 114: // 移動技能等級1
+            result->success = kaguya_execute_move_skill_1(g, player_id, result);
+            break;
+            
+        case 115: // 移動技能等級2
+            result->success = kaguya_execute_move_skill_2(g, player_id, result);
+            break;
+            
+        case 116: // 移動技能等級3
+            result->success = kaguya_execute_move_skill_3(g, player_id, result);
+            break;
+            
+        // ========== 蛻變技能 ==========
+        case 117: // 輝夜姬蛻變技能
+            result->success = kaguya_execute_metamorphosis(g, player_id, result);
+            break;
+            
+        default:
+            // 檢查是否為基本卡片的特殊效果
+            if (card_id >= 1 && card_id <= 30) {
+                // 基本卡片可能有輝夜姬的特殊互動
+                result->success = kaguya_execute_basic_card_effect(g, player_id, card_id, target_id, result);
+            } else {
+                result->error_message = "Unknown kaguya card ID";
+                return false;
+            }
+            break;
+    }
+    
+    return result->success;
+}
+
+// 輝夜姬狀態轉換系統實作
+
+/**
+ * 檢查靈性本能條件（防禦比較）
+ */
+bool kaguya_check_spiritual_instinct_condition(game* g, int player_id, int target_id) {
+    if (!g || player_id < 0 || player_id >= 4 || target_id < 0 || target_id >= 4) {
+        return false;
+    }
+    
+    player* p = &g->players[player_id];
+    player* target = &g->players[target_id];
+    
+    // 檢查是否為輝夜姬
+    if (p->character != 5) {
+        return false;
+    }
+    
+    // 檢查本回合是否已使用
+    player_extensions* ext = &g_player_extensions[player_id];
+    if (ext->kaguya_effects.spiritual_instinct_used) {
+        return false;
+    }
+    
+    // 檢查防禦條件：對手防禦 < 自己防禦
+    return target->defense < p->defense;
+}
+
+/**
+ * 移動對手到自己旁邊（躁動血性用）
+ */
+bool kaguya_move_opponent_nearby(game* g, int player_id, int target_id, int8_t direction) {
+    if (!g || player_id < 0 || player_id >= 4 || target_id < 0 || target_id >= 4) {
+        return false;
+    }
+    
+    player* p = &g->players[player_id];
+    player* target = &g->players[target_id];
+    
+    uint8_t player_x = p->locate[0];
+    uint8_t player_y = p->locate[1];
+    uint8_t new_x, new_y;
+    
+    // 計算對手新位置（相鄰於玩家）
+    if (direction == -1) {
+        // 左邊
+        new_x = (player_x > 0) ? player_x - 1 : player_x + 1;
+        new_y = player_y;
+    } else if (direction == 1) {
+        // 右邊
+        new_x = (player_x < 8) ? player_x + 1 : player_x - 1;
+        new_y = player_y;
+    } else {
+        return false;
+    }
+    
+    // 檢查新位置是否有效
+    if (new_x >= 9 || new_y >= 3) {
+        return false;
+    }
+    
+    // 檢查是否與玩家位置重疊
+    if (new_x == player_x && new_y == player_y) {
+        return false;
+    }
+    
+    // 移動對手
+    target->locate[0] = new_x;
+    target->locate[1] = new_y;
+    
+    return true;
+}
+
+/**
+ * 觸發躁動血性持續效果
+ */
+void kaguya_trigger_restless_bloodlust_effect(game* g, int player_id) {
+    if (!g || player_id < 0 || player_id >= 4) return;
+    
+    player* p = &g->players[player_id];
+    if (p->character != 5) return;
+    
+    // 造成3點傷害
+    int target_id = 1 - player_id; // 假設1v1模式
+    if (target_id >= 0 && target_id < 4) {
+        player* target = &g->players[target_id];
+        kaguya_apply_damage(target, 3);
+        
+        // 設置上下文為躁動血性，進入移動對手狀態
+        SET_KAGUYA_CONTEXT(g, KAGUYA_CONTEXT_RESTLESS_BLOODLUST);
+        g->status = CHOOSE_MOVE_NEARBY;
+    }
+}
+
+/**
+ * 觸發注定審判持續效果
+ */
+void kaguya_trigger_destined_judgment_effect(game* g, int player_id) {
+    if (!g || player_id < 0 || player_id >= 4) return;
+    
+    player* p = &g->players[player_id];
+    if (p->character != 5) return;
+    
+    int target_id = 1 - player_id; // 假設1v1模式
+    if (target_id >= 0 && target_id < 4) {
+        player* target = &g->players[target_id];
+        
+        // 檢查防禦比較條件
+        if (target->defense < p->defense) {
+            int damage = p->defense - target->defense;
+            // 造成生命失去（不是傷害）
+            if (target->life > damage) {
+                target->life -= damage;
+            } else {
+                target->life = 1; // 確保不會死亡
+            }
+        }
+    }
+    
+    // 清除注定審判效果
+    player_extensions* ext = &g_player_extensions[player_id];
+    ext->kaguya_effects.destined_judgment_active = 0;
+}
+
+/**
+ * 檢查注定審判反擊條件
+ */
+bool kaguya_check_counter_attack_condition(game* g, int player_id) {
+    if (!g || player_id < 0 || player_id >= 4) return false;
+    
+    player* p = &g->players[player_id];
+    if (p->character != 5) return false;
+    
+    // 檢查手牌中是否有攻擊牌或通用牌
+    for (int i = 0; i < p->hand.SIZE; i++) {
+        int card_id = p->hand.array[i];
+        if (kaguya_is_attack_or_general_card(card_id)) {
+            return true;
+        }
+    }
+    
+    return false;
+}
+
+/**
+ * 處理注定審判反擊
+ */
+int kaguya_process_counter_attack(game* g, int player_id, int card_index) {
+    if (!g || player_id < 0 || player_id >= 4 || card_index <= 0) return 0;
+    
+    player* p = &g->players[player_id];
+    if (p->character != 5 || card_index > p->hand.SIZE) return 0;
+    
+    int card_id = p->hand.array[card_index - 1];
+    
+    // 檢查是否為攻擊牌或通用牌
+    if (!kaguya_is_attack_or_general_card(card_id)) return 0;
+    
+    // 獲取卡牌等級作為傷害值
+    int damage = kaguya_get_card_level(card_id);
+    
+    // 棄掉卡牌
+    eraseVector(&p->hand, card_index - 1);
+    pushbackVector(&p->graveyard, card_id);
+    
+    // 對攻擊者造成反擊傷害
+    int attacker_id = 1 - player_id; // 假設1v1模式
+    if (attacker_id >= 0 && attacker_id < 4) {
+        player* attacker = &g->players[attacker_id];
+        kaguya_apply_damage(attacker, damage);
+    }
+    
+    // 抽1張牌
+    kaguya_draw_cards(p, 1);
+    
+    return damage;
+}
+
+/**
+ * 輝夜姬回合開始檢查
+ */
+void kaguya_turn_start_check(game* g, int player_id) {
+    if (!g || player_id < 0 || player_id >= 4) return;
+    
+    player* p = &g->players[player_id];
+    if (p->character != 5) return;
+    
+    player_extensions* ext = &g_player_extensions[player_id];
+    
+    // 檢查躁動血性持續效果
+    if (ext->kaguya_effects.restless_bloodlust_turns > 0) {
+        kaguya_trigger_restless_bloodlust_effect(g, player_id);
+        ext->kaguya_effects.restless_bloodlust_turns--;
+    }
+    
+    // 檢查注定審判持續效果
+    if (ext->kaguya_effects.destined_judgment_active) {
+        kaguya_trigger_destined_judgment_effect(g, player_id);
+    }
+    
+    // 檢查頓悟的決心持續效果
+    if (ext->kaguya_effects.enlightened_resolve_damage > 0) {
+        int target_id = 1 - player_id;
+        if (target_id >= 0 && target_id < 4) {
+            // 檢查對手是否超出射程4-O
+            if (kaguya_is_target_out_of_range(g, player_id, target_id, 4)) {
+                player* target = &g->players[target_id];
+                kaguya_apply_damage(target, ext->kaguya_effects.enlightened_resolve_damage);
+            }
+        }
+        ext->kaguya_effects.enlightened_resolve_damage = 0;
+    }
+    
+    // 檢查痛徹的淨化持續效果
+    if (ext->kaguya_effects.painful_purification_damage > 0) {
+        int target_id = 1 - player_id;
+        if (target_id >= 0 && target_id < 4) {
+            // 檢查對手是否超出射程4-O
+            if (kaguya_is_target_out_of_range(g, player_id, target_id, 4)) {
+                player* target = &g->players[target_id];
+                kaguya_apply_damage(target, ext->kaguya_effects.painful_purification_damage);
+            }
+        }
+        ext->kaguya_effects.painful_purification_damage = 0;
+    }
+    
+    // 重置回合使用標記
+    ext->kaguya_effects.spiritual_instinct_used = 0;
+    ext->kaguya_effects.defense_as_attack_used = 0;
+}
+
+/**
+ * 輝夜姬回合結束檢查
+ */
+void kaguya_turn_end_check(game* g, int player_id) {
+    if (!g || player_id < 0 || player_id >= 4) return;
+    
+    player* p = &g->players[player_id];
+    if (p->character != 5) return;
+    
+    player_extensions* ext = &g_player_extensions[player_id];
+    
+    // 減少炙熱竹刀持續時間
+    if (ext->kaguya_effects.blazing_bamboo_turns > 0) {
+        ext->kaguya_effects.blazing_bamboo_turns--;
+    }
+}
+
+/**
+ * 驗證靈性本能使用條件
+ */
+bool validate_spiritual_instinct_conditions(game* g) {
+    if (!g) return false;
+    
+    int player_id = g->now_turn_player_id;
+    int target_id = 1 - player_id; // 假設1v1模式
+    
+    return kaguya_check_spiritual_instinct_condition(g, player_id, target_id);
+}
+
+/**
+ * 驗證反擊卡片選擇
+ */
+bool validate_kaguya_counter_attack_card(game* g, void* input_data) {
+    if (!g || !input_data) return false;
+    
+    int32_t* card_index = (int32_t*)input_data;
+    int player_id = g->now_turn_player_id;
+    player* p = &g->players[player_id];
+    
+    if (*card_index <= 0 || *card_index > p->hand.SIZE) return false;
+    
+    int card_id = p->hand.array[*card_index - 1];
+    return kaguya_is_attack_or_general_card(card_id);
+}
+
+// ========== 輝夜姬核心技能執行函數 ==========
+
+/**
+ * 執行靈性本能技能
+ */
+bool kaguya_execute_spiritual_instinct(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result) {
+    if (!g || !result || player_id >= 4 || target_id >= 4) {
+        if (result) result->error_message = "Invalid parameters for spiritual instinct";
+        return false;
+    }
+    
+    // 檢查條件
+    if (!kaguya_check_spiritual_instinct_condition(g, player_id, target_id)) {
+        result->error_message = "Spiritual instinct conditions not met";
+        return false;
+    }
+    
+    player* p = &g->players[player_id];
+    player* target = &g->players[target_id];
+    player_extensions* ext = &g_player_extensions[player_id];
+    
+    // 造成防禦差值的傷害
+    int damage = p->defense - target->defense;
+    if (damage > 0) {
+        kaguya_apply_damage(target, damage);
+        result->damage_dealt = damage;
+    }
+    
+    // 標記已使用
+    ext->kaguya_effects.spiritual_instinct_used = 1;
+    
+    log_engine("Kaguya used Spiritual Instinct, dealt %d damage", damage);
+    result->success = true;
+    return true;
+}
+
+/**
+ * 執行躁動血性技能
+ */
+bool kaguya_execute_restless_bloodlust(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result) {
+    if (!g || !result || player_id >= 4) {
+        if (result) result->error_message = "Invalid parameters for restless bloodlust";
+        return false;
+    }
+    
+    player* p = &g->players[player_id];
+    player_extensions* ext = &g_player_extensions[player_id];
+    
+    // 設置2回合的躁動血性效果
+    ext->kaguya_effects.restless_bloodlust_turns = 2;
+    
+    log_engine("Kaguya activated Restless Bloodlust for 2 turns");
+    result->success = true;
+    return true;
+}
+
+/**
+ * 執行注定審判技能
+ */
+bool kaguya_execute_destined_judgment(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result) {
+    if (!g || !result || player_id >= 4) {
+        if (result) result->error_message = "Invalid parameters for destined judgment";
+        return false;
+    }
+    
+    player* p = &g->players[player_id];
+    player_extensions* ext = &g_player_extensions[player_id];
+    
+    // 激活注定審判持續效果
+    ext->kaguya_effects.destined_judgment_active = 1;
+    
+    log_engine("Kaguya activated Destined Judgment");
+    result->success = true;
+    return true;
+}
+
+/**
+ * 執行移動技能等級1
+ */
+bool kaguya_execute_move_skill_1(game* g, uint8_t player_id, card_effect_result* result) {
+    if (!g || !result || player_id >= 4) {
+        if (result) result->error_message = "Invalid parameters for move skill 1";
+        return false;
+    }
+    
+    player* p = &g->players[player_id];
+    
+    // 移動技能的基本效果：提供移動值
+    g->nowMOV += 1;
+    
+    // 檢查是否需要進入 LOST_LIFE_FOR_REMOVECARD 狀態
+    // 這是輝夜姬移動技能的特殊機制
+    SET_KAGUYA_CONTEXT(g, KAGUYA_CONTEXT_MOVE_SKILL);
+    
+    log_engine("Kaguya used move skill level 1, gained +1 MOV");
+    result->success = true;
+    return true;
+}
+
+/**
+ * 執行移動技能等級2
+ */
+bool kaguya_execute_move_skill_2(game* g, uint8_t player_id, card_effect_result* result) {
+    if (!g || !result || player_id >= 4) {
+        if (result) result->error_message = "Invalid parameters for move skill 2";
+        return false;
+    }
+    
+    player* p = &g->players[player_id];
+    
+    // 移動技能等級2：提供更多移動值
+    g->nowMOV += 2;
+    
+    SET_KAGUYA_CONTEXT(g, KAGUYA_CONTEXT_MOVE_SKILL);
+    
+    log_engine("Kaguya used move skill level 2, gained +2 MOV");
+    result->success = true;
+    return true;
+}
+
+/**
+ * 執行移動技能等級3
+ */
+bool kaguya_execute_move_skill_3(game* g, uint8_t player_id, card_effect_result* result) {
+    if (!g || !result || player_id >= 4) {
+        if (result) result->error_message = "Invalid parameters for move skill 3";
+        return false;
+    }
+    
+    player* p = &g->players[player_id];
+    
+    // 移動技能等級3：提供最多移動值
+    g->nowMOV += 3;
+    
+    SET_KAGUYA_CONTEXT(g, KAGUYA_CONTEXT_MOVE_SKILL);
+    
+    log_engine("Kaguya used move skill level 3, gained +3 MOV");
+    result->success = true;
+    return true;
+}
+
+/**
+ * 執行蛻變技能
+ */
+bool kaguya_execute_metamorphosis(game* g, uint8_t player_id, card_effect_result* result) {
+    if (!g || !result || player_id >= 4) {
+        if (result) result->error_message = "Invalid parameters for metamorphosis";
+        return false;
+    }
+    
+    player* p = &g->players[player_id];
+    
+    // 輝夜姬的蛻變效果：防禦轉攻擊機制
+    p->kaguya.useDefenseAsATK = 1;
+    
+    // 額外效果：提升防禦值
+    p->defense += 2;
+    
+    log_engine("Kaguya used metamorphosis: defense as attack activated, +2 defense");
+    result->success = true;
+    return true;
+}
+
+/**
+ * 執行基本卡片的輝夜姬特殊效果
+ */
+bool kaguya_execute_basic_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, card_effect_result* result) {
+    if (!g || !result || player_id >= 4) {
+        if (result) result->error_message = "Invalid parameters for basic card effect";
+        return false;
+    }
+    
+    player* p = &g->players[player_id];
+    
+    // 檢查是否有防禦轉攻擊機制啟用
+    if (p->kaguya.useDefenseAsATK && kaguya_is_attack_card(card_id)) {
+        // 將防禦值加到攻擊力
+        g->nowATK += p->defense;
+        
+        // 重置防禦轉攻擊狀態（一次性效果）
+        p->kaguya.useDefenseAsATK = 0;
+        
+        log_engine("Kaguya used defense as attack: +%d ATK from defense", p->defense);
+    }
+    
+    result->success = true;
+    return true;
 }

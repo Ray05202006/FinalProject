@@ -2,9 +2,9 @@
 #include "game_engine.h"
 #include "../util/card.h"
 #include "../util/card_data.h"
-#include "../character/character_manager.h"
 #include "../character/redHood_functions.h"
 #include "../character/sleepingBeauty_functions.h"
+#include "../character/kaguya_functions.h"
 
 // Position conversion helper functions
 void position_to_coordinates(int position, uint8_t* x, uint8_t* y) {
@@ -957,8 +957,6 @@ bool validate_use_skill(game* g, void* input_data) {
 void process_use_skill_action(game* g, void* input_data) {
     if (!g || !input_data) return;
     
-    // Remove first_action_of_turn reference - not in architecture
-    
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
@@ -981,7 +979,30 @@ void process_use_skill_action(game* g, void* input_data) {
         // Update nowUsingCardID (store for USEBASIC state)
         g->nowUsingCardID = card_id;
         
-        // DEBUG: Log skill card selection (effect execution delayed to USEBASIC)
+        // 輝夜姬特殊處理：檢查是否為防禦技能卡片並直接執行
+        if (current_player->character == 5) { // 輝夜姬
+            // 檢查是否為防禦技能卡片 (111-113)
+            if (card_id >= 111 && card_id <= 113) {
+                card_effect_result result;
+                int target_id = 1 - g->now_turn_player_id; // 假設1v1模式
+                
+                result = execute_card_effect(g, g->now_turn_player_id, card_id, target_id, NULL);
+                if (result.success) {
+                    log_engine("Kaguya defense skill %d executed immediately", card_id);
+                    
+                    // 特殊狀態轉換處理
+                    if (card_id == 112) { // 躁動血性
+                        // 躁動血性需要等待回合開始觸發，這裡只是設置標記
+                        log_engine("Restless bloodlust activated, will trigger at turn start");
+                    }
+                } else {
+                    log_engine("Failed to execute Kaguya defense skill %d: %s",
+                              card_id, result.error_message ? result.error_message : "Unknown error");
+                }
+            }
+        }
+        
+        // DEBUG: Log skill card selection (effect execution delayed to USEBASIC for most skills)
         log_engine("DEBUG: Skill card %d selected in USE_SKILL state, waiting for basic card requirement", card_id);
         
         log_engine("Skill card ID %d used from hand", card_id);
@@ -1542,6 +1563,27 @@ enum state get_next_state_usebasic(game* g, void* input_data) {
         }
     }
     
+    // Check if Mermaid used a skill that requires special state transitions
+    if (current_player->character == 8) { // Mermaid
+        int32_t used_card_id = g->nowUsingCardID;
+        
+        // Attack skills: Place tentacle → CHOOSE_TENTACLE_LOCATION
+        if (used_card_id >= 55 && used_card_id <= 57) { // Mermaid attack skills (海妖的召喚/歌聲/尖嘯)
+            log_engine("Mermaid attack skill %d used, transitioning to CHOOSE_TENTACLE_LOCATION", used_card_id);
+            return CHOOSE_TENTACLE_LOCATION;
+        }
+        // Defense skills: Move to tentacle → MOVE_TO_TANTACLE
+        else if (used_card_id >= 58 && used_card_id <= 60) { // Mermaid defense skills (海潮屏障/深海庇護/潮汐護盾)
+            log_engine("Mermaid defense skill %d used, transitioning to MOVE_TO_TANTACLE", used_card_id);
+            return MOVE_TO_TANTACLE;
+        }
+        // Move skills: Control tentacle → CHOOSE_TANTACLE
+        else if (used_card_id >= 61 && used_card_id <= 63) { // Mermaid move skills (潮流控制/海流操縱/深淵召喚)
+            log_engine("Mermaid move skill %d used, transitioning to CHOOSE_TANTACLE", used_card_id);
+            return CHOOSE_TANTACLE;
+        }
+    }
+    
     // Other special cases could be added here
     
     // Default return to main menu
@@ -1573,7 +1615,7 @@ void process_use_metamorphosis_action(game* g, void* input_data) {
     // Get the metamorphosis card ID
     int32_t card_id = current_player->metamorphosis.array[*metamorphosis_index];
     
-    log_engine("Processing USE_METAMORPHOSIS action for P%d, index %d, card_id %d", 
+    log_engine("Processing USE_METAMORPHOSIS action for P%d, index %d, card_id %d",
                player_id, *metamorphosis_index, card_id);
     
     // Check if this is a Red Hood player and the card is Onboard Cache (138)
@@ -1597,16 +1639,28 @@ void process_use_metamorphosis_action(game* g, void* input_data) {
             pushbackVector(&current_player->hand, saved_card);
             current_player->redHood.saveCard[save_slot] = 0;
             
-            log_engine("[RED_HOOD] Retrieved card %d from cache slot %d for P%d", 
+            log_engine("[RED_HOOD] Retrieved card %d from cache slot %d for P%d",
                        saved_card, save_slot, player_id);
         } else {
             // 沒有儲存卡片，設置待處理槽位，準備進入DROP_CARD
             redHood_set_pending_cache_slot(player_id, save_slot);
             
-            log_engine("[RED_HOOD] Set pending cache slot %d for P%d, will enter DROP_CARD", 
+            log_engine("[RED_HOOD] Set pending cache slot %d for P%d, will enter DROP_CARD",
                        save_slot, player_id);
         }
-    } else {
+    }
+    // 輝夜姬蛻變技能處理
+    else if (current_player->character == 5 && card_id == 117) {
+        card_effect_result result;
+        result = execute_card_effect(g, player_id, card_id, player_id, NULL);
+        if (result.success) {
+            log_engine("Kaguya metamorphosis executed successfully for P%d", player_id);
+        } else {
+            log_engine("Failed to execute Kaguya metamorphosis for P%d: %s",
+                      player_id, result.error_message ? result.error_message : "Unknown error");
+        }
+    }
+    else {
         // 其他蛻變效果的處理
         card_effect_result result;
         if (route_card_effect_to_character(g, player_id, card_id, player_id, NULL, &result)) {
@@ -1633,6 +1687,27 @@ enum state get_next_state_use_metamorphosis(game* g, void* input_data) {
         if (save_slot != -1 && current_player->redHood.saveCard[save_slot] == 0) {
             // Need to store a card, go to DROP_CARD state
             return DROP_CARD;
+        }
+    }
+    
+    // Check if this is Mermaid's metamorphosis skills
+    if (current_player->character == 8) { // Mermaid
+        switch (card_id) {
+            case 154: // 深海呼喚: 棄一張牌移動觸手
+                log_engine("Mermaid Deep Sea Calling used, transitioning to DROPCARD_MOVE_TANTACLE");
+                return DROPCARD_MOVE_TANTACLE;
+                
+            case 155: // 潮汐掌控: 可以在觸手間瞬移
+                log_engine("Mermaid Tidal Control used, transitioning to MOVE_TO_TANTACLE");
+                return MOVE_TO_TANTACLE;
+                
+            case 156: // 深淵領域: 所有觸手位置視為相鄰 (passive effect)
+                log_engine("Mermaid Abyssal Domain used, passive effect activated");
+                // This is a passive effect, no special state transition needed
+                return CHOOSE_MOVE;
+                
+            default:
+                break;
         }
     }
     
@@ -2980,6 +3055,11 @@ void process_lost_life_for_removecard_action(game* g, void* input_data) {
     
     if (*lost_choice == 0) {
         log_engine("Kaguya chose not to lose life for card removal");
+        // 清除移動技能上下文
+        kaguya_context_t context = GET_KAGUYA_CONTEXT(g);
+        if (context == KAGUYA_CONTEXT_MOVE_SKILL) {
+            SET_KAGUYA_CONTEXT(g, KAGUYA_CONTEXT_NORMAL);
+        }
         return;
     }
     
@@ -2988,30 +3068,54 @@ void process_lost_life_for_removecard_action(game* g, void* input_data) {
     // Lose 1 life
     current_player->life -= 1;
     
-    // Apply Kaguya's special effect for losing life
-    // Typically this allows her to remove a card from opponent's hand or deck
-    // For now, give her an energy bonus as compensation
-    current_player->energy += 2;
+    // 檢查輝夜姬上下文
+    kaguya_context_t context = GET_KAGUYA_CONTEXT(g);
     
-    // Trigger special ability: look at opponent's hand and choose to remove a card
-    int target_player_id = 1 - g->now_turn_player_id;
-    player* target = &g->players[target_player_id];
-    
-    if (target->hand.SIZE > 0) {
-        // Remove a random card from opponent's hand (simple implementation)
-        int random_index = target->hand.SIZE / 2; // Take middle card
-        int32_t removed_card = target->hand.array[random_index];
+    if (context == KAGUYA_CONTEXT_MOVE_SKILL) {
+        // 移動技能的失血效果：移除對手手牌
+        int target_player_id = 1 - g->now_turn_player_id;
+        player* target = &g->players[target_player_id];
         
-        // Shift remaining cards
-        for (int i = random_index; i < target->hand.SIZE - 1; i++) {
-            target->hand.array[i] = target->hand.array[i + 1];
+        if (target->hand.SIZE > 0) {
+            // 移除對手手牌中的一張牌（簡化實作：移除第一張）
+            int32_t removed_card = target->hand.array[0];
+            eraseVector(&target->hand, 0);
+            
+            // 移除的牌進入棄牌堆
+            pushbackVector(&target->graveyard, removed_card);
+            
+            log_engine("Kaguya's move skill life sacrifice removed card ID %d from opponent's hand", removed_card);
         }
-        target->hand.SIZE--;
         
-        log_engine("Kaguya's life sacrifice removed card ID %d from opponent's hand", removed_card);
+        // 清除移動技能上下文
+        SET_KAGUYA_CONTEXT(g, KAGUYA_CONTEXT_NORMAL);
+    } else {
+        // 原有邏輯：通用的失血移除效果
+        // Apply Kaguya's special effect for losing life
+        // Typically this allows her to remove a card from opponent's hand or deck
+        // For now, give her an energy bonus as compensation
+        current_player->energy += 2;
+        
+        // Trigger special ability: look at opponent's hand and choose to remove a card
+        int target_player_id = 1 - g->now_turn_player_id;
+        player* target = &g->players[target_player_id];
+        
+        if (target->hand.SIZE > 0) {
+            // Remove a random card from opponent's hand (simple implementation)
+            int random_index = target->hand.SIZE / 2; // Take middle card
+            int32_t removed_card = target->hand.array[random_index];
+            
+            // Shift remaining cards
+            for (int i = random_index; i < target->hand.SIZE - 1; i++) {
+                target->hand.array[i] = target->hand.array[i + 1];
+            }
+            target->hand.SIZE--;
+            
+            log_engine("Kaguya's life sacrifice removed card ID %d from opponent's hand", removed_card);
+        }
     }
     
-    log_engine("Kaguya remaining life: %d, gained 2 energy", current_player->life);
+    log_engine("Kaguya remaining life: %d", current_player->life);
     
     // Check for game end condition
     check_game_end_condition();
@@ -3038,7 +3142,20 @@ bool validate_kaguya_move_target(game* g, void* input_data) {
         return false;
     }
     
-    // Valid distances: negative for left, positive for right, 0 for no move
+    // 檢查靈性本能上下文
+    kaguya_context_t context = GET_KAGUYA_CONTEXT(g);
+    
+    if (context == KAGUYA_CONTEXT_SPIRITUAL_INSTINCT) {
+        // 靈性本能模式：檢查防禦條件
+        if (!validate_spiritual_instinct_conditions(g)) {
+            log_engine("Spiritual instinct conditions not met");
+            return false;
+        }
+        // 靈性本能只需要確認，不需要距離參數
+        return true;
+    }
+    
+    // 原有邏輯：Valid distances: negative for left, positive for right, 0 for no move
     // Range should be reasonable (-3 to 3)
     if (*distance < -3 || *distance > 3) {
         log_engine("Invalid move distance %d (must be -3 to 3)", *distance);
@@ -3105,7 +3222,15 @@ void process_kaguya_move_target_action(game* g, void* input_data) {
 enum state get_next_state_kaguya_move_target(game* g, void* input_data) {
     if (!g || !input_data) return KAGUYA_MOVE_TARGET;
     
-    // After moving target, return to main menu
+    kaguya_context_t context = GET_KAGUYA_CONTEXT(g);
+    
+    if (context == KAGUYA_CONTEXT_SPIRITUAL_INSTINCT) {
+        // 靈性本能：設置下一步為移動對手選擇
+        SET_KAGUYA_CONTEXT(g, KAGUYA_CONTEXT_RESTLESS_BLOODLUST);
+        return CHOOSE_MOVE_NEARBY;
+    }
+    
+    // 原有邏輯：After moving target, return to main menu
     return CHOOSE_MOVE;
 }
 
@@ -3258,42 +3383,76 @@ void process_get_ki_action(game* g, void* input_data) {
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
+    // 檢查是否處於防禦反擊模式（totalDamage > 0表示有待處理的傷害）
+    bool is_defensive_counter = (g->totalDamage > 0);
+    int original_damage = g->totalDamage;
+    
     if (*card_index == 0) {
         log_engine("Mulan chose not to get KI");
+        
+        // 如果是防禦反擊模式且選擇不使用，直接應用原始傷害
+        if (is_defensive_counter) {
+            current_player->life -= original_damage;
+            if (current_player->life < 0) current_player->life = 0;
+            log_engine("Mulan takes full damage: %d, remaining life: %d", original_damage, current_player->life);
+            g->totalDamage = 0; // 清除待處理傷害
+        }
         return;
     }
     
-    // Get card from hand (1-based access)
-    int32_t card_id = current_player->hand.array[*card_index - 1];
+    // Get card from hand (note: vector uses 1-based indexing, card_index is also 1-based)
+    int32_t card_id = current_player->hand.array[*card_index];
     
     log_engine("Mulan dropping card ID %d to get KI", card_id);
     
     // Move card from hand to graveyard
     pushbackVector(&current_player->graveyard, card_id);
     
-    // Remove from hand (1-based: shift elements)
-    for (int i = *card_index - 1; i < current_player->hand.SIZE - 1; i++) {
-        current_player->hand.array[i] = current_player->hand.array[i + 1];
-    }
-    current_player->hand.SIZE--;
+    // Remove from hand using eraseVector (which handles 1-based indexing correctly)
+    eraseVector(&current_player->hand, *card_index);
     
     // Get KI based on card type and level
     card_type type = get_card_type(card_id);
     int ki_gained = 0;
+    int damage_reduced = 0;
     
     if (type == CARD_TYPE_DEFENSE) {
         ki_gained = get_card_level(card_id); // Defense cards give KI equal to level
+        damage_reduced = get_card_level(card_id); // 防禦牌減少等同等級的傷害
     } else if (type == CARD_TYPE_GENERAL) {
         ki_gained = 2; // General cards give 2 KI
+        damage_reduced = 1; // 一般牌減少1點傷害
     }
     
     current_player->mulan.KI_TOKEN += ki_gained;
+    
+    // 如果是防禦反擊模式，處理傷害減免
+    if (is_defensive_counter) {
+        int final_damage = original_damage - damage_reduced;
+        if (final_damage < 0) final_damage = 0;
+        
+        current_player->life -= final_damage;
+        if (current_player->life < 0) current_player->life = 0;
+        
+        log_engine("Mulan defensive counter: reduced %d damage, took %d damage, remaining life: %d", 
+                   damage_reduced, final_damage, current_player->life);
+        g->totalDamage = 0; // 清除待處理傷害
+    }
     
     log_engine("Mulan gained %d KI TOKEN(s), total: %d", ki_gained, current_player->mulan.KI_TOKEN);
 }
 
 enum state get_next_state_get_ki(game* g, void* input_data) {
     if (!g || !input_data) return GET_KI;
+    
+    // 檢查是否是防禦反擊模式結束
+    // 如果totalDamage已經被清除（設為0），表示防禦反擊已處理完成
+    // 在這種情況下，需要將控制權還給原來的攻擊方
+    if (g->totalDamage == 0) {
+        // 將回合玩家切換回攻擊方（花木蘭的對手）
+        g->now_turn_player_id = 1 - g->now_turn_player_id;
+        log_engine("Mulan defensive counter completed, switching back to attacker P%d", g->now_turn_player_id);
+    }
     
     // After getting (or not getting) KI, return to main menu
     return CHOOSE_MOVE;
@@ -3648,14 +3807,26 @@ bool validate_choose_move_nearby(game* g, void* input_data) {
     
     // Check if current player is a character that supports nearby movement
     // 1=Snow White, 4=Mulan, 5=Kaguya
-    if (current_player->character != 1 && 
-        current_player->character != 4 && 
+    if (current_player->character != 1 &&
+        current_player->character != 4 &&
         current_player->character != 5) {
         log_engine("CHOOSE_MOVE_NEARBY can only be used by Snow White, Mulan, or Kaguya (characters 1, 4, 5)");
         return false;
     }
     
-    // Valid directions: -1 (left), 0 (no move), 1 (right)
+    // 檢查輝夜姬上下文
+    kaguya_context_t context = GET_KAGUYA_CONTEXT(g);
+    
+    if (context == KAGUYA_CONTEXT_RESTLESS_BLOODLUST) {
+        // 躁動血性模式：必須移動，不允許 0
+        if (*direction != -1 && *direction != 1) {
+            log_engine("Kaguya restless bloodlust requires movement direction (-1 or 1)");
+            return false;
+        }
+        return true;
+    }
+    
+    // 原有邏輯：Valid directions: -1 (left), 0 (no move), 1 (right)
     if (*direction < -1 || *direction > 1) {
         log_engine("Invalid direction %d (must be -1, 0, or 1)", *direction);
         return false;
@@ -3676,6 +3847,26 @@ void process_choose_move_nearby_action(game* g, void* input_data) {
     int8_t* direction = (int8_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
+    // 檢查輝夜姬上下文
+    kaguya_context_t context = GET_KAGUYA_CONTEXT(g);
+    
+    if (context == KAGUYA_CONTEXT_RESTLESS_BLOODLUST) {
+        // 輝夜姬躁動血性：移動對手到自己旁邊
+        int target_player_id = 1 - g->now_turn_player_id;
+        bool success = kaguya_move_opponent_nearby(g, g->now_turn_player_id, target_player_id, *direction);
+        
+        if (success) {
+            log_engine("Kaguya moved opponent nearby using restless bloodlust, direction: %d", *direction);
+        } else {
+            log_engine("Failed to move opponent nearby for Kaguya restless bloodlust");
+        }
+        
+        // 清除上下文
+        SET_KAGUYA_CONTEXT(g, KAGUYA_CONTEXT_NORMAL);
+        return;
+    }
+    
+    // 原有邏輯：移動自己到對手旁邊
     if (*direction == 0) {
         log_engine("Player %d chose not to move nearby", g->now_turn_player_id);
         return;
@@ -3690,7 +3881,7 @@ void process_choose_move_nearby_action(game* g, void* input_data) {
     uint8_t new_x = current_player->locate[0];
     uint8_t new_y = current_player->locate[1];
     
-    log_engine("Player %d (character %d) moving nearby to target at (%d,%d), direction: %d", 
+    log_engine("Player %d (character %d) moving nearby to target at (%d,%d), direction: %d",
                g->now_turn_player_id, current_player->character, target_x, target_y, *direction);
     
     // Calculate new position next to target
@@ -3718,7 +3909,7 @@ void process_choose_move_nearby_action(game* g, void* input_data) {
     int old_pos = coordinates_to_position(old_x, old_y);
     int new_pos = coordinates_to_position(new_x, new_y);
     
-    log_engine("Player %d moved from position %d (%d,%d) to nearby position %d (%d,%d)", 
+    log_engine("Player %d moved from position %d (%d,%d) to nearby position %d (%d,%d)",
                g->now_turn_player_id, old_pos, old_x, old_y, new_pos, new_x, new_y);
 }
 
@@ -4438,9 +4629,8 @@ void process_choose_tantacle_action(game* g, void* input_data) {
 enum state get_next_state_choose_tantacle(game* g, void* input_data) {
     if (!g || !input_data) return CHOOSE_TANTACLE;
     
-    // After choosing tentacle, could lead to specific tentacle actions
-    // For now, return to main menu
-    return CHOOSE_MOVE;
+    // After choosing tentacle, proceed to move the selected tentacle
+    return MOVE_TANTACLE;
 }
 
 // ========== MOVE_TANTACLE State Implementation ==========

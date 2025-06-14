@@ -6,6 +6,8 @@
 #include "../character/character_manager.h"
 #include "../character/alice_functions.h"
 #include "../character/sleepingBeauty_functions.h"
+#include "../character/mulan_functions.h"
+#include "../character/kaguya_functions.h"
 #include "persistent_effects.h"
 #include <stdarg.h>
 
@@ -298,6 +300,8 @@ void process_turn_start_phase(game* g) {
         redHood_turn_start_reset(g, g->now_turn_player_id);
     } else if (current_player->character == 3) { // Alice
         alice_reset_passive_states(current_player);
+    } else if (current_player->character == 5) { // Kaguya
+        kaguya_turn_start_check(g, g->now_turn_player_id);
     }
     // TODO: 其他角色的被動效果重置可以在這裡添加
     
@@ -394,6 +398,11 @@ void process_end_phase(game* g) {
     // Check and execute Alice passive effects before drawing
     alice_check_and_execute_passives(g, g->now_turn_player_id);
     
+    // Check and execute Kaguya turn end effects
+    if (current_player->character == 5) { // Kaguya
+        kaguya_turn_end_check(g, g->now_turn_player_id);
+    }
+    
     // Draw 6 cards
     for (int i = 0; i < 6 && current_player->deck.SIZE > 0; i++) {
         int32_t card = current_player->deck.array[current_player->deck.SIZE]; // 1-based: last card is at SIZE
@@ -458,6 +467,49 @@ void apply_damage_to_player(game* g, uint8_t target_player_id, int damage) {
             // 有其他被動效果減免，使用減免後的傷害值
             damage = result;
             log_engine("[DAMAGE] Passive effects applied, final damage: %d", damage);
+        }
+    }
+    
+    // 🔥 整合花木蘭防禦反擊系統被動檢查
+    if (target->character == 4) { // Mulan
+        // 使用智能傷害處理函數檢查防禦反擊機制
+        int result = mulan_apply_damage_with_defensive_counter_check(g, target_player_id, damage);
+        
+        if (result == -1) {
+            // 防禦反擊系統觸發，需要狀態轉換讓玩家選擇
+            log_engine("[DAMAGE] Mulan Defensive Counter triggered for P%d, damage %d pending player input", 
+                       target_player_id, damage);
+            // 設置遊戲狀態轉換到GET_KI讓玩家選擇是否使用防禦反擊
+            g->status = GET_KI;
+            // 切換當前回合玩家到受傷的花木蘭以便進行選擇
+            g->now_turn_player_id = target_player_id;
+            return;
+        } else if (result >= 0) {
+            // 有其他被動效果減免，使用減免後的傷害值
+            damage = result;
+            log_engine("[DAMAGE] Mulan passive effects applied, final damage: %d", damage);
+        }
+    }
+    
+    // 🔥 整合輝夜姬注定審判反擊系統檢查
+    if (target->character == 5) { // Kaguya
+        player_extensions* ext = &g_player_extensions[target_player_id];
+        
+        // 檢查是否有注定審判效果啟用
+        if (ext->kaguya_effects.destined_judgment_active) {
+            // 檢查是否有可用的反擊卡片
+            if (kaguya_check_counter_attack_condition(g, target_player_id)) {
+                log_engine("[DAMAGE] Kaguya Destined Judgment counter available for P%d, damage %d pending player input",
+                           target_player_id, damage);
+                
+                // 設置遊戲狀態轉換到 CHOOSE_CARD_BACK 讓玩家選擇反擊卡片
+                g->status = CHOOSE_CARD_BACK;
+                g->now_turn_player_id = target_player_id;
+                
+                // 暫存傷害值等待反擊處理完成
+                g->totalDamage += damage; // 先記錄傷害但不實際應用
+                return;
+            }
         }
     }
     

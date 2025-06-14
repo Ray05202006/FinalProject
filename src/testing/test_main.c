@@ -2,6 +2,7 @@
 #include "../core/game_engine.h"
 #include "../tui/tui.h"
 #include "../util/card_data.h"
+#include "../character/mulan_functions.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -17,6 +18,10 @@ enum state get_next_state_use_skill(game* g, void* input_data);
 bool validate_usebasic(game* g, void* input_data);
 void process_usebasic_action(game* g, void* input_data);
 enum state get_next_state_usebasic(game* g, void* input_data);
+bool validate_get_ki(game* g, void* input_data);
+void process_get_ki_action(game* g, void* input_data);
+enum state get_next_state_get_ki(game* g, void* input_data);
+void apply_damage_to_player(game* g, uint8_t target_player_id, int damage);
 
 void print_usage() {
     printf("Test Framework for Twisted Fables\n");
@@ -31,7 +36,8 @@ void print_usage() {
     printf("  7. ai-behavior       - Test AI behavior\n");
     printf("  8. json-parsing      - Test JSON parsing functionality\n");
     printf("  9. skill-usage       - Test skill card + basic card combo\n");
-    printf("  10. custom           - Custom test scenario\n\n");
+    printf("  10. mulan-counter    - Test Mulan defensive counter mechanism\n");
+    printf("  11. custom           - Custom test scenario\n\n");
     printf("Options:\n");
     printf("  --interactive        - Run interactive TUI test\n");
     printf("  --automated          - Run automated test sequence\n");
@@ -41,6 +47,111 @@ void print_usage() {
     printf("  ./test_main attack-range --interactive\n");
     printf("  ./test_main movement --automated --report\n");
     printf("  ./test_main custom --interactive\n");
+}
+
+void test_mulan_defensive_counter_mechanism(game* g) {
+    printf("\n[TEST] ===== Testing Mulan Defensive Counter Mechanism =====\n");
+    
+    // Verify initial setup
+    printf("[TEST] Initial state verification:\n");
+    printf("  P0 (Attacker): Life=%d, Position=(%d,%d)\n", 
+           g->players[0].life, g->players[0].locate[0], g->players[0].locate[1]);
+    printf("  P1 (Mulan): Character=%d, Life=%d, Position=(%d,%d), KI_TOKEN=%d\n", 
+           g->players[1].character, g->players[1].life, 
+           g->players[1].locate[0], g->players[1].locate[1], g->players[1].mulan.KI_TOKEN);
+    
+    // Display Mulan's hand
+    // Note: The `hand.array` vector uses 1-based indexing instead of the standard 0-based indexing.
+    // This means the first element is at index 1, and the loop iterates from 1 to `hand.SIZE`.
+    // Be cautious when working with this array to avoid off-by-one errors. Always adhere to the
+    // 1-based indexing convention when accessing or iterating over `hand.array`.
+    printf("  Mulan's hand: ");
+    for (int i = 1; i <= g->players[1].hand.SIZE; i++) {
+        printf("ID%d ", g->players[1].hand.array[i]);
+    }
+    printf("\n");
+    
+    // Test 1: Check if Mulan can perform defensive counter
+    printf("\n[TEST] Test 1 - Checking defensive counter capability:\n");
+    int can_counter = mulan_can_defensive_counter(&g->players[1]);
+    printf("  mulan_can_defensive_counter() result: %s\n", can_counter ? "YES" : "NO");
+    
+    // Test 2: Check card type validation
+    printf("\n[TEST] Test 2 - Card type validation:\n");
+    for (int i = 1; i <= g->players[1].hand.SIZE; i++) {
+        int32_t card_id = g->players[1].hand.array[i];
+        int is_valid = mulan_is_defense_or_general_card(card_id);
+        printf("  Card ID %d: %s for defensive counter\n", 
+               card_id, is_valid ? "VALID" : "INVALID");
+    }
+    
+    // Test 3: Simulate damage and trigger defensive counter
+    printf("\n[TEST] Test 3 - Simulating damage to trigger defensive counter:\n");
+    printf("  Original Mulan life: %d\n", g->players[1].life);
+    
+    // Store original values
+    int original_life = g->players[1].life;
+    int original_ki = g->players[1].mulan.KI_TOKEN;
+    
+    // Simulate 3 damage to Mulan
+    int test_damage = 3;
+    printf("  Applying %d damage to Mulan...\n", test_damage);
+    
+    // This should trigger defensive counter mechanism through apply_damage_to_player
+    printf("  Calling apply_damage_to_player() to trigger defensive counter...\n");
+    apply_damage_to_player(g, 1, test_damage);
+    
+    // Check if GET_KI state was triggered
+    printf("  Game status after damage: %d (GET_KI=%d)\n", g->status, GET_KI);
+    int result = (g->status == GET_KI) ? -1 : test_damage;
+    
+    if (result == -1) {
+        printf("  ✓ Defensive counter mechanism triggered correctly!\n");
+        printf("  ✓ totalDamage stored: %d\n", g->totalDamage);
+        
+        // Test 4: Simulate player choosing to use defensive counter
+        printf("\n[TEST] Test 4 - Simulating defensive counter choice:\n");
+        
+        // Test choosing Defense LV1 (card index 1, should reduce 1 damage and give 1 KI)
+        int32_t card_choice = 1; // Choose first card (Defense LV1)
+        printf("  Player chooses card index %d (Defense LV1)\n", card_choice);
+        
+        // Simulate the GET_KI state processing
+        printf("  Processing GET_KI action...\n");
+        printf("  Current now_turn_player_id: %d\n", g->now_turn_player_id);
+        printf("  Current player hand before action: ");
+        for (int i = 1; i <= g->players[g->now_turn_player_id].hand.SIZE; i++) {
+            printf("ID%d ", g->players[g->now_turn_player_id].hand.array[i]);
+        }
+        printf("\n");
+        process_get_ki_action(g, &card_choice);
+        
+        printf("  After defensive counter:\n");
+        printf("    Mulan life: %d (should be %d)\n", g->players[1].life, original_life - 2); // 3-1=2 damage
+        printf("    Mulan KI_TOKEN: %d (should be %d)\n", g->players[1].mulan.KI_TOKEN, original_ki + 1); // +1 KI
+        printf("    totalDamage: %d (should be 0)\n", g->totalDamage); // Should be cleared
+        
+        // Verify results
+        bool life_correct = (g->players[1].life == original_life - 2);
+        bool ki_correct = (g->players[1].mulan.KI_TOKEN == original_ki + 1);
+        bool damage_cleared = (g->totalDamage == 0);
+        
+        printf("  Results validation:\n");
+        printf("    Life reduction: %s\n", life_correct ? "✓ PASS" : "✗ FAIL");
+        printf("    KI gain: %s\n", ki_correct ? "✓ PASS" : "✗ FAIL");
+        printf("    Damage cleared: %s\n", damage_cleared ? "✓ PASS" : "✗ FAIL");
+        
+        if (life_correct && ki_correct && damage_cleared) {
+            printf("\n[TEST] ✓ Mulan defensive counter mechanism working correctly!\n");
+        } else {
+            printf("\n[TEST] ✗ Mulan defensive counter mechanism has issues!\n");
+        }
+    } else {
+        printf("  ✗ Defensive counter mechanism failed to trigger!\n");
+        printf("  Expected: -1, Got: %d\n", result);
+    }
+    
+    printf("\n[TEST] ===== Mulan Defensive Counter Test Complete =====\n");
 }
 
 void run_automated_test_sequence(test_scenario scenario) {
@@ -121,6 +232,11 @@ void run_automated_test_sequence(test_scenario scenario) {
         case TEST_SKILL_CARD_USAGE:
             printf("[TEST] Testing skill card + basic card combo execution...\n");
             test_skill_card_state_machine(g);
+            break;
+            
+        case TEST_MULAN_DEFENSIVE_COUNTER:
+            printf("[TEST] Testing Mulan defensive counter mechanism...\n");
+            test_mulan_defensive_counter_mechanism(g);
             break;
             
         default:
@@ -343,6 +459,8 @@ int main(int argc, char* argv[]) {
         scenario = TEST_JSON_PARSING;
     } else if (strcmp(scenario_name, "skill-usage") == 0) {
         scenario = TEST_SKILL_CARD_USAGE;
+    } else if (strcmp(scenario_name, "mulan-counter") == 0) {
+        scenario = TEST_MULAN_DEFENSIVE_COUNTER;
     } else if (strcmp(scenario_name, "custom") == 0) {
         scenario = TEST_CUSTOM_SCENARIO;
         if (interactive) {

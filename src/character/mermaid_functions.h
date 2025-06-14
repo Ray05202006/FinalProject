@@ -342,4 +342,59 @@ int mermaid_is_move_or_general_card(int card_id);
  */
 bool execute_mermaid_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
 
+/**
+ * 執行美人魚攻擊技能
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 技能卡ID
+ * @param target_id 目標玩家ID
+ * @param result 執行結果
+ * @return 成功返回true，失敗返回false
+ */
+bool execute_mermaid_attack_skill(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, card_effect_result* result);
+
+/**
+ * 執行美人魚防禦技能
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 技能卡ID
+ * @param target_id 目標玩家ID
+ * @param result 執行結果
+ * @return 成功返回true，失敗返回false
+ */
+bool execute_mermaid_defense_skill(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, card_effect_result* result);
+
+/**
+ * 執行美人魚移動技能
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 技能卡ID
+ * @param target_id 目標玩家ID
+ * @param result 執行結果
+ * @return 成功返回true，失敗返回false
+ */
+bool execute_mermaid_move_skill(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, card_effect_result* result);
+
+/**
+ * 執行美人魚特殊技能
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 技能卡ID
+ * @param target_id 目標玩家ID
+ * @param result 執行結果
+ * @return 成功返回true，失敗返回false
+ */
+bool execute_mermaid_special_skill(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, card_effect_result* result);
+
+/**
+ * 執行美人魚蛻變技能
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 蛻變卡ID
+ * @param target_id 目標玩家ID
+ * @param result 執行結果
+ * @return 成功返回true，失敗返回false
+ */
+bool execute_mermaid_metamorphosis(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, card_effect_result* result);
+
 #endif // MERMAID_FUNCTIONS_H

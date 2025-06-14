@@ -180,6 +180,22 @@ int mulan_can_discard_for_ki(player* p, int card_index);
 int mulan_is_defense_or_general_card(int card_id);
 
 /**
+ * 檢查花木蘭是否可以進行防禦反擊（受到傷害時棄置防禦/一般牌來減傷和獲得氣TOKEN）
+ * @param p 花木蘭玩家指標
+ * @return 可以進行防禦反擊返回1，否則返回0
+ */
+int mulan_can_defensive_counter(player* p);
+
+/**
+ * 處理花木蘭的防禦反擊傷害處理邏輯
+ * @param g 遊戲狀態指標
+ * @param target_player_id 受到傷害的花木蘭玩家ID
+ * @param damage 原始傷害值
+ * @return -1表示需要玩家選擇，>=0表示處理後的傷害值
+ */
+int mulan_apply_damage_with_defensive_counter_check(game* g, uint8_t target_player_id, int damage);
+
+/**
  * 抽牌
  * @param p 玩家指標
  * @param count 抽牌數量

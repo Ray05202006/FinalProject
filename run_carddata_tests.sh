@@ -35,7 +35,7 @@ check_requirements() {
     print_status "INFO" "Checking test requirements..."
     
     local required_files=(
-        "test_carddata_validation.c"
+        "src/testing/test_carddata_validation.c"
         "assets/cardData.json" 
         "src/util/card_data.c"
         "src/core/game_engine.c"
@@ -85,7 +85,7 @@ compile_test() {
     
     # Compile the test with all necessary dependencies
     gcc -g -Wall -Wextra \
-        test_carddata_validation.c \
+        src/testing/test_carddata_validation.c \
         src/util/card_data.c \
         src/core/game_engine.c \
         src/core/energy_system.c \
