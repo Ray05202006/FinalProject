@@ -130,10 +130,11 @@ void run_tui() {
             }
         } else { // AI player's turn
             // Show AI thinking message
+            clear();
             attron(COLOR_PAIR(3)); // Yellow text
-            mvprintw(LINES - 2, 0, "AI is thinking...");
+            mvprintw(LINES/2, 0, "AI is thinking...");
             attroff(COLOR_PAIR(3));
-            
+            refresh();
             // Use AI bot decision (enhanced logic)
             usleep(500000); // Wait 0.5 seconds to simulate thinking
             ai_make_decision(&game_state);
