@@ -47,6 +47,123 @@ int alice_get_identity(player* p) {
  * @param p 玩家指標
  * @return 可以重啟返回1，否則返回0
  */
+/**
+ * 處理愛麗絲的攻擊技能（基於身份）
+ */
+int alice_identity_attack(game* g, int player_id, int target_id, int skill_level) {
+    if (!g || player_id < 0 || player_id >= 4 || target_id < 0 || target_id >= 4) return 0;
+    
+    player* attacker = &g->players[player_id];
+    player* target = &g->players[target_id];
+    
+    printf("[Alice攻擊技能] 玩家%d對玩家%d使用等級%d攻擊技能\n", player_id, target_id, skill_level);
+    
+    // 基礎攻擊力基於技能等級
+    int base_damage = skill_level * 2;
+    
+    // 根據身份調整攻擊效果
+    switch (attacker->alice.identity) {
+        case 1: // 紅心皇后：增加傷害
+            base_damage += skill_level;
+            printf("[Alice攻擊技能] 紅心皇后身份加成：額外%d傷害\n", skill_level);
+            break;
+        case 2: // 瘋帽子：有機會造成混亂效果
+            if (skill_level >= 2) {
+                printf("[Alice攻擊技能] 瘋帽子身份效果：造成混亂\n");
+                // 可以在這裡添加混亂效果邏輯
+            }
+            break;
+        case 3: // 柴郡貓：穿透防禦
+            printf("[Alice攻擊技能] 柴郡貓身份效果：穿透防禦\n");
+            target->defense = 0; // 清空目標防禦
+            break;
+    }
+    
+    // 應用傷害
+    int actual_damage = alice_apply_damage(target, base_damage);
+    printf("[Alice攻擊技能] 造成%d點傷害\n", actual_damage);
+    
+    return actual_damage;
+}
+
+/**
+ * 處理愛麗絲的防禦技能（基於身份）
+ */
+int alice_identity_defense(game* g, int player_id, int skill_level) {
+    if (!g || player_id < 0 || player_id >= 4) return 0;
+    
+    player* p = &g->players[player_id];
+    
+    printf("[Alice防禦技能] 玩家%d使用等級%d防禦技能\n", player_id, skill_level);
+    
+    // 基礎防禦力基於技能等級
+    int base_defense = skill_level * 3;
+    
+    // 根據身份調整防禦效果
+    switch (p->alice.identity) {
+        case 1: // 紅心皇后：額外防禦
+            base_defense += skill_level;
+            printf("[Alice防禦技能] 紅心皇后身份加成：額外%d防禦\n", skill_level);
+            break;
+        case 2: // 瘋帽子：防禦時抽牌
+            if (skill_level >= 2) {
+                int drawn = alice_draw_cards(p, 1);
+                printf("[Alice防禦技能] 瘋帽子身份效果：抽取%d張牌\n", drawn);
+            }
+            break;
+        case 3: // 柴郡貓：防禦時獲得隱身效果
+            printf("[Alice防禦技能] 柴郡貓身份效果：獲得隱身\n");
+            // 可以在這裡添加隱身效果邏輯
+            break;
+    }
+    
+    // 應用防禦
+    p->defense += base_defense;
+    g->nowDEF += base_defense;
+    
+    printf("[Alice防禦技能] 獲得%d點防禦\n", base_defense);
+    return base_defense;
+}
+
+/**
+ * 處理愛麗絲的移動技能（基於身份）
+ */
+int alice_identity_move(game* g, int player_id, int target_id, int skill_level) {
+    if (!g || player_id < 0 || player_id >= 4) return 0;
+    
+    player* p = &g->players[player_id];
+    
+    printf("[Alice移動技能] 玩家%d使用等級%d移動技能\n", player_id, skill_level);
+    
+    // 基礎移動距離基於技能等級
+    int move_distance = skill_level;
+    
+    // 根據身份調整移動效果
+    switch (p->alice.identity) {
+        case 1: // 紅心皇后：移動時推開敵人
+            printf("[Alice移動技能] 紅心皇后身份效果：推開敵人\n");
+            if (target_id >= 0 && target_id < 4) {
+                // 推開目標邏輯
+                player* target = &g->players[target_id];
+                printf("[Alice移動技能] 推開玩家%d\n", target_id);
+            }
+            break;
+        case 2: // 瘋帽子：移動時留下陷阱
+            printf("[Alice移動技能] 瘋帽子身份效果：留下陷阱\n");
+            // 可以在這裡添加陷阱效果邏輯
+            break;
+        case 3: // 柴郡貓：瞬移
+            move_distance *= 2;
+            printf("[Alice移動技能] 柴郡貓身份效果：瞬移距離翻倍\n");
+            break;
+    }
+    
+    // 應用移動
+    g->nowMOV += move_distance;
+    
+    printf("[Alice移動技能] 獲得%d點移動力\n", move_distance);
+    return move_distance;
+}
 int alice_can_restart_turn(player* p) {
     return (p->alice.restartTurn < 3); // 連續使用不能超過三次
 }
@@ -847,19 +964,340 @@ bool execute_alice_card_effect(game* g, uint8_t player_id, int32_t card_id, uint
     result->energy_consumed = 0;
     result->error_message = NULL;
     
-    // Route based on card ID - 這裡需要根據實際的愛麗絲卡牌ID範圍來實現
-    // 暫時返回未實現狀態
-    result->error_message = "Alice card effects not fully implemented yet";
-    return false;
+    // Route based on card ID - Alice技能卡牌ID範圍：47-55
+    switch (card_id) {
+        // ========== 攻擊技能 ==========
+        case 47: // 開啟牌局
+            return alice_identity_attack(g, player_id, target_id, 1);
+        case 48: // 扭轉牌局
+            return alice_identity_attack(g, player_id, target_id, 2);
+        case 49: // 操控牌局
+            return alice_identity_attack(g, player_id, target_id, 3);
+            
+        // ========== 防禦技能 ==========
+        case 50: // 魔力技巧
+            return alice_identity_defense(g, player_id, 1);
+        case 51: // 精神幻術
+            return alice_identity_defense(g, player_id, 2);
+        case 52: // 帽子戲法
+            return alice_identity_defense(g, player_id, 3);
+            
+        // ========== 移動技能 ==========
+        case 53: // 詭異的敏捷
+            return alice_identity_move(g, player_id, target_id, 1);
+        case 54: // 詭異的隱蔽
+            return alice_identity_move(g, player_id, target_id, 2);
+        case 55: // 詭異的瞬移（推測）
+            return alice_identity_move(g, player_id, target_id, 3);
+            
+        default:
+            // 不是Alice的技能卡
+            result->error_message = "Not an Alice skill card";
+            return false;
+    }
+}
+// ========== Alice被動效果系統實作 ==========
+
+/**
+ * 初始化Alice被動效果狀態
+ * 使用現有的Alice結構體欄位來追蹤被動狀態
+ */
+void alice_init_passive_system(player* p) {
+    if (!p) return;
     
-    // TODO: 實現具體的愛麗絲卡牌效果路由
-    // switch (card_id) {
-    //     // ========== 攻擊技能 ==========
-    //     case ALICE_ATTACK_1:
-    //         return alice_execute_attack_1(g, player_id, target_id, result);
-    //     // ... 其他技能
-    //     default:
-    //         result->error_message = "Unknown alice card";
-    //         return false;
-    // }
+    // 重用現有欄位來追蹤被動狀態
+    // havedrestart 的低位元用來追蹤被動觸發狀態
+    // bit 0: 本回合是否已觸發"開始我的表演"
+    // bit 1-7: 保留
+    p->alice.havedrestart = 0;
+}
+
+/**
+ * 計算Alice的蛻變牌數量
+ */
+int alice_count_metamorphosis_cards(player* p) {
+    if (!p) return 0;
+    
+    int count = 0;
+    for (int i = 1; i <= p->metamorphosis.SIZE; i++) {
+        // 檢查蛻變牌中的"開始我的表演"卡牌 (ID 3)
+        // vector使用1-based indexing，直接訪問array
+        int32_t card_id = p->metamorphosis.array[i];
+        if (card_id == 3) {
+            count++;
+        }
+    }
+    
+    return count;
+}
+
+/**
+ * "開始我的表演"被動效果觸發檢查
+ */
+bool alice_should_trigger_start_my_show(game* g, uint8_t player_id) {
+    if (!g || player_id >= 4) return false;
+    
+    player* p = &g->players[player_id];
+    
+    // 只有Alice角色可以觸發
+    if (p->character != 3) return false;
+    
+    // 檢查是否有"開始我的表演"蛻變牌
+    int metamorphosis_count = alice_count_metamorphosis_cards(p);
+    if (metamorphosis_count == 0) return false;
+    
+    // 檢查本回合是否已經觸發過（使用havedrestart的bit 0）
+    if (p->alice.havedrestart & 0x01) return false;
+    
+    return true;
+}
+
+/**
+ * 執行"開始我的表演"被動效果
+ */
+int alice_execute_start_my_show_passive(game* g, uint8_t player_id) {
+    if (!g || player_id >= 4) return 0;
+    
+    player* p = &g->players[player_id];
+    
+    // 計算蛻變牌數量
+    int metamorphosis_count = alice_count_metamorphosis_cards(p);
+    if (metamorphosis_count == 0) return 0;
+    
+    // 每張"開始我的表演"蛻變牌提供1張額外抽牌
+    int extra_draw = metamorphosis_count;
+    
+    // 執行抽牌
+    int actual_drawn = alice_draw_cards(p, extra_draw);
+    
+    // 標記本回合已觸發（設置havedrestart的bit 0）
+    p->alice.havedrestart |= 0x01;
+    
+    printf("[Alice被動] 開始我的表演觸發：蛻變牌數量 %d，額外抽牌 %d 張\n", 
+           metamorphosis_count, actual_drawn);
+    
+    return actual_drawn;
+}
+
+/**
+ * 檢查並執行Alice被動效果（在回合結束抽牌時調用）
+ */
+int alice_check_and_execute_passives(game* g, uint8_t player_id) {
+    if (!g || player_id >= 4) return 0;
+    
+    player* p = &g->players[player_id];
+    
+    // 只有Alice角色才執行被動效果
+    if (p->character != 3) return 0;
+    
+    int total_effects = 0;
+    
+    // 檢查並執行"開始我的表演"被動效果
+    if (alice_should_trigger_start_my_show(g, player_id)) {
+        int drawn = alice_execute_start_my_show_passive(g, player_id);
+        total_effects += drawn;
+    }
+    
+    return total_effects;
+}
+
+/**
+ * 重置Alice被動效果狀態（回合開始時調用）
+ */
+void alice_reset_passive_states(player* p) {
+    if (!p) return;
+    
+    // 重置被動觸發狀態（清除havedrestart的bit 0）
+    p->alice.havedrestart &= ~0x01;
+}
+
+/**
+ * 獲取Alice被動抽牌加成數量
+ */
+int alice_get_passive_draw_bonus(player* p) {
+    if (!p || p->character != 3) return 0;
+    
+    // 計算"開始我的表演"蛻變牌帶來的抽牌加成
+    int metamorphosis_count = alice_count_metamorphosis_cards(p);
+    
+    // 每張蛻變牌提供1張額外抽牌機會
+    return metamorphosis_count;
+}
+// ========== Alice防禦技能基本牌庫操作系統實作 ==========
+
+/**
+ * 計算Alice防禦技能的O值
+ */
+int alice_calculate_o_value(int32_t skill_card_id) {
+    switch (skill_card_id) {
+        case 50: return 1; // Alice防禦技能1，O值為1
+        case 51: return 2; // Alice防禦技能2，O值為2  
+        case 52: return 3; // Alice防禦技能3（仙境降臨），O值為3
+        default: return 0; // 非Alice防禦技能
+    }
+}
+
+/**
+ * 檢查基本牌是否符合等級限制
+ */
+int alice_is_basic_card_within_level(int32_t card_id, int max_level) {
+    if (!alice_is_basic_card(card_id)) return 0;
+    
+    // 根據基本牌ID計算等級
+    // 假設基本牌ID映射：1-3攻擊LV1-3, 4-6防禦LV1-3, 7-9移動LV1-3, 10通用LV1
+    int level = 0;
+    if (card_id >= 1 && card_id <= 3) level = card_id; // 攻擊牌LV1-3
+    else if (card_id >= 4 && card_id <= 6) level = card_id - 3; // 防禦牌LV1-3
+    else if (card_id >= 7 && card_id <= 9) level = card_id - 6; // 移動牌LV1-3
+    else if (card_id == 10) level = 1; // 通用牌LV1
+    
+    return (level <= max_level);
+}
+
+/**
+ * 獲取基本牌庫中指定類型和等級的牌數量
+ */
+int alice_get_basic_deck_count(game* g, int card_type, int level) {
+    if (!g || card_type < 0 || card_type > 3 || level < 1 || level > 3) return 0;
+    
+    // basicBuyDeck[4][3]: attack(0) LV1~3 defense(1) LV1~3 move(2) LV1~3 generic(3)
+    if (card_type <= 2) {
+        return g->basicBuyDeck[card_type][level - 1].SIZE;
+    } else {
+        // 通用牌只有LV1
+        return (level == 1) ? g->basicBuyDeck[3][0].SIZE : 0;
+    }
+}
+
+/**
+ * 從基本牌庫中移除指定的牌
+ */
+int32_t alice_remove_from_basic_deck(game* g, int card_type, int level) {
+    if (!g || card_type < 0 || card_type > 3 || level < 1 || level > 3) return -1;
+    
+    vector* deck = NULL;
+    if (card_type <= 2 && level <= 3) {
+        deck = &g->basicBuyDeck[card_type][level - 1];
+    } else if (card_type == 3 && level == 1) {
+        deck = &g->basicBuyDeck[3][0];
+    }
+    
+    if (!deck || deck->SIZE == 0) return -1;
+    
+    // 從牌庫頂部取牌
+    int32_t card_id = deck->array[deck->SIZE];
+    deck->SIZE--;
+    
+    printf("[Alice防禦技能] 從基本牌庫移除：類型%d 等級%d 牌ID%d\n", card_type, level, card_id);
+    return card_id;
+}
+
+/**
+ * 將基本牌從基本牌庫移動到棄牌堆
+ */
+int alice_move_basic_card_to_graveyard(game* g, int player_id, int32_t card_id) {
+    if (!g || player_id < 0 || player_id >= 4) return 0;
+    
+    player* p = &g->players[player_id];
+    
+    // 將牌添加到玩家的棄牌堆
+    pushbackVector(&p->graveyard, card_id);
+    
+    printf("[Alice防禦技能] 基本牌ID%d已移動到玩家%d的棄牌堆\n", card_id, player_id);
+    return 1;
+}
+
+/**
+ * 從基本牌庫中找到符合條件的基本牌
+ */
+int alice_find_basic_cards_in_deck(game* g, int max_level, int32_t* found_cards, int max_count) {
+    if (!g || !found_cards || max_count <= 0) return 0;
+    
+    int found_count = 0;
+    
+    // 遍歷所有基本牌庫類型和等級
+    for (int card_type = 0; card_type <= 3 && found_count < max_count; card_type++) {
+        int max_card_level = (card_type == 3) ? 1 : 3; // 通用牌只有LV1
+        
+        for (int level = 1; level <= max_card_level && found_count < max_count; level++) {
+            if (level <= max_level) {
+                int deck_count = alice_get_basic_deck_count(g, card_type, level);
+                if (deck_count > 0) {
+                    // 計算基本牌ID
+                    int32_t card_id = 0;
+                    if (card_type == 0) card_id = level; // 攻擊牌1-3
+                    else if (card_type == 1) card_id = 3 + level; // 防禦牌4-6
+                    else if (card_type == 2) card_id = 6 + level; // 移動牌7-9
+                    else if (card_type == 3) card_id = 10; // 通用牌10
+                    
+                    found_cards[found_count] = card_id;
+                    found_count++;
+                    
+                    printf("[Alice防禦技能] 找到符合條件的基本牌：類型%d 等級%d 牌ID%d\n", 
+                           card_type, level, card_id);
+                }
+            }
+        }
+    }
+    
+    printf("[Alice防禦技能] 共找到%d張符合O值≤%d的基本牌\n", found_count, max_level);
+    return found_count;
+}
+
+/**
+ * Alice防禦技能的基本牌庫操作主函數
+ */
+void alice_defense_skill_basic_deck_operation(game* g, int player_id, int32_t skill_card_id) {
+    if (!g || player_id < 0 || player_id >= 4) return;
+    
+    printf("[Alice防禦技能] 開始執行基本牌庫操作：玩家%d 技能牌%d\n", player_id, skill_card_id);
+    
+    // 計算O值
+    int o_value = alice_calculate_o_value(skill_card_id);
+    if (o_value == 0) {
+        printf("[Alice防禦技能] 錯誤：技能牌%d不是有效的Alice防禦技能\n", skill_card_id);
+        return;
+    }
+    
+    printf("[Alice防禦技能] 計算得出O值：%d\n", o_value);
+    
+    // 找到符合條件的基本牌
+    int32_t found_cards[12]; // 最多12張基本牌
+    int found_count = alice_find_basic_cards_in_deck(g, o_value, found_cards, 12);
+    
+    if (found_count == 0) {
+        printf("[Alice防禦技能] 基本牌庫中沒有等級≤%d的基本牌\n", o_value);
+        return;
+    }
+    
+    // 對每張找到的牌，嘗試從基本牌庫移除並放入棄牌堆
+    int moved_count = 0;
+    for (int i = 0; i < found_count; i++) {
+        int32_t card_id = found_cards[i];
+        
+        // 確定牌的類型和等級
+        int card_type = -1, level = -1;
+        if (card_id >= 1 && card_id <= 3) {
+            card_type = 0; level = card_id;
+        } else if (card_id >= 4 && card_id <= 6) {
+            card_type = 1; level = card_id - 3;
+        } else if (card_id >= 7 && card_id <= 9) {
+            card_type = 2; level = card_id - 6;
+        } else if (card_id == 10) {
+            card_type = 3; level = 1;
+        }
+        
+        if (card_type >= 0 && level > 0) {
+            // 檢查該類型牌庫是否還有牌
+            if (alice_get_basic_deck_count(g, card_type, level) > 0) {
+                int32_t removed_card = alice_remove_from_basic_deck(g, card_type, level);
+                if (removed_card > 0) {
+                    alice_move_basic_card_to_graveyard(g, player_id, removed_card);
+                    moved_count++;
+                }
+            }
+        }
+    }
+    
+    printf("[Alice防禦技能] 基本牌庫操作完成：共移動%d張基本牌到棄牌堆\n", moved_count);
 }

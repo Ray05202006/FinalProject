@@ -23,3 +23,11 @@ engine.log
 .Trashes
 ehthumbs.db
 Thumbs.db
+test_alice_defense_skill.c
+test_alice_passive.c
+test_cleanup_simple
+test_cleanup_simple.c
+test_cleanup_system.c
+test_main
+test_snow_white_move.c
+engine.log

@@ -19,6 +19,7 @@ void sleepingBeauty_init_awaken_system(player* p) {
     p->sleepingBeauty.atkRise = 0;
     p->sleepingBeauty.atkRiseTime = 0;
     p->sleepingBeauty.usedmeta1 = 0;
+    p->sleepingBeauty.usedmeta2 = 0;
 }
 
 /**
@@ -415,6 +416,10 @@ int sleepingBeauty_bloodletting_therapy(game* g, int player_id, int life_cost) {
  */
 int sleepingBeauty_blood_sacrifice(game* g, int player_id, int damage_dealt) {
     player* p = &g->players[player_id];
+    // 檢查是否已經使用過
+    if (p->sleepingBeauty.usedmeta2) {
+        return 0;
+    }
     
     int max_level = 0;
     if (damage_dealt >= 6) max_level = 3;
@@ -427,12 +432,15 @@ int sleepingBeauty_blood_sacrifice(game* g, int player_id, int damage_dealt) {
         int card_id = p->graveyard.array[i];
         // 假設攻擊牌ID範圍為1-3 (需要根據實際卡牌數據調整)
         if (card_id >= 1 && card_id <= 3 && card_id <= max_level) {
+            // 標記已使用
+            p->sleepingBeauty.usedmeta2 = 1;
             // 移除該卡牌並加入手牌
             eraseVector(&p->graveyard, i);
             pushbackVector(&p->hand, card_id);
             return 1;
         }
     }
+    
     
     return 0;
 }
@@ -554,6 +562,8 @@ int sleepingBeauty_can_use_skill(player* p, int skill_type) {
             
         case 4: // 放血療法（每回合限一次）
             return !p->sleepingBeauty.usedmeta1;
+        case 5: // 血祭之禮（每回合限一次）
+            return !p->sleepingBeauty.usedmeta2;
             
         default:
             return 0;
@@ -574,6 +584,7 @@ void sleepingBeauty_end_turn_effect(game* g, int player_id) {
     
     // 重置放血療法使用標記
     p->sleepingBeauty.usedmeta1 = 0;
+    p->sleepingBeauty.usedmeta2 = 0;
     
     // 清除白日夢魘效果（下個回合開始時）
     if (p->sleepingBeauty.dayNightmareDrawRemind) {

@@ -238,6 +238,119 @@ int alice_is_basic_card(int card_id);
  * @param result 執行結果
  * @return 成功返回true，失敗返回false
  */
+// ========== Alice被動效果系統函數 ==========
+
+/**
+ * 初始化Alice被動效果狀態
+ * @param p 玩家指標
+ */
+void alice_init_passive_system(player* p);
+
+/**
+ * 計算Alice的蛻變牌數量
+ * @param p 玩家指標
+ * @return 蛻變牌數量
+ */
+int alice_count_metamorphosis_cards(player* p);
+
+/**
+ * "開始我的表演"被動效果觸發檢查
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @return 是否應該觸發被動效果
+ */
+bool alice_should_trigger_start_my_show(game* g, uint8_t player_id);
+
+/**
+ * 執行"開始我的表演"被動效果
+ * @param g 遊戲狀態指標  
+ * @param player_id 玩家ID
+ * @return 執行結果
+ */
+int alice_execute_start_my_show_passive(game* g, uint8_t player_id);
+
+/**
+ * 檢查並執行Alice被動效果（在回合結束抽牌時調用）
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @return 被動效果執行結果
+ */
+int alice_check_and_execute_passives(game* g, uint8_t player_id);
+
+/**
+ * 重置Alice被動效果狀態（回合開始時調用）
+ * @param p 玩家指標
+ */
+void alice_reset_passive_states(player* p);
+
+/**
+ * 獲取Alice被動抽牌加成數量
+ * @param p 玩家指標
+ * @return 額外抽牌數量
+ */
+int alice_get_passive_draw_bonus(player* p);
 bool execute_alice_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
+
+// ========== Alice防禦技能基本牌庫操作系統 ==========
+
+/**
+ * 計算Alice防禦技能的O值
+ * @param skill_card_id Alice防禦技能牌ID (50, 51, 52)
+ * @return O值 (等級限制)
+ */
+int alice_calculate_o_value(int32_t skill_card_id);
+
+/**
+ * 檢查基本牌是否符合等級限制
+ * @param card_id 基本牌ID
+ * @param max_level 最大等級限制 (O值)
+ * @return 符合返回1，否則返回0
+ */
+int alice_is_basic_card_within_level(int32_t card_id, int max_level);
+
+/**
+ * 從基本牌庫中找到符合條件的基本牌
+ * @param g 遊戲狀態指標
+ * @param max_level 最大等級限制
+ * @param found_cards 存放找到的牌ID的陣列
+ * @param max_count 最大找到數量
+ * @return 實際找到的牌數量
+ */
+int alice_find_basic_cards_in_deck(game* g, int max_level, int32_t* found_cards, int max_count);
+
+/**
+ * 將基本牌從基本牌庫移動到棄牌堆
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 要移動的基本牌ID
+ * @return 成功返回1，失敗返回0
+ */
+int alice_move_basic_card_to_graveyard(game* g, int player_id, int32_t card_id);
+
+/**
+ * Alice防禦技能的基本牌庫操作主函數
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param skill_card_id Alice防禦技能牌ID
+ */
+void alice_defense_skill_basic_deck_operation(game* g, int player_id, int32_t skill_card_id);
+
+/**
+ * 獲取基本牌庫中指定類型和等級的牌數量
+ * @param g 遊戲狀態指標
+ * @param card_type 牌類型 (0:攻擊 1:防禦 2:移動 3:通用)
+ * @param level 牌等級 (1-3)
+ * @return 牌數量
+ */
+int alice_get_basic_deck_count(game* g, int card_type, int level);
+
+/**
+ * 從基本牌庫中移除指定的牌
+ * @param g 遊戲狀態指標
+ * @param card_type 牌類型
+ * @param level 牌等級
+ * @return 移除的牌ID，失敗返回-1
+ */
+int32_t alice_remove_from_basic_deck(game* g, int card_type, int level);
 
 #endif // ALICE_FUNCTIONS_H
