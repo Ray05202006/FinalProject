@@ -3,7 +3,6 @@
 #include "../util/card.h"
 #include "../util/card_data.h"
 #include "../character/redHood_functions.h"
-#include "../character/redHood_functions.h"
 #include "../character/character_manager.h"
 #include "../character/alice_functions.h"
 #include "persistent_effects.h"
