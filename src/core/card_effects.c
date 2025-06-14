@@ -50,6 +50,26 @@ card_effect_result execute_card_effect(game* g, uint8_t player_id, int32_t card_
         result.energy_consumed = get_card_energy_cost(card_id);
     }
     
+    // Check for passive effects before executing card effect (小紅帽專用)
+    if (g->players[player_id].character == 0) { // Little Red Hood
+        // Update passive effect state from metamorphosis cards
+        redHood_update_passive_effect_state_from_game(g, player_id);
+        
+        // Determine event type for passive effect checking
+        passive_event_type event = PASSIVE_EVENT_SKILL_USE;
+        if ((card_id >= 11 && card_id <= 13) || (card_id >= 17 && card_id <= 19) || card_id == 22) {
+            event = (card_id >= 11 && card_id <= 13) ? PASSIVE_EVENT_ATTACK_SKILL : PASSIVE_EVENT_MOVE_SKILL;
+        }
+        
+        // Check passive effect triggers
+        if (redHood_check_passive_effect_trigger(g, player_id, event, card_id)) {
+            log_engine("[CARD_EFFECTS] Passive effects triggered for P%d with card %d, may need state transition", 
+                       player_id, card_id);
+            // Note: In a full implementation, this might need to trigger a state transition
+            // For now, we continue with normal execution
+        }
+    }
+    
     // Route to appropriate handler based on card ID and character
     result.success = route_card_effect_to_character(g, player_id, card_id, target_id, additional_params, &result);
     

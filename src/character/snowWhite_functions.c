@@ -898,11 +898,12 @@ bool snowWhite_execute_shattered_fantasy(game* g, uint8_t player_id, uint8_t tar
     // Deal damage
     result->damage_dealt = snowWhite_apply_damage(&g->players[target_id], damage);
     
-    // Place self adjacent to opponent
-    snowWhite_place_adjacent_to_target(g, player_id, target_id);
+    // Move skill requires state transition to CHOOSE_MOVE_NEARBY
+    // Set state will be handled by the state machine transition logic
+    result->requires_state_transition = true;
     
     result->success = true;
-    log_engine("[SNOW_WHITE] Shattered Fantasy: P%d → P%d, Damage: %d, Moved adjacent", 
+    log_engine("[SNOW_WHITE] Shattered Fantasy: P%d → P%d, Damage: %d, will move adjacent", 
                player_id, target_id, result->damage_dealt);
     return true;
 }
@@ -922,11 +923,12 @@ bool snowWhite_execute_shattered_reality(game* g, uint8_t player_id, uint8_t tar
     // Deal damage
     result->damage_dealt = snowWhite_apply_damage(&g->players[target_id], damage);
     
-    // Place self adjacent to opponent
-    snowWhite_place_adjacent_to_target(g, player_id, target_id);
+    // Move skill requires state transition to CHOOSE_MOVE_NEARBY
+    // Set state will be handled by the state machine transition logic
+    result->requires_state_transition = true;
     
     result->success = true;
-    log_engine("[SNOW_WHITE] Shattered Reality: P%d → P%d, Damage: %d, Moved adjacent", 
+    log_engine("[SNOW_WHITE] Shattered Reality: P%d → P%d, Damage: %d, will move adjacent", 
                player_id, target_id, result->damage_dealt);
     return true;
 }
@@ -946,11 +948,12 @@ bool snowWhite_execute_shattered_destiny(game* g, uint8_t player_id, uint8_t tar
     // Deal damage
     result->damage_dealt = snowWhite_apply_damage(&g->players[target_id], damage);
     
-    // Place self adjacent to opponent
-    snowWhite_place_adjacent_to_target(g, player_id, target_id);
+    // Move skill requires state transition to CHOOSE_MOVE_NEARBY
+    // Set state will be handled by the state machine transition logic
+    result->requires_state_transition = true;
     
     result->success = true;
-    log_engine("[SNOW_WHITE] Shattered Destiny: P%d → P%d, Damage: %d, Moved adjacent", 
+    log_engine("[SNOW_WHITE] Shattered Destiny: P%d → P%d, Damage: %d, will move adjacent", 
                player_id, target_id, result->damage_dealt);
     return true;
 }

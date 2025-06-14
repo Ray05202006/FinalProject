@@ -36,6 +36,7 @@ CORE_SRCS = src/core/game_engine.c \
             src/core/energy_system.c \
             src/core/validation.c \
             src/core/state_machine.c \
+            src/core/persistent_effects.c
 
 UTIL_SRCS = src/util/card.c \
             src/util/card_data.c \
@@ -65,6 +66,7 @@ OBJS = $(OBJDIR)/tui_main.o \
        $(OBJDIR)/state_machine.o \
        $(OBJDIR)/card_effects.o \
        $(OBJDIR)/energy_system.o \
+       $(OBJDIR)/persistent_effects.o \
        $(OBJDIR)/validation.o \
        $(OBJDIR)/card.o \
        $(OBJDIR)/card_data.o \
@@ -89,6 +91,7 @@ OBJS = $(OBJDIR)/tui_main.o \
 # Executable names
 TARGET = tui_test
 TEST_TARGET = test_main
+CLEANUP_TEST_TARGET = test_cleanup_system
 
 # Testing source files
 TEST_SRCS = src/testing/test_main.c src/testing/test_framework.c
@@ -107,6 +110,17 @@ $(TARGET): $(OBJS)
 # Rule to build the test executable
 $(TEST_TARGET): $(TEST_OBJS) $(CORE_OBJS)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+
+# Rule to build the cleanup system test
+$(CLEANUP_TEST_TARGET): test_cleanup_system.c $(CORE_OBJS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+
+# Test targets
+test: $(TEST_TARGET)
+	./$(TEST_TARGET)
+
+test-cleanup: $(CLEANUP_TEST_TARGET)
+	./$(CLEANUP_TEST_TARGET)
 
 # Create object directory if it doesn't exist
 $(OBJDIR):
