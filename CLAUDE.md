@@ -151,4 +151,10 @@ src/
 ### Logging System
 - 引擎日誌: `engine.log`
 - TUI 日誌: `tui.log`
-- 使用 `log_engine()` 函數記錄重要事件
+- 使用 `log_engine()` 函數記錄engine重要事件
+- 使用 `log_tui()` 函數記錄tui重要事件
+
+### rules
+
+- 禁止更動`API/architecture.h`
+- 蔡測試前請把要測試的功能加進`test_main.c`

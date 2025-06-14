@@ -4,6 +4,7 @@
 #include "../util/card_data.h"
 #include "../character/character_manager.h"
 #include "../character/redHood_functions.h"
+#include "../character/sleepingBeauty_functions.h"
 
 // Position conversion helper functions
 void position_to_coordinates(int position, uint8_t* x, uint8_t* y) {
@@ -991,9 +992,16 @@ enum state get_next_state_use_skill(game* g, void* input_data) {
     if (!g || !input_data) return USE_SKILL;
     
     int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
     
     if (*card_index == 0) {
         return CHOOSE_MOVE;
+    }
+    
+    // 檢查是否為睡美人且可以使用放血療法（需要基本牌時）
+    if (current_player->character == 2 && sleepingBeauty_can_use_bloodletting_therapy(g, g->now_turn_player_id)) {
+        log_engine("Sleeping Beauty can use bloodletting therapy, transitioning to LOST_LIFE_FOR_USESKILL");
+        return LOST_LIFE_FOR_USESKILL;
     }
     
     // DEBUG: Log proper state transition
@@ -2378,37 +2386,54 @@ void process_lost_life_for_useskill_action(game* g, void* input_data) {
     player* current_player = &g->players[g->now_turn_player_id];
     
     if (*life_to_lose == 0) {
-        log_engine("Not triggering metamorphosis - no life lost");
+        log_engine("Sleeping Beauty chose not to use bloodletting therapy");
         return;
     }
     
-    log_engine("Sleeping Beauty losing %d life for metamorphosis effect", *life_to_lose);
+    log_engine("Sleeping Beauty using bloodletting therapy - losing %d life", *life_to_lose);
     
-    // Lose life
+    // 失去生命
     current_player->life -= *life_to_lose;
     
-    // Apply metamorphosis effect based on life lost
+    // 設置放血療法已使用標記（每回合限一次）
+    current_player->sleepingBeauty.usedmeta1 = 1;
+    
+    // 根據失去的生命值設置對應的O值（模擬打出基本牌的效果）
+    int basic_level = 0;
     switch (*life_to_lose) {
         case 2:
-            // Minor metamorphosis effect
-            current_player->energy += 1;
-            log_engine("Lost 2 life - gained 1 energy");
+            basic_level = 1;
             break;
         case 4:
-            // Moderate metamorphosis effect
-            current_player->energy += 2;
-            current_player->sleepingBeauty.AWAKEN_TOKEN += 1;
-            log_engine("Lost 4 life - gained 2 energy and 1 AWAKEN_TOKEN");
+            basic_level = 2;
             break;
         case 6:
-            // Major metamorphosis effect
-            current_player->energy += 3;
-            current_player->sleepingBeauty.AWAKEN_TOKEN += 2;
-            g->nowATK += 3; // Boost current attack
-            log_engine("Lost 6 life - gained 3 energy, 2 AWAKEN_TOKENs, and +3 ATK");
+            basic_level = 3;
             break;
-        default:
-            break;
+    }
+    
+    log_engine("Bloodletting therapy: Lost %d life, treated as playing Lv%d basic card", *life_to_lose, basic_level);
+    
+    // 如果選擇失去生命，直接執行技能效果（視為已打出基本牌）
+    if (basic_level > 0) {
+        int32_t skill_card_id = g->nowUsingCardID;
+        
+        // 模擬基本牌效果（設置能量值等）
+        // 注意：這裡不能真正獲得能量，因為放血療法說明「不能因此獲得能量」
+        
+        // 執行技能卡效果
+        card_effect_result skill_result = execute_card_effect(g, g->now_turn_player_id, skill_card_id,
+                                                            1 - g->now_turn_player_id, NULL);
+        
+        if (skill_result.success) {
+            log_engine("Skill card ID %d executed with bloodletting therapy", skill_card_id);
+        } else {
+            log_engine("Failed to execute skill card %d with bloodletting therapy: %s", 
+                       skill_card_id, skill_result.error_message ? skill_result.error_message : "Unknown error");
+        }
+        
+        // Reset nowUsingCardID after execution
+        g->nowUsingCardID = -1;
     }
     
     log_engine("Remaining life: %d", current_player->life);
@@ -2422,13 +2447,16 @@ enum state get_next_state_lost_life_for_useskill(game* g, void* input_data) {
     
     int8_t* life_to_lose = (int8_t*)input_data;
     
-    // After metamorphosis, might need to trigger card recycling
-    if (*life_to_lose >= 4) {
-        return RECYCLE_CARD;
+    if (*life_to_lose == 0) {
+        // 選擇不使用放血療法，需要正常打基本牌
+        log_engine("Sleeping Beauty chose not to use bloodletting therapy, proceeding to USEBASIC");
+        return USEBASIC;
+    } else {
+        // 選擇使用放血療法(2/4/6生命)，視為已打出對應等級基本牌，跳過USEBASIC
+        log_engine("Sleeping Beauty used bloodletting therapy (%d life), skipping USEBASIC", *life_to_lose);
+        // 直接執行技能效果，返回主選單
+        return CHOOSE_MOVE;
     }
-    
-    // Otherwise return to main menu
-    return CHOOSE_MOVE;
 }
 
 // ========== RECYCLE_CARD State Implementation ==========
@@ -2454,6 +2482,34 @@ bool validate_recycle_card(game* g, void* input_data) {
         return false;
     }
     
+    // 血祭之禮專用驗證：檢查是否為攻擊牌且等級符合要求
+    int32_t card_id = current_player->graveyard.array[*card_index - 1];
+    card_type type = get_card_type(card_id);
+    
+    // 必須是攻擊牌（不能是通用牌）
+    if (type != CARD_TYPE_ATTACK) {
+        log_engine("Blood sacrifice can only recycle attack cards, card %d is not an attack card", card_id);
+        return false;
+    }
+    
+    // 檢查等級限制（根據總傷害值決定）
+    int card_level = get_card_level(card_id);
+    int max_level = 1; // 預設Lv1
+    
+    if (g->totalDamage >= 6) {
+        max_level = 3;
+    } else if (g->totalDamage >= 4) {
+        max_level = 2;
+    } else if (g->totalDamage >= 2) {
+        max_level = 1;
+    }
+    
+    if (card_level > max_level) {
+        log_engine("Blood sacrifice level %d: cannot recycle Lv%d attack card (max Lv%d)", 
+                   (g->totalDamage >= 6) ? 3 : (g->totalDamage >= 4) ? 2 : 1, card_level, max_level);
+        return false;
+    }
+    
     return true;
 }
 
@@ -2464,14 +2520,14 @@ void process_recycle_card_action(game* g, void* input_data) {
     player* current_player = &g->players[g->now_turn_player_id];
     
     if (*card_index == 0) {
-        log_engine("Not recycling any card");
+        log_engine("Sleeping Beauty chose not to use blood sacrifice");
         return;
     }
     
     // Get card from graveyard (1-based access)
     int32_t recycled_card = current_player->graveyard.array[*card_index - 1];
     
-    log_engine("Recycling card ID %d from graveyard to hand", recycled_card);
+    log_engine("Blood sacrifice: Recycling attack card ID %d from graveyard to hand", recycled_card);
     
     // Move card from graveyard to hand
     pushbackVector(&current_player->hand, recycled_card);
@@ -2482,7 +2538,7 @@ void process_recycle_card_action(game* g, void* input_data) {
     }
     current_player->graveyard.SIZE--;
     
-    log_engine("Card ID %d recycled to hand. Graveyard size now: %d, Hand size now: %d", 
+    log_engine("Blood sacrifice complete: Card ID %d recycled to hand. Graveyard size now: %d, Hand size now: %d", 
                recycled_card, current_player->graveyard.SIZE, current_player->hand.SIZE);
 }
 

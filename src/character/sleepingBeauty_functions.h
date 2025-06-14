@@ -224,6 +224,14 @@ void sleepingBeauty_end_turn_effect(game* g, int player_id);
 int sleepingBeauty_metamorphosis_effect(game* g, int player_id, int metamorphosis_id);
 
 /**
+ * 檢查睡美人是否可以使用放血療法
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @return 可以使用返回true，否則返回false
+ */
+bool sleepingBeauty_can_use_bloodletting_therapy(game* g, int player_id);
+
+/**
  * 執行睡美人的卡牌效果（統一介面）
  * @param g 遊戲狀態指標
  * @param player_id 玩家ID

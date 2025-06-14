@@ -664,3 +664,30 @@ bool execute_sleeping_beauty_card_effect(game* g, uint8_t player_id, int32_t car
     //         return false;
     // }
 }
+
+/**
+ * 檢查睡美人是否可以使用放血療法
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @return 可以使用返回true，否則返回false
+ */
+bool sleepingBeauty_can_use_bloodletting_therapy(game* g, int player_id) {
+    if (!g || player_id >= 4) return false;
+    
+    player* p = &g->players[player_id];
+    
+    // 檢查是否為睡美人
+    if (p->character != 2) return false;
+    
+    // 檢查放血療法是否已在此回合使用過（每回合限一次）
+    if (p->sleepingBeauty.usedmeta1) return false;
+    
+    // 檢查是否有放血療法蛻變牌（ID 143）
+    for (int i = 1; i <= p->metamorphosis.SIZE; i++) {
+        if (p->metamorphosis.array[i] == 143) {
+            return true;
+        }
+    }
+    
+    return false;
+}

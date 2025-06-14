@@ -31,3 +31,4 @@ test_cleanup_system.c
 test_main
 test_snow_white_move.c
 engine.log
+test_sleeping_beauty_states.c

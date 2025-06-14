@@ -5,6 +5,7 @@
 #include "../character/redHood_functions.h"
 #include "../character/character_manager.h"
 #include "../character/alice_functions.h"
+#include "../character/sleepingBeauty_functions.h"
 #include "persistent_effects.h"
 #include <stdarg.h>
 
@@ -467,8 +468,53 @@ void apply_damage_to_player(game* g, uint8_t target_player_id, int damage) {
         target->life = 0;
     }
     
-    log_engine("Applied %d damage to player %d, remaining life: %d", 
-               damage, target_player_id, target->life);
+    // 更新總傷害值
+    g->totalDamage += damage;
+    
+    log_engine("Applied %d damage to player %d, remaining life: %d, total damage this turn: %d", 
+               damage, target_player_id, target->life, g->totalDamage);
+    
+    // 🔥 檢查睡美人血祭之禮被動觸發
+    uint8_t attacker_id = g->now_turn_player_id;
+    player* attacker = &g->players[attacker_id];
+    
+    if (attacker->character == 2) { // Sleeping Beauty
+        // 檢查是否達到血祭之禮觸發條件
+        bool should_trigger_blood_sacrifice = false;
+        
+        // 檢查是否有血祭之禮蛻變牌（ID 144）
+        bool has_blood_sacrifice = false;
+        for (int i = 1; i <= attacker->metamorphosis.SIZE; i++) {
+            if (attacker->metamorphosis.array[i] == 144) {
+                has_blood_sacrifice = true;
+                break;
+            }
+        }
+        
+        // 檢查傷害閾值和回合限制
+        if (has_blood_sacrifice && !attacker->sleepingBeauty.usedmeta2) {
+            if (g->totalDamage >= 2 && g->totalDamage < 4) {
+                should_trigger_blood_sacrifice = true;
+                log_engine("Blood sacrifice Lv1 triggered (damage >= 2)");
+            } else if (g->totalDamage >= 4 && g->totalDamage < 6) {
+                should_trigger_blood_sacrifice = true;
+                log_engine("Blood sacrifice Lv2 triggered (damage >= 4)");
+            } else if (g->totalDamage >= 6) {
+                should_trigger_blood_sacrifice = true;
+                log_engine("Blood sacrifice Lv3 triggered (damage >= 6)");
+            }
+        }
+        
+        // 如果需要觸發血祭之禮，設置遊戲狀態轉換
+        if (should_trigger_blood_sacrifice) {
+            // 標記血祭之禮已使用（每回合限一次）
+            attacker->sleepingBeauty.usedmeta2 = 1;
+            
+            // TODO: 設置狀態轉換到RECYCLE_CARD
+            // 在完整實作中，這裡應該暫停當前流程，讓玩家選擇要回收的攻擊牌
+            log_engine("Blood sacrifice passive triggered - player should choose attack card to recycle");
+        }
+    }
 }
 
 // ========== Card History Helper Implementation ==========
