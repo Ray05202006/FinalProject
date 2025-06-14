@@ -384,7 +384,7 @@ void process_end_phase(game* g) {
     // Discard all hand cards (使用安全的棄牌堆新增)
     for (int i = 1; i <= current_player->hand.SIZE; i++) { // 1-based: iterate from 1 to SIZE
         int card_id = current_player->hand.array[i];
-        add_to_graveyard_with_poison_check(current_player, opponent, card_id);
+        add_to_graveyard_with_poison_check(g, current_player, opponent, card_id);
     }
     current_player->hand.SIZE = 0;
     

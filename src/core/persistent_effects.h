@@ -48,19 +48,24 @@ typedef struct {
 // 全域玩家擴展陣列（最多4個玩家）
 extern player_extensions g_player_extensions[4];
 
-// 核心函式聲明
+// 核心函式聲明 - 修復後的正確函式簽名
 void cleanup_play_area(game* g, int player_id, cleanup_phase_t phase);
 void scan_play_area_for_effects(player* p, persistent_effect* effects, int* effect_count, int* poison_count);
 bool is_persistent_effect_card(int card_id);
 persistent_effect create_persistent_effect(int card_id);
-void register_persistent_effects(player* p, persistent_effect* effects, int count);
+void register_persistent_effects(game* g, player* p, persistent_effect* effects, int count);
 void process_turn_start_persistent_effects(game* g, int player_id);
-void cleanup_expired_effects(player* p);
+void cleanup_expired_effects(game* g, player* p);
 
-// 至純之毒相關
-void trigger_pure_poison_for_removed_cards(player* snow_white, player* target, int poison_count);
-void add_to_graveyard_with_poison_check(player* owner, player* snow_white, int card_id);
-void activate_pure_poison(player* p, int stacks);
+// 至純之毒相關 - 修復後的正確函式簽名
+void trigger_pure_poison_for_removed_cards(game* g, player* snow_white, player* target, int poison_count);
+void add_to_graveyard_with_poison_check(game* g, player* owner, player* snow_white, int card_id);
+void activate_pure_poison(game* g, player* p, int stacks);
+
+// 新增：玩家ID計算相關函式
+int get_player_id_from_game(game* g, player* p);
+int get_current_player_id(game* g);
+int get_opponent_player_id(game* g, int player_id);
 
 // 安全操作與除錯
 void safe_vector_clear(vector* vec, const char* context);
