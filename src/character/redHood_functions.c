@@ -3,7 +3,7 @@
 #include "../util/card.h"
 #include "../util/card_data.h"
 
-// ========== Cache Mapping Static Variables ==========
+// ========== Static Variables ==========
 
 // 板載緩存映射表：[player_id][slot]
 static cache_mapping red_hood_cache_mapping[4][3];
@@ -13,6 +13,12 @@ static int pending_cache_slot[4] = {-1, -1, -1, -1};
 
 // 系統入侵：行動追蹤記錄
 static last_action_record last_actions[4];
+
+// 兜帽系統：防禦狀態記錄
+static hood_system_defense hood_defense[4];
+
+// 被動效果狀態追蹤：[player_id]
+static passive_effect_state passive_effects[4];
 
 // ========== Universal Card Effect Implementation ==========
 
@@ -120,12 +126,15 @@ int redHood_shooting_skill(game* g, int player_id, int target_id, int32_t card_i
 }
 
 /**
- * 應用傷害給目標（考慮防禦力）
+ * 應用傷害給目標（基礎版本，不考慮兜帽系統）
  * @param target 目標玩家指標
  * @param damage 傷害值
  * @return 實際造成的傷害
  */
 int redHood_apply_damage(player* target, int damage) {
+    // 這是基礎傷害處理函數，不檢查兜帽系統
+    // 兜帽系統檢查應該在更高層的傷害處理中進行
+    
     int actual_damage = damage;
     
     // 先扣除防禦力
@@ -142,6 +151,31 @@ int redHood_apply_damage(player* target, int damage) {
     }
     
     return actual_damage;
+}
+
+/**
+ * 智能傷害處理函數（自動檢查兜帽系統）
+ * @param g 遊戲狀態指標
+ * @param target_id 目標玩家ID
+ * @param damage 傷害值
+ * @param attacker_id 攻擊者ID
+ * @return 實際造成的傷害，-1表示需要玩家輸入（兜帽系統觸發）
+ */
+int redHood_apply_damage_with_passive_check(game* g, uint8_t target_id, int damage, uint8_t attacker_id) {
+    if (!g || target_id >= 4) return 0;
+    
+    player* target = &g->players[target_id];
+    
+    // 檢查是否為小紅帽且有兜帽系統
+    if (target->character == 0 && damage > 0) {
+        if (redHood_trigger_hood_system_defense(g, target_id, damage, attacker_id)) {
+            // 兜帽系統觸發，需要玩家輸入
+            return -1;
+        }
+    }
+    
+    // 正常處理傷害
+    return redHood_apply_damage(target, damage);
 }
 
 /**
@@ -385,14 +419,19 @@ bool execute_red_hood_card_effect(game* g, uint8_t player_id, int32_t card_id, u
 
 bool redHood_execute_fast_shoot(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result) {
     // 射程1 傷害1+O
-    if (!redHood_validate_target_in_range(g, player_id, target_id, 1)) {
+    int base_range = 1;
+    int range_bonus = redHood_get_current_range_bonus(player_id);
+    int effective_range = base_range + range_bonus;
+    
+    if (!redHood_validate_target_in_range(g, player_id, target_id, effective_range)) {
         result->error_message = "Target out of range";
         return false;
     }
     
     int base_damage = 1;
-    int o_value = redHood_calculate_o_value(g, player_id); // Calculate O based on current context
-    int total_damage = base_damage + o_value;
+    int o_value = redHood_calculate_o_value(g, player_id);
+    int damage_bonus = redHood_get_current_damage_bonus(player_id);
+    int total_damage = base_damage + o_value + damage_bonus;
     
     result->damage_dealt = redHood_apply_damage(&g->players[target_id], total_damage);
     result->success = true;
@@ -400,20 +439,27 @@ bool redHood_execute_fast_shoot(game* g, uint8_t player_id, uint8_t target_id, c
     // 記錄行動供系統入侵使用
     redHood_record_action(player_id, 11, target_id, result->damage_dealt, 0, 0, false, 0);
     
-    log_engine("[RED_HOOD] Fast Shoot: P%d → P%d, Damage: %d", player_id, target_id, result->damage_dealt);
+    log_engine("[RED_HOOD] Fast Shoot: P%d → P%d, Damage: %d (base:%d, O:%d, bonus:%d), Range: %d (base:%d, bonus:%d)", 
+               player_id, target_id, result->damage_dealt, base_damage, o_value, damage_bonus, 
+               effective_range, base_range, range_bonus);
     return true;
 }
 
 bool redHood_execute_precise_shoot(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result) {
     // 射程2 傷害2+O
-    if (!redHood_validate_target_in_range(g, player_id, target_id, 2)) {
+    int base_range = 2;
+    int range_bonus = redHood_get_current_range_bonus(player_id);
+    int effective_range = base_range + range_bonus;
+    
+    if (!redHood_validate_target_in_range(g, player_id, target_id, effective_range)) {
         result->error_message = "Target out of range";
         return false;
     }
     
     int base_damage = 2;
     int o_value = redHood_calculate_o_value(g, player_id);
-    int total_damage = base_damage + o_value;
+    int damage_bonus = redHood_get_current_damage_bonus(player_id);
+    int total_damage = base_damage + o_value + damage_bonus;
     
     result->damage_dealt = redHood_apply_damage(&g->players[target_id], total_damage);
     result->success = true;
@@ -421,20 +467,27 @@ bool redHood_execute_precise_shoot(game* g, uint8_t player_id, uint8_t target_id
     // 記錄行動供系統入侵使用
     redHood_record_action(player_id, 12, target_id, result->damage_dealt, 0, 0, false, 0);
     
-    log_engine("[RED_HOOD] Precise Shoot: P%d → P%d, Damage: %d", player_id, target_id, result->damage_dealt);
+    log_engine("[RED_HOOD] Precise Shoot: P%d → P%d, Damage: %d (base:%d, O:%d, bonus:%d), Range: %d (base:%d, bonus:%d)", 
+               player_id, target_id, result->damage_dealt, base_damage, o_value, damage_bonus, 
+               effective_range, base_range, range_bonus);
     return true;
 }
 
 bool redHood_execute_lethal_snipe(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result) {
     // 射程3 傷害3+O
-    if (!redHood_validate_target_in_range(g, player_id, target_id, 3)) {
+    int base_range = 3;
+    int range_bonus = redHood_get_current_range_bonus(player_id);
+    int effective_range = base_range + range_bonus;
+    
+    if (!redHood_validate_target_in_range(g, player_id, target_id, effective_range)) {
         result->error_message = "Target out of range";
         return false;
     }
     
     int base_damage = 3;
     int o_value = redHood_calculate_o_value(g, player_id);
-    int total_damage = base_damage + o_value;
+    int damage_bonus = redHood_get_current_damage_bonus(player_id);
+    int total_damage = base_damage + o_value + damage_bonus;
     
     result->damage_dealt = redHood_apply_damage(&g->players[target_id], total_damage);
     result->success = true;
@@ -442,7 +495,9 @@ bool redHood_execute_lethal_snipe(game* g, uint8_t player_id, uint8_t target_id,
     // 記錄行動供系統入侵使用
     redHood_record_action(player_id, 13, target_id, result->damage_dealt, 0, 0, false, 0);
     
-    log_engine("[RED_HOOD] Lethal Snipe: P%d → P%d, Damage: %d", player_id, target_id, result->damage_dealt);
+    log_engine("[RED_HOOD] Lethal Snipe: P%d → P%d, Damage: %d (base:%d, O:%d, bonus:%d), Range: %d (base:%d, bonus:%d)", 
+               player_id, target_id, result->damage_dealt, base_damage, o_value, damage_bonus, 
+               effective_range, base_range, range_bonus);
     return true;
 }
 
@@ -527,35 +582,48 @@ bool redHood_execute_ultimate_shield(game* g, uint8_t player_id, uint8_t target_
 
 bool redHood_execute_ballistic_jet(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result) {
     // 射程1 傷害1，將對手擊退至多O格
-    if (!redHood_validate_target_in_range(g, player_id, target_id, 1)) {
+    int base_range = 1;
+    int range_bonus = redHood_get_current_range_bonus(player_id);
+    int effective_range = base_range + range_bonus;
+    
+    if (!redHood_validate_target_in_range(g, player_id, target_id, effective_range)) {
         result->error_message = "Target out of range";
         return false;
     }
     
     // Deal damage
-    int damage = 1;
-    result->damage_dealt = redHood_apply_damage(&g->players[target_id], damage);
+    int base_damage = 1;
+    int damage_bonus = redHood_get_current_damage_bonus(player_id);
+    int total_damage = base_damage + damage_bonus;
+    result->damage_dealt = redHood_apply_damage(&g->players[target_id], total_damage);
     
     // Knockback
     int o_value = redHood_calculate_o_value(g, player_id);
     redHood_apply_knockback(g, player_id, target_id, o_value);
     
     result->success = true;
-    log_engine("[RED_HOOD] Ballistic Jet: P%d → P%d, Damage: %d, Knockback: %d", 
-               player_id, target_id, result->damage_dealt, o_value);
+    log_engine("[RED_HOOD] Ballistic Jet: P%d → P%d, Damage: %d (base:%d, bonus:%d), Knockback: %d, Range: %d (base:%d, bonus:%d)", 
+               player_id, target_id, result->damage_dealt, base_damage, damage_bonus, o_value, 
+               effective_range, base_range, range_bonus);
     return true;
 }
 
 bool redHood_execute_fire_jet(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result) {
     // 射程2 傷害2，將對手擊退至多O格
-    if (!redHood_validate_target_in_range(g, player_id, target_id, 2)) {
+    int base_range = 2;
+    int range_bonus = redHood_get_current_range_bonus(player_id);
+    int effective_range = base_range + range_bonus;
+    
+    if (!redHood_validate_target_in_range(g, player_id, target_id, effective_range)) {
         result->error_message = "Target out of range";
         return false;
     }
     
     // Deal damage
-    int damage = 2;
-    result->damage_dealt = redHood_apply_damage(&g->players[target_id], damage);
+    int base_damage = 2;
+    int damage_bonus = redHood_get_current_damage_bonus(player_id);
+    int total_damage = base_damage + damage_bonus;
+    result->damage_dealt = redHood_apply_damage(&g->players[target_id], total_damage);
     
     // Knockback
     int o_value = redHood_calculate_o_value(g, player_id);
@@ -565,29 +633,37 @@ bool redHood_execute_fire_jet(game* g, uint8_t player_id, uint8_t target_id, car
     redHood_record_action(player_id, 18, target_id, result->damage_dealt, 0, 0, true, o_value);
     
     result->success = true;
-    log_engine("[RED_HOOD] Fire Jet: P%d → P%d, Damage: %d, Knockback: %d", 
-               player_id, target_id, result->damage_dealt, o_value);
+    log_engine("[RED_HOOD] Fire Jet: P%d → P%d, Damage: %d (base:%d, bonus:%d), Knockback: %d, Range: %d (base:%d, bonus:%d)", 
+               player_id, target_id, result->damage_dealt, base_damage, damage_bonus, o_value, 
+               effective_range, base_range, range_bonus);
     return true;
 }
 
 bool redHood_execute_rage_jet(game* g, uint8_t player_id, uint8_t target_id, card_effect_result* result) {
     // 射程3 傷害3，將對手擊退至多O格
-    if (!redHood_validate_target_in_range(g, player_id, target_id, 3)) {
+    int base_range = 3;
+    int range_bonus = redHood_get_current_range_bonus(player_id);
+    int effective_range = base_range + range_bonus;
+    
+    if (!redHood_validate_target_in_range(g, player_id, target_id, effective_range)) {
         result->error_message = "Target out of range";
         return false;
     }
     
     // Deal damage
-    int damage = 3;
-    result->damage_dealt = redHood_apply_damage(&g->players[target_id], damage);
+    int base_damage = 3;
+    int damage_bonus = redHood_get_current_damage_bonus(player_id);
+    int total_damage = base_damage + damage_bonus;
+    result->damage_dealt = redHood_apply_damage(&g->players[target_id], total_damage);
     
     // Knockback
     int o_value = redHood_calculate_o_value(g, player_id);
     redHood_apply_knockback(g, player_id, target_id, o_value);
     
     result->success = true;
-    log_engine("[RED_HOOD] Rage Jet: P%d → P%d, Damage: %d, Knockback: %d", 
-               player_id, target_id, result->damage_dealt, o_value);
+    log_engine("[RED_HOOD] Rage Jet: P%d → P%d, Damage: %d (base:%d, bonus:%d), Knockback: %d, Range: %d (base:%d, bonus:%d)", 
+               player_id, target_id, result->damage_dealt, base_damage, damage_bonus, o_value, 
+               effective_range, base_range, range_bonus);
     return true;
 }
 
@@ -1026,4 +1102,568 @@ int get_card_range_from_id(int32_t card_id) {
 bool is_basic_card(int32_t card_id) {
     // 基本牌的ID範圍通常是1-10
     return (card_id >= 1 && card_id <= 10);
+}
+
+// ========== Hood System Implementation ==========
+
+/**
+ * 檢查玩家是否有啟動的兜帽系統
+ * @param player_id 玩家ID
+ * @return 有啟動的兜帽系統返回true
+ */
+bool redHood_has_hood_system_active(uint8_t player_id) {
+    if (player_id >= 4) return false;
+    
+    // 檢查被動效果狀態
+    return passive_effects[player_id].hood_system_active;
+}
+
+/**
+ * 設置待處理的傷害減免
+ * @param target_id 受傷玩家ID
+ * @param damage 原始傷害
+ * @param attacker_id 攻擊者ID
+ */
+void redHood_set_pending_damage_reduction(uint8_t target_id, int damage, uint8_t attacker_id) {
+    if (target_id >= 4) return;
+    
+    hood_defense[target_id].pending_damage = damage;
+    hood_defense[target_id].target_player_id = target_id;
+    hood_defense[target_id].attacker_id = attacker_id;
+    hood_defense[target_id].is_active = true;
+    
+    log_engine("[RED_HOOD] Hood System: Set pending damage %d for P%d from P%d", 
+               damage, target_id, attacker_id);
+}
+
+/**
+ * 檢查是否正在處理兜帽系統防禦
+ * @param player_id 玩家ID
+ * @return 正在處理返回true
+ */
+bool redHood_is_hood_system_defense_active(uint8_t player_id) {
+    if (player_id >= 4) return false;
+    return hood_defense[player_id].is_active;
+}
+
+/**
+ * 應用待處理的傷害（考慮減免）
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param damage_reduction 傷害減免量
+ */
+void redHood_apply_pending_damage(game* g, uint8_t player_id, int damage_reduction) {
+    if (!g || player_id >= 4 || !hood_defense[player_id].is_active) return;
+    
+    int original_damage = hood_defense[player_id].pending_damage;
+    int final_damage = original_damage - damage_reduction;
+    
+    if (final_damage < 0) final_damage = 0;
+    
+    player* target = &g->players[player_id];
+    
+    // 先扣除防禦力
+    int actual_damage = final_damage;
+    if (target->defense > 0) {
+        int defense_absorbed = (target->defense >= final_damage) ? final_damage : target->defense;
+        target->defense -= defense_absorbed;
+        actual_damage -= defense_absorbed;
+    }
+    
+    // 剩餘傷害扣除生命值
+    if (actual_damage > 0) {
+        target->life = (target->life >= actual_damage) ? 
+                      (target->life - actual_damage) : 0;
+    }
+    
+    log_engine("[RED_HOOD] Hood System: Applied damage %d->%d->%d to P%d (reduction: %d, defense: %d)", 
+               original_damage, final_damage, actual_damage, player_id, damage_reduction, 
+               target->defense);
+    
+    // 清除待處理狀態
+    hood_defense[player_id].is_active = false;
+    hood_defense[player_id].pending_damage = 0;
+}
+
+/**
+ * 獲取技能牌的等級
+ * @param card_id 卡片ID
+ * @return 技能牌等級，0表示不是技能牌
+ */
+int redHood_get_skill_card_level(int32_t card_id) {
+    // 根據卡片ID範圍判斷技能牌等級
+    // 小紅帽技能牌範圍：11-22
+    if (card_id >= 11 && card_id <= 13) return 1; // 攻擊技能 LV1-3
+    if (card_id >= 14 && card_id <= 16) return 2; // 防禦技能 LV1-3 
+    if (card_id >= 17 && card_id <= 19) return 3; // 移動技能 LV1-3
+    if (card_id >= 20 && card_id <= 22) return 4; // 特殊技能
+    
+    // 其他角色的技能牌可能有不同的ID範圍和等級
+    // 這裡需要更完整的實作
+    return 0; // 不是技能牌或未知卡片
+}
+
+/**
+ * 帶兜帽系統的傷害處理
+ * @param g 遊戲狀態指標
+ * @param target 目標玩家指標
+ * @param damage 傷害值
+ * @param attacker_id 攻擊者ID
+ * @return 實際造成的傷害，-1表示需要玩家輸入
+ */
+int redHood_apply_damage_with_hood_system(game* g, player* target, int damage, uint8_t attacker_id) {
+    if (!g || !target) return 0;
+    
+    // 找到目標玩家ID
+    uint8_t target_id = 0;
+    for (int i = 0; i < 4; i++) {
+        if (&g->players[i] == target) {
+            target_id = i;
+            break;
+        }
+    }
+    
+    // 檢查是否為小紅帽且有兜帽系統
+    if (target->character == 0 && redHood_has_hood_system_active(target_id) && damage > 0) {
+        log_engine("[RED_HOOD] Hood System: Damage intercepted for P%d, damage %d", target_id, damage);
+        
+        // 設置待處理的傷害，準備讓玩家選擇
+        redHood_set_pending_damage_reduction(target_id, damage, attacker_id);
+        
+        // 返回特殊值表示需要玩家輸入
+        return -1;
+    }
+    
+    // 沒有兜帽系統，正常處理傷害
+    return redHood_apply_damage(target, damage);
+}
+
+/**
+ * 初始化兜帽系統
+ * @param player_id 玩家ID
+ */
+void redHood_init_hood_system(uint8_t player_id) {
+    if (player_id >= 4) return;
+    
+    hood_defense[player_id].pending_damage = 0;
+    hood_defense[player_id].target_player_id = 0;
+    hood_defense[player_id].attacker_id = 0;
+    hood_defense[player_id].is_active = false;
+    
+    log_engine("[RED_HOOD] Hood System initialized for P%d", player_id);
+}
+
+/**
+ * 檢查並觸發兜帽系統（如果需要）
+ * @param g 遊戲狀態指標
+ * @param target_id 受傷玩家ID
+ * @param damage 傷害值
+ * @param attacker_id 攻擊者ID
+ * @return 如果觸發了兜帽系統返回true，需要等待玩家輸入
+ */
+bool redHood_check_and_trigger_hood_system(game* g, uint8_t target_id, int damage, uint8_t attacker_id) {
+    if (!g || target_id >= 4) return false;
+    
+    player* target = &g->players[target_id];
+    
+    // 檢查是否為小紅帽且有兜帽系統且有技能牌可以捨棄
+    if (target->character == 0 && redHood_has_hood_system_active(target_id) && damage > 0) {
+        // 檢查手牌中是否有技能牌
+        bool has_skill_cards = false;
+        for (int i = 0; i < target->hand.SIZE; i++) {
+            if (redHood_get_skill_card_level(target->hand.array[i]) > 0) {
+                has_skill_cards = true;
+                break;
+            }
+        }
+        
+        if (has_skill_cards) {
+            log_engine("[RED_HOOD] Hood System: Triggered for P%d (damage: %d, attacker: P%d)", 
+                       target_id, damage, attacker_id);
+            
+            // 設置待處理的傷害
+            redHood_set_pending_damage_reduction(target_id, damage, attacker_id);
+            
+            // 需要轉換到 DROP_CARD 狀態讓玩家選擇
+            return true;
+        }
+    }
+    
+    return false;
+}
+
+// ========== Passive Effect Management System Implementation ==========
+
+/**
+ * 初始化指定玩家的被動效果狀態
+ * @param player_id 玩家ID
+ */
+void redHood_init_passive_effects(uint8_t player_id) {
+    if (player_id >= 4) return;
+    
+    passive_effect_state* state = &passive_effects[player_id];
+    
+    // 清空所有狀態
+    state->overload_burn_active = false;
+    state->hood_system_active = false;
+    state->mutation_sensing_active = false;
+    state->onboard_cache_active = false;
+    
+    state->overload_burn_used_this_turn = false;
+    state->mutation_sensing_used_this_turn = false;
+    
+    state->current_damage_bonus = 0;
+    state->current_range_bonus = 0;
+    
+    log_engine("[RED_HOOD] Passive effects initialized for P%d", player_id);
+}
+
+/**
+ * 更新玩家的被動效果狀態（檢查蛻變牌區域）
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ */
+void redHood_update_passive_effect_state_from_game(game* g, uint8_t player_id) {
+    if (!g || player_id >= 4) return;
+    
+    player* p = &g->players[player_id];
+    if (p->character != 0) return; // 不是小紅帽
+    
+    passive_effect_state* state = &passive_effects[player_id];
+    
+    // 重置所有蛻變牌狀態
+    state->overload_burn_active = false;
+    state->hood_system_active = false;
+    state->mutation_sensing_active = false;
+    state->onboard_cache_active = false;
+    
+    // 檢查metamorphosis vector中的蛻變牌（1-indexed向量）
+    for (int i = 1; i <= p->metamorphosis.SIZE; i++) {
+        int32_t card_id = p->metamorphosis.array[i];
+        
+        switch (card_id) {
+            case METAMORPHOSIS_OVERLOAD_BURN:
+                state->overload_burn_active = true;
+                log_engine("[RED_HOOD] Overload Burn activated for P%d", player_id);
+                break;
+                
+            case METAMORPHOSIS_HOOD_SYSTEM:
+                state->hood_system_active = true;
+                log_engine("[RED_HOOD] Hood System activated for P%d", player_id);
+                break;
+                
+            case METAMORPHOSIS_MUTATION_SENSING:
+                state->mutation_sensing_active = true;
+                log_engine("[RED_HOOD] Mutation Sensing activated for P%d", player_id);
+                break;
+                
+            case METAMORPHOSIS_ONBOARD_CACHE:
+                state->onboard_cache_active = true;
+                log_engine("[RED_HOOD] Onboard Cache activated for P%d", player_id);
+                break;
+                
+            default:
+                // 其他蛻變牌
+                break;
+        }
+    }
+    
+    log_engine("[RED_HOOD] Passive effect state updated for P%d - OB:%d, HS:%d, MS:%d, OC:%d", 
+               player_id, state->overload_burn_active, state->hood_system_active, 
+               state->mutation_sensing_active, state->onboard_cache_active);
+}
+
+/**
+ * 更新玩家的被動效果狀態（簡化版本，向後兼容）
+ * @param player_id 玩家ID
+ */
+void redHood_update_passive_effect_state(uint8_t player_id) {
+    if (player_id >= 4) return;
+    
+    // 這是簡化版本，無法檢查實際的蛻變牌狀態
+    // 建議使用 redHood_update_passive_effect_state_from_game() 
+    log_engine("[RED_HOOD] Passive effect state update requested for P%d (simplified version)", player_id);
+}
+
+/**
+ * 檢查並觸發被動效果
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param event 觸發事件類型
+ * @param card_id 相關卡牌ID
+ * @return 如果觸發了被動效果且需要玩家輸入則返回true
+ */
+bool redHood_check_passive_effect_trigger(game* g, uint8_t player_id, passive_event_type event, int32_t card_id) {
+    if (!g || player_id >= 4) return false;
+    
+    player* p = &g->players[player_id];
+    if (p->character != 0) return false; // 不是小紅帽
+    
+    passive_effect_state* state = &passive_effects[player_id];
+    bool needs_input = false;
+    
+    switch (event) {
+        case PASSIVE_EVENT_ATTACK_SKILL:
+        case PASSIVE_EVENT_MOVE_SKILL:
+            // 檢查過載燃燒和變異感應
+            if (state->overload_burn_active && !state->overload_burn_used_this_turn) {
+                if (redHood_trigger_overload_burn(g, player_id, card_id)) {
+                    needs_input = true;
+                }
+            }
+            
+            if (state->mutation_sensing_active && !state->mutation_sensing_used_this_turn) {
+                if (redHood_trigger_mutation_sensing(g, player_id, card_id)) {
+                    needs_input = true;
+                }
+            }
+            break;
+            
+        case PASSIVE_EVENT_DAMAGE_TAKEN:
+            // 兜帽系統在別的地方處理
+            break;
+            
+        default:
+            break;
+    }
+    
+    return needs_input;
+}
+
+/**
+ * 觸發過載燃燒被動效果
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 觸發的卡牌ID
+ * @return 需要玩家輸入返回true
+ */
+bool redHood_trigger_overload_burn(game* g, uint8_t player_id, int32_t card_id) {
+    if (!g || player_id >= 4) return false;
+    
+    player* p = &g->players[player_id];
+    passive_effect_state* state = &passive_effects[player_id];
+    
+    // 檢查是否有技能牌可以捨棄（1-indexed向量）
+    bool has_skill_cards = false;
+    for (int i = 1; i <= p->hand.SIZE; i++) {
+        if (redHood_get_skill_card_level(p->hand.array[i]) > 0) {
+            has_skill_cards = true;
+            break;
+        }
+    }
+    
+    if (!has_skill_cards) {
+        log_engine("[RED_HOOD] Overload Burn: P%d has no skill cards to discard", player_id);
+        return false;
+    }
+    
+    log_engine("[RED_HOOD] Overload Burn triggered for P%d with card %d", player_id, card_id);
+    
+    // 在實際整合中，這裡需要觸發狀態轉換到DROP_CARD
+    // 讓玩家選擇是否要捨棄技能牌獲得傷害加成
+    
+    return true; // 需要玩家輸入
+}
+
+/**
+ * 觸發變異感應被動效果
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 觸發的卡牌ID
+ * @return 需要玩家輸入返回true
+ */
+bool redHood_trigger_mutation_sensing(game* g, uint8_t player_id, int32_t card_id) {
+    if (!g || player_id >= 4) return false;
+    
+    player* p = &g->players[player_id];
+    passive_effect_state* state = &passive_effects[player_id];
+    
+    // 檢查是否有技能牌可以捨棄（1-indexed向量）
+    bool has_skill_cards = false;
+    for (int i = 1; i <= p->hand.SIZE; i++) {
+        if (redHood_get_skill_card_level(p->hand.array[i]) > 0) {
+            has_skill_cards = true;
+            break;
+        }
+    }
+    
+    if (!has_skill_cards) {
+        log_engine("[RED_HOOD] Mutation Sensing: P%d has no skill cards to discard", player_id);
+        return false;
+    }
+    
+    log_engine("[RED_HOOD] Mutation Sensing triggered for P%d with card %d", player_id, card_id);
+    
+    // 在實際整合中，這裡需要觸發狀態轉換到DROP_CARD
+    // 讓玩家選擇是否要捨棄技能牌獲得射程加成
+    
+    return true; // 需要玩家輸入
+}
+
+/**
+ * 觸發兜帽系統防禦效果
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param damage 傷害值
+ * @param attacker_id 攻擊者ID
+ * @return 觸發了防禦返回true
+ */
+bool redHood_trigger_hood_system_defense(game* g, uint8_t player_id, int damage, uint8_t attacker_id) {
+    if (!g || player_id >= 4) return false;
+    
+    passive_effect_state* state = &passive_effects[player_id];
+    
+    if (!state->hood_system_active) return false;
+    
+    // 使用現有的兜帽系統邏輯
+    return redHood_check_and_trigger_hood_system(g, player_id, damage, attacker_id);
+}
+
+/**
+ * 重置回合內的被動效果使用狀態
+ * @param player_id 玩家ID
+ */
+void redHood_reset_turn_passive_effects(uint8_t player_id) {
+    if (player_id >= 4) return;
+    
+    passive_effect_state* state = &passive_effects[player_id];
+    
+    state->overload_burn_used_this_turn = false;
+    state->mutation_sensing_used_this_turn = false;
+    state->current_damage_bonus = 0;
+    state->current_range_bonus = 0;
+    
+    log_engine("[RED_HOOD] Turn passive effects reset for P%d", player_id);
+}
+
+/**
+ * 獲取當前的傷害加成（過載燃燒效果）
+ * @param player_id 玩家ID
+ * @return 傷害加成值
+ */
+int redHood_get_current_damage_bonus(uint8_t player_id) {
+    if (player_id >= 4) return 0;
+    return passive_effects[player_id].current_damage_bonus;
+}
+
+/**
+ * 獲取當前的射程加成（變異感應效果）
+ * @param player_id 玩家ID
+ * @return 射程加成值
+ */
+int redHood_get_current_range_bonus(uint8_t player_id) {
+    if (player_id >= 4) return 0;
+    return passive_effects[player_id].current_range_bonus;
+}
+
+/**
+ * 應用過載燃燒效果（玩家選擇捨棄技能牌後調用）
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param discarded_card_id 捨棄的技能牌ID
+ */
+void redHood_apply_overload_burn_effect(game* g, uint8_t player_id, int32_t discarded_card_id) {
+    if (!g || player_id >= 4) return;
+    
+    passive_effect_state* state = &passive_effects[player_id];
+    int damage_bonus = redHood_get_skill_card_level(discarded_card_id);
+    
+    state->current_damage_bonus += damage_bonus;
+    state->overload_burn_used_this_turn = true;
+    
+    log_engine("[RED_HOOD] Overload Burn: P%d gained +%d damage bonus", player_id, damage_bonus);
+}
+
+/**
+ * 應用變異感應效果（玩家選擇捨棄技能牌後調用）
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param discarded_card_id 捨棄的技能牌ID
+ */
+void redHood_apply_mutation_sensing_effect(game* g, uint8_t player_id, int32_t discarded_card_id) {
+    if (!g || player_id >= 4) return;
+    
+    passive_effect_state* state = &passive_effects[player_id];
+    int range_bonus = redHood_get_skill_card_level(discarded_card_id);
+    
+    state->current_range_bonus += range_bonus;
+    state->mutation_sensing_used_this_turn = true;
+    
+    log_engine("[RED_HOOD] Mutation Sensing: P%d gained +%d range bonus", player_id, range_bonus);
+}
+
+// ========== Integration Example Functions ==========
+
+/**
+ * 示例：技能使用時的完整被動效果檢查流程
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ * @param card_id 使用的技能牌ID
+ * @return 是否需要狀態轉換處理被動效果
+ */
+bool redHood_skill_use_with_passive_effects(game* g, uint8_t player_id, int32_t card_id) {
+    if (!g || player_id >= 4) return false;
+    
+    player* p = &g->players[player_id];
+    if (p->character != 0) return false; // 不是小紅帽
+    
+    // 1. 更新被動效果狀態
+    redHood_update_passive_effect_state_from_game(g, player_id);
+    
+    // 2. 確定技能類型
+    passive_event_type event = PASSIVE_EVENT_SKILL_USE;
+    if ((card_id >= 11 && card_id <= 13) || (card_id >= 17 && card_id <= 19) || card_id == 22) {
+        event = (card_id >= 11 && card_id <= 13) ? PASSIVE_EVENT_ATTACK_SKILL : PASSIVE_EVENT_MOVE_SKILL;
+    }
+    
+    // 3. 檢查被動效果觸發
+    bool needs_state_transition = redHood_check_passive_effect_trigger(g, player_id, event, card_id);
+    
+    log_engine("[RED_HOOD] Skill use P%d with card %d, passive effects checked, needs input: %d", 
+               player_id, card_id, needs_state_transition);
+    
+    return needs_state_transition;
+}
+
+/**
+ * 示例：傷害處理時的完整被動效果檢查流程
+ * @param g 遊戲狀態指標
+ * @param attacker_id 攻擊者ID
+ * @param target_id 目標玩家ID
+ * @param damage 傷害值
+ * @return 實際造成的傷害，-1表示需要狀態轉換處理被動效果
+ */
+int redHood_damage_with_passive_effects(game* g, uint8_t attacker_id, uint8_t target_id, int damage) {
+    if (!g || attacker_id >= 4 || target_id >= 4) return 0;
+    
+    // 1. 更新目標的被動效果狀態
+    redHood_update_passive_effect_state_from_game(g, target_id);
+    
+    // 2. 使用智能傷害處理函數
+    int result = redHood_apply_damage_with_passive_check(g, target_id, damage, attacker_id);
+    
+    log_engine("[RED_HOOD] Damage processing: P%d → P%d, damage %d, result %d", 
+               attacker_id, target_id, damage, result);
+    
+    return result;
+}
+
+/**
+ * 回合開始時重置被動效果狀態
+ * @param g 遊戲狀態指標
+ * @param player_id 玩家ID
+ */
+void redHood_turn_start_reset(game* g, uint8_t player_id) {
+    if (!g || player_id >= 4) return;
+    
+    player* p = &g->players[player_id];
+    if (p->character != 0) return; // 不是小紅帽
+    
+    // 重置回合被動效果
+    redHood_reset_turn_passive_effects(player_id);
+    
+    // 更新被動效果狀態
+    redHood_update_passive_effect_state_from_game(g, player_id);
+    
+    log_engine("[RED_HOOD] Turn start reset for P%d", player_id);
 }

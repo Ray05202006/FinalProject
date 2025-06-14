@@ -1,3 +1,167 @@
+# 小紅帽角色狀態流程文檔 (基於實作)
+
+## 實作狀況總覽
+- ✅ **已完整實作**: 救援卡系統、基本技能、蛻變效果、系統入侵、兜帽系統
+- ⚠️ **需要狀態機集成**: 蛻變觸發邏輯、必殺牌選擇
+- ❌ **尚未實作**: TUI 介面整合、AI 策略支援
+
+## 小紅帽核心狀態流程
+
+### 主要行動狀態轉換 (CHOOSE_MOVE)
+
+```
+CHOOSE_MOVE → 根據選擇(0-10)轉換到：
+├─ 0: 專注 → REMOVE_HG → 下一玩家回合
+├─ 1-3: 購買技能牌 → BUY_CARD_TYPE → CHOOSE_MOVE
+├─ 4: 使用技能牌 → USE_SKILL → CHOOSE_MOVE
+├─ 5: 使用必殺牌 (直接觸發效果，除非是桃樂絲)
+│       └─ 桃樂絲 → CHOOSE_SPECIAL_CARD
+├─ 6: 使用基本牌 → USEBASIC → CHOOSE_MOVE
+├─ 7: 蛻變 → USE_METAMORPHOSIS
+├─ 8-10: 其他行動
+```
+
+### 小紅帽技能使用流程 (✅ 已實作)
+
+```
+USE_SKILL → 選擇技能牌
+├─ 攻擊技能 (card_id 11-13) [✅ 已實作]
+│   ├─ 快速射擊 (11): 射程1, 傷害1+O
+│   ├─ 精準射擊 (12): 射程2, 傷害2+O  
+│   └─ 致命狙擊 (13): 射程3, 傷害3+O
+├─ 防禦技能 (card_id 14-16) [✅ 已實作]
+│   ├─ 能量護盾 (14): 射程1, 傷害1, 防禦O + 持續效果
+│   ├─ 電流護盾 (15): 射程2, 傷害2, 防禦O + 持續效果
+│   └─ 終極護盾 (16): 射程3, 傷害3, 防禦O + 持續效果
+├─ 移動技能 (card_id 17-19) [✅ 已實作]
+│   ├─ 彈道噴射 (17): 射程1, 傷害1, 擊退O格
+│   ├─ 火力噴射 (18): 射程2, 傷害2, 擊退O格 (記錄行動)
+│   └─ 暴怒噴射 (19): 射程3, 傷害3, 擊退O格
+└─ 特殊技能 (card_id 20-22)
+    ├─ 餓狼吞噬 (20): 從技能供應牌庫獲得2張牌 [❌ 需UI支援]
+    ├─ 系統入侵 (21): 複製本回合最後一個行動 [✅ 已實作]
+    └─ 復仇之雨 (22): 射程3, 傷害3, 擊退3格, 棄3張手牌 [✅ 已實作]
+
+→ 所有技能使用後 → CHOOSE_MOVE
+```
+
+### 基本牌使用流程 (✅ 已實作)
+
+```
+USEBASIC → 選擇基本牌配合技能
+├─ 觸發蛻變牌效果檢查 → USE_METAMORPHOSIS (如果有)
+├─ 需要擊退效果 → KNOCKBACK
+└─ 完成後 → CHOOSE_MOVE
+```
+
+### 小紅帽蛻變系統流程 (✅ 核心邏輯已實作)
+
+```
+USE_METAMORPHOSIS → 選擇蛻變牌 (記錄是否該行動觸發過蛻變)
+├─ 板載緩存 (card_id 138) [✅ 邏輯已實作]
+│   ├─ 檢查已儲存卡片 → 取出到手牌 → CHOOSE_MOVE
+│   └─ 無儲存卡片 → DROP_CARD (選擇手牌儲存) → CHOOSE_MOVE
+│       └─ 仍可觸發其他蛻變 → USE_METAMORPHOSIS
+├─ 過載燃燒 (card_id 135) [✅ 被動效果已實作]
+│   ├─ 選擇技能牌 → DROP_CARD → 獲得傷害+X → CHOOSE_MOVE
+│   └─ 選擇0(不使用) → CHOOSE_MOVE
+├─ 變異感應 (card_id 137) [✅ 被動效果已實作]  
+│   ├─ 選擇技能牌 → DROP_CARD → 獲得射程+X → CHOOSE_MOVE
+│   └─ 選擇0(不使用) → CHOOSE_MOVE
+└─ 兜帽系統 (card_id 136) [✅ 完整實作]
+    └─ 被動效果：受傷時可捨棄技能牌減少傷害
+```
+
+### 兜帽系統防禦流程 (✅ 已實作)
+
+```
+受到傷害時自動觸發：
+if (小紅帽 && 有兜帽系統 && 有技能牌 && 傷害 > 0)
+├─ 設置待處理傷害 → DROP_CARD (選擇技能牌)
+│   ├─ 選擇技能牌 → 傷害減少X (X=技能牌等級)
+│   └─ 選擇0 → 正常承受傷害
+└─ 應用最終傷害 → 繼續原狀態
+```
+
+### 系統入侵複製機制 (✅ 已實作)
+
+```
+系統入侵執行時：
+├─ 檢查最後行動記錄
+│   ├─ 無有效行動 → 失敗
+│   └─ 有效行動 → 複製效果
+├─ 驗證射程限制 (如適用)
+├─ 複製傷害效果
+├─ 複製防禦效果  
+├─ 複製擊退效果
+└─ 不消耗額外能量 → 完成
+```
+
+### 必殺牌觸發流程
+
+#### 通用必殺牌機制
+```
+當生命 ≤ 必殺閾值時：
+└─ GET_ULTRA → 選擇必殺牌加入手牌 → CHOOSE_MOVE
+
+CHOOSE_MOVE 中選擇使用必殺牌：
+├─ 一般角色: 直接觸發必殺牌效果 → CHOOSE_MOVE
+└─ 桃樂絲特例: 可能有多張必殺牌 → CHOOSE_SPECIAL_CARD
+```
+
+#### 桃樂絲特殊機制說明
+桃樂絲在遊戲設置時從三張必殺牌中選擇一張洗入牌庫，因此可能同時擁有兩張必殺牌，需要額外的選擇步驟。其他角色在任何時候都只可能有一張必殺牌。
+
+## 重要實作細節
+
+### 救援卡系統 (redHood.saveCard[3])
+- 提供3個救援卡槽位
+- 影響攻擊傷害加成、連續射擊次數、治療效果
+- 板載緩存蛻變卡與此系統整合
+
+### O值計算系統
+- 統一通過 `calculate_o_value(cardID)` 計算
+- 所有技能傷害公式：基礎傷害 + O值
+- 已整合到所有攻擊和防禦技能中
+
+### 行動追蹤系統
+- 記錄每個玩家的最後行動 (last_actions[4])
+- 支援系統入侵的複製機制
+- 包含傷害、防禦、擊退等完整效果
+
+### 緩存映射系統
+- 管理板載緩存的槽位分配 (cache_mapping[4][3])
+- 支援多個蛻變索引對應不同緩存槽位
+- 處理DROP_CARD狀態的卡片儲存邏輯
+
+## 待完成事項
+
+### 狀態機整合 (需要實作)
+1. TUI介面中的蛻變選擇邏輯
+2. DROP_CARD狀態的具體處理流程
+3. 餓狼吞噬的技能牌庫選擇介面
+
+### AI支援 (需要實作)  
+1. 蛻變牌使用時機判斷
+2. 救援卡儲存策略
+3. 系統入侵的目標選擇邏輯
+
+### 測試覆蓋 (需加強)
+1. 蛻變效果的組合測試
+2. 兜帽系統的邊界情況測試
+3. 系統入侵的複雜場景測試
+
+---
+
+**注意**: 此文檔基於 `src/character/redHood_functions.c` 的實際實作撰寫，所有標記為「已實作」的功能都有對應的程式碼支援。未來修改實作時請同步更新此文檔。
+
+USE_SKILL → 選擇技能牌
+├─ 需要基本牌配合 → USEBASIC → CHOOSE_MOVE
+│   └─ 睡美人攻擊技能 → SLEEP_ATK_HERTSELF (0-X)
+│       └─ 選擇自傷數值 (0-X) → 確認後 → CHOOSE_MOVE
+
+
+
 根據 architecture.h 和遊戲文檔，我將列出所有的狀態轉換：
 
 ## Twisted Fables 完整狀態轉換圖
@@ -7,11 +171,11 @@
 ```
 遊戲開始
     ↓
-CHOOSE_IDENTITY (愛麗絲專用)
-    ↓ (選擇身份後)
-CHOOSE_TENTACLE_LOCATION (美人魚專用)
+CHOOSE_TENTACLE_LOCATION (美人魚專用，將一個觸手放置到你的格子)
     ↓ (放置觸手後)
-CHOOSE_SPECIAL_CARD (選擇必殺牌，當生命≤必殺閥值)
+CHOOSE_IDENTITY (愛麗絲專用，在愛麗絲的第一個回合開始時選擇身份)
+    ↓ (選擇身份後)
+GET_ULTRA (選擇必殺牌，限桃樂絲)
     ↓
 CHOOSE_MOVE (主要行動選擇狀態)
 ```
@@ -20,12 +184,13 @@ CHOOSE_MOVE (主要行動選擇狀態)
 
 ```
 CHOOSE_MOVE → 根據選擇(0-10)轉換到：
-├─ 0: 專注 → REMOVE_HG (移除手牌或墓地牌) → CHOOSE_MOVE
+├─ 0: 專注 → REMOVE_HG (移除手牌或墓地牌) → 下一玩家的 CHOOSE_MOVE
 ├─ 1: 使用攻擊牌 → USE_ATK
 ├─ 2: 使用防禦牌 → USE_DEF  
 ├─ 3: 使用移動牌 → USE_MOV
 ├─ 4: 使用技能牌 → USE_SKILL
-├─ 5: 使用必殺牌 → CHOOSE_SPECIAL_CARD
+├─ 5: 使用必殺牌 (直接觸發必殺牌效果，除非是桃樂絲)
+|       └─ 桃樂絲 → CHOOSE_SPECIAL_CARD
 ├─ 6: 購買卡牌 → BUY_CARD_TYPE
 ├─ 7: 蛻變 → USE_METAMORPHOSIS
 ├─ 8: 角色特殊行動 → (根據角色不同)
@@ -39,11 +204,9 @@ CHOOSE_MOVE → 根據選擇(0-10)轉換到：
 ```
 USE_ATK 
 ├─ 選擇卡牌(1-n) → 繼續 USE_ATK
-├─ 選擇0 → 結算攻擊
-│   ├─ 有擊退效果 → KNOCKBACK → CHOOSE_MOVE
-│   └─ 無擊退效果 → CHOOSE_MOVE
-└─ 特殊情況：
-    └─ 睡美人攻擊技能 → SLEEP_ATK_HERTSELF → CHOOSE_MOVE
+└─ 選擇0 → 結算攻擊
+    ├─ 有擊退效果 → KNOCKBACK → CHOOSE_MOVE
+    └─ 無擊退效果 → CHOOSE_MOVE
 ```
 
 #### 3.2 防禦牌使用
@@ -69,11 +232,17 @@ USE_MOV
 
 ```
 USE_SKILL → 選擇技能牌
-├─ 需要基本牌配合 → USEBASIC
-├─ 直接使用技能後：
+├─ 需要基本牌配合 → USEBASIC → CHOOSE_MOVE
+│   ├─ 需要放置毒藥
+│   │   └─ 選擇將其中1張中毒牌洗入他的牌庫 → SHUFFLE_POSION_TO_DECK 
+│   │       ├─ 選擇洗入(1) → CHOOSE_MOVE
+│   │       └─ 選擇棄掉(0) → CHOOSE_MOVE
+│   ├─ 觸發蛻變牌 → USE_METAMORPHOSIS
 │   ├─ 睡美人覺醒技能 → USE_AWAKEN_TOKEN
 │   ├─ 需要擊退 → KNOCKBACK
-│   ├─ 需要放置毒藥 → PUT_TARGET_POSITION
+│   └─ 睡美人攻擊技能 → SLEEP_ATK_HERTSELF (0-X)
+│       └─ 選擇自傷數值 (0-X) → 確認後 → CHOOSE_MOVE
+├─ 直接使用技能後：
 │   ├─ 需要移動目標 → MOVE_TARGET
 │   ├─ 需要選擇移動距離 → CHOOSE_MOVE_DIS
 │   └─ 其他效果處理完 → CHOOSE_MOVE
@@ -86,7 +255,9 @@ USE_SKILL → 選擇技能牌
 
 ```
 BUY_CARD_TYPE → 選擇卡牌類型(-3到10)
-└─ 購買完成 → CHOOSE_MOVE
+└─ 購買完成 → CHOOSE_MOVE (當購買技能牌庫之後出現蛻變牌會自動解瑣至蛻變牌區域)
+    └─ 解瑣暗潮湧動 → CHOOSE_TENTACLE_LOCATION → CHOOSE_MOVE
+        └─ 放到你的角色卡上 → CHOOSE_MOVE (如果必殺牌"遠古甦醒"正在生效，則將觸手放到你的角色卡上)
 ```
 
 ### 六、角色特定狀態轉換
@@ -118,7 +289,7 @@ CHANGE_IDENTITY → 選擇是否變換身份(0/1)
 
 遊戲中展示牌：
 CHOOSECARDS → 選擇一張展示的牌
-└─ 選擇後 → TAKE_TO_HAND
+└─ 選擇後 → TAKE_TO_HAND仙境降臨
     ├─ 選擇拿取(1) → CHOOSE_MOVE
     └─ 選擇棄掉(0) → CHOOSE_MOVE
 ```
@@ -215,11 +386,26 @@ DROP_CARD → 選擇棄掉/保存的牌(小紅帽專用)
 
 GET_ULTRA → 選擇一張必殺牌
 └─ 選擇後 → CHOOSE_MOVE
+
+USE_METAMORPHOSIS → 選擇蛻變牌 (要紀錄是否該行動是否觸發過蛻變)
+├─ 板載緩存
+|   ├─ 取出已儲存卡片
+|   └─ 未儲存卡片 → DROP_CARD → CHOOSE_MOVE
+|       └─還有可觸發 -> USE_METAMORPHOSIS
+├─ 過載燃燒
+|   ├─ 選擇技能牌 → DROP_CARD → CHOOSE_MOVE (捨棄一張技能牌獲得傷害X，X為你捨棄的技能牌等級)
+|   └─ 選擇0(不使用) → CHOOSE_MOVE
+└─ 變異感應
+    ├─ 選擇技能牌 → DROP_CARD → CHOOSE_MOVE (捨棄一張技能牌獲得射程+X，X為你捨棄的技能牌等級)
+    └─ 選擇0(不使用) → CHOOSE_MOVE
 ```
 
 ### 八、特殊情況處理
 
 ```
+當生命≤必殺閥值
+└─ GET_ULTRA → 選擇必殺牌加入手牌 → CHOOSE_MOVE
+
 SET_TARGET_LOCATE_TO_NEARBY → 設定目標位置
 └─ 選擇位置(1-9) → 繼續當前效果處理
 
@@ -237,3 +423,47 @@ CHOOSE_MOVE_NEARBY → 選擇移動到目標旁邊(-1/0/1)
 3. **某些狀態是角色專屬的（如 CHOOSE_IDENTITY 僅限愛麗絲）**
 4. **輸入 0 通常表示取消或結束當前操作**
 5. **技能使用可能觸發多個後續狀態**
+
+睡美人相關狀態轉換：
+
+```
+USE_SKILL → 選擇技能牌
+├─ 放血療法LOST_LIFE_FOR_USESKILL (每回合限一次, choose lose 0(not trigger),2,4,6 life) 
+│   ├─ 選擇0 -> USEBASIC
+│   ├─ 選擇2/4/6 life
+│   ├─ 睡美人覺醒技能(防禦、移動) → USE_AWAKEN_TOKEN (覺醒狀態)
+│   |   └─ 移動技能 -> 將對手向你的方向移動O格（不算對手的移動行動、不能將他穿過你）
+|   |       └─ 精神屏障: 當你使用一個移動技能時，你可以同時獲得X點防禦(X等於這個技能的等級)
+│   └─ 睡美人攻擊技能 → SLEEP_ATK_HERTSELF (0-X, X至多為該技能的level) → CHOOSE_MOVE
+
+血祭之禮: 每回合限一次 當你對對手造成至少2/4/6點傷害時，你可以將棄牌堆中一張等級不超過 Lv1/Lv2/Lv3的攻擊牌（不能是通用牌）加入你的手牌(透過更新totalDamage來觸發)
+
+強制治療: 立即恢復5點生命並移除此牌
+```
+
+
+愛麗絲相關狀態轉換：
+
+```
+USE_SKILL → 選擇技能牌
+├─ 需要基本牌配合 → USEBASIC
+│   ├─ 愛麗絲防禦技能
+│   |   └─ 仙境降臨 -> TAKE_TO_HAND (選擇拿取或棄掉)
+│   |       ├─ 選擇拿取(1) -> CHOOSE_MOVE
+│   |       └─ 選擇棄掉(0) -> CHOOSE_MOVE
+│   ├─ 愛麗絲攻擊技能 → 對手展示3/4/5張基本牌 -> CHOOSECARDS (choose a card from nowShowingCards(return card id))
+    └─ 技能處理完 -> CHANGE_IDENTITY (攻擊: 紅心皇后, 防禦: 瘋帽子, 移動: 柴郡貓)
+
+CHANGE_IDENTITY → 選擇是否變換身份(0/1)
+└─ 選擇後 → CHOOSE_MOVE
+
+開始我的表演: 當你在回合結束階段抽取卡牌時，額外抽取一張牌，這張蛻變牌可以疊加
+
+遊戲盡在掌控: 立即恢復5點生命並移除此牌
+```
+     
+
+
+
+snowwhite的move skill使用後(USE_SKILL -> USEBASIC -> )要進入CHOOSE_MOVE_NEARBY讓玩家選擇與對手相鄰的格子(一定要移動)
+CHOOSE_MOVE_NEARBY            int8_t       move to the locate next to target(-1:left, 1:right, 0:no move)

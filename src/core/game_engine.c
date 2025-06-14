@@ -2,6 +2,7 @@
 #include "energy_system.h"
 #include "../util/card.h"
 #include "../util/card_data.h"
+#include "../character/redHood_functions.h"
 #include "../character/character_manager.h"
 #include "../character/redHood_functions.h"
 #include <stdarg.h>
@@ -290,6 +291,12 @@ void process_turn_start_phase(game* g) {
     player* current_player = &g->players[g->now_turn_player_id];
     log_engine("Processing turn start for player %d", g->now_turn_player_id);
     
+    // 🔥 被動效果回合開始重置（在所有其他初始化之前）
+    if (current_player->character == 0) { // Little Red Hood
+        redHood_turn_start_reset(g, g->now_turn_player_id);
+    }
+    // TODO: 其他角色的被動效果重置可以在這裡添加
+    
     // Initialize energy system for this turn
     energy_turn_start(g, g->now_turn_player_id);
     
@@ -310,6 +317,8 @@ void process_turn_start_phase(game* g) {
             if (redHood_find_cache_slot_for_metamorphosis(g->now_turn_player_id, 0) == -1) {
                 redHood_init_cache_mapping(g->now_turn_player_id);
             }
+            // Initialize hood system
+            redHood_init_hood_system(g->now_turn_player_id);
             break;
         case 2: // Sleeping Beauty
             if (current_player->sleepingBeauty.dayNightmareDrawRemind) {
@@ -337,6 +346,13 @@ void process_cleanup_phase(game* g) {
     
     // Reset defense to 0
     current_player->defense = 0;
+    
+    // 🔥 清理臨時被動效果狀態
+    if (current_player->character == 0) { // Little Red Hood
+        // 清理當前回合的加成效果（如過載燃燒、變異感應的加成）
+        redHood_reset_turn_passive_effects(g->now_turn_player_id);
+    }
+    // TODO: 其他角色的臨時效果清理可以在這裡添加
 }
 
 void process_action_phase(game* g) {
@@ -405,11 +421,35 @@ int calculate_final_damage(int attack_value, int defense_value) {
     return (final_damage > 0) ? final_damage : 0; // Minimum 0 damage
 }
 
-// Apply damage to target player
+// Apply damage to target player (with passive effect integration)
 void apply_damage_to_player(game* g, uint8_t target_player_id, int damage) {
     if (!g || target_player_id >= 2 || damage <= 0) return;
     
     player* target = &g->players[target_player_id];
+    
+    // 🔥 整合小紅帽兜帽系統被動檢查
+    if (target->character == 0) { // Little Red Hood
+        // 確定攻擊者ID（簡化假設為當前玩家的對手）
+        uint8_t attacker_id = 1 - target_player_id;
+        
+        // 使用智能傷害處理函數檢查被動效果
+        int result = redHood_apply_damage_with_passive_check(g, target_player_id, damage, attacker_id);
+        
+        if (result == -1) {
+            // 兜帽系統觸發，需要狀態轉換讓玩家選擇
+            log_engine("[DAMAGE] Hood System triggered for P%d, damage %d pending player input", 
+                       target_player_id, damage);
+            // TODO: 在完整實作中，這裡應該設置遊戲狀態轉換到DROP_CARD
+            // 暫時跳過直接傷害處理，等待兜帽系統處理完成
+            return;
+        } else if (result >= 0) {
+            // 有其他被動效果減免，使用減免後的傷害值
+            damage = result;
+            log_engine("[DAMAGE] Passive effects applied, final damage: %d", damage);
+        }
+    }
+    
+    // 正常的傷害應用邏輯
     target->life -= damage;
     
     if (target->life < 0) {

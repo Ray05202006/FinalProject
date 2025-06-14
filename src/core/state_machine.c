@@ -1772,10 +1772,37 @@ void process_drop_h_action(game* g, void* input_data) {
         return;
     }
     
-    // Check if this is for Red Hood's onboard cache
+    // Check if this is for Red Hood's special functions
     if (current_player->character == 0) {
-        int pending_slot = redHood_get_pending_cache_slot(player_id);
+        // Check for Hood System defense first
+        if (redHood_is_hood_system_defense_active(player_id)) {
+            if (*card_index == 0) {
+                // Player chooses not to discard, accept full damage
+                redHood_apply_pending_damage(g, player_id, 0);
+                log_engine("[RED_HOOD] Hood System: P%d chose not to discard, accepting full damage", player_id);
+            } else {
+                // Player chooses to discard a skill card
+                int32_t card_id = current_player->hand.array[*card_index - 1];
+                int skill_level = redHood_get_skill_card_level(card_id);
+                
+                if (skill_level > 0) {
+                    // Valid skill card, apply damage reduction
+                    eraseVector(&current_player->hand, *card_index - 1);
+                    redHood_apply_pending_damage(g, player_id, skill_level);
+                    log_engine("[RED_HOOD] Hood System: P%d discarded skill card %d (level %d), damage reduced", 
+                               player_id, card_id, skill_level);
+                } else {
+                    // Not a skill card, no damage reduction
+                    redHood_apply_pending_damage(g, player_id, 0);
+                    log_engine("[RED_HOOD] Hood System: P%d tried to discard non-skill card %d, no reduction", 
+                               player_id, card_id);
+                }
+            }
+            return;
+        }
         
+        // Check for onboard cache storage
+        int pending_slot = redHood_get_pending_cache_slot(player_id);
         if (pending_slot != -1) {
             // This is for onboard cache storage
             if (redHood_store_card_to_cache(g, player_id, *card_index)) {
@@ -3424,15 +3451,24 @@ bool validate_choose_move_nearby(game* g, void* input_data) {
     int8_t* direction = (int8_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    // Check if current player is Mulan
-    if (current_player->character != 4) {
-        log_engine("CHOOSE_MOVE_NEARBY can only be used by Mulan (character 4)");
+    // Check if current player is a character that supports nearby movement
+    // 1=Snow White, 4=Mulan, 5=Kaguya
+    if (current_player->character != 1 && 
+        current_player->character != 4 && 
+        current_player->character != 5) {
+        log_engine("CHOOSE_MOVE_NEARBY can only be used by Snow White, Mulan, or Kaguya (characters 1, 4, 5)");
         return false;
     }
     
     // Valid directions: -1 (left), 0 (no move), 1 (right)
     if (*direction < -1 || *direction > 1) {
         log_engine("Invalid direction %d (must be -1, 0, or 1)", *direction);
+        return false;
+    }
+    
+    // Snow White must move (cannot choose 0)
+    if (current_player->character == 1 && *direction == 0) {
+        log_engine("Snow White must choose a direction to move nearby (0 not allowed)");
         return false;
     }
     
@@ -3446,7 +3482,7 @@ void process_choose_move_nearby_action(game* g, void* input_data) {
     player* current_player = &g->players[g->now_turn_player_id];
     
     if (*direction == 0) {
-        log_engine("Mulan chose not to move nearby");
+        log_engine("Player %d chose not to move nearby", g->now_turn_player_id);
         return;
     }
     
@@ -3459,7 +3495,8 @@ void process_choose_move_nearby_action(game* g, void* input_data) {
     uint8_t new_x = current_player->locate[0];
     uint8_t new_y = current_player->locate[1];
     
-    log_engine("Mulan moving nearby to target at (%d,%d), direction: %d", target_x, target_y, *direction);
+    log_engine("Player %d (character %d) moving nearby to target at (%d,%d), direction: %d", 
+               g->now_turn_player_id, current_player->character, target_x, target_y, *direction);
     
     // Calculate new position next to target
     if (*direction == -1) {
@@ -3486,8 +3523,8 @@ void process_choose_move_nearby_action(game* g, void* input_data) {
     int old_pos = coordinates_to_position(old_x, old_y);
     int new_pos = coordinates_to_position(new_x, new_y);
     
-    log_engine("Mulan moved from position %d (%d,%d) to nearby position %d (%d,%d)", 
-               old_pos, old_x, old_y, new_pos, new_x, new_y);
+    log_engine("Player %d moved from position %d (%d,%d) to nearby position %d (%d,%d)", 
+               g->now_turn_player_id, old_pos, old_x, old_y, new_pos, new_x, new_y);
 }
 
 enum state get_next_state_choose_move_nearby(game* g, void* input_data) {
@@ -3689,10 +3726,20 @@ bool validate_drop_card(game* g, void* input_data) {
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    // Check if current player is Match Girl (character 6)
-    if (current_player->character != 6) {
-        log_engine("DROP_CARD can only be used by Match Girl (character 6)");
+    // Support both Match Girl (character 6) and Little Red Hood (character 0)
+    if (current_player->character != 6 && current_player->character != 0) {
+        log_engine("DROP_CARD can only be used by Match Girl (character 6) or Little Red Hood (character 0)");
         return false;
+    }
+    
+    // Additional validation for Little Red Hood
+    if (current_player->character == 0) {
+        // Check if there's a pending cache slot for board cache metamorphosis
+        int pending_slot = redHood_get_pending_cache_slot(g->now_turn_player_id);
+        if (pending_slot == -1) {
+            log_engine("No pending cache slot for Little Red Hood");
+            return false;
+        }
     }
     
     // Check if card index is valid (0 means skip)
@@ -3713,38 +3760,94 @@ void process_drop_card_action(game* g, void* input_data) {
     player* current_player = &g->players[g->now_turn_player_id];
     
     if (*card_index == 0) {
-        log_engine("Match Girl chose not to drop any card");
+        if (current_player->character == 6) {
+            log_engine("Match Girl chose not to drop any card");
+        } else if (current_player->character == 0) {
+            log_engine("Little Red Hood chose not to use passive effect");
+        }
         return;
     }
     
     // Get the card from hand
     int32_t card_id = current_player->hand.array[*card_index - 1];
     
-    // Remove from hand and add to graveyard
-    eraseVector(&current_player->hand, *card_index - 1);
-    pushbackVector(&current_player->graveyard, card_id);
-    
-    // Match Girl gains energy for dropping cards
-    current_player->energy += 1;
-    
-    // Draw a new card from deck if available
-    if (current_player->deck.SIZE > 0) {
-        int32_t new_card_id = current_player->deck.array[0];
-        eraseVector(&current_player->deck, 0);
-        pushbackVector(&current_player->hand, new_card_id);
+    // Character-specific drop card processing
+    if (current_player->character == 6) { // Match Girl
+        // Remove from hand and add to graveyard
+        eraseVector(&current_player->hand, *card_index - 1);
+        pushbackVector(&current_player->graveyard, card_id);
         
-        log_engine("Match Girl dropped card ID %d, gained 1 energy, drew card ID %d (energy: %d)", 
-                   card_id, new_card_id, current_player->energy);
-    } else {
-        log_engine("Match Girl dropped card ID %d, gained 1 energy, no cards to draw (energy: %d)", 
-                   card_id, current_player->energy);
+        // Match Girl gains energy for dropping cards
+        current_player->energy += 1;
+        
+        // Draw a new card from deck if available
+        if (current_player->deck.SIZE > 0) {
+            int32_t new_card_id = current_player->deck.array[0];
+            eraseVector(&current_player->deck, 0);
+            pushbackVector(&current_player->hand, new_card_id);
+            
+            log_engine("Match Girl dropped card ID %d, gained 1 energy, drew card ID %d (energy: %d)", 
+                       card_id, new_card_id, current_player->energy);
+        } else {
+            log_engine("Match Girl dropped card ID %d, gained 1 energy, no cards to draw (energy: %d)", 
+                       card_id, current_player->energy);
+        }
+        
+    } else if (current_player->character == 0) { // Little Red Hood
+        // Check if this is for passive effects (overload burn, mutation sensing, or board cache)
+        int pending_slot = redHood_get_pending_cache_slot(g->now_turn_player_id);
+        
+        if (pending_slot >= 0) {
+            // Board cache: store card to cache slot
+            if (redHood_store_card_to_cache(g, g->now_turn_player_id, *card_index)) {
+                log_engine("Little Red Hood stored card ID %d to cache slot %d", card_id, pending_slot);
+            } else {
+                log_engine("Failed to store card to cache for Little Red Hood");
+            }
+        } else {
+            // Passive effects: discard card and apply effect
+            int skill_level = redHood_get_skill_card_level(card_id);
+            if (skill_level > 0) {
+                // Remove from hand and add to graveyard
+                eraseVector(&current_player->hand, *card_index - 1);
+                pushbackVector(&current_player->graveyard, card_id);
+                
+                // Apply passive effect based on current context
+                // TODO: This needs to be enhanced to determine which passive effect is being applied
+                log_engine("Little Red Hood discarded skill card ID %d (level %d) for passive effect", 
+                           card_id, skill_level);
+            } else {
+                log_engine("Little Red Hood tried to discard non-skill card ID %d", card_id);
+            }
+        }
     }
 }
 
 enum state get_next_state_drop_card(game* g, void* input_data) {
     if (!g || !input_data) return DROP_CARD;
     
-    // After dropping card, return to main menu
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    // Character-specific next state handling
+    if (current_player->character == 6) { // Match Girl
+        // After dropping card, return to main menu
+        return CHOOSE_MOVE;
+        
+    } else if (current_player->character == 0) { // Little Red Hood
+        int pending_slot = redHood_get_pending_cache_slot(g->now_turn_player_id);
+        
+        if (pending_slot >= 0) {
+            // Board cache completed, check if more metamorphosis can be triggered
+            // TODO: In full implementation, check if there are more metamorphosis cards to process
+            return CHOOSE_MOVE;
+        } else {
+            // Passive effect completed, return to original action
+            // TODO: This should return to the state that triggered the passive effect
+            return CHOOSE_MOVE;
+        }
+    }
+    
+    // Default fallback
     return CHOOSE_MOVE;
 }
 
