@@ -32,3 +32,7 @@ test_main
 test_snow_white_move.c
 engine.log
 test_sleeping_beauty_states.c
+CRITICAL_CLEANUP_SYSTEM_FIXES_REPORT.md
+.gitignore
+test_cleanup_fixes_simple
+test_cleanup_fixes_simple.c
