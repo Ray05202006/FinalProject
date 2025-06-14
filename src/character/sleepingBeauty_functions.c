@@ -648,21 +648,109 @@ bool execute_sleeping_beauty_card_effect(game* g, uint8_t player_id, int32_t car
     result->energy_consumed = 0;
     result->error_message = NULL;
     
-    // Route based on card ID - 這裡需要根據實際的睡美人卡牌ID範圍來實現
-    // 暫時返回未實現狀態
-    result->error_message = "Sleeping Beauty card effects not fully implemented yet";
-    return false;
-    
-    // TODO: 實現具體的睡美人卡牌效果路由
-    // switch (card_id) {
-    //     // ========== 攻擊技能 ==========
-    //     case SLEEPING_BEAUTY_ATTACK_1:
-    //         return sleepingBeauty_execute_attack_1(g, player_id, target_id, result);
-    //     // ... 其他技能
-    //     default:
-    //         result->error_message = "Unknown sleeping beauty card";
-    //         return false;
-    // }
+    // Route based on card ID - 睡美人卡牌ID範圍: 35-46
+    switch (card_id) {
+        // ========== Attack Skills ==========
+        case 35: // 心靈震顫 (Mind Tremor)
+            {
+                int self_damage = 1; // 默認自傷值
+                int actual_damage = sleepingBeauty_mind_tremor(g, player_id, target_id, self_damage);
+                result->damage_dealt = actual_damage;
+                result->success = (actual_damage > 0);
+                return result->success;
+            }
+            
+        case 36: // 心靈狂怒 (Mind Fury)
+            {
+                int self_damage = 2;
+                int actual_damage = sleepingBeauty_mind_fury(g, player_id, target_id, self_damage);
+                result->damage_dealt = actual_damage;
+                result->success = (actual_damage > 0);
+                return result->success;
+            }
+            
+        case 37: // 心靈暴怒 (Mind Rage)
+            {
+                int self_damage = 3;
+                int actual_damage = sleepingBeauty_mind_rage(g, player_id, target_id, self_damage);
+                result->damage_dealt = actual_damage;
+                result->success = (actual_damage > 0);
+                return result->success;
+            }
+            
+        // ========== Defense Skills ==========
+        case 38: // 爆裂之鎖 (Explosive Lock)
+            {
+                int defense_gained = sleepingBeauty_explosive_lock(g, player_id);
+                result->success = (defense_gained > 0);
+                return result->success;
+            }
+            
+        case 39: // 爆裂之骨 (Explosive Bone)
+            {
+                int defense_gained = sleepingBeauty_explosive_bone(g, player_id);
+                result->success = (defense_gained > 0);
+                return result->success;
+            }
+            
+        case 40: // 爆裂之魂 (Explosive Soul)
+            {
+                int defense_gained = sleepingBeauty_explosive_soul(g, player_id);
+                result->success = (defense_gained > 0);
+                return result->success;
+            }
+            
+        // ========== Move Skills ==========
+        case 41: // 黑暗之觸 (Dark Touch)
+            {
+                int actual_damage = sleepingBeauty_dark_touch(g, player_id, target_id);
+                result->damage_dealt = actual_damage;
+                result->success = (actual_damage > 0);
+                return result->success;
+            }
+            
+        case 42: // 黑暗纏繞 (Dark Entangle)
+            {
+                int actual_damage = sleepingBeauty_dark_entangle(g, player_id, target_id);
+                result->damage_dealt = actual_damage;
+                result->success = (actual_damage > 0);
+                return result->success;
+            }
+            
+        case 43: // 黑暗絞殺 (Dark Strangle)
+            {
+                int actual_damage = sleepingBeauty_dark_strangle(g, player_id, target_id);
+                result->damage_dealt = actual_damage;
+                result->success = (actual_damage > 0);
+                return result->success;
+            }
+            
+        // ========== Special Skills ==========
+        case 44: // 覺醒/沉睡 (Awaken/Sleep)
+            {
+                int success = sleepingBeauty_awaken_sleep(g, player_id);
+                result->success = (success > 0);
+                return result->success;
+            }
+            
+        case 45: // 白日噩夢 (Daymare)
+            {
+                int success = sleepingBeauty_daymare(g, player_id);
+                result->success = (success > 0);
+                return result->success;
+            }
+            
+        case 46: // 血液重鑄 (Blood Reforge)
+            {
+                int success = sleepingBeauty_blood_reforge(g, player_id);
+                result->success = (success > 0);
+                return result->success;
+            }
+            
+        default:
+            result->error_message = "Unknown sleeping beauty card";
+            return false;
+    }
 }
 
 /**

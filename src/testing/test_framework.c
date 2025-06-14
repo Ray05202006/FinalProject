@@ -16,6 +16,12 @@ bool init_test_framework() {
         return true;
     }
     
+    // Initialize card data first
+    if (!init_card_data()) {
+        printf("[TEST] Error: Failed to initialize card data\n");
+        return false;
+    }
+    
     // Initialize default test configuration
     memset(&current_config, 0, sizeof(test_config));
     
@@ -198,6 +204,30 @@ bool setup_test_scenario(test_scenario scenario) {
             printf("[TEST] Skill card usage test - configured with skill and basic cards\n");
             break;
             
+        case TEST_MULAN_DEFENSIVE_COUNTER:
+            // Set up Mulan defensive counter test scenario
+            current_config.modify_player_stats = true;
+            current_config.player_position[0] = 3; // Position 4 (attacker)
+            current_config.player_position[1] = 4; // Position 5 (Mulan, adjacent)
+            current_config.player_life[0] = 20;
+            current_config.player_life[1] = 15; // Mulan with less life to test damage
+            current_config.player_energy[0] = 10;
+            current_config.player_energy[1] = 8;
+            
+            // Give attacker (P0) attack cards
+            current_config.modify_starting_deck = true;
+            current_config.starting_deck_size = 6;
+            current_config.starting_deck_cards[0] = 1; // Attack LV1
+            current_config.starting_deck_cards[1] = 2; // Attack LV2
+            current_config.starting_deck_cards[2] = 3; // Attack LV3
+            current_config.starting_deck_cards[3] = 10; // General card
+            current_config.starting_deck_cards[4] = 4; // Defense LV1
+            current_config.starting_deck_cards[5] = 7; // Move LV1
+            
+            printf("[TEST] Mulan defensive counter test - P1 (Mulan) will have defense/general cards to counter with\n");
+            printf("[TEST] Character setup: P0=Attacker, P1=Mulan(4)\n");
+            break;
+            
         default:
             printf("[TEST] Unknown test scenario: %d\n", scenario);
             return false;
@@ -248,6 +278,35 @@ bool apply_test_config(game* g) {
                 printf("[TEST] Added card ID %d to player 0 hand\n", current_config.starting_deck_cards[i]);
             }
         }
+    }
+    
+    // Special setup for Mulan defensive counter test
+    // Check if we're testing Mulan by examining the test configuration
+    if (current_config.modify_player_stats && 
+        current_config.player_life[1] == 15 && 
+        current_config.player_position[1] == 4) {
+        
+        // Set P1 to be Mulan (character 4)
+        g->players[1].character = 4;
+        
+        // Initialize Mulan's KI system
+        g->players[1].mulan.KI_TOKEN = 0;
+        g->players[1].mulan.extraCard = 0;
+        g->players[1].mulan.extraDraw = 0;
+        
+        // Give Mulan defense and general cards for testing defensive counter
+        vector* mulan_hand = &g->players[1].hand;
+        mulan_hand->SIZE = 0; // Clear existing hand
+        
+        // Add cards that can be used for defensive counter
+        pushbackVector(mulan_hand, 4);  // Defense LV1
+        pushbackVector(mulan_hand, 5);  // Defense LV2
+        pushbackVector(mulan_hand, 10); // General card
+        pushbackVector(mulan_hand, 7);  // Move LV1 (cannot be used for counter)
+        
+        printf("[TEST] Special Mulan setup: Character=4, KI_TOKEN=0\n");
+        printf("[TEST] Mulan hand: Defense LV1, Defense LV2, General, Move LV1\n");
+        printf("[TEST] Expected: Can counter with first 3 cards, not the 4th\n");
     }
     
     // Apply basic buy deck modifications

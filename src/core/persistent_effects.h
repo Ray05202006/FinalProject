@@ -43,6 +43,17 @@ typedef struct {
     bool pure_poison_active;      // 至純之毒是否啟用
     int pure_poison_stacks;       // 至純之毒堆疊數
     persistent_effects_manager persistent_effects;  // 持續效果管理器
+    
+    // 輝夜姬持續效果
+    struct {
+        int8_t restless_bloodlust_turns;       // 躁動血性剩餘回合
+        int8_t destined_judgment_active;       // 注定審判是否啟動
+        int8_t spiritual_instinct_used;        // 本回合靈性本能使用狀態
+        int8_t blazing_bamboo_turns;           // 炙熱竹刀剩餘回合
+        int8_t defense_as_attack_used;         // 本回合防禦轉攻擊使用狀態
+        int8_t enlightened_resolve_damage;     // 頓悟的決心持續傷害值
+        int8_t painful_purification_damage;    // 痛徹的淨化持續傷害值
+    } kaguya_effects;
 } player_extensions;
 
 // 全域玩家擴展陣列（最多4個玩家）
