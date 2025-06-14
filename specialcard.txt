@@ -1,0 +1,100 @@
+count=1,Card ID: 20, Name: 餓狼吞噬, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 將任意技能供應牌庫頂部兩張加入手牌（可以是同一個牌庫或是不同牌庫）這不是一個購買行動
+count=2,Card ID: 21, Name: 系統入侵, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 重複你在本回合內剛使用過得一個行動或是一個攻擊技能、移動技能的效果（包含蛻變牌的效果）
+count=3,Card ID: 22, Name: 復仇之雨, Type: 8, Attack: 3, Defense: 0, Move: 3, Energy Cost: 0, Buy Cost: 0
+Effect: 射程3 傷害3，將對手擊退至多三格，之後對手必須捨棄三張手牌
+count=4,Card ID: 32, Name: 七蛇之怒, Type: 8, Attack: 0, Defense: 0, Move: 1, Energy Cost: 0, Buy Cost: 0
+Effect: 射程1 對手失去X點生命，X等於他棄牌堆中中毒牌的數量
+count=5,Card ID: 33, Name: 魔鏡之雨, Type: 8, Attack: 3, Defense: 0, Move: 1, Energy Cost: 0, Buy Cost: 0
+Effect: 射程1 傷害3，對手必須棄掉他的全部手牌之後抽取4張牌
+count=6,Card ID: 34, Name: 醞釀之災, Type: 8, Attack: 3, Defense: 0, Move: 3, Energy Cost: 0, Buy Cost: 0
+Effect: 射程3 傷害3，你可以選擇將對手棄牌堆中至多3張牌洗入他的牌庫
+count=7,Card ID: 44, Name: 喚醒沉睡, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 無論處於哪一種狀態 立即獲得3個覺醒TOKEN（忽略上限值6），如果仍然處於沉睡狀態，你可以立即進入覺醒狀態
+count=8,Card ID: 45, Name: 白日夢魘, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 持續：直到下個回合開始，每當你的生命因承受傷害（非失去生命）而減少時，抽取生命減少數量相同的牌（至多六張）
+count=9,Card ID: 46, Name: 血脈重鑄, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 無論處於哪一種狀態，花費所有的覺醒TOKEN，每花費一個覺醒TOKEN恢復1點生命
+count=10,Card ID: 56, Name: 無休止的派對, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 在你本回合結束階段抽取卡牌之後，將你的手牌棄至四張立即開始一個你的新回合（連續使用不能超過三次）
+count=11,Card ID: 57, Name: 精彩的奇妙日, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 直到本回合結束前，你的攻擊牌、防禦牌、移動牌的值+1(會與遊戲中其他效果累積)
+count=12,Card ID: 58, Name: 遊戲盡在掌控, Type: 8, Attack: 3, Defense: 0, Move: 3, Energy Cost: 0, Buy Cost: 0
+Effect: 射程3 傷害3，將你的手牌和/或棄牌堆中的至多5張基本牌洗入對手的牌庫
+count=13,Card ID: 68, Name: 氣沖雲霄, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 當你在本回合結束階段抽取卡牌時，額外抽取4張牌
+count=14,Card ID: 69, Name: 直面混沌, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 將你放置到一個與對手相鄰的格子並立即獲得3點氣
+count=15,Card ID: 70, Name: 雷霆一擊, Type: 8, Attack: 0, Defense: 0, Move: 1, Energy Cost: 0, Buy Cost: 0
+Effect: 射程1，立即花費你所有的氣來獲得傷害X，X等於你花費的氣的量
+count=16,Card ID: 80, Name: 炙熱的竹刀, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 持續：直到你下個回合開始時，你不會承受傷害也不會失去生命
+count=17,Card ID: 81, Name: 注定的審判, Type: 8, Attack: 0, Defense: 6, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 防禦6，持續：在你下個回合的開始階段，如果對手的防禦低於你的防禦他失去X點生命，X等於你的防禦與他的防禦之間的差值
+count=18,Card ID: 82, Name: 躁動的血性, Type: 8, Attack: 3, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 將對手放置到一個與你相鄰的格子並造成3點傷害，持續：在你下個回合的開始階段，你可以將對手放置到一個與你相鄰的格子並對他造成3點傷害
+count=19,Card ID: 92, Name: 人魚復興, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 你的生命值上限減少至18，在你的回合結束時，恢復2點生命
+count=20,Card ID: 93, Name: 遠古甦醒, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 將戰鬥軌道上當前所有觸手移到你的位置上，對手每次對你造成的傷害-X，X等於你角色卡上觸手的數量，你的技能牌永久的變為他們相同等級的需求基本牌，在你回合結束時你必須失去1點生命
+count=21,Card ID: 94, Name: 淨化之潮, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 當一個觸手因任何原因進入到對手的格子時對手失去1點生命，當對手因任何原因進入到一個觸手所在的格子時，他失去X點生命，X等於這個格子上觸手的數量
+count=22,Card ID: 104, Name: 地獄烈焰, Type: 8, Attack: 0, Defense: 0, Move: 1, Energy Cost: 0, Buy Cost: 0
+Effect: 射程1 傷害X，X為你當前擁有的能量數的一半（向上取整）
+count=23,Card ID: 105, Name: 厄運降臨, Type: 8, Attack: 0, Defense: 0, Move: 3, Energy Cost: 0, Buy Cost: 0
+Effect: 射程3，棄掉對手牌庫頂部6張牌，每有一張火柴造成一點傷害
+count=24,Card ID: 106, Name: 貪婪詛咒, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 將火柴牌庫至多三張火柴放至對手牌庫頂
+count=25,Card ID: 116, Name: 獅子, Type: 8, Attack: 0, Defense: 0, Move: 1, Energy Cost: 0, Buy Cost: 0
+Effect: 射程1，花費X個連擊TOKEN，獲得傷害X並獲得X點能量
+count=26,Card ID: 117, Name: 鐵皮人, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 花費X個連擊TOKEN，恢復X點生命
+count=27,Card ID: 118, Name: 稻草人, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 花費X個連擊TOKEN，抽取X/2張牌（向上取整）
+count=28,Card ID: 128, Name: 系統刪除, Type: 8, Attack: 3, Defense: 0, Move: 3, Energy Cost: 0, Buy Cost: 0
+Effect: 射程3 傷害3，選擇一個帶有命運TOKEN的供應牌庫並檢查對手的牌庫，從對手牌庫中棄掉所有來源於該牌庫的牌並獲得傷害X，X等於以此棄掉的卡牌數量，之後重洗他的牌庫
+count=29,Card ID: 129, Name: 無法自拔, Type: 8, Attack: 3, Defense: 0, Move: 3, Energy Cost: 0, Buy Cost: 0
+Effect: 射程3 傷害3，選擇一個帶有命運TOKEN的供應牌庫，在對手棄牌堆中每有一張來源於該供應牌庫的牌則傷害+1(如果該供應牌庫帶有紅色命運TOKEN則傷害+2)
+count=30,Card ID: 130, Name: 切斷通路, Type: 8, Attack: 0, Defense: 0, Move: 3, Energy Cost: 0, Buy Cost: 0
+Effect: 射程3 傷害X，將至多3枚藍色命運TOKEN翻轉至紅色，X等於以此翻轉的命運TOKEN的數量
+count=31,Card ID: 20, Name: 餓狼吞噬, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 將任意技能供應牌庫頂部兩張加入手牌（可以是同一個牌庫或是不同牌庫）這不是一個購買行動
+count=32,Card ID: 21, Name: 系統入侵, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 重複你在本回合內剛使用過得一個行動或是一個攻擊技能、移動技能的效果（包含蛻變牌的效果）
+count=33,Card ID: 22, Name: 復仇之雨, Type: 8, Attack: 3, Defense: 0, Move: 3, Energy Cost: 0, Buy Cost: 0
+Effect: 射程3 傷害3，將對手擊退至多三格，之後對手必須捨棄三張手牌
+count=34,Card ID: 32, Name: 七蛇之怒, Type: 8, Attack: 0, Defense: 0, Move: 1, Energy Cost: 0, Buy Cost: 0
+Effect: 射程1 對手失去X點生命，X等於他棄牌堆中中毒牌的數量
+count=35,Card ID: 33, Name: 魔鏡之雨, Type: 8, Attack: 3, Defense: 0, Move: 1, Energy Cost: 0, Buy Cost: 0
+Effect: 射程1 傷害3，對手必須棄掉他的全部手牌之後抽取4張牌
+count=36,Card ID: 34, Name: 醞釀之災, Type: 8, Attack: 3, Defense: 0, Move: 3, Energy Cost: 0, Buy Cost: 0
+Effect: 射程3 傷害3，你可以選擇將對手棄牌堆中至多3張牌洗入他的牌庫
+count=37,Card ID: 44, Name: 喚醒沉睡, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 無論處於哪一種狀態 立即獲得3個覺醒TOKEN（忽略上限值6），如果仍然處於沉睡狀態，你可以立即進入覺醒狀態
+count=38,Card ID: 45, Name: 白日夢魘, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 持續：直到下個回合開始，每當你的生命因承受傷害（非失去生命）而減少時，抽取生命減少數量相同的牌（至多六張）
+count=39,Card ID: 46, Name: 血脈重鑄, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 無論處於哪一種狀態，花費所有的覺醒TOKEN，每花費一個覺醒TOKEN恢復1點生命
+count=40,Card ID: 56, Name: 無休止的派對, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 在你本回合結束階段抽取卡牌之後，將你的手牌棄至四張立即開始一個你的新回合（連續使用不能超過三次）
+count=41,Card ID: 57, Name: 精彩的奇妙日, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 直到本回合結束前，你的攻擊牌、防禦牌、移動牌的值+1(會與遊戲中其他效果累積)
+count=42,Card ID: 58, Name: 遊戲盡在掌控, Type: 8, Attack: 3, Defense: 0, Move: 3, Energy Cost: 0, Buy Cost: 0
+Effect: 射程3 傷害3，將你的手牌和/或棄牌堆中的至多5張基本牌洗入對手的牌庫
+count=43,Card ID: 68, Name: 氣沖雲霄, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 當你在本回合結束階段抽取卡牌時，額外抽取4張牌
+count=44,Card ID: 69, Name: 直面混沌, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 將你放置到一個與對手相鄰的格子並立即獲得3點氣
+count=45,Card ID: 70, Name: 雷霆一擊, Type: 8, Attack: 0, Defense: 0, Move: 1, Energy Cost: 0, Buy Cost: 0
+Effect: 射程1，立即花費你所有的氣來獲得傷害X，X等於你花費的氣的量
+count=46,Card ID: 80, Name: 炙熱的竹刀, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 持續：直到你下個回合開始時，你不會承受傷害也不會失去生命
+count=47,Card ID: 81, Name: 注定的審判, Type: 8, Attack: 0, Defense: 6, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 防禦6，持續：在你下個回合的開始階段，如果對手的防禦低於你的防禦他失去X點生命，X等於你的防禦與他的防禦之間的差值
+count=48,Card ID: 82, Name: 躁動的血性, Type: 8, Attack: 3, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 將對手放置到一個與你相鄰的格子並造成3點傷害，持續：在你下個回合的開始階段，你可以將對手放置到一個與你相鄰的格子並對他造成3點傷害
+count=49,Card ID: 92, Name: 人魚復興, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 你的生命值上限減少至18，在你的回合結束時，恢復2點生命
+count=50,Card ID: 93, Name: 遠古甦醒, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 將戰鬥軌道上當前所有觸手移到你的位置上，對手每次對你造成的傷害-X，X等於你角色卡上觸手的數量，你的技能牌永久的變為他們相同等級的需求基本牌，在你回合結束時你必須失去1點生命

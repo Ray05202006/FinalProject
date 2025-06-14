@@ -1,0 +1,100 @@
+count=1,Card ID: 1, Name: LV1攻擊牌, Type: 1, Attack: 1, Defense: 0, Move: 0, Energy Cost: 1, Buy Cost: 0
+Effect: 
+count=2,Card ID: 2, Name: LV2攻擊牌, Type: 1, Attack: 2, Defense: 0, Move: 0, Energy Cost: 3, Buy Cost: 0
+Effect: 
+count=3,Card ID: 3, Name: LV3攻擊牌, Type: 1, Attack: 3, Defense: 0, Move: 0, Energy Cost: 6, Buy Cost: 0
+Effect: 
+count=4,Card ID: 4, Name: LV1防禦牌, Type: 2, Attack: 0, Defense: 1, Move: 0, Energy Cost: 1, Buy Cost: 0
+Effect: 
+count=5,Card ID: 5, Name: LV2防禦牌, Type: 2, Attack: 0, Defense: 2, Move: 0, Energy Cost: 3, Buy Cost: 0
+Effect: 
+count=6,Card ID: 6, Name: LV3防禦牌, Type: 2, Attack: 0, Defense: 3, Move: 0, Energy Cost: 6, Buy Cost: 0
+Effect: 
+count=7,Card ID: 7, Name: LV1移動牌, Type: 3, Attack: 0, Defense: 0, Move: 1, Energy Cost: 1, Buy Cost: 0
+Effect: 
+count=8,Card ID: 8, Name: LV2移動牌, Type: 3, Attack: 0, Defense: 0, Move: 2, Energy Cost: 3, Buy Cost: 0
+Effect: 
+count=9,Card ID: 9, Name: LV3移動牌, Type: 3, Attack: 0, Defense: 0, Move: 3, Energy Cost: 6, Buy Cost: 0
+Effect: 
+count=10,Card ID: 10, Name: 通用牌, Type: 4, Attack: 1, Defense: 1, Move: 1, Energy Cost: 2, Buy Cost: 0
+Effect: 
+count=11,Card ID: 131, Name: 中毒1, Type: 9, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 使用時失去1點生命
+count=12,Card ID: 132, Name: 中毒2, Type: 9, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 使用時失去2點生命
+count=13,Card ID: 133, Name: 中毒3, Type: 9, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 使用時失去3點生命
+count=14,Card ID: 134, Name: 火柴, Type: 10, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 火柴女孩專用，使用時給予火柴女孩1點能量
+count=15,Card ID: 11, Name: 快速射擊, Type: 5, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 射程1 傷害1+O
+count=16,Card ID: 12, Name: 精準射擊, Type: 5, Attack: 0, Defense: 0, Move: 0, Energy Cost: 2, Buy Cost: 0
+Effect: 射程2 傷害2+O
+count=17,Card ID: 13, Name: 致命狙擊, Type: 5, Attack: 0, Defense: 0, Move: 0, Energy Cost: 4, Buy Cost: 0
+Effect: 射程3 傷害3+O
+count=18,Card ID: 14, Name: 能量護盾, Type: 6, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 射程1 傷害1 防禦O，持續：在你下個回合的開始階段 如果防禦不為0對射程1內的對手造成 2點傷害
+count=19,Card ID: 15, Name: 電流護盾, Type: 6, Attack: 0, Defense: 0, Move: 0, Energy Cost: 2, Buy Cost: 0
+Effect: 射程2 傷害2 防禦O，持續：在你下個回合的開始階段 如果防禦不為0對射程2內的對手造成 4點傷害
+count=20,Card ID: 16, Name: 終極護盾, Type: 6, Attack: 0, Defense: 0, Move: 0, Energy Cost: 4, Buy Cost: 0
+Effect: 射程3 傷害3 防禦O，持續：在你下個回合的開始階段 如果防禦不為0對射程3內的對手造成 6點傷害
+count=21,Card ID: 17, Name: 彈道噴射, Type: 7, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 射程1 傷害1，將對手擊退至多O格
+count=22,Card ID: 18, Name: 火力噴射, Type: 7, Attack: 0, Defense: 0, Move: 0, Energy Cost: 2, Buy Cost: 0
+Effect: 射程2 傷害2，將對手擊退至多O格
+count=23,Card ID: 19, Name: 暴怒噴射, Type: 7, Attack: 0, Defense: 0, Move: 0, Energy Cost: 4, Buy Cost: 0
+Effect: 射程3 傷害3，將對手擊退至多O格
+count=24,Card ID: 20, Name: 餓狼吞噬, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 將任意技能供應牌庫頂部兩張加入手牌（可以是同一個牌庫或是不同牌庫）這不是一個購買行動
+count=25,Card ID: 21, Name: 系統入侵, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 重複你在本回合內剛使用過得一個行動或是一個攻擊技能、移動技能的效果（包含蛻變牌的效果）
+count=26,Card ID: 22, Name: 復仇之雨, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 射程3 傷害3，將對手擊退至多三格，之後對手必須捨棄三張手牌
+count=27,Card ID: 23, Name: 水晶碎片, Type: 5, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 射程1 傷害1+O，將對手牌庫頂1張牌棄入棄牌堆
+count=28,Card ID: 24, Name: 水晶漩渦, Type: 5, Attack: 0, Defense: 0, Move: 0, Energy Cost: 2, Buy Cost: 0
+Effect: 射程1 傷害2+O，將對手牌庫頂2張牌棄入棄牌堆
+count=29,Card ID: 25, Name: 水晶風暴, Type: 5, Attack: 0, Defense: 0, Move: 0, Energy Cost: 4, Buy Cost: 0
+Effect: 射程1 傷害3+O，將對手牌庫頂3張牌棄入棄牌堆
+count=30,Card ID: 26, Name: 玷污的恩惠, Type: 6, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 射程1 傷害1，將中毒牌庫頂部至多O張牌放入對手的棄牌堆中
+count=31,Card ID: 27, Name: 玷污的盛筵, Type: 6, Attack: 0, Defense: 0, Move: 0, Energy Cost: 2, Buy Cost: 0
+Effect: 射程1 傷害2，將中毒牌庫頂部至多O張牌放入對手的棄牌堆中
+count=32,Card ID: 28, Name: 玷污的狂歡, Type: 6, Attack: 0, Defense: 0, Move: 0, Energy Cost: 4, Buy Cost: 0
+Effect: 射程1 傷害3，將中毒牌庫頂部至多O張牌放入對手的棄牌堆中
+count=33,Card ID: 29, Name: 破碎的幻想, Type: 7, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 射程O 傷害1，將你放置到與對手相鄰的格子
+count=34,Card ID: 30, Name: 破碎的現實, Type: 7, Attack: 0, Defense: 0, Move: 0, Energy Cost: 2, Buy Cost: 0
+Effect: 射程1+O 傷害2，將你放置到與對手相鄰的格子
+count=35,Card ID: 31, Name: 破碎的命運, Type: 7, Attack: 0, Defense: 0, Move: 0, Energy Cost: 4, Buy Cost: 0
+Effect: 射程2+O 傷害3，將你放置到與對手相鄰的格子
+count=36,Card ID: 32, Name: 七蛇之怒, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 射程1 對手失去X點生命，X等於他棄牌堆中中毒牌的數量
+count=37,Card ID: 33, Name: 魔鏡之雨, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 射程1 傷害3，對手必須棄掉他的全部手牌之後抽取4張牌
+count=38,Card ID: 34, Name: 醞釀之災, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 射程3 傷害3，你可以選擇將對手棄牌堆中至多3張牌洗入他的牌庫
+count=39,Card ID: 35, Name: 心靈震顫, Type: 5, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 射程1 傷害O，你可以同時對自己造成X點傷害來獲得傷害+X，X至多為1
+count=40,Card ID: 36, Name: 心靈之怒, Type: 5, Attack: 0, Defense: 0, Move: 0, Energy Cost: 2, Buy Cost: 0
+Effect: 射程1 傷害2×O，你可以同時對自己造成X點傷害來獲得傷害+X，X至多為2
+count=41,Card ID: 37, Name: 心靈狂怒, Type: 5, Attack: 0, Defense: 0, Move: 0, Energy Cost: 4, Buy Cost: 0
+Effect: 射程1 傷害3×O，你可以同時對自己造成X點傷害來獲得傷害+X，X至多為3
+count=42,Card ID: 38, Name: 爆裂之鎖, Type: 6, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 直到本回合結束之前，接下來的O＋⬖次攻擊行動每一次都會獲得傷害+1，這些行動不需要連續使用
+count=43,Card ID: 39, Name: 爆裂之骨, Type: 6, Attack: 0, Defense: 0, Move: 0, Energy Cost: 2, Buy Cost: 0
+Effect: 直到本回合結束之前，接下來的O＋⬖次攻擊行動每一次都會獲得傷害+2，這些行動不需要連續使用
+count=44,Card ID: 40, Name: 爆裂之魂, Type: 6, Attack: 0, Defense: 0, Move: 0, Energy Cost: 4, Buy Cost: 0
+Effect: 直到本回合結束之前，接下來的O＋⬖次攻擊行動每一次都會獲得傷害+3，這些行動不需要連續使用
+count=45,Card ID: 41, Name: 黑暗碰觸, Type: 7, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 射程2 傷害 O+⬖，將對手向你的方向移動O格（不算對手的移動行動、不能將他穿過你）
+count=46,Card ID: 42, Name: 黑暗糾纏, Type: 7, Attack: 0, Defense: 0, Move: 0, Energy Cost: 2, Buy Cost: 0
+Effect: 射程3 傷害 O+⬖，將對手向你的方向移動O格（不算對手的移動行動、不能將他穿過你）
+count=47,Card ID: 43, Name: 黑暗絞殺, Type: 7, Attack: 0, Defense: 0, Move: 0, Energy Cost: 4, Buy Cost: 0
+Effect: 射程4 傷害 O+⬖，將對手向你的方向移動O格（不算對手的移動行動、不能將他穿過你）
+count=48,Card ID: 44, Name: 喚醒沉睡, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 無論處於哪一種狀態 立即獲得3個覺醒TOKEN（忽略上限值6），如果仍然處於沉睡狀態，你可以立即進入覺醒狀態
+count=49,Card ID: 45, Name: 白日夢魘, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 持續：直到下個回合開始，每當你的生命因承受傷害（非失去生命）而減少時，抽取生命減少數量相同的牌（至多六張）
+count=50,Card ID: 46, Name: 血脈重鑄, Type: 8, Attack: 0, Defense: 0, Move: 0, Energy Cost: 0, Buy Cost: 0
+Effect: 無論處於哪一種狀態，花費所有的覺醒TOKEN，每花費一個覺醒TOKEN恢復1點生命
