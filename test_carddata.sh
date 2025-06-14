@@ -7,7 +7,7 @@ echo "========================================"
 
 # Check if required files exist
 echo "[INFO] Checking requirements..."
-required_files=("test_carddata_validation.c" "assets/cardData.json" "Makefile")
+required_files=("src/testing/test_carddata_validation.c" "assets/cardData.json" "Makefile")
 for file in "${required_files[@]}"; do
     if [[ ! -f "$file" ]]; then
         echo "[ERROR] Required file not found: $file"
@@ -29,7 +29,7 @@ echo "[SUCCESS] Main project built"
 # Compile the test
 echo "[INFO] Compiling card data validation test..."
 gcc -g -Wall -Wextra \
-    test_carddata_validation.c \
+    src/testing/test_carddata_validation.c \
     src/util/card_data.c \
     src/util/card.c \
     src/util/json_parser.c \

@@ -4,6 +4,9 @@ tui_test
 *.o
 obj/
 
+# Test files
+src/testing/*
+
 # Log files
 *.log
 engine.log
