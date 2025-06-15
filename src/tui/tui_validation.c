@@ -103,6 +103,9 @@ validation_result validate_choose_move_input(int action, game* g) {
             
         case 6: // Buy card
             // Check if any basic buy deck has cards available
+            if(current_player->energy <= 0) {
+                return create_invalid_result("Not enough energy to buy cards");
+            }
             bool any_cards_available = false;
             for (int type = 0; type < 4; type++) {
                 for (int level = 0; level < 3; level++) {
