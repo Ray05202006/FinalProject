@@ -573,7 +573,6 @@ void process_select_card_mode_input(int key, selection_state_t *selection, game 
     }
     
     int total_cards = get_total_cards_for_selection(selection, current_game_state);
-    if (total_cards == 0) return;
     
     int total_pages = (total_cards + selection->cards_per_page - 1) / selection->cards_per_page;
     int cards_on_current_page = (selection->current_page == total_pages - 1) ?
@@ -643,7 +642,8 @@ void process_select_card_mode_input(int key, selection_state_t *selection, game 
                     log_tui("ESC: Returned to NAVIGATION_MODE after stopping card usage");
                 } else {
                     // In other modes, use original logic
-                    if( selection->highlighted_box == BOX_PLAYER_HAND && selection->current_mode == SELECT_CARD_MODE) {
+                    if( (selection->highlighted_box == BOX_PLAYER_HAND || selection->highlighted_box == BOX_PLAYER_GRAVEYARD) 
+                    && selection->current_mode == SELECT_CARD_MODE) {
                         selection->current_mode = NAVIGATION_MODE;
                         log_tui("ESC: From player hand SELECT_CARD_MODE to NAVIGATION_MODE");
                     } else {
