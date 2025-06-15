@@ -6,6 +6,9 @@ obj/
 
 # Test files
 src/testing/*
+!src/testing/test_framework.c
+!src/testing/test_framework.h
+!src/testing/test_main.c
 
 # Log files
 *.log
@@ -46,3 +49,70 @@ simple_mermaid_test.c
 log/MATCH_GIRL_REPAIR_IMPLEMENTATION_PLAN.md
 log/MATCH_GIRL_PHASE1_REPAIR_REPORT.md
 test_match_girl_repair.c
+
+# All test executables and source files
+test_*
+*_test
+*_test.c
+minimal_*
+simple_*
+verify_*
+
+# Additional build artifacts
+build/
+*.exe
+*.out
+a.out
+
+# All object files and intermediate files
+obj/
+*.o
+*.d
+*.a
+*.so
+*.dylib
+
+# Debug files
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+# Additional test logs
+card_debug.log
+hand_debug.log
+tui.log
+navigation_test.log
+compile_test.log
+build.log
+
+# Backup files
+*.bak
+*.tmp
+*.temp
+
+# Documentation and reports
+log/*_DESIGN.md
+log/*_DESIGN_*.md
+log/*_REPORT.md
+log/*_REPORT_*.md
+log/*_IMPLEMENTATION_*.md
+log/*_ARCHITECTURE.md
+log/*_ARCHITECTURE_*.md
+log/*_INTEGRATION_*.md
+log/*_CHECKLIST.md
+log/*_GUIDE.md
+log/*_PLAN.md
+log/*_ROADMAP.md
+log/FUTURE_*.md
+log/STATE_*.md
+
+# Work tracking files
+*.prompt.md
+work_schedule.prompt.md
+TODOList.md
+Tasks.prompt.md
+
+# Design and analysis files
+*Architecture.md
+*Change.md

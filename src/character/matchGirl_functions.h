@@ -310,4 +310,65 @@ int matchGirl_metamorphosis_effect(game* g, int player_id, int metamorphosis_id)
  */
 bool execute_match_girl_card_effect(game* g, uint8_t player_id, int32_t card_id, uint8_t target_id, void* params, card_effect_result* result);
 
+// ===== Phase 3: 被動效果系統架構 =====
+
+// 觸發類型枚舉
+typedef enum {
+    TRIGGER_ON_ATTACK,      // 使用攻擊行動/技能時
+    TRIGGER_ON_DEFENSE,     // 使用防禦技能時
+    TRIGGER_ON_DAMAGE,      // 受到傷害後
+    TRIGGER_ON_OPPONENT_MATCH_USE,  // 對手使用火柴牌時
+    TRIGGER_MATCH_RESTRICTION  // 火柴牌使用限制檢查
+} trigger_type;
+
+// 火柴牌使用類型枚舉
+typedef enum {
+    MATCH_AS_ATTACK = 0,    // 火柴作為攻擊牌使用
+    MATCH_AS_DEFENSE = 1,   // 火柴作為防禦牌使用
+    MATCH_AS_MOVE = 2       // 火柴作為移動牌使用
+} match_use_type;
+
+// 蛻變卡被動效果檢查和觸發
+bool matchGirl_check_metamorphosis_passive(player* p, int metamorphosis_id, trigger_type trigger);
+void matchGirl_apply_metamorphosis_effect(player* p, int metamorphosis_id, game* g);
+
+// 火柴牌使用限制系統
+bool matchGirl_can_use_match_as_type(player* p, match_use_type type);
+void matchGirl_gain_energy_from_opponent_match(player* p, game* g);
+
+// 被動效果觸發入口點
+void matchGirl_trigger_attack_passive(game* g, int player_id, int target_id);
+void matchGirl_trigger_defense_passive(game* g, int player_id, int target_id);
+void matchGirl_trigger_damage_passive(game* g, int player_id, int target_id);
+void matchGirl_trigger_opponent_match_passive(game* g, int opponent_id, int match_user_id);
+
+// 蛻變卡檢查輔助函數
+bool matchGirl_has_metamorphosis_card(player* p, int metamorphosis_id);
+int matchGirl_get_metamorphosis_count(player* p, int metamorphosis_id);
+
+// ===== Phase 4: 火柴系統特殊規則 =====
+
+// 火柴牌庫管理系統
+void matchGirl_initialize_match_deck(game* g);
+bool matchGirl_can_place_match_to_opponent(player* current, player* opponent);
+void matchGirl_place_match_to_opponent_deck(player* current, player* opponent, game* g);
+
+// 特殊規則處理
+void matchGirl_return_matches_on_player_defeat(player* defeated_player, game* g);
+bool matchGirl_is_adjacent_position(int pos1, int pos2);
+void matchGirl_handle_turn_match_placement(player* current_player, game* g);
+
+// 回合限制和狀態管理
+bool matchGirl_has_used_match_placement_this_turn(player* p);
+void matchGirl_set_match_placement_used(player* p, bool used);
+void matchGirl_reset_turn_flags(player* p);
+
+// 多人模式支援
+void matchGirl_handle_2v2_match_return(game* g, int defeated_player_id);
+bool matchGirl_are_players_adjacent_2v2(game* g, int player1_id, int player2_id);
+
+// 火柴放置選擇界面支援
+bool matchGirl_should_offer_match_placement(game* g, int player_id);
+int matchGirl_get_available_targets_for_placement(game* g, int player_id, int* target_list);
+
 #endif // MATCHGIRL_FUNCTIONS_H

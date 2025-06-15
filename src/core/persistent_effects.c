@@ -632,3 +632,255 @@ void cleanup_play_area(game* g, int player_id, cleanup_phase_t phase) {
     // 6. 記錄詳細清理日誌
     log_cleanup_details(player_id, new_effect_count, removed_poison_cards);
 }
+
+/* ============================================================================
+ * 火柴女孩被動效果整合函數實作
+ * ============================================================================ */
+
+/**
+ * 初始化火柴女孩被動效果系統
+ * @param player_id 玩家ID
+ */
+void initialize_match_girl_effects(int player_id) {
+    if (player_id < 0 || player_id >= 4) {
+        log_error("Invalid player_id for match girl effects: %d", player_id);
+        return;
+    }
+    
+    player_extensions* ext = &g_player_extensions[player_id];
+    
+    // 重設所有被動效果
+    memset(&ext->match_girl_effects, 0, sizeof(ext->match_girl_effects));
+    memset(&ext->match_deck_system, 0, sizeof(ext->match_deck_system));
+    
+    // 初始化火柴牌庫
+    ext->match_deck_system.match_count = 12;
+    for (int i = 0; i < 12; i++) {
+        ext->match_deck_system.match_deck[i] = 134; // 火柴牌ID
+    }
+    ext->match_deck_system.match_deck_visible = true;
+    ext->match_deck_system.matches_placed_this_turn = 0;
+    
+    log_engine("Successfully initialized match girl effects for player %d", player_id);
+}
+
+/**
+ * 更新蛻變卡被動效果狀態
+ * @param player_id 玩家ID
+ * @param metamorphosis_id 蛻變卡ID (163-168)
+ * @param active 是否啟用
+ */
+void update_match_girl_metamorphosis_state(int player_id, int metamorphosis_id, bool active) {
+    if (player_id < 0 || player_id >= 4) {
+        log_error("Invalid player_id for metamorphosis state: %d", player_id);
+        return;
+    }
+    
+    player_extensions* ext = &g_player_extensions[player_id];
+    int8_t value = active ? 1 : 0;
+    
+    switch (metamorphosis_id) {
+        case 163: // 痛苦的儀式
+            ext->match_girl_effects.painful_ritual_active = value;
+            log_engine("Player %d: Painful Ritual (163) %s", player_id, active ? "activated" : "deactivated");
+            break;
+        case 164: // 放縱的渴望
+            ext->match_girl_effects.indulgent_desire_active = value;
+            log_engine("Player %d: Indulgent Desire (164) %s", player_id, active ? "activated" : "deactivated");
+            break;
+        case 165: // 魔鬼的凝視
+            ext->match_girl_effects.devil_gaze_active = value;
+            log_engine("Player %d: Devil's Gaze (165) %s", player_id, active ? "activated" : "deactivated");
+            break;
+        case 166: // 火焰的捉弄
+            ext->match_girl_effects.flame_trickery_active = value;
+            log_engine("Player %d: Flame Trickery (166) %s", player_id, active ? "activated" : "deactivated");
+            break;
+        case 167: // 欲望的捉弄
+            ext->match_girl_effects.desire_trickery_active = value;
+            log_engine("Player %d: Desire Trickery (167) %s", player_id, active ? "activated" : "deactivated");
+            break;
+        case 168: // 命運的捉弄
+            ext->match_girl_effects.fate_trickery_active = value;
+            log_engine("Player %d: Fate Trickery (168) %s", player_id, active ? "activated" : "deactivated");
+            break;
+        default:
+            log_error("Unknown metamorphosis ID: %d", metamorphosis_id);
+            break;
+    }
+}
+
+/**
+ * 觸發火柴女孩被動效果
+ * @param g 遊戲狀態
+ * @param player_id 玩家ID
+ * @param trigger_type 觸發類型
+ * @param target_id 目標ID
+ */
+void trigger_match_girl_passive_effects(game* g, int player_id, int trigger_type, int target_id) {
+    if (!g || player_id < 0 || player_id >= 4) {
+        log_error("Invalid parameters for trigger_match_girl_passive_effects");
+        return;
+    }
+    
+    player_extensions* ext = &g_player_extensions[player_id];
+    
+    switch (trigger_type) {
+        case 1: // 攻擊觸發
+            if (ext->match_girl_effects.painful_ritual_active) {
+                log_engine("Triggering Painful Ritual passive effect for player %d", player_id);
+                // 這裡會調用具體的蛻變效果函數
+            }
+            break;
+        case 2: // 防禦觸發
+            if (ext->match_girl_effects.indulgent_desire_active) {
+                log_engine("Triggering Indulgent Desire passive effect for player %d", player_id);
+                // 這裡會調用具體的蛻變效果函數
+            }
+            break;
+        case 3: // 受傷觸發
+            if (ext->match_girl_effects.devil_gaze_active) {
+                log_engine("Triggering Devil's Gaze passive effect for player %d", player_id);
+                // 這裡會調用具體的蛻變效果函數
+            }
+            break;
+        default:
+            log_debug("Unknown trigger type: %d", trigger_type);
+            break;
+    }
+}
+
+/**
+ * 檢查火柴使用限制
+ * @param player_id 玩家ID
+ * @param match_use_type 火柴使用類型
+ * @return 是否可以使用
+ */
+bool check_match_restriction(int player_id, int match_use_type) {
+    if (player_id < 0 || player_id >= 4) {
+        return true; // 預設允許
+    }
+    
+    // 檢查是否有其他火柴女孩玩家限制此玩家的火柴使用
+    for (int i = 0; i < 4; i++) {
+        if (i == player_id) continue; // 跳過自己
+        
+        player_extensions* ext = &g_player_extensions[i];
+        
+        switch (match_use_type) {
+            case 0: // 攻擊使用
+                if (ext->match_girl_effects.flame_trickery_active) {
+                    log_engine("Player %d cannot use match as attack due to Flame Trickery from player %d", player_id, i);
+                    return false;
+                }
+                break;
+            case 1: // 防禦使用
+                if (ext->match_girl_effects.desire_trickery_active) {
+                    log_engine("Player %d cannot use match as defense due to Desire Trickery from player %d", player_id, i);
+                    return false;
+                }
+                break;
+            case 2: // 移動使用
+                if (ext->match_girl_effects.fate_trickery_active) {
+                    log_engine("Player %d cannot use match as move due to Fate Trickery from player %d", player_id, i);
+                    return false;
+                }
+                break;
+        }
+    }
+    
+    return true; // 沒有限制
+}
+
+// init_match_deck is implemented in matchGirl_functions.c
+
+/**
+ * 檢查目標是否相鄰
+ * @param g 遊戲狀態
+ * @param player_id 玩家ID
+ * @param target_id 目標ID
+ * @return 是否相鄰
+ */
+bool is_target_adjacent(game* g, int player_id, int target_id) {
+    if (!g || player_id >= 4 || target_id >= 4 || player_id < 0 || target_id < 0) {
+        return false;
+    }
+    
+    // 使用 locate[0] 作為主要位置座標
+    int player_pos = g->players[player_id].locate[0];
+    int target_pos = g->players[target_id].locate[0];
+    
+    // 簡單的相鄰檢查：位置差距為1
+    int distance = abs(player_pos - target_pos);
+    bool adjacent = (distance == 1);
+    
+    log_debug("Adjacency check: Player %d (pos %d) to Player %d (pos %d) = %s", 
+              player_id, player_pos, target_id, target_pos, adjacent ? "adjacent" : "not adjacent");
+    
+    return adjacent;
+}
+
+/**
+ * 從火柴牌庫放置火柴到對手牌庫頂
+ * @param g 遊戲狀態
+ * @param match_girl_id 火柴女孩ID
+ * @param target_id 目標玩家ID
+ * @param count 火柴數量
+ * @return 實際放置的火柴數量
+ */
+int place_match_to_opponent_deck(game* g, int match_girl_id, int target_id, int count) {
+    if (!g || match_girl_id >= 4 || target_id >= 4 || match_girl_id < 0 || target_id < 0) {
+        log_error("Invalid parameters for place_match_to_opponent_deck");
+        return 0;
+    }
+    
+    player_extensions* ext = &g_player_extensions[match_girl_id];
+    player* target = &g->players[target_id];
+    
+    // 檢查相鄰條件
+    if (!is_target_adjacent(g, match_girl_id, target_id)) {
+        log_engine("Target not adjacent, cannot place matches");
+        return 0;
+    }
+    
+    // 檢查每回合限制
+    if (ext->match_deck_system.matches_placed_this_turn >= 1) {
+        log_engine("Already placed match this turn");
+        return 0;
+    }
+    
+    // 計算實際放置數量
+    int actual_count = (count < ext->match_deck_system.match_count) ? 
+                       count : ext->match_deck_system.match_count;
+    
+    if (actual_count <= 0) {
+        log_engine("No matches available to place");
+        return 0;
+    }
+    
+    // 執行放置 - 使用 pushbackVector 而不是 vector_insert
+    for (int i = 0; i < actual_count; i++) {
+        pushbackVector(&target->deck, 134);
+        ext->match_deck_system.match_count--;
+    }
+    
+    ext->match_deck_system.matches_placed_this_turn += actual_count;
+    log_engine("Placed %d matches to player %d's deck", actual_count, target_id);
+    
+    return actual_count;
+}
+
+/**
+ * 重設回合計數器
+ * @param player_id 玩家ID
+ */
+void reset_turn_counters(int player_id) {
+    if (player_id < 0 || player_id >= 4) {
+        return;
+    }
+    
+    player_extensions* ext = &g_player_extensions[player_id];
+    ext->match_deck_system.matches_placed_this_turn = 0;
+    
+    log_debug("Reset turn counters for player %d", player_id);
+}

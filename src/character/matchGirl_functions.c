@@ -3,6 +3,12 @@
 #include "../util/card.h"
 #include "../util/card_data.h"
 
+/* ============================================================================
+ * Phase 3-4: 被動效果系統與火柴牌庫管理
+ * ============================================================================ */
+
+#include "../core/persistent_effects.h"
+
 // 火柴女孩專屬函數實作
 // 使用 API/architecture.h 中定義的 matchGirl.remindMatch 和 pushedMatch
 
@@ -750,4 +756,317 @@ bool execute_match_girl_card_effect(game* g, uint8_t player_id, int32_t card_id,
     // 暫時返回未實現狀態
     result->error_message = "Match Girl card effects not fully implemented yet";
     return false;
+}
+
+// ===== Phase 3: 被動效果系統實作 =====
+
+/**
+ * 檢查蛻變卡被動效果是否應該觸發
+ * @param p 玩家指標
+ * @param metamorphosis_id 蛻變卡ID (163-168)
+ * @param trigger 觸發類型
+ * @return 是否應該觸發
+ */
+bool matchGirl_check_metamorphosis_passive(player* p, int metamorphosis_id, trigger_type trigger) {
+    // 檢查玩家是否擁有該蛻變卡
+    if (!matchGirl_has_metamorphosis_card(p, metamorphosis_id)) {
+        return false;
+    }
+    
+    // 根據蛻變卡ID和觸發類型判斷
+    switch (metamorphosis_id) {
+        case 163: // 痛苦的儀式
+            return (trigger == TRIGGER_ON_ATTACK);
+            
+        case 164: // 放縱的渴望
+            return (trigger == TRIGGER_ON_DEFENSE);
+            
+        case 165: // 魔鬼的凝視
+            return (trigger == TRIGGER_ON_DAMAGE);
+            
+        case 166: // 火焰的捉弄
+        case 167: // 欲望的捉弄
+        case 168: // 命運的捉弄
+            return (trigger == TRIGGER_ON_OPPONENT_MATCH_USE);
+            
+        default:
+            return false;
+    }
+}
+
+/**
+ * 應用蛻變卡被動效果
+ * @param p 玩家指標
+ * @param metamorphosis_id 蛻變卡ID
+ * @param g 遊戲狀態指標
+ */
+void matchGirl_apply_metamorphosis_effect(player* p, int metamorphosis_id, game* g) {
+    // 這個函數負責實際觸發效果，設置遊戲狀態為 RECYCLE_MATCH
+    // 具體的效果實作在對應的蛻變函數中
+    
+    int player_id = -1;
+    // 找到玩家ID
+    for (int i = 0; i < 4; i++) {
+        if (&g->players[i] == p) {
+            player_id = i;
+            break;
+        }
+    }
+    
+    if (player_id == -1) return;
+    
+    switch (metamorphosis_id) {
+        case 163: // 痛苦的儀式
+        case 164: // 放縱的渴望
+        case 165: // 魔鬼的凝視
+            // 這些效果需要進入 RECYCLE_MATCH 狀態讓玩家選擇是否回收火柴
+            g->status = RECYCLE_MATCH;
+            g->now_turn_player_id = player_id;
+            break;
+            
+        case 166: // 火焰的捉弄
+        case 167: // 欲望的捉弄
+        case 168: // 命運的捉弄
+            // 這些是即時觸發的能量獲得效果
+            matchGirl_gain_energy_from_opponent_match(p, g);
+            break;
+    }
+}
+
+/**
+ * 檢查火柴牌是否可以作為指定類型使用
+ * @param p 玩家指標
+ * @param type 使用類型
+ * @return 是否可以使用
+ */
+bool matchGirl_can_use_match_as_type(player* p, match_use_type type) {
+    // 檢查是否有對應的限制蛻變卡
+    switch (type) {
+        case MATCH_AS_ATTACK:
+            // 火焰的捉弄 (166) - 火柴不能作為攻擊牌使用
+            return !matchGirl_has_metamorphosis_card(p, 166);
+            
+        case MATCH_AS_DEFENSE:
+            // 欲望的捉弄 (167) - 火柴不能作為防禦牌使用
+            return !matchGirl_has_metamorphosis_card(p, 167);
+            
+        case MATCH_AS_MOVE:
+            // 命運的捉弄 (168) - 火柴不能作為移動牌使用
+            return !matchGirl_has_metamorphosis_card(p, 168);
+            
+        default:
+            return true;
+    }
+}
+
+/**
+ * 從對手使用火柴獲得能量
+ * @param p 玩家指標
+ * @param g 遊戲狀態指標
+ */
+void matchGirl_gain_energy_from_opponent_match(player* p, game* g) {
+    // 檢查擁有哪些捉弄系列蛻變卡，每張都會觸發額外能量
+    int energy_gain = 0;
+    
+    if (matchGirl_has_metamorphosis_card(p, 166)) { // 火焰的捉弄
+        energy_gain += matchGirl_flame_trickery_metamorphosis(g,
+            (p - g->players)); // 計算玩家ID
+    }
+    
+    if (matchGirl_has_metamorphosis_card(p, 167)) { // 欲望的捉弄
+        energy_gain += matchGirl_desire_trickery_metamorphosis(g,
+            (p - g->players));
+    }
+    
+    if (matchGirl_has_metamorphosis_card(p, 168)) { // 命運的捉弄
+        energy_gain += matchGirl_fate_trickery_metamorphosis(g,
+            (p - g->players));
+    }
+}
+
+/**
+ * 攻擊被動效果觸發
+ * @param g 遊戲狀態指標
+ * @param player_id 攻击者ID
+ * @param target_id 目標ID
+ */
+void matchGirl_trigger_attack_passive(game* g, int player_id, int target_id) {
+    player* p = &g->players[player_id];
+    
+    // 檢查是否有痛苦的儀式 (163)
+    if (matchGirl_check_metamorphosis_passive(p, 163, TRIGGER_ON_ATTACK)) {
+        matchGirl_apply_metamorphosis_effect(p, 163, g);
+    }
+}
+
+/**
+ * 防禦被動效果觸發
+ * @param g 遊戲狀態指標
+ * @param player_id 防禦者ID
+ * @param target_id 目標ID
+ */
+void matchGirl_trigger_defense_passive(game* g, int player_id, int target_id) {
+    player* p = &g->players[player_id];
+    
+    // 檢查是否有放縱的渴望 (164)
+    if (matchGirl_check_metamorphosis_passive(p, 164, TRIGGER_ON_DEFENSE)) {
+        matchGirl_apply_metamorphosis_effect(p, 164, g);
+    }
+}
+
+/**
+ * 受傷被動效果觸發
+ * @param g 遊戲狀態指標
+ * @param player_id 受傷者ID
+ * @param target_id 攻击者ID
+ */
+void matchGirl_trigger_damage_passive(game* g, int player_id, int target_id) {
+    player* p = &g->players[player_id];
+    
+    // 檢查是否有魔鬼的凝視 (165)
+    if (matchGirl_check_metamorphosis_passive(p, 165, TRIGGER_ON_DAMAGE)) {
+        matchGirl_apply_metamorphosis_effect(p, 165, g);
+    }
+}
+
+/**
+ * 對手使用火柴被動效果觸發
+ * @param g 遊戲狀態指標
+ * @param opponent_id 火柴女孩玩家ID
+ * @param match_user_id 使用火柴的玩家ID
+ */
+void matchGirl_trigger_opponent_match_passive(game* g, int opponent_id, int match_user_id) {
+    player* match_girl = &g->players[opponent_id];
+    
+    // 檢查捉弄系列蛻變卡並觸發能量獲得
+    if (matchGirl_check_metamorphosis_passive(match_girl, 166, TRIGGER_ON_OPPONENT_MATCH_USE) ||
+        matchGirl_check_metamorphosis_passive(match_girl, 167, TRIGGER_ON_OPPONENT_MATCH_USE) ||
+        matchGirl_check_metamorphosis_passive(match_girl, 168, TRIGGER_ON_OPPONENT_MATCH_USE)) {
+        
+        matchGirl_gain_energy_from_opponent_match(match_girl, g);
+    }
+}
+
+/**
+ * 初始化火柴牌庫系統
+ * @param player_id 玩家ID
+ */
+void init_match_deck(int player_id) {
+    if (player_id < 0 || player_id >= 4) return;
+    
+    player_extensions* ext = &g_player_extensions[player_id];
+    ext->match_deck_system.match_count = 12;
+    
+    for (int i = 0; i < 12; i++) {
+        ext->match_deck_system.match_deck[i] = 134; // 火柴牌ID
+    }
+    
+    ext->match_deck_system.match_deck_visible = true;
+    ext->match_deck_system.matches_placed_this_turn = 0;
+    
+    log_engine("Initialized match deck for player %d with 12 matches", player_id);
+}
+
+/**
+ * 增強版痛苦的儀式蛻變效果（整合事件系統）
+ * @param g 遊戲狀態
+ * @param player_id 玩家ID
+ * @param target_id 目標ID
+ * @return 增加的傷害值
+ */
+int matchGirl_painful_ritual_metamorphosis_enhanced(game* g, int player_id, int target_id) {
+    if (!g || player_id >= 4 || player_id < 0) return 0;
+    
+    player* p = &g->players[player_id];
+    
+    // 檢查是否有痛苦的儀式蛻變卡
+    if (!matchGirl_has_metamorphosis_card(p, 163)) {
+        return 0;
+    }
+    
+    // 執行原有的痛苦的儀式效果
+    int base_damage = matchGirl_painful_ritual_metamorphosis(g, player_id, target_id);
+    
+    log_engine("Enhanced Painful Ritual triggered: +%d damage", base_damage);
+    return base_damage;
+}
+
+/**
+ * 增強版放縱的渴望蛻變效果（整合事件系統）
+ * @param g 遊戲狀態
+ * @param player_id 玩家ID
+ * @param target_id 目標ID
+ * @return 是否成功執行
+ */
+int matchGirl_indulgent_desire_metamorphosis_enhanced(game* g, int player_id, int target_id) {
+    if (!g || player_id >= 4 || player_id < 0) return 0;
+    
+    player* p = &g->players[player_id];
+    
+    // 檢查是否有放縱的渴望蛻變卡
+    if (!matchGirl_has_metamorphosis_card(p, 164)) {
+        return 0;
+    }
+    
+    // 執行原有的放縱的渴望效果
+    int result = matchGirl_indulgent_desire_metamorphosis(g, player_id, target_id);
+    
+    log_engine("Enhanced Indulgent Desire triggered: drew card");
+    return result;
+}
+
+/**
+ * 增強版魔鬼的凝視蛻變效果（整合事件系統）
+ * @param g 遊戲狀態
+ * @param player_id 玩家ID
+ * @param target_id 目標ID
+ * @param direction 移動方向
+ * @return 是否成功執行
+ */
+int matchGirl_devil_gaze_metamorphosis_enhanced(game* g, int player_id, int target_id, int direction) {
+    if (!g || player_id >= 4 || player_id < 0) return 0;
+    
+    player* p = &g->players[player_id];
+    
+    // 檢查是否有魔鬼的凝視蛻變卡
+    if (!matchGirl_has_metamorphosis_card(p, 165)) {
+        return 0;
+    }
+    
+    // 執行原有的魔鬼的凝視效果
+    int result = matchGirl_devil_gaze_metamorphosis(g, player_id, target_id, direction);
+    
+    log_engine("Enhanced Devil's Gaze triggered: moved 1 space");
+    return result;
+}
+
+/**
+ * 檢查玩家是否擁有指定蛻變卡
+ * @param p 玩家指標
+ * @param metamorphosis_id 蛻變卡ID (163-168)
+ * @return 是否擁有
+ */
+bool matchGirl_has_metamorphosis_card(player* p, int metamorphosis_id) {
+    for (int i = 0; i < p->metamorphosis.SIZE; i++) {
+        if (p->metamorphosis.array[i] == metamorphosis_id) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/**
+ * 獲取指定蛻變卡的數量
+ * @param p 玩家指標
+ * @param metamorphosis_id 蛻變卡ID
+ * @return 蛻變卡數量
+ */
+int matchGirl_get_metamorphosis_count(player* p, int metamorphosis_id) {
+    int count = 0;
+    for (int i = 0; i < p->metamorphosis.SIZE; i++) {
+        if (p->metamorphosis.array[i] == metamorphosis_id) {
+            count++;
+        }
+    }
+    return count;
 }

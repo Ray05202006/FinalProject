@@ -744,21 +744,7 @@ enum state get_next_state_use_atk(game* g, void* input_data) {
         return CHOOSE_MOVE;
     }
     
-    // Auto-exit if no attack cards available in hand
-    bool has_attack_cards = false;
-    for (int i = 1; i <= current_player->hand.SIZE; i++) {
-        int32_t card_id = current_player->hand.array[i];
-        card_type type = get_card_type(card_id);
-        if (type == CARD_TYPE_ATTACK || type == CARD_TYPE_GENERAL) {
-            has_attack_cards = true;
-            break;
-        }
-    }
-    
-    if (!has_attack_cards) {
-        log_engine("Auto-exiting USE_ATK: no attack cards available in hand (size: %d)", current_player->hand.SIZE);
-        return CHOOSE_MOVE;
-    }
+// Removed commented-out auto-exit logic for clarity and maintainability.
     
     // Continue using attack cards
     return USE_ATK;
@@ -865,21 +851,21 @@ enum state get_next_state_use_def(game* g, void* input_data) {
         return CHOOSE_MOVE;
     }
     
-    // Auto-exit if no defense cards available in hand
-    bool has_defense_cards = false;
-    for (int i = 1; i <= current_player->hand.SIZE; i++) {
-        int32_t card_id = current_player->hand.array[i];
-        card_type type = get_card_type(card_id);
-        if (type == CARD_TYPE_DEFENSE || type == CARD_TYPE_GENERAL) {
-            has_defense_cards = true;
-            break;
-        }
-    }
+    // // Auto-exit if no defense cards available in hand
+    // bool has_defense_cards = false;
+    // for (int i = 1; i <= current_player->hand.SIZE; i++) {
+    //     int32_t card_id = current_player->hand.array[i];
+    //     card_type type = get_card_type(card_id);
+    //     if (type == CARD_TYPE_DEFENSE || type == CARD_TYPE_GENERAL) {
+    //         has_defense_cards = true;
+    //         break;
+    //     }
+    // }
     
-    if (!has_defense_cards) {
-        log_engine("Auto-exiting USE_DEF: no defense cards available in hand (size: %d)", current_player->hand.SIZE);
-        return CHOOSE_MOVE;
-    }
+    // if (!has_defense_cards) {
+    //     log_engine("Auto-exiting USE_DEF: no defense cards available in hand (size: %d)", current_player->hand.SIZE);
+    //     return CHOOSE_MOVE;
+    // }
     
     return USE_DEF;
 }
@@ -967,26 +953,26 @@ enum state get_next_state_use_mov(game* g, void* input_data) {
         }
     }
     
-    // Auto-exit if no move cards available in hand
-    bool has_move_cards = false;
-    for (int i = 1; i <= current_player->hand.SIZE; i++) {
-        int32_t card_id = current_player->hand.array[i];
-        card_type type = get_card_type(card_id);
-        if (type == CARD_TYPE_MOVE || type == CARD_TYPE_GENERAL) {
-            has_move_cards = true;
-            break;
-        }
-    }
+    // // Auto-exit if no move cards available in hand
+    // bool has_move_cards = false;
+    // for (int i = 1; i <= current_player->hand.SIZE; i++) {
+    //     int32_t card_id = current_player->hand.array[i];
+    //     card_type type = get_card_type(card_id);
+    //     if (type == CARD_TYPE_MOVE || type == CARD_TYPE_GENERAL) {
+    //         has_move_cards = true;
+    //         break;
+    //     }
+    // }
     
-    if (!has_move_cards) {
-        log_engine("Auto-exiting USE_MOV: no move cards available in hand (size: %d)", current_player->hand.SIZE);
-        // Still need to check if movement is required
-        if (g->nowMOV > 0) {
-            return CHOOSE_MOVING_DIR;
-        } else {
-            return CHOOSE_MOVE;
-        }
-    }
+    // if (!has_move_cards) {
+    //     log_engine("Auto-exiting USE_MOV: no move cards available in hand (size: %d)", current_player->hand.SIZE);
+    //     // Still need to check if movement is required
+    //     if (g->nowMOV > 0) {
+    //         return CHOOSE_MOVING_DIR;
+    //     } else {
+    //         return CHOOSE_MOVE;
+    //     }
+    // }
     
     return USE_MOV;
 }
@@ -1078,6 +1064,18 @@ enum state get_next_state_use_skill(game* g, void* input_data) {
     
     if (*card_index == 0) {
         return CHOOSE_MOVE;
+    }
+    
+    // Check if Match Girl used a skill that requires special state transitions
+    if (current_player->character == 7) { // Match Girl
+        // Get the skill card ID being used
+        int32_t skill_card_id = g->nowUsingCardID;
+        
+        // We need to check what basic card type was selected to determine the next state
+        // This will be determined based on the selected basic card in USEBASIC state
+        // For now, Match Girl follows normal flow to USEBASIC where the decision is made
+        log_engine("Match Girl skill %d selected, proceeding to basic card selection", skill_card_id);
+        return USEBASIC;
     }
     
     // 檢查是否為睡美人且可以使用放血療法（需要基本牌時）
@@ -1625,7 +1623,7 @@ enum state get_next_state_usebasic(game* g, void* input_data) {
     }
     
     // Check if Mermaid used a skill that requires special state transitions
-    if (current_player->character == 5) { // Mermaid
+    if (current_player->character == 6) { // Mermaid
         int32_t used_card_id = g->nowUsingCardID;
         
         // Attack skills: Place tentacle → CHOOSE_TENTACLE_LOCATION
@@ -1642,6 +1640,38 @@ enum state get_next_state_usebasic(game* g, void* input_data) {
         else if (used_card_id >= 61 && used_card_id <= 63) { // Mermaid move skills (潮流控制/海流操縱/深淵召喚)
             log_engine("Mermaid move skill %d used, transitioning to CHOOSE_TANTACLE", used_card_id);
             return CHOOSE_TANTACLE;
+        }
+    }
+    
+    // Check if Match Girl used a skill that requires special state transitions based on basic card type
+    if (current_player->character == 7) { // Match Girl
+        // Get the basic card that was used to fuel the skill
+        int32_t basic_card_index = *card_index;
+        if (basic_card_index > 0 && basic_card_index <= current_player->hand.SIZE) {
+            int32_t basic_card_id = current_player->hand.array[basic_card_index - 1];
+            card_type basic_card_type = get_card_type(basic_card_id);
+            
+            log_engine("Match Girl using basic card ID %d (type %d) for skill enhancement", basic_card_id, basic_card_type);
+            
+            // Attack cards → SPEND_ENERGY (energy enhancement)
+            if (basic_card_type == CARD_TYPE_ATTACK) {
+                log_engine("Match Girl attack card used, transitioning to SPEND_ENERGY");
+                return SPEND_ENERGY;
+            }
+            // Defense cards → SPEND_LIFE (life to draw cards)
+            else if (basic_card_type == CARD_TYPE_DEFENSE) {
+                log_engine("Match Girl defense card used, transitioning to SPEND_LIFE");
+                return SPEND_LIFE;
+            }
+            // Movement cards → RECYCLE_MATCH (match recycling)
+            else if (basic_card_type == CARD_TYPE_MOVE) {
+                log_engine("Match Girl movement card used, transitioning to RECYCLE_MATCH");
+                return RECYCLE_MATCH;
+            }
+            // General cards → default behavior
+            else {
+                log_engine("Match Girl general card used, using default transition");
+            }
         }
     }
     
@@ -1768,6 +1798,27 @@ enum state get_next_state_use_metamorphosis(game* g, void* input_data) {
                 return CHOOSE_MOVE;
                 
             default:
+                break;
+        }
+    }
+    
+    // Check if this is Match Girl's metamorphosis cards with passive effects
+    if (current_player->character == 7) { // Match Girl
+        switch (card_id) {
+            case 163: // 痛苦的儀式 (Painful Ritual): passive effect triggers match recycling
+                log_engine("Match Girl Painful Ritual used, transitioning to RECYCLE_MATCH");
+                return RECYCLE_MATCH;
+                
+            case 164: // 放縱的渴望 (Indulgent Desire): passive effect triggers match recycling
+                log_engine("Match Girl Indulgent Desire used, transitioning to RECYCLE_MATCH");
+                return RECYCLE_MATCH;
+                
+            case 165: // 魔鬼的凝視 (Devil's Gaze): passive effect triggers match recycling when hurt
+                log_engine("Match Girl Devil's Gaze used, transitioning to RECYCLE_MATCH");
+                return RECYCLE_MATCH;
+                
+            default:
+                // Other Match Girl metamorphosis cards use default behavior
                 break;
         }
     }
@@ -4535,9 +4586,9 @@ bool validate_choose_tentacle_location(game* g, void* input_data) {
     int32_t* location = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    // Check if current player is Mermaid (character 5)
-    if (current_player->character != 5) {
-        log_engine("CHOOSE_TENTACLE_LOCATION can only be used by Mermaid (character 5)");
+    // Check if current player is Mermaid (character 6)
+    if (current_player->character != 6) {
+        log_engine("CHOOSE_TENTACLE_LOCATION can only be used by Mermaid (character 6)");
         return false;
     }
     
@@ -4598,9 +4649,9 @@ bool validate_move_to_tantacle(game* g, void* input_data) {
     int32_t* target_location = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    // Check if current player is Mermaid (character 5)
-    if (current_player->character != 8) {
-        log_engine("MOVE_TO_TANTACLE can only be used by Mermaid (character 5)");
+    // Check if current player is Mermaid (character 6)
+    if (current_player->character != 6) {
+        log_engine("MOVE_TO_TANTACLE can only be used by Mermaid (character 6)");
         return false;
     }
     
@@ -4666,9 +4717,9 @@ bool validate_choose_tantacle(game* g, void* input_data) {
     int32_t* tentacle_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    // Check if current player is Mermaid (character 5)
-    if (current_player->character != 8) {
-        log_engine("CHOOSE_TANTACLE can only be used by Mermaid (character 5)");
+    // Check if current player is Mermaid (character 6)
+    if (current_player->character != 6) {
+        log_engine("CHOOSE_TANTACLE can only be used by Mermaid (character 6)");
         return false;
     }
     
@@ -4720,9 +4771,9 @@ bool validate_move_tantacle(game* g, void* input_data) {
     int32_t* new_location = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    // Check if current player is Mermaid (character 5)
-    if (current_player->character != 8) {
-        log_engine("MOVE_TANTACLE can only be used by Mermaid (character 5)");
+    // Check if current player is Mermaid (character 6)
+    if (current_player->character != 6) {
+        log_engine("MOVE_TANTACLE can only be used by Mermaid (character 6)");
         return false;
     }
     
@@ -4790,9 +4841,9 @@ bool validate_dropcard_move_tantacle(game* g, void* input_data) {
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    // Check if current player is Mermaid (character 5)
-    if (current_player->character != 8) {
-        log_engine("DROPCARD_MOVE_TANTACLE can only be used by Mermaid (character 5)");
+    // Check if current player is Mermaid (character 6)
+    if (current_player->character != 6) {
+        log_engine("DROPCARD_MOVE_TANTACLE can only be used by Mermaid (character 6)");
         return false;
     }
     

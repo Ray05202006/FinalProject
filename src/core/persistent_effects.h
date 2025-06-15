@@ -54,6 +54,26 @@ typedef struct {
         int8_t enlightened_resolve_damage;     // 頓悟的決心持續傷害值
         int8_t painful_purification_damage;    // 痛徹的淨化持續傷害值
     } kaguya_effects;
+    
+    // 火柴女孩持續效果
+    struct {
+        int8_t painful_ritual_active;          // 痛苦的儀式是否啟用
+        int8_t indulgent_desire_active;        // 放縱的渴望是否啟用
+        int8_t devil_gaze_active;              // 魔鬼的凝視是否啟用
+        int8_t flame_trickery_active;          // 火焰的捉弄是否啟用
+        int8_t desire_trickery_active;         // 欲望的捉弄是否啟用
+        int8_t fate_trickery_active;           // 命運的捉弄是否啟用
+        int8_t match_restriction_flags;        // 火柴限制標記位 (bit 0:攻擊, bit 1:防禦, bit 2:移動)
+        int8_t pending_metamorphosis_trigger;  // 等待觸發的蛻變效果ID
+    } match_girl_effects;
+    
+    // 火柴牌庫管理系統
+    struct {
+        int match_deck[12];                    // 火柴牌庫，最多12張
+        int match_count;                       // 當前火柴數量
+        bool match_deck_visible;               // 是否正面朝上
+        int matches_placed_this_turn;          // 本回合已放置火柴數
+    } match_deck_system;
 } player_extensions;
 
 // 全域玩家擴展陣列（最多4個玩家）
@@ -89,5 +109,17 @@ int calculate_o_value(int card_id);
 void log_engine(const char* format, ...);
 void log_debug(const char* format, ...);
 void log_error(const char* format, ...);
+
+// 火柴女孩被動效果整合函數
+void initialize_match_girl_effects(int player_id);
+void update_match_girl_metamorphosis_state(int player_id, int metamorphosis_id, bool active);
+void trigger_match_girl_passive_effects(game* g, int player_id, int trigger_type, int target_id);
+bool check_match_restriction(int player_id, int match_use_type);
+
+// 火柴牌庫管理函數
+void init_match_deck(int player_id);
+int place_match_to_opponent_deck(game* g, int match_girl_id, int target_id, int count);
+bool is_target_adjacent(game* g, int player_id, int target_id);
+void reset_turn_counters(int player_id);
 
 #endif // PERSISTENT_EFFECTS_H
