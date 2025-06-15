@@ -37,6 +37,7 @@ bool snowWhite_execute_toxic_erosion(game* g, uint8_t player_id, card_effect_res
 bool snowWhite_execute_pure_poison(game* g, uint8_t player_id, card_effect_result* result);
 
 // ========== Helper Functions ==========
+void snowWhite_init_poison_system(player* p);
 bool snowWhite_validate_target_in_range(game* g, uint8_t player_id, uint8_t target_id, int range);
 int snowWhite_calculate_o_value(game* g, uint8_t player_id);
 void snowWhite_place_adjacent_to_target(game* g, uint8_t player_id, uint8_t target_id);

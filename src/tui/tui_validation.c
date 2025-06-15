@@ -43,6 +43,27 @@ validation_result validate_choose_move_input(int action, game* g) {
     
     switch (action) {
         case 0: // Focus
+            // Focus只能在回合的首次行動時使用
+            // 由於無法準確追蹤首次行動，我們使用保守的啟發式方法
+            // 檢查是否有跡象表明已經進行過行動
+            bool likely_not_first_action = false;
+            
+            // 如果有任何基礎行動痕跡，很可能不是首次行動
+            if (g->nowATK > 0 || g->nowDEF > 0 || g->nowMOV > 0 || g->totalDamage > 0) {
+                likely_not_first_action = true;
+            }
+            
+            // 如果玩家能量顯著減少，可能已經進行過購買等行動
+            // 這是啟發式判斷，不是完美的
+            if (current_player->energy < 6 && current_player->energy > 0) {
+                // 中等能量時謹慎允許Focus，但給予警告
+                // 實際上應該由玩家自己判斷是否為首次行動
+            }
+            
+            if (likely_not_first_action) {
+                return create_invalid_result("Focus can only be used as the first action of the turn");
+            }
+            
             if (current_player->hand.SIZE == 0 && current_player->graveyard.SIZE == 0) {
                 return create_invalid_result("No cards to focus (hand and graveyard empty)");
             }

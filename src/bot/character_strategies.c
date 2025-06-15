@@ -641,7 +641,8 @@ action_priority_t red_hood_get_action_priority(game* g, uint8_t player_id) {
     priority.priorities[4] = (p->energy >= 6) ? 0.5f : 0.2f;
     
     priority.actions[5] = BOT_ACTION_FOCUS;
-    priority.priorities[5] = (p->energy < 3) ? 0.4f : 0.1f;
+    // Bot永遠不使用Focus（無法準確追蹤首次行動）
+    priority.priorities[5] = 0.0f;
     
     priority.actions[6] = BOT_ACTION_END_TURN;
     priority.priorities[6] = 0.05f;
@@ -676,7 +677,8 @@ action_priority_t snow_white_get_action_priority(game* g, uint8_t player_id) {
     priority.priorities[5] = 0.4f;
     
     priority.actions[6] = BOT_ACTION_FOCUS;
-    priority.priorities[6] = (p->energy < 3) ? 0.3f : 0.1f;
+    // Bot永遠不使用Focus（無法準確追蹤首次行動）
+    priority.priorities[6] = 0.0f;
     
     priority.actions[7] = BOT_ACTION_END_TURN;
     priority.priorities[7] = 0.05f;
@@ -721,7 +723,8 @@ action_priority_t sleeping_beauty_get_action_priority(game* g, uint8_t player_id
         priority.priorities[2] = (p->sleepingBeauty.AWAKEN_TOKEN >= 3) ? 0.7f : 0.4f;
         
         priority.actions[3] = BOT_ACTION_FOCUS;
-        priority.priorities[3] = 0.5f;
+        // Bot永遠不使用Focus（無法準確追蹤首次行動）
+        priority.priorities[3] = 0.0f;
         
         priority.actions[4] = BOT_ACTION_BUY;
         priority.priorities[4] = 0.3f;
