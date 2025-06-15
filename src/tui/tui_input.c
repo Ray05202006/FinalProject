@@ -209,6 +209,141 @@ void process_game_state_input(int ch, game *current_game_state) {
                 }
             }
             break;
+            
+        case USE_ATK:
+            if (ch == 27) { // ESC key - stop using attack cards
+                int32_t stop_action = 0;
+                log_tui("ESC: Sending stop action (0) to engine for USE_ATK");
+                send_data(&stop_action, sizeof(stop_action));
+                mvprintw(LINES - 1, 0, "                                                              ");
+            } else if (ch >= '1' && ch <= '9') {
+                int card_idx;
+                int hand_size = current_game_state->players[0].hand.SIZE;
+                
+                if (hand_size == 0) {
+                    mvprintw(LINES - 1, 0, "ERROR: No cards in hand");
+                    refresh();
+                    break;
+                }
+                
+                if (hand_size <= 9) {
+                    card_idx = ch - '0';
+                } else {
+                    card_idx = get_multi_digit_input("Attack card", hand_size);
+                    if (card_idx == -1) {
+                        break;
+                    }
+                }
+                
+                if (card_idx <= hand_size) {
+                    log_tui("Selected card index: %d", card_idx);
+                    send_data(&card_idx, sizeof(card_idx));
+                    mvprintw(LINES - 1, 0, "                                                              ");
+                } else {
+                    mvprintw(LINES - 1, 0, "ERROR: Invalid card index");
+                    refresh();
+                }
+            } else if (ch == '\n' || ch == '\r') {
+                int hand_size = current_game_state->players[0].hand.SIZE;
+                if (hand_size > 9) {
+                    int card_idx = get_multi_digit_input("Attack card", hand_size);
+                    if (card_idx != -1 && card_idx <= hand_size) {
+                        send_data(&card_idx, sizeof(card_idx));
+                        mvprintw(LINES - 1, 0, "                                                              ");
+                    }
+                }
+            }
+            break;
+            
+        case USE_DEF:
+            if (ch == 27) { // ESC key - stop using defense cards
+                int32_t stop_action = 0;
+                log_tui("ESC: Sending stop action (0) to engine for USE_DEF");
+                send_data(&stop_action, sizeof(stop_action));
+                mvprintw(LINES - 1, 0, "                                                              ");
+            } else if (ch >= '1' && ch <= '9') {
+                int card_idx;
+                int hand_size = current_game_state->players[0].hand.SIZE;
+                
+                if (hand_size == 0) {
+                    mvprintw(LINES - 1, 0, "ERROR: No cards in hand");
+                    refresh();
+                    break;
+                }
+                
+                if (hand_size <= 9) {
+                    card_idx = ch - '0';
+                } else {
+                    card_idx = get_multi_digit_input("Defense card", hand_size);
+                    if (card_idx == -1) {
+                        break;
+                    }
+                }
+                
+                if (card_idx <= hand_size) {
+                    log_tui("Selected card index: %d", card_idx);
+                    send_data(&card_idx, sizeof(card_idx));
+                    mvprintw(LINES - 1, 0, "                                                              ");
+                } else {
+                    mvprintw(LINES - 1, 0, "ERROR: Invalid card index");
+                    refresh();
+                }
+            } else if (ch == '\n' || ch == '\r') {
+                int hand_size = current_game_state->players[0].hand.SIZE;
+                if (hand_size > 9) {
+                    int card_idx = get_multi_digit_input("Defense card", hand_size);
+                    if (card_idx != -1 && card_idx <= hand_size) {
+                        send_data(&card_idx, sizeof(card_idx));
+                        mvprintw(LINES - 1, 0, "                                                              ");
+                    }
+                }
+            }
+            break;
+            
+        case USE_MOV:
+            if (ch == 27) { // ESC key - stop using move cards
+                int32_t stop_action = 0;
+                log_tui("ESC: Sending stop action (0) to engine for USE_MOV");
+                send_data(&stop_action, sizeof(stop_action));
+                mvprintw(LINES - 1, 0, "                                                              ");
+            } else if (ch >= '1' && ch <= '9') {
+                int card_idx;
+                int hand_size = current_game_state->players[0].hand.SIZE;
+                
+                if (hand_size == 0) {
+                    mvprintw(LINES - 1, 0, "ERROR: No cards in hand");
+                    refresh();
+                    break;
+                }
+                
+                if (hand_size <= 9) {
+                    card_idx = ch - '0';
+                } else {
+                    card_idx = get_multi_digit_input("Move card", hand_size);
+                    if (card_idx == -1) {
+                        break;
+                    }
+                }
+                
+                if (card_idx <= hand_size) {
+                    log_tui("Selected card index: %d", card_idx);
+                    send_data(&card_idx, sizeof(card_idx));
+                    mvprintw(LINES - 1, 0, "                                                              ");
+                } else {
+                    mvprintw(LINES - 1, 0, "ERROR: Invalid card index");
+                    refresh();
+                }
+            } else if (ch == '\n' || ch == '\r') {
+                int hand_size = current_game_state->players[0].hand.SIZE;
+                if (hand_size > 9) {
+                    int card_idx = get_multi_digit_input("Move card", hand_size);
+                    if (card_idx != -1 && card_idx <= hand_size) {
+                        send_data(&card_idx, sizeof(card_idx));
+                        mvprintw(LINES - 1, 0, "                                                              ");
+                    }
+                }
+            }
+            break;
                 
         case REMOVE_HG:
             if (ch == '0') {
