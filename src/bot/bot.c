@@ -63,8 +63,6 @@ int32_t get_bot_decision(game* game_state) {
 }
 
 int32_t bot_decide_choose_move(game* game_state) {
-    uint8_t bot_player_id = game_state->now_turn_player_id;
-    
     // Check if bot should focus (gain energy)
     if (bot_should_focus(game_state)) {
         return 0; // Focus

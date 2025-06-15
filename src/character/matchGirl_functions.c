@@ -1,4 +1,5 @@
 #include "matchGirl_functions.h"
+#include "../core/common.h"
 #include "../../API/architecture.h"
 #include "../util/card.h"
 #include "../util/card_data.h"
@@ -744,6 +745,8 @@ bool execute_match_girl_card_effect(game* g, uint8_t player_id, int32_t card_id,
     
     player* p = &g->players[player_id];
     player* target = (target_id < 4) ? &g->players[target_id] : NULL;
+    UNUSED(p);
+    UNUSED(target);
     
     // Initialize result
     result->success = false;

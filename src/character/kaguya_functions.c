@@ -1219,7 +1219,6 @@ bool kaguya_execute_restless_bloodlust(game* g, uint8_t player_id, uint8_t targe
         return false;
     }
     
-    player* p = &g->players[player_id];
     player_extensions* ext = &g_player_extensions[player_id];
     
     // 設置2回合的躁動血性效果
@@ -1239,7 +1238,6 @@ bool kaguya_execute_destined_judgment(game* g, uint8_t player_id, uint8_t target
         return false;
     }
     
-    player* p = &g->players[player_id];
     player_extensions* ext = &g_player_extensions[player_id];
     
     // 激活注定審判持續效果
@@ -1258,8 +1256,6 @@ bool kaguya_execute_move_skill_1(game* g, uint8_t player_id, card_effect_result*
         if (result) result->error_message = "Invalid parameters for move skill 1";
         return false;
     }
-    
-    player* p = &g->players[player_id];
     
     // 移動技能的基本效果：提供移動值
     g->nowMOV += 1;
@@ -1282,8 +1278,6 @@ bool kaguya_execute_move_skill_2(game* g, uint8_t player_id, card_effect_result*
         return false;
     }
     
-    player* p = &g->players[player_id];
-    
     // 移動技能等級2：提供更多移動值
     g->nowMOV += 2;
     
@@ -1302,8 +1296,6 @@ bool kaguya_execute_move_skill_3(game* g, uint8_t player_id, card_effect_result*
         if (result) result->error_message = "Invalid parameters for move skill 3";
         return false;
     }
-    
-    player* p = &g->players[player_id];
     
     // 移動技能等級3：提供最多移動值
     g->nowMOV += 3;
