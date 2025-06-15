@@ -2,6 +2,7 @@
 #include "tui_validation.h"
 #include "../Interface/interface.h"
 #include "../util/card_data.h"
+#include <unistd.h>
 
 // Helper function to get multi-digit input
 int get_multi_digit_input(const char* prompt, int max_value) {
