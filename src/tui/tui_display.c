@@ -1179,7 +1179,7 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                             if (wide_effect[i] == L'\n') continue; // 如果是字串裡的換行，跳過這個字
                         }
 
-                        mvaddwstr(current_y, effect_start_x + line_len, &wide_effect[i], 1); // 顯示一個字
+                        mvaddnwstr(current_y, effect_start_x + line_len, &wide_effect[i], 1); // 顯示一個字
                         line_len++;
                         }
                     } else {
