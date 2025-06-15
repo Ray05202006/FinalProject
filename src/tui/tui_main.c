@@ -66,7 +66,7 @@ int main() {
     // Pick a random AI character (different from player character)
     int ai_character;
     do {
-        ai_character = rand() % 10; // Random character 0-9
+        ai_character = rand() % 6; // Random character 0-5
     } while (ai_character == player_character);
     
     // Display character selections

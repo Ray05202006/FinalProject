@@ -169,20 +169,9 @@ int32_t bot_decide_skill_usage(game* game_state) {
 }
 
 bool bot_should_focus(game* game_state) {
-    uint8_t bot_player_id = game_state->now_turn_player_id;
-    player* bot_player = &game_state->players[bot_player_id];
-    
-    // Focus is only allowed as the first action of the turn
-    // Remove first_action_of_turn check - not in architecture
-    if (false) { // Always skip this block
-        return false;
-    }
-    
-    // Focus when energy is low and we have cards to remove
-    bool low_energy = bot_player->energy < 3;
-    bool has_cards_to_remove = (bot_player->hand.SIZE > 0 || bot_player->graveyard.SIZE > 0);
-    
-    return low_energy && has_cards_to_remove;
+    // Bot永遠不使用Focus功能
+    // 因為無法準確追蹤首次行動，為避免違規
+    return false;
 }
 
 bool bot_should_attack(game* game_state) {
@@ -329,7 +318,10 @@ bool is_action_valid(game* game_state, bot_action_type_t action) {
     
     switch (action) {
         case BOT_ACTION_FOCUS:
-            return (current_player->hand.SIZE > 0 || current_player->graveyard.SIZE > 0);
+            // Focus只能在回合的首次行動時使用
+            // 由於無法準確追蹤首次行動，為避免違規：
+            // BOT永遠不使用Focus功能
+            return false;
             
         case BOT_ACTION_ATTACK:
             return has_cards_of_type_in_hand(current_player, USE_ATK);
@@ -415,7 +407,7 @@ action_priority_t get_default_action_priority(game* game_state) {
     priority.priorities[4] = 0.4f;
     
     priority.actions[5] = BOT_ACTION_FOCUS;
-    priority.priorities[5] = 0.3f;
+    priority.priorities[5] = 0.1f; // 大幅降低基礎優先級
     
     priority.actions[6] = BOT_ACTION_SPECIAL;
     priority.priorities[6] = 0.6f;
@@ -430,7 +422,7 @@ action_priority_t get_default_action_priority(game* game_state) {
     priority.priorities[9] = 0.9f;
     
     priority.actions[10] = BOT_ACTION_END_TURN;
-    priority.priorities[10] = 0.1f;
+    priority.priorities[10] = 0.05f;
     
     priority.count = 11;
     
@@ -442,11 +434,8 @@ action_priority_t get_default_action_priority(game* game_state) {
         priority.priorities[0] -= 0.2f; // 攻擊
     }
     
-    // 能量不足時提高Focus優先級
-    if (bot_player->energy < 3) {
-        priority.priorities[5] += 0.4f; // Focus
-        priority.priorities[4] -= 0.2f; // 購買
-    }
+    // Bot永遠不使用Focus功能（無法準確追蹤首次行動）
+    priority.priorities[5] = 0.0f;
     
     // 距離遠時提高移動優先級
     int distance = abs(bot_player->locate[0] - opponent->locate[0]);
@@ -464,6 +453,14 @@ action_priority_t get_default_action_priority(game* game_state) {
     // 能量充足時提高購買優先級
     if (bot_player->energy >= 6) {
         priority.priorities[4] += 0.3f; // 購買
+    }
+    
+    // 能量不足時降低需要能量的行動優先級
+    if (bot_player->energy < 3) {
+        priority.priorities[4] -= 0.3f; // 購買
+        if (bot_player->energy == 0) {
+            priority.priorities[4] = 0.01f; // 沒能量不能買
+        }
     }
     
     return priority;
@@ -490,6 +487,17 @@ int32_t get_action_by_priority(game* game_state, action_priority_t* priority_con
         if (validity.valid_actions[action] && current_priority > max_priority) {
             max_priority = current_priority;
             best_action = action;
+        }
+    }
+    
+    // 特殊策略：如果最高優先級行動是Focus且優先級很低，考慮直接結束回合
+    if (best_action == BOT_ACTION_FOCUS && max_priority < 0.15f) {
+        uint8_t bot_player_id = game_state->now_turn_player_id;
+        player* bot_player = &game_state->players[bot_player_id];
+        
+        // 如果能量為0且沒有緊急威脅，直接結束回合可能更好
+        if (bot_player->energy == 0 && bot_player->life > bot_player->maxlife / 2) {
+            return BOT_ACTION_END_TURN;
         }
     }
     
