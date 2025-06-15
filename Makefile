@@ -36,7 +36,8 @@ CORE_SRCS = src/core/game_engine.c \
             src/core/energy_system.c \
             src/core/validation.c \
             src/core/state_machine.c \
-            src/core/persistent_effects.c
+            src/core/persistent_effects.c \
+            src/core/event_system.c
 
 UTIL_SRCS = src/util/card.c \
             src/util/card_data.c \
@@ -115,6 +116,16 @@ $(TEST_TARGET): $(TEST_OBJS) $(CORE_OBJS)
 $(CLEANUP_TEST_TARGET): src/testing/test_cleanup_system.c $(CORE_OBJS)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
 
+# New Phase 3-4 test target
+test_match_girl_phase3_4: test_match_girl_phase3_4.c $(filter-out obj/tui_main.o, $(OBJS))
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+	@echo "Built Match Girl Phase 3-4 test successfully"
+
+# Run the Phase 3-4 test
+run_match_girl_phase3_4: test_match_girl_phase3_4
+	@echo "Running Match Girl Phase 3-4 tests..."
+	./test_match_girl_phase3_4
+
 # Test targets
 test: $(TEST_TARGET)
 	./$(TEST_TARGET)
@@ -168,4 +179,5 @@ info:
 	@echo "Targets: $(TARGET) $(TEST_TARGET)"
 
 # Phony targets
+.PHONY: clean info tui test run_match_girl_phase3_4
 .PHONY: all clean info

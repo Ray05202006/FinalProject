@@ -6,6 +6,9 @@ obj/
 
 # Test files
 src/testing/*
+!src/testing/test_framework.c
+!src/testing/test_framework.h
+!src/testing/test_main.c
 
 # Log files
 *.log

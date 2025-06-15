@@ -1080,6 +1080,18 @@ enum state get_next_state_use_skill(game* g, void* input_data) {
         return CHOOSE_MOVE;
     }
     
+    // Check if Match Girl used a skill that requires special state transitions
+    if (current_player->character == 7) { // Match Girl
+        // Get the skill card ID being used
+        int32_t skill_card_id = g->nowUsingCardID;
+        
+        // We need to check what basic card type was selected to determine the next state
+        // This will be determined based on the selected basic card in USEBASIC state
+        // For now, Match Girl follows normal flow to USEBASIC where the decision is made
+        log_engine("Match Girl skill %d selected, proceeding to basic card selection", skill_card_id);
+        return USEBASIC;
+    }
+    
     // 檢查是否為睡美人且可以使用放血療法（需要基本牌時）
     if (current_player->character == 2 && sleepingBeauty_can_use_bloodletting_therapy(g, g->now_turn_player_id)) {
         log_engine("Sleeping Beauty can use bloodletting therapy, transitioning to LOST_LIFE_FOR_USESKILL");
@@ -1645,6 +1657,38 @@ enum state get_next_state_usebasic(game* g, void* input_data) {
         }
     }
     
+    // Check if Match Girl used a skill that requires special state transitions based on basic card type
+    if (current_player->character == 7) { // Match Girl
+        // Get the basic card that was used to fuel the skill
+        int32_t basic_card_index = *card_index;
+        if (basic_card_index > 0 && basic_card_index <= current_player->hand.SIZE) {
+            int32_t basic_card_id = current_player->hand.array[basic_card_index - 1];
+            card_type basic_card_type = get_card_type(basic_card_id);
+            
+            log_engine("Match Girl using basic card ID %d (type %d) for skill enhancement", basic_card_id, basic_card_type);
+            
+            // Attack cards → SPEND_ENERGY (energy enhancement)
+            if (basic_card_type == CARD_TYPE_ATTACK) {
+                log_engine("Match Girl attack card used, transitioning to SPEND_ENERGY");
+                return SPEND_ENERGY;
+            }
+            // Defense cards → SPEND_LIFE (life to draw cards)
+            else if (basic_card_type == CARD_TYPE_DEFENSE) {
+                log_engine("Match Girl defense card used, transitioning to SPEND_LIFE");
+                return SPEND_LIFE;
+            }
+            // Movement cards → RECYCLE_MATCH (match recycling)
+            else if (basic_card_type == CARD_TYPE_MOVE) {
+                log_engine("Match Girl movement card used, transitioning to RECYCLE_MATCH");
+                return RECYCLE_MATCH;
+            }
+            // General cards → default behavior
+            else {
+                log_engine("Match Girl general card used, using default transition");
+            }
+        }
+    }
+    
     // Other special cases could be added here
     
     // Default return to main menu
@@ -1768,6 +1812,27 @@ enum state get_next_state_use_metamorphosis(game* g, void* input_data) {
                 return CHOOSE_MOVE;
                 
             default:
+                break;
+        }
+    }
+    
+    // Check if this is Match Girl's metamorphosis cards with passive effects
+    if (current_player->character == 7) { // Match Girl
+        switch (card_id) {
+            case 163: // 痛苦的儀式 (Painful Ritual): passive effect triggers match recycling
+                log_engine("Match Girl Painful Ritual used, transitioning to RECYCLE_MATCH");
+                return RECYCLE_MATCH;
+                
+            case 164: // 放縱的渴望 (Indulgent Desire): passive effect triggers match recycling
+                log_engine("Match Girl Indulgent Desire used, transitioning to RECYCLE_MATCH");
+                return RECYCLE_MATCH;
+                
+            case 165: // 魔鬼的凝視 (Devil's Gaze): passive effect triggers match recycling when hurt
+                log_engine("Match Girl Devil's Gaze used, transitioning to RECYCLE_MATCH");
+                return RECYCLE_MATCH;
+                
+            default:
+                // Other Match Girl metamorphosis cards use default behavior
                 break;
         }
     }
