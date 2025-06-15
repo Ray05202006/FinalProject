@@ -1652,7 +1652,7 @@ void display_state_prompts(game *current_game_state) {
             mvprintw(prompt_y, 0, "Select movement card or 0 to stop");
             break;
         case BUY_CARD_TYPE:
-            mvprintw(prompt_y, 0, "Buy card: 1-3:Basic(ATK/DEF/MOV) 4:General -1,-2,-3:Skills(ATK/DEF/MOV) 0:Cancel");
+            mvprintw(prompt_y, 0, "Buy card: 1-10:Basic(atk/def/mov/general) -1,-2,-3:Skills(ATK/DEF/MOV) 0:Cancel");
             break;
         case USE_METAMORPHOSIS:
             mvprintw(prompt_y, 0, "Select metamorphosis card (1-based) or 0 to cancel");

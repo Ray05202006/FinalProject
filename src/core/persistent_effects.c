@@ -610,17 +610,25 @@ void cleanup_play_area(game* g, int player_id, cleanup_phase_t phase) {
     
     scan_play_area_for_effects(p, new_effects, &new_effect_count, &removed_poison_cards);
     
-    // 2. 執行暴力清理（保持現有高效方式）
+    // 2. 修復重大缺陷：將場區卡牌正確轉移到墓地（在清理之前）
+    for (int i = 1; i <= p->usecards.SIZE; i++) {
+        int card_id = p->usecards.array[i];
+        // 將場區卡牌加入墓地並檢查中毒效果
+        add_to_graveyard_with_poison_check(g, p, opponent, card_id);
+        log_engine("場區卡牌轉移到墓地：玩家[P%d] 卡牌ID %d", player_id, card_id);
+    }
+    
+    // 3. 執行場區清理（現在是安全的，因為卡牌已轉移到墓地）
     safe_vector_clear(&p->usecards, "場區清理");
     
-    // 3. 修復：使用正確的 register_persistent_effects 參數
+    // 4. 修復：使用正確的 register_persistent_effects 參數
     register_persistent_effects(g, p, new_effects, new_effect_count);
     
-    // 4. 修復：觸發至純之毒效果（傳遞正確的參數）
+    // 5. 修復：觸發至純之毒效果（傳遞正確的參數）
     if (removed_poison_cards > 0) {
         trigger_pure_poison_for_removed_cards(g, opponent, p, removed_poison_cards);
     }
     
-    // 5. 記錄詳細清理日誌
+    // 6. 記錄詳細清理日誌
     log_cleanup_details(player_id, new_effect_count, removed_poison_cards);
 }
