@@ -86,13 +86,9 @@ void run_tui() {
             game_running = false;
             break;
         }
-        
-        // Handle input only during player's turn
-        printf("[TUI DEBUG] Main loop: now_turn_player_id=%d, state=%d\n",
-               game_state.now_turn_player_id, game_state.status);
+    
         
         if (game_state.now_turn_player_id == 0) { // Human player's turn
-            printf("[TUI DEBUG] Human player turn processing\n");
             refresh();
             // Get input (non-blocking)
             timeout(RESET_TIMEOUT_MS); // 100ms timeout
@@ -119,7 +115,6 @@ void run_tui() {
                 }
             }
         } else { // AI player's turn
-            printf("[TUI DEBUG] AI player turn processing (player %d)\n", game_state.now_turn_player_id);
             // Show AI thinking message
             clear();
             attron(COLOR_PAIR(3)); // Yellow text
@@ -153,12 +148,8 @@ void process_player_input(int ch, game *current_game_state) {
 
 // Enhanced AI decision function using bot module
 void ai_make_decision(game* game_state) {
-    printf("[AI DEBUG] ai_make_decision called for state %d, player %d\n",
-           game_state->status, game_state->now_turn_player_id);
     int32_t decision = get_bot_decision(game_state);
-    printf("[AI DEBUG] Bot decision result: %d\n", decision);
     send_data(&decision, sizeof(decision));
-    printf("[AI DEBUG] Decision sent via send_data\n");
 }
 
 // Simple AI simulation function (kept for backward compatibility)
@@ -286,9 +277,6 @@ bool process_validated_state_input(int key, game* game_state) {
             // Input is valid, send to engine
             log_tui("Validated input %d for state %d", input_value, game_state->status);
             send_data(&input_value, sizeof(input_value));
-            
-            // Show success feedback briefly
-            display_success_message("輸入已確認");
             return true;
         } else {
             // Input is invalid, show error with suggestion
@@ -303,98 +291,6 @@ bool process_validated_state_input(int key, game* game_state) {
     }
     
     return false; // Let other handlers process
-}
-
-// Display error message in a designated area
-void display_error_message(const char* message) {
-    if (!message) return;
-    
-    int rows, cols;
-    getmaxyx(stdscr, rows, cols);
-    
-    // Error display area (just above the prompt area)
-    int error_y = rows /2;
-    int error_x = 0;
-    int max_width = cols - 8;
-    
-    // Clear error area
-    clear();
-    // Display error with red color
-    attron(COLOR_PAIR(1)); // Red
-    mvprintw(error_y, error_x, "❌ 錯誤: %.*s", max_width - 10, message);
-    attroff(COLOR_PAIR(1));
-    
-    refresh();
-    
-    // Keep error visible for a short time
-    usleep(500000); // 500ms
-}
-
-// Display error with suggestion
-void display_error_with_suggestion(const char* error_msg, const char* suggestion) {
-    if (!error_msg) return;
-    
-    int rows, cols;
-    getmaxyx(stdscr, rows, cols);
-    
-    // Error display area
-    int error_y = rows/2;
-    int error_x = 0;
-    int max_width = cols - 8;
-    
-    
-    // Display error with red color
-    attron(COLOR_PAIR(1)); // Red
-    mvprintw(error_y, error_x, "❌ 錯誤: %.*s", max_width - 10, error_msg);
-    attroff(COLOR_PAIR(1));
-    
-    // Display suggestion with yellow color
-    if (suggestion && strlen(suggestion) > 0) {
-        attron(COLOR_PAIR(3)); // Yellow
-        mvprintw(error_y + 1, error_x, "💡 建議: %.*s", max_width - 10, suggestion);
-        attroff(COLOR_PAIR(3));
-    }
-    
-    refresh();
-    
-    // Keep visible for longer since there's more information
-    usleep(500000); // 300ms
-}
-
-// Display success message
-void display_success_message(const char* message) {
-    if (!message) return;
-    
-    int rows, cols;
-    getmaxyx(stdscr, rows, cols);
-    
-    // Success display area
-    int success_y = rows - 8;
-    int success_x = 4;
-    int max_width = cols - 8;
-    
-    // Clear area
-    move(success_y, success_x);
-    for (int i = 0; i < max_width && i < 200; i++) {
-        addch(' ');
-    }
-    
-    // Display success with green color
-    attron(COLOR_PAIR(2)); // Green
-    mvprintw(success_y, success_x, "✅ %.*s", max_width - 4, message);
-    attroff(COLOR_PAIR(2));
-    
-    refresh();
-    
-    // Brief flash
-    usleep(150000); // 150ms
-    
-    // Clear the message
-    move(success_y, success_x);
-    for (int i = 0; i < max_width && i < 200; i++) {
-        addch(' ');
-    }
-    refresh();
 }
 
 // Enhanced input processing that tries validation first

@@ -260,7 +260,6 @@ void display_character_abilities(game *current_game_state, int x, int y) {
     mvprintw(y, x, "Character Special Abilities:");
     
     if (current_game_state->players[0].character < 0) {
-        mvprintw(y+1, x, "Invalid character selected.");
         return;
     }
     
