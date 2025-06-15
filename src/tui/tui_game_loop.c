@@ -53,14 +53,14 @@ void run_tui() {
             }
         }
         // Auto-exit navigation mode when leaving card selection states
-        else if ((previous_state == USE_ATK || previous_state == USE_DEF || previous_state == USE_MOV) && 
+        /*else if ((previous_state == USE_ATK || previous_state == USE_DEF || previous_state == USE_MOV) && 
                  game_state.status != USE_ATK && game_state.status != USE_DEF && game_state.status != USE_MOV) {
             selection.current_mode = 0;
             selection.just_sent_stop_action = false;  // Reset flag when state changes
             log_tui("Game state changed from %s, reset just_sent_stop_action flag", 
                    previous_state == USE_ATK ? "USE_ATK" :
                    previous_state == USE_DEF ? "USE_DEF" : "USE_MOV");
-        }
+        }*/
         
         // Display the current game state with selection
         display_game_state_with_selection(&game_state, &selection);
@@ -236,6 +236,7 @@ bool process_validated_state_input(int key, game* game_state) {
     if (key >= '0' && key <= '9') {
         input_value = key - '0';
         if (input_value == 1) {
+            if(game_state->status == CHOOSE_MOVE){
                     mvprintw(LINES - 2, 0, "Action 1 (Attack) or 10 (End Turn)? Press 0 for 10, Enter for 1: ");
                     refresh();
                     usleep(500000); // Wait 0.5 seconds to show prompt
@@ -252,7 +253,11 @@ bool process_validated_state_input(int key, game* game_state) {
                         mvprintw(LINES - 2, 0, "Using attack cards...                                         ");
                     }
                     refresh();
-                }
+            }
+            else{
+                input_value = 1; // Default to action 1 for other states
+            }
+        }
         valid_numeric = true;
     } else if (key == '-') {
         // Handle negative input - need to get more characters
@@ -386,9 +391,10 @@ void display_success_message(const char* message) {
 // Enhanced input processing that tries validation first
 bool process_enhanced_input(int key, game* game_state, selection_state_t* selection) {
     // First try our validation system for direct state input
-    if (process_validated_state_input(key, game_state)) {
-        return true; // We handled it
-    }
+        if (process_validated_state_input(key, game_state)) {
+            return true; // We handled it
+        }
+    
     
     // Navigation keys
     if ((selection->current_mode == NAVIGATION_MODE ||
