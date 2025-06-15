@@ -1,5 +1,6 @@
 #include "interface.h"
 #include "../core/game_engine.h" // For init_game, engine_provide_state_to_client_api, process_action
+#include "../tui/tui_validation.h" // For anti-cheat validation
 #include <string.h>             // For memcpy
 #include <stdio.h>              // For printf (optional, for debugging)
 
@@ -31,24 +32,68 @@ void receive(game *game_status) {
     */
 }
 
-// Sends action data to the game engine in standalone mode.
+// Sends action data to the game engine in standalone mode with anti-cheat validation.
 void send_data(void *data, size_t size) {
     if (data == NULL) {
         fprintf(stderr, "Interface Error: data pointer is NULL in send_data.\n");
+        log_engine("SECURITY: Rejected NULL data pointer");
         return;
     }
     
-    // DEBUG: Log what interface receives
-    int* int_data = (int*)data;
-    log_engine("Interface: DEBUG: Received data=%d, size=%zu\n", *int_data, size);
-    printf("Interface: DEBUG: Raw bytes: %02x %02x %02x %02x\n",
-           ((unsigned char*)data)[0], ((unsigned char*)data)[1],
-           ((unsigned char*)data)[2], ((unsigned char*)data)[3]);
+    if (size != sizeof(int) && size != sizeof(int8_t) && size != sizeof(int32_t)) {
+        fprintf(stderr, "Interface Error: Invalid data size %zu\n", size);
+        log_engine("SECURITY: Rejected invalid data size %zu", size);
+        return;
+    }
     
-    // Process the input directly - engine manages its own state
-    log_engine("Interface: Sending action to engine (current state: %d)\n", get_current_state());
+    // Get current game state for validation
+    game current_game_state;
+    receive(&current_game_state);
+    
+    // Get current state from engine
+    enum state current_state = get_current_state();
+    
+    // ANTI-CHEAT: Final validation before sending to engine
+    validation_result validation = validate_state_input(current_state, data, &current_game_state);
+    
+    if (!validation.is_valid) {
+        // LOG POTENTIAL CHEATING ATTEMPT
+        log_engine("SECURITY VIOLATION: Invalid input detected!");
+        log_engine("  State: %d", current_state);
+        log_engine("  Input: %d", *(int*)data);
+        log_engine("  Error: %s", validation.error_message);
+        log_engine("  Player: %d", current_game_state.now_turn_player_id);
+        
+        // In competition mode, this would trigger cheating detection
+        fprintf(stderr, "SECURITY: Input validation failed - potential cheating detected!\n");
+        fprintf(stderr, "  Rejected input: %d for state: %d\n", *(int*)data, current_state);
+        fprintf(stderr, "  Reason: %s\n", validation.error_message);
+        
+        // For now, reject the input. In competition mode, this could 
+        // trigger game forfeit or penalty
+        return;
+    }
+    
+    // Input is validated and clean - safe to send to engine
+    log_engine("Interface: Validated clean input %d for state %d", *(int*)data, current_state);
+    
+    // DEBUG: Log what interface receives (only after validation)
+    int* int_data = (int*)data;
+    log_engine("Interface: DEBUG: Sending validated data=%d, size=%zu", *int_data, size);
+    
+    // Process the validated input - engine receives only clean data
+    log_engine("Interface: Sending validated action to engine (state: %d)", current_state);
     process_state_input(data);
-    log_engine("Interface: Action processed, new state: %d\n", get_current_state());
+    
+    enum state new_state = get_current_state();
+    log_engine("Interface: Action processed successfully, new state: %d", new_state);
+    
+    // Additional integrity check - ensure state transition is valid
+    if (new_state == current_state && current_state != CHOOSE_MOVE) {
+        // State didn't change when it should have - potential issue
+        log_engine("WARNING: State didn't change after processing input (state: %d, input: %d)", 
+                  current_state, *(int*)data);
+    }
 }
 
 // Destroys/cleans up the client interface for standalone mode.

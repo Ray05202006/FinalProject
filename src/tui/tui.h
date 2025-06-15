@@ -124,6 +124,22 @@ void display_state_prompts(game *current_game_state);
 // Helper function to get state name as string
 const char* get_state_name(enum state status);
 
+// ========== ENHANCED INPUT PROCESSING FUNCTIONS ==========
+// Process validated state input with comprehensive error handling
+bool process_validated_state_input(int key, game* game_state);
+// Enhanced input processing that tries validation first
+bool process_enhanced_input(int key, game* game_state, selection_state_t* selection);
+// Display error/success messages
+void display_error_message(const char* message);
+void display_error_with_suggestion(const char* error_msg, const char* suggestion);
+void display_success_message(const char* message);
+
+// ========== STATE PROMPT FUNCTIONS ==========
+// Get comprehensive state prompt with detailed instructions
+const char* get_state_prompt(enum state status, game* g);
+// Get state-specific valid input ranges and examples
+const char* get_state_input_hint(enum state status, game* g);
+
 // --- Input handling functions ---
 // Process player input based on game state
 void process_player_input(int key, game *current_game_state);

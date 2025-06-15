@@ -680,7 +680,7 @@ void process_navigation_input(int key, selection_state_t *selection, game *curre
 // Display status bar for navigation mode
 void display_status_bar_navigation() {
     attron(COLOR_PAIR(3)); // Yellow text
-    mvprintw(LINES - 1, 0, "Navigation Mode: ↑↓←→ navigate, Enter select | q=quit h=help n=toggle");
+    mvprintw(LINES - 1, 4, "Navigation Mode: ↑↓←→ navigate, Enter select | q=quit h=help n=toggle");
     attroff(COLOR_PAIR(3));
 }
 
@@ -688,7 +688,7 @@ void display_status_bar_navigation() {
 void display_status_bar_skill_type(selection_state_t *selection) {
     const char* skill_names[] = {"ATK", "DEF", "MOV"};
     attron(COLOR_PAIR(3)); // Yellow text
-    mvprintw(LINES - 1, 0, "Skill Type Mode: ←→ select type, Enter confirm, ESC back | Current: ");
+    mvprintw(LINES - 1, 4, "Skill Type Mode: ←→ select type, Enter confirm, ESC back | Current: ");
     
     // Display skill types with color coding
     int current_x = 74;
@@ -714,7 +714,7 @@ void display_status_bar_skill_type(selection_state_t *selection) {
 // Display status bar for card selection mode
 void display_status_bar_card_select(selection_state_t *selection, game *current_game_state) {
     attron(COLOR_PAIR(3)); // Yellow text
-    mvprintw(LINES - 1, 0, "Card Selection Mode: ←→ select card, J/K page, ESC back | Page %d/%d Card %d",
+    mvprintw(LINES - 1, 4, "Card Selection Mode: ←→ select card, J/K page, ESC back | Page %d/%d Card %d",
             selection->current_page + 1,
             (get_total_cards_for_selection(selection, current_game_state) + selection->cards_per_page - 1) / selection->cards_per_page,
             selection->highlighted_card_index);
@@ -1630,143 +1630,6 @@ void display_card_details(game *current_game_state, selection_state_t *selection
     }
 }
 
-void display_state_prompts(game *current_game_state) {
-    if (!current_game_state || current_game_state->now_turn_player_id != 0) {
-        return;
-    }
-    
-    int prompt_y = LINES - 3;
-    attron(COLOR_PAIR(2));
-    
-    switch (current_game_state->status) {
-        case CHOOSE_MOVE:
-            mvprintw(prompt_y, 0, "Choose your move: 0:Focus 1:ATK 2:DEF 3:MOV 4:SKILL 5:SPECIAL 6:BUY 7:metamorphosis, 8:character special move 9:drop poison 10:End");
-            break;
-        case USE_ATK:
-            mvprintw(prompt_y, 0, "Select attack card or 0 to stop");
-            break;
-        case USE_DEF:
-            mvprintw(prompt_y, 0, "Select defense card or 0 to stop");
-            break;
-        case USE_MOV:
-            mvprintw(prompt_y, 0, "Select movement card or 0 to stop");
-            break;
-        case BUY_CARD_TYPE:
-            mvprintw(prompt_y, 0, "Buy card: 1-10:Basic(atk/def/mov/general) -1,-2,-3:Skills(ATK/DEF/MOV) 0:Cancel");
-            break;
-        case USE_METAMORPHOSIS:
-            mvprintw(prompt_y, 0, "Select metamorphosis card (1-based) or 0 to cancel");
-            break;
-        case USE_SKILL:
-            mvprintw(prompt_y, 0, "Select skill card (1-based) or 0 to stop");
-            break;
-        case CHOOSE_MOVING_DIR:
-            mvprintw(prompt_y, 0, "Choose moving direction: 0:Left 1:Right");
-            break;
-        case REMOVE_HG:
-            mvprintw(prompt_y, 0, "Focus: 0:Stop 1-N:Hand card -1-N:Graveyard card");
-            break;
-        case CHOOSE_IDENTITY:
-            mvprintw(prompt_y, 0, "Choose Alice identity: 1:Red Queen 2:Mad Hatter 3:Cheshire Cat");
-            break;
-        case CHANGE_IDENTITY:
-            mvprintw(prompt_y, 0, "Change Alice identity? 0:No 1:Yes");
-            break;
-        case GET_KI:
-            mvprintw(prompt_y, 0, "Get KI: Drop defense/general card (1-N:Hand card 0:Not use)");
-            break;
-        case SPEND_KI_FOR_ATK:
-            mvprintw(prompt_y, 0, "Spend KI for attack metamorphosis (0-N KI tokens)");
-            break;
-        case SPEND_KI_FOR_DRAW:
-            mvprintw(prompt_y, 0, "Spend KI for defense skill (0-N KI tokens)");
-            break;
-        case SPEND_KI_FOR_MOV:
-            mvprintw(prompt_y, 0, "Spend KI for move metamorphosis (0-N KI tokens)");
-            break;
-        case USE_AWAKEN_TOKEN:
-            mvprintw(prompt_y, 0, "Use awaken tokens when using skill (0-3 tokens)");
-            break;
-        case LOST_LIFE_FOR_USESKILL:
-            mvprintw(prompt_y, 0, "Sleeping Beauty metamorphosis: Lose life? 0:None 2:2HP 4:4HP 6:6HP");
-            break;
-        case RECYCLE_CARD:
-            mvprintw(prompt_y, 0, "Sleeping Beauty metamorphosis: Recycle graveyard card (1-N:Card 0:Skip)");
-            break;
-        case CHOOSE_TENTACLE_LOCATION:
-            mvprintw(prompt_y, 0, "Choose tentacle location (1-9)");
-            break;
-        case MOVE_TO_TANTACLE:
-            mvprintw(prompt_y, 0, "Move to tentacle location (1-9)");
-            break;
-        case CHOOSE_TANTACLE:
-            mvprintw(prompt_y, 0, "Choose a tentacle (1-N)");
-            break;
-        case MOVE_TANTACLE:
-            mvprintw(prompt_y, 0, "Move tentacle to new location (1-9)");
-            break;
-        case DROPCARD_MOVE_TANTACLE:
-            mvprintw(prompt_y, 0, "Drop card to move tentacle (1-N:Hand card)");
-            break;
-        case CHOOSECARDS:
-            mvprintw(prompt_y, 0, "Choose a card from showing cards (1-N)");
-            break;
-        case TAKE_TO_HAND:
-            mvprintw(prompt_y, 0, "Take card to hand instead of graveyard? 0:Graveyard 1:Hand");
-            break;
-        case CHOOSE_MOVE_DIS:
-            mvprintw(prompt_y, 0, "Choose moving distance (1-N)");
-            break;
-        case SEND_CARD:
-            mvprintw(prompt_y, 0, "Send card to target: 1-N:Hand -1-N:Graveyard 0:Stop");
-            break;
-        case DROP_ONE_DRAW_ONE:
-            mvprintw(prompt_y, 0, "Drop one card to draw one: 1-N:Hand card 0:Skip");
-            break;
-        case PUT_TO_ANOTHER_SIDE:
-            mvprintw(prompt_y, 0, "Move target to another side? 0:No 1:Yes");
-            break;
-        case CHOOSE_MOVE_NEARBY:
-            mvprintw(prompt_y, 0, "Move next to target: -1:Left 1:Right 0:No move");
-            break;
-        case KEEP_OR_BACK:
-            mvprintw(prompt_y, 0, "Keep the card or drop it? 1:Keep 0:Drop");
-            break;
-        case LOST_LIFE_FOR_REMOVECARD:
-            mvprintw(prompt_y, 0, "Kaguya's skill: Lose life to remove card? 1:Yes 0:No");
-            break;
-        case KAGUYA_MOVE_TARGET:
-            mvprintw(prompt_y, 0, "Kaguya move metamorphosis: Enter distance (1-9) then direction (L/R)");
-            break;
-        case CHOOSE_SPECIAL_CARD: mvprintw(prompt_y, 0, "Choose special card (1-N)"); break;
-        case APPEND_DESTINY_TOKEN: mvprintw(prompt_y, 0, "Append destiny token: 1-10:Basic -1-3:Skills"); break;
-        case SET_TARGET_LOCATE_TO_NEARBY: mvprintw(prompt_y, 0, "Set target location nearby (1-9)"); break;
-        case DROP_H: mvprintw(prompt_y, 0, "Drop hand card (1-N)"); break;
-        case USE_POSION: mvprintw(prompt_y, 0, "Use poison card (1-N)"); break;
-        case TRIGGER_COMBO: mvprintw(prompt_y, 0, "Trigger combo? 0:No 1:Yes"); break;
-        case USEBASIC: mvprintw(prompt_y, 0, "Use basic card from hand (1-N)"); break;
-        case KNOCKBACK: mvprintw(prompt_y, 0, "Knockback distance (0-N)"); break;
-        case MOVE_TARGET: mvprintw(prompt_y, 0, "Move target to location (1-9)"); break;
-        case PUT_TARGET_POSITION: mvprintw(prompt_y, 0, "Number of poison to push (0-N)"); break;
-        case SHUFFLE_POSION_TO_DECK: mvprintw(prompt_y, 0, "Shuffle poison to deck? 0:Graveyard 1:Deck"); break;
-        case CHOOSE_CARD_BACK: mvprintw(prompt_y, 0, "Shuffle card from graveyard to deck (1-N:Card 0:Cancel)"); break;
-        case SLEEP_ATK_HERTSELF: mvprintw(prompt_y, 0, "Sleeping Beauty attack herself (damage amount)"); break;
-        case SPEND_ENERGY: mvprintw(prompt_y, 0, "Spend energy for attack boost (0:Skip N:Amount)"); break;
-        case SPEND_LIFE: mvprintw(prompt_y, 0, "Spend life for draw cards (0:Skip N:Amount)"); break;
-        case RECYCLE_MATCH: mvprintw(prompt_y, 0, "Recycle match from target graveyard (0:Skip N:Amount)"); break;
-        case DROP_CARD: mvprintw(prompt_y, 0, "Drop/save card (1-N:Card 0:End)"); break;
-        case SPEND_COMBO: mvprintw(prompt_y, 0, "Spend combo tokens for ultra skill (0-N)"); break;
-        case FLIP_TOKEN_TO_RED: mvprintw(prompt_y, 0, "Flip token to red: 1-10:Basic -1-3:Skills 0:Skip"); break;
-        case CHOOSE_TOKEN: mvprintw(prompt_y, 0, "Choose destiny token (1-N) or give up (-1)"); break;
-        case TOKEN_GOAL: mvprintw(prompt_y, 0, "Token move goal: 1-10:Basic -1-3:Skills"); break;
-        case GET_ULTRA: mvprintw(prompt_y, 0, "Choose special card when life < gate (1-N)"); break;
-        default:
-            mvprintw(prompt_y, 0, "Current state: %s", get_state_name(current_game_state->status));
-            break;
-    }
-    
-    attroff(COLOR_PAIR(2));
-}
 
 const char* get_state_name(enum state status) {
     switch (status) {
@@ -1832,4 +1695,357 @@ const char* get_state_name(enum state status) {
 // Compatibility functions (simplified)
 void display_card_selection_details(game *current_game_state, selection_state_t *card_selection) {
     // Simplified implementation - functionality integrated into main display
+}
+
+// ========== ENHANCED STATE DISPLAY SYSTEM ==========
+
+// Get comprehensive state prompt with detailed instructions
+const char* get_state_prompt(enum state status, game* g) {
+    if (!g) return "等待遊戲狀態...";
+    
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    switch (status) {
+        case CHOOSE_IDENTITY:
+            return "【愛麗絲身份變換】選擇新身份：1=紅心皇后 2=瘋帽子 3=柴郡貓";
+            
+        case CHOOSE_TENTACLE_LOCATION:
+            return "【美人魚觸手】選擇放置觸手的位置 (1-9)";
+            
+        case CHOOSE_SPECIAL_CARD:
+            return "【特殊卡牌】從手牌選擇一張特殊卡牌使用";
+            
+        case APPEND_DESTINY_TOKEN:
+            return "【山魯佐德命運TOKEN】選擇TOKEN類型：-3~-1=技能牌 1~10=基礎牌";
+            
+        case SET_TARGET_LOCATE_TO_NEARBY:
+            return "【設定目標位置】選擇相鄰位置 (1-9)";
+            
+        case CHOOSE_MOVE:
+            return "【選擇行動】0=專注 1=攻擊 2=防禦 3=移動 4=技能 5=特殊 6=購牌 7=變身 8=角色特殊 9=毒藥 10=結束";
+            
+        case BUY_CARD_TYPE:
+            return "【購買卡牌】選擇卡牌類型：-3~-1=技能牌 1~10=基礎牌 0=取消";
+            
+        case REMOVE_HG:
+            return "【移除卡牌】正數=手牌位置 負數=墓地位置 0=取消 (1-based indexing)";
+            
+        case DROP_H:
+            return "【棄牌】選擇要棄掉的手牌位置 (1-based indexing)";
+            
+        case USE_ATK:
+            return "【使用攻擊牌】選擇手牌中的攻擊或通用卡牌 0=停止使用";
+            
+        case USE_DEF:
+            return "【使用防禦牌】選擇手牌中的防禦或通用卡牌 0=停止使用";
+            
+        case USE_MOV:
+            return "【使用移動牌】選擇手牌中的移動或通用卡牌 0=停止使用";
+            
+        case USE_POSION:
+            return "【白雪公主毒藥】選擇手牌中的毒藥卡牌使用";
+            
+        case CHOOSE_MOVING_DIR:
+            return "【選擇移動方向】0=左 1=右";
+            
+        case USE_SKILL:
+            return "【使用技能牌】選擇手牌中的技能卡牌";
+            
+        case TRIGGER_COMBO:
+            if (current_player->character == 8) {
+                return "【桃樂絲連擊】是否觸發連擊？0=否 1=是 (當前連擊TOKEN數量: %d)";
+            }
+            return "【觸發連擊】0=否 1=是";
+            
+        case USEBASIC:
+            return "【選擇基礎牌】從手牌選擇一張基礎卡牌搭配技能使用";
+            
+        case KNOCKBACK:
+            return "【擊退距離】輸入擊退目標的距離";
+            
+        case MOVE_TARGET:
+            return "【移動目標】選擇目標移動後的位置 (1-9)";
+            
+        case PUT_TARGET_POSITION:
+            return "【毒藥數量】選擇要推入目標牌庫的毒藥數量";
+            
+        case SHUFFLE_POSION_TO_DECK:
+            return "【洗牌選擇】是否將毒藥洗入牌庫而非墓地？0=否 1=是";
+            
+        case CHOOSE_CARD_BACK:
+            return "【回收卡牌】從墓地選擇卡牌洗回牌庫 0=取消";
+            
+        case SLEEP_ATK_HERTSELF:
+            return "【睡美人自傷】輸入對自己造成的傷害值";
+            
+        case USE_AWAKEN_TOKEN:
+            if (current_player->character == 2) {
+                return "【睡美人覺醒TOKEN】使用覺醒TOKEN數量 (0-3) 當前TOKEN: %d";
+            }
+            return "【使用覺醒TOKEN】選擇使用的TOKEN數量 (0-3)";
+            
+        case LOST_LIFE_FOR_USESKILL:
+            return "【生命消耗】選擇消耗的生命值 (必須為偶數: 0,2,4,6)";
+            
+        case RECYCLE_CARD:
+            return "【回收卡牌】從墓地選擇卡牌回收 0=不觸發";
+            
+        case CHOOSECARDS:
+            return "【選擇卡牌】從展示的卡牌中選擇一張 (輸入卡牌ID)";
+            
+        case TAKE_TO_HAND:
+            return "【加入手牌】是否將卡牌加入手牌？0=否 1=是";
+            
+        case CHANGE_IDENTITY:
+            return "【愛麗絲身份變換】是否變換身份？0=否 1=是";
+            
+        case CHOOSE_MOVE_DIS:
+            return "【移動距離】選擇移動距離 (最大: %d)";
+            
+        case SEND_CARD:
+            return "【傳送卡牌】正數=手牌 負數=墓地 0=停止傳送 (1-based indexing)";
+            
+        case GET_KI:
+            if (current_player->character == 4) {
+                return "【花木蘭氣TOKEN】丟棄防禦/通用牌獲得氣TOKEN 0=不使用";
+            }
+            return "【獲得氣TOKEN】選擇要丟棄的卡牌 0=不使用";
+            
+        case SPEND_KI_FOR_ATK:
+            if (current_player->character == 4) {
+                return "【花木蘭攻擊強化】使用氣TOKEN強化攻擊 (當前TOKEN: %d)";
+            }
+            return "【使用氣TOKEN強化攻擊】輸入使用的TOKEN數量";
+            
+        case SPEND_KI_FOR_DRAW:
+            if (current_player->character == 4) {
+                return "【花木蘭抽牌】使用氣TOKEN抽牌 (當前TOKEN: %d)";
+            }
+            return "【使用氣TOKEN抽牌】輸入使用的TOKEN數量";
+            
+        case SPEND_KI_FOR_MOV:
+            if (current_player->character == 4) {
+                return "【花木蘭移動強化】使用氣TOKEN強化移動 (當前TOKEN: %d)";
+            }
+            return "【使用氣TOKEN強化移動】輸入使用的TOKEN數量";
+            
+        case DROP_ONE_DRAW_ONE:
+            return "【棄一抽一】選擇要棄掉的手牌 0=不執行";
+            
+        case PUT_TO_ANOTHER_SIDE:
+            return "【移動到對面】是否將目標移動到對面？0=否 1=是";
+            
+        case CHOOSE_MOVE_NEARBY:
+            return "【移動到相鄰位置】-1=左 0=不移動 1=右";
+            
+        case KEEP_OR_BACK:
+            return "【保留或棄牌】1=保留卡牌 0=棄掉卡牌";
+            
+        case LOST_LIFE_FOR_REMOVECARD:
+            return "【輝夜生命消耗】是否消耗生命移除卡牌？0=否 1=是";
+            
+        case KAGUYA_MOVE_TARGET:
+            return "【輝夜移動目標】選擇移動方向 負數=左 正數=右 (距離為絕對值)";
+            
+        case MOVE_TO_TANTACLE:
+            return "【美人魚移動到觸手】選擇要移動到的位置 (必須有觸手或原位置)";
+            
+        case CHOOSE_TANTACLE:
+            return "【美人魚選擇觸手】選擇要操作的觸手 (1-based indexing)";
+            
+        case MOVE_TANTACLE:
+            return "【美人魚移動觸手】選擇觸手移動後的位置 (1-9)";
+            
+        case DROPCARD_MOVE_TANTACLE:
+            return "【美人魚棄牌移動觸手】選擇要棄掉的手牌來移動觸手";
+            
+        case SPEND_ENERGY:
+            return "【消耗能量】輸入要消耗的能量值提升攻擊 0=不使用";
+            
+        case SPEND_LIFE:
+            return "【消耗生命】輸入要消耗的生命值抽牌 0=不使用";
+            
+        case RECYCLE_MATCH:
+            return "【火柴女孩回收】從目標墓地回收火柴牌數量";
+            
+        case DROP_CARD:
+            return "【棄牌/保存】選擇要操作的卡牌 0=結束";
+            
+        case SPEND_COMBO:
+            if (current_player->character == 8) {
+                return "【桃樂絲超絕技】使用連擊TOKEN發動超絕技 (當前TOKEN: %d)";
+            }
+            return "【使用連擊TOKEN】輸入使用的TOKEN數量";
+            
+        case FLIP_TOKEN_TO_RED:
+            return "【山魯佐德翻轉TOKEN】選擇要翻轉成紅色的TOKEN類型 0=不翻轉";
+            
+        case CHOOSE_TOKEN:
+            return "【山魯佐德選擇TOKEN】選擇要行動的命運TOKEN -1=放棄";
+            
+        case TOKEN_GOAL:
+            return "【TOKEN目標位置】選擇TOKEN移動的目標位置";
+            
+        case GET_ULTRA:
+            return "【獲得超絕卡】生命首次低於門檻，選擇特殊卡牌加入手牌";
+            
+        case USE_METAMORPHOSIS:
+            return "【使用變身】選擇要觸發的主動變身 (0-based indexing)";
+            
+        default:
+            return "【未知狀態】請檢查遊戲狀態";
+    }
+}
+
+// Get state-specific valid input ranges and examples
+const char* get_state_input_hint(enum state status, game* g) {
+    if (!g) return "";
+    
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    switch (status) {
+        case CHOOSE_IDENTITY:
+            return "有效輸入: 1, 2, 3";
+            
+        case CHOOSE_TENTACLE_LOCATION:
+        case SET_TARGET_LOCATE_TO_NEARBY:
+        case MOVE_TARGET:
+        case MOVE_TO_TANTACLE:
+        case MOVE_TANTACLE:
+            return "有效輸入: 1-9 (對應位置格)";
+            
+        case CHOOSE_MOVE:
+            return "有效輸入: 0-10";
+            
+        case BUY_CARD_TYPE:
+            return "有效輸入: -3~-1, 1~10, 0(取消)";
+            
+        case USE_ATK:
+        case USE_DEF:
+        case USE_MOV:
+        case USE_SKILL:
+        case DROP_H:
+        case USEBASIC:
+        case DROP_ONE_DRAW_ONE:
+        case DROP_CARD:
+        case DROPCARD_MOVE_TANTACLE:
+            return "有效輸入: 1-手牌數量, 0(取消/停止)";
+            
+        case REMOVE_HG:
+        case SEND_CARD:
+            return "有效輸入: 正數(手牌) 負數(墓地) 0(取消)";
+            
+        case CHOOSE_MOVING_DIR:
+            return "有效輸入: 0(左), 1(右)";
+            
+        case TRIGGER_COMBO:
+        case TAKE_TO_HAND:
+        case CHANGE_IDENTITY:
+        case PUT_TO_ANOTHER_SIDE:
+        case KEEP_OR_BACK:
+        case LOST_LIFE_FOR_REMOVECARD:
+        case SHUFFLE_POSION_TO_DECK:
+            return "有效輸入: 0(否), 1(是)";
+            
+        case USE_AWAKEN_TOKEN:
+            return "有效輸入: 0-3";
+            
+        case CHOOSE_MOVE_NEARBY:
+            return "有效輸入: -1(左), 0(不移動), 1(右)";
+            
+        case CHOOSE_TOKEN:
+            return "有效輸入: TOKEN索引, -1(放棄)";
+            
+        case FLIP_TOKEN_TO_RED:
+        case APPEND_DESTINY_TOKEN:
+        case TOKEN_GOAL:
+            return "有效輸入: -3~-1(技能), 1~10(基礎), 0(不執行)";
+            
+        case SPEND_KI_FOR_ATK:
+        case SPEND_KI_FOR_DRAW:
+        case SPEND_KI_FOR_MOV:
+            if (current_player->character == 4) {
+                return "有效輸入: 0 到 當前氣TOKEN數量";
+            }
+            return "有效輸入: 非負整數";
+            
+        case SPEND_COMBO:
+            if (current_player->character == 8) {
+                return "有效輸入: 0 到 當前連擊TOKEN數量";
+            }
+            return "有效輸入: 非負整數";
+            
+        case LOST_LIFE_FOR_USESKILL:
+            return "有效輸入: 0, 2, 4, 6 (必須為偶數)";
+            
+        case SPEND_ENERGY:
+            return "有效輸入: 0 到 當前能量值";
+            
+        case SPEND_LIFE:
+            return "有效輸入: 0 到 當前生命值";
+            
+        default:
+            return "請參考狀態說明輸入有效值";
+    }
+}
+
+// Display comprehensive state prompts with current game context
+void display_state_prompts(game *current_game_state) {
+    if (!current_game_state) return;
+    
+    int rows, cols;
+    getmaxyx(stdscr, rows, cols);
+    
+    // Calculate prompt area (bottom 6 lines)
+    int prompt_start_y = rows - 7;
+    int prompt_width = cols - 4;
+    
+    
+    player* current_player = &current_game_state->players[current_game_state->now_turn_player_id];
+    
+    // Line 4: Main prompt
+    const char* main_prompt = get_state_prompt(current_game_state->status, current_game_state);
+    
+    // Handle format strings with player data
+    if (current_game_state->status == TRIGGER_COMBO && current_player->character == 8) {
+        mvprintw(prompt_start_y + 3, 4, main_prompt, current_player->dorothy.COMBO_TOKEN);
+    } else if (current_game_state->status == USE_AWAKEN_TOKEN && current_player->character == 2) {
+        mvprintw(prompt_start_y + 3, 4, main_prompt, current_player->sleepingBeauty.AWAKEN_TOKEN);
+    } else if (current_game_state->status == CHOOSE_MOVE_DIS) {
+        mvprintw(prompt_start_y + 3, 4, main_prompt, current_game_state->nowMOV);
+    } else if ((current_game_state->status == SPEND_KI_FOR_ATK || 
+                current_game_state->status == SPEND_KI_FOR_DRAW || 
+                current_game_state->status == SPEND_KI_FOR_MOV) && current_player->character == 4) {
+        mvprintw(prompt_start_y + 3, 4, main_prompt, current_player->mulan.KI_TOKEN);
+    } else if (current_game_state->status == SPEND_COMBO && current_player->character == 8) {
+        mvprintw(prompt_start_y + 3, 4, main_prompt, current_player->dorothy.COMBO_TOKEN);
+    } else {
+        mvprintw(prompt_start_y + 3, 4, "%s", main_prompt);
+    }
+    
+    // Line 5: Input hint
+    const char* input_hint = get_state_input_hint(current_game_state->status, current_game_state);
+    mvprintw(prompt_start_y + 4, 4, "提示: %s", input_hint);
+    
+    // Line 6: Additional context based on state
+    const char* additional_context = "";
+    switch (current_game_state->status) {
+        case USE_ATK:
+        case USE_DEF:
+        case USE_MOV:
+            additional_context = "ESC=返回選擇 ENTER=確認 方向鍵=導航";
+            break;
+        case BUY_CARD_TYPE:
+            additional_context = "購牌需要消耗資源，請確認有足夠資源";
+            break;
+        case USE_SKILL:
+            additional_context = "技能牌可能需要額外輸入，請注意後續提示";
+            break;
+        default:
+            additional_context = "ESC=取消/返回 ENTER=確認輸入";
+            break;
+    }
+    mvprintw(prompt_start_y + 5, 4, "操作: %s", additional_context);
+    
+    refresh();
 }
