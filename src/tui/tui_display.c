@@ -1,9 +1,11 @@
 #include "tui.h"
 #include "tui_validation.h"
 #include "../util/card_data.h"
+#include "../core/common.h"
 #include <ncurses.h>
 #include <string.h>
 #include <stdio.h>
+#include "../core/attributes.h"
 
 
 // Forward declaration for combat range checking
@@ -743,7 +745,6 @@ void display_game_state_with_selection(game *current_game_state, selection_state
         return;
     }
 
-    const char **characters = get_character_names();
     layout_info_t layout;
     calculate_main_layout(&layout, true); // Selection mode
     
@@ -1158,7 +1159,6 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                         mbstowcs(wide_effect, effect, sizeof(wide_effect) / sizeof(wchar_t)); // UTF-8 轉寬字元
 
                         int current_y = effect_y;
-                        int line_start = 0; // 每行的起始 index
                         int line_len = 0;    // 每行已使用寬字元數
 
                         for (int i = 0; wide_effect[i] != L'\0'; i++) {
@@ -1169,7 +1169,7 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                             if (wide_effect[i] == L'\n') continue; // 如果是字串裡的換行，跳過這個字
                         }
 
-                        mvaddnwstr(current_y, effect_start_x + line_len, &wide_effect[i], 1); // 顯示一個字
+                        mvaddwstr(current_y, effect_start_x + line_len, &wide_effect[i], 1); // 顯示一個字
                         line_len++;
                         }
                     } else {
@@ -1267,7 +1267,6 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                         mbstowcs(wide_effect, effect, sizeof(wide_effect) / sizeof(wchar_t)); // UTF-8 轉寬字元
 
                         int current_y = effect_y;
-                        int line_start = 0; // 每行的起始 index
                         int line_len = 0;    // 每行已使用寬字元數
 
                         for (int i = 0; wide_effect[i] != L'\0'; i++) {
@@ -1644,7 +1643,6 @@ const char* get_state_name(enum state status) {
         case USE_DEF: return "USE_DEF";
         case USE_MOV: return "USE_MOV";
         case BUY_CARD_TYPE: return "BUY_CARD_TYPE";
-        case USE_METAMORPHOSIS: return "USE_METAMORPHOSIS";
         case USE_SKILL: return "USE_SKILL";
         case CHOOSE_MOVING_DIR: return "CHOOSE_MOVING_DIR";
         case REMOVE_HG: return "REMOVE_HG";
@@ -1694,6 +1692,7 @@ const char* get_state_name(enum state status) {
         case CHOOSE_TOKEN: return "CHOOSE_TOKEN";
         case TOKEN_GOAL: return "TOKEN_GOAL";
         case GET_ULTRA: return "GET_ULTRA";
+        case USE_METAMORPHOSIS: return "USE_METAMORPHOSIS";
         default: return "UNKNOWN_STATUS";
     }
 }

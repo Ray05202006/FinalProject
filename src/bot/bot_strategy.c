@@ -171,8 +171,6 @@ int get_best_movement_direction(game* game_state, uint8_t player_id) {
     player* bot_player = &game_state->players[player_id];
     player* opponent = &game_state->players[1 - player_id];
     
-    strategy_weights_t weights = get_strategy_weights(get_bot_difficulty());
-    
     int current_pos = bot_player->locate[0];
     int opponent_pos = opponent->locate[0];
     int distance = abs(current_pos - opponent_pos);
@@ -200,20 +198,6 @@ int get_best_movement_direction(game* game_state, uint8_t player_id) {
 }
 
 int get_preferred_card_purchase(game* game_state, uint8_t player_id) {
-    player* bot_player = &game_state->players[player_id];
-    
-    // Analyze current deck composition and needs
-    int attack_cards = 0;
-    int defense_cards = 0;
-    int move_cards = 0;
-    
-    // Count cards in hand (simplified analysis)
-    // In real implementation, you'd analyze actual card types
-    for (int i = 0; i < bot_player->hand.SIZE; i++) {
-        // This would require card type analysis
-        attack_cards++; // Placeholder
-    }
-    
     // Buy based on current needs
     if (should_prioritize_defense(game_state, player_id)) {
         return 2; // Buy defense cards

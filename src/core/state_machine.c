@@ -737,6 +737,7 @@ enum state get_next_state_use_atk(game* g, void* input_data) {
     
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
+    (void)current_player; // Reserved for future use
     
     // If player explicitly stops using attack cards
     if (*card_index == 0) {
@@ -845,7 +846,6 @@ enum state get_next_state_use_def(game* g, void* input_data) {
     if (!g || !input_data) return USE_DEF;
     
     int32_t* card_index = (int32_t*)input_data;
-    player* current_player = &g->players[g->now_turn_player_id];
     
     // If player explicitly stops using defense cards
     if (*card_index == 0) {

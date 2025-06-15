@@ -221,8 +221,6 @@ static void parse_character_skills_from_json(const char* json_section) {
     if (!character_skills_start) return;
     
     // Parse each character (little_red_hood, snow_white, etc.)
-    char* current_pos = character_skills_start;
-    
     // List of character names to search for
     const char* characters[] = {
         "little_red_hood", "snow_white", "sleeping_beauty", "alice", "mulan",
