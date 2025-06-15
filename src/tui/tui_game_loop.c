@@ -53,14 +53,14 @@ void run_tui() {
             }
         }
         // Auto-exit navigation mode when leaving card selection states
-        else if ((previous_state == USE_ATK || previous_state == USE_DEF || previous_state == USE_MOV) && 
+        /*else if ((previous_state == USE_ATK || previous_state == USE_DEF || previous_state == USE_MOV) && 
                  game_state.status != USE_ATK && game_state.status != USE_DEF && game_state.status != USE_MOV) {
             selection.current_mode = 0;
             selection.just_sent_stop_action = false;  // Reset flag when state changes
             log_tui("Game state changed from %s, reset just_sent_stop_action flag", 
                    previous_state == USE_ATK ? "USE_ATK" :
                    previous_state == USE_DEF ? "USE_DEF" : "USE_MOV");
-        }
+        }*/
         
         // Display the current game state with selection
         display_game_state_with_selection(&game_state, &selection);
