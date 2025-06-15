@@ -58,7 +58,6 @@ int get_multi_digit_input(const char* prompt, int max_value) {
     
     int result = atoi(input_buffer);
     if (result < 0 || result > max_value) {
-        mvprintw(LINES - 1, 0, "ERROR: Input %d out of range (0-%d)", result, max_value);
         refresh();
         return -1; // Invalid range
     }
@@ -131,7 +130,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                         card_type = -(skill_type - '0');
                         log_tui("BUY_CARD_TYPE: Selected skill type %d", card_type);
                     } else {
-                        mvprintw(LINES - 1, 0, "ERROR: Invalid skill type");
                         refresh();
                         break;
                     }
@@ -159,7 +157,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&direction, sizeof(direction));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: %s", result.error_message);
                     refresh();
                 }
             }
@@ -194,7 +191,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     mvprintw(LINES - 1, 0, "                                                              ");
                     refresh();
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid skill card index");
                     refresh();
                 }
             } else if (ch == '\n' || ch == '\r') {
@@ -207,7 +203,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                         send_data(&card_idx, sizeof(card_idx));
                         mvprintw(LINES - 1, 0, "                                                              ");
                     } else if (card_idx != -1) {
-                        mvprintw(LINES - 1, 0, "ERROR: Invalid card index");
                         refresh();
                     }
                 }
@@ -225,7 +220,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                 int hand_size = current_game_state->players[0].hand.SIZE;
                 
                 if (hand_size == 0) {
-                    mvprintw(LINES - 1, 0, "ERROR: No cards in hand");
                     refresh();
                     break;
                 }
@@ -244,7 +238,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&card_idx, sizeof(card_idx));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid card index");
                     refresh();
                 }
             } else if (ch == '\n' || ch == '\r') {
@@ -270,7 +263,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                 int hand_size = current_game_state->players[0].hand.SIZE;
                 
                 if (hand_size == 0) {
-                    mvprintw(LINES - 1, 0, "ERROR: No cards in hand");
                     refresh();
                     break;
                 }
@@ -289,7 +281,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&card_idx, sizeof(card_idx));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid card index");
                     refresh();
                 }
             } else if (ch == '\n' || ch == '\r') {
@@ -315,7 +306,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                 int hand_size = current_game_state->players[0].hand.SIZE;
                 
                 if (hand_size == 0) {
-                    mvprintw(LINES - 1, 0, "ERROR: No cards in hand");
                     refresh();
                     break;
                 }
@@ -334,7 +324,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&card_idx, sizeof(card_idx));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid card index");
                     refresh();
                 }
             } else if (ch == '\n' || ch == '\r') {
@@ -357,7 +346,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&action, sizeof(action));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: %s", result.error_message);
                     refresh();
                 }
             } else if (ch >= '1' && ch <= '9') {
@@ -378,7 +366,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&card_idx, sizeof(card_idx));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: %s", result.error_message);
                     refresh();
                 }
             } else if (ch == '-') {
@@ -394,7 +381,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     if (grave_ch >= '1' && grave_ch <= '9') {
                         grave_idx = -(grave_ch - '0');
                     } else {
-                        mvprintw(LINES - 1, 0, "ERROR: Invalid graveyard index");
                         refresh();
                         break;
                     }
@@ -411,7 +397,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&grave_idx, sizeof(grave_idx));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: %s", result.error_message);
                     refresh();
                 }
             } else if (ch == '\n' || ch == '\r') {
@@ -424,7 +409,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                             send_data(&card_idx, sizeof(card_idx));
                             mvprintw(LINES - 1, 0, "                                                              ");
                         } else {
-                            mvprintw(LINES - 1, 0, "ERROR: %s", result.error_message);
                             refresh();
                         }
                     }
@@ -470,7 +454,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&meta_idx, sizeof(meta_idx)); // Send cancel
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid metamorphosis index");
                     refresh();
                 }
             }
@@ -548,7 +531,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&ki_amount, sizeof(ki_amount));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Not enough KI tokens (have %d)", max_ki);
                     refresh();
                 }
             } else if (ch == '\n' || ch == '\r') {
@@ -559,7 +541,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                         send_data(&ki_amount, sizeof(ki_amount));
                         mvprintw(LINES - 1, 0, "                                                              ");
                     } else if (ki_amount > max_ki) {
-                        mvprintw(LINES - 1, 0, "ERROR: Not enough KI tokens");
                         refresh();
                     }
                 }
@@ -576,7 +557,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&tokens, sizeof(tokens));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Not enough awaken tokens (have %d)", max_tokens);
                     refresh();
                 }
             }
@@ -652,7 +632,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&tentacle_idx, sizeof(tentacle_idx));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid tentacle index");
                     refresh();
                 }
             }
@@ -686,7 +665,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&card_idx, sizeof(card_idx));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid card index");
                     refresh();
                 }
             } else if (ch == '\n' || ch == '\r') {
@@ -712,7 +690,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&card_id, sizeof(card_id));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid card choice");
                     refresh();
                 }
             }
@@ -760,7 +737,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&card_idx, sizeof(card_idx));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid card index");
                     refresh();
                 }
             } else if (ch == '-') {
@@ -776,7 +752,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     if (grave_ch >= '1' && grave_ch <= '9') {
                         grave_idx = -(grave_ch - '0');
                     } else {
-                        mvprintw(LINES - 1, 0, "ERROR: Invalid graveyard index");
                         refresh();
                         break;
                     }
@@ -827,7 +802,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&card_idx, sizeof(card_idx));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid card index");
                     refresh();
                 }
             } else if (ch == '\n' || ch == '\r') {
@@ -874,7 +848,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&move_left, sizeof(move_left));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid move direction");
                     refresh();
                 }
             }
@@ -918,7 +891,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&move_value, sizeof(move_value));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid direction");
                     refresh();
                 }
             }
@@ -935,7 +907,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&card_id, sizeof(card_id));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid special card choice");
                     refresh();
                 }
             }
@@ -954,7 +925,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                         token_type = -(skill_type - '0');
                         log_tui("APPEND_DESTINY_TOKEN: Skill type %d", token_type);
                     } else {
-                        mvprintw(LINES - 1, 0, "ERROR: Invalid skill type");
                         refresh();
                         break;
                     }
@@ -996,7 +966,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&card_idx, sizeof(card_idx));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid card index");
                     refresh();
                 }
             } else if (ch == '\n' || ch == '\r') {
@@ -1030,7 +999,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&card_idx, sizeof(card_idx));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid card index");
                     refresh();
                 }
             } else if (ch == '\n' || ch == '\r') {
@@ -1073,7 +1041,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&card_idx, sizeof(card_idx));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid card index");
                     refresh();
                 }
             } else if (ch == '\n' || ch == '\r') {
@@ -1149,7 +1116,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&card_idx, sizeof(card_idx));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid graveyard index");
                     refresh();
                 }
             } else if (ch == '\n' || ch == '\r') {
@@ -1197,7 +1163,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&card_idx, sizeof(card_idx));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: Invalid card index");
                     refresh();
                 }
             } else if (ch == '\n' || ch == '\r') {
@@ -1228,7 +1193,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                         token_type = -(skill_type - '0');
                         log_tui("FLIP_TOKEN_TO_RED: Skill type %d", token_type);
                     } else {
-                        mvprintw(LINES - 1, 0, "ERROR: Invalid skill type");
                         refresh();
                         break;
                     }
@@ -1276,7 +1240,6 @@ void process_game_state_input(int ch, game *current_game_state) {
                         goal_location = -(skill_type - '0');
                         log_tui("TOKEN_GOAL: Skill location %d", goal_location);
                     } else {
-                        mvprintw(LINES - 1, 0, "ERROR: Invalid skill type");
                         refresh();
                         break;
                     }
