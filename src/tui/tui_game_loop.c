@@ -223,7 +223,7 @@ bool process_validated_state_input(int key, game* game_state) {
     // Skip validation for navigation and special keys
     if (key == 'h' || key == 'H' || key == 'q' || key == 'Q' || key == 'n' || key == 'N' || 
         key == KEY_UP || key == KEY_DOWN || key == KEY_LEFT || key == KEY_RIGHT ||
-        key == 'j' || key == 'J' || key == 'k' || key == 'K' || key == 27) {
+        key == 'j' || key == 'J' || key == 'k' || key == 'K' || key == 27 || key == '\n' || key == '\r') {
         return false; // Let other handlers process these
     }
     
@@ -395,7 +395,7 @@ bool process_enhanced_input(int key, game* game_state, selection_state_t* select
          selection->current_mode == SELECT_CARD_MODE) &&
         (key == KEY_UP || key == KEY_DOWN || key == KEY_LEFT || key == KEY_RIGHT ||
          key == 'j' || key == 'J' || key == 'k' || key == 'K' ||
-         key == '\n' || key == '\r' || key == 27)) {
+         key == '\n' || key == '\r' || key == 27 )) {
         process_navigation_input(key, selection, game_state);
         return true;
     }
