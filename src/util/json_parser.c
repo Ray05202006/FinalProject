@@ -81,6 +81,7 @@ static card_type parse_card_type(const char* type_str) {
     if (strcmp(type_str, "poison") == 0) return CARD_TYPE_POISON;
     if (strcmp(type_str, "match") == 0) return CARD_TYPE_MATCH;
     if (strcmp(type_str, "metamorphosis") == 0) return CARD_TYPE_METAMORPHOSIS;
+    if (strcmp(type_str, "transformation") == 0) return CARD_TYPE_METAMORPHOSIS;
     
     return CARD_TYPE_UNKNOWN;
 }
@@ -221,8 +222,6 @@ static void parse_character_skills_from_json(const char* json_section) {
     if (!character_skills_start) return;
     
     // Parse each character (little_red_hood, snow_white, etc.)
-    char* current_pos = character_skills_start;
-    
     // List of character names to search for
     const char* characters[] = {
         "little_red_hood", "snow_white", "sleeping_beauty", "alice", "mulan",

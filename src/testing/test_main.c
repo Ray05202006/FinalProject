@@ -6,11 +6,16 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
+#include <sys/stat.h>
 
 // Function declarations
 void test_json_parsing();
 void test_skill_card_state_machine(game* g);
 void test_turn_order_and_hand_size();
+void save_custom_scenario_to_file(game* g, const char* filename);
+bool load_custom_scenario_from_file(game* g, const char* filename);
+void create_scenario_launcher_script(const char* scenario_name);
 
 // State machine function declarations (from state_machine.c)
 bool validate_use_skill(game* g, void* input_data);
@@ -39,16 +44,20 @@ void print_usage() {
     printf("  9. skill-usage       - Test skill card + basic card combo\n");
     printf("  10. mulan-counter    - Test Mulan defensive counter mechanism\n");
     printf("  11. turn-order       - Test random turn order and hand size allocation\n");
-    printf("  12. custom           - Custom test scenario\n\n");
+    printf("  12. custom           - Custom test scenario (interactive setup)\n");
+    printf("  13. load-scenario    - Load saved custom scenario\n\n");
     printf("Options:\n");
     printf("  --interactive        - Run interactive TUI test\n");
     printf("  --automated          - Run automated test sequence\n");
     printf("  --report             - Generate detailed test report\n");
+    printf("  --save [name]        - Save custom scenario with given name\n");
+    printf("  --load [name]        - Load saved scenario with given name\n");
     printf("  --help               - Show this help message\n\n");
     printf("Examples:\n");
     printf("  ./test_main attack-range --interactive\n");
     printf("  ./test_main movement --automated --report\n");
-    printf("  ./test_main custom --interactive\n");
+    printf("  ./test_main custom --interactive --save my_scenario\n");
+    printf("  ./test_main load-scenario --load my_scenario --interactive\n");
 }
 
 void test_mulan_defensive_counter_mechanism(game* g) {
@@ -416,6 +425,8 @@ int main(int argc, char* argv[]) {
     bool interactive = false;
     bool automated = false;
     bool generate_report = false;
+    char* save_name = NULL;
+    char* load_name = NULL;
     
     for (int i = 2; i < argc; i++) {
         if (strcmp(argv[i], "--interactive") == 0) {
@@ -424,6 +435,10 @@ int main(int argc, char* argv[]) {
             automated = true;
         } else if (strcmp(argv[i], "--report") == 0) {
             generate_report = true;
+        } else if (strcmp(argv[i], "--save") == 0 && i + 1 < argc) {
+            save_name = argv[++i];
+        } else if (strcmp(argv[i], "--load") == 0 && i + 1 < argc) {
+            load_name = argv[++i];
         } else if (strcmp(argv[i], "--help") == 0) {
             print_usage();
             return 0;
@@ -475,6 +490,9 @@ int main(int argc, char* argv[]) {
         if (interactive) {
             setup_custom_scenario();
         }
+    } else if (strcmp(scenario_name, "load-scenario") == 0) {
+        scenario = TEST_CUSTOM_SCENARIO;
+        // Load scenario will be handled after setup
     } else {
         printf("Error: Unknown test scenario '%s'\n", scenario_name);
         print_usage();
@@ -489,6 +507,19 @@ int main(int argc, char* argv[]) {
             cleanup_test_framework();
             return 1;
         }
+    } else {
+        // For custom scenarios, we need to initialize the game first
+        setup_game(0, 1); // Default characters
+        
+        // Load scenario if specified
+        if (load_name && strcmp(scenario_name, "load-scenario") == 0) {
+            game* g = get_current_game_state();
+            if (!g || !load_custom_scenario_from_file(g, load_name)) {
+                printf("Error: Failed to load custom scenario '%s'\n", load_name);
+                cleanup_test_framework();
+                return 1;
+            }
+        }
     }
     
     // Generate initial report if requested
@@ -501,6 +532,17 @@ int main(int argc, char* argv[]) {
         run_interactive_test(scenario);
     } else if (automated) {
         run_automated_test_sequence(scenario);
+    }
+    
+    // Save scenario if requested
+    if (save_name) {
+        game* g = get_current_game_state();
+        if (g) {
+            save_custom_scenario_to_file(g, save_name);
+            create_scenario_launcher_script(save_name);
+        } else {
+            printf("Error: Could not get game state for saving\n");
+        }
     }
     
     // Generate final report if requested
@@ -746,4 +788,201 @@ void test_turn_order_and_hand_size() {
     }
     
     printf("\n[TEST] ===== Turn Order and Hand Size Test Complete =====\n");
+}
+
+void save_custom_scenario_to_file(game* g, const char* filename) {
+    char filepath[256];
+    snprintf(filepath, sizeof(filepath), "scenarios/%s.scenario", filename);
+    
+    // Create scenarios directory if it doesn't exist
+    system("mkdir -p scenarios");
+    
+    FILE* file = fopen(filepath, "w");
+    if (!file) {
+        printf("[ERROR] Could not create scenario file: %s\n", filepath);
+        return;
+    }
+    
+    printf("[SAVE] Saving custom scenario to %s\n", filepath);
+    
+    // Save game state
+    fprintf(file, "# Custom Game Scenario: %s\n", filename);
+    fprintf(file, "# Generated by test_main\n\n");
+    
+    // Save player data
+    for (int i = 0; i < 2; i++) {
+        fprintf(file, "[PLAYER_%d]\n", i);
+        fprintf(file, "character=%d\n", g->players[i].character);
+        fprintf(file, "life=%d\n", g->players[i].life);
+        fprintf(file, "maxlife=%d\n", g->players[i].maxlife);
+        fprintf(file, "defense=%d\n", g->players[i].defense);
+        fprintf(file, "maxdefense=%d\n", g->players[i].maxdefense);
+        fprintf(file, "energy=%d\n", g->players[i].energy);
+        fprintf(file, "position_x=%d\n", g->players[i].locate[0]);
+        fprintf(file, "position_y=%d\n", g->players[i].locate[1]);
+        
+        // Save hand
+        fprintf(file, "hand_size=%d\n", g->players[i].hand.SIZE);
+        fprintf(file, "hand_cards=");
+        for (int j = 1; j <= g->players[i].hand.SIZE; j++) {
+            fprintf(file, "%d", g->players[i].hand.array[j]);
+            if (j < g->players[i].hand.SIZE) fprintf(file, ",");
+        }
+        fprintf(file, "\n");
+        
+        // Save deck
+        fprintf(file, "deck_size=%d\n", g->players[i].deck.SIZE);
+        fprintf(file, "deck_cards=");
+        for (int j = 1; j <= g->players[i].deck.SIZE; j++) {
+            fprintf(file, "%d", g->players[i].deck.array[j]);
+            if (j < g->players[i].deck.SIZE) fprintf(file, ",");
+        }
+        fprintf(file, "\n\n");
+    }
+    
+    // Save game state
+    fprintf(file, "[GAME_STATE]\n");
+    fprintf(file, "current_turn_player=%d\n", g->now_turn_player_id);
+    fprintf(file, "game_status=%d\n", g->status);
+    fprintf(file, "player_mode=%d\n", g->playerMode);
+    fprintf(file, "relic_mode=%d\n", g->relicMode);
+    fprintf(file, "\n");
+    
+    // Save basic buy deck
+    fprintf(file, "[BASIC_BUY_DECK]\n");
+    for (int type = 0; type < 4; type++) {
+        for (int level = 0; level < 3; level++) {
+            fprintf(file, "deck_%d_%d=%d\n", type, level, g->basicBuyDeck[type][level].SIZE);
+        }
+    }
+    
+    fclose(file);
+    printf("[SAVE] Scenario saved successfully!\n");
+}
+
+bool load_custom_scenario_from_file(game* g, const char* filename) {
+    char filepath[256];
+    snprintf(filepath, sizeof(filepath), "scenarios/%s.scenario", filename);
+    
+    FILE* file = fopen(filepath, "r");
+    if (!file) {
+        printf("[ERROR] Could not load scenario file: %s\n", filepath);
+        return false;
+    }
+    
+    printf("[LOAD] Loading custom scenario from %s\n", filepath);
+    
+    char line[512];
+    int current_player = -1;
+    
+    while (fgets(line, sizeof(line), file)) {
+        // Skip comments and empty lines
+        if (line[0] == '#' || line[0] == '\n') continue;
+        
+        // Parse section headers
+        if (strstr(line, "[PLAYER_0]")) {
+            current_player = 0;
+            continue;
+        } else if (strstr(line, "[PLAYER_1]")) {
+            current_player = 1;
+            continue;
+        } else if (strstr(line, "[GAME_STATE]")) {
+            current_player = -1;
+            continue;
+        } else if (strstr(line, "[BASIC_BUY_DECK]")) {
+            current_player = -2;
+            continue;
+        }
+        
+        // Parse key-value pairs
+        char key[64], value[256];
+        if (sscanf(line, "%63[^=]=%255s", key, value) == 2) {
+            if (current_player >= 0 && current_player < 2) {
+                // Player data
+                if (strcmp(key, "character") == 0) {
+                    g->players[current_player].character = atoi(value);
+                } else if (strcmp(key, "life") == 0) {
+                    g->players[current_player].life = atoi(value);
+                } else if (strcmp(key, "maxlife") == 0) {
+                    g->players[current_player].maxlife = atoi(value);
+                } else if (strcmp(key, "defense") == 0) {
+                    g->players[current_player].defense = atoi(value);
+                } else if (strcmp(key, "maxdefense") == 0) {
+                    g->players[current_player].maxdefense = atoi(value);
+                } else if (strcmp(key, "energy") == 0) {
+                    g->players[current_player].energy = atoi(value);
+                } else if (strcmp(key, "position_x") == 0) {
+                    g->players[current_player].locate[0] = atoi(value);
+                } else if (strcmp(key, "position_y") == 0) {
+                    g->players[current_player].locate[1] = atoi(value);
+                } else if (strcmp(key, "hand_cards") == 0) {
+                    // Parse comma-separated card list
+                    clearVector(&g->players[current_player].hand);
+                    char* token = strtok(value, ",");
+                    while (token) {
+                        pushbackVector(&g->players[current_player].hand, atoi(token));
+                        token = strtok(NULL, ",");
+                    }
+                } else if (strcmp(key, "deck_cards") == 0) {
+                    // Parse comma-separated card list
+                    clearVector(&g->players[current_player].deck);
+                    char* token = strtok(value, ",");
+                    while (token) {
+                        pushbackVector(&g->players[current_player].deck, atoi(token));
+                        token = strtok(NULL, ",");
+                    }
+                }
+            } else if (current_player == -1) {
+                // Game state data
+                if (strcmp(key, "current_turn_player") == 0) {
+                    g->now_turn_player_id = atoi(value);
+                } else if (strcmp(key, "game_status") == 0) {
+                    g->status = atoi(value);
+                } else if (strcmp(key, "player_mode") == 0) {
+                    g->playerMode = atoi(value);
+                } else if (strcmp(key, "relic_mode") == 0) {
+                    g->relicMode = atoi(value);
+                }
+            } else if (current_player == -2) {
+                // Basic buy deck data
+                int type, level;
+                if (sscanf(key, "deck_%d_%d", &type, &level) == 2) {
+                    if (type >= 0 && type < 4 && level >= 0 && level < 3) {
+                        g->basicBuyDeck[type][level].SIZE = atoi(value);
+                    }
+                }
+            }
+        }
+    }
+    
+    fclose(file);
+    printf("[LOAD] Scenario loaded successfully!\n");
+    return true;
+}
+
+void create_scenario_launcher_script(const char* scenario_name) {
+    char script_path[256];
+    snprintf(script_path, sizeof(script_path), "launch_%s.sh", scenario_name);
+    
+    FILE* script = fopen(script_path, "w");
+    if (!script) {
+        printf("[ERROR] Could not create launcher script: %s\n", script_path);
+        return;
+    }
+    
+    fprintf(script, "#!/bin/bash\n");
+    fprintf(script, "# Launcher script for custom scenario: %s\n", scenario_name);
+    fprintf(script, "# Generated by test_main\n\n");
+    fprintf(script, "echo \"Loading custom scenario: %s\"\n", scenario_name);
+    fprintf(script, "./test_main load-scenario --load %s --automated\n", scenario_name);
+    fprintf(script, "echo \"Starting TUI with custom scenario...\"\n");
+    fprintf(script, "./tui_test\n");
+    
+    fclose(script);
+    
+    // Make script executable
+    chmod(script_path, 0755);
+    
+    printf("[SCRIPT] Created launcher script: %s\n", script_path);
+    printf("[SCRIPT] Run './launch_%s.sh' to test your scenario in TUI\n", scenario_name);
 }

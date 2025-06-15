@@ -53,14 +53,14 @@ void run_tui() {
             }
         }
         // Auto-exit navigation mode when leaving card selection states
-        else if ((previous_state == USE_ATK || previous_state == USE_DEF || previous_state == USE_MOV) && 
+        /*else if ((previous_state == USE_ATK || previous_state == USE_DEF || previous_state == USE_MOV) && 
                  game_state.status != USE_ATK && game_state.status != USE_DEF && game_state.status != USE_MOV) {
             selection.current_mode = 0;
             selection.just_sent_stop_action = false;  // Reset flag when state changes
             log_tui("Game state changed from %s, reset just_sent_stop_action flag", 
                    previous_state == USE_ATK ? "USE_ATK" :
                    previous_state == USE_DEF ? "USE_DEF" : "USE_MOV");
-        }
+        }*/
         
         // Display the current game state with selection
         display_game_state_with_selection(&game_state, &selection);
@@ -86,10 +86,10 @@ void run_tui() {
             game_running = false;
             break;
         }
+    
         
-        // Handle input only during player's turn
         if (game_state.now_turn_player_id == 0) { // Human player's turn
-            refresh();            
+            refresh();
             // Get input (non-blocking)
             timeout(RESET_TIMEOUT_MS); // 100ms timeout
             ch = getch();
@@ -236,6 +236,7 @@ bool process_validated_state_input(int key, game* game_state) {
     if (key >= '0' && key <= '9') {
         input_value = key - '0';
         if (input_value == 1) {
+            if(game_state->status == CHOOSE_MOVE){
                     mvprintw(LINES - 2, 0, "Action 1 (Attack) or 10 (End Turn)? Press 0 for 10, Enter for 1: ");
                     refresh();
                     usleep(500000); // Wait 0.5 seconds to show prompt
@@ -252,7 +253,11 @@ bool process_validated_state_input(int key, game* game_state) {
                         mvprintw(LINES - 2, 0, "Using attack cards...                                         ");
                     }
                     refresh();
-                }
+            }
+            else{
+                input_value = 1; // Default to action 1 for other states
+            }
+        }
         valid_numeric = true;
     } else if (key == '-') {
         // Handle negative input - need to get more characters
@@ -260,7 +265,7 @@ bool process_validated_state_input(int key, game* game_state) {
         return false;
     } else {
         // Non-numeric input for states that expect numbers
-        display_error_message("輸入錯誤：請輸入數字");
+        //display_error_message("輸入錯誤：請輸入數字");
         return true; // We handled it (even if error)
     }
     
@@ -272,16 +277,13 @@ bool process_validated_state_input(int key, game* game_state) {
             // Input is valid, send to engine
             log_tui("Validated input %d for state %d", input_value, game_state->status);
             send_data(&input_value, sizeof(input_value));
-            
-            // Show success feedback briefly
-            display_success_message("輸入已確認");
             return true;
         } else {
             // Input is invalid, show error with suggestion
             if (strlen(result.suggestion) > 0) {
-                display_error_with_suggestion(result.error_message, result.suggestion);
+                //display_error_with_suggestion(result.error_message, result.suggestion);
             } else {
-                display_error_message(result.error_message);
+                //display_error_message(result.error_message);
             }
             log_tui("Invalid input %d for state %d: %s", input_value, game_state->status, result.error_message);
             return true; // We handled it (error case)
@@ -291,104 +293,13 @@ bool process_validated_state_input(int key, game* game_state) {
     return false; // Let other handlers process
 }
 
-// Display error message in a designated area
-void display_error_message(const char* message) {
-    if (!message) return;
-    
-    int rows, cols;
-    getmaxyx(stdscr, rows, cols);
-    
-    // Error display area (just above the prompt area)
-    int error_y = rows /2;
-    int error_x = 0;
-    int max_width = cols - 8;
-    
-    // Clear error area
-    clear();
-    // Display error with red color
-    attron(COLOR_PAIR(1)); // Red
-    mvprintw(error_y, error_x, "❌ 錯誤: %.*s", max_width - 10, message);
-    attroff(COLOR_PAIR(1));
-    
-    refresh();
-    
-    // Keep error visible for a short time
-    usleep(500000); // 500ms
-}
-
-// Display error with suggestion
-void display_error_with_suggestion(const char* error_msg, const char* suggestion) {
-    if (!error_msg) return;
-    
-    int rows, cols;
-    getmaxyx(stdscr, rows, cols);
-    
-    // Error display area
-    int error_y = rows/2;
-    int error_x = 0;
-    int max_width = cols - 8;
-    
-    
-    // Display error with red color
-    attron(COLOR_PAIR(1)); // Red
-    mvprintw(error_y, error_x, "❌ 錯誤: %.*s", max_width - 10, error_msg);
-    attroff(COLOR_PAIR(1));
-    
-    // Display suggestion with yellow color
-    if (suggestion && strlen(suggestion) > 0) {
-        attron(COLOR_PAIR(3)); // Yellow
-        mvprintw(error_y + 1, error_x, "💡 建議: %.*s", max_width - 10, suggestion);
-        attroff(COLOR_PAIR(3));
-    }
-    
-    refresh();
-    
-    // Keep visible for longer since there's more information
-    usleep(500000); // 300ms
-}
-
-// Display success message
-void display_success_message(const char* message) {
-    if (!message) return;
-    
-    int rows, cols;
-    getmaxyx(stdscr, rows, cols);
-    
-    // Success display area
-    int success_y = rows - 8;
-    int success_x = 4;
-    int max_width = cols - 8;
-    
-    // Clear area
-    move(success_y, success_x);
-    for (int i = 0; i < max_width && i < 200; i++) {
-        addch(' ');
-    }
-    
-    // Display success with green color
-    attron(COLOR_PAIR(2)); // Green
-    mvprintw(success_y, success_x, "✅ %.*s", max_width - 4, message);
-    attroff(COLOR_PAIR(2));
-    
-    refresh();
-    
-    // Brief flash
-    usleep(150000); // 150ms
-    
-    // Clear the message
-    move(success_y, success_x);
-    for (int i = 0; i < max_width && i < 200; i++) {
-        addch(' ');
-    }
-    refresh();
-}
-
 // Enhanced input processing that tries validation first
 bool process_enhanced_input(int key, game* game_state, selection_state_t* selection) {
     // First try our validation system for direct state input
-    if (process_validated_state_input(key, game_state)) {
-        return true; // We handled it
-    }
+        if (process_validated_state_input(key, game_state)) {
+            return true; // We handled it
+        }
+    
     
     // Navigation keys
     if ((selection->current_mode == NAVIGATION_MODE ||

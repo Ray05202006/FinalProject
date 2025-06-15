@@ -87,7 +87,7 @@ void mulan_set_extra_card(player* p, int extra_card) {
  * @return 造成的傷害值
  */
 int mulan_not_underestimate(game* g, int player_id, int target_id) {
-    player* attacker = &g->players[player_id];
+    ////player* attacker = &g->players[player_id];
     player* target = &g->players[target_id];
     
     // 基礎傷害1+O
@@ -117,7 +117,7 @@ int mulan_not_underestimate(game* g, int player_id, int target_id) {
  * @return 造成的傷害值
  */
 int mulan_unstoppable(game* g, int player_id, int target_id) {
-    player* attacker = &g->players[player_id];
+    //player* attacker = &g->players[player_id];
     player* target = &g->players[target_id];
     
     // 基礎傷害2+O
@@ -147,7 +147,7 @@ int mulan_unstoppable(game* g, int player_id, int target_id) {
  * @return 造成的傷害值
  */
 int mulan_indestructible(game* g, int player_id, int target_id) {
-    player* attacker = &g->players[player_id];
+    //player* attacker = &g->players[player_id];
     player* target = &g->players[target_id];
     
     // 基礎傷害3+O
@@ -256,7 +256,7 @@ int mulan_weak_defeat_strong(game* g, int player_id) {
  * @return 造成的傷害值
  */
 int mulan_never_retreat(game* g, int player_id, int target_id) {
-    player* attacker = &g->players[player_id];
+    //player* attacker = &g->players[player_id];
     player* target = &g->players[target_id];
     
     // 傷害1
@@ -286,7 +286,7 @@ int mulan_never_retreat(game* g, int player_id, int target_id) {
  * @return 造成的傷害值
  */
 int mulan_no_mercy(game* g, int player_id, int target_id) {
-    player* attacker = &g->players[player_id];
+    //player* attacker = &g->players[player_id];
     player* target = &g->players[target_id];
     
     // 傷害2
@@ -316,7 +316,7 @@ int mulan_no_mercy(game* g, int player_id, int target_id) {
  * @return 造成的傷害值
  */
 int mulan_never_forgive(game* g, int player_id, int target_id) {
-    player* attacker = &g->players[player_id];
+    //player* attacker = &g->players[player_id];
     player* target = &g->players[target_id];
     
     // 傷害3
@@ -811,8 +811,6 @@ bool execute_mulan_card_effect(game* g, uint8_t player_id, int32_t card_id, uint
         return false;
     }
     
-    player* p = &g->players[player_id];
-    player* target = (target_id < 4) ? &g->players[target_id] : NULL;
     
     // Initialize result
     result->success = false;

@@ -64,11 +64,6 @@ void send_data(void *data, size_t size) {
         log_engine("  Error: %s", validation.error_message);
         log_engine("  Player: %d", current_game_state.now_turn_player_id);
         
-        // In competition mode, this would trigger cheating detection
-        fprintf(stderr, "SECURITY: Input validation failed - potential cheating detected!\n");
-        fprintf(stderr, "  Rejected input: %d for state: %d\n", *(int*)data, current_state);
-        fprintf(stderr, "  Reason: %s\n", validation.error_message);
-        
         // For now, reject the input. In competition mode, this could 
         // trigger game forfeit or penalty
         return;

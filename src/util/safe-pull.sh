@@ -1,13 +1,15 @@
 #!/bin/bash
-# 安全 Git Pull 腳本 - 包含備份和回滾功能
+# 安全 Git Pull 腳本 - 包含備份和回滾功能，並提供關閉 emoji 選項
 # 使用方法: ./safe-pull.sh [選項]
-# 選項: --force-backup  強制建立備份
-#       --auto-stash    自動暫存未提交的變更
-#       --dry-run       僅顯示會發生什麼，不實際執行
+# 選項: --force-backup    強制建立備份
+#       --auto-stash      自動暫存未提交的變更
+#       --dry-run         僅顯示會發生什麼，不實際執行
+#       --no-emoji        關閉 emoji 輸出
+#       -h, --help        顯示幫助
 
 set -e  # 遇到錯誤立即退出
 
-# 顏色定義
+# 顏色定義（如不需要顏色可自行註解或移除）
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
@@ -18,6 +20,7 @@ NC='\033[0m' # No Color
 FORCE_BACKUP=false
 AUTO_STASH=false
 DRY_RUN=false
+NO_EMOJI=false
 
 while [[ $# -gt 0 ]]; do
     case $1 in
@@ -33,37 +36,65 @@ while [[ $# -gt 0 ]]; do
             DRY_RUN=true
             shift
             ;;
+        --no-emoji)
+            NO_EMOJI=true
+            shift
+            ;;
         -h|--help)
             echo "使用方法: $0 [選項]"
             echo "選項:"
             echo "  --force-backup   強制建立備份分支"
             echo "  --auto-stash     自動暫存未提交的變更"
             echo "  --dry-run        僅顯示會發生什麼，不實際執行"
+            echo "  --no-emoji       關閉 emoji 輸出"
             echo "  -h, --help       顯示此幫助資訊"
             exit 0
             ;;
         *)
-            echo -e "${RED}未知選項: $1${NC}"
+            echo -e "${RED}[ERROR] 未知選項: $1${NC}"
             exit 1
             ;;
     esac
 done
 
-# 函數定義
+# 用於在日誌前綴插入 emoji（可關閉）
+emoji_or_empty() {
+    local sym="$1"
+    if [ "$NO_EMOJI" = false ]; then
+        echo -e "$sym "
+    else
+        echo ""
+    fi
+}
+
+# 日誌函式
 log_info() {
-    echo -e "${BLUE}ℹ️  $1${NC}"
+    # 前綴 [INFO]
+    local prefix="[INFO]"
+    local sym
+    sym="$(emoji_or_empty "ℹ️")"
+    echo -e "${BLUE}${sym}${prefix}  $1${NC}"
 }
 
 log_success() {
-    echo -e "${GREEN}✅ $1${NC}"
+    local prefix="[SUCCESS]"
+    local sym
+    sym="$(emoji_or_empty "✅")"
+    echo -e "${GREEN}${sym}${prefix} $1${NC}"
 }
 
 log_warning() {
-    echo -e "${YELLOW}⚠️  $1${NC}"
+    local prefix="[WARN]"
+    local sym
+    sym="$(emoji_or_empty "⚠️")"
+    echo -e "${YELLOW}${sym}${prefix} $1${NC}"
 }
 
 log_error() {
-    echo -e "${RED}❌ $1${NC}"
+    local prefix="[ERROR]"
+    local sym
+    sym="$(emoji_or_empty "❌")"
+    echo -e "${RED}${sym}${prefix} $1${NC}"
 }
 
 # 檢查是否在 Git repository 中
@@ -76,7 +107,12 @@ check_git_repo() {
 
 # 建立備份分支
 create_backup() {
-    local backup_name="backup-$(date +%Y%m%d-%H%M%S)-$(git branch --show-current)"
+    # 只用日期與當前分支名，不包含 emoji
+    local timestamp
+    timestamp=$(date +%Y%m%d-%H%M%S)
+    local current_branch
+    current_branch=$(git branch --show-current)
+    local backup_name="backup-${timestamp}-${current_branch}"
     
     if [ "$DRY_RUN" = true ]; then
         log_info "DRY-RUN: 將建立備份分支: $backup_name"
@@ -84,12 +120,12 @@ create_backup() {
         return
     fi
     
+    # 建立備份分支
     if git branch "$backup_name" >/dev/null 2>&1; then
         log_success "已建立備份分支: $backup_name"
-        # 只返回分支名稱，不包含顏色代碼
         echo "$backup_name"
     else
-        log_error "無法建立備份分支"
+        log_error "無法建立備份分支: $backup_name"
         exit 1
     fi
 }
@@ -105,13 +141,13 @@ rollback_to_backup() {
     fi
     
     if git checkout "$backup_branch" >/dev/null 2>&1; then
-        log_success "已回滾到備份分支"
+        log_success "已回滾到備份分支: $backup_branch"
         echo "如果確認回滾成功，可以刪除原分支並重命名："
         echo "  git branch -D <原分支名>"
         echo "  git checkout -b <原分支名>"
         echo "  git branch -d $backup_branch"
     else
-        log_error "回滾失敗"
+        log_error "回滾失敗: 無法切換到 $backup_branch"
     fi
 }
 
@@ -119,7 +155,6 @@ rollback_to_backup() {
 check_working_directory() {
     log_info "檢查工作目錄狀態..."
     
-    # 檢查是否有未提交的變更
     if ! git diff-index --quiet HEAD --; then
         log_warning "工作目錄有未提交的變更："
         git status --porcelain
@@ -209,16 +244,14 @@ analyze_remote_changes() {
     
     log_info "分析遠程變更..."
     
-    # 檢查當前分支
-    local current_branch=$(git branch --show-current)
+    local current_branch
+    current_branch=$(git branch --show-current)
     log_info "當前分支: $current_branch"
     
-    # 檢查是否有新的 commits
     local new_commits
     if [ "$DRY_RUN" = false ]; then
         new_commits=$(git log HEAD..origin/main --oneline | wc -l)
     else
-        # 在 dry-run 模式下，假設有一些變更
         new_commits=3
     fi
     
@@ -228,7 +261,8 @@ analyze_remote_changes() {
     fi
     
     echo ""
-    echo "📊 變更摘要:"
+    # 改為純文字摘要，不使用 emoji
+    echo "[SUMMARY] 變更摘要:"
     echo "   新 commits 數量: $new_commits"
     
     if [ "$DRY_RUN" = false ]; then
@@ -242,15 +276,16 @@ analyze_remote_changes() {
         echo "   影響的檔案:"
         git diff --name-only HEAD origin/main | head -20 | sed 's/^/     /'
         
-        local affected_files=$(git diff --name-only HEAD origin/main | wc -l)
+        local affected_files
+        affected_files=$(git diff --name-only HEAD origin/main | wc -l)
         if [ "$affected_files" -gt 20 ]; then
             echo "     ... 還有 $((affected_files - 20)) 個檔案"
         fi
         
-        # 檢查潛在衝突
         echo ""
         echo "   潛在衝突檢查:"
-        local potential_conflicts=$(git merge-tree $(git merge-base HEAD origin/main) HEAD origin/main 2>/dev/null | grep -c "<<<<<<< " || echo 0)
+        local potential_conflicts
+        potential_conflicts=$(git merge-tree $(git merge-base HEAD origin/main) HEAD origin/main 2>/dev/null | grep -c "<<<<<<< " || echo 0)
         if [ "$potential_conflicts" -gt 0 ]; then
             log_warning "發現 $potential_conflicts 個可能的衝突"
         else
@@ -268,7 +303,7 @@ execute_pull() {
     local backup_branch="$1"
     
     echo ""
-    echo "🚀 Pull 選項:"
+    echo "[ACTION] Pull 選項:"
     echo "1) git pull --rebase origin main (推薦)"
     echo "2) git pull origin main (merge)"
     echo "3) 逐步合併 (cherry-pick)"
@@ -366,7 +401,8 @@ handle_pull_failure() {
 perform_cherry_pick_merge() {
     local backup_branch="$1"
     
-    local commits=$(git log --reverse origin/main ^HEAD --pretty=format:"%h")
+    local commits
+    commits=$(git log --reverse origin/main ^HEAD --pretty=format:"%h")
     
     for commit in $commits; do
         echo ""
@@ -421,15 +457,15 @@ cleanup_and_summary() {
     local backup_branch="$1"
     
     echo ""
-    echo "🎉 操作完成！"
+    echo "[DONE] 操作完成！"
     echo ""
-    echo "📋 操作摘要:"
+    echo "[SUMMARY] 操作摘要:"
     echo "   備份分支: $backup_branch"
     echo "   當前分支: $(git branch --show-current)"
     echo "   最新 commit: $(git log --oneline -1)"
     
     echo ""
-    echo "🧹 清理選項:"
+    echo "[CLEANUP] 清理選項:"
     echo "1) 保留備份分支"
     echo "2) 刪除備份分支"
     
@@ -443,8 +479,9 @@ cleanup_and_summary() {
             ;;
         2)
             if [ "$DRY_RUN" = false ]; then
-                # 確保分支名稱是純文本，去除任何可能的顏色代碼
-                local clean_branch_name=$(echo "$backup_branch" | sed 's/\x1b\[[0-9;]*m//g')
+                # 確保分支名稱純文字（去除 ANSI 顏色碼）
+                local clean_branch_name
+                clean_branch_name=$(echo "$backup_branch" | sed 's/\x1b\[[0-9;]*m//g')
                 
                 if git branch -d "$clean_branch_name" 2>/dev/null; then
                     log_success "備份分支已刪除: $clean_branch_name"
@@ -464,14 +501,13 @@ cleanup_and_summary() {
 
 # 主程序
 main() {
-    echo "🔒 安全 Git Pull 腳本啟動"
-    echo "================================"
+    echo "安全 Git Pull 腳本啟動"
+    echo "======================="
     
     if [ "$DRY_RUN" = true ]; then
         log_warning "DRY-RUN 模式 - 不會實際執行變更"
     fi
     
-    # 1. 檢查基本環境
     check_git_repo
     
     # 2. 建立備份（如果需要）

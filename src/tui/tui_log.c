@@ -12,9 +12,6 @@ void init_tui_logging() {
         // Write initial message directly to avoid circular dependency
         fprintf(tui_log_file, "[INIT] tui logging initialized\n");
         fflush(tui_log_file);
-        printf("[tui] tui logging initialized\n");
-    } else {
-        printf("[tui] Warning: Could not open tui.log for writing\n");
     }
 }
 
@@ -22,7 +19,6 @@ void close_tui_logging() {
     if (tui_log_file) {
         fprintf(tui_log_file, "[CLOSE] tui logging closed\n");
         fflush(tui_log_file);
-        printf("[tui] tui logging closed\n");
         fclose(tui_log_file);
         tui_log_file = NULL;
     }
@@ -48,11 +44,4 @@ void log_tui(const char* format, ...) {
         fprintf(tui_log_file, "\n");
         fflush(tui_log_file); // Ensure immediate write
     }
-    
-    // Also write to console for debugging
-    printf("[tui] ");
-    va_start(args, format);
-    vprintf(format, args);
-    va_end(args);
-    printf("\n");
 }

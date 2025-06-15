@@ -43,6 +43,27 @@ validation_result validate_choose_move_input(int action, game* g) {
     
     switch (action) {
         case 0: // Focus
+            // Focus只能在回合的首次行動時使用
+            // 由於無法準確追蹤首次行動，我們使用保守的啟發式方法
+            // 檢查是否有跡象表明已經進行過行動
+            bool likely_not_first_action = false;
+            
+            // 如果有任何基礎行動痕跡，很可能不是首次行動
+            if (g->nowATK > 0 || g->nowDEF > 0 || g->nowMOV > 0 || g->totalDamage > 0) {
+                likely_not_first_action = true;
+            }
+            
+            // 如果玩家能量顯著減少，可能已經進行過購買等行動
+            // 這是啟發式判斷，不是完美的
+            if (current_player->energy < 6 && current_player->energy > 0) {
+                // 中等能量時謹慎允許Focus，但給予警告
+                // 實際上應該由玩家自己判斷是否為首次行動
+            }
+            
+            if (likely_not_first_action) {
+                return create_invalid_result("Focus can only be used as the first action of the turn");
+            }
+            
             if (current_player->hand.SIZE == 0 && current_player->graveyard.SIZE == 0) {
                 return create_invalid_result("No cards to focus (hand and graveyard empty)");
             }
@@ -82,6 +103,9 @@ validation_result validate_choose_move_input(int action, game* g) {
             
         case 6: // Buy card
             // Check if any basic buy deck has cards available
+            if(current_player->energy <= 0) {
+                return create_invalid_result("Not enough energy to buy cards");
+            }
             bool any_cards_available = false;
             for (int type = 0; type < 4; type++) {
                 for (int level = 0; level < 3; level++) {
@@ -281,6 +305,10 @@ bool is_valid_card_for_state(int32_t card_id, enum state state) {
             return (type == CARD_TYPE_DEFENSE || type == CARD_TYPE_GENERAL);
         case USE_MOV:
             return (type == CARD_TYPE_MOVE || type == CARD_TYPE_GENERAL);
+        case USE_POSION:
+            return (type == CARD_TYPE_POISON);
+        case USE_SKILL:
+            return (type == CARD_TYPE_SKILL_ATTACK || type == CARD_TYPE_SKILL_DEFENSE || type == CARD_TYPE_SKILL_MOVE);
         default:
             return true; // For other states, assume valid
     }
@@ -332,7 +360,11 @@ bool is_movement_possible(game* g, int8_t direction) {
     player* opponent = &g->players[1 - g->now_turn_player_id];
     
     uint8_t current_x = current_player->locate[0];
+    uint8_t current_y = current_player->locate[1];
+    uint8_t opponent_x = opponent->locate[0];
+    uint8_t opponent_y = opponent->locate[1];
     uint8_t new_x = current_x;
+    
     
     // Calculate final position after movement
     for (int i = 0; i < g->nowMOV; i++) {
@@ -633,7 +665,7 @@ validation_result validate_use_posion_input(int32_t card_index, game* g) {
 validation_result validate_use_skill_input(int32_t card_index, game* g) {
     player* current_player = &g->players[g->now_turn_player_id];
     
-    if (card_index < 1 || card_index > (int)current_player->hand.SIZE) {
+    if (card_index < 0 || card_index > (int)current_player->hand.SIZE) {
         return create_invalid_result_with_suggestion("Invalid card index", "選擇手牌位置");
     }
     
