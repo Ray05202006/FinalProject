@@ -29,7 +29,8 @@ TUI_SRCS = src/tui/tui_main.c \
            src/tui/getinput.c
 
 BOT_SRCS = src/bot/bot.c \
-           src/bot/bot_strategy.c
+           src/bot/bot_strategy.c \
+           src/bot/character_strategies.c
 
 CORE_SRCS = src/core/game_engine.c \
             src/core/card_effects.c \
@@ -85,6 +86,7 @@ OBJS = $(OBJDIR)/tui_main.o \
        $(OBJDIR)/scheherazade_functions.o \
        $(OBJDIR)/bot.o \
        $(OBJDIR)/bot_strategy.o \
+       $(OBJDIR)/character_strategies.o \
        $(OBJDIR)/interface.o \
        $(OBJDIR)/vector.o
 

@@ -114,6 +114,10 @@ void setup_game(uint8_t player0_character, uint8_t player1_character) {
 
     initialize_character(&current_game_state.players[0], player0_character);
     initialize_character(&current_game_state.players[1], player1_character);
+    for(uint8_t i = 0; i < 4; i++) {
+        complete_character_initialization(i, &current_game_state.players[i].character); 
+    }
+    
     
     // Initialize game-wide vectors
     current_game_state.tentacle_TOKEN_locate = initVector();

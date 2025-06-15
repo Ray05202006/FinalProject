@@ -7,7 +7,6 @@
 #include "../character/kaguya_functions.h"
 #include "../character/matchGirl_functions.h"
 #include "persistent_effects.h"
-#include "../util/card_data.h"
 
 // Position conversion helper functions
 void position_to_coordinates(int position, uint8_t* x, uint8_t* y) {
@@ -737,7 +736,6 @@ enum state get_next_state_use_atk(game* g, void* input_data) {
     
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
-    (void)current_player; // Reserved for future use
     
     // If player explicitly stops using attack cards
     if (*card_index == 0) {
@@ -998,42 +996,8 @@ bool validate_use_skill(game* g, void* input_data) {
         log_engine("Invalid skill card index %d (total skill cards: %d)", *card_index, total_skill_cards);
         return false;
     }
-    card_type skillcard=get_card_type(current_player->hand.array[*card_index]);
-    if (skillcard != 5 && skillcard != 6 && skillcard != 7) {
-        log_engine("Card ID %d is not a skill or general card (type: %d)", current_player->hand.array[*card_index], skillcard);
-        return false;
-    }
-    //check if have needed type of basic card
-    if( skillcard == 5 ){
-        for(int i = 1; i <= current_player->hand.SIZE; i++) {
-            int32_t card_id = current_player->hand.array[i];
-            card_type type = get_card_type(card_id);
-            if (type == CARD_TYPE_ATTACK || type == CARD_TYPE_GENERAL) {
-                return true; // Found a valid attack card
-            }
-        }
-    }
-    else if( skillcard == 6 ){
-        for(int i = 1; i <= current_player->hand.SIZE; i++) {
-            int32_t card_id = current_player->hand.array[i];
-            card_type type = get_card_type(card_id);
-            if (type == CARD_TYPE_DEFENSE || type == CARD_TYPE_GENERAL) {
-                return true; // Found a valid defense card
-            }
-        }
-    }
-    else if( skillcard == 7 ){
-        for(int i = 1; i <= current_player->hand.SIZE; i++) {
-            int32_t card_id = current_player->hand.array[i];
-            card_type type = get_card_type(card_id);
-            if (type == CARD_TYPE_MOVE || type == CARD_TYPE_GENERAL) {
-                return true; // Found a valid move card
-            }
-        }
-    }
     
-    log_engine("No valid basic card found for skill usage (skill type: %d)", skillcard);
-    return false; // No valid basic card found for skill usage
+    return true;
 }
 
 void process_use_skill_action(game* g, void* input_data) {
