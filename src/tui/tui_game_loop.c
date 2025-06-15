@@ -323,17 +323,10 @@ void display_error_with_suggestion(const char* error_msg, const char* suggestion
     getmaxyx(stdscr, rows, cols);
     
     // Error display area
-    int error_y = rows - 8;
-    int error_x = 4;
+    int error_y = rows/2;
+    int error_x = 0;
     int max_width = cols - 8;
     
-    // Clear error area (2 lines)
-    for (int line = 0; line < 2; line++) {
-        move(error_y + line, error_x);
-        for (int i = 0; i < max_width; i++) {
-            addch(' ');
-        }
-    }
     
     // Display error with red color
     attron(COLOR_PAIR(1)); // Red
@@ -350,7 +343,7 @@ void display_error_with_suggestion(const char* error_msg, const char* suggestion
     refresh();
     
     // Keep visible for longer since there's more information
-    usleep(300000); // 300ms
+    usleep(500000); // 300ms
 }
 
 // Display success message
