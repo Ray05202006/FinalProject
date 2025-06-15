@@ -298,16 +298,12 @@ void display_error_message(const char* message) {
     getmaxyx(stdscr, rows, cols);
     
     // Error display area (just above the prompt area)
-    int error_y = rows - 8;
-    int error_x = 4;
+    int error_y = rows /2;
+    int error_x = 0;
     int max_width = cols - 8;
     
     // Clear error area
-    move(error_y, error_x);
-    for (int i = 0; i < max_width && i < 200; i++) {
-        addch(' ');
-    }
-    
+    clear();
     // Display error with red color
     attron(COLOR_PAIR(1)); // Red
     mvprintw(error_y, error_x, "❌ 錯誤: %.*s", max_width - 10, message);
@@ -316,7 +312,7 @@ void display_error_message(const char* message) {
     refresh();
     
     // Keep error visible for a short time
-    usleep(200000); // 200ms
+    usleep(500000); // 500ms
 }
 
 // Display error with suggestion

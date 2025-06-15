@@ -84,6 +84,7 @@ void process_game_state_input(int ch, game *current_game_state) {
                 if (action == 1) {
                     mvprintw(LINES - 2, 0, "Action 1 (Attack) or 10 (End Turn)? Press 0 for 10, Enter for 1: ");
                     refresh();
+                    usleep(500000); // Wait 0.5 seconds to show prompt
                     
                     timeout(TIMEOUT_DURATION_MS);
                     int next_ch = getch();
@@ -107,8 +108,10 @@ void process_game_state_input(int ch, game *current_game_state) {
                     send_data(&action, sizeof(action));
                     mvprintw(LINES - 1, 0, "                                                              ");
                 } else {
-                    mvprintw(LINES - 1, 0, "ERROR: %s", result.error_message);
+                    clear();
+                    mvprintw(LINES /2, 0, "ERROR: %s", result.error_message);
                     refresh();
+                    usleep(500000); // Wait 0.5 seconds to show error
                 }
             }
             break;
