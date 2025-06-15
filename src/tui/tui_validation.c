@@ -633,7 +633,7 @@ validation_result validate_use_posion_input(int32_t card_index, game* g) {
 validation_result validate_use_skill_input(int32_t card_index, game* g) {
     player* current_player = &g->players[g->now_turn_player_id];
     
-    if (card_index < 1 || card_index > (int)current_player->hand.SIZE) {
+    if (card_index < 0 || card_index > (int)current_player->hand.SIZE) {
         return create_invalid_result_with_suggestion("Invalid card index", "選擇手牌位置");
     }
     

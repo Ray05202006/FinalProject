@@ -19,4 +19,7 @@ enum character_id {
 // Initializes a player structure with character-specific attributes
 void initialize_character(player* p, uint8_t character_id);
 
-#endif // CHARACTER_MANAGER_H  
+// Completes character initialization that requires player_id (should be called after player_id is assigned)
+void complete_character_initialization(uint8_t player_id, uint8_t character_id);
+
+#endif // CHARACTER_MANAGER_H

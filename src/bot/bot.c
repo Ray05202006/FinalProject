@@ -1,4 +1,5 @@
 #include "bot.h"
+#include "../tui/tui_validation.h"
 #include <stdlib.h>
 #include <time.h>
 #include <stdio.h>
@@ -16,6 +17,9 @@ void init_bot(bot_config_t* config) {
         bot_config = *config;
     }
     srand(time(NULL));
+    
+    // 初始化角色策略系統
+    init_character_strategies();
 }
 
 void cleanup_bot() {
@@ -63,84 +67,66 @@ int32_t get_bot_decision(game* game_state) {
 }
 
 int32_t bot_decide_choose_move(game* game_state) {
-    // Check if bot should focus (gain energy)
-    if (bot_should_focus(game_state)) {
-        return 0; // Focus
+    if (!game_state) return BOT_ACTION_END_TURN;
+    
+    // 首先嘗試使用角色專屬策略
+    int32_t character_decision = character_based_decide_action_priority(game_state);
+    
+    // 如果角色策略有明確建議，先驗證其有效性
+    if (character_decision >= 0 && character_decision < BOT_ACTION_COUNT) {
+        if (is_action_valid(game_state, (bot_action_type_t)character_decision)) {
+            return character_decision;
+        }
     }
     
-    // Check if bot should attack
-    if (bot_should_attack(game_state)) {
-        return 1; // Use attack cards
+    // 嘗試使用角色專屬優先級配置
+    uint8_t bot_player_id = game_state->now_turn_player_id;
+    player* bot_player = &game_state->players[bot_player_id];
+    character_strategy_functions_t* functions = get_character_functions(bot_player->character);
+    
+    action_priority_t priority;
+    if (functions && functions->get_action_priority) {
+        priority = functions->get_action_priority(game_state, bot_player_id);
+    } else {
+        priority = get_default_action_priority(game_state);
     }
     
-    // Check if bot should defend (when low on health)
-    if (bot_should_defend(game_state)) {
-        return 2; // Use defense cards
+    int32_t selected_action = get_action_by_priority(game_state, &priority);
+    
+    // 最終安全檢查：確保選擇的行動有效
+    if (!is_action_valid(game_state, (bot_action_type_t)selected_action)) {
+        // 如果所有邏輯都失敗，強制結束回合
+        return BOT_ACTION_END_TURN;
     }
     
-    // Check if bot should move (when not in optimal position)
-    if (bot_should_move(game_state)) {
-        return 3; // Use move cards
-    }
-    
-    // Check if bot should buy cards
-    if (bot_should_buy_card(game_state)) {
-        return 6; // Buy card
-    }
-    
-    // Default: end turn
-    return 10; // End turn
+    return selected_action;
 }
 
 int32_t bot_decide_use_card(game* game_state, enum state card_type) {
     uint8_t bot_player_id = game_state->now_turn_player_id;
     player* bot_player = &game_state->players[bot_player_id];
     
-    // Simple strategy: use first available card of the requested type
-    for (int i = 0; i < bot_player->hand.SIZE; i++) {        
-        // Basic card type checking (simplified)
-        // In a real implementation, you'd check card properties from card data
-        bool should_use = false;
+    // 首先驗證是否有對應類型的卡牌
+    if (!has_cards_of_type_in_hand(bot_player, card_type)) {
+        return 0; // 沒有對應類型卡牌，停止使用
+    }
+    
+    // 尋找第一張符合條件的卡牌
+    for (uint32_t i = 1; i <= bot_player->hand.SIZE; i++) {
+        int32_t card_id = bot_player->hand.array[i];
         
-        switch (card_type) {
-            case USE_ATK:
-                // Use any card for attack (simplified)
-                should_use = true;
-                break;
-            case USE_DEF:
-                // Use any card for defense (simplified)
-                should_use = true;
-                break;
-            case USE_MOV:
-                // Use any card for movement (simplified)
-                should_use = true;
-                break;
-            default:
-                break;
-        }
-        
-        if (should_use) {
-            return i + 1; // Return 1-based index
+        // 使用實際的卡牌類型檢測
+        if (is_valid_card_for_state(card_id, card_type)) {
+            return (int32_t)i; // 返回1-based索引
         }
     }
     
-    return 0; // Stop using cards
+    return 0; // 沒有找到合適的卡牌（這應該不會發生，因為上面已經驗證過了）
 }
 
 int32_t bot_decide_buy_card_type(game* game_state) {
-    uint8_t bot_player_id = game_state->now_turn_player_id;
-    player* bot_player = &game_state->players[bot_player_id];
-    
-    // Simple strategy based on current needs
-    if (bot_player->life < bot_player->maxlife / 2) {
-        return 2; // Buy defense cards when low on health
-    }
-    
-    if (bot_player->energy >= 5) {
-        return 1; // Buy attack cards when high on energy
-    }
-    
-    return 3; // Default to move cards
+    // 使用角色專屬策略
+    return character_based_decide_buy_card_type(game_state);
 }
 
 int32_t bot_decide_remove_card(game* game_state) {
@@ -244,4 +230,268 @@ bool bot_should_end_turn(game* game_state) {
     
     // End turn when low on energy or no useful actions
     return bot_player->energy < 2 || bot_player->hand.SIZE == 0;
+}
+
+// ===== 角色專屬策略整合函數 =====
+
+int32_t character_based_decide_buy_card_type(game* game_state) {
+    uint8_t bot_player_id = game_state->now_turn_player_id;
+    player* bot_player = &game_state->players[bot_player_id];
+    
+    // 獲取角色策略函數
+    character_strategy_functions_t* functions = get_character_functions(bot_player->character);
+    
+    if (functions && functions->decide_card_purchase) {
+        return functions->decide_card_purchase(game_state, bot_player_id);
+    }
+    
+    // 備用策略
+    if (bot_player->life < bot_player->maxlife / 2) {
+        return 2; // Defense
+    }
+    if (bot_player->energy >= 5) {
+        return 1; // Attack
+    }
+    return 3; // Move
+}
+
+int32_t character_based_decide_action_priority(game* game_state) {
+    uint8_t bot_player_id = game_state->now_turn_player_id;
+    player* bot_player = &game_state->players[bot_player_id];
+    
+    // 獲取角色策略函數
+    character_strategy_functions_t* functions = get_character_functions(bot_player->character);
+    
+    if (functions && functions->decide_action_priority) {
+        return functions->decide_action_priority(game_state, bot_player_id);
+    }
+    
+    // 備用策略：返回 -1 表示使用原始邏輯
+    return -1;
+}
+
+int32_t character_based_decide_target(game* game_state) {
+    uint8_t bot_player_id = game_state->now_turn_player_id;
+    player* bot_player = &game_state->players[bot_player_id];
+    
+    // 獲取角色策略函數
+    character_strategy_functions_t* functions = get_character_functions(bot_player->character);
+    
+    if (functions && functions->decide_target_selection) {
+        return functions->decide_target_selection(game_state, bot_player_id);
+    }
+    
+    // 備用策略：1v1 模式下選擇對手
+    return 1 - bot_player_id;
+}
+
+bool character_based_should_use_ultimate(game* game_state) {
+    uint8_t bot_player_id = game_state->now_turn_player_id;
+    player* bot_player = &game_state->players[bot_player_id];
+    
+    // 獲取角色策略函數
+    character_strategy_functions_t* functions = get_character_functions(bot_player->character);
+    
+    if (functions && functions->should_use_ultimate) {
+        return functions->should_use_ultimate(game_state, bot_player_id);
+    }
+    
+    // 備用策略：血量低於特殊門檻時使用
+    return bot_player->life <= bot_player->specialGate;
+}
+
+int32_t character_based_evaluate_position(game* game_state) {
+    uint8_t bot_player_id = game_state->now_turn_player_id;
+    player* bot_player = &game_state->players[bot_player_id];
+    
+    // 獲取角色策略函數
+    character_strategy_functions_t* functions = get_character_functions(bot_player->character);
+    
+    if (functions && functions->evaluate_position) {
+        return functions->evaluate_position(game_state, bot_player_id);
+    }
+    
+    // 備用策略：基本位置評估
+    player* opponent = &game_state->players[1 - bot_player_id];
+    int distance = abs(bot_player->locate[0] - opponent->locate[0]);
+    
+    if (distance == 2) return 100;  // 最佳射程
+    if (distance == 1 || distance == 3) return 80;
+    return 60;
+}
+
+// ===== 優先級決策系統實作 =====
+
+bool is_action_valid(game* game_state, bot_action_type_t action) {
+    if (!game_state) return false;
+    
+    player* current_player = &game_state->players[game_state->now_turn_player_id];
+    
+    switch (action) {
+        case BOT_ACTION_FOCUS:
+            return (current_player->hand.SIZE > 0 || current_player->graveyard.SIZE > 0);
+            
+        case BOT_ACTION_ATTACK:
+            return has_cards_of_type_in_hand(current_player, USE_ATK);
+            
+        case BOT_ACTION_DEFEND:
+            return has_cards_of_type_in_hand(current_player, USE_DEF);
+            
+        case BOT_ACTION_MOVE:
+            return has_cards_of_type_in_hand(current_player, USE_MOV);
+            
+        case BOT_ACTION_SKILL:
+        case BOT_ACTION_SPECIAL:
+            return current_player->hand.SIZE > 0;
+            
+        case BOT_ACTION_BUY: {
+            // 檢查是否有卡牌可買
+            for (int type = 0; type < 4; type++) {
+                for (int level = 0; level < 3; level++) {
+                    if (game_state->basicBuyDeck[type][level].SIZE > 0) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+        
+        case BOT_ACTION_METAMORPHOSIS:
+            // 檢查愛麗絲是否可以進行變身
+            return (current_player->character == 3 && current_player->metamorphosis.SIZE > 0);
+            
+        case BOT_ACTION_ALCHEMY:
+            // 檢查白雪公主是否可以進行煉金
+            return (current_player->character == 1 && current_player->energy >= 3);
+            
+        case BOT_ACTION_AWAKEN:
+            // 檢查睡美人是否可以覺醒
+            return (current_player->character == 2 && 
+                    current_player->sleepingBeauty.AWAKEN_TOKEN >= 3);
+        
+        case BOT_ACTION_END_TURN:
+            return true; // 總是可以結束回合
+            
+        default:
+            return false;
+    }
+}
+
+action_validity_t get_valid_actions(game* game_state) {
+    action_validity_t result = {0};
+    
+    if (!game_state) return result;
+    
+    for (int i = 0; i < BOT_ACTION_COUNT; i++) {
+        result.valid_actions[i] = is_action_valid(game_state, (bot_action_type_t)i);
+        if (result.valid_actions[i]) {
+            result.valid_count++;
+        }
+    }
+    
+    return result;
+}
+
+action_priority_t get_default_action_priority(game* game_state) {
+    action_priority_t priority = {0};
+    uint8_t bot_player_id = game_state->now_turn_player_id;
+    player* bot_player = &game_state->players[bot_player_id];
+    player* opponent = &game_state->players[1 - bot_player_id];
+    
+    // 基本優先級配置
+    priority.actions[0] = BOT_ACTION_ATTACK;
+    priority.priorities[0] = 0.8f;
+    
+    priority.actions[1] = BOT_ACTION_DEFEND;  
+    priority.priorities[1] = 0.6f;
+    
+    priority.actions[2] = BOT_ACTION_MOVE;
+    priority.priorities[2] = 0.5f;
+    
+    priority.actions[3] = BOT_ACTION_SKILL;
+    priority.priorities[3] = 0.7f;
+    
+    priority.actions[4] = BOT_ACTION_BUY;
+    priority.priorities[4] = 0.4f;
+    
+    priority.actions[5] = BOT_ACTION_FOCUS;
+    priority.priorities[5] = 0.3f;
+    
+    priority.actions[6] = BOT_ACTION_SPECIAL;
+    priority.priorities[6] = 0.6f;
+    
+    priority.actions[7] = BOT_ACTION_METAMORPHOSIS;
+    priority.priorities[7] = 0.5f;
+    
+    priority.actions[8] = BOT_ACTION_ALCHEMY;
+    priority.priorities[8] = 0.5f;
+    
+    priority.actions[9] = BOT_ACTION_AWAKEN;
+    priority.priorities[9] = 0.9f;
+    
+    priority.actions[10] = BOT_ACTION_END_TURN;
+    priority.priorities[10] = 0.1f;
+    
+    priority.count = 11;
+    
+    // 動態調整優先級
+    
+    // 血量危險時提高防禦優先級
+    if (bot_player->life <= bot_player->maxlife / 3) {
+        priority.priorities[1] += 0.3f; // 防禦
+        priority.priorities[0] -= 0.2f; // 攻擊
+    }
+    
+    // 能量不足時提高Focus優先級
+    if (bot_player->energy < 3) {
+        priority.priorities[5] += 0.4f; // Focus
+        priority.priorities[4] -= 0.2f; // 購買
+    }
+    
+    // 距離遠時提高移動優先級
+    int distance = abs(bot_player->locate[0] - opponent->locate[0]);
+    if (distance > 2) {
+        priority.priorities[2] += 0.3f; // 移動
+        priority.priorities[0] -= 0.2f; // 攻擊
+    }
+    
+    // 血量接近特殊門檻時提高覺醒/技能優先級
+    if (bot_player->life <= bot_player->specialGate + 2) {
+        priority.priorities[3] += 0.3f; // 技能
+        priority.priorities[9] += 0.3f; // 覺醒
+    }
+    
+    // 能量充足時提高購買優先級
+    if (bot_player->energy >= 6) {
+        priority.priorities[4] += 0.3f; // 購買
+    }
+    
+    return priority;
+}
+
+int32_t get_action_by_priority(game* game_state, action_priority_t* priority_config) {
+    if (!game_state || !priority_config) return BOT_ACTION_END_TURN;
+    
+    action_validity_t validity = get_valid_actions(game_state);
+    
+    if (validity.valid_count == 0) {
+        return BOT_ACTION_END_TURN; // 沒有有效動作時結束回合
+    }
+    
+    // 找出優先級最高的有效動作
+    float max_priority = -1.0f;
+    bot_action_type_t best_action = BOT_ACTION_END_TURN;
+    
+    for (int i = 0; i < priority_config->count; i++) {
+        bot_action_type_t action = priority_config->actions[i];
+        float current_priority = priority_config->priorities[i];
+        
+        // 檢查動作是否有效且優先級更高
+        if (validity.valid_actions[action] && current_priority > max_priority) {
+            max_priority = current_priority;
+            best_action = action;
+        }
+    }
+    
+    return (int32_t)best_action;
 }
