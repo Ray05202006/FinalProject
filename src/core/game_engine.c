@@ -10,6 +10,8 @@
 #include "../character/kaguya_functions.h"
 #include "persistent_effects.h"
 #include <stdarg.h>
+#include <stdlib.h>
+#include <time.h>
 
 
 // Static instance of the game state
@@ -98,7 +100,17 @@ void setup_game(uint8_t player0_character, uint8_t player1_character) {
 
     current_game_state.playerMode = 0; // 0 for 1v1 MODE
     current_game_state.relicMode = 0;  // 0 for no Relic Mode initially
-    current_game_state.now_turn_player_id = 0; // Player 0 starts
+    
+    // 隨機分配先後攻 (0 or 1)
+    // 只在第一次調用時初始化隨機數種子
+    static bool random_initialized = false;
+    if (!random_initialized) {
+        srand(time(NULL));
+        random_initialized = true;
+    }
+    current_game_state.now_turn_player_id = rand() % 2;
+    
+    log_engine("Random turn order assigned - Player %d goes first", current_game_state.now_turn_player_id);
 
     initialize_character(&current_game_state.players[0], player0_character);
     initialize_character(&current_game_state.players[1], player1_character);
@@ -118,9 +130,16 @@ void setup_game(uint8_t player0_character, uint8_t player1_character) {
     // Initialize basicBuyDeck after card data is loaded
     setup_basicBuyDeck(&current_game_state);
 
-    // Setup starting decks for both players
-    setup_character_deck(&current_game_state.players[0]);
-    setup_character_deck(&current_game_state.players[1]);
+    // Setup starting decks for both players with different hand sizes based on turn order
+    // First player (先攻) gets 4 cards, second player (後攻) gets 6 cards
+    int player0_hand_size = (current_game_state.now_turn_player_id == 0) ? 4 : 6;
+    int player1_hand_size = (current_game_state.now_turn_player_id == 1) ? 4 : 6;
+    
+    log_engine("Player 0 initial hand size: %d cards", player0_hand_size);
+    log_engine("Player 1 initial hand size: %d cards", player1_hand_size);
+    
+    setup_character_deck(&current_game_state.players[0], player0_hand_size);
+    setup_character_deck(&current_game_state.players[1], player1_hand_size);
     
     // Log the basic buy deck sizes after character deck setup
     log_engine("After character deck setup:");

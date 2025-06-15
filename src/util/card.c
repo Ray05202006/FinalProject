@@ -129,7 +129,7 @@ void setup_character_special_cards(player* p) {
     }
 }
 //TODO: 玩家初始卡組設定
-void setup_character_deck(player* p){
+void setup_character_deck(player* p, int initial_hand_size){
     clearVector(&p->deck);
     
     game* g = get_current_game_state();
@@ -219,9 +219,9 @@ void setup_character_deck(player* p){
         log_engine("DEBUG: Deck[%d] = ID %d", i, p->deck.array[i]);
     }
     
-    // Draw initial hand (6 cards)
-    log_engine("DEBUG: Starting to draw initial hand of 6 cards");
-    draw_cards(p, 6);
+    // Draw initial hand (variable number based on turn order)
+    log_engine("DEBUG: Starting to draw initial hand of %d cards", initial_hand_size);
+    draw_cards(p, initial_hand_size);
 }
 
 // Setup basic buy deck for purchasing cards

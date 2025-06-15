@@ -10,7 +10,7 @@
 void draw_cards(player* p, int count);
 // Function to shuffle a deck (vector)
 void shuffle_deck(vector* deck);
-void setup_character_deck(player* p);
+void setup_character_deck(player* p, int initial_hand_size);
 // Make setup_character_special_cards non-static for future use from other files
 void setup_character_special_cards(player* p);
 #endif // CARD_H

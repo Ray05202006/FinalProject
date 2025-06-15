@@ -10,6 +10,7 @@
 // Function declarations
 void test_json_parsing();
 void test_skill_card_state_machine(game* g);
+void test_turn_order_and_hand_size();
 
 // State machine function declarations (from state_machine.c)
 bool validate_use_skill(game* g, void* input_data);
@@ -37,7 +38,8 @@ void print_usage() {
     printf("  8. json-parsing      - Test JSON parsing functionality\n");
     printf("  9. skill-usage       - Test skill card + basic card combo\n");
     printf("  10. mulan-counter    - Test Mulan defensive counter mechanism\n");
-    printf("  11. custom           - Custom test scenario\n\n");
+    printf("  11. turn-order       - Test random turn order and hand size allocation\n");
+    printf("  12. custom           - Custom test scenario\n\n");
     printf("Options:\n");
     printf("  --interactive        - Run interactive TUI test\n");
     printf("  --automated          - Run automated test sequence\n");
@@ -237,6 +239,11 @@ void run_automated_test_sequence(test_scenario scenario) {
         case TEST_MULAN_DEFENSIVE_COUNTER:
             printf("[TEST] Testing Mulan defensive counter mechanism...\n");
             test_mulan_defensive_counter_mechanism(g);
+            break;
+            
+        case TEST_TURN_ORDER:
+            printf("[TEST] Testing random turn order and hand size allocation...\n");
+            test_turn_order_and_hand_size();
             break;
             
         default:
@@ -461,6 +468,8 @@ int main(int argc, char* argv[]) {
         scenario = TEST_SKILL_CARD_USAGE;
     } else if (strcmp(scenario_name, "mulan-counter") == 0) {
         scenario = TEST_MULAN_DEFENSIVE_COUNTER;
+    } else if (strcmp(scenario_name, "turn-order") == 0) {
+        scenario = TEST_TURN_ORDER;
     } else if (strcmp(scenario_name, "custom") == 0) {
         scenario = TEST_CUSTOM_SCENARIO;
         if (interactive) {
@@ -641,4 +650,100 @@ void test_skill_card_state_machine(game* g) {
     
     printf("\n  [TEST] Skill card + basic card combo test completed\n");
     printf("  [INFO] Check the debug logs above to verify proper timing of effect execution\n");
+}
+
+void test_turn_order_and_hand_size() {
+    printf("\n[TEST] ===== Testing Random Turn Order and Hand Size Allocation =====\n");
+    
+    int first_player_counts[2] = {0, 0}; // Count how many times each player goes first
+    int hand_size_correct_count = 0;
+    int total_tests = 10;
+    
+    printf("[TEST] Running %d games to test random turn order...\n", total_tests);
+    
+    for (int test_run = 0; test_run < total_tests; test_run++) {
+        printf("\n[TEST] --- Test Run %d ---\n", test_run + 1);
+        
+        // Setup a new game with random turn order
+        setup_game(0, 1); // Little Red Riding Hood vs Snow White
+        
+        game* g = get_current_game_state();
+        if (!g) {
+            printf("  [FAIL] Could not get game state for test run %d\n", test_run + 1);
+            continue;
+        }
+        
+        // Check who goes first
+        uint8_t first_player = g->now_turn_player_id;
+        first_player_counts[first_player]++;
+        
+        printf("  First player: Player %d\n", first_player);
+        
+        // Check hand sizes
+        int player0_hand_size = g->players[0].hand.SIZE;
+        int player1_hand_size = g->players[1].hand.SIZE;
+        
+        printf("  Player 0 hand size: %d\n", player0_hand_size);
+        printf("  Player 1 hand size: %d\n", player1_hand_size);
+        
+        // Verify hand size allocation based on turn order
+        bool hand_sizes_correct = false;
+        if (first_player == 0) {
+            // Player 0 goes first: should have 4 cards, Player 1 should have 6
+            hand_sizes_correct = (player0_hand_size == 4 && player1_hand_size == 6);
+            printf("  Expected: P0=4 cards (first), P1=6 cards (second)\n");
+        } else {
+            // Player 1 goes first: should have 4 cards, Player 0 should have 6
+            hand_sizes_correct = (player0_hand_size == 6 && player1_hand_size == 4);
+            printf("  Expected: P0=6 cards (second), P1=4 cards (first)\n");
+        }
+        
+        if (hand_sizes_correct) {
+            printf("  [PASS] Hand sizes are correct for this turn order\n");
+            hand_size_correct_count++;
+        } else {
+            printf("  [FAIL] Hand sizes are incorrect for this turn order\n");
+        }
+        
+        // Clean up for next test
+        // The game state will be reinitialized in the next setup_game() call
+    }
+    
+    printf("\n[TEST] ===== Test Results Summary =====\n");
+    printf("Total tests run: %d\n", total_tests);
+    printf("Player 0 went first: %d times (%.1f%%)\n", 
+           first_player_counts[0], 
+           (first_player_counts[0] * 100.0) / total_tests);
+    printf("Player 1 went first: %d times (%.1f%%)\n", 
+           first_player_counts[1], 
+           (first_player_counts[1] * 100.0) / total_tests);
+    printf("Correct hand size allocation: %d/%d (%.1f%%)\n", 
+           hand_size_correct_count, total_tests, 
+           (hand_size_correct_count * 100.0) / total_tests);
+    
+    // Evaluate results
+    bool randomness_good = (first_player_counts[0] > 0 && first_player_counts[1] > 0);
+    bool hand_sizes_perfect = (hand_size_correct_count == total_tests);
+    
+    printf("\n[TEST] ===== Final Evaluation =====\n");
+    if (randomness_good) {
+        printf("[PASS] ✓ Turn order randomization is working (both players got to go first)\n");
+    } else {
+        printf("[FAIL] ✗ Turn order is not random (only one player ever went first)\n");
+    }
+    
+    if (hand_sizes_perfect) {
+        printf("[PASS] ✓ Hand size allocation is perfect (all tests correct)\n");
+    } else {
+        printf("[FAIL] ✗ Hand size allocation has issues (%d/%d tests failed)\n", 
+               total_tests - hand_size_correct_count, total_tests);
+    }
+    
+    if (randomness_good && hand_sizes_perfect) {
+        printf("\n[TEST] 🎉 OVERALL RESULT: All turn order and hand size tests PASSED!\n");
+    } else {
+        printf("\n[TEST] ❌ OVERALL RESULT: Some tests FAILED. Check implementation.\n");
+    }
+    
+    printf("\n[TEST] ===== Turn Order and Hand Size Test Complete =====\n");
 }

@@ -18,7 +18,8 @@ typedef enum {
     TEST_JSON_PARSING,
     TEST_CUSTOM_SCENARIO,
     TEST_SKILL_CARD_USAGE,
-    TEST_MULAN_DEFENSIVE_COUNTER
+    TEST_MULAN_DEFENSIVE_COUNTER,
+    TEST_TURN_ORDER
 } test_scenario;
 
 // Test configuration structure

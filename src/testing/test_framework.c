@@ -177,6 +177,12 @@ bool setup_test_scenario(test_scenario scenario) {
             printf("[TEST] JSON parsing test - using default configuration\n");
             break;
             
+        case TEST_TURN_ORDER:
+            // Turn order test doesn't need special configuration
+            // The test will call setup_game() multiple times to test randomness
+            printf("[TEST] Turn order test - using default configuration\n");
+            break;
+            
         default:
             printf("[TEST] Unknown test scenario: %d\n", scenario);
             return false;
