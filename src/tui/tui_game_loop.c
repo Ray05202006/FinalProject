@@ -38,7 +38,8 @@ void run_tui() {
         receive(&game_state);
         
         // Auto-enter navigation mode for card selection states
-        if (game_state.status == USE_ATK || game_state.status == USE_DEF || game_state.status == USE_MOV) {
+        if (game_state.status == USE_ATK || game_state.status == USE_DEF || game_state.status == USE_MOV 
+            || game_state.status == USE_SKILL || game_state.status == USEBASIC) {
             if (selection.current_mode == NAVIGATION_MODE && !selection.just_sent_stop_action) {
                 selection.current_mode = SELECT_CARD_MODE;
                 selection.selected_box = BOX_PLAYER_HAND;
