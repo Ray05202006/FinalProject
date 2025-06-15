@@ -1,4 +1,5 @@
 #include "tui.h"
+#include "tui_validation.h"
 #include "../Interface/interface.h"
 #include "../bot/bot.h"
 #include <ncurses.h>
@@ -63,6 +64,9 @@ void run_tui() {
         // Display the current game state with selection
         display_game_state_with_selection(&game_state, &selection);
         
+        // Display enhanced state prompts
+        display_state_prompts(&game_state);
+        
         // Check for game end conditions
         bool player0_dead = (game_state.players[0].life == 0);
         bool player1_dead = (game_state.players[1].life == 0);
@@ -84,10 +88,6 @@ void run_tui() {
         
         // Handle input only during player's turn
         if (game_state.now_turn_player_id == 0) { // Human player's turn
-            // Show input prompt
-            attron(COLOR_PAIR(2)); // Green text
-            mvprintw(LINES - 2, 0, "Your turn! Enter command (h for help, q to quit):");
-            attroff(COLOR_PAIR(2));
             refresh();            
             // Get input (non-blocking)
             timeout(RESET_TIMEOUT_MS); // 100ms timeout
@@ -108,24 +108,9 @@ void run_tui() {
                         if (selection.current_mode == 0) {
                             selection.current_mode = NAVIGATION_MODE;
                         }
-                } else if ((selection.current_mode == NAVIGATION_MODE ||
-                           selection.current_mode == SELECT_KIND_SKILL_MODE ||
-                           selection.current_mode == SELECT_CARD_MODE) &&
-                          (ch == KEY_UP || ch == KEY_DOWN || ch == KEY_LEFT || ch == KEY_RIGHT ||
-                           ch == 'j' || ch == 'J' || ch == 'k' || ch == 'K')) {
-                    // Process navigation input for all modes
-                    process_navigation_input(ch, &selection, &game_state);
-                } else if ((selection.current_mode == NAVIGATION_MODE ||
-                           selection.current_mode == SELECT_KIND_SKILL_MODE ||
-                           selection.current_mode == SELECT_CARD_MODE) && (ch == '\n' || ch == '\r')) {
-                    // Handle Enter key for all navigation modes
-                    process_navigation_input(ch, &selection, &game_state);
-                } else if (ch == 27) { // ESC key
-                    // Handle ESC key for all navigation modes
-                    process_navigation_input(ch, &selection, &game_state);
                 } else {
-                    // Process game state specific input and player input
-                    process_game_state_input(ch, &game_state);
+                    // Use enhanced input processing with validation
+                    process_enhanced_input(ch, &game_state, &selection);
                 }
             }
         } else { // AI player's turn
@@ -224,4 +209,200 @@ void simulate_ai_turn(game* game_state) {
             send_data(&ai_action, sizeof(ai_action));
             break;
     }
+}
+
+// ========== ENHANCED INPUT PROCESSING WITH VALIDATION ==========
+
+// Process validated state input with comprehensive error handling
+bool process_validated_state_input(int key, game* game_state) {
+    if (!game_state) {
+        log_tui("ERROR: Game state is NULL in process_validated_state_input");
+        return false;
+    }
+    
+    // Skip validation for navigation and special keys
+    if (key == 'h' || key == 'H' || key == 'q' || key == 'Q' || key == 'n' || key == 'N' || 
+        key == KEY_UP || key == KEY_DOWN || key == KEY_LEFT || key == KEY_RIGHT ||
+        key == 'j' || key == 'J' || key == 'k' || key == 'K' || key == 27) {
+        return false; // Let other handlers process these
+    }
+    
+    // For direct numeric input states, convert key to integer
+    int input_value = 0;
+    bool valid_numeric = false;
+    
+    // Handle numeric input
+    if (key >= '0' && key <= '9') {
+        input_value = key - '0';
+        valid_numeric = true;
+    } else if (key == '-') {
+        // Handle negative input - need to get more characters
+        // For now, return false to let existing handler process
+        return false;
+    } else {
+        // Non-numeric input for states that expect numbers
+        display_error_message("輸入錯誤：請輸入數字");
+        return true; // We handled it (even if error)
+    }
+    
+    if (valid_numeric) {
+        // Validate input using our comprehensive validation system
+        validation_result result = validate_state_input(game_state->status, &input_value, game_state);
+        
+        if (result.is_valid) {
+            // Input is valid, send to engine
+            log_tui("Validated input %d for state %d", input_value, game_state->status);
+            send_data(&input_value, sizeof(input_value));
+            
+            // Show success feedback briefly
+            display_success_message("輸入已確認");
+            return true;
+        } else {
+            // Input is invalid, show error with suggestion
+            if (strlen(result.suggestion) > 0) {
+                display_error_with_suggestion(result.error_message, result.suggestion);
+            } else {
+                display_error_message(result.error_message);
+            }
+            log_tui("Invalid input %d for state %d: %s", input_value, game_state->status, result.error_message);
+            return true; // We handled it (error case)
+        }
+    }
+    
+    return false; // Let other handlers process
+}
+
+// Display error message in a designated area
+void display_error_message(const char* message) {
+    if (!message) return;
+    
+    int rows, cols;
+    getmaxyx(stdscr, rows, cols);
+    
+    // Error display area (just above the prompt area)
+    int error_y = rows - 8;
+    int error_x = 4;
+    int max_width = cols - 8;
+    
+    // Clear error area
+    move(error_y, error_x);
+    for (int i = 0; i < max_width && i < 200; i++) {
+        addch(' ');
+    }
+    
+    // Display error with red color
+    attron(COLOR_PAIR(1)); // Red
+    mvprintw(error_y, error_x, "❌ 錯誤: %.*s", max_width - 10, message);
+    attroff(COLOR_PAIR(1));
+    
+    refresh();
+    
+    // Keep error visible for a short time
+    usleep(200000); // 200ms
+}
+
+// Display error with suggestion
+void display_error_with_suggestion(const char* error_msg, const char* suggestion) {
+    if (!error_msg) return;
+    
+    int rows, cols;
+    getmaxyx(stdscr, rows, cols);
+    
+    // Error display area
+    int error_y = rows - 8;
+    int error_x = 4;
+    int max_width = cols - 8;
+    
+    // Clear error area (2 lines)
+    for (int line = 0; line < 2; line++) {
+        move(error_y + line, error_x);
+        for (int i = 0; i < max_width; i++) {
+            addch(' ');
+        }
+    }
+    
+    // Display error with red color
+    attron(COLOR_PAIR(1)); // Red
+    mvprintw(error_y, error_x, "❌ 錯誤: %.*s", max_width - 10, error_msg);
+    attroff(COLOR_PAIR(1));
+    
+    // Display suggestion with yellow color
+    if (suggestion && strlen(suggestion) > 0) {
+        attron(COLOR_PAIR(3)); // Yellow
+        mvprintw(error_y + 1, error_x, "💡 建議: %.*s", max_width - 10, suggestion);
+        attroff(COLOR_PAIR(3));
+    }
+    
+    refresh();
+    
+    // Keep visible for longer since there's more information
+    usleep(300000); // 300ms
+}
+
+// Display success message
+void display_success_message(const char* message) {
+    if (!message) return;
+    
+    int rows, cols;
+    getmaxyx(stdscr, rows, cols);
+    
+    // Success display area
+    int success_y = rows - 8;
+    int success_x = 4;
+    int max_width = cols - 8;
+    
+    // Clear area
+    move(success_y, success_x);
+    for (int i = 0; i < max_width && i < 200; i++) {
+        addch(' ');
+    }
+    
+    // Display success with green color
+    attron(COLOR_PAIR(2)); // Green
+    mvprintw(success_y, success_x, "✅ %.*s", max_width - 4, message);
+    attroff(COLOR_PAIR(2));
+    
+    refresh();
+    
+    // Brief flash
+    usleep(150000); // 150ms
+    
+    // Clear the message
+    move(success_y, success_x);
+    for (int i = 0; i < max_width && i < 200; i++) {
+        addch(' ');
+    }
+    refresh();
+}
+
+// Enhanced input processing that tries validation first
+bool process_enhanced_input(int key, game* game_state, selection_state_t* selection) {
+    // First try our validation system for direct state input
+    if (process_validated_state_input(key, game_state)) {
+        return true; // We handled it
+    }
+    
+    // Navigation keys
+    if ((selection->current_mode == NAVIGATION_MODE ||
+         selection->current_mode == SELECT_KIND_SKILL_MODE ||
+         selection->current_mode == SELECT_CARD_MODE) &&
+        (key == KEY_UP || key == KEY_DOWN || key == KEY_LEFT || key == KEY_RIGHT ||
+         key == 'j' || key == 'J' || key == 'k' || key == 'K' ||
+         key == '\n' || key == '\r' || key == 27)) {
+        process_navigation_input(key, selection, game_state);
+        return true;
+    }
+    
+    // Toggle navigation mode
+    if (key == 'n' || key == 'N') {
+        if (selection->current_mode == 0) {
+            selection->current_mode = NAVIGATION_MODE;
+            log_tui("Entered navigation mode");
+        }
+        return true;
+    }
+    
+    // Fallback to original game state input processing
+    process_game_state_input(key, game_state);
+    return true;
 }

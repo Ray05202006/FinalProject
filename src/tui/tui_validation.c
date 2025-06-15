@@ -8,6 +8,7 @@ validation_result create_valid_result() {
     validation_result result;
     result.is_valid = true;
     result.error_message[0] = '\0';
+    result.suggestion[0] = '\0';
     return result;
 }
 
@@ -17,6 +18,18 @@ validation_result create_invalid_result(const char* error_msg) {
     result.is_valid = false;
     strncpy(result.error_message, error_msg, sizeof(result.error_message) - 1);
     result.error_message[sizeof(result.error_message) - 1] = '\0';
+    result.suggestion[0] = '\0';
+    return result;
+}
+
+// Create an invalid result with error message and suggestion
+validation_result create_invalid_result_with_suggestion(const char* error_msg, const char* suggestion) {
+    validation_result result;
+    result.is_valid = false;
+    strncpy(result.error_message, error_msg, sizeof(result.error_message) - 1);
+    result.error_message[sizeof(result.error_message) - 1] = '\0';
+    strncpy(result.suggestion, suggestion, sizeof(result.suggestion) - 1);
+    result.suggestion[sizeof(result.suggestion) - 1] = '\0';
     return result;
 }
 
@@ -344,4 +357,608 @@ bool is_movement_possible(game* g, int8_t direction) {
     }
     
     return true;
+}
+
+// ========== UNIVERSAL STATE VALIDATION INTERFACE ==========
+validation_result validate_state_input(enum state current_state, void* input_data, game* g) {
+    if (!g) {
+        return create_invalid_result("Game state is NULL");
+    }
+    
+    if (!input_data) {
+        return create_invalid_result("Input data is NULL");
+    }
+    
+    // Cast input data based on state requirements
+    switch (current_state) {
+        case CHOOSE_IDENTITY:
+            return validate_choose_identity_input(*(int8_t*)input_data, g);
+        case CHOOSE_TENTACLE_LOCATION:
+            return validate_choose_tentacle_location_input(*(int32_t*)input_data, g);
+        case CHOOSE_SPECIAL_CARD:
+            return validate_choose_special_card_input(*(int32_t*)input_data, g);
+        case APPEND_DESTINY_TOKEN:
+            return validate_append_destiny_token_input(*(int32_t*)input_data, g);
+        case SET_TARGET_LOCATE_TO_NEARBY:
+            return validate_set_target_locate_to_nearby_input(*(int32_t*)input_data, g);
+        case CHOOSE_MOVE:
+            return validate_choose_move_input(*(int*)input_data, g);
+        case BUY_CARD_TYPE:
+            return validate_buy_card_input(*(int32_t*)input_data, g);
+        case REMOVE_HG:
+            return validate_remove_hg_input(*(int32_t*)input_data, g);
+        case DROP_H:
+            return validate_drop_h_input(*(int32_t*)input_data, g);
+        case USE_ATK:
+            return validate_use_atk_input(*(int32_t*)input_data, g);
+        case USE_DEF:
+            return validate_use_def_input(*(int32_t*)input_data, g);
+        case USE_MOV:
+            return validate_use_mov_input(*(int32_t*)input_data, g);
+        case USE_POSION:
+            return validate_use_posion_input(*(int32_t*)input_data, g);
+        case CHOOSE_MOVING_DIR:
+            return validate_direction_input(*(int8_t*)input_data, g);
+        case USE_SKILL:
+            return validate_use_skill_input(*(int32_t*)input_data, g);
+        case TRIGGER_COMBO:
+            return validate_trigger_combo_input(*(int8_t*)input_data, g);
+        case USEBASIC:
+            return validate_usebasic_input(*(int32_t*)input_data, g);
+        case KNOCKBACK:
+            return validate_knockback_input(*(int32_t*)input_data, g);
+        case MOVE_TARGET:
+            return validate_move_target_input(*(int32_t*)input_data, g);
+        case PUT_TARGET_POSITION:
+            return validate_put_target_position_input(*(int32_t*)input_data, g);
+        case SHUFFLE_POSION_TO_DECK:
+            return validate_shuffle_posion_to_deck_input(*(int8_t*)input_data, g);
+        case CHOOSE_CARD_BACK:
+            return validate_choose_card_back_input(*(int32_t*)input_data, g);
+        case SLEEP_ATK_HERTSELF:
+            return validate_sleep_atk_herself_input(*(int32_t*)input_data, g);
+        case USE_AWAKEN_TOKEN:
+            return validate_use_awaken_token_input(*(int8_t*)input_data, g);
+        case LOST_LIFE_FOR_USESKILL:
+            return validate_lost_life_for_useskill_input(*(int8_t*)input_data, g);
+        case RECYCLE_CARD:
+            return validate_recycle_card_input(*(int32_t*)input_data, g);
+        case CHOOSECARDS:
+            return validate_choosecards_input(*(int32_t*)input_data, g);
+        case TAKE_TO_HAND:
+            return validate_take_to_hand_input(*(int8_t*)input_data, g);
+        case CHANGE_IDENTITY:
+            return validate_change_identity_input(*(int8_t*)input_data, g);
+        case CHOOSE_MOVE_DIS:
+            return validate_choose_move_dis_input(*(int8_t*)input_data, g);
+        case SEND_CARD:
+            return validate_send_card_input(*(int32_t*)input_data, g);
+        case GET_KI:
+            return validate_get_ki_input(*(int32_t*)input_data, g);
+        case SPEND_KI_FOR_ATK:
+            return validate_spend_ki_for_atk_input(*(int32_t*)input_data, g);
+        case SPEND_KI_FOR_DRAW:
+            return validate_spend_ki_for_draw_input(*(int32_t*)input_data, g);
+        case SPEND_KI_FOR_MOV:
+            return validate_spend_ki_for_mov_input(*(int32_t*)input_data, g);
+        case DROP_ONE_DRAW_ONE:
+            return validate_drop_one_draw_one_input(*(int32_t*)input_data, g);
+        case PUT_TO_ANOTHER_SIDE:
+            return validate_put_to_another_side_input(*(int8_t*)input_data, g);
+        case CHOOSE_MOVE_NEARBY:
+            return validate_choose_move_nearby_input(*(int8_t*)input_data, g);
+        case KEEP_OR_BACK:
+            return validate_keep_or_back_input(*(int8_t*)input_data, g);
+        case LOST_LIFE_FOR_REMOVECARD:
+            return validate_lost_life_for_removecard_input(*(int8_t*)input_data, g);
+        case KAGUYA_MOVE_TARGET:
+            return validate_kaguya_move_target_input(*(int8_t*)input_data, g);
+        case MOVE_TO_TANTACLE:
+            return validate_move_to_tantacle_input(*(int32_t*)input_data, g);
+        case CHOOSE_TANTACLE:
+            return validate_choose_tantacle_input(*(int32_t*)input_data, g);
+        case MOVE_TANTACLE:
+            return validate_move_tantacle_input(*(int32_t*)input_data, g);
+        case DROPCARD_MOVE_TANTACLE:
+            return validate_dropcard_move_tantacle_input(*(int32_t*)input_data, g);
+        case SPEND_ENERGY:
+            return validate_spend_energy_input(*(int32_t*)input_data, g);
+        case SPEND_LIFE:
+            return validate_spend_life_input(*(int32_t*)input_data, g);
+        case RECYCLE_MATCH:
+            return validate_recycle_match_input(*(int32_t*)input_data, g);
+        case DROP_CARD:
+            return validate_drop_card_input(*(int32_t*)input_data, g);
+        case SPEND_COMBO:
+            return validate_spend_combo_input(*(int32_t*)input_data, g);
+        case FLIP_TOKEN_TO_RED:
+            return validate_flip_token_to_red_input(*(int8_t*)input_data, g);
+        case CHOOSE_TOKEN:
+            return validate_choose_token_input(*(int8_t*)input_data, g);
+        case TOKEN_GOAL:
+            return validate_token_goal_input(*(int8_t*)input_data, g);
+        case GET_ULTRA:
+            return validate_get_ultra_input(*(int8_t*)input_data, g);
+        case USE_METAMORPHOSIS:
+            return validate_use_metamorphosis_input(*(int32_t*)input_data, g);
+        default:
+            return create_invalid_result("Unknown game state");
+    }
+}
+
+// ========== CHARACTER-SPECIFIC VALIDATION FUNCTIONS ==========
+
+// Alice identity validation (愛麗絲身份變換)
+validation_result validate_choose_identity_input(int8_t identity, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (current_player->character != 3) {
+        return create_invalid_result("Only Alice can change identity");
+    }
+    
+    if (identity < 1 || identity > 3) {
+        return create_invalid_result_with_suggestion("Invalid identity", "選擇 1:紅心皇后 2:瘋帽子 3:柴郡貓");
+    }
+    
+    // Check if already has this identity
+    if (current_player->alice.identity == identity) {
+        return create_invalid_result("Already has this identity");
+    }
+    
+    return create_valid_result();
+}
+
+// Mermaid tentacle location validation (美人魚觸手位置)
+validation_result validate_choose_tentacle_location_input(int32_t location, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (current_player->character != 6) {
+        return create_invalid_result("Only Mermaid can place tentacles");
+    }
+    
+    if (location < 1 || location > 9) {
+        return create_invalid_result_with_suggestion("Invalid location", "選擇位置 1-9");
+    }
+    
+    // Check if location is already occupied by a tentacle
+    for (uint32_t i = 1; i <= g->tentacle_TOKEN_locate.SIZE; i++) {
+        if (g->tentacle_TOKEN_locate.array[i] == location) {
+            return create_invalid_result("Location already has a tentacle");
+        }
+    }
+    
+    return create_valid_result();
+}
+
+// Special card selection validation
+validation_result validate_choose_special_card_input(int32_t card_id, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (current_player->hand.SIZE == 0) {
+        return create_invalid_result("No cards in hand");
+    }
+    
+    // Check if card exists in hand
+    bool card_found = false;
+    for (uint32_t i = 1; i <= current_player->hand.SIZE; i++) {
+        if (current_player->hand.array[i] == card_id) {
+            card_found = true;
+            break;
+        }
+    }
+    
+    if (!card_found) {
+        return create_invalid_result("Card not found in hand");
+    }
+    
+    return create_valid_result();
+}
+
+// Scheherazade destiny token validation (山魯佐德命運TOKEN)
+validation_result validate_append_destiny_token_input(int32_t token_type, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (current_player->character != 9) {
+        return create_invalid_result("Only Scheherazade can use destiny tokens");
+    }
+    
+    bool valid_token = false;
+    if ((token_type >= -3 && token_type <= -1) || (token_type >= 1 && token_type <= 10)) {
+        valid_token = true;
+    }
+    
+    if (!valid_token) {
+        return create_invalid_result_with_suggestion("Invalid token type", "選擇 -3~-1(技能牌) 或 1~10(基礎牌)");
+    }
+    
+    return create_valid_result();
+}
+
+// Target location nearby validation
+validation_result validate_set_target_locate_to_nearby_input(int32_t location, game* g) {
+    if (location < 1 || location > 9) {
+        return create_invalid_result_with_suggestion("Invalid location", "選擇位置 1-9");
+    }
+    
+    return create_valid_result();
+}
+
+// Remove from hand or graveyard validation
+validation_result validate_remove_hg_input(int32_t card_index, game* g) {
+    return validate_focus_input(card_index, g);  // Same logic as focus
+}
+
+// Drop from hand validation
+validation_result validate_drop_h_input(int32_t card_index, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (card_index < 1 || card_index > (int)current_player->hand.SIZE) {
+        return create_invalid_result_with_suggestion("Invalid card index", "選擇手牌位置 1 到 手牌數量");
+    }
+    
+    return create_valid_result();
+}
+
+// Attack card usage validation
+validation_result validate_use_atk_input(int32_t card_index, game* g) {
+    return validate_card_index_input(card_index, g);  // Use existing logic
+}
+
+// Defense card usage validation
+validation_result validate_use_def_input(int32_t card_index, game* g) {
+    return validate_card_index_input(card_index, g);  // Use existing logic
+}
+
+// Move card usage validation
+validation_result validate_use_mov_input(int32_t card_index, game* g) {
+    return validate_card_index_input(card_index, g);  // Use existing logic
+}
+
+// Snow White poison usage validation
+validation_result validate_use_posion_input(int32_t card_index, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (current_player->character != 1) {
+        return create_invalid_result("Only Snow White can use poison");
+    }
+    
+    if (card_index < 1 || card_index > (int)current_player->hand.SIZE) {
+        return create_invalid_result_with_suggestion("Invalid card index", "選擇手牌位置");
+    }
+    
+    return create_valid_result();
+}
+
+// Skill card usage validation
+validation_result validate_use_skill_input(int32_t card_index, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (card_index < 1 || card_index > (int)current_player->hand.SIZE) {
+        return create_invalid_result_with_suggestion("Invalid card index", "選擇手牌位置");
+    }
+    
+    return create_valid_result();
+}
+
+// Dorothy combo validation
+validation_result validate_trigger_combo_input(int8_t trigger, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (current_player->character != 8) {
+        return create_invalid_result("Only Dorothy can trigger combo");
+    }
+    
+    if (trigger != 0 && trigger != 1) {
+        return create_invalid_result_with_suggestion("Invalid trigger value", "選擇 0:否 1:是");
+    }
+    
+    if (trigger == 1 && current_player->dorothy.COMBO_TOKEN == 0) {
+        return create_invalid_result("No combo tokens available");
+    }
+    
+    return create_valid_result();
+}
+
+// Basic card selection for skill validation
+validation_result validate_usebasic_input(int32_t card_index, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    if (card_index < 1 || card_index > (int)current_player->hand.SIZE) {
+        return create_invalid_result_with_suggestion("Invalid card index", "選擇手牌位置");
+    }
+    
+    return create_valid_result();
+}
+
+// ========== SIMPLIFIED IMPLEMENTATIONS FOR REMAINING STATES ==========
+
+validation_result validate_knockback_input(int32_t distance, game* g) {
+    if (distance < 0) return create_invalid_result("Distance cannot be negative");
+    return create_valid_result();
+}
+
+validation_result validate_move_target_input(int32_t new_location, game* g) {
+    if (new_location < 1 || new_location > 9) return create_invalid_result_with_suggestion("Invalid location", "選擇位置 1-9");
+    return create_valid_result();
+}
+
+validation_result validate_put_target_position_input(int32_t poison_count, game* g) {
+    if (poison_count < 0) return create_invalid_result("Count cannot be negative");
+    return create_valid_result();
+}
+
+validation_result validate_shuffle_posion_to_deck_input(int8_t shuffle, game* g) {
+    if (shuffle != 0 && shuffle != 1) return create_invalid_result_with_suggestion("Invalid value", "選擇 0:否 1:是");
+    return create_valid_result();
+}
+
+validation_result validate_choose_card_back_input(int32_t card_index, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (card_index == 0) return create_valid_result();
+    if (card_index < 1 || card_index > (int)current_player->graveyard.SIZE) {
+        return create_invalid_result_with_suggestion("Invalid graveyard index", "選擇墓地卡牌位置或 0 取消");
+    }
+    return create_valid_result();
+}
+
+validation_result validate_sleep_atk_herself_input(int32_t damage, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (current_player->character != 2) return create_invalid_result("Only Sleeping Beauty can use this action");
+    if (damage < 0) return create_invalid_result("Damage cannot be negative");
+    return create_valid_result();
+}
+
+validation_result validate_use_awaken_token_input(int8_t token_count, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (current_player->character != 2) return create_invalid_result("Only Sleeping Beauty can use awaken tokens");
+    if (token_count < 0 || token_count > 3) return create_invalid_result_with_suggestion("Invalid token count", "選擇 0-3 個覺醒TOKEN");
+    if (token_count > (int)current_player->sleepingBeauty.AWAKEN_TOKEN) return create_invalid_result("Not enough awaken tokens");
+    return create_valid_result();
+}
+
+validation_result validate_lost_life_for_useskill_input(int8_t life_cost, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (life_cost < 0) return create_invalid_result("Life cost cannot be negative");
+    if (life_cost > current_player->life) return create_invalid_result("Not enough life");
+    return create_valid_result();
+}
+
+validation_result validate_recycle_card_input(int32_t card_index, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (card_index == 0) return create_valid_result();
+    if (card_index < 1 || card_index > (int)current_player->graveyard.SIZE) {
+        return create_invalid_result_with_suggestion("Invalid graveyard index", "選擇墓地卡牌位置或 0 不觸發");
+    }
+    return create_valid_result();
+}
+
+validation_result validate_choosecards_input(int32_t card_id, game* g) {
+    bool card_found = false;
+    for (uint32_t i = 1; i <= g->nowShowingCards.SIZE; i++) {
+        if (g->nowShowingCards.array[i] == card_id) {
+            card_found = true;
+            break;
+        }
+    }
+    if (!card_found) return create_invalid_result("Card not available in current selection");
+    return create_valid_result();
+}
+
+validation_result validate_take_to_hand_input(int8_t take, game* g) {
+    if (take != 0 && take != 1) return create_invalid_result_with_suggestion("Invalid value", "選擇 0:否 1:是");
+    return create_valid_result();
+}
+
+validation_result validate_change_identity_input(int8_t change, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (current_player->character != 3) return create_invalid_result("Only Alice can change identity");
+    if (change != 0 && change != 1) return create_invalid_result_with_suggestion("Invalid value", "選擇 0:否 1:是");
+    return create_valid_result();
+}
+
+validation_result validate_choose_move_dis_input(int8_t distance, game* g) {
+    if (distance < 0) return create_invalid_result("Distance cannot be negative");
+    if (distance > g->nowMOV) return create_invalid_result("Distance exceeds available movement");
+    return create_valid_result();
+}
+
+validation_result validate_send_card_input(int32_t card_index, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (card_index == 0) return create_valid_result();
+    if (card_index > 0) {
+        if (card_index > (int)current_player->hand.SIZE) return create_invalid_result("Invalid hand card index");
+    } else {
+        int graveyard_index = -card_index;
+        if (graveyard_index > (int)current_player->graveyard.SIZE) return create_invalid_result("Invalid graveyard card index");
+    }
+    return create_valid_result();
+}
+
+validation_result validate_get_ki_input(int32_t card_index, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (current_player->character != 4) return create_invalid_result("Only Mulan can get KI tokens");
+    if (card_index == 0) return create_valid_result();
+    if (card_index < 1 || card_index > (int)current_player->hand.SIZE) {
+        return create_invalid_result_with_suggestion("Invalid card index", "選擇手牌位置或 0 不使用");
+    }
+    return create_valid_result();
+}
+
+validation_result validate_spend_ki_for_atk_input(int32_t ki_amount, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (current_player->character != 4) return create_invalid_result("Only Mulan can spend KI tokens");
+    if (ki_amount < 0) return create_invalid_result("KI amount cannot be negative");
+    if (ki_amount > (int)current_player->mulan.KI_TOKEN) return create_invalid_result("Not enough KI tokens");
+    return create_valid_result();
+}
+
+validation_result validate_spend_ki_for_draw_input(int32_t ki_amount, game* g) {
+    return validate_spend_ki_for_atk_input(ki_amount, g);
+}
+
+validation_result validate_spend_ki_for_mov_input(int32_t ki_amount, game* g) {
+    return validate_spend_ki_for_atk_input(ki_amount, g);
+}
+
+validation_result validate_drop_one_draw_one_input(int32_t card_index, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (card_index == 0) return create_valid_result();
+    if (card_index < 1 || card_index > (int)current_player->hand.SIZE) {
+        return create_invalid_result_with_suggestion("Invalid card index", "選擇手牌位置或 0 不執行");
+    }
+    return create_valid_result();
+}
+
+validation_result validate_put_to_another_side_input(int8_t move, game* g) {
+    if (move != 0 && move != 1) return create_invalid_result_with_suggestion("Invalid value", "選擇 0:否 1:是");
+    return create_valid_result();
+}
+
+validation_result validate_choose_move_nearby_input(int8_t direction, game* g) {
+    if (direction < -1 || direction > 1) return create_invalid_result_with_suggestion("Invalid direction", "選擇 -1:左 0:不移動 1:右");
+    return create_valid_result();
+}
+
+validation_result validate_keep_or_back_input(int8_t keep, game* g) {
+    if (keep != 0 && keep != 1) return create_invalid_result_with_suggestion("Invalid value", "選擇 0:棄牌 1:保留");
+    return create_valid_result();
+}
+
+validation_result validate_lost_life_for_removecard_input(int8_t lose_life, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (current_player->character != 5) return create_invalid_result("Only Kaguya can use this action");
+    if (lose_life != 0 && lose_life != 1) return create_invalid_result_with_suggestion("Invalid value", "選擇 0:否 1:是");
+    return create_valid_result();
+}
+
+validation_result validate_kaguya_move_target_input(int8_t move_direction, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (current_player->character != 5) return create_invalid_result("Only Kaguya can use this action");
+    return create_valid_result();
+}
+
+validation_result validate_move_to_tantacle_input(int32_t location, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (current_player->character != 6) return create_invalid_result("Only Mermaid can move to tentacles");
+    if (location < 1 || location > 9) return create_invalid_result_with_suggestion("Invalid location", "選擇位置 1-9");
+    return create_valid_result();
+}
+
+validation_result validate_choose_tantacle_input(int32_t tentacle_index, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (current_player->character != 6) return create_invalid_result("Only Mermaid can choose tentacles");
+    if (tentacle_index < 1 || tentacle_index > (int)g->tentacle_TOKEN_locate.SIZE) return create_invalid_result("Invalid tentacle index");
+    return create_valid_result();
+}
+
+validation_result validate_move_tantacle_input(int32_t new_location, game* g) {
+    if (new_location < 1 || new_location > 9) return create_invalid_result_with_suggestion("Invalid location", "選擇位置 1-9");
+    return create_valid_result();
+}
+
+validation_result validate_dropcard_move_tantacle_input(int32_t card_index, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (card_index < 1 || card_index > (int)current_player->hand.SIZE) {
+        return create_invalid_result_with_suggestion("Invalid card index", "選擇手牌位置");
+    }
+    return create_valid_result();
+}
+
+validation_result validate_spend_energy_input(int32_t energy_amount, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (energy_amount < 0) return create_invalid_result("Energy amount cannot be negative");
+    if (energy_amount > current_player->energy) return create_invalid_result("Not enough energy");
+    return create_valid_result();
+}
+
+validation_result validate_spend_life_input(int32_t life_amount, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (life_amount < 0) return create_invalid_result("Life amount cannot be negative");
+    if (life_amount > current_player->life) return create_invalid_result("Not enough life");
+    return create_valid_result();
+}
+
+validation_result validate_recycle_match_input(int32_t match_count, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (current_player->character != 7) return create_invalid_result("Only Match Girl can recycle matches");
+    if (match_count < 0) return create_invalid_result("Match count cannot be negative");
+    return create_valid_result();
+}
+
+validation_result validate_drop_card_input(int32_t card_index, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (card_index == 0) return create_valid_result();
+    if (card_index < 1 || card_index > (int)current_player->hand.SIZE) {
+        return create_invalid_result_with_suggestion("Invalid card index", "選擇手牌位置或 0 結束");
+    }
+    return create_valid_result();
+}
+
+validation_result validate_spend_combo_input(int32_t combo_count, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (current_player->character != 8) return create_invalid_result("Only Dorothy can spend combo tokens");
+    if (combo_count < 0) return create_invalid_result("Combo count cannot be negative");
+    if (combo_count > (int)current_player->dorothy.COMBO_TOKEN) return create_invalid_result("Not enough combo tokens");
+    return create_valid_result();
+}
+
+validation_result validate_flip_token_to_red_input(int8_t token_type, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (current_player->character != 9) return create_invalid_result("Only Scheherazade can flip tokens");
+    if (token_type == 0) return create_valid_result();
+    bool valid_token = (token_type >= -3 && token_type <= -1) || (token_type >= 1 && token_type <= 10);
+    if (!valid_token) return create_invalid_result_with_suggestion("Invalid token type", "選擇 -3~-1(技能牌) 或 1~10(基礎牌) 或 0 不翻轉");
+    return create_valid_result();
+}
+
+validation_result validate_choose_token_input(int8_t token_index, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (current_player->character != 9) return create_invalid_result("Only Scheherazade can choose tokens");
+    if (token_index == -1) return create_valid_result();
+    if (token_index < 0 || token_index >= (int)current_player->scheherazade.destiny_TOKEN_locate.SIZE) {
+        return create_invalid_result_with_suggestion("Invalid token index", "選擇TOKEN位置或 -1 放棄");
+    }
+    return create_valid_result();
+}
+
+validation_result validate_token_goal_input(int8_t goal_location, game* g) {
+    bool valid_goal = (goal_location >= -3 && goal_location <= -1) || (goal_location >= 1 && goal_location <= 10);
+    if (!valid_goal) return create_invalid_result_with_suggestion("Invalid goal location", "選擇 -3~-1(技能牌) 或 1~10(基礎牌)");
+    return create_valid_result();
+}
+
+validation_result validate_get_ultra_input(int8_t card_choice, game* g) {
+    return create_valid_result(); // Ultra card selection logic would go here
+}
+
+validation_result validate_use_metamorphosis_input(int32_t metamorphosis_index, game* g) {
+    player* current_player = &g->players[g->now_turn_player_id];
+    if (metamorphosis_index < 0 || metamorphosis_index >= (int)current_player->metamorphosis.SIZE) {
+        return create_invalid_result("Invalid metamorphosis index");
+    }
+    return create_valid_result();
+}
+
+// ========== CHARACTER-SPECIFIC HELPER FUNCTIONS ==========
+
+bool validate_character_specific_action(game* g, uint8_t character, enum state state, void* input_data) {
+    return true; // Can be extended for complex character-specific validations
+}
+
+bool has_required_tokens(player* p, uint8_t character, enum state state, int32_t required_amount) {
+    switch (character) {
+        case 2: return p->sleepingBeauty.AWAKEN_TOKEN >= required_amount;
+        case 4: return p->mulan.KI_TOKEN >= required_amount;
+        case 8: return p->dorothy.COMBO_TOKEN >= required_amount;
+        default: return true;
+    }
+}
+
+bool is_identity_change_valid(player* p, int8_t new_identity) {
+    if (p->character != 3) return false;
+    return new_identity >= 1 && new_identity <= 3 && p->alice.identity != new_identity;
+}
+
+bool can_use_tentacle_action(game* g, uint8_t player_id) {
+    return g->players[player_id].character == 6;
 }

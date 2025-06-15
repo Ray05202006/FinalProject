@@ -404,11 +404,9 @@ void process_end_phase(game* g) {
     }
     
     // Draw 6 cards
-    for (int i = 0; i < 6 && current_player->deck.SIZE > 0; i++) {
-        int32_t card = current_player->deck.array[current_player->deck.SIZE]; // 1-based: last card is at SIZE
-        current_player->deck.SIZE--;
-        pushbackVector(&current_player->hand, card);
-    }
+    draw_cards(current_player, 6);
+    log_engine("Player %d drew 6 cards, new hand size: %d", 
+               g->now_turn_player_id, current_player->hand.SIZE);
 }
 
 // ========== Combat System Helper Functions ==========

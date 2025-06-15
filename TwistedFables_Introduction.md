@@ -1416,3 +1416,74 @@ X等於以此翻轉的命運TOKEN的數量
 在一個對手從一個供應牌庫購買一張牌之後，將該牌庫上的一枚紅色命運標記翻轉至藍色
 多個命運標記可以被放置到同一個供應牌庫上
 即使供應牌庫為空之後這個牌庫依舊存在
+
+#### 6.6 美人魚
+```
+USE_SKILL → 選擇技能牌
+├─ 需要基本牌配合 → USEBASIC
+│   ├─ 美人魚攻擊技能 → 放置觸手 -> CHOOSE_TENTACLE_LOCATION (選擇觸手位置 0-8)
+│   │   └─ 技能處理完 -> CHOOSE_MOVE
+│   ├─ 美人魚防禦技能 → 移動到觸手位置 -> MOVE_TO_TANTACLE (選擇目標位置，必須是觸手位置或當前位置)
+│   │   └─ 技能處理完 -> CHOOSE_MOVE
+│   └─ 美人魚移動技能 → 操控觸手移動 -> CHOOSE_TANTACLE (選擇要操控的觸手)
+│       └─ 選擇觸手後 -> MOVE_TANTACLE (移動觸手到新位置)
+│           └─ 技能處理完 -> CHOOSE_MOVE
+
+USE_METAMORPHOSIS → 選擇蛻變牌
+├─ 深海呼喚: 棄一張牌移動觸手 -> DROPCARD_MOVE_TANTACLE (選擇要棄的牌，1 base，0結束)
+│   ├─ 選擇牌 → 觸手自動移動一格
+│   └─ 選擇0 → CHOOSE_MOVE
+├─ 潮汐掌控: 可以在觸手間瞬移 -> MOVE_TO_TANTACLE (teleport)
+│   └─ 瞬移完成 -> CHOOSE_MOVE
+└─ 深淵領域: 所有觸手位置視為相鄰 (passive effect)
+    └─ 效果啟動 -> CHOOSE_MOVE
+
+觸手系統規則：
+- 每個觸手佔據一個格子位置 (0-8)
+- 觸手不能與玩家或其他觸手重疊
+- 美人魚可以透過技能在觸手間移動
+- 觸手可以透過技能重新定位
+- 最多同時存在3個觸手 (根據實作限制)
+
+特殊狀態說明：
+CHOOSE_TENTACLE_LOCATION  - 選擇新觸手的放置位置
+MOVE_TO_TANTACLE         - 移動到指定觸手位置或當前位置
+CHOOSE_TANTACLE          - 選擇要操作的特定觸手
+MOVE_TANTACLE           - 移動選中的觸手到新位置
+DROPCARD_MOVE_TANTACLE  - 棄牌以移動觸手
+```
+
+#### 6.7 火柴女孩
+```
+USE_SKILL → 選擇技能牌
+├─ 需要基本牌配合 → USEBASIC
+│   ├─ 火柴女孩攻擊技能 → 能量強化攻擊 -> SPEND_ENERGY (選擇花費的能量數量，0不使用)
+│   │   └─ 每花費3點能量傷害+1 -> CHOOSE_MOVE
+│   ├─ 火柴女孩防禦技能 → 生命轉換能量 -> SPEND_LIFE (選擇花費的生命值，0不使用)
+│   │   └─ 每失去2點生命獲得1點能量 -> CHOOSE_MOVE
+│   └─ 火柴女孩移動技能 → 回收火柴 -> RECYCLE_MATCH (選擇回收的火柴牌，1 base，0結束)
+│       └─ 每回收一張火柴獲得1點能量 -> CHOOSE_MOVE
+
+USE_METAMORPHOSIS → 選擇蛻變牌
+├─ 痛苦的儀式: 攻擊時可回收火柴增加傷害 (passive effect)
+│   └─ 觸發條件：使用攻擊技能時 -> RECYCLE_MATCH -> CHOOSE_MOVE
+├─ 放縱的渴望: 防禦時可回收火柴額外抽牌 (passive effect)
+│   └─ 觸發條件：使用防禦技能時 -> RECYCLE_MATCH -> CHOOSE_MOVE
+├─ 魔鬼的凝視: 受傷後可回收火柴並移動 (passive effect)
+│   └─ 觸發條件：受到傷害後 -> RECYCLE_MATCH -> CHOOSE_MOVE
+├─ 火焰的捉弄: 對手使用火柴時獲得能量，火柴不能當攻擊牌使用 (passive effect)
+├─ 欲望的捉弄: 對手使用火柴時獲得能量，火柴不能當防禦牌 (passive effect)
+└─ 命運的捉弄: 對手使用火柴時獲得能量，火柴不能當移動牌 (passive effect)
+
+火柴系統規則：
+- 12張火柴牌正面朝上放置在火柴牌庫
+- 每次自己行動回合限一次，如果對手位於相鄰格子，可將火柴放至對手牌庫頂
+- 當對手使用火柴牌時，火柴女孩獲得1點能量
+- 2v2時當對手被擊敗，其所有火柴回到火柴牌庫
+- 火柴牌ID: 134 (通用牌類型)
+
+特殊狀態說明：
+SPEND_ENERGY     - 選擇花費的能量數量來強化攻擊
+SPEND_LIFE       - 選擇花費的生命值來獲得能量
+RECYCLE_MATCH    - 從對手棄牌堆回收火柴牌到手牌並獲得能量
+````
