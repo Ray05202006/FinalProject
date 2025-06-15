@@ -101,7 +101,7 @@ TEST_OBJS = $(OBJDIR)/test_main.o $(OBJDIR)/test_framework.o
 CORE_OBJS = $(filter-out $(OBJDIR)/tui_main.o, $(OBJS))
 
 # Default target
-all: $(TARGET) $(TEST_TARGET)
+all: $(TARGET)
 
 # Rule to build the main executable
 $(TARGET): $(OBJS)
