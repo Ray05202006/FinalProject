@@ -36,34 +36,98 @@ bot_difficulty_t get_bot_difficulty() {
 
 int32_t get_bot_decision(game* game_state) {
     if (!game_state) {
+        printf("[BOT DEBUG] get_bot_decision: game_state is NULL\n");
         return 0;
     }
     
+    printf("[BOT DEBUG] get_bot_decision: state=%d, player=%d\n",
+           game_state->status, game_state->now_turn_player_id);
+    
     switch (game_state->status) {
         case CHOOSE_MOVE:
-            return bot_decide_choose_move(game_state);
+            printf("[BOT DEBUG] Calling simple_bot_choose_move\n");
+            return simple_bot_choose_move(game_state);
             
         case USE_ATK:
         case USE_DEF:
         case USE_MOV:
+            printf("[BOT DEBUG] Calling bot_decide_use_card for state %d\n", game_state->status);
             return bot_decide_use_card(game_state, game_state->status);
             
         case BUY_CARD_TYPE:
-            return bot_decide_buy_card_type(game_state);
+            printf("[BOT DEBUG] Bot refuses to buy cards - ending turn\n");
+            return 0; // 拒絕買牌
             
         case REMOVE_HG:
+            printf("[BOT DEBUG] Calling bot_decide_remove_card\n");
             return bot_decide_remove_card(game_state);
             
         case CHOOSE_MOVING_DIR:
+            printf("[BOT DEBUG] Calling bot_decide_movement_direction\n");
             return bot_decide_movement_direction(game_state);
             
         case USE_SKILL:
-            return bot_decide_skill_usage(game_state);
+            printf("[BOT DEBUG] Bot refuses to use skills - ending turn\n");
+            return 0; // 拒絕使用技能牌
             
         default:
             // For unknown states, return a safe default
+            printf("[BOT DEBUG] Unknown state %d, returning 0\n", game_state->status);
             return 0;
     }
+}
+
+// 簡化的bot決策函數，只使用基本牌
+int32_t simple_bot_choose_move(game* game_state) {
+    if (!game_state) return BOT_ACTION_END_TURN;
+    
+    uint8_t bot_player_id = game_state->now_turn_player_id;
+    player* bot_player = &game_state->players[bot_player_id];
+    player* opponent = &game_state->players[1 - bot_player_id];
+    
+    printf("[BOT DEBUG] Simple strategy: energy=%d, hand_size=%d, life=%d/%d\n",
+           bot_player->energy, bot_player->hand.SIZE, bot_player->life, bot_player->maxlife);
+    
+    // 1. 檢查是否有攻擊牌且對手在攻擊範圍內
+    int distance = abs(bot_player->locate[0] - opponent->locate[0]);
+    if (has_cards_of_type_in_hand(bot_player, USE_ATK) && distance <= 1 && bot_player->energy >= 2) {
+        printf("[BOT DEBUG] Simple strategy: Choosing ATTACK (opponent in range)\n");
+        return BOT_ACTION_ATTACK;
+    }
+    
+    // 2. 如果血量低且有防禦牌，優先防禦
+    if (bot_player->life <= bot_player->maxlife / 2 && has_cards_of_type_in_hand(bot_player, USE_DEF) && bot_player->energy >= 2) {
+        printf("[BOT DEBUG] Simple strategy: Choosing DEFEND (low health)\n");
+        return BOT_ACTION_DEFEND;
+    }
+    
+    // 3. 如果距離太遠且有移動牌，移動接近對手
+    if (distance > 1 && has_cards_of_type_in_hand(bot_player, USE_MOV) && bot_player->energy >= 2) {
+        printf("[BOT DEBUG] Simple strategy: Choosing MOVE (too far from opponent)\n");
+        return BOT_ACTION_MOVE;
+    }
+    
+    // 4. 如果有攻擊牌但距離不對，還是嘗試攻擊（也許可以遠程攻擊）
+    if (has_cards_of_type_in_hand(bot_player, USE_ATK) && bot_player->energy >= 2) {
+        printf("[BOT DEBUG] Simple strategy: Choosing ATTACK (attempt ranged)\n");
+        return BOT_ACTION_ATTACK;
+    }
+    
+    // 5. 如果有防禦牌且能量足夠，使用防禦
+    if (has_cards_of_type_in_hand(bot_player, USE_DEF) && bot_player->energy >= 2) {
+        printf("[BOT DEBUG] Simple strategy: Choosing DEFEND (default)\n");
+        return BOT_ACTION_DEFEND;
+    }
+    
+    // 6. 如果有移動牌且能量足夠，使用移動
+    if (has_cards_of_type_in_hand(bot_player, USE_MOV) && bot_player->energy >= 2) {
+        printf("[BOT DEBUG] Simple strategy: Choosing MOVE (default)\n");
+        return BOT_ACTION_MOVE;
+    }
+    
+    // 7. 沒有可用的基本牌或能量不足，結束回合
+    printf("[BOT DEBUG] Simple strategy: Ending turn (no valid basic cards or low energy)\n");
+    return BOT_ACTION_END_TURN;
 }
 
 int32_t bot_decide_choose_move(game* game_state) {
@@ -148,11 +212,76 @@ int32_t bot_decide_movement_direction(game* game_state) {
     player* bot_player = &game_state->players[bot_player_id];
     player* opponent = &game_state->players[opponent_id];
     
-    // Move towards opponent for attack
-    if (bot_player->locate[0] > opponent->locate[0]) {
-        return 0; // Move left
+    uint8_t current_x = bot_player->locate[0];
+    uint8_t opponent_x = opponent->locate[0];
+    int mov_points = game_state->nowMOV;
+    
+    // DEBUG: Log current state before decision
+    printf("[BOT DEBUG] Movement decision: current_x=%d, opponent_x=%d, MOV=%d\n",
+           current_x, opponent_x, mov_points);
+    
+    // Check if moves are actually possible (considering both boundaries and opponent position)
+    bool can_move_left = true;
+    bool can_move_right = true;
+    
+    // Simulate left movement
+    uint8_t test_x = current_x;
+    for (int i = 0; i < mov_points; i++) {
+        if (test_x > 0) {
+            test_x--;
+        } else {
+            can_move_left = false; // Hit left boundary
+            break;
+        }
+    }
+    // Check if final left position conflicts with opponent
+    if (can_move_left && test_x == opponent_x && bot_player->locate[1] == opponent->locate[1]) {
+        can_move_left = false; // Would occupy opponent's position
+    }
+    
+    // Simulate right movement
+    test_x = current_x;
+    for (int i = 0; i < mov_points; i++) {
+        if (test_x < 8) {
+            test_x++;
+        } else {
+            can_move_right = false; // Hit right boundary
+            break;
+        }
+    }
+    // Check if final right position conflicts with opponent
+    if (can_move_right && test_x == opponent_x && bot_player->locate[1] == opponent->locate[1]) {
+        can_move_right = false; // Would occupy opponent's position
+    }
+    
+    printf("[BOT DEBUG] Advanced boundary check: can_move_left=%d, can_move_right=%d\n",
+           can_move_left, can_move_right);
+    
+    // Intelligent movement decision considering all constraints
+    if (current_x > opponent_x) {
+        // Want to move left towards opponent
+        if (can_move_left) {
+            printf("[BOT DEBUG] Decision: Move left (towards opponent)\n");
+            return 0; // Move left
+        } else if (can_move_right) {
+            printf("[BOT DEBUG] Decision: Move right (can't move left, fallback)\n");
+            return 1; // Fallback: move right
+        } else {
+            printf("[BOT DEBUG] Decision: ERROR - No valid moves available! Trying right anyway.\n");
+            return 1; // Try right as last resort
+        }
     } else {
-        return 1; // Move right
+        // Want to move right towards opponent
+        if (can_move_right) {
+            printf("[BOT DEBUG] Decision: Move right (towards opponent)\n");
+            return 1; // Move right
+        } else if (can_move_left) {
+            printf("[BOT DEBUG] Decision: Move left (can't move right, fallback)\n");
+            return 0; // Fallback: move left
+        } else {
+            printf("[BOT DEBUG] Decision: ERROR - No valid moves available! Trying left anyway.\n");
+            return 0; // Try left as last resort
+        }
     }
 }
 
@@ -182,7 +311,7 @@ bool bot_should_attack(game* game_state) {
     // Attack when we have energy and cards, and opponent is in range
     bool has_energy = bot_player->energy >= 2;
     bool has_cards = bot_player->hand.SIZE > 0;
-    bool opponent_in_range = abs(bot_player->locate[0] - opponent->locate[0]) <= 2;
+    bool opponent_in_range = abs(bot_player->locate[0] - opponent->locate[0]) <= 1;
     
     return has_energy && has_cards && opponent_in_range;
 }
@@ -202,7 +331,7 @@ bool bot_should_move(game* game_state) {
     
     // Move when not in optimal attack range
     int distance = abs(bot_player->locate[0] - opponent->locate[0]);
-    return distance > 2 && bot_player->hand.SIZE > 0;
+    return distance > 1 && bot_player->hand.SIZE > 0;
 }
 
 bool bot_should_buy_card(game* game_state) {
@@ -439,7 +568,7 @@ action_priority_t get_default_action_priority(game* game_state) {
     
     // 距離遠時提高移動優先級
     int distance = abs(bot_player->locate[0] - opponent->locate[0]);
-    if (distance > 2) {
+    if (distance > 1) {
         priority.priorities[2] += 0.3f; // 移動
         priority.priorities[0] -= 0.2f; // 攻擊
     }

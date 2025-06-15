@@ -357,20 +357,31 @@ bool is_movement_possible(game* g, int8_t direction) {
     player* opponent = &g->players[1 - g->now_turn_player_id];
     
     uint8_t current_x = current_player->locate[0];
+    uint8_t current_y = current_player->locate[1];
+    uint8_t opponent_x = opponent->locate[0];
+    uint8_t opponent_y = opponent->locate[1];
     uint8_t new_x = current_x;
+    
+    // DEBUG: Log initial state
+    printf("[VALIDATION DEBUG] is_movement_possible: player=%d, current_pos=(%d,%d), opponent_pos=(%d,%d), direction=%d, MOV=%d\n",
+           g->now_turn_player_id, current_x, current_y, opponent_x, opponent_y, direction, g->nowMOV);
     
     // Calculate final position after movement
     for (int i = 0; i < g->nowMOV; i++) {
         if (direction == 0) { // Left
             if (new_x > 0) {
                 new_x--;
+                printf("[VALIDATION DEBUG] Step %d: moved left to x=%d\n", i+1, new_x);
             } else {
+                printf("[VALIDATION DEBUG] Step %d: BLOCKED - cannot move left from x=%d\n", i+1, new_x);
                 return false; // Can't move further left
             }
         } else { // Right
             if (new_x < 8) { // Linear grid: x can be 0-8
                 new_x++;
+                printf("[VALIDATION DEBUG] Step %d: moved right to x=%d\n", i+1, new_x);
             } else {
+                printf("[VALIDATION DEBUG] Step %d: BLOCKED - cannot move right from x=%d\n", i+1, new_x);
                 return false; // Can't move further right
             }
         }
@@ -378,9 +389,11 @@ bool is_movement_possible(game* g, int8_t direction) {
     
     // Check if final position would collide with opponent
     if (opponent->locate[0] == new_x && opponent->locate[1] == current_player->locate[1]) {
+        printf("[VALIDATION DEBUG] BLOCKED - final position (%d,%d) occupied by opponent\n", new_x, current_y);
         return false; // Position occupied by opponent
     }
     
+    printf("[VALIDATION DEBUG] Movement VALID - final position (%d,%d)\n", new_x, current_y);
     return true;
 }
 

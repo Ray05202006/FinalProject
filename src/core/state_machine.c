@@ -1108,39 +1108,39 @@ void process_buy_card_type_action(game* g, void* input_data) {
     
     // Remove first_action_of_turn reference - not in architecture
     
-    int32_t* card_type = (int32_t*)input_data;
+    int32_t* cardtype = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    if (*card_type == 0) {
+    if (*cardtype == 0) {
         log_engine("Canceling card purchase");
         return;
     }
     
-    log_engine("Processing BUY_CARD_TYPE action: type %d", *card_type);
+    log_engine("Processing BUY_CARD_TYPE action: type %d", *cardtype);
     
     // Handle basic card purchase (1-10)
-    if (*card_type >= 1 && *card_type <= 10) {
+    if (*cardtype >= 1 && *cardtype <= 10) {
         int type_index, level_index;
         
         // Map card_type to deck indices
-        if (*card_type >= 1 && *card_type <= 3) {
+        if (*cardtype >= 1 && *cardtype <= 3) {
             // Attack cards: 1=LV1, 2=LV2, 3=LV3
             type_index = 0; // Attack
-            level_index = *card_type - 1;
-        } else if (*card_type >= 4 && *card_type <= 6) {
+            level_index = *cardtype - 1;
+        } else if (*cardtype >= 4 && *cardtype <= 6) {
             // Defense cards: 4=LV1, 5=LV2, 6=LV3
             type_index = 1; // Defense
-            level_index = *card_type - 4;
-        } else if (*card_type >= 7 && *card_type <= 9) {
+            level_index = *cardtype - 4;
+        } else if (*cardtype >= 7 && *cardtype <= 9) {
             // Move cards: 7=LV1, 8=LV2, 9=LV3
             type_index = 2; // Move
-            level_index = *card_type - 7;
-        } else if (*card_type == 10) {
+            level_index = *cardtype - 7;
+        } else if (*cardtype == 10) {
             // General card
             type_index = 3; // General
             level_index = 0; // Only level 1
         } else {
-            log_engine("Invalid basic card type: %d", *card_type);
+            log_engine("Invalid basic card type: %d", *cardtype);
             return;
         }
         
@@ -1152,20 +1152,25 @@ void process_buy_card_type_action(game* g, void* input_data) {
             // Add to player's graveyard (common practice in deck builders)
             pushbackVector(&current_player->graveyard, bought_card);
             
-            log_engine("Bought card ID %d (input %d), added to graveyard", bought_card, *card_type);
+            log_engine("Bought card ID %d (input %d), added to graveyard", bought_card, *cardtype);
         } else {
-            log_engine("No cards available for type %d (basicBuyDeck[%d][%d] is empty)", *card_type, type_index, level_index);
+            log_engine("No cards available for type %d (basicBuyDeck[%d][%d] is empty)", *cardtype, type_index, level_index);
         }
     }
     // Handle skill card purchase (-3 to -1)
-    else if (*card_type >= -3 && *card_type <= -1) {
-        switch (*card_type)  // Using switch for clarity
+    else if (*cardtype >= -3 && *cardtype <= -1) {
+        switch (*cardtype)  // Using switch for clarity
         {   
         case -1: // Attack skill
             if(g->players[g->now_turn_player_id].attackSkill.SIZE > 0) {
                 int32_t bought_card = popup_vector(&g->players[g->now_turn_player_id].attackSkill);
+                card_type type = get_card_type(g->players[g->now_turn_player_id].attackSkill.array[1]);
+                if (type == CARD_TYPE_METAMORPHOSIS){
+                    pushbackVector(&current_player->metamorphosis, popup_vector(&g->players[g->now_turn_player_id].attackSkill));
+                    log_engine("Card ID %d is a metamorphosis skill card, added to metamorphosis deck", bought_card);                    
+                } 
                 pushbackVector(&current_player->graveyard, bought_card);
-                log_engine("Bought attack skill card ID %d, added to graveyard", bought_card);
+                log_engine("Bought defense skill card ID %d, added to graveyard", bought_card);
             } else {
                 log_engine("No attack skill cards available");
             }
@@ -1173,8 +1178,14 @@ void process_buy_card_type_action(game* g, void* input_data) {
         case -2: // Defense skill
             if(g->players[g->now_turn_player_id].defenseSkill.SIZE > 0) {
                 int32_t bought_card = popup_vector(&g->players[g->now_turn_player_id].defenseSkill);
+                card_type type = get_card_type(g->players[g->now_turn_player_id].defenseSkill.array[1]);
+                if (type == CARD_TYPE_METAMORPHOSIS){
+                    pushbackVector(&current_player->metamorphosis, popup_vector(&g->players[g->now_turn_player_id].defenseSkill));
+                    log_engine("Card ID %d is a metamorphosis skill card, added to metamorphosis deck", bought_card);                    
+                }
                 pushbackVector(&current_player->graveyard, bought_card);
                 log_engine("Bought defense skill card ID %d, added to graveyard", bought_card);
+                
             } else {
                 log_engine("No defense skill cards available");
             }
@@ -1182,8 +1193,14 @@ void process_buy_card_type_action(game* g, void* input_data) {
         case -3: // Move skill
             if(g->players[g->now_turn_player_id].moveSkill.SIZE > 0) {
                 int32_t bought_card = popup_vector(&g->players[g->now_turn_player_id].moveSkill);
+                card_type type = get_card_type(g->players[g->now_turn_player_id].moveSkill.array[1]);
+                log_engine("DEBUG: Next card ID %d, type %d", g->players[g->now_turn_player_id].moveSkill.array[1], type);
+                if (type == CARD_TYPE_METAMORPHOSIS){
+                    pushbackVector(&current_player->metamorphosis, popup_vector(&g->players[g->now_turn_player_id].moveSkill));
+                    log_engine("Card ID %d is a metamorphosis skill card, added to metamorphosis deck", bought_card);                    
+                }
                 pushbackVector(&current_player->graveyard, bought_card);
-                log_engine("Bought move skill card ID %d, added to graveyard", bought_card);
+                log_engine("Bought defense skill card ID %d, added to graveyard", bought_card);
             } else {
                 log_engine("No move skill cards available");
             }

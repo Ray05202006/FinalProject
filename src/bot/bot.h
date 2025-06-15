@@ -53,6 +53,7 @@ int32_t get_bot_decision(game* game_state);
 void set_bot_difficulty(bot_difficulty_t difficulty);
 bot_difficulty_t get_bot_difficulty();
 
+int32_t simple_bot_choose_move(game* game_state);
 int32_t bot_decide_choose_move(game* game_state);
 int32_t bot_decide_use_card(game* game_state, enum state card_type);
 int32_t bot_decide_buy_card_type(game* game_state);

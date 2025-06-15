@@ -68,12 +68,12 @@ float evaluate_game_state(game* game_state, uint8_t player_id) {
     
     // Distance to opponent (optimal range consideration)
     int distance_to_opponent = abs(bot_player->locate[0] - opponent->locate[0]);
-    if (distance_to_opponent >= 2 && distance_to_opponent <= 3) {
-        score += 2.0f; // Optimal attack range
-    } else if (distance_to_opponent > 5) {
+    if (distance_to_opponent == 1) {
+        score += 2.0f; // Optimal attack range (adjacent)
+    } else if (distance_to_opponent > 3) {
         score -= 1.0f; // Too far away
-    } else if (distance_to_opponent == 1) {
-        score -= 0.5f; // Too close, vulnerable
+    } else if (distance_to_opponent == 0) {
+        score -= 0.5f; // Same position, should not happen
     }
     
     return score;
@@ -99,7 +99,7 @@ int calculate_threat_level(game* game_state, uint8_t player_id) {
     
     // Threat based on distance
     int distance = abs(bot_player->locate[0] - opponent->locate[0]);
-    if (distance <= 2 && opponent->hand.SIZE > 0) {
+    if (distance <= 1 && opponent->hand.SIZE > 0) {
         threat += 1;
     }
     
@@ -176,24 +176,24 @@ int get_best_movement_direction(game* game_state, uint8_t player_id) {
     int distance = abs(current_pos - opponent_pos);
     
     // If we should prioritize defense, move away when too close
-    if (should_prioritize_defense(game_state, player_id) && distance <= 2) {
+    if (should_prioritize_defense(game_state, player_id) && distance <= 1) {
         return (current_pos < opponent_pos) ? 0 : 1; // Move away
     }
     
-    // If we should prioritize offense, move closer but maintain optimal range
+    // If we should prioritize offense, move to attack range
     if (should_prioritize_offense(game_state, player_id)) {
-        if (distance > 3) {
+        if (distance > 1) {
             return (current_pos < opponent_pos) ? 1 : 0; // Move closer
-        } else if (distance <= 1) {
-            return (current_pos < opponent_pos) ? 0 : 1; // Move away slightly
         }
+        // Already in attack range (distance == 1), no need to move
+        return (current_pos < opponent_pos) ? 0 : 1; // Stay or move slightly
     }
     
-    // Default: move towards optimal range (2-3 distance)
-    if (distance > 3) {
+    // Default: move towards attack range (distance 1)
+    if (distance > 1) {
         return (current_pos < opponent_pos) ? 1 : 0; // Move closer
     } else {
-        return (current_pos < opponent_pos) ? 0 : 1; // Move away
+        return (current_pos < opponent_pos) ? 0 : 1; // Move away slightly
     }
 }
 
