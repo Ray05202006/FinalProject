@@ -800,7 +800,7 @@ void display_game_state_with_selection(game *current_game_state, selection_state
                         current_game_state->now_turn_player_id, current_game_state->nowATK);
     mvprintw(row + 1, layout.inner_x + 2 +play_area_width / 2, "%d cards", current_game_state->players[1].usecards.SIZE);
     
-    draw_highlighted_box(layout.inner_x + play_area_width + spacing, row, play_area_width, 3, selection->highlighted_box == BOX_OPPONENT_METAMORPHOSIS);
+    draw_highlighted_box(layout.inner_x + play_area_width + spacing, row, play_area_width, 5, selection->highlighted_box == BOX_OPPONENT_METAMORPHOSIS);
     mvprintw(row, layout.inner_x + play_area_width + spacing + 2, "對手已解鎖蛻變牌");
     // Display each name of metamorphosis cards the player has(最多3張)
     for (int i = 1; i <= current_game_state->players[1].metamorphosis.SIZE && i < 3; i++) {
@@ -911,14 +911,14 @@ void display_game_state_with_selection(game *current_game_state, selection_state
     }
 
     // Player area
-    row = layout.inner_y + 12;
+    row = layout.inner_y + 11;
     draw_highlighted_box(layout.inner_x, row, play_area_width, 3, selection->highlighted_box == BOX_PLAYER_PLAY_AREA);
     mvprintw(row, layout.inner_x + 2, "玩家狀態 & 出牌區域");
     display_player_stats(&current_game_state->players[0], layout.inner_x + 2, row + 1, true, 
                         current_game_state->now_turn_player_id, current_game_state->nowATK);
     mvprintw(row + 1, layout.inner_x + 2 +play_area_width / 2, "%d cards", current_game_state->players[0].usecards.SIZE);
     
-    draw_highlighted_box(layout.inner_x + play_area_width + spacing, row, play_area_width, 3, selection->highlighted_box == BOX_PLAYER_METAMORPHOSIS);
+    draw_highlighted_box(layout.inner_x + play_area_width + spacing, row, play_area_width, 5, selection->highlighted_box == BOX_PLAYER_METAMORPHOSIS);
     mvprintw(row, layout.inner_x + play_area_width + spacing + 2, "玩家已解鎖蛻變牌");
     // Display each name of metamorphosis cards the player has(最多3張)
     for (int i = 1; i <= current_game_state->players[0].metamorphosis.SIZE && i < 3; i++) {
