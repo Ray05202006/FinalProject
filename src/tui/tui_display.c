@@ -1,7 +1,3 @@
-#define _XOPEN_SOURCE_EXTENDED 1
-#include <ncursesw/curses.h>
-#include <locale.h>
-
 #include "tui.h"
 #include "tui_validation.h"
 #include "../util/card_data.h"
@@ -744,10 +740,8 @@ void init_selection_state(selection_state_t *selection) {
 }
 
 // Display game state with selection highlighting (main function)
-void display_game_state_with_selection(game* g, display_info* info) {
-    UNUSED_VAR const char **characters = get_character_names();
-
-    if (!init_display_common(g)) {
+void display_game_state_with_selection(game *current_game_state, selection_state_t *selection) {
+    if (!init_display_common(current_game_state)) {
         return;
     }
 
@@ -1165,7 +1159,6 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                         mbstowcs(wide_effect, effect, sizeof(wide_effect) / sizeof(wchar_t)); // UTF-8 轉寬字元
 
                         int current_y = effect_y;
-                        int line_start = 0; // 每行的起始 index
                         int line_len = 0;    // 每行已使用寬字元數
 
                         for (int i = 0; wide_effect[i] != L'\0'; i++) {
@@ -1176,7 +1169,7 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                             if (wide_effect[i] == L'\n') continue; // 如果是字串裡的換行，跳過這個字
                         }
 
-                        mvaddnwstr(current_y, effect_start_x + line_len, &wide_effect[i], 1); // 顯示一個字
+                        mvaddwstr(current_y, effect_start_x + line_len, &wide_effect[i], 1); // 顯示一個字
                         line_len++;
                         }
                     } else {
@@ -1274,7 +1267,6 @@ void display_card_details(game *current_game_state, selection_state_t *selection
                         mbstowcs(wide_effect, effect, sizeof(wide_effect) / sizeof(wchar_t)); // UTF-8 轉寬字元
 
                         int current_y = effect_y;
-                        int line_start = 0; // 每行的起始 index
                         int line_len = 0;    // 每行已使用寬字元數
 
                         for (int i = 0; wide_effect[i] != L'\0'; i++) {
@@ -1397,9 +1389,7 @@ void display_card_details(game *current_game_state, selection_state_t *selection
             if (current_game_state->players[0].defenseSkill.SIZE > 0) {
                 int total_pages = (current_game_state->players[0].defenseSkill.SIZE + selection->cards_per_page - 1) / selection->cards_per_page;
                 
-                
                 // Display defense skill cards in 3x2 grid format
-               
                 int start_index = selection->current_page * selection->cards_per_page;
                 int end_index = start_index + selection->cards_per_page;
                 if (end_index > current_game_state->players[0].defenseSkill.SIZE) {
@@ -1653,7 +1643,6 @@ const char* get_state_name(enum state status) {
         case USE_DEF: return "USE_DEF";
         case USE_MOV: return "USE_MOV";
         case BUY_CARD_TYPE: return "BUY_CARD_TYPE";
-        case USE_METAMORPHOSIS: return "USE_METAMORPHOSIS";
         case USE_SKILL: return "USE_SKILL";
         case CHOOSE_MOVING_DIR: return "CHOOSE_MOVING_DIR";
         case REMOVE_HG: return "REMOVE_HG";
@@ -1769,7 +1758,7 @@ const char* get_state_prompt(enum state status, game* g) {
             
         case TRIGGER_COMBO:
             if (current_player->character == 8) {
-                return "【桃樂絲連擊】是否觸发连击？0=否 1=是 (當前連擊TOKEN數量: %d)";
+                return "【桃樂絲連擊】是否觸發連擊？0=否 1=是 (當前連擊TOKEN數量: %d)";
             }
             return "【觸發連擊】0=否 1=是";
             
@@ -1829,7 +1818,7 @@ const char* get_state_prompt(enum state status, game* g) {
             
         case SPEND_KI_FOR_ATK:
             if (current_player->character == 4) {
-                return "【花木蘭攻撃強化】使用氣TOKEN強化攻擊 (當前TOKEN: %d)";
+                return "【花木蘭攻擊強化】使用氣TOKEN強化攻擊 (當前TOKEN: %d)";
             }
             return "【使用氣TOKEN強化攻擊】輸入使用的TOKEN數量";
             
@@ -1846,26 +1835,133 @@ const char* get_state_prompt(enum state status, game* g) {
             return "【使用氣TOKEN強化移動】輸入使用的TOKEN數量";
             
         case DROP_ONE_DRAW_ONE:
-            return "有效輸入: 1-手牌數量, 0(取消/停止)";
+            return "【棄一抽一】選擇要棄掉的手牌 0=不執行";
             
         case PUT_TO_ANOTHER_SIDE:
             return "【移動到對面】是否將目標移動到對面？0=否 1=是";
             
         case CHOOSE_MOVE_NEARBY:
-            return "有效輸入: -1(左), 0(不移動), 1(右)";
+            return "【移動到相鄰位置】-1=左 0=不移動 1=右";
             
         case KEEP_OR_BACK:
-            return "有效輸入: 0(否), 1(是)";
+            return "【保留或棄牌】1=保留卡牌 0=棄掉卡牌";
             
         case LOST_LIFE_FOR_REMOVECARD:
-            return "有效輸入: 0, 2, 4, 6 (必須為偶數)";
+            return "【輝夜生命消耗】是否消耗生命移除卡牌？0=否 1=是";
             
         case KAGUYA_MOVE_TARGET:
-            return "有效輸入: 整數 (距離為絕對值)";
+            return "【輝夜移動目標】選擇移動方向 負數=左 正數=右 (距離為絕對值)";
             
-        case CHOOSE_SPECIAL_CARD:
-            return "有效輸入: 手牌中的卡牌ID";
+        case MOVE_TO_TANTACLE:
+            return "【美人魚移動到觸手】選擇要移動到的位置 (必須有觸手或原位置)";
             
+        case CHOOSE_TANTACLE:
+            return "【美人魚選擇觸手】選擇要操作的觸手 (1-based indexing)";
+            
+        case MOVE_TANTACLE:
+            return "【美人魚移動觸手】選擇觸手移動後的位置 (1-9)";
+            
+        case DROPCARD_MOVE_TANTACLE:
+            return "【美人魚棄牌移動觸手】選擇要棄掉的手牌來移動觸手";
+            
+        case SPEND_ENERGY:
+            return "【消耗能量】輸入要消耗的能量值提升攻擊 0=不使用";
+            
+        case SPEND_LIFE:
+            return "【消耗生命】輸入要消耗的生命值抽牌 0=不使用";
+            
+        case RECYCLE_MATCH:
+            return "【火柴女孩回收】從目標墓地回收火柴牌數量";
+            
+        case DROP_CARD:
+            return "【棄牌/保存】選擇要操作的卡牌 0=結束";
+            
+        case SPEND_COMBO:
+            if (current_player->character == 8) {
+                return "【桃樂絲超絕技】使用連擊TOKEN發動超絕技 (當前TOKEN: %d)";
+            }
+            return "【使用連擊TOKEN】輸入使用的TOKEN數量";
+            
+        case FLIP_TOKEN_TO_RED:
+            return "【山魯佐德翻轉TOKEN】選擇要翻轉成紅色的TOKEN類型 0=不翻轉";
+            
+        case CHOOSE_TOKEN:
+            return "【山魯佐德選擇TOKEN】選擇要行動的命運TOKEN -1=放棄";
+            
+        case TOKEN_GOAL:
+            return "【TOKEN目標位置】選擇TOKEN移動的目標位置";
+            
+        case GET_ULTRA:
+            return "【獲得超絕卡】生命首次低於門檻，選擇特殊卡牌加入手牌";
+            
+        case USE_METAMORPHOSIS:
+            return "【使用變身】選擇要觸發的主動變身 (0-based indexing)";
+            
+        default:
+            return "【未知狀態】請檢查遊戲狀態";
+    }
+}
+
+// Get state-specific valid input ranges and examples
+const char* get_state_input_hint(enum state status, game* g) {
+    if (!g) return "";
+    
+    player* current_player = &g->players[g->now_turn_player_id];
+    
+    switch (status) {
+        case CHOOSE_IDENTITY:
+            return "有效輸入: 1, 2, 3";
+            
+        case CHOOSE_TENTACLE_LOCATION:
+        case SET_TARGET_LOCATE_TO_NEARBY:
+        case MOVE_TARGET:
+        case MOVE_TO_TANTACLE:
+        case MOVE_TANTACLE:
+            return "有效輸入: 1-9 (對應位置格)";
+            
+        case CHOOSE_MOVE:
+            return "有效輸入: 0-10";
+            
+        case BUY_CARD_TYPE:
+            return "有效輸入: -3~-1, 1~10, 0(取消)";
+            
+        case USE_ATK:
+        case USE_DEF:
+        case USE_MOV:
+        case USE_SKILL:
+        case DROP_H:
+        case USEBASIC:
+        case DROP_ONE_DRAW_ONE:
+        case DROP_CARD:
+        case DROPCARD_MOVE_TANTACLE:
+            return "有效輸入: 1-手牌數量, 0(取消/停止)";
+            
+        case REMOVE_HG:
+        case SEND_CARD:
+            return "有效輸入: 正數(手牌) 負數(墓地) 0(取消)";
+            
+        case CHOOSE_MOVING_DIR:
+            return "有效輸入: 0(左), 1(右)";
+            
+        case TRIGGER_COMBO:
+        case TAKE_TO_HAND:
+        case CHANGE_IDENTITY:
+        case PUT_TO_ANOTHER_SIDE:
+        case KEEP_OR_BACK:
+        case LOST_LIFE_FOR_REMOVECARD:
+        case SHUFFLE_POSION_TO_DECK:
+            return "有效輸入: 0(否), 1(是)";
+            
+        case USE_AWAKEN_TOKEN:
+            return "有效輸入: 0-3";
+            
+        case CHOOSE_MOVE_NEARBY:
+            return "有效輸入: -1(左), 0(不移動), 1(右)";
+            
+        case CHOOSE_TOKEN:
+            return "有效輸入: TOKEN索引, -1(放棄)";
+            
+        case FLIP_TOKEN_TO_RED:
         case APPEND_DESTINY_TOKEN:
         case TOKEN_GOAL:
             return "有效輸入: -3~-1(技能), 1~10(基礎), 0(不執行)";

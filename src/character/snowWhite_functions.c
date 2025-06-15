@@ -672,8 +672,6 @@ bool execute_snow_white_card_effect(game* g, uint8_t player_id, int32_t card_id,
         return false;
     }
     
-    player* p = &g->players[player_id];
-    player* target = (target_id < 4) ? &g->players[target_id] : NULL;
     
     // Initialize result
     result->success = false;
