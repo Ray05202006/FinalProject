@@ -154,7 +154,6 @@ $(OBJDIR)/%.o: src/bot/%.c | $(OBJDIR)
 # Clean up build files
 clean:
 	rm -f $(TARGET) $(TEST_TARGET) $(OBJDIR)/*.o
-	rmdir --ignore-fail-on-non-empty $(OBJDIR)
 
 # Show the current structure
 info:

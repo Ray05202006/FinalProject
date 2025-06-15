@@ -733,10 +733,28 @@ enum state get_next_state_use_atk(game* g, void* input_data) {
     if (!g || !input_data) return USE_ATK;
     
     int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
     
+    // If player explicitly stops using attack cards
     if (*card_index == 0) {
         // Player chose to stop using attack cards
         // Combat is already resolved in process_use_atk_action, so return to main menu
+        return CHOOSE_MOVE;
+    }
+    
+    // Auto-exit if no attack cards available in hand
+    bool has_attack_cards = false;
+    for (int i = 1; i <= current_player->hand.SIZE; i++) {
+        int32_t card_id = current_player->hand.array[i];
+        card_type type = get_card_type(card_id);
+        if (type == CARD_TYPE_ATTACK || type == CARD_TYPE_GENERAL) {
+            has_attack_cards = true;
+            break;
+        }
+    }
+    
+    if (!has_attack_cards) {
+        log_engine("Auto-exiting USE_ATK: no attack cards available in hand (size: %d)", current_player->hand.SIZE);
         return CHOOSE_MOVE;
     }
     
@@ -838,8 +856,26 @@ enum state get_next_state_use_def(game* g, void* input_data) {
     if (!g || !input_data) return USE_DEF;
     
     int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
     
+    // If player explicitly stops using defense cards
     if (*card_index == 0) {
+        return CHOOSE_MOVE;
+    }
+    
+    // Auto-exit if no defense cards available in hand
+    bool has_defense_cards = false;
+    for (int i = 1; i <= current_player->hand.SIZE; i++) {
+        int32_t card_id = current_player->hand.array[i];
+        card_type type = get_card_type(card_id);
+        if (type == CARD_TYPE_DEFENSE || type == CARD_TYPE_GENERAL) {
+            has_defense_cards = true;
+            break;
+        }
+    }
+    
+    if (!has_defense_cards) {
+        log_engine("Auto-exiting USE_DEF: no defense cards available in hand (size: %d)", current_player->hand.SIZE);
         return CHOOSE_MOVE;
     }
     
@@ -915,7 +951,9 @@ enum state get_next_state_use_mov(game* g, void* input_data) {
     if (!g || !input_data) return USE_MOV;
     
     int32_t* card_index = (int32_t*)input_data;
+    player* current_player = &g->players[g->now_turn_player_id];
     
+    // If player explicitly stops using move cards
     if (*card_index == 0) {
         // Check if movement direction selection is needed
         if (g->nowMOV > 0) {
@@ -923,6 +961,27 @@ enum state get_next_state_use_mov(game* g, void* input_data) {
             return CHOOSE_MOVING_DIR;
         } else {
             // No movement points, return to main menu
+            return CHOOSE_MOVE;
+        }
+    }
+    
+    // Auto-exit if no move cards available in hand
+    bool has_move_cards = false;
+    for (int i = 1; i <= current_player->hand.SIZE; i++) {
+        int32_t card_id = current_player->hand.array[i];
+        card_type type = get_card_type(card_id);
+        if (type == CARD_TYPE_MOVE || type == CARD_TYPE_GENERAL) {
+            has_move_cards = true;
+            break;
+        }
+    }
+    
+    if (!has_move_cards) {
+        log_engine("Auto-exiting USE_MOV: no move cards available in hand (size: %d)", current_player->hand.SIZE);
+        // Still need to check if movement is required
+        if (g->nowMOV > 0) {
+            return CHOOSE_MOVING_DIR;
+        } else {
             return CHOOSE_MOVE;
         }
     }
