@@ -5,6 +5,8 @@
 #include "../character/redHood_functions.h"
 #include "../character/sleepingBeauty_functions.h"
 #include "../character/kaguya_functions.h"
+#include "../character/matchGirl_functions.h"
+#include "persistent_effects.h"
 
 // Position conversion helper functions
 void position_to_coordinates(int position, uint8_t* x, uint8_t* y) {
@@ -1623,7 +1625,7 @@ enum state get_next_state_usebasic(game* g, void* input_data) {
     }
     
     // Check if Mermaid used a skill that requires special state transitions
-    if (current_player->character == 8) { // Mermaid
+    if (current_player->character == 5) { // Mermaid
         int32_t used_card_id = g->nowUsingCardID;
         
         // Attack skills: Place tentacle → CHOOSE_TENTACLE_LOCATION
@@ -3987,9 +3989,9 @@ bool validate_spend_energy(game* g, void* input_data) {
     int32_t* energy_amount = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    // Check if current player is Match Girl (character 6)
-    if (current_player->character != 6) {
-        log_engine("SPEND_ENERGY can only be used by Match Girl (character 6)");
+    // Check if current player is Match Girl (character 7)
+    if (current_player->character != 7) {
+        log_engine("SPEND_ENERGY can only be used by Match Girl (character 7)");
         return false;
     }
     
@@ -4017,19 +4019,20 @@ void process_spend_energy_action(game* g, void* input_data) {
     current_player->energy -= *energy_amount;
     
     // Match Girl gets bonus based on energy spent
-    // For each energy spent, gain +1 ATK or DEF (depending on current situation)
+    // For every 3 energy spent, gain +1 ATK or DEF (3:1 ratio)
+    int energy_bonus = *energy_amount / 3;
     if (g->nowATK > 0) {
-        g->nowATK += *energy_amount;
-        log_engine("Match Girl spent %d energy, gained %d ATK (total ATK: %d)", 
-                   *energy_amount, *energy_amount, g->nowATK);
+        g->nowATK += energy_bonus;
+        log_engine("Match Girl spent %d energy, gained %d ATK (total ATK: %d)",
+                   *energy_amount, energy_bonus, g->nowATK);
     } else if (g->nowDEF > 0) {
-        g->nowDEF += *energy_amount;
-        log_engine("Match Girl spent %d energy, gained %d DEF (total DEF: %d)", 
-                   *energy_amount, *energy_amount, g->nowDEF);
+        g->nowDEF += energy_bonus;
+        log_engine("Match Girl spent %d energy, gained %d DEF (total DEF: %d)",
+                   *energy_amount, energy_bonus, g->nowDEF);
     } else {
         // Default to ATK bonus
-        g->nowATK += *energy_amount;
-        log_engine("Match Girl spent %d energy, gained %d ATK", *energy_amount, *energy_amount);
+        g->nowATK += energy_bonus;
+        log_engine("Match Girl spent %d energy, gained %d ATK", *energy_amount, energy_bonus);
     }
     
     log_engine("Match Girl energy remaining: %d", current_player->energy);
@@ -4050,9 +4053,9 @@ bool validate_spend_life(game* g, void* input_data) {
     int32_t* life_amount = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    // Check if current player is Match Girl (character 6)
-    if (current_player->character != 6) {
-        log_engine("SPEND_LIFE can only be used by Match Girl (character 6)");
+    // Check if current player is Match Girl (character 7)
+    if (current_player->character != 7) {
+        log_engine("SPEND_LIFE can only be used by Match Girl (character 7)");
         return false;
     }
     
@@ -4080,13 +4083,12 @@ void process_spend_life_action(game* g, void* input_data) {
     // Spend life
     current_player->life -= *life_amount;
     
-    // Match Girl gets energy in return for life spent
-    // Exchange rate: 1 life = 2 energy
-    int32_t energy_gained = *life_amount * 2;
-    current_player->energy += energy_gained;
+    // Match Girl draws cards in return for life spent
+    // Exchange rate: 1 life = 1 card draw
+    int cards_drawn = matchGirl_draw_cards(current_player, *life_amount);
     
-    log_engine("Match Girl spent %d life to gain %d energy (life: %d, energy: %d)", 
-               *life_amount, energy_gained, current_player->life, current_player->energy);
+    log_engine("Match Girl spent %d life to draw %d cards (life: %d, hand size: %d)",
+               *life_amount, cards_drawn, current_player->life, current_player->hand.SIZE);
 }
 
 enum state get_next_state_spend_life(game* g, void* input_data) {
@@ -4104,27 +4106,41 @@ bool validate_recycle_match(game* g, void* input_data) {
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    // Check if current player is Match Girl (character 6)
-    if (current_player->character != 6) {
-        log_engine("RECYCLE_MATCH can only be used by Match Girl (character 6)");
+    // Check if current player is Match Girl (character 7)
+    if (current_player->character != 7) {
+        log_engine("RECYCLE_MATCH can only be used by Match Girl (character 7)");
         return false;
     }
     
     // Check if card index is valid (0 means skip)
     if (*card_index == 0) return true;
     
-    if (*card_index < 1 || *card_index > current_player->graveyard.SIZE) {
-        log_engine("Invalid card index %d for graveyard (size: %d)", *card_index, current_player->graveyard.SIZE);
+    // Get opponent player
+    int opponent_id = get_opponent_player_id(g, g->now_turn_player_id);
+    if (opponent_id < 0) {
+        log_engine("Cannot find opponent for Match Girl");
         return false;
     }
     
-    // Check if the card is a "match" card (specific card IDs for Match Girl)
-    int32_t card_id = current_player->graveyard.array[*card_index - 1];
-    card_type type = get_card_type(card_id);
+    player* opponent = &g->players[opponent_id];
     
-    // For Match Girl, any general card can be considered a "match"
-    if (type != CARD_TYPE_GENERAL) {
-        log_engine("Card ID %d is not a match card (type: %d)", card_id, type);
+    // Check if there are any match cards (ID 134) in opponent's graveyard
+    int match_count = 0;
+    for (int i = 0; i < opponent->graveyard.SIZE; i++) {
+        if (opponent->graveyard.array[i] == 134) { // Fire match card ID
+            match_count++;
+        }
+    }
+    
+    if (match_count == 0) {
+        log_engine("No match cards available in opponent's graveyard");
+        return false;
+    }
+    
+    // Check if requested number of matches doesn't exceed available
+    if (*card_index > match_count) {
+        log_engine("Requested %d matches but only %d available in opponent's graveyard",
+                   *card_index, match_count);
         return false;
     }
     
@@ -4142,18 +4158,22 @@ void process_recycle_match_action(game* g, void* input_data) {
         return;
     }
     
-    // Get the match card from graveyard
-    int32_t match_card_id = current_player->graveyard.array[*card_index - 1];
+    // Get opponent player
+    int opponent_id = get_opponent_player_id(g, g->now_turn_player_id);
+    if (opponent_id < 0) {
+        log_engine("Cannot find opponent for Match Girl");
+        return;
+    }
     
-    // Remove from graveyard and add to hand
-    eraseVector(&current_player->graveyard, *card_index - 1);
-    pushbackVector(&current_player->hand, match_card_id);
+    // Use Match Girl's function to recycle matches from opponent's graveyard
+    int matches_recycled = matchGirl_return_matches_from_graveyard(g, g->now_turn_player_id, opponent_id, *card_index);
     
     // Match Girl gains energy for recycling matches
-    current_player->energy += 1;
+    current_player->energy += matches_recycled;
+    if (current_player->energy > 25) current_player->energy = 25;
     
-    log_engine("Match Girl recycled match card ID %d from graveyard to hand, gained 1 energy (total: %d)", 
-               match_card_id, current_player->energy);
+    log_engine("Match Girl recycled %d match cards from opponent's graveyard, gained %d energy (total: %d)",
+               matches_recycled, matches_recycled, current_player->energy);
 }
 
 enum state get_next_state_recycle_match(game* g, void* input_data) {
@@ -4171,9 +4191,9 @@ bool validate_drop_card(game* g, void* input_data) {
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    // Support both Match Girl (character 6) and Little Red Hood (character 0)
-    if (current_player->character != 6 && current_player->character != 0) {
-        log_engine("DROP_CARD can only be used by Match Girl (character 6) or Little Red Hood (character 0)");
+    // Support both Match Girl (character 7) and Little Red Hood (character 0)
+    if (current_player->character != 7 && current_player->character != 0) {
+        log_engine("DROP_CARD can only be used by Match Girl (character 7) or Little Red Hood (character 0)");
         return false;
     }
     
@@ -4205,7 +4225,7 @@ void process_drop_card_action(game* g, void* input_data) {
     player* current_player = &g->players[g->now_turn_player_id];
     
     if (*card_index == 0) {
-        if (current_player->character == 6) {
+        if (current_player->character == 7) {
             log_engine("Match Girl chose not to drop any card");
         } else if (current_player->character == 0) {
             log_engine("Little Red Hood chose not to use passive effect");
@@ -4217,7 +4237,7 @@ void process_drop_card_action(game* g, void* input_data) {
     int32_t card_id = current_player->hand.array[*card_index - 1];
     
     // Character-specific drop card processing
-    if (current_player->character == 6) { // Match Girl
+    if (current_player->character == 7) { // Match Girl
         // Remove from hand and add to graveyard
         eraseVector(&current_player->hand, *card_index - 1);
         pushbackVector(&current_player->graveyard, card_id);
@@ -4274,7 +4294,7 @@ enum state get_next_state_drop_card(game* g, void* input_data) {
     player* current_player = &g->players[g->now_turn_player_id];
     
     // Character-specific next state handling
-    if (current_player->character == 6) { // Match Girl
+    if (current_player->character == 7) { // Match Girl
         // After dropping card, return to main menu
         return CHOOSE_MOVE;
         
@@ -4515,9 +4535,9 @@ bool validate_choose_tentacle_location(game* g, void* input_data) {
     int32_t* location = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    // Check if current player is Mermaid (character 8)
-    if (current_player->character != 8) {
-        log_engine("CHOOSE_TENTACLE_LOCATION can only be used by Mermaid (character 8)");
+    // Check if current player is Mermaid (character 5)
+    if (current_player->character != 5) {
+        log_engine("CHOOSE_TENTACLE_LOCATION can only be used by Mermaid (character 5)");
         return false;
     }
     
@@ -4578,9 +4598,9 @@ bool validate_move_to_tantacle(game* g, void* input_data) {
     int32_t* target_location = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    // Check if current player is Mermaid (character 8)
+    // Check if current player is Mermaid (character 5)
     if (current_player->character != 8) {
-        log_engine("MOVE_TO_TANTACLE can only be used by Mermaid (character 8)");
+        log_engine("MOVE_TO_TANTACLE can only be used by Mermaid (character 5)");
         return false;
     }
     
@@ -4646,9 +4666,9 @@ bool validate_choose_tantacle(game* g, void* input_data) {
     int32_t* tentacle_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    // Check if current player is Mermaid (character 8)
+    // Check if current player is Mermaid (character 5)
     if (current_player->character != 8) {
-        log_engine("CHOOSE_TANTACLE can only be used by Mermaid (character 8)");
+        log_engine("CHOOSE_TANTACLE can only be used by Mermaid (character 5)");
         return false;
     }
     
@@ -4700,9 +4720,9 @@ bool validate_move_tantacle(game* g, void* input_data) {
     int32_t* new_location = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    // Check if current player is Mermaid (character 8)
+    // Check if current player is Mermaid (character 5)
     if (current_player->character != 8) {
-        log_engine("MOVE_TANTACLE can only be used by Mermaid (character 8)");
+        log_engine("MOVE_TANTACLE can only be used by Mermaid (character 5)");
         return false;
     }
     
@@ -4770,9 +4790,9 @@ bool validate_dropcard_move_tantacle(game* g, void* input_data) {
     int32_t* card_index = (int32_t*)input_data;
     player* current_player = &g->players[g->now_turn_player_id];
     
-    // Check if current player is Mermaid (character 8)
+    // Check if current player is Mermaid (character 5)
     if (current_player->character != 8) {
-        log_engine("DROPCARD_MOVE_TANTACLE can only be used by Mermaid (character 8)");
+        log_engine("DROPCARD_MOVE_TANTACLE can only be used by Mermaid (character 5)");
         return false;
     }
     

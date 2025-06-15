@@ -43,3 +43,6 @@ PLAY_AREA_CLEANUP_INTEGRATION_REPORT.md
 test_mermaid_states.c
 test_mermaid_states
 simple_mermaid_test.c
+log/MATCH_GIRL_REPAIR_IMPLEMENTATION_PLAN.md
+log/MATCH_GIRL_PHASE1_REPAIR_REPORT.md
+test_match_girl_repair.c
