@@ -234,6 +234,24 @@ bool process_validated_state_input(int key, game* game_state) {
     // Handle numeric input
     if (key >= '0' && key <= '9') {
         input_value = key - '0';
+        if (input_value == 1) {
+                    mvprintw(LINES - 2, 0, "Action 1 (Attack) or 10 (End Turn)? Press 0 for 10, Enter for 1: ");
+                    refresh();
+                    usleep(500000); // Wait 0.5 seconds to show prompt
+                    
+                    timeout(TIMEOUT_DURATION_MS);
+                    int next_ch = getch();
+                    timeout(RESET_TIMEOUT_MS);
+                    
+                    if (next_ch == '0') {
+                        input_value = 10;
+                        mvprintw(LINES - 2, 0, "Ending turn...                                                ");
+                    } else {
+                        input_value = 1;
+                        mvprintw(LINES - 2, 0, "Using attack cards...                                         ");
+                    }
+                    refresh();
+                }
         valid_numeric = true;
     } else if (key == '-') {
         // Handle negative input - need to get more characters
