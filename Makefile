@@ -43,7 +43,6 @@ CORE_SRCS = src/core/game_engine.c \
 UTIL_SRCS = src/util/card.c \
             src/util/card_data.c \
             src/util/json_parser.c \
-            src/character/character_manager.c \
             src/Interface/interface.c
 
 API_SRCS = API/vector.c
@@ -106,27 +105,17 @@ CORE_OBJS = $(filter-out $(OBJDIR)/tui_main.o, $(OBJS))
 # Default target
 all: $(TARGET)
 
-# Rule to build the main executable
-$(TARGET): $(OBJS)
-	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
-
 # Rule to build the test executable
 $(TEST_TARGET): $(TEST_OBJS) $(CORE_OBJS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+
+# Rule to build the main executable
+$(TARGET): $(OBJS)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
 
 # Rule to build the cleanup system test
 $(CLEANUP_TEST_TARGET): src/testing/test_cleanup_system.c $(CORE_OBJS)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
-
-# New Phase 3-4 test target
-test_match_girl_phase3_4: test_match_girl_phase3_4.c $(filter-out obj/tui_main.o, $(OBJS))
-	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
-	@echo "Built Match Girl Phase 3-4 test successfully"
-
-# Run the Phase 3-4 test
-run_match_girl_phase3_4: test_match_girl_phase3_4
-	@echo "Running Match Girl Phase 3-4 tests..."
-	./test_match_girl_phase3_4
 
 # Test targets
 test: $(TEST_TARGET)
@@ -134,6 +123,22 @@ test: $(TEST_TARGET)
 
 test-cleanup: $(CLEANUP_TEST_TARGET)
 	./$(CLEANUP_TEST_TARGET)
+
+# Custom scenario targets
+test-custom: $(TEST_TARGET)
+	./$(TEST_TARGET) custom --interactive
+
+test-load-scenario: $(TEST_TARGET)
+	@echo "Usage: make test-load-scenario SCENARIO=scenario_name"
+	@if [ -n "$(SCENARIO)" ]; then \
+		./$(TEST_TARGET) load-scenario --load $(SCENARIO) --interactive; \
+	else \
+		echo "Please specify SCENARIO=name"; \
+	fi
+
+# Build both executables
+build-all: $(TARGET) $(TEST_TARGET)
+	@echo "Built both tui_test and test_main successfully"
 
 # Create object directory if it doesn't exist
 $(OBJDIR):
@@ -166,7 +171,9 @@ $(OBJDIR)/%.o: src/bot/%.c | $(OBJDIR)
 
 # Clean up build files
 clean:
-	rm -f $(TARGET) $(TEST_TARGET) $(OBJDIR)/*.o
+	rm -f $(TARGET) $(TEST_TARGET) $(CLEANUP_TEST_TARGET) $(OBJDIR)/*.o
+	rm -f launch_*.sh
+	rm -rf scenarios/
 
 # Show the current structure
 info:
@@ -181,5 +188,4 @@ info:
 	@echo "Targets: $(TARGET) $(TEST_TARGET)"
 
 # Phony targets
-.PHONY: clean info tui test run_match_girl_phase3_4
-.PHONY: all clean info
+.PHONY: all clean info test test-cleanup test-custom test-load-scenario build-all

@@ -88,8 +88,12 @@ void run_tui() {
         }
         
         // Handle input only during player's turn
+        printf("[TUI DEBUG] Main loop: now_turn_player_id=%d, state=%d\n",
+               game_state.now_turn_player_id, game_state.status);
+        
         if (game_state.now_turn_player_id == 0) { // Human player's turn
-            refresh();            
+            printf("[TUI DEBUG] Human player turn processing\n");
+            refresh();
             // Get input (non-blocking)
             timeout(RESET_TIMEOUT_MS); // 100ms timeout
             ch = getch();
@@ -115,6 +119,7 @@ void run_tui() {
                 }
             }
         } else { // AI player's turn
+            printf("[TUI DEBUG] AI player turn processing (player %d)\n", game_state.now_turn_player_id);
             // Show AI thinking message
             clear();
             attron(COLOR_PAIR(3)); // Yellow text
@@ -148,8 +153,12 @@ void process_player_input(int ch, game *current_game_state) {
 
 // Enhanced AI decision function using bot module
 void ai_make_decision(game* game_state) {
+    printf("[AI DEBUG] ai_make_decision called for state %d, player %d\n",
+           game_state->status, game_state->now_turn_player_id);
     int32_t decision = get_bot_decision(game_state);
+    printf("[AI DEBUG] Bot decision result: %d\n", decision);
     send_data(&decision, sizeof(decision));
+    printf("[AI DEBUG] Decision sent via send_data\n");
 }
 
 // Simple AI simulation function (kept for backward compatibility)
