@@ -81,6 +81,7 @@ static card_type parse_card_type(const char* type_str) {
     if (strcmp(type_str, "poison") == 0) return CARD_TYPE_POISON;
     if (strcmp(type_str, "match") == 0) return CARD_TYPE_MATCH;
     if (strcmp(type_str, "metamorphosis") == 0) return CARD_TYPE_METAMORPHOSIS;
+    if (strcmp(type_str, "transformation") == 0) return CARD_TYPE_METAMORPHOSIS;
     
     return CARD_TYPE_UNKNOWN;
 }
