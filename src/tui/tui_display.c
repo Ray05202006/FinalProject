@@ -144,9 +144,6 @@ bool init_display_common(game *current_game_state) {
     clear();
 
     if (current_game_state == NULL) {
-        attron(COLOR_PAIR(1)); // Red text
-        mvprintw(LINES / 2, (COLS - 25) / 2, "Error: No game state received!");
-        attroff(COLOR_PAIR(1));
         mvprintw(LINES - 1, 0, "Press 'q' to quit");
         refresh();
         return false;
@@ -613,10 +610,6 @@ void process_select_card_mode_input(int key, selection_state_t *selection, game 
                     send_data(&selection->selected_card_index, sizeof(selection->selected_card_index));
                     // Clear any previous error messages
                     mvprintw(LINES - 1, 0, "                                                              ");
-                } else {
-                    // Show error message and don't send invalid input
-                    mvprintw(LINES - 1, 0, "ERROR: %s", result.error_message);
-                    refresh();
                 }
             }else {
                 selection->details_confirmed = true;

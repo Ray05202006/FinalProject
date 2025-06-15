@@ -274,7 +274,7 @@ bool process_validated_state_input(int key, game* game_state) {
         return false;
     } else {
         // Non-numeric input for states that expect numbers
-        display_error_message("輸入錯誤：請輸入數字");
+        //display_error_message("輸入錯誤：請輸入數字");
         return true; // We handled it (even if error)
     }
     
@@ -293,9 +293,9 @@ bool process_validated_state_input(int key, game* game_state) {
         } else {
             // Input is invalid, show error with suggestion
             if (strlen(result.suggestion) > 0) {
-                display_error_with_suggestion(result.error_message, result.suggestion);
+                //display_error_with_suggestion(result.error_message, result.suggestion);
             } else {
-                display_error_message(result.error_message);
+                //display_error_message(result.error_message);
             }
             log_tui("Invalid input %d for state %d: %s", input_value, game_state->status, result.error_message);
             return true; // We handled it (error case)
