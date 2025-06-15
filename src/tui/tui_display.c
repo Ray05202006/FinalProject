@@ -639,7 +639,17 @@ void process_select_card_mode_input(int key, selection_state_t *selection, game 
                     selection->current_mode = NAVIGATION_MODE;
                     selection->just_sent_stop_action = true;  // Prevent immediate re-entry
                     log_tui("ESC: Returned to NAVIGATION_MODE after stopping card usage");
-                } else {
+                } else if(current_game_state->status == USE_SKILL || 
+                          current_game_state->status == USEBASIC) {
+                            int stop_action = 0;
+                            log_tui("ESC: Sending stop action (0) to engine for %s", 
+                                   current_game_state->status == USE_SKILL ? "USE_SKILL" : "USEBASIC");
+                            send_data(&stop_action, sizeof(stop_action));
+                            current_game_state->status = CHOOSE_MOVE;
+                            selection->current_mode = NAVIGATION_MODE;
+
+                    log_tui("ESC: Returned to NAVIGATION_MODE from USE_SKILL/USEBASIC");
+                }else {
                     // In other modes, use original logic
                     if( selection->highlighted_box == BOX_PLAYER_HAND && selection->current_mode == SELECT_CARD_MODE) {
                         selection->current_mode = NAVIGATION_MODE;
