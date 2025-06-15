@@ -744,21 +744,7 @@ enum state get_next_state_use_atk(game* g, void* input_data) {
         return CHOOSE_MOVE;
     }
     
-    // // Auto-exit if no attack cards available in hand
-    // bool has_attack_cards = false;
-    // for (int i = 1; i <= current_player->hand.SIZE; i++) {
-    //     int32_t card_id = current_player->hand.array[i];
-    //     card_type type = get_card_type(card_id);
-    //     if (type == CARD_TYPE_ATTACK || type == CARD_TYPE_GENERAL) {
-    //         has_attack_cards = true;
-    //         break;
-    //     }
-    // }
-    
-    // if (!has_attack_cards) {
-    //     log_engine("Auto-exiting USE_ATK: no attack cards available in hand (size: %d)", current_player->hand.SIZE);
-    //     return CHOOSE_MOVE;
-    // }
+// Removed commented-out auto-exit logic for clarity and maintainability.
     
     // Continue using attack cards
     return USE_ATK;
