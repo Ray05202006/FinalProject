@@ -73,7 +73,13 @@ enum tf_choice {
     X(REMOVE_BASIC, remove_basic, CARD, -255, 255, "移除一張基本牌來換取新的基本牌")                     \
     X(GAIN_BASIC, gain_basic, SUPPLY, 0, TF_SUPPLY_LAST, "選擇要獲得的基本牌")                           \
     X(GLIDE, glide, DISTANCE, -9, 9, "選擇移動的方向與格數")                                             \
-    X(SEND_CARD, send_card, CARD, -255, 255, "選擇要洗入對手牌庫的基本牌")
+    X(SEND_CARD, send_card, CARD, -255, 255, "選擇要洗入對手牌庫的基本牌")                               \
+    /* Mulan */                                                                                          \
+    X(SPEND_KI, spend_ki, AMOUNT, 0, 3, "花費幾點氣？")                                                  \
+    X(KI_DRAW, ki_draw, AMOUNT, 0, TF_MAX_KI, "花費幾點氣來額外抽牌？")                                  \
+    X(SWITCH_SIDE, switch_side, YES_NO, 0, 1, "將對手放到你的另一側？")                                  \
+    X(REDRAW, redraw, CARD, 0, 255, "主宰命運：棄一張手牌再抽一張")                                      \
+    X(KI_GUARD, ki_guard, CARD, 0, 255, "棄一張防禦牌或通用牌來減少傷害並獲得氣")
 
 // X(NAME, name): steps without a choice
 #define TF_AUTOMATIC(X)                       \
@@ -94,6 +100,7 @@ enum tf_choice {
     X(STRIKE, strike)                         \
     X(PUSH_BACK, push_back)                   \
     X(PULL, pull)                             \
+    X(DISCARD_AT_EDGE, discard_at_edge)       \
     X(ALICE_STRIKE, alice_strike)
 
 #define TF_STEP_ENUM_DECISION(NAME, name, choice, low, high, prompt) TF_##NAME,

@@ -101,7 +101,8 @@ void end_turn(void) {
     X(red_hood) \
     X(snow_white) \
     X(sleeping_beauty) \
-    X(alice)
+    X(alice) \
+    X(mulan)
 
 #define DECLARE(name) void test_##name(void);
 SCENES(DECLARE)
