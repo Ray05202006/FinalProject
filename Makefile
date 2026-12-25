@@ -56,12 +56,40 @@ verify: tui_test check-cards $(BUILD)/rules_test $(BUILD)/tui_checked $(BUILD)/p
 record-golden: $(BUILD)/playtest
 	$(BUILD)/playtest record
 
+# ---------------------------------------------------------------- the web page
+
+# Compiles C to WebAssembly on every system and needs nothing but Python.
+ZIG_VERSION = 0.17.1
+ZIG = $(BUILD)/zig-$(ZIG_VERSION)
+WASM_CC = PYTHONPATH=$(ZIG) python3 -m ziglang cc --target=wasm32-wasi
+WASM_FLAGS = -Os -s $(CORE_FLAGS) -Itests -mexec-model=reactor
+BRIDGE_SRCS := $(CORE_SRCS) $(wildcard web/bridge/*.c)
+HEADERS := $(wildcard include/tf/*.h src/engine/*.h web/bridge/*.h tests/*.h)
+
+web: web/public/engine.wasm
+
+$(ZIG):
+	python3 -m pip install --quiet --target $@.part ziglang==$(ZIG_VERSION)
+	mv $@.part $@
+
+web/public/engine.wasm: $(BRIDGE_SRCS) $(HEADERS) | $(ZIG)
+	$(WASM_CC) $(WASM_FLAGS) $(WERROR) -o $@ $(BRIDGE_SRCS)
+
+$(BUILD)/engine_test.wasm: $(BRIDGE_SRCS) $(HEADERS) web/tests/inspect.c tests/dump.c | $(ZIG)
+	$(WASM_CC) $(WASM_FLAGS) $(WERROR) -o $@ $(BRIDGE_SRCS) web/tests/inspect.c tests/dump.c
+
+# The same rules in the browser as everywhere else.
+verify-web: web $(BUILD)/engine_test.wasm
+	node web/tests/golden.mjs $(BUILD)/engine_test.wasm
+
+# ---------------------------------------------------------------- housekeeping
+
 install-hooks:
 	git config core.hooksPath tools/hooks
 
 clean:
-	rm -rf $(BUILD) tui_test
+	rm -rf $(BUILD) tui_test web/public/engine.wasm
 
 -include $(shell find $(BUILD) -name '*.d' 2>/dev/null)
 
-.PHONY: all cards check-cards verify record-golden install-hooks clean
+.PHONY: all cards check-cards verify record-golden web verify-web install-hooks clean
