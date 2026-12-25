@@ -120,7 +120,7 @@ void tf_choose_swap_basic(game* g, tf_step step, int32_t value) {
             return;
         }
     }
-    tf_draw(g, step.player, gone + 1);
+    if (gone > 0) tf_draw(g, step.player, gone + 1);
 }
 
 // a: cells collected so far

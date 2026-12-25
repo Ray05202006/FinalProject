@@ -18,6 +18,12 @@ static void searches_draw(void) {
     answer(TF_SWAP_BASIC, 1);
     CHECK_LOSS(FOE, 2);
     CHECK_EQUAL(ME->hand.size, 3);
+
+    // The cards are the price for every card drawn, the first one too.
+    play_action(2, CARD_DEFENSE_1);  // no combo
+    play_skill(CARD_DOROTHY_DEFENSE_2, CARD_DEFENSE_2);
+    answer(TF_SWAP_BASIC, 0);
+    CHECK_EQUAL(ME->hand.size, 3);
 }
 
 static void distance_is_damage(void) {

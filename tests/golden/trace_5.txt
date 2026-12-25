@@ -156,19 +156,19 @@ PAY_BASIC 1
 RETALIATE 3
 MENU 4
 CHOOSE_SKILL 2
-MENU 1
-PLAY_BASIC 2
+MENU 4
+CHOOSE_SKILL 1
 RETALIATE 4
 MENU 6
-BUY 8
+BUY 7
 MENU 6
 BUY 1
 MENU 10
-# turn=10 player=0 supply=5,9,12,5,11,12,6,9,12,12 removed=1,4 rng=e162c2724da869d4
-  p0 輝夜姬 life=24/32 def=0/6 energy=0 cell=1
+# turn=10 player=0 supply=5,9,12,5,11,12,5,10,12,12 removed=1,4 rng=e162c2724da869d4
+  p0 輝夜姬 life=25/32 def=0/6 energy=0 cell=1
     hand=4,7,7,71,1,4 discard=2,74,77,4,1,2,78,7 ultimates=80,81,82 skills=7,7,6
-  p1 桃樂絲 life=31/40 def=0/6 energy=0 cell=2 (連擊 TOKEN 3)
-    hand=5,4,8,1,116,1 deck=7,7,8,114,4 discard=8,1,107,1,4,113,7,110,2 ultimates=117,118 skills=7,7,6
+  p1 桃樂絲 life=31/40 def=0/6 energy=0 cell=2 (連擊 TOKEN 4)
+    hand=2,5,4,8,1,116 deck=7,7,8,114,4,1 discard=7,1,1,4,113,7,110,107 ultimates=117,118 skills=7,7,6
 MENU 4
 CHOOSE_SKILL 4
 PAY_BASIC 5
@@ -176,415 +176,413 @@ MENU 2
 PLAY_BASIC 1
 PLAY_BASIC 3
 MENU 10
-# turn=11 player=1 supply=5,9,12,5,11,12,6,9,12,12 removed=1,4 rng=ea33f0ddc470b6e5
-  p0 輝夜姬 life=24/32 def=2/6 energy=0 cell=1
+# turn=11 player=1 supply=5,9,12,5,11,12,5,10,12,12 removed=1,4 rng=ea33f0ddc470b6e5
+  p0 輝夜姬 life=25/32 def=2/6 energy=0 cell=1
     hand=1,4,7,78,1,2 deck=7,77,74,7,4,2,4,71 ultimates=80,81,82 skills=7,7,6
-  p1 桃樂絲 life=29/40 def=0/6 energy=0 cell=2 (連擊 TOKEN 3)
-    hand=5,4,8,1,116,1 deck=7,7,8,114,4 discard=8,1,107,1,4,113,7,110,2 ultimates=117,118 skills=7,7,6
+  p1 桃樂絲 life=29/40 def=0/6 energy=0 cell=2 (連擊 TOKEN 4)
+    hand=2,5,4,8,1,116 deck=7,7,8,114,4,1 discard=7,1,1,4,113,7,110,107 ultimates=117,118 skills=7,7,6
 MENU 3
-PLAY_BASIC 3
+PLAY_BASIC 4
 MOVE_DIRECTION 1
 MENU 6
 BUY -3
 MENU 2
-PLAY_BASIC 1
-PLAY_BASIC 1
+PLAY_BASIC 2
+PLAY_BASIC 2
 MENU 6
 BUY -1
 MENU 6
 BUY 4
 MENU 10
-# turn=12 player=0 supply=5,9,12,4,11,12,6,9,12,12 removed=1,4 rng=6be3062f3862f44a
-  p0 輝夜姬 life=24/32 def=0/6 energy=0 cell=1
+# turn=12 player=0 supply=5,9,12,4,11,12,5,10,12,12 removed=1,4 rng=ea33f0ddc470b6e5
+  p0 輝夜姬 life=25/32 def=0/6 energy=0 cell=1
     hand=1,4,7,78,1,2 deck=7,77,74,7,4,2,4,71 ultimates=80,81,82 skills=7,7,6
-  p1 桃樂絲 life=29/40 def=3/6 energy=0 cell=4 (連擊 TOKEN 3)
-    hand=4,114,8,7,7,1 deck=116,1,1,7,110,113,4,108,2,8,4,5,114,107,1,4,8 meta=171 ultimates=117,118 skills=6,7,4
+  p1 桃樂絲 life=29/40 def=3/6 energy=0 cell=4 (連擊 TOKEN 4)
+    hand=1,4,114,8,7,7 discard=7,1,1,4,113,7,110,107,114,108,4,2,1,116,8,5,4 meta=171 ultimates=117,118 skills=6,7,4
 MENU 3
 PLAY_BASIC 3
 MOVE_DIRECTION 1
 MENU 2
 PLAY_BASIC 2
 MENU 6
-BUY 4
-MENU 6
-BUY 7
+BUY 10
 MENU 10
-# turn=13 player=1 supply=5,9,12,3,11,12,5,9,12,12 removed=1,4 rng=6be3062f3862f44a
-  p0 輝夜姬 life=24/32 def=1/6 energy=0 cell=2
-    hand=71,4,2,4,7,74 deck=7,77 discard=4,7,1,78,1,2,7,4 ultimates=80,81,82 skills=7,7,6
-  p1 桃樂絲 life=29/40 def=0/6 energy=0 cell=4 (連擊 TOKEN 3)
-    hand=4,114,8,7,7,1 deck=116,1,1,7,110,113,4,108,2,8,4,5,114,107,1,4,8 meta=171 ultimates=117,118 skills=6,7,4
+# turn=13 player=1 supply=5,9,12,4,11,12,5,10,12,11 removed=1,4 rng=ea33f0ddc470b6e5
+  p0 輝夜姬 life=25/32 def=1/6 energy=0 cell=2
+    hand=71,4,2,4,7,74 deck=7,77 discard=10,1,78,1,2,7,4 ultimates=80,81,82 skills=7,7,6
+  p1 桃樂絲 life=29/40 def=0/6 energy=0 cell=4 (連擊 TOKEN 4)
+    hand=1,4,114,8,7,7 discard=7,1,1,4,113,7,110,107,114,108,4,2,1,116,8,5,4 meta=171 ultimates=117,118 skills=6,7,4
+MENU 2
+PLAY_BASIC 2
 MENU 4
 CHOOSE_SKILL 2
 PAY_BASIC 3
 RETALIATE 3
 EXECUTE 3
-EXECUTE 2
-MOVE_ENEMY -1
-MENU 2
-PLAY_BASIC 1
-MENU 6
-BUY 7
-MENU 10
-# turn=14 player=0 supply=5,9,12,3,11,12,4,9,12,12 removed=1,4 rng=6be3062f3862f44a
-  p0 輝夜姬 life=23/32 def=0/6 energy=0 cell=1
-    hand=71,4,4,7,74,77 deck=7 discard=4,7,1,78,1,2,7,4,2 ultimates=80,81,82 skills=7,7,6
-  p1 桃樂絲 life=27/40 def=1/6 energy=0 cell=4 (連擊 TOKEN 3)
-    hand=8,4,1,107,114,5 deck=116,1,1,7,110,113,4,108,2,8,4 discard=7,7,7,1,114,8,4 meta=171 ultimates=117,118 skills=6,7,4
+EXECUTE 0
+MOVE_ENEMY 0
 MENU 3
-PLAY_BASIC 4
-MOVE_DIRECTION 1
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 2
-STACK_REVEALED 1
-MENU 2
 PLAY_BASIC 2
-MENU 6
-BUY 1
-MENU 10
-# turn=15 player=1 supply=4,9,12,3,11,12,4,9,12,12 removed=1,4 rng=b123280dadc03985
-  p0 輝夜姬 life=23/32 def=3/6 energy=0 cell=2
-    hand=7,1,4,7,74,77 deck=7,1,2,7,78,4,1,2,71,4,4 ultimates=80,81,82 skills=7,7,6
-  p1 桃樂絲 life=27/40 def=0/6 energy=0 cell=4 (連擊 TOKEN 3)
-    hand=8,4,1,107,114,5 deck=116,1,1,7,110,113,4,108,2,8,4 discard=7,7,7,1,114,8,4 meta=171 ultimates=117,118 skills=6,7,4
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION 1
-MENU 6
-BUY -1
-MENU 2
-PLAY_BASIC 5
+MOVE_DIRECTION -1
+MENU 1
 PLAY_BASIC 1
 MENU 6
 BUY 2
 MENU 10
-# turn=16 player=0 supply=4,8,12,3,11,12,4,9,12,12 removed=1,4 rng=b123280dadc03985
+# turn=14 player=0 supply=5,8,12,4,11,12,5,10,12,11 removed=1,4 rng=212fe0883421dcc8
   p0 輝夜姬 life=23/32 def=0/6 energy=0 cell=2
-    hand=7,1,4,7,74,77 deck=7,1,2,7,78,4,1,2,71,4,4 ultimates=80,81,82 skills=7,7,6
-  p1 桃樂絲 life=27/40 def=3/6 energy=0 cell=6 (連擊 TOKEN 3)
-    hand=4,8,2,108,4,113 deck=116,1,1,7,110 discard=7,7,7,1,114,8,4,108,2,1,107,114,8,5,4 meta=171,169 ultimates=117,118 skills=4,7,4
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 3
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 1
-MOVE_DIRECTION 1
+    hand=71,4,4,7,74,77 deck=7 discard=10,1,78,1,2,7,4,2 ultimates=80,81,82 skills=7,7,6
+  p1 桃樂絲 life=28/40 def=0/6 energy=0 cell=3 (連擊 TOKEN 4)
+    hand=4,8,1,1,4,8 deck=2,107,7,1,116,4,113,7,114,7,108,4,5,114,7,1,110,2 meta=171 ultimates=117,118 skills=6,7,4
 MENU 2
 PLAY_BASIC 3
-MENU 6
-BUY 8
-MENU 10
-# turn=17 player=1 supply=4,8,12,3,11,12,4,8,12,12 removed=1,4 rng=b123280dadc03985
-  p0 輝夜姬 life=23/32 def=3/6 energy=0 cell=4
-    hand=4,71,2,1,4,78 deck=7,1,2,7 discard=8,1,77,74,4,7,7,4 ultimates=80,81,82 skills=7,7,6
-  p1 桃樂絲 life=27/40 def=0/6 energy=0 cell=6 (連擊 TOKEN 3)
-    hand=4,8,2,108,4,113 deck=116,1,1,7,110 discard=7,7,7,1,114,8,4,108,2,1,107,114,8,5,4 meta=171,169 ultimates=117,118 skills=4,7,4
-MENU 3
 PLAY_BASIC 2
-MOVE_DIRECTION -1
-MENU 1
-PLAY_BASIC 2
-MENU 6
-BUY -2
-MENU 10
-# turn=18 player=0 supply=4,8,12,3,11,12,4,8,12,12 removed=1,4 rng=abb024451edc673e
-  p0 輝夜姬 life=23/32 def=0/6 energy=0 cell=4
-    hand=4,71,2,1,4,78 deck=7,1,2,7 discard=8,1,77,74,4,7,7,4 ultimates=80,81,82 skills=7,7,6
-  p1 桃樂絲 life=27/40 def=0/6 energy=0 cell=5 (連擊 TOKEN 3)
-    hand=110,7,1,1,116,2 deck=8,8,4,4,7,4,5,114,113,4,114,7,7,1,108,111,108,8,107,1,2 meta=171,169 ultimates=117,118 skills=4,6,4
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 3
-MENU 2
-PLAY_BASIC 3
-PLAY_BASIC 1
-MENU 6
-BUY -1
-MENU 1
-PLAY_BASIC 1
-MENU 10
-# turn=19 player=1 supply=4,8,12,3,11,12,4,8,12,12 removed=1,4 rng=52b8cc6a14ef3064
-  p0 輝夜姬 life=23/32 def=2/6 energy=0 cell=4
-    hand=7,2,1,7,8,1 deck=7,78,1,74,77,71,4,2,4,4,72,4,7 ultimates=80,81,82 skills=6,7,6
-  p1 桃樂絲 life=23/40 def=0/6 energy=0 cell=5 (連擊 TOKEN 3)
-    hand=110,7,1,1,116,2 deck=8,8,4,4,7,4,5,114,113,4,114,7,7,1,108,111,108,8,107,1,2 meta=171,169 ultimates=117,118 skills=4,6,4
-MENU 1
-PLAY_BASIC 6
-PLAY_BASIC 4
-PLAY_BASIC 3
-RETALIATE 3
-MENU 3
-PLAY_BASIC 2
-MOVE_DIRECTION -1
-MENU 6
-BUY -3
-MENU 5
-CHOOSE_ULTIMATE 2
-SPEND_COMBO 3
-RETALIATE 5
-MENU 6
-BUY -3
-MENU 10
-# turn=20 player=0 supply=4,8,12,3,11,12,4,8,12,12 removed=1,4 rng=52b8cc6a14ef3064
-  p0 輝夜姬 life=18/32 def=0/6 energy=0 cell=4
-    hand=7,2,7,8,7,4 deck=7,78,1,74,77,71,4,2,4,4,72 discard=1,1 ultimates=80,81,82 skills=6,7,6
-  p1 桃樂絲 life=21/40 def=0/6 energy=0 cell=5 (連擊 TOKEN 0)
-    hand=2,1,107,8,108,111 deck=8,8,4,4,7,4,5,114,113,4,114,7,7,1,108 discard=115,115,110,2,1,1,7,116 meta=171,169 ultimates=117,118 skills=4,6,2
-MENU 2
-PLAY_BASIC 6
-MENU 1
-PLAY_BASIC 2
-TAKE_ULTIMATE 2
-MENU 6
-BUY -1
-MENU 6
-BUY 1
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 1
-PLAY_BASIC 1
-PLAY_BASIC 1
-MOVE_DIRECTION 1
-MENU 6
-BUY -1
-MENU 10
-# turn=21 player=1 supply=3,8,12,3,11,12,4,8,12,12 removed=1,4 rng=52b8cc6a14ef3064
-  p0 輝夜姬 life=18/32 def=1/7 energy=0 cell=8
-    hand=72,4,4,2,4,71 deck=7,78,1,74,77 discard=1,1,72,1,73,4,2,8,7,7,7 meta=155 ultimates=80,81,82 skills=3,7,6
-  p1 桃樂絲 life=19/40 def=0/6 energy=0 cell=5 (連擊 TOKEN 0)
-    hand=2,1,107,8,108,111,118 deck=8,8,4,4,7,4,5,114,113,4,114,7,7,1,108 discard=115,115,110,2,1,1,7,116 meta=171,169 ultimates=117 skills=4,6,2
-MENU 3
-PLAY_BASIC 4
-MOVE_DIRECTION 1
-MENU 1
-PLAY_BASIC 1
-PLAY_BASIC 1
-TAKE_ULTIMATE 1
-RETALIATE 4
 MENU 6
 BUY 10
-MENU 6
-BUY 10
-MENU 6
-BUY 7
-MENU 10
-# turn=22 player=0 supply=3,8,12,3,11,12,3,8,12,10 removed=1,4 rng=52b8cc6a14ef3064
-  p0 輝夜姬 life=16/32 def=0/7 energy=0 cell=8
-    hand=72,4,4,4,71,80,77 deck=7,78,1,74 discard=1,1,72,1,73,4,2,8,7,7,7,2 meta=155 ultimates=81,82 skills=3,7,6
-  p1 桃樂絲 life=17/40 def=0/6 energy=0 cell=7 (連擊 TOKEN 0)
-    hand=108,1,7,7,114,4 deck=8,8,4,4,7,4,5,114,113 discard=115,115,110,2,1,1,7,116,10,10,7,107,108,111,118,8,2,1 meta=171,169 ultimates=117 skills=4,6,2
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 2
-MENU 2
-PLAY_BASIC 2
-PLAY_BASIC 2
-MENU 5
-CHOOSE_ULTIMATE 0
-MENU 5
-CHOOSE_ULTIMATE 0
-MENU 5
-CHOOSE_ULTIMATE 2
-MENU 10
-# turn=23 player=1 supply=3,8,12,3,11,12,3,8,12,10 removed=1,4 rng=d467e1bb88e16dc9
-  p0 輝夜姬 life=16/32 def=2/7 energy=0 cell=8 (炙熱的竹刀：不會受傷)
-    hand=74,1,78,7,7,1 deck=4,7,72,2,8,77,4,7,1,4,1,71,2,73,4,72 lasting=80,0,0 meta=155 ultimates=81,82 skills=3,7,6
-  p1 桃樂絲 life=15/40 def=0/6 energy=0 cell=7 (連擊 TOKEN 0)
-    hand=108,1,7,7,114,4 deck=8,8,4,4,7,4,5,114,113 discard=115,115,110,2,1,1,7,116,10,10,7,107,108,111,118,8,2,1 meta=171,169 ultimates=117 skills=4,6,2
-MENU 1
-PLAY_BASIC 2
-MENU 6
-BUY 1
 MENU 4
 CHOOSE_SKILL 4
 PAY_BASIC 2
-EXECUTE 2
-MENU 4
-CHOOSE_SKILL 1
-MENU 2
-PLAY_BASIC 1
+PURGE -3
 MENU 10
-# turn=24 player=0 supply=2,8,12,3,11,12,3,8,12,10 removed=1,4 rng=d467e1bb88e16dc9
-  p0 輝夜姬 life=16/32 def=0/7 energy=0 cell=8
-    hand=74,1,78,7,7,1 deck=4,7,72,2,8,77,4,7,1,4,1,71,2,73,4,72 discard=80 meta=155 ultimates=81,82 skills=3,7,6
-  p1 桃樂絲 life=15/40 def=1/6 energy=0 cell=7 (連擊 TOKEN 1)
-    hand=113,114,5,4,7,4 deck=8,8,4 discard=115,115,110,2,1,1,7,116,10,10,7,107,108,111,118,8,2,1,1,7,1,114,7,108,4 meta=171,169 ultimates=117 skills=4,6,2
+# turn=15 player=1 supply=5,8,12,4,11,12,5,10,12,10 removed=1,4,78 rng=ed921b80ac5531af
+  p0 輝夜姬 life=22/32 def=2/6 energy=0 cell=2
+    hand=7,10,74,4,2,1 deck=10,4,1,2,4,71,7 lasting=77,7,1 ultimates=80,81,82 skills=7,7,6
+  p1 桃樂絲 life=27/40 def=0/6 energy=0 cell=3 (連擊 TOKEN 4)
+    hand=4,8,1,1,4,8 deck=2,107,7,1,116,4,113,7,114,7,108,4,5,114,7,1,110,2 meta=171 ultimates=117,118 skills=6,7,4
+MENU 2
+PLAY_BASIC 5
+PLAY_BASIC 1
+MENU 1
+PLAY_BASIC 3
+PLAY_BASIC 2
+MENU 6
+BUY -3
+MENU 10
+# turn=16 player=0 supply=5,8,12,4,11,12,5,10,12,10 removed=1,4,78 rng=ed921b80ac5531af
+  p0 輝夜姬 life=22/32 def=0/6 energy=0 cell=2
+    hand=7,10,74,4,2,1 deck=10,4,1,2,4,71,7 discard=77,7 ultimates=80,81,82 skills=7,7,6
+  p1 桃樂絲 life=27/40 def=2/6 energy=0 cell=3 (連擊 TOKEN 4)
+    hand=2,110,1,7,114,5 deck=2,107,7,1,116,4,113,7,114,7,108,4 discard=115,8,8,4,4,1,1 meta=171 ultimates=117,118 skills=6,7,3
 MENU 4
 CHOOSE_SKILL 3
 PAY_BASIC 4
-PURGE 2
-MENU 1
-PLAY_BASIC 3
+STACK_REVEALED 1
 MENU 10
-# turn=25 player=1 supply=2,8,12,3,11,12,3,8,12,10 removed=1,4,1 rng=d467e1bb88e16dc9
-  p0 輝夜姬 life=15/32 def=0/7 energy=0 cell=8
-    hand=72,4,73,2,71,1 deck=4,7,72,2,8,77,4,7,1,4 discard=80,74,7,1 lasting=78,7,1 meta=155 ultimates=81,82 skills=3,7,6
-  p1 桃樂絲 life=13/40 def=0/6 energy=0 cell=7 (連擊 TOKEN 1)
-    hand=113,114,5,4,7,4 deck=8,8,4 discard=115,115,110,2,1,1,7,116,10,10,7,107,108,111,118,8,2,1,1,7,1,114,7,108,4 meta=171,169 ultimates=117 skills=4,6,2
+# turn=17 player=1 supply=5,8,12,4,11,12,5,10,12,10 removed=1,4,78 rng=ed921b80ac5531af
+  p0 輝夜姬 life=22/32 def=2/6 energy=0 cell=2
+    hand=7,71,4,2,1,4 deck=10 discard=77,7,7,10,2,1,74,4 ultimates=80,81,82 skills=7,7,6
+  p1 桃樂絲 life=27/40 def=0/6 energy=0 cell=3 (連擊 TOKEN 4)
+    hand=2,110,1,7,114,5 deck=2,107,7,1,116,4,113,7,114,7,108,4 discard=115,8,8,4,4,1,1 meta=171 ultimates=117,118 skills=6,7,3
 MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 5
-RETALIATE 0
+CHOOSE_SKILL 5
+PAY_BASIC 4
 MENU 4
-CHOOSE_SKILL 1
+CHOOSE_SKILL 2
+COMBO 1
+SWAP_BASIC 2
+MENU 1
+PLAY_BASIC 1
 RETALIATE 0
+MENU 10
+# turn=18 player=0 supply=5,8,12,4,11,12,5,10,12,10 removed=1,4,78 rng=ed921b80ac5531af
+  p0 輝夜姬 life=21/32 def=0/6 energy=0 cell=2
+    hand=7,71,4,2,1,4 deck=10 discard=77,7,7,10,2,1,74,4 ultimates=80,81,82 skills=7,7,6
+  p1 桃樂絲 life=27/40 def=0/6 energy=0 cell=3 (連擊 TOKEN 5)
+    hand=7,114,7,113,4,116 deck=2,107,7,1 discard=115,8,8,4,4,1,1,1,5,4,108,114,7,110,2 meta=171 ultimates=117,118 skills=6,7,3
+MENU 1
+PLAY_BASIC 4
+PLAY_BASIC 4
+MENU 6
+BUY 2
+MENU 2
+PLAY_BASIC 4
+PLAY_BASIC 3
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 10
+# turn=19 player=1 supply=5,7,12,4,11,12,5,10,12,10 removed=1,4,78 rng=949ac3a5a267fad5
+  p0 輝夜姬 life=21/32 def=2/6 energy=0 cell=2
+    hand=10,4,7,71,2,2 deck=1,10,74,4,4,7,77,1,7,2 ultimates=80,81,82 skills=7,7,6
+  p1 桃樂絲 life=24/40 def=0/6 energy=0 cell=3 (連擊 TOKEN 5)
+    hand=7,114,7,113,4,116 deck=2,107,7,1 discard=115,8,8,4,4,1,1,1,5,4,108,114,7,110,2 meta=171 ultimates=117,118 skills=6,7,3
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 3
+EXECUTE 1
+MOVE_ENEMY -1
 MENU 2
 PLAY_BASIC 2
-PLAY_BASIC 1
-PLAY_BASIC 1
 MENU 6
-BUY -3
+BUY 1
 MENU 10
-# turn=26 player=0 supply=2,8,12,3,11,12,3,8,12,10 removed=1,4,1 rng=fd1f9f31f2e67454
-  p0 輝夜姬 life=13/32 def=0/7 energy=0 cell=8
-    hand=72,4,73,2,71,1 deck=4,7,72,2,8,77,4,7,1,4 discard=80,74,7,1,78,7 meta=155 ultimates=81,82 skills=3,7,6
-  p1 桃樂絲 life=13/40 def=4/6 energy=0 cell=7 (連擊 TOKEN 2)
-    hand=4,8,8,108,115,4 deck=5,114,10,1,118,8,1,1,7,114,4,2,111,107,1,7,7,113,115,7,2,1,116,110,7,10,108,115,4 meta=171,169,172 ultimates=117 skills=4,6,0
+# turn=20 player=0 supply=4,7,12,4,11,12,5,10,12,10 removed=1,4,78 rng=8f27bfdd1384288e
+  p0 輝夜姬 life=21/32 def=0/6 energy=0 cell=1
+    hand=10,4,7,71,2,2 deck=1,10,74,4,4,7,77,1,7,2 ultimates=80,81,82 skills=7,7,6
+  p1 桃樂絲 life=24/40 def=1/6 energy=0 cell=3 (連擊 TOKEN 5)
+    hand=1,7,107,2,7,8 deck=5,113,2,1,7,4,4,108,8,4,1,1,110,114,1,7,116,114,115,4 meta=171 ultimates=117,118 skills=6,7,3
+MENU 2
+PLAY_BASIC 1
+PLAY_BASIC 1
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION 1
 MENU 1
-PLAY_BASIC 4
+PLAY_BASIC 3
 PLAY_BASIC 2
-PLAY_BASIC 4
+MENU 6
+BUY 2
 MENU 6
 BUY -1
 MENU 10
-# turn=27 player=1 supply=2,8,12,3,11,12,3,8,12,10 removed=1,4,1 rng=fd1f9f31f2e67454
-  p0 輝夜姬 life=13/32 def=0/7 energy=0 cell=8
-    hand=4,1,7,4,77,8 deck=4,7,72,2 discard=80,74,7,1,78,7,73,72,73,71,2,4,1 meta=155 ultimates=81,82 skills=2,7,6
-  p1 桃樂絲 life=13/40 def=0/6 energy=0 cell=7 (連擊 TOKEN 2)
-    hand=4,8,8,108,115,4 deck=5,114,10,1,118,8,1,1,7,114,4,2,111,107,1,7,7,113,115,7,2,1,116,110,7,10,108,115,4 meta=171,169,172 ultimates=117 skills=4,6,0
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 3
-RETALIATE 0
-EXECUTE 2
-MOVE_ENEMY 0
-MENU 2
+# turn=21 player=1 supply=4,6,12,4,11,12,5,10,12,10 removed=1,4,78 rng=8f27bfdd1384288e
+  p0 輝夜姬 life=21/32 def=2/6 energy=0 cell=2
+    hand=2,7,1,77,7,4 deck=1,10,74,4 discard=2,72,71,10,4,7,2,2 ultimates=80,81,82 skills=6,7,6
+  p1 桃樂絲 life=21/40 def=0/6 energy=0 cell=3 (連擊 TOKEN 5)
+    hand=1,7,107,2,7,8 deck=5,113,2,1,7,4,4,108,8,4,1,1,110,114,1,7,116,114,115,4 meta=171 ultimates=117,118 skills=6,7,3
+MENU 1
 PLAY_BASIC 1
+PLAY_BASIC 3
+RETALIATE 3
+TAKE_ULTIMATE 1
+MENU 6
+BUY 2
+MENU 5
+CHOOSE_ULTIMATE 5
+SPEND_COMBO 4
+MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 3
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 6
+BUY 8
+MENU 10
+# turn=22 player=0 supply=4,5,12,4,11,12,5,9,12,10 removed=1,4,78 rng=8f27bfdd1384288e
+  p0 輝夜姬 life=20/32 def=0/6 energy=0 cell=2
+    hand=2,7,77,7,4,4 deck=1,10,74 discard=2,72,71,10,4,7,2,2,1 ultimates=80,81,82 skills=6,7,6
+  p1 桃樂絲 life=24/40 def=0/6 energy=0 cell=0 (連擊 TOKEN 1)
+    hand=4,115,114,116,7,1 deck=5,113,2,1,7,4,4,108,8,4,1,1,110,114 discard=2,8,107,1,2,117,7,8,7 meta=171 ultimates=118 skills=6,7,3
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 3
+MOVE_DIRECTION -1
+MENU 1
+PLAY_BASIC 1
+MENU 6
+BUY 2
+MENU 2
+PLAY_BASIC 2
 PLAY_BASIC 2
 MENU 6
 BUY -2
 MENU 10
-# turn=28 player=0 supply=2,8,12,3,11,12,3,8,12,10 removed=1,4,1 rng=fd1f9f31f2e67454
-  p0 輝夜姬 life=12/32 def=0/7 energy=0 cell=8
-    hand=4,1,7,4,77,8 deck=4,7,72,2 discard=80,74,7,1,78,7,73,72,73,71,2,4,1 meta=155 ultimates=81,82 skills=2,7,6
-  p1 桃樂絲 life=13/40 def=2/6 energy=0 cell=7 (連擊 TOKEN 2)
-    hand=4,115,108,10,7,110 deck=5,114,10,1,118,8,1,1,7,114,4,2,111,107,1,7,7,113,115,7,2,1,116 discard=8,111,108,115,8,4,4 meta=171,169,172,170 ultimates=117 skills=4,4,0
+# turn=23 player=1 supply=4,4,12,4,11,12,5,9,12,10 removed=1,4,78 rng=729f5b75082be9de
+  p0 輝夜姬 life=20/32 def=2/6 energy=0 cell=1
+    hand=74,10,1,7,10,4 deck=71,2,2,4,2,1,2,7,77,2,75,72,4,7 ultimates=80,81,82 skills=6,6,6
+  p1 桃樂絲 life=22/40 def=0/6 energy=0 cell=0 (連擊 TOKEN 1)
+    hand=4,115,114,116,7,1 deck=5,113,2,1,7,4,4,108,8,4,1,1,110,114 discard=2,8,107,1,2,117,7,8,7 meta=171 ultimates=118 skills=6,7,3
 MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 6
-PURGE -12
+CHOOSE_SKILL 2
+PAY_BASIC 5
+MENU 10
+# turn=24 player=0 supply=4,4,12,4,11,12,5,9,12,10 removed=1,4,78 rng=729f5b75082be9de
+  p0 輝夜姬 life=20/32 def=0/6 energy=0 cell=1
+    hand=74,10,1,7,10,4 deck=71,2,2,4,2,1,2,7,77,2,75,72,4,7 ultimates=80,81,82 skills=6,6,6
+  p1 桃樂絲 life=22/40 def=0/6 energy=0 cell=0 (連擊 TOKEN 1)
+    hand=114,110,1,1,4,8 deck=5,113,2,1,7,4,4,108 discard=2,8,107,1,2,117,7,8,7,4,114,116,1,115,7 meta=171 ultimates=118 skills=6,7,3
+MENU 2
+PLAY_BASIC 2
+PLAY_BASIC 4
+PLAY_BASIC 4
 MENU 1
 PLAY_BASIC 2
+MENU 6
+BUY 1
+MENU 6
+BUY 8
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION -1
+MENU 6
+BUY 7
+MENU 10
+# turn=25 player=1 supply=3,4,12,4,11,12,4,8,12,10 removed=1,4,78 rng=729f5b75082be9de
+  p0 輝夜姬 life=20/32 def=3/6 energy=0 cell=1
+    hand=7,4,72,75,2,77 deck=71,2,2,4,2,1,2,7 discard=1,8,7,74,10,10,4,1,7 ultimates=80,81,82 skills=6,6,6
+  p1 桃樂絲 life=21/40 def=0/6 energy=0 cell=0 (連擊 TOKEN 1)
+    hand=114,110,1,1,4,8 deck=5,113,2,1,7,4,4,108 discard=2,8,107,1,2,117,7,8,7,4,114,116,1,115,7 meta=171 ultimates=118 skills=6,7,3
+MENU 1
+PLAY_BASIC 4
 PLAY_BASIC 3
+MENU 3
+PLAY_BASIC 4
+MOVE_DIRECTION 1
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 3
+MENU 4
+CHOOSE_SKILL 1
+RETALIATE 5
+MENU 6
+BUY -3
+MENU 10
+# turn=26 player=0 supply=3,4,12,4,11,12,4,8,12,10 removed=1,4,78 rng=729f5b75082be9de
+  p0 輝夜姬 life=19/32 def=0/6 energy=0 cell=1
+    hand=7,4,72,75,77,7 deck=71,2,2,4,2,1,2 discard=1,8,7,74,10,10,4,1,7,2 ultimates=80,81,82 skills=6,6,6
+  p1 桃樂絲 life=19/40 def=0/6 energy=0 cell=2 (連擊 TOKEN 2)
+    hand=108,4,4,7,1,2 deck=5,113 discard=2,8,107,1,2,117,7,8,7,4,114,116,1,115,7,115,1,1,8,110,4,114 meta=171 ultimates=118 skills=6,7,2
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 1
+PURGE -3
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 1
+STACK_REVEALED 1
+STACK_REVEALED 1
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 10
+# turn=27 player=1 supply=3,4,12,4,11,12,4,8,12,10 removed=1,4,78,7 rng=729f5b75082be9de
+  p0 輝夜姬 life=18/32 def=3/6 energy=0 cell=1
+    hand=1,2,2,4,2,2 deck=71 discard=1,8,74,10,10,4,1,7,2,72,75,4,7 lasting=77,7,1 ultimates=80,81,82 skills=6,6,6
+  p1 桃樂絲 life=18/40 def=0/6 energy=0 cell=2 (連擊 TOKEN 2)
+    hand=108,4,4,7,1,2 deck=5,113 discard=2,8,107,1,2,117,7,8,7,4,114,116,1,115,7,115,1,1,8,110,4,114 meta=171 ultimates=118 skills=6,7,2
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 5
+EXECUTE 0
 MENU 2
 PLAY_BASIC 1
+PLAY_BASIC 1
+MENU 6
+BUY 1
 MENU 3
 PLAY_BASIC 1
 MOVE_DIRECTION -1
-MENU 6
-BUY -1
-MENU 10
-# turn=29 player=1 supply=2,8,12,3,11,12,3,8,12,10 removed=1,4,1,4 rng=e0973ac9e78e35a4
-  p0 輝夜姬 life=11/32 def=3/7 energy=0 cell=8
-    hand=2,72,7,4,72,7 deck=78,2,73,4,1,7,4,74,1,71,1,80,73,7,73 lasting=77,8,2 meta=155,158 ultimates=81,82 skills=0,7,6
-  p1 桃樂絲 life=12/40 def=0/6 energy=0 cell=7 (連擊 TOKEN 2)
-    hand=4,115,108,10,7,110 deck=5,114,10,1,118,8,1,1,7,114,4,2,111,107,1,7,7,113,115,7,2,1,116 discard=8,111,108,115,8,4,4 meta=171,169,172,170 ultimates=117 skills=4,4,0
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 5
-EXECUTE 3
-MENU 4
-CHOOSE_SKILL 3
-COMBO 1
-SWAP_BASIC 1
-MENU 4
-CHOOSE_SKILL 1
-COMBO 1
-MENU 1
-PLAY_BASIC 2
-RETALIATE 1
-MENU 5
-CHOOSE_ULTIMATE 1
-SPEND_COMBO 6
-MENU 6
-BUY 9
-MENU 10
-# turn=30 player=0 supply=2,8,12,3,11,12,3,8,11,10 removed=1,4,1,4 rng=e0973ac9e78e35a4
-  p0 輝夜姬 life=4/32 def=0/7 energy=0 cell=8
-    hand=72,7,4,72,7,73 deck=78,2,73,4,1,7,4,74,1,71,1,80,73,7 discard=2,77,8 meta=155,158 ultimates=81,82 skills=0,7,6
-  p1 桃樂絲 life=10/40 def=0/6 energy=0 cell=7 (連擊 TOKEN 1)
-    hand=2,7,115,113,7,7 deck=5,114,10,1,118,8,1,1,7,114,4,2,111,107,1 discard=8,111,108,115,8,4,4,10,4,9,115,7,110,108,1,116 meta=171,169,172,170 ultimates=117 skills=4,4,0
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 3
-MENU 10
-# turn=31 player=1 supply=2,8,12,3,11,12,3,8,11,10 removed=1,4,1,4 rng=e0973ac9e78e35a4
-  p0 輝夜姬 life=4/32 def=2/7 energy=0 cell=8
-    hand=7,73,80,1,71,1 deck=78,2,73,4,1,7,4,74 discard=2,77,8,7,72,7,73,72,4 meta=155,158 ultimates=81,82 skills=0,7,6
-  p1 桃樂絲 life=7/40 def=0/6 energy=0 cell=7 (連擊 TOKEN 1)
-    hand=2,7,115,113,7,7 deck=5,114,10,1,118,8,1,1,7,114,4,2,111,107,1 discard=8,111,108,115,8,4,4,10,4,9,115,7,110,108,1,116 meta=171,169,172,170 ultimates=117 skills=4,4,0
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 5
-EXECUTE 0
 MENU 1
 PLAY_BASIC 1
-RETALIATE 4
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 1
-RETALIATE 5
-EXECUTE 1
+TAKE_ULTIMATE 3
+RETALIATE 2
+MENU 6
+BUY -1
 MENU 6
 BUY 10
 MENU 10
-# turn=32 player=0 supply=2,8,12,3,11,12,3,8,11,9 removed=1,4,1,4 rng=e0973ac9e78e35a4
-  p0 輝夜姬 life=2/32 def=0/7 energy=0 cell=8
-    hand=7,73,80,71,74,4 deck=78,2,73,4,1,7 discard=2,77,8,7,72,7,73,72,4,1,1 meta=155,158 ultimates=81,82 skills=0,7,6
-  p1 桃樂絲 life=5/40 def=0/6 energy=0 cell=7 (連擊 TOKEN 1)
-    hand=1,107,111,2,4,114 deck=5,114,10,1,118,8,1,1,7 discard=8,111,108,115,8,4,4,10,4,9,115,7,110,108,1,116,7,10,115,7,2,113,7 meta=171,169,172,170 ultimates=117 skills=4,4,0
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 6
-MENU 5
-CHOOSE_ULTIMATE 2
-MENU 3
+# turn=28 player=0 supply=2,4,12,4,11,12,4,8,12,9 removed=1,4,78,7 rng=fd1f9f31f2e67454
+  p0 輝夜姬 life=16/32 def=0/6 energy=0 cell=0
+    hand=1,2,4,2,2,82,71 discard=1,8,74,10,10,4,1,7,2,72,75,4,7,2,77,7 ultimates=80,81 skills=6,6,6
+  p1 桃樂絲 life=18/40 def=0/6 energy=0 cell=1 (連擊 TOKEN 2)
+    hand=113,5,8,1,7,2 deck=2,114,4,117,7,115,1,8,110,4,10,1,115,116,2,114,1,1,108,7,1,4,8,107,4,7,108 meta=171,169 ultimates=118 skills=4,7,2
+MENU 2
+PLAY_BASIC 3
+MENU 1
+PLAY_BASIC 2
 PLAY_BASIC 1
-MOVE_DIRECTION -1
+PLAY_BASIC 2
+PLAY_BASIC 1
 MENU 6
-BUY 4
+BUY 5
+MENU 6
+BUY 8
+MENU 5
+CHOOSE_ULTIMATE 1
+MENU 6
+BUY -2
 MENU 10
-# turn=33 player=1 supply=2,8,12,2,11,12,3,8,11,9 removed=1,4,1,4 rng=e0973ac9e78e35a4
-  p0 輝夜姬 life=2/32 def=2/7 energy=0 cell=8 (炙熱的竹刀：不會受傷)
-    hand=7,1,4,73,2,78 discard=2,77,8,7,72,7,73,72,4,1,1,4,71,74,73,4,7 lasting=80,0,0 meta=155,158 ultimates=81,82 skills=0,7,6
-  p1 桃樂絲 life=1/40 def=0/6 energy=0 cell=7 (連擊 TOKEN 1)
-    hand=1,107,111,2,4,114 deck=5,114,10,1,118,8,1,1,7 discard=8,111,108,115,8,4,4,10,4,9,115,7,110,108,1,116,7,10,115,7,2,113,7 meta=171,169,172,170 ultimates=117 skills=4,4,0
+# turn=29 player=1 supply=2,4,12,4,10,12,4,7,12,9 removed=1,4,78,7 rng=d2530895e1e2164c
+  p0 輝夜姬 life=16/32 def=1/7 energy=0 cell=0
+    hand=75,10,72,1,77,8 deck=2,10,4,5,2,2,4,2,7,4,1,7,75,7,1,74,71,8,2 lasting=82,0,0 meta=156 ultimates=80,81 skills=6,4,6
+  p1 桃樂絲 life=8/40 def=0/6 energy=0 cell=1 (連擊 TOKEN 2)
+    hand=113,5,8,1,7,2 deck=2,114,4,117,7,115,1,8,110,4,10,1,115,116,2,114,1,1,108,7,1,4,8,107,4,7,108 meta=171,169 ultimates=118 skills=4,7,2
+MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 4
+MOVE_DIRECTION -1
+MENU 2
+PLAY_BASIC 2
+MENU 6
+BUY -1
+MENU 1
+PLAY_BASIC 3
+PLAY_BASIC 2
+RETALIATE 0
+MENU 6
+BUY 2
+MENU 10
+# turn=30 player=0 supply=2,3,12,4,10,12,4,7,12,9 removed=1,4,78,7 rng=d2530895e1e2164c
+  p0 輝夜姬 life=14/32 def=0/7 energy=0 cell=0
+    hand=75,10,72,1,77,8 deck=2,10,4,5,2,2,4,2,7,4,1,7,75,7,1,74,71,8,2 lasting=82,0,0 meta=156 ultimates=80,81 skills=6,4,6
+  p1 桃樂絲 life=8/40 def=2/6 energy=0 cell=1 (連擊 TOKEN 2)
+    hand=108,7,4,107,8,4 deck=2,114,4,117,7,115,1,8,110,4,10,1,115,116,2,114,1,1,108,7,1 discard=109,2,113,8,7,5,2,1 meta=171,169 ultimates=118 skills=3,7,2
+PULL_BESIDE 1
 MENU 4
 CHOOSE_SKILL 3
-PAY_BASIC 5
-SWAP_BASIC 0
-EXECUTE 5
+PAY_BASIC 4
 MENU 4
-CHOOSE_SKILL 4
+CHOOSE_SKILL 1
+PAY_BASIC 2
+STACK_REVEALED 2
+STACK_REVEALED 1
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 2
+PURGE 0
+MENU 10
+# turn=31 player=1 supply=2,3,12,4,10,12,4,7,12,9 removed=1,4,78,7 rng=d2530895e1e2164c
+  p0 輝夜姬 life=14/32 def=3/7 energy=0 cell=0
+    hand=2,8,71,74,1,7 deck=2,10,4,5,2,2,4,2,7,4,1,7,75 discard=82,72,1,75,10 lasting=77,8,2 meta=156 ultimates=80,81 skills=6,4,6
+  p1 桃樂絲 life=3/40 def=0/6 energy=0 cell=1 (連擊 TOKEN 2)
+    hand=108,7,4,107,8,4 deck=2,114,4,117,7,115,1,8,110,4,10,1,115,116,2,114,1,1,108,7,1 discard=109,2,113,8,7,5,2,1 meta=171,169 ultimates=118 skills=3,7,2
+MENU 2
+PLAY_BASIC 6
+PLAY_BASIC 3
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 3
+MOVE_DIRECTION -1
+MENU 6
+BUY -1
+MENU 6
+BUY 7
+MENU 10
+# turn=32 player=0 supply=2,3,12,4,10,12,3,7,12,9 removed=1,4,78,7 rng=d2530895e1e2164c
+  p0 輝夜姬 life=14/32 def=0/7 energy=0 cell=0
+    hand=2,8,71,74,1,7,75 deck=2,10,4,5,2,2,4,2,7,4,1,7 discard=82,72,1,75,10,77,8 meta=156 ultimates=80,81 skills=6,4,6
+  p1 桃樂絲 life=3/40 def=2/6 energy=0 cell=1 (連擊 TOKEN 2)
+    hand=1,7,108,1,1,114 deck=2,114,4,117,7,115,1,8,110,4,10,1,115,116,2 discard=109,2,113,8,7,5,2,1,109,7,108,107,4,4,7,8 meta=171,169 ultimates=118 skills=2,7,2
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 1
+MENU 1
+PLAY_BASIC 3
+MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY 4
+MENU 6
+BUY 2
+MENU 10
+# turn=33 player=1 supply=2,2,12,3,10,12,3,7,12,9 removed=1,4,78,7 rng=d2530895e1e2164c
+  p0 輝夜姬 life=14/32 def=0/7 energy=0 cell=3
+    hand=7,1,4,7,2,4 deck=2,10,4,5,2,2 discard=82,72,1,75,10,77,8,4,2,74,75,71,2,1,7,8 meta=156 ultimates=80,81 skills=6,4,6
+  p1 桃樂絲 life=1/40 def=0/6 energy=0 cell=1 (連擊 TOKEN 2)
+    hand=1,7,108,1,1,114 deck=2,114,4,117,7,115,1,8,110,4,10,1,115,116,2 discard=109,2,113,8,7,5,2,1,109,7,108,107,4,4,7,8 meta=171,169 ultimates=118 skills=2,7,2
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION 1
 MENU 1
 PLAY_BASIC 3
 PLAY_BASIC 1
-MENU 6
-BUY 8
-MENU 10
-# turn=34 player=0 supply=2,8,12,2,11,12,3,7,11,9 removed=1,4,1,4 rng=e0973ac9e78e35a4
-  p0 輝夜姬 life=2/32 def=0/7 energy=0 cell=8
-    hand=7,1,4,73,2,78 discard=2,77,8,7,72,7,73,72,4,1,1,4,71,74,73,4,7,80 meta=155,158 ultimates=81,82 skills=0,7,6
-  p1 桃樂絲 life=1/40 def=0/6 energy=0 cell=7 (連擊 TOKEN 3)
-    hand=1,1,8,118,1,10 deck=5,114 discard=8,111,108,115,8,4,4,10,4,9,115,7,110,108,1,116,7,10,115,7,2,113,7,7,8,107,111,4,114,2,1 meta=171,169,172,170 ultimates=117 skills=4,4,0
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 2
-# turn=34 player=0 supply=2,8,12,2,11,12,3,7,11,9 removed=1,4,1,4 rng=e0973ac9e78e35a4
-  p0 輝夜姬 life=2/32 def=0/7 energy=0 cell=8
-    hand=7,4,2,78 discard=2,77,8,7,72,7,73,72,4,1,1,4,71,74,73,4,7,80 play=73,1 meta=155,158 ultimates=81,82 skills=0,7,6
-  p1 桃樂絲 life=0/40 def=0/6 energy=0 cell=7 (連擊 TOKEN 3)
-    hand=1,1,8,118,1,10 deck=5,114 discard=8,111,108,115,8,4,4,10,4,9,115,7,110,108,1,116,7,10,115,7,2,113,7,7,8,107,111,4,114,2,1 meta=171,169,172,170 ultimates=117 skills=4,4,0
-result easy 5 8 1 winner=0 turns=34 steps=408 hash=d8bd0cba46533212
+PLAY_BASIC 2
+RETALIATE 2
+# turn=33 player=1 supply=2,2,12,3,10,12,3,7,12,9 removed=1,4,78,7 rng=d2530895e1e2164c
+  p0 輝夜姬 life=11/32 def=0/7 energy=0 cell=3
+    hand=7,4,7,2,4 deck=2,10,4,5,2,2 discard=82,72,1,75,10,77,8,4,2,74,75,71,2,1,7,8,1 meta=156 ultimates=80,81 skills=6,4,6
+  p1 桃樂絲 life=0/40 def=0/6 energy=4 cell=2 (連擊 TOKEN 2)
+    hand=108,114 deck=2,114,4,117,7,115,1,8,110,4,10,1,115,116,2 discard=109,2,113,8,7,5,2,1,109,7,108,107,4,4,7,8 play=7,1,1,1 meta=171,169 ultimates=118 skills=2,7,2
+result easy 5 8 1 winner=0 turns=33 steps=411 hash=53fe42535561b4dc

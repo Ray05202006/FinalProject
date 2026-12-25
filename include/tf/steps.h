@@ -121,7 +121,7 @@ enum tf_choice {
     /* Dorothy */                                                                                        \
     X(PACK_ULTIMATE, pack_ultimate, ULTIMATE, 1, 3, "選一張必殺牌洗入牌庫")                              \
     X(COMBO, combo, YES_NO, 0, 1, "不打出基本牌，完成一次連擊？")                                        \
-    X(SWAP_BASIC, swap_basic, CARD, 0, 255, "棄掉基本牌，每張都能多抽一張")                              \
+    X(SWAP_BASIC, swap_basic, CARD, 0, 255, "棄掉基本牌來抽牌：棄 X 張，抽 X+1 張")                              \
     X(EXECUTE, execute, CARD, 0, 255, "獲准極刑：棄移動牌或通用牌來移動對手")                            \
     X(SPEND_COMBO, spend_combo, AMOUNT, 0, TF_MAX_COMBO, "花費幾個連擊 TOKEN？")                         \
     /* Scheherazade */                                                                                   \
