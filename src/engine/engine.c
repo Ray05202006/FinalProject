@@ -166,6 +166,7 @@ bool tf_new_game(game* g, const tf_setup* setup) {
     if (setup->relics) tf_deal_relics(g, setup->custom_relics);
     for (int seat = 0; seat < g->player_count; seat++)
         tf_then(g, TF_DO_OPENING_HAND, g->turn_order[seat], seat == 0 ? 4 : 6, 0, 0);
+    for (int seat = 0; seat < g->player_count; seat++) tf_then(g, TF_MULLIGAN, g->turn_order[seat], 0, 0, 0);
     tf_then(g, TF_DO_START_TURN, g->turn_player, 0, 0, 0);
     reverse_from(g, 0);
     settle(g);

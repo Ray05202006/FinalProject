@@ -7,6 +7,23 @@ void tf_run_opening_hand(game* g, tf_step step) {
     tf_draw(g, step.player, step.a);
 }
 
+// Whoever draws again has to keep the second hand.
+bool tf_legal_mulligan(const game* g, tf_step step, int32_t value) {
+    (void)g;
+    (void)step;
+    (void)value;
+    return true;
+}
+void tf_choose_mulligan(game* g, tf_step step, int32_t value) {
+    if (value == 0) return;
+    player* p = &g->players[step.player];
+    int cards = p->hand.size;
+    while (p->hand.size > 0) tf_push(&p->deck, tf_take_top(&p->hand));
+    tf_shuffle(g, &p->deck);
+    tf_log(g, "玩家 %d 重抽起手牌", step.player + 1);
+    tf_draw(g, step.player, cards);
+}
+
 // What lasts from the last turn works before the clean-up takes the defense away.
 void tf_run_start_turn(game* g, tf_step step) {
     int pid = step.player;

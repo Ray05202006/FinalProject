@@ -40,6 +40,7 @@ enum tf_choice {
 
 // X(NAME, name, kind of choice, lowest value, highest value, prompt)
 #define TF_DECISIONS(X)                                                                                  \
+    X(MULLIGAN, mulligan, YES_NO, 0, 1, "把起手牌洗回牌庫，重抽一次？")                                    \
     X(MENU, menu, MENU, 0, 12, "選擇行動")                                                               \
     X(FOCUS, focus, CARD, -255, 255, "專注：移除一張手牌或棄牌")                                         \
     X(PLAY_BASIC, play_basic, BASIC, -3, 255, "打出基本牌")                                              \

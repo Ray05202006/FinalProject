@@ -15,6 +15,8 @@ static void opening_tokens_need_different_supplies(void) {
         setup.seed++;
         tf_new_game(&g, &setup);
     } while (g.turn_player != 0);
+    answer(TF_MULLIGAN, 0);
+    answer(TF_MULLIGAN, 0);
     answer(TF_PLACE_TOKEN, 3);
     CHECK(!tf_is_legal(&g, 3));
     answer(TF_PLACE_TOKEN, -1);

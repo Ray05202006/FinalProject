@@ -72,6 +72,14 @@ static int weight(const game* g, int me, int32_t value) {
     }
 }
 
+// The opening hands differ only in how many skill cards they hold, and planning
+// one turn ahead does not show what that is worth.
+static bool is_poor_hand(const player* p) {
+    for (int i = 0; i < p->hand.size; i++)
+        if (tf_info(p->hand.at[i])->type >= TF_CARD_SKILL_ATTACK) return false;
+    return true;
+}
+
 static int32_t choose_by_rule(const game* g, uint64_t* state) {
     int32_t values[MAX_VALUES];
     int count = tf_legal_values(g, values, MAX_VALUES), me = tf_actor(g), total = 0;
@@ -153,6 +161,7 @@ int32_t tf_bot_choose(const game* g, tf_bot_level level, uint64_t seed) {
     int32_t values[MAX_VALUES];
     int count = tf_legal_values(g, values, MAX_VALUES), me = tf_actor(g);
     if (count <= 1) return count == 1 ? values[0] : 0;
+    if (tf_state(g) == TF_MULLIGAN) return is_poor_hand(&g->players[me]);
     if (level == TF_BOT_EASY) return choose_by_rule(g, &state);
 
     int tries = level == TF_BOT_HARD ? 12 : 2, best = -1;
