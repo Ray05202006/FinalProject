@@ -43,6 +43,7 @@ function titleOf(decision, option) {
 
 function detailOf(engine, decision, option) {
   if (decision.choice === "MENU") return option.card ? engine.cards[option.card].name : MENU[option.value][1];
+  if (decision.state === "PAY_BASIC") return "";  // a skill only takes the level of the card
   if (option.card) return cardText(engine.cards[option.card]);
   return "";
 }
