@@ -28,6 +28,7 @@ static void skills_need_an_enemy_in_range(void) {
     answer(TF_CHOOSE_SKILL, 3);
     CHECK(!tf_is_legal(&g, 4));
     answer(TF_PAY_BASIC, 5);
+    answer(TF_STEP_BESIDE, 1);
     CHECK_LOSS(FOE, 1);
 
     scene(TF_MULAN, TF_LITTLE_RED_HOOD);

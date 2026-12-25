@@ -32,12 +32,13 @@ static void skill(game* g, int me, const tf_use* use) {
     switch (use->slot) {
         case TF_ATTACK: {
             int blocked = tf_max(0, use->o - tf_room_behind(g, me, enemy));
-            if (tf_strike(g, me, 1, use->level + use->o + blocked)) tf_then(g, TF_DO_PUSH_BACK, me, use->o, 0, 0);
+            tf_then(g, TF_DO_PUSH_BACK, me, use->o, 0, 0);
+            tf_strike(g, me, 1, use->level + use->o + blocked);
             break;
         }
         case TF_DEFENSE:
-            tf_strike(g, me, 5 + use->level, use->o);
             tf_then(g, TF_SWAP_BASIC, me, use->level, 0, 0);
+            tf_strike(g, me, 5 + use->level, use->o);
             break;
         // The damage is one more than the number of cells between the two.
         default: tf_strike(g, me, use->level + use->o, tf_distance(g, me, enemy)); break;

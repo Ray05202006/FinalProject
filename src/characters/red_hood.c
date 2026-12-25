@@ -42,8 +42,8 @@ static void skill(game* g, int me, const tf_use* use) {
             tf_make_lasting(g, me);
             break;
         default:
-            if (tf_strike(g, me, use->level + use->range_bonus, use->level + use->bonus))
-                tf_then(g, TF_KNOCK_BACK, me, use->o, 0, 0);
+            tf_then(g, TF_KNOCK_BACK, me, use->o, 0, 0);
+            tf_strike(g, me, use->level + use->range_bonus, use->level + use->bonus);
             break;
     }
 }
@@ -66,9 +66,10 @@ static void ultimate(game* g, int me, tf_card card) {
     } else if (card == SYSTEM_INVASION) {
         g->use = g->previous;
         tf_repeat_use(g, me);
-    } else if (tf_strike(g, me, 3, 3)) {
+    } else {
         tf_then(g, TF_KNOCK_BACK, me, 3, 0, 0);
         tf_then(g, TF_DISCARD, tf_enemy(g, me), 3, 0, 0);
+        tf_strike(g, me, 3, 3);
     }
 }
 

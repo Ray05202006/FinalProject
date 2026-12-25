@@ -27,10 +27,10 @@ static void attack_flips_and_red_tokens_hurt(void) {
     tokens(ME, 1, 2, -1);
     stand(3, 5);
     play_skill(CARD_SCHEHERAZADE_ATTACK_2, CARD_ATTACK_1);
-    CHECK_LOSS(FOE, 3);
     answer(TF_FLIP_TOKEN, 1);
     CHECK(!tf_is_legal(&g, 1));
     answer(TF_FLIP_TOKEN, 3);
+    CHECK_LOSS(FOE, 3);
     end_my_turn();
     answer(TF_MENU, 10);
     CHECK_LOSS(FOE, 5);

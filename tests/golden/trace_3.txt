@@ -435,8 +435,8 @@ CHOOSE_SKILL 2
 PAY_BASIC 1
 SHOW_CARD 2
 SHOW_CARD 4
-TAKE_ULTIMATE 1
 COPY_SHOWN 1
+TAKE_ULTIMATE 1
 MENU 4
 CHOOSE_SKILL 3
 PAY_BASIC 4
@@ -892,4 +892,4 @@ PLAY_BASIC 1
     hand=9,9 deck=10,10,6,54,5,7,47,1,5,1,10,4,55,7,49,7,6,50,1,48,7,1,54,7,4,7,7,56,7,4,4,10,1 discard=3,49,7,53,51,8,48,1,3,7,49,7,4,1,10,1 play=2,2,2,3,1 meta=149,147,150 ultimates=57,58 skills=0,6,3
   p1 美人魚 life=0/18 def=0/3 energy=0 cell=1 (觸手：2 8 )
     hand=7,2,84,7,4,5 deck=85,1,7,84,88,5,90,7,2,6,4,4,91,7,90,9,10,3,1,85,85,83,87,1,86,8,89,1,7,2,1,1,87 meta=159,92,160,161 ultimates=93,94 skills=0,3,3
-result easy 3 6 1 winner=0 turns=45 steps=663 hash=7a753d1022c2554a
+result easy 3 6 1 winner=0 turns=45 steps=663 hash=80140e0e98d61544

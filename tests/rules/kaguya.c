@@ -36,8 +36,8 @@ static void purification_lasts(void) {
     scene(TF_KAGUYA, TF_LITTLE_RED_HOOD);
     give(0, CARD_ATTACK_1);
     play_skill(CARD_KAGUYA_MOVE_3, CARD_MOVE_1);
-    CHECK_LOSS(FOE, 3);
     answer(TF_PURGE, 1);
+    CHECK_LOSS(FOE, 3);
     CHECK_LOSS(ME, 1);
     CHECK_EQUAL(g.removed.at[0], CARD_ATTACK_1);
     end_my_turn();

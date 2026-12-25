@@ -972,11 +972,11 @@ MENU 10
   lane=1  p1 山魯佐德 life=16/36 def=2/6 energy=0 cell=8 (命運：玩家 1 的防禦技能（藍） LV2防禦牌（藍） 通用牌（藍） )
     hand=7,120,7,131,125,1 deck=120,119,7,1,131,1 discard=121,131,131,5,4,7,7,127,126,126,8,128 lasting=122,5,2 meta=173,175 ultimates=129,130 skills=3,7,3
   lane=1  p2 睡美人 life=13/42 def=0/6 energy=0 cell=7 (覺醒 TOKEN 5（覺醒）)
-    hand=8,4,8,39,41,1,36,5,7,4,1,36 deck=2,10,42,7,7,1,38 discard=45 meta=143 ultimates=44,46 skills=4,6,6
+    hand=8,4,8,39,41,1,7,1,36,4,5,36 deck=2,10,42,7,7,1,38 discard=45 meta=143 ultimates=44,46 skills=4,6,6
   lane=0  p3 愛麗絲 life=8/32 def=0/6 energy=0 cell=4 (身份：瘋帽子)
     hand=7,2,1,54,10,2 deck=54,131,7,1,10,132,7,53,4,4,1,4,2,10,1,57,1,50,1,48,4,8,47 discard=132 meta=149 ultimates=56,58 skills=6,7,4
 MENU 1
-PLAY_BASIC 11
+PLAY_BASIC 8
 PLAY_BASIC 6
 PLAY_BASIC -1
 MENU 4
@@ -989,7 +989,7 @@ PAY_BASIC 1
 SPEND_AWAKEN 0
 MENU 3
 PLAY_BASIC 1
-PLAY_BASIC 3
+PLAY_BASIC 1
 MOVE_DIRECTION 1
 MENU 6
 BUY -1
@@ -1007,7 +1007,7 @@ MENU 10
   lane=1  p1 山魯佐德 life=11/36 def=0/6 energy=0 cell=8 (命運：玩家 1 的防禦技能（藍） LV2防禦牌（藍） 通用牌（藍） )
     hand=7,120,7,131,125,1 deck=120,119,7,1,131,1 discard=121,131,131,5,4,7,7,127,126,126,8,128 lasting=122,5,2 meta=173,175 ultimates=129,130 skills=3,7,3
   lane=1  p2 睡美人 life=11/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 3（覺醒）)
-    hand=38,1,7,7,42,10 deck=2 discard=45,37,8,1,36,36,1,1,41,8,39,4,8,7,4,5 meta=143 ultimates=44,46 skills=3,6,6
+    hand=38,1,7,7,42,10 deck=2 discard=45,37,8,1,36,36,1,1,41,8,39,4,8,7,5,4 meta=143 ultimates=44,46 skills=3,6,6
   lane=0  p3 愛麗絲 life=8/32 def=0/6 energy=0 cell=4 (身份：瘋帽子)
     hand=7,2,1,54,10,2 deck=54,131,7,1,10,132,7,53,4,4,1,4,2,10,1,57,1,50,1,48,4,8,47 discard=132 meta=149 ultimates=56,58 skills=6,7,4
 CHOOSE_IDENTITY 3
@@ -1029,7 +1029,7 @@ MENU 10
   lane=1  p1 山魯佐德 life=11/36 def=0/6 energy=0 cell=8 (命運：玩家 1 的防禦技能（藍） LV2防禦牌（藍） 通用牌（藍） )
     hand=7,120,7,131,125,1 deck=120,119,7,1,131,1 discard=121,131,131,5,4,7,7,127,126,126,8,128 lasting=122,5,2 meta=173,175 ultimates=129,130 skills=3,7,3
   lane=1  p2 睡美人 life=11/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 3（覺醒）)
-    hand=38,1,7,7,42,10 deck=2 discard=45,37,8,1,36,36,1,1,41,8,39,4,8,7,4,5 meta=143 ultimates=44,46 skills=3,6,6
+    hand=38,1,7,7,42,10 deck=2 discard=45,37,8,1,36,36,1,1,41,8,39,4,8,7,5,4 meta=143 ultimates=44,46 skills=3,6,6
   lane=0  p3 愛麗絲 life=8/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
     hand=47,8,4,48,1,50 deck=54,131,7,1,10,132,7,53,4,4,1,4,2,10,1,57,1 discard=132,3,54,7,10,2,2,1 meta=149 ultimates=56,58 skills=6,7,4
 MENU 4
@@ -1055,7 +1055,7 @@ MENU 10
   lane=1  p1 山魯佐德 life=11/36 def=0/6 energy=0 cell=8 (命運：玩家 1 的防禦技能（藍） LV2防禦牌（藍） 通用牌（藍） )
     hand=7,120,7,131,125,1 deck=120,119,7,1,131,1 discard=121,131,131,5,4,7,7,127,126,126,8,128 lasting=122,5,2 meta=173,175 ultimates=129,130 skills=3,7,3
   lane=1  p2 睡美人 life=11/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 3（覺醒）)
-    hand=38,1,7,7,42,10 deck=2 discard=45,37,8,1,36,36,1,1,41,8,39,4,8,7,4,5 meta=143 ultimates=44,46 skills=3,6,6
+    hand=38,1,7,7,42,10 deck=2 discard=45,37,8,1,36,36,1,1,41,8,39,4,8,7,5,4 meta=143 ultimates=44,46 skills=3,6,6
   lane=0  p3 愛麗絲 life=1/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
     hand=47,8,4,48,1,50 deck=54,131,7,1,10,132,7,53,4,4,1,4,2,10 discard=132,3,54,7,10,2,2,1,1,57,1,132 meta=149 ultimates=56,58 skills=6,7,4
 PLACE_TOKEN 8
@@ -1083,7 +1083,7 @@ MENU 10
   lane=1  p1 山魯佐德 life=11/36 def=0/6 energy=0 cell=9 (命運：LV2移動牌（紅） 玩家 3 的防禦技能（藍） LV2攻擊牌（紅） )
     hand=1,131,1,7,119,120 discard=121,131,131,5,4,7,7,127,126,126,8,128,122,5,10,125,131,7,7,120,1 meta=173,175 ultimates=129,130 skills=3,7,3
   lane=1  p2 睡美人 life=8/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 3（覺醒）)
-    hand=38,1,7,7,42,10 deck=2 discard=45,37,8,1,36,36,1,1,41,8,39,4,8,7,4,5 meta=143 ultimates=44,46 skills=3,6,6
+    hand=38,1,7,7,42,10 deck=2 discard=45,37,8,1,36,36,1,1,41,8,39,4,8,7,5,4 meta=143 ultimates=44,46 skills=3,6,6
   lane=0  p3 愛麗絲 life=1/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
     hand=47,8,4,48,1,50 deck=54,131,7,1,10,132,7,53,4,4,1,4,2,10 discard=132,3,54,7,10,2,2,1,1,57,1,132 meta=149 ultimates=56,58 skills=6,7,4
 MENU 1
@@ -1109,7 +1109,7 @@ MENU 10
   lane=1  p1 山魯佐德 life=6/36 def=0/6 energy=0 cell=9 (命運：LV2移動牌（紅） 玩家 3 的防禦技能（藍） LV2攻擊牌（紅） )
     hand=1,131,1,7,119,120 discard=121,131,131,5,4,7,7,127,126,126,8,128,122,5,10,125,131,7,7,120,1 meta=173,175 ultimates=129,130 skills=3,7,3
   lane=1  p2 睡美人 life=5/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+    hand=45,4,36,1,8,7 deck=10,1,1,5,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
   lane=0  p3 愛麗絲 life=1/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
     hand=47,8,4,48,1,50 deck=54,131,7,1,10,132,7,53,4,4,1,4,2,10 discard=132,3,54,7,10,2,2,1,1,57,1,132 meta=149 ultimates=56,58 skills=6,7,4
 CHOOSE_IDENTITY 2
@@ -1137,7 +1137,7 @@ MENU 10
   lane=1  p1 山魯佐德 life=6/36 def=0/6 energy=0 cell=9 (命運：LV2移動牌（紅） 玩家 3 的防禦技能（藍） LV2攻擊牌（紅） )
     hand=1,131,1,7,119,120 discard=121,131,131,5,4,7,7,127,126,126,8,128,122,5,10,125,131,7,7,120,1 meta=173,175 ultimates=129,130 skills=3,7,3
   lane=1  p2 睡美人 life=5/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+    hand=45,4,36,1,8,7 deck=10,1,1,5,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
   lane=0  p3 愛麗絲 life=1/32 def=1/6 energy=0 cell=3 (身份：紅心皇后)
     hand=1,54,2,4,132,4 deck=7,131,1,10,4,7,53,10,2 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4 meta=149 ultimates=56,58 skills=6,7,4
 MENU 10
@@ -1147,7 +1147,7 @@ MENU 10
   lane=1  p1 山魯佐德 life=6/36 def=0/6 energy=0 cell=9 (命運：LV2移動牌（藍） 玩家 3 的防禦技能（藍） LV2攻擊牌（藍） )
     hand=1,131,1,7,119,120 discard=121,131,131,5,4,7,7,127,126,126,8,128,122,5,10,125,131,7,7,120,1 meta=173,175 ultimates=129,130 skills=3,7,3
   lane=1  p2 睡美人 life=3/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+    hand=45,4,36,1,8,7 deck=10,1,1,5,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
   lane=0  p3 愛麗絲 life=1/32 def=1/6 energy=0 cell=3 (身份：紅心皇后)
     hand=1,54,2,4,132,4 deck=7,131,1,10,4,7,53,10,2 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4 meta=149 ultimates=56,58 skills=6,7,4
 PLACE_TOKEN 6
@@ -1176,7 +1176,7 @@ MENU 10
   lane=0  p1 山魯佐德 life=6/36 def=0/6 energy=0 cell=9 (命運：LV3防禦牌（藍） 玩家 1 的攻擊技能（紅） LV1攻擊牌（藍） )
     hand=5,8,7,131,126,125 deck=7,122,1,10,5,119,127,121,7,1,7,128,131,131,4,1,120,123,131,7,120,126 meta=173,175 ultimates=129,130 skills=3,6,3
   lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+    hand=45,4,36,1,8,7 deck=10,1,1,5,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
   lane=1  p3 愛麗絲 life=1/32 def=1/6 energy=0 cell=3 (身份：紅心皇后)
     hand=1,54,2,4,132,4 deck=7,131,1,10,4,7,53,10,2 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4 meta=149 ultimates=56,58 skills=6,7,4
 MENU 2
@@ -1203,7 +1203,7 @@ TAKE_ULTIMATE 3
   lane=0  p1 山魯佐德 life=6/36 def=0/6 energy=0 cell=9 (命運：LV3防禦牌（藍） 玩家 1 的攻擊技能（紅） LV1攻擊牌（藍） )
     hand=5,8,7,131,126,125 deck=7,122,1,10,5,119,127,121,7,1,7,128,131,131,4,1,120,123,131,7,120,126 meta=173,175 ultimates=129,130 skills=3,6,3
   lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+    hand=45,4,36,1,8,7 deck=10,1,1,5,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
   lane=1  p3 愛麗絲 life=1/32 def=1/6 energy=0 cell=3 (身份：紅心皇后)
     hand=1,54,2,4,132,4 deck=7,131,1,10,4,7,53,10,2 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4 meta=149 ultimates=56,58 skills=6,7,4
 CHOOSE_IDENTITY 3
@@ -1218,7 +1218,7 @@ USE_POISON 3
   lane=0  p1 山魯佐德 life=6/36 def=0/6 energy=0 cell=9 (命運：LV3防禦牌（藍） 玩家 1 的攻擊技能（紅） LV1攻擊牌（藍） )
     hand=5,8,7,131,126,125 deck=7,122,1,10,5,119,127,121,7,1,7,128,131,131,4,1,120,123,131,7,120,126 meta=173,175 ultimates=129,130 skills=3,6,3
   lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+    hand=45,4,36,1,8,7 deck=10,1,1,5,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
   lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=1 cell=3 (身份：柴郡貓)
     hand=2,4,4,2,10 deck=7,131,1,10,4,7,53 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4,54,1,132 meta=149 ultimates=56,58 skills=6,7,4
 MENU 2
@@ -1237,7 +1237,7 @@ MENU 10
   lane=0  p1 山魯佐德 life=3/36 def=0/6 energy=0 cell=9 (命運：LV3防禦牌（藍） 玩家 1 的攻擊技能（藍） LV1攻擊牌（藍） )
     hand=5,8,7,131,126,125 deck=7,122,1,10,5,119,127,121,7,1,7,128,131,131,4,1,120,123,131,7,120,126 meta=173,175 ultimates=129,130 skills=3,6,3
   lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+    hand=45,4,36,1,8,7 deck=10,1,1,5,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
   lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=1 cell=3 (身份：柴郡貓)
     hand=2,4,4,2,10 deck=7,131,1,10,4,7,53 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4,54,1,132 meta=149 ultimates=56,58 skills=6,7,4
 PLACE_TOKEN 7
@@ -1264,7 +1264,7 @@ MENU 10
   lane=0  p1 山魯佐德 life=3/36 def=2/6 energy=0 cell=6 (命運：LV1移動牌（藍） LV3攻擊牌（藍） 通用牌（藍） )
     hand=7,131,123,120,1,4 deck=7,122,1,10,5,119,127,121,7,1,7,128,131,131 discard=126,127,131,123,125,126,120,8,7,5 meta=173,175,174 ultimates=129,130 skills=3,4,2
   lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+    hand=45,4,36,1,8,7 deck=10,1,1,5,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
   lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=1 cell=3 (身份：柴郡貓)
     hand=2,4,4,2,10 deck=7,131,1,10,4,7,53 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4,54,1,132 meta=149 ultimates=56,58 skills=6,7,4
 MENU 1
@@ -1294,7 +1294,7 @@ MENU 10
   lane=0  p1 山魯佐德 life=3/36 def=0/6 energy=0 cell=6 (命運：LV1移動牌（藍） LV3攻擊牌（藍） 通用牌（藍） )
     hand=7,131,123,120,1,4 deck=7,122,1,10,5,119,127,121,7,1,7,128,131,131 discard=126,127,131,123,125,126,120,8,7,5 meta=173,175,174 ultimates=129,130 skills=3,4,2
   lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+    hand=45,4,36,1,8,7 deck=10,1,1,5,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
   lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=1 cell=3 (身份：柴郡貓)
     hand=2,4,4,2,10 deck=7,131,1,10,4,7,53 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4,54,1,132 meta=149 ultimates=56,58 skills=6,7,4
 PLACE_TOKEN 8
@@ -1307,7 +1307,7 @@ MENU 10
   lane=0  p1 山魯佐德 life=3/36 def=0/6 energy=0 cell=6 (命運：LV2移動牌（藍） LV3防禦牌（藍） LV1防禦牌（藍） )
     hand=131,131,128,7,1,7 deck=7,122,1,10,5,119,127,121 discard=126,127,131,123,125,126,120,8,7,5,7,131,123,120,1,4 meta=173,175,174 ultimates=129,130 skills=3,4,2
   lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+    hand=45,4,36,1,8,7 deck=10,1,1,5,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
   lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=1 cell=3 (身份：柴郡貓)
     hand=2,4,4,2,10 deck=7,131,1,10,4,7,53 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4,54,1,132 meta=149 ultimates=56,58 skills=6,7,4
 MENU 2
@@ -1328,7 +1328,7 @@ MENU 10
   lane=0  p1 山魯佐德 life=1/36 def=0/6 energy=0 cell=6 (命運：LV2移動牌（藍） LV3防禦牌（藍） LV1防禦牌（藍） )
     hand=131,131,128,7,1,7 deck=7,122,1,10,5,119,127,121 discard=126,127,131,123,125,126,120,8,7,5,7,131,123,120,1,4 meta=173,175,174 ultimates=129,130 skills=3,4,2
   lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+    hand=45,4,36,1,8,7 deck=10,1,1,5,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
   lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=1 cell=3 (身份：柴郡貓)
     hand=2,4,4,2,10 deck=7,131,1,10,4,7,53 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4,54,1,132 meta=149 ultimates=56,58 skills=6,7,4
 PLACE_TOKEN 5
@@ -1352,7 +1352,7 @@ MENU 10
   lane=0  p1 山魯佐德 life=1/36 def=0/6 energy=0 cell=6 (命運：LV2防禦牌（藍） 玩家 1 的移動技能（藍） LV2移動牌（藍） )
     hand=121,127,119,5,10,1 deck=7,122 discard=126,127,131,123,125,126,120,8,7,5,7,131,123,120,1,4,131,10,131,7,7,1,128 meta=173,175,174 ultimates=129,130 skills=3,4,2
   lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+    hand=45,4,36,1,8,7 deck=10,1,1,5,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
   lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=1 cell=3 (身份：柴郡貓)
     hand=2,4,4,2,10 deck=7,131,1,10,4,7,53 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4,54,1,132 meta=149 ultimates=56,58 skills=6,7,4
 MENU 4
@@ -1364,7 +1364,7 @@ PAY_BASIC 2
   lane=0  p1 山魯佐德 life=0/36 def=0/6 energy=0 cell=6 (命運：LV2防禦牌（藍） 玩家 1 的移動技能（藍） LV2移動牌（藍） )
     hand=121,127,119,5,10,1 deck=7 discard=126,127,131,123,125,126,120,8,7,5,7,131,123,120,1,4,131,10,131,7,7,1,128,122 meta=173,175,174 ultimates=129,130 skills=3,4,2
   lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+    hand=45,4,36,1,8,7 deck=10,1,1,5,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
   lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=1 cell=3 (身份：柴郡貓)
     hand=2,4,4,2,10 deck=7,131,1,10,4,7,53 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4,54,1,132 meta=149 ultimates=56,58 skills=6,7,4
-result easy teams relics 1 9 2 3 13 winner=0 turns=56 steps=855 hash=fbdf90856b793d89
+result easy teams relics 1 9 2 3 13 winner=0 turns=56 steps=855 hash=c3969a59fcb95c62

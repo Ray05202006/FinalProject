@@ -188,9 +188,11 @@ bool tf_can_use_relic(const game* g, int pid);
 // ---------------------------------------------------------------- combat
 
 bool tf_in_range(const game* g, int pid, int range);
+// Damage is a step of its own. A card schedules it after its other effects, because
+// the enemy may only answer it when the card is done.
 void tf_damage(game* g, int source, int target, int amount);
-// Damages the enemy when the range reaches; false when it does not.
-bool tf_strike(game* g, int pid, int range, int amount);
+// Damages the enemy when the range reaches.
+void tf_strike(game* g, int pid, int range, int amount);
 int tf_lose_life(game* g, int pid, int amount);
 void tf_heal(game* g, int pid, int amount);
 void tf_gain_defense(game* g, int pid, int amount);

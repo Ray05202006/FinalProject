@@ -8,9 +8,9 @@ static void skills(void) {
     CHECK_EQUAL(ME->energy, 0);
     stand(4, 5);
     play_skill(CARD_LITTLE_RED_HOOD_MOVE_1, CARD_MOVE_3);
-    CHECK_LOSS(FOE, 6);
     CHECK(!tf_is_legal(&g, 4));
     answer(TF_KNOCK_BACK, 2);
+    CHECK_LOSS(FOE, 6);
     CHECK_EQUAL(FOE->cell, 7);
 }
 
@@ -62,6 +62,34 @@ static void hood_system_reduces_damage(void) {
     CHECK_EQUAL(tf_actor(&g), 1);
     answer(TF_HOOD, 1);
     CHECK_LOSS(FOE, 1);
+}
+
+static void she_answers_when_the_card_is_done(void) {
+    // She has to discard three cards before she may use one to reduce the damage.
+    scene(TF_LITTLE_RED_HOOD, TF_LITTLE_RED_HOOD);
+    unlock(1, CARD_LITTLE_RED_HOOD_META_DEFENSE);
+    give(1, CARD_LITTLE_RED_HOOD_ATTACK_3);
+    give(1, CARD_LITTLE_RED_HOOD_ATTACK_2);
+    give(1, CARD_ATTACK_1);
+    give(1, CARD_ATTACK_1);
+    play_ultimate(CARD_LITTLE_RED_HOOD_ULTIMATE_3);
+    answer(TF_KNOCK_BACK, 0);
+    answer(TF_DISCARD, 1);
+    answer(TF_DISCARD, 2);
+    answer(TF_DISCARD, 2);
+    CHECK_LOSS(FOE, 0);
+    answer(TF_HOOD, 1);
+    CHECK_LOSS(FOE, 1);
+
+    // The card that Mulan takes at the edge cannot help any more.
+    scene(TF_MULAN, TF_LITTLE_RED_HOOD);
+    stand(7, 8);
+    unlock(1, CARD_LITTLE_RED_HOOD_META_DEFENSE);
+    give(1, CARD_LITTLE_RED_HOOD_ATTACK_3);
+    play_skill(CARD_MULAN_ATTACK_1, CARD_ATTACK_1);
+    answer(TF_SWITCH_SIDE, 0);
+    CHECK_EQUAL(FOE->hand.size, 0);
+    CHECK_LOSS(FOE, 2);
 }
 
 static void cache_keeps_a_card(void) {
@@ -119,6 +147,7 @@ void test_red_hood(void) {
     shields_strike_back_next_turn();
     discarded_skills_add_damage_and_range();
     hood_system_reduces_damage();
+    she_answers_when_the_card_is_done();
     cache_keeps_a_card();
     ultimates();
 }

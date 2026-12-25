@@ -14,9 +14,9 @@ static void searches_draw(void) {
     give(0, CARD_ATTACK_1);
     give(0, CARD_MOVE_1);
     play_skill(CARD_DOROTHY_DEFENSE_2, CARD_DEFENSE_2);
+    answer(TF_SWAP_BASIC, 1);
+    answer(TF_SWAP_BASIC, 1);
     CHECK_LOSS(FOE, 2);
-    answer(TF_SWAP_BASIC, 1);
-    answer(TF_SWAP_BASIC, 1);
     CHECK_EQUAL(ME->hand.size, 3);
 }
 

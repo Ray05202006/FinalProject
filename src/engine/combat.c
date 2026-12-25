@@ -65,13 +65,9 @@ void tf_damage(game* g, int source, int target, int amount) {
     tf_then(g, TF_DO_DAMAGE, target, source, tf_max(0, amount), 0);
 }
 
-bool tf_strike(game* g, int pid, int range, int amount) {
-    if (!tf_in_range(g, pid, range)) {
-        tf_log(g, "對手不在射程 %d 內", range);
-        return false;
-    }
-    tf_damage(g, pid, tf_enemy(g, pid), amount);
-    return true;
+void tf_strike(game* g, int pid, int range, int amount) {
+    if (tf_in_range(g, pid, range)) tf_damage(g, pid, tf_enemy(g, pid), amount);
+    else tf_log(g, "對手不在射程 %d 內", range);
 }
 
 // Damage from an enemy may be reduced, first by what always applies and then by

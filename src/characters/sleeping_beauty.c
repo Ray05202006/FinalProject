@@ -30,7 +30,7 @@ static bool cannot_defend(const game* g, int me) { return g->players[me].sleepin
 
 static void before_use(game* g, int me) {
     const player* p = &g->players[me];
-    if (g->use.kind == TF_USE_SKILL && g->use.slot == TF_ATTACK && tf_in_range(g, me, 1))
+    if (g->use.kind == TF_USE_SKILL && g->use.slot == TF_ATTACK)
         tf_then(g, TF_HURT_SELF, me, g->use.level, 0, 0);
     if (g->use.kind == TF_USE_SKILL && g->use.slot != TF_ATTACK && p->sleeping_beauty.awake)
         tf_then(g, TF_SPEND_AWAKEN, me, 0, 0, 0);
@@ -53,7 +53,8 @@ static void skill(game* g, int me, const tf_use* use) {
             break;
         default:
             if (tf_metas(p, MENTAL_BARRIER)) tf_gain_defense(g, me, use->level);
-            if (tf_strike(g, me, use->level + 1, strength)) tf_then(g, TF_DO_PULL, me, use->o, 0, 0);
+            tf_then(g, TF_DO_PULL, me, use->o, 0, 0);
+            tf_strike(g, me, use->level + 1, strength);
             break;
     }
 }

@@ -51,8 +51,8 @@ static void skill(game* g, int me, const tf_use* use) {
             reveal(g, me, use->level);
             break;
         default:
-            tf_strike(g, me, use->o, use->level);
             tf_then(g, TF_PURGE, me, 0, 0, 0);
+            tf_strike(g, me, use->o, use->level);
             if (use->level > 1) tf_make_lasting(g, me);
             break;
     }
