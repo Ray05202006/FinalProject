@@ -26,13 +26,14 @@ static int basic_level(const game* g, int pid, tf_card card, enum tf_slot slot) 
         for (int other = 0; other < g->player_count; other++)
             if (g->players[other].life > 0 && tf_ops(g, other)->blocks_basic &&
                 tf_ops(g, other)->blocks_basic(g, other, card, slot)) return -1;
-        return 0;
+        return 1;
     }
     return ops->basic_level ? ops->basic_level(g, pid, card, slot) : -1;
 }
 
+// Matches work like a general card, but nobody gains energy from playing them.
 int tf_basic_energy(const game* g, int pid, tf_card card, enum tf_slot slot) {
-    return tf_max(0, basic_level(g, pid, card, slot));
+    return tf_info(card)->type == TF_CARD_MATCH ? 0 : tf_max(0, basic_level(g, pid, card, slot));
 }
 
 int tf_basic_value(const game* g, int pid, tf_card card, enum tf_slot slot) {

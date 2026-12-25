@@ -151,11 +151,11 @@
         "name": "火柴",
         "level": 1,
         "type": "match",
-        "attack_value": 0,
-        "defense_value": 0,
-        "move_value": 0,
+        "attack_value": 1,
+        "defense_value": 1,
+        "move_value": 1,
         "energy_cost": 0,
-        "effect": "火柴女孩專用，使用時給予火柴女孩1點能量"
+        "effect": "可以當作通用牌打出，但是不算基本牌，也不會因此獲得能量，使用時給予火柴女孩1點能量"
       }
     ]
   },

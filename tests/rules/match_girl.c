@@ -54,14 +54,18 @@ static void planting_once_and_only_when_adjacent(void) {
 static void matches_feed_her(void) {
     scene(TF_LITTLE_RED_HOOD, TF_MATCH_GIRL);
     play_action(1, CARD_MATCH);
-    CHECK_LOSS(FOE, 0);
+    CHECK_LOSS(FOE, 1);
+    CHECK_EQUAL(ME->energy, 0);
     CHECK_EQUAL(FOE->energy, 1);
+    play_skill(CARD_LITTLE_RED_HOOD_ATTACK_1, CARD_MATCH);
+    CHECK_LOSS(FOE, 1 + 2);
+    CHECK_EQUAL(FOE->energy, 2);
     unlock(1, CARD_MATCH_GIRL_META_LAST_ATTACK);
     give(0, CARD_MATCH);
     CHECK(!tf_is_legal(&g, 1));
     CHECK(tf_is_legal(&g, 2));
     end_my_turn();
-    CHECK_EQUAL(FOE->energy, 3);
+    CHECK_EQUAL(FOE->energy, 4);
 }
 
 static void devils_gaze(void) {
