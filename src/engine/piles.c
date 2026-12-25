@@ -50,25 +50,27 @@ tf_card tf_find_card(int character, enum tf_card_type type, int nth) {
 
 int tf_metas(const player* p, tf_card card) { return tf_count(&p->metamorphosis, card); }
 
+bool tf_ready_deck(game* g, int pid) {
+    player* p = &g->players[pid];
+    if (p->deck.size == 0) {
+        p->deck = p->discard;
+        p->discard.size = 0;
+        tf_shuffle(g, &p->deck);
+    }
+    return p->deck.size > 0;
+}
+
 void tf_draw(game* g, int pid, int count) {
     player* p = &g->players[pid];
     int drawn = 0;
-    for (; drawn < count; drawn++) {
-        if (p->deck.size == 0) {
-            p->deck = p->discard;
-            p->discard.size = 0;
-            tf_shuffle(g, &p->deck);
-        }
-        if (p->deck.size == 0) break;
-        tf_push(&p->hand, tf_take_top(&p->deck));
-    }
+    for (; drawn < count && tf_ready_deck(g, pid); drawn++) tf_push(&p->hand, tf_take_top(&p->deck));
     if (drawn > 0) tf_log(g, "玩家 %d 抽 %d 張牌", pid + 1, drawn);
 }
 
 static void put_in_discard(game* g, int pid, tf_card card, bool from_hand) {
     tf_push(&g->players[pid].discard, card);
     for (int other = 0; other < g->player_count; other++)
-        if (g->players[other].team != g->players[pid].team && tf_ops(g, other)->enemy_discarded)
+        if (tf_opposes(g, other, pid) && tf_ops(g, other)->enemy_discarded)
             tf_ops(g, other)->enemy_discarded(g, other, pid, card, from_hand);
 }
 
@@ -96,10 +98,38 @@ void tf_mill(game* g, int pid, int count) {
 
 void tf_remove_card(game* g, tf_card card) { tf_push(&g->removed, card); }
 
+static int take_all(tf_pile* pile, tf_card card) {
+    int taken = 0;
+    for (int i = pile->size - 1; i >= 0; i--) {
+        if (pile->at[i] != card) continue;
+        tf_take(pile, i);
+        taken++;
+    }
+    return taken;
+}
+
+int tf_confiscate(game* g, int pid, tf_card card) {
+    player* p = &g->players[pid];
+    int in_deck = take_all(&p->deck, card);
+    if (in_deck > 0) tf_shuffle(g, &p->deck);
+    int taken = in_deck + take_all(&p->hand, card) + take_all(&p->discard, card) + take_all(&p->play, card);
+    for (int i = 0; i < p->lasting_count; i++) {
+        if (p->lasting[i].paid != card) continue;
+        p->lasting[i].paid = TF_NO_CARD;
+        taken++;
+    }
+    return taken + (tf_ops(g, pid)->give_up ? tf_ops(g, pid)->give_up(g, pid, card) : 0);
+}
+
 tf_card tf_card_at(const player* p, int32_t value) {
     const tf_pile* pile = value > 0 ? &p->hand : &p->discard;
     int index = (value > 0 ? value : -value) - 1;
     return index >= 0 && index < pile->size ? pile->at[index] : TF_NO_CARD;
+}
+
+bool tf_can_remove(const player* p, int32_t value) {
+    int type = tf_info(tf_card_at(p, value))->type;
+    return type != TF_CARD_NONE && type != TF_CARD_MATCH;
 }
 
 tf_card tf_take_card_at(player* p, int32_t value) {

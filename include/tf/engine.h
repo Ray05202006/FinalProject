@@ -8,13 +8,19 @@
 // The whole interface that front ends, bots and tests use.
 
 typedef struct {
-    uint8_t player_count;  // only 2 is playable so far, see docs/architecture.md
-    uint8_t character[TF_MAX_PLAYERS];
+    uint8_t player_count;  // 2, or 4 for two teams: players 0 and 2 against 1 and 3
+    uint8_t character[TF_MAX_PLAYERS];  // four players need four different ones
+    bool relics;           // play with relic cards
+    bool custom_relics;    // shuffle our own relics in with those of the printed game
     uint64_t seed;         // the same seed and the same answers give the same game
     const tf_listener* listener;
 } tf_setup;
 
+// Returns false for a table that cannot be played, for example with fewer relics
+// than cells.
 bool tf_new_game(game* g, const tf_setup* setup);
+// How many relic cards such a game has.
+int tf_relic_count(bool custom_relics);
 
 // The decision the game waits for and the player who has to make it.
 enum tf_step_kind tf_state(const game* g);
@@ -44,11 +50,20 @@ const char* tf_supply_name(int supply);
 // Tokens and other things that only this player's character has.
 void tf_character_status(const game* g, int pid, char* out, size_t cap);
 
+// The opponent in the same lane. Without one, the other opponent who is left.
 int tf_enemy(const game* g, int pid);
+bool tf_same_lane(const game* g, int a, int b);
 int tf_distance(const game* g, int a, int b);
 // Copies left in a supply, its next card and what that costs the player.
 int tf_supply_left(const game* g, int pid, int supply);
 tf_card tf_supply_top(const game* g, int pid, int supply);
 int tf_supply_cost(const game* g, int pid, int supply);
+
+// The supplies that the opponents of a player buy from. The basic cards keep
+// their numbers; the skill supplies count on from -1 with each opponent.
+int tf_enemy_supply(int owner, int supply);
+bool tf_is_enemy_supply(const game* g, int pid, int number);
+tf_card tf_enemy_supply_top(const game* g, int pid, int number);
+void tf_enemy_supply_name(const game* g, int pid, int number, char* out, size_t cap);
 
 #endif

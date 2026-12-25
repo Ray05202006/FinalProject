@@ -22,6 +22,7 @@ enum {
     MAX_VALUES = 600,
     MAX_GAMES = 4096,
     FAULT_STEP = 40,
+    TRACES = TF_CHARACTER_COUNT + 5,
 };
 
 // The fuzzer picks any legal value, so it reaches corners that no sensible
@@ -29,10 +30,26 @@ enum {
 typedef enum { POLICY_FUZZ, POLICY_EASY, POLICY_NORMAL, POLICY_HARD, POLICY_COUNT } policy;
 static const char* const POLICY_NAMES[] = {"fuzz", "easy", "normal", "hard"};
 static const int SEEDS[] = {3, 2, 1, 0};
+static const int RELIC_SEEDS[] = {1, 1, 0, 0};
+static const int TEAM_GAMES[] = {80, 60, 20, 0};
+static const int TEAM_RELIC_GAMES[] = {40, 30, 10, 0};
+
+// The longer of two names that start alike has to come later.
+typedef enum {
+    MODE_DUEL,
+    MODE_RELICS,
+    MODE_CUSTOM_RELICS,
+    MODE_TEAMS,
+    MODE_TEAM_RELICS,
+    MODE_TEAM_CUSTOM_RELICS,
+    MODE_COUNT
+} game_mode;
+static const char* const MODE_NAMES[] = {"", "relics ", "relics custom ", "teams ", "teams relics ", "teams relics custom "};
 
 typedef struct {
     policy who;
-    int character[2];
+    game_mode kind;
+    int character[TF_MAX_PLAYERS];
     int seed;
 } game_id;
 
@@ -59,7 +76,7 @@ static uint32_t next_random(uint64_t* state, uint32_t bound) {
 
 // Weights favour actions that move a game forward; every action stays reachable.
 static int menu_weight(int32_t action) {
-    static const int WEIGHT[] = {1, 30, 10, 15, 30, 15, 12, 8, 8, 6, 10};
+    static const int WEIGHT[] = {1, 30, 10, 15, 30, 15, 12, 8, 8, 6, 10, 10, 6};
     return WEIGHT[action];
 }
 
@@ -88,14 +105,45 @@ static uint64_t hash_text(uint64_t hash, const char* text) {
     return hash;
 }
 
+static int players_in(game_mode kind) { return kind < MODE_TEAMS ? 2 : 4; }
+static bool has_custom_relics(game_mode kind) { return kind == MODE_CUSTOM_RELICS || kind == MODE_TEAM_CUSTOM_RELICS; }
+static bool has_relics(game_mode kind) { return kind != MODE_DUEL && kind != MODE_TEAMS; }
+
+// Mode, characters and seed, as traces and the command line write them.
+static void describe_table(const game_id* id, char* out, size_t cap) {
+    int length = snprintf(out, cap, "%s", MODE_NAMES[id->kind]);
+    for (int pid = 0; pid < players_in(id->kind); pid++)
+        length += snprintf(out + length, cap - (size_t)length, "%d ", id->character[pid]);
+    snprintf(out + length, cap - (size_t)length, "%d", id->seed);
+}
+
+static bool read_table(const char* text, game_id* id) {
+    int kind = MODE_COUNT - 1;
+    while (strncmp(text, MODE_NAMES[kind], strlen(MODE_NAMES[kind])) != 0) kind--;
+    id->kind = (game_mode)kind;
+    text += strlen(MODE_NAMES[kind]);
+    for (int pid = 0; pid <= players_in(id->kind); pid++) {
+        char* end;
+        long value = strtol(text, &end, 10);
+        if (end == text) return false;
+        if (pid < players_in(id->kind)) id->character[pid] = (int)value;
+        else id->seed = (int)value;
+        text = end;
+    }
+    return true;
+}
+
 static void describe(const game_id* id, char* out, size_t cap) {
-    snprintf(out, cap, "%s %d %d %d", POLICY_NAMES[id->who], id->character[0], id->character[1], id->seed);
+    int length = snprintf(out, cap, "%s ", POLICY_NAMES[id->who]);
+    describe_table(id, out + length, cap - (size_t)length);
 }
 
 static void start(const game_id* id, game* g) {
-    tf_setup setup = {.player_count = 2,
-                      .character = {(uint8_t)id->character[0], (uint8_t)id->character[1]},
+    tf_setup setup = {.player_count = (uint8_t)players_in(id->kind),
+                      .relics = has_relics(id->kind),
+                      .custom_relics = has_custom_relics(id->kind),
                       .seed = (uint64_t)id->seed};
+    for (int pid = 0; pid < setup.player_count; pid++) setup.character[pid] = (uint8_t)id->character[pid];
     if (!tf_new_game(g, &setup)) abort();
 }
 
@@ -107,6 +155,7 @@ static void note_coverage(const game* before, const game* g) {
         for (int i = 0; i < p->play.size; i++) results->used[p->play.at[i]] = 1;
         for (int i = 0; i < p->metamorphosis.size; i++) results->used[p->metamorphosis.at[i]] = 1;
     }
+    for (int i = 0; i < g->relic_discard.size; i++) results->used[g->relic_discard.at[i]] = 1;
     for (int i = 0; i < g->removed.size; i++) results->used[g->removed.at[i]] = 1;
 }
 
@@ -129,7 +178,7 @@ static const char* play_twins(game* g, game* twin, game* other, int32_t choice, 
 static void play(const game_id* id, FILE* trace, char* line) {
     static char dump[DUMP_SIZE];
     static game g, twin, other, before;
-    char key[64], numbers[64];
+    char key[64], table[64], numbers[64];
     int32_t legal[MAX_VALUES];
     int initial[TF_CARD_COUNT], steps = 0, steps_in_turn = 0;
     uint64_t hash = 14695981039346656037ULL;
@@ -138,10 +187,11 @@ static void play(const game_id* id, FILE* trace, char* line) {
     describe(id, key, sizeof(key));
     start(id, &g);
     twin = g;
-    start(&(game_id){POLICY_FUZZ, {id->character[1], id->character[0]}, 99}, &other);
+    start(&(game_id){.character = {id->character[1], id->character[0]}, .seed = 99}, &other);
     count_cards(&g, initial);
     dump_game(&g, dump, sizeof(dump));
-    if (trace) fprintf(trace, "game %d %d %d\n# %s", id->character[0], id->character[1], id->seed, dump);
+    describe_table(id, table, sizeof(table));
+    if (trace) fprintf(trace, "game %s\n# %s", table, dump);
 
     while (!tf_is_over(&g)) {
         int state = tf_state(&g), turn = g.turn_number;
@@ -167,7 +217,7 @@ static void play(const game_id* id, FILE* trace, char* line) {
                      tf_state_name(state), turn, steps);
             return;
         }
-        if (tf_is_over(&other)) start(&(game_id){POLICY_FUZZ, {id->character[1], id->character[0]}, steps}, &other);
+        if (tf_is_over(&other)) start(&(game_id){.character = {id->character[1], id->character[0]}, .seed = steps}, &other);
         note_coverage(&before, &g);
         steps++;
         steps_in_turn = g.turn_number == turn ? steps_in_turn + 1 : 0;
@@ -236,12 +286,40 @@ static void play_all(const game_id* games, int count) {
 
 // ---------------------------------------------------------------- the suite
 
+// Four different characters, drawn by the number of the game.
+static game_id team_game(policy who, game_mode kind, int number) {
+    game_id id = {.who = who, .kind = kind, .seed = number};
+    uint64_t state = (uint64_t)number * 7919 + (uint64_t)who;
+    int left[TF_CHARACTER_COUNT];
+    for (int c = 0; c < TF_CHARACTER_COUNT; c++) left[c] = c;
+    for (int pid = 0; pid < TF_MAX_PLAYERS; pid++) {
+        int pick = pid + (int)next_random(&state, (uint32_t)(TF_CHARACTER_COUNT - pid));
+        id.character[pid] = left[pick];
+        left[pick] = left[pid];
+    }
+    return id;
+}
+
 static int all_games(game_id* out) {
     int count = 0;
     for (int who = 0; who < POLICY_COUNT; who++)
         for (int a = 0; a < TF_CHARACTER_COUNT; a++)
             for (int b = 0; b < TF_CHARACTER_COUNT; b++)
-                for (int seed = 1; seed <= SEEDS[who]; seed++) out[count++] = (game_id){(policy)who, {a, b}, seed};
+                for (int seed = 1; seed <= SEEDS[who]; seed++)
+                    out[count++] = (game_id){.who = (policy)who, .character = {a, b}, .seed = seed};
+    for (int who = 0; who < POLICY_COUNT; who++)
+        for (int i = 1; i <= TEAM_GAMES[who]; i++) out[count++] = team_game((policy)who, MODE_TEAMS, i);
+    for (int custom = 0; custom < 2; custom++) {
+        for (int who = 0; who < POLICY_COUNT; who++)
+            for (int pair = 0; pair < TF_CHARACTER_COUNT * TF_CHARACTER_COUNT * RELIC_SEEDS[who]; pair++)
+                out[count++] = (game_id){.who = (policy)who,
+                                         .kind = custom ? MODE_CUSTOM_RELICS : MODE_RELICS,
+                                         .character = {pair / TF_CHARACTER_COUNT, pair % TF_CHARACTER_COUNT},
+                                         .seed = 1};
+        for (int who = 0; who < POLICY_COUNT; who++)
+            for (int i = 1; i <= TEAM_RELIC_GAMES[who]; i++)
+                out[count++] = team_game((policy)who, custom ? MODE_TEAM_CUSTOM_RELICS : MODE_TEAM_RELICS, 100 + i);
+    }
     return count;
 }
 
@@ -255,9 +333,13 @@ static FILE* open_golden(const char* name, const char* mode) {
     return file;
 }
 
-// Every character once in each seat, readable step by step and replayable.
-static game_id trace_game(int character) {
-    return (game_id){POLICY_EASY, {character, (character + 3) % TF_CHARACTER_COUNT}, 1};
+// Readable step by step and replayable: every character once in each seat, and
+// some games of four, the last ones with relics.
+static game_id trace_game(int number) {
+    if (number == TF_CHARACTER_COUNT + 4) return team_game(POLICY_EASY, MODE_TEAM_CUSTOM_RELICS, number);
+    if (number == TF_CHARACTER_COUNT + 3) return team_game(POLICY_EASY, MODE_TEAM_RELICS, number);
+    if (number >= TF_CHARACTER_COUNT) return team_game(POLICY_EASY, MODE_TEAMS, number);
+    return (game_id){.who = POLICY_EASY, .character = {number, (number + 3) % TF_CHARACTER_COUNT}, .seed = 1};
 }
 
 static char* render_trace(const game_id* id) {
@@ -331,10 +413,10 @@ static int run_suite(bool record) {
     }
     fclose(golden);
 
-    for (int character = 0; character < TF_CHARACTER_COUNT && failures == 0; character++) {
+    for (int number = 0; number < TRACES && failures == 0; number++) {
         char name[64];
-        game_id id = trace_game(character);
-        snprintf(name, sizeof(name), "trace_%d.txt", character);
+        game_id id = trace_game(number);
+        snprintf(name, sizeof(name), "trace_%d.txt", number);
         char* actual = render_trace(&id);
         if (record) {
             FILE* file = open_golden(name, "w");
@@ -364,11 +446,11 @@ static int replay(const char* path) {
     static char row[DUMP_SIZE];
     static game g;
     char state[64];
-    game_id id = {POLICY_FUZZ, {0, 0}, 0};
+    game_id id = {.who = POLICY_FUZZ};
     int value, steps = 0;
     FILE* file = fopen(path, "r");
     if (!file || !fgets(row, sizeof(row), file) ||
-        sscanf(row, "game %d %d %d", &id.character[0], &id.character[1], &id.seed) != 3) {
+        strncmp(row, "game ", 5) != 0 || !read_table(row + 5, &id)) {
         fprintf(stderr, "%s is not a trace\n", path);
         return 2;
     }
@@ -388,22 +470,26 @@ static int replay(const char* path) {
     return 0;
 }
 
-static int single_game(char** argv) {
-    game_id id = {POLICY_FUZZ, {atoi(argv[1]), atoi(argv[2])}, atoi(argv[3])};
+static int usage(void) {
+    fprintf(stderr,
+            "playtest [--golden DIR] [--inject FAULT] check | record | game POLICY TABLE SEED | replay FILE\n"
+            "TABLE: [relics [custom]] CHAR CHAR | teams [relics [custom]] CHAR CHAR CHAR CHAR\n"
+            "POLICY: fuzz easy normal hard\n"
+            "FAULT: crash illegal endless stuck invariant result\n");
+    return 2;
+}
+
+static int single_game(int argc, char** argv) {
+    game_id id = {.who = POLICY_FUZZ};
+    char table[128] = "";
+    for (int i = 1; i < argc; i++) snprintf(table + strlen(table), sizeof(table) - strlen(table), "%s ", argv[i]);
+    if (!read_table(table, &id)) return usage();
     for (int who = 0; who < POLICY_COUNT; who++)
         if (strcmp(argv[0], POLICY_NAMES[who]) == 0) id.who = (policy)who;
     char line[LINE_SIZE];
     play(&id, stdout, line);
     printf("result %s\n", line);
     return is_failure(line);
-}
-
-static int usage(void) {
-    fprintf(stderr,
-            "playtest [--golden DIR] [--inject FAULT] check | record | game POLICY CHAR CHAR SEED | replay FILE\n"
-            "POLICY: fuzz easy normal hard\n"
-            "FAULT: crash illegal endless stuck invariant result\n");
-    return 2;
 }
 
 int main(int argc, char** argv) {
@@ -425,6 +511,6 @@ int main(int argc, char** argv) {
     if (strcmp(argv[i], "check") == 0) return run_suite(false);
     if (strcmp(argv[i], "record") == 0) return run_suite(true);
     if (strcmp(argv[i], "replay") == 0 && i + 1 < argc) return replay(argv[i + 1]);
-    if (strcmp(argv[i], "game") == 0 && i + 4 < argc) return single_game(argv + i + 1);
+    if (strcmp(argv[i], "game") == 0 && i + 1 < argc) return single_game(argc - i - 1, argv + i + 1);
     return usage();
 }

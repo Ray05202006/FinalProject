@@ -22,7 +22,10 @@ static int tentacles_at(const game* g, int me, int cell) {
     return count;
 }
 
-static bool on_tentacle(const game* g, int me, int who) { return tentacles_at(g, me, g->players[who].cell) > 0; }
+// Her tentacles are always in the same lane as she is.
+static bool on_tentacle(const game* g, int me, int who) {
+    return tf_same_lane(g, me, who) && tentacles_at(g, me, g->players[who].cell) > 0;
+}
 
 static void put_tentacle(game* g, int me, int index, int cell) {
     player* p = &g->players[me];
@@ -31,7 +34,7 @@ static void put_tentacle(game* g, int me, int index, int cell) {
     if (index >= p->mermaid.tentacle_count) p->mermaid.tentacle_count++;
     tf_log(g, "一個觸手位於第 %d 格", cell + 1);
     int enemy = tf_enemy(g, me);
-    if (moved && g->players[enemy].cell == cell && tf_metas(p, PURIFYING_TIDE)) tf_lose_life(g, enemy, 1);
+    if (moved && tf_same_lane(g, me, enemy) && g->players[enemy].cell == cell && tf_metas(p, PURIFYING_TIDE)) tf_lose_life(g, enemy, 1);
 }
 
 static void set_up(game* g, int me) { put_tentacle(g, me, 0, g->players[me].cell); }
@@ -44,8 +47,8 @@ static void skill(game* g, int me, const tf_use* use) {
             if (on_tentacle(g, me, me)) tf_gain_energy(g, me, use->level);
             break;
         case TF_DEFENSE:
-            if (on_tentacle(g, me, enemy)) tf_damage(g, me, enemy, use->o);
             tf_then(g, TF_RIDE_TENTACLE, me, use->level, 0, 0);
+            if (on_tentacle(g, me, enemy)) tf_damage(g, me, enemy, use->o);
             break;
         default:
             if (use->o > 0) tf_then(g, TF_PICK_TENTACLE, me, use->o, 0, 0);
@@ -72,13 +75,17 @@ static int basic_level(const game* g, int me, tf_card card, enum tf_slot slot) {
     return fits ? tf_info(card)->level : -1;
 }
 
+static bool reaches_relic(const game* g, int me, int cell) {
+    return tf_metas(&g->players[me], MYSTIC_RESONANCE) && on_tentacle(g, me, me) && tentacles_at(g, me, cell) > 0;
+}
+
 static int reduce_damage(const game* g, int me) {
     const player* p = &g->players[me];
     return (tf_metas(p, MYSTIC_RESONANCE) && on_tentacle(g, me, me) ? 1 : 0) + p->mermaid.carried;
 }
 
 static void arrived(game* g, int me, int who) {
-    if (g->players[who].team != g->players[me].team && tf_metas(&g->players[me], PURIFYING_TIDE))
+    if (tf_metas(&g->players[me], PURIFYING_TIDE))
         tf_lose_life(g, who, tentacles_at(g, me, g->players[who].cell));
 }
 
@@ -109,15 +116,13 @@ static void turn_end(game* g, int me) {
     if (awakened(g, me)) tf_lose_life(g, me, 1);
 }
 
-static bool is_fuel(tf_card card) {
-    return tf_info(card)->type == TF_CARD_MOVE || tf_info(card)->type == TF_CARD_GENERAL;
-}
+static void defeated(game* g, int me) { g->players[me].mermaid.tentacle_count = 0; }
 
 static bool can_act(const game* g, int me) {
     const player* p = &g->players[me];
     if (p->mermaid.tentacle_count == 0) return false;
     for (int i = 0; i < p->hand.size; i++)
-        if (is_fuel(p->hand.at[i])) return true;
+        if (tf_fits(g, p->hand.at[i], TF_MOVE)) return true;
     return false;
 }
 
@@ -142,6 +147,7 @@ const character_ops tf_mermaid = {
     .attacks_anywhere = attacks_anywhere,
     .basic_level = basic_level,
     .skills_are_basics = awakened,
+    .reaches_relic = reaches_relic,
     .reduce_damage = reduce_damage,
     .arrived = arrived,
     .unlock = unlock,
@@ -150,6 +156,7 @@ const character_ops tf_mermaid = {
     .can_act = can_act,
     .act = act,
     .act_name = "移動觸手",
+    .defeated = defeated,
     .status = status,
 };
 
@@ -163,8 +170,7 @@ void tf_run_tide(game* g, tf_step step) {
 // ---------------------------------------------------------------- decisions
 
 bool tf_legal_place_tentacle(const game* g, tf_step step, int32_t value) {
-    (void)value;
-    return g->players[step.player].mermaid.tentacle_count < TF_MAX_TENTACLES;
+    return value <= g->cells && g->players[step.player].mermaid.tentacle_count < TF_MAX_TENTACLES;
 }
 void tf_choose_place_tentacle(game* g, tf_step step, int32_t value) {
     put_tentacle(g, step.player, g->players[step.player].mermaid.tentacle_count, value - 1);
@@ -195,15 +201,14 @@ void tf_choose_pick_tentacle(game* g, tf_step step, int32_t value) {
 // a: farthest distance, b: which tentacle
 bool tf_legal_move_tentacle(const game* g, tf_step step, int32_t value) {
     return value != 0 && abs(value) <= step.a &&
-           tf_is_cell(g->players[step.player].mermaid.tentacle[step.b] + value);
+           tf_is_cell(g, g->players[step.player].mermaid.tentacle[step.b] + value);
 }
 void tf_choose_move_tentacle(game* g, tf_step step, int32_t value) {
     put_tentacle(g, step.player, step.b, g->players[step.player].mermaid.tentacle[step.b] + value);
 }
 
 bool tf_legal_tentacle_fuel(const game* g, tf_step step, int32_t value) {
-    const player* p = &g->players[step.player];
-    return value == 0 || (value <= p->hand.size && is_fuel(p->hand.at[value - 1]));
+    return value == 0 || tf_hand_fits(g, step.player, value, TF_MOVE);
 }
 void tf_choose_tentacle_fuel(game* g, tf_step step, int32_t value) {
     if (value == 0) return;

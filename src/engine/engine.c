@@ -55,11 +55,38 @@ static void decide(game* g, int32_t value) {
     reverse_from(g, first);
 }
 
+static bool ends_a_card(int kind) {
+    return kind == TF_MENU || kind == TF_DO_END_TURN || kind == TF_DO_NEXT_TURN || kind == TF_DO_START_TURN;
+}
+
+// A defeated player neither decides nor does anything any more. Cards that this
+// player was looking at go back where they came from.
+static void skip_step(game* g) {
+    tf_step step = g->steps[--g->step_count];
+    if (step.kind != TF_KEEP_REVEALED && step.kind != TF_STACK_REVEALED) return;
+    while (g->revealed.size > 0) tf_push(&g->players[step.a].deck, tf_take_top(&g->revealed));
+}
+
 // Runs automatic steps, and decisions that leave no choice, until a player has
 // to decide. The menu always waits, because only its player may end a turn.
 static void settle(game* g) {
     while (g->winner < 0) {
+        // Nothing is left when the player whose turn it was is defeated.
+        if (g->step_count == 0) tf_then(g, TF_DO_NEXT_TURN, g->turn_player, 0, 0, 0);
         tf_step step = current_step(g);
+        if (g->players[step.player].life == 0 && step.kind != TF_DO_NEXT_TURN) {
+            skip_step(g);
+            continue;
+        }
+        if (ends_a_card(step.kind)) {
+            tf_face(g);
+            if (tf_must_regroup(g)) {
+                int fallen = g->players[g->last_fallen].team, pid = 0;
+                while (g->players[pid].team != fallen || g->players[pid].life == 0) pid++;
+                tf_then(g, TF_DO_REGROUP, pid, 0, 0, 0);
+                continue;
+            }
+        }
         if (step.kind < TF_DECISION_COUNT) {
             int32_t values[2];
             int count = tf_legal_values(g, values, 2);
@@ -100,16 +127,23 @@ static void deal(game* g, int pid) {
 }
 
 bool tf_new_game(game* g, const tf_setup* setup) {
-    if (setup->player_count != 2) return false;
-    for (int pid = 0; pid < setup->player_count; pid++)
+    if (setup->player_count != 2 && setup->player_count != 4) return false;
+    for (int pid = 0; pid < setup->player_count; pid++) {
         if (setup->character[pid] >= TF_CHARACTER_COUNT) return false;
+        for (int other = 0; other < pid && setup->player_count > 2; other++)
+            if (setup->character[other] == setup->character[pid]) return false;
+    }
+
+    int cells = setup->player_count == 2 ? 9 : 11;
+    if (setup->relics && tf_relic_count(setup->custom_relics) < cells) return false;
 
     memset(g, 0, sizeof(*g));
     g->rng = setup->seed;
     g->listener = setup->listener;
     g->player_count = setup->player_count;
-    g->winner = -1;
-    for (int card = 1; card <= TF_BASIC_CARDS; card++) g->supply[card] = 18;
+    g->cells = (uint8_t)cells;
+    g->winner = g->last_fallen = -1;
+    for (int card = 1; card <= TF_BASIC_CARDS; card++) g->supply[card] = g->player_count == 2 ? 12 : 18;
     int first = (int)tf_random(g, g->player_count);
     for (int seat = 0; seat < g->player_count; seat++) g->turn_order[seat] = (int8_t)((first + seat) % g->player_count);
     g->turn_player = g->turn_order[0];
@@ -120,16 +154,19 @@ bool tf_new_game(game* g, const tf_setup* setup) {
         p->character = setup->character[pid];
         p->team = (uint8_t)(pid % 2);
         p->lane = (uint8_t)(pid / 2);
-        p->cell = p->team == 0 ? 3 : 5;
+        p->cell = (uint8_t)tf_starting_cell(g, p->team);
         p->life = p->max_life = ops->life;
         p->max_defense = ops->defense;
         p->ultimate_gate = ops->ultimate_gate;
     }
+    tf_face(g);
     for (int pid = 0; pid < g->player_count; pid++) deal(g, pid);
     for (int pid = 0; pid < g->player_count; pid++)
         if (tf_ops(g, pid)->set_up) tf_ops(g, pid)->set_up(g, pid);
+    if (setup->relics) tf_deal_relics(g, setup->custom_relics);
     for (int seat = 0; seat < g->player_count; seat++)
         tf_then(g, TF_DO_OPENING_HAND, g->turn_order[seat], seat == 0 ? 4 : 6, 0, 0);
+    for (int seat = 0; seat < g->player_count; seat++) tf_then(g, TF_MULLIGAN, g->turn_order[seat], 0, 0, 0);
     tf_then(g, TF_DO_START_TURN, g->turn_player, 0, 0, 0);
     reverse_from(g, 0);
     settle(g);
@@ -169,7 +206,7 @@ const char* tf_prompt(const game* g) { return tf_is_over(g) ? "" : STEPS[current
 // ---------------------------------------------------------------- descriptions
 
 static const char* const MENU_NAMES[] = {"專注", "攻擊", "防禦", "移動", "使用技能", "使用必殺",
-                                         "購買", "蛻變牌", "角色行動", "使用中毒牌", "結束回合"};
+                                         "購買", "蛻變牌", "角色行動", "棄掉中毒牌", "結束回合", "遺跡", "轉換軌道"};
 static const char* const IDENTITY_NAMES[] = {"", "紅心皇后", "瘋帽子", "柴郡貓"};
 
 const char* tf_supply_name(int supply) {
@@ -183,15 +220,22 @@ tf_card tf_value_card(const game* g, int32_t value) {
     const player* p = &g->players[step.player];
     const player* enemy = &g->players[tf_enemy(g, step.player)];
     int index = (value < 0 ? -value : value) - 1;
+    if (step.kind == TF_APPLY_EFFECT) return (tf_card)step.a;
+    if (step.kind == TF_MENU) return value == 11 ? g->relic[p->cell] : TF_NO_CARD;
     switch (STEPS[step.kind].choice) {
         case TF_CHOICE_CARD: return tf_card_at(p, value);
+        case TF_CHOICE_CARD_KIND: return (tf_card)value;
+        case TF_CHOICE_RELIC: return g->relic[index];
         case TF_CHOICE_BASIC: return value < 0 ? TF_NO_CARD : p->hand.at[index];
         case TF_CHOICE_ENEMY_DISCARD: return enemy->discard.at[index];
         case TF_CHOICE_OWN_DISCARD: return p->discard.at[index];
         case TF_CHOICE_ULTIMATE: return p->ultimates.at[index];
         case TF_CHOICE_METAMORPHOSIS: return p->metamorphosis.at[index];
         case TF_CHOICE_SHOWN: return g->shown.at[index];
+        case TF_CHOICE_REVEALED: return g->revealed.at[index];
+        case TF_CHOICE_POISON: return p->snow_white.poison.at[p->snow_white.poison.size - 1 - index];
         case TF_CHOICE_SUPPLY: return tf_supply_top(g, step.player, value);
+        case TF_CHOICE_ENEMY_SUPPLY: return tf_enemy_supply_top(g, step.player, value);
         case TF_CHOICE_SKILL_SUPPLY: return tf_supply_top(g, step.player, -value);
         default: return TF_NO_CARD;
     }
@@ -215,6 +259,8 @@ void tf_describe(const game* g, int32_t value, char* out, size_t cap) {
         snprintf(out, cap, "%s", value == 8 && act_name ? act_name : MENU_NAMES[value]);
     } else if (choice == TF_CHOICE_YES_NO) {
         snprintf(out, cap, "%s", value ? "是" : "否");
+    } else if (choice == TF_CHOICE_EFFECT) {
+        snprintf(out, cap, "%s：%s", tf_info((tf_card)step.a)->name, value ? "發動" : "不發動");
     } else if (choice == TF_CHOICE_AMOUNT) {
         snprintf(out, cap, "%d", value);
     } else if (choice == TF_CHOICE_DISTANCE && value != 0) {
@@ -223,6 +269,8 @@ void tf_describe(const game* g, int32_t value, char* out, size_t cap) {
         snprintf(out, cap, "%s", value < 0 ? "左" : "右");
     } else if (choice == TF_CHOICE_CELL) {
         snprintf(out, cap, "第 %d 格", value);
+    } else if (choice == TF_CHOICE_RELIC) {
+        snprintf(out, cap, "第 %d 格：%s", value, tf_info(g->relic[index])->name);
     } else if (choice == TF_CHOICE_IDENTITY) {
         snprintf(out, cap, "%s", IDENTITY_NAMES[value]);
     } else if (value == 0) {
@@ -234,8 +282,11 @@ void tf_describe(const game* g, int32_t value, char* out, size_t cap) {
     } else if (choice == TF_CHOICE_TENTACLE) {
         snprintf(out, cap, "第 %d 格的觸手", p->mermaid.tentacle[index] + 1);
     } else if (choice == TF_CHOICE_TOKEN) {
-        snprintf(out, cap, "%s上的%s色命運", tf_supply_name(p->scheherazade.token_at[index]),
-                 p->scheherazade.token_red[index] ? "紅" : "藍");
+        char supply[64];
+        tf_enemy_supply_name(g, step.player, p->scheherazade.token_at[index], supply, sizeof(supply));
+        snprintf(out, cap, "%s上的%s色命運", supply, p->scheherazade.token_red[index] ? "紅" : "藍");
+    } else if (choice == TF_CHOICE_ENEMY_SUPPLY) {
+        tf_enemy_supply_name(g, step.player, value, out, cap);
     } else {
         snprintf(out, cap, "%s%s", choice == TF_CHOICE_CARD && value < 0 ? "棄牌堆 " : "",
                  tf_info(tf_value_card(g, value))->name);
@@ -256,7 +307,7 @@ void tf_hide(game* g, int viewer, uint64_t seed) {
     g->listener = NULL;
     for (int pid = 0; pid < g->player_count; pid++) {
         player* p = &g->players[pid];
-        if (p->team != g->players[viewer].team) {
+        if (pid != viewer) {
             int hand = p->hand.size;
             while (p->hand.size > 0) tf_push(&p->deck, tf_take_top(&p->hand));
             tf_shuffle(g, &p->deck);
@@ -265,4 +316,5 @@ void tf_hide(game* g, int viewer, uint64_t seed) {
             tf_shuffle(g, &p->deck);
         }
     }
+    tf_shuffle(g, &g->relic_deck);
 }

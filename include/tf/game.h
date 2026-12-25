@@ -13,7 +13,7 @@
 enum {
     TF_MAX_PLAYERS = 4,
     TF_LANES = 2,
-    TF_CELLS = 9,
+    TF_MAX_CELLS = 11,
     TF_MAX_ENERGY = 25,
     TF_BASIC_CARDS = 10,      // ids 1..10 are the basic supply
     TF_PILE_CAPACITY = 320,   // more than every card in the box
@@ -46,6 +46,7 @@ typedef struct {
     uint8_t lane;
     uint8_t cell;
     uint8_t character;  // enum tf_character
+    int8_t foe;         // the opponent that cards mean by "the enemy", see tf_enemy
     uint8_t life, max_life;
     uint8_t defense, max_defense;
     uint8_t energy;
@@ -69,7 +70,7 @@ typedef struct {
     struct {
         uint8_t tokens;
         bool awake;
-        bool daydream;
+        uint8_t daydream;                 // cards that it may still draw
         bool bled, gifted;                // once each turn
         uint8_t burst_count;
         struct {
@@ -81,6 +82,7 @@ typedef struct {
         bool wonderful_day;
         bool party;
         uint8_t parties_in_a_row;
+        bool wonderland_used;             // by the defense skill in progress
     } alice;
     struct {
         uint8_t ki;
@@ -106,6 +108,7 @@ typedef struct {
     struct {
         int8_t token_at[TF_MAX_DESTINY];  // supply number, see tf_supply_*
         bool token_red[TF_MAX_DESTINY];
+        int8_t token_left[TF_MAX_DESTINY];  // supplies that all tokens leave this turn
         uint8_t token_count;
         bool opened;
     } scheherazade;
@@ -136,11 +139,13 @@ typedef struct {
 typedef struct game {
     uint64_t rng;
     uint8_t player_count;
+    uint8_t cells;         // length of the board: 9, or 11 for four players
     int8_t turn_order[TF_MAX_PLAYERS];
     uint8_t turn_index;
     int8_t turn_player;
     uint16_t turn_number;
     int8_t winner;         // winning team, or -1
+    int8_t last_fallen;    // player who was defeated last, or -1
     bool acted;            // focusing is only possible before anything else
 
     player players[TF_MAX_PLAYERS];
@@ -148,6 +153,11 @@ typedef struct game {
     tf_pile removed;
     tf_pile revealed;      // cards lifted from a deck while someone decides about them
     tf_pile shown;         // cards shown from a hand; the cards themselves stay there
+
+    bool relics;           // whether the relic mode is on
+    bool relic_used;       // once each turn
+    tf_card relic[TF_MAX_CELLS];  // lies beside the cell, for both lanes
+    tf_pile relic_deck, relic_discard;
 
     tf_use use;
     tf_use previous;       // the action or skill used just before, if nothing else happened since

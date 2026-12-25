@@ -16,11 +16,21 @@ static void turn_start(game* g, int me) {
     for (int slot = 0; slot < TF_CACHES; slot++) g->players[me].red_hood.filled[slot] = false;
 }
 
+static int extra_range(const game* g, int me, tf_card skill, int skill_index) {
+    const player* p = &g->players[me];
+    int most = 0;
+    if (tf_skill_slot(skill) == TF_DEFENSE || !tf_metas(p, MUTANT_SENSE)) return 0;
+    for (int i = 0; i < p->hand.size; i++)
+        if (i != skill_index && tf_is_skill(p->hand.at[i])) most = tf_max(most, tf_info(p->hand.at[i])->level);
+    return most;
+}
+
 static void before_use(game* g, int me) {
     const player* p = &g->players[me];
     if (g->use.kind != TF_USE_SKILL || g->use.slot == TF_DEFENSE) return;
-    if (tf_metas(p, OVERLOAD_BURN)) tf_then(g, TF_OVERLOAD, me, 0, 0, 0);
+    // The range first, because without it the skill may not reach the enemy at all.
     if (tf_metas(p, MUTANT_SENSE)) tf_then(g, TF_SENSE, me, 0, 0, 0);
+    if (tf_metas(p, OVERLOAD_BURN)) tf_then(g, TF_OVERLOAD, me, 0, 0, 0);
 }
 
 static void skill(game* g, int me, const tf_use* use) {
@@ -28,12 +38,12 @@ static void skill(game* g, int me, const tf_use* use) {
         case TF_ATTACK: tf_strike(g, me, use->level + use->range_bonus, use->level + use->o + use->bonus); break;
         case TF_DEFENSE:
             tf_strike(g, me, use->level, use->level);
-            tf_gain_defense(g, me, 1);
+            tf_gain_defense(g, me, use->o);
             tf_make_lasting(g, me);
             break;
         default:
-            if (tf_strike(g, me, use->level + use->range_bonus, use->level + use->bonus))
-                tf_then(g, TF_KNOCK_BACK, me, use->o, 0, 0);
+            tf_then(g, TF_KNOCK_BACK, me, use->o, 0, 0);
+            tf_strike(g, me, use->level + use->range_bonus, use->level + use->bonus);
             break;
     }
 }
@@ -45,9 +55,9 @@ static void lasting(game* g, int me, tf_lasting effect) {
 }
 
 static bool can_use_ultimate(const game* g, int me, tf_card card) {
-    (void)me;
     if (card != SYSTEM_INVASION) return true;
-    return g->previous.kind == TF_USE_ACTION || (g->previous.kind == TF_USE_SKILL && g->previous.slot != TF_DEFENSE);
+    bool defense_skill = g->previous.kind == TF_USE_SKILL && g->previous.slot == TF_DEFENSE;
+    return !defense_skill && tf_can_repeat(g, me, &g->previous);
 }
 
 static void ultimate(game* g, int me, tf_card card) {
@@ -56,9 +66,10 @@ static void ultimate(game* g, int me, tf_card card) {
     } else if (card == SYSTEM_INVASION) {
         g->use = g->previous;
         tf_repeat_use(g, me);
-    } else if (tf_strike(g, me, 3, 3)) {
+    } else {
         tf_then(g, TF_KNOCK_BACK, me, 3, 0, 0);
         tf_then(g, TF_DISCARD, tf_enemy(g, me), 3, 0, 0);
+        tf_strike(g, me, 3, 3);
     }
 }
 
@@ -92,6 +103,17 @@ static void use_metamorphosis(game* g, int me, int index) {
     tf_then(g, TF_STORE_CARD, me, cache_slot(p, index), 0, 0);
 }
 
+static int give_up(game* g, int me, tf_card card) {
+    tf_card* cache = g->players[me].red_hood.cache;
+    int taken = 0;
+    for (int slot = 0; slot < TF_CACHES; slot++) {
+        if (cache[slot] != card) continue;
+        cache[slot] = TF_NO_CARD;
+        taken++;
+    }
+    return taken;
+}
+
 static void status(const game* g, int me, char* out, size_t cap) {
     const tf_card* cache = g->players[me].red_hood.cache;
     snprintf(out, cap, "板載緩存：%s %s %s", cache[0] ? tf_info(cache[0])->name : "空",
@@ -104,6 +126,7 @@ const character_ops tf_red_hood = {
     .defense = 6,
     .ultimate_gate = 15,
     .turn_start = turn_start,
+    .extra_range = extra_range,
     .before_use = before_use,
     .skill = skill,
     .lasting = lasting,
@@ -112,6 +135,7 @@ const character_ops tf_red_hood = {
     .answer_damage = answer_damage,
     .can_use_metamorphosis = can_use_metamorphosis,
     .use_metamorphosis = use_metamorphosis,
+    .give_up = give_up,
     .status = status,
 };
 
@@ -136,8 +160,12 @@ void tf_choose_overload(game* g, tf_step step, int32_t value) {
     g->use.bonus = (int16_t)(g->use.bonus + discard_skill(g, step.player, value));
 }
 
+// The enemy has to be in range in the end.
 bool tf_legal_sense(const game* g, tf_step step, int32_t value) {
-    return is_skill_in_hand(&g->players[step.player], value);
+    const player* p = &g->players[step.player];
+    if (!is_skill_in_hand(p, value)) return false;
+    int extra = value ? tf_info(p->hand.at[value - 1])->level : 0;
+    return tf_in_range(g, step.player, tf_info(g->use.card)->range + extra);
 }
 void tf_choose_sense(game* g, tf_step step, int32_t value) {
     g->use.range_bonus = (int16_t)(g->use.range_bonus + discard_skill(g, step.player, value));

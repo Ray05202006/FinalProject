@@ -41,8 +41,8 @@ static void plant(game* g, int me, int count) {
 }
 
 static void before_use(game* g, int me) {
-    if (g->use.kind == TF_USE_ULTIMATE || g->use.slot != TF_ATTACK || !tf_in_range(g, me, 1)) return;
-    if (tf_metas(&g->players[me], PAINFUL_RITUAL)) g->use.bonus = (int16_t)(g->use.bonus + take_back(g, me, 1) * 2);
+    if (g->use.kind == TF_USE_ULTIMATE || g->use.slot != TF_ATTACK) return;
+    if (tf_metas(&g->players[me], PAINFUL_RITUAL)) tf_offer(g, me, PAINFUL_RITUAL, 0);
     if (g->use.kind == TF_USE_SKILL) tf_then(g, TF_BOOST, me, 0, 0, 0);
 }
 
@@ -52,10 +52,11 @@ static void skill(game* g, int me, const tf_use* use) {
         case TF_DEFENSE:
             tf_gain_defense(g, me, 1);
             tf_then(g, TF_TRADE_LIFE, me, use->level, 0, 0);
-            if (tf_metas(&g->players[me], INDULGENT_DESIRE)) tf_then(g, TF_DO_DRAW, me, take_back(g, me, 1), 0, 0);
+            if (tf_metas(&g->players[me], INDULGENT_DESIRE)) tf_offer(g, me, INDULGENT_DESIRE, 0);
             break;
         default:
-            if (tf_strike(g, me, use->level, use->level)) tf_then(g, TF_RECYCLE_MATCHES, me, use->o, use->level, 0);
+            tf_then(g, TF_RECYCLE_MATCHES, me, use->o, use->level, 0);
+            tf_strike(g, me, use->level, use->level);
             break;
     }
 }
@@ -63,8 +64,21 @@ static void skill(game* g, int me, const tf_use* use) {
 static void hurt(game* g, int me, int source, int lost) {
     (void)lost;
     if (source == me || !tf_metas(&g->players[me], DEVILS_GAZE)) return;
-    take_back(g, me, 1);
+    tf_offer(g, me, DEVILS_GAZE, 0);
     tf_then(g, TF_DRIFT, me, 0, 0, 0);
+}
+
+// All three effects take one match back; two of them give something for it.
+static bool can_apply(const game* g, int me, tf_card card, int x) {
+    (void)card;
+    (void)x;
+    return tf_count(&g->players[tf_enemy(g, me)].discard, CARD_MATCH) > 0;
+}
+static void apply(game* g, int me, tf_card card, int x) {
+    (void)x;
+    take_back(g, me, 1);
+    if (card == PAINFUL_RITUAL) g->use.bonus = (int16_t)(g->use.bonus + 2);
+    if (card == INDULGENT_DESIRE) tf_draw(g, me, 1);
 }
 
 static bool can_act(const game* g, int me) {
@@ -84,7 +98,7 @@ static void ultimate(game* g, int me, tf_card card) {
         tf_strike(g, me, 1, (g->players[me].energy + 1) / 2);
     } else if (card == CURSE_OF_GREED) {
         tf_then(g, TF_CURSE, me, 0, 0, 0);
-    } else if (tf_in_range(g, me, 3)) {
+    } else {
         int before = tf_count(&g->players[enemy].discard, CARD_MATCH);
         tf_mill(g, enemy, 6);
         tf_strike(g, me, 3, tf_count(&g->players[enemy].discard, CARD_MATCH) - before);
@@ -107,6 +121,18 @@ static bool blocks_basic(const game* g, int me, tf_card card, enum tf_slot slot)
     return card == CARD_MATCH && tf_metas(&g->players[me], PRANKS[slot]);
 }
 
+// Her matches leave the game together with her.
+static void defeated(game* g, int me) {
+    for (int pid = 0; pid < g->player_count; pid++)
+        g->players[me].match_girl.matches =
+            (uint8_t)(g->players[me].match_girl.matches + tf_confiscate(g, pid, CARD_MATCH));
+}
+
+static void enemy_defeated(game* g, int me, int enemy) {
+    g->players[me].match_girl.matches =
+        (uint8_t)(g->players[me].match_girl.matches + tf_confiscate(g, enemy, CARD_MATCH));
+}
+
 static void status(const game* g, int me, char* out, size_t cap) {
     snprintf(out, cap, "火柴牌庫 %d 張", g->players[me].match_girl.matches);
 }
@@ -121,6 +147,8 @@ const character_ops tf_match_girl = {
     .before_use = before_use,
     .skill = skill,
     .hurt = hurt,
+    .can_apply = can_apply,
+    .apply = apply,
     .can_act = can_act,
     .act = act,
     .act_name = "放置火柴",
@@ -128,6 +156,8 @@ const character_ops tf_match_girl = {
     .enemy_used = enemy_used,
     .enemy_discarded = enemy_discarded,
     .blocks_basic = blocks_basic,
+    .defeated = defeated,
+    .enemy_defeated = enemy_defeated,
     .status = status,
 };
 

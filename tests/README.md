@@ -4,17 +4,18 @@
 
 1. 確認卡牌表和 `assets/cardData.json` 一致。
 2. `tests/rules/`：每個角色的規則逐條檢查，對照 `TwistedFables_Introduction.md`。
-3. `tests/tui_games.py`：透過虛擬終端機用隨機按鍵操作真正的遊戲畫面，每個角色打完一局，中途會改變視窗大小、打開說明和牌堆頁面。
+3. `tests/tui_games.py`：透過虛擬終端機用隨機按鍵操作真正的遊戲畫面，每個角色用四個種子各打完一局一對一和一局有遺跡的 2v2，中途會改變視窗大小、打開說明和牌堆頁面。
 4. `tests/playtest.c`：bot 對 bot 打完整局，從開局打到分出勝負。
 
 | 完整對局 | 說明 |
 | --- | --- |
-| 對局 | 10 x 10 種角色組合。`fuzz` 每組 3 局，從所有合法輸入裡隨機選；`easy` 每組 2 局、`normal` 每組 1 局，由遊戲的 bot 操作 |
+| 對局 | 一對一：10 x 10 種角色組合。`fuzz` 每組 3 局，從所有合法輸入裡隨機選；`easy` 每組 2 局、`normal` 每組 1 局，由遊戲的 bot 操作 |
+| 其他模式 | 2v2 160 局；遺跡模式只用原版的牌，一對一 200 局、2v2 80 局；加上自訂的牌再各打一次；角色由局數決定 |
 | 失敗條件 | 當機、逾時、非法輸入、沒有任何合法輸入、超過回合上限、狀態不變量被破壞 |
 | 不變量 | 生命、能量、防禦不超過上限，位置在場內且不重疊，每一步每一種卡牌的總數都不變 |
 | 狀態隔離 | 每局同時跑一份複本，中間穿插另一局無關的遊戲，兩份狀態必須一致 |
 | 覆蓋 | 每一種選擇和每一張卡牌都至少要在一局裡用到 |
-| golden 檔 | `golden/games.txt` 每局一個 row，雜湊包含每一步的合法輸入、選擇和每回合的狀態；`golden/trace_N.txt` 是角色 N 的逐步紀錄 |
+| golden 檔 | `golden/games.txt` 每局一個 row，雜湊包含每一步的合法輸入、選擇和每回合的狀態；`golden/trace_0.txt` 到 `trace_9.txt` 是各角色的逐步紀錄，10 到 12 是 2v2，13 加上遺跡，14 再加上自訂的遺跡 |
 
 ## 每次 commit 的驗證
 
@@ -33,6 +34,7 @@ make install-hooks
 ```sh
 make build/playtest
 build/playtest game fuzz 3 7 1        # 印出單一局的逐步紀錄
+build/playtest game easy teams relics 0 9 7 3 10
 build/playtest replay FILE            # 重播紀錄並印出最終狀態
 build/playtest --inject stuck check   # 確認測試真的會失敗
 ```

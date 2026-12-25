@@ -21,7 +21,7 @@ static void turn_start(game* g, int me) { gain_ki(g, me, tf_metas(&g->players[me
 
 static void before_use(game* g, int me) {
     const player* p = &g->players[me];
-    bool attack = g->use.kind != TF_USE_ULTIMATE && g->use.slot == TF_ATTACK && tf_in_range(g, me, 1);
+    bool attack = g->use.kind != TF_USE_ULTIMATE && g->use.slot == TF_ATTACK;
     bool move = g->use.kind == TF_USE_ACTION && g->use.slot == TF_MOVE;
     if ((attack && tf_metas(p, KI_THROUGH_THE_BODY)) || (move && tf_metas(p, STRAIGHT_AHEAD)))
         tf_then(g, TF_SPEND_KI, me, 0, 0, 0);
@@ -30,19 +30,19 @@ static void before_use(game* g, int me) {
 static void skill(game* g, int me, const tf_use* use) {
     switch (use->slot) {
         case TF_ATTACK:
-            if (!tf_strike(g, me, 1, use->level + use->o + use->bonus)) break;
             tf_then(g, TF_SWITCH_SIDE, me, 0, 0, 0);
-            tf_then(g, TF_DO_DISCARD_AT_EDGE, me, 0, 0, 0);
+            tf_then(g, TF_DISCARD_AT_EDGE, me, 0, 0, 0);
+            tf_strike(g, me, 1, use->level + use->o + use->bonus);
             break;
         case TF_DEFENSE:
             tf_gain_defense(g, me, use->o);
             g->players[me].mulan.extra_draw = (uint8_t)(g->players[me].mulan.extra_draw + use->level);
             break;
         default:
-            if (!tf_strike(g, me, 1, use->level)) break;
             tf_then(g, TF_DO_PUSH_BACK, me, use->o, 0, 0);
             tf_then(g, TF_STEP_BESIDE, me, 0, 0, 0);
-            tf_then(g, TF_DO_DISCARD_AT_EDGE, me, 0, 0, 0);
+            tf_then(g, TF_DISCARD_AT_EDGE, me, 0, 0, 0);
+            tf_strike(g, me, 1, use->level);
             break;
     }
 }
@@ -67,7 +67,8 @@ static void ultimate(game* g, int me, tf_card card) {
     } else if (card == FACE_THE_CHAOS) {
         tf_then(g, TF_STEP_BESIDE, me, 0, 0, 0);
         gain_ki(g, me, 3);
-    } else if (tf_strike(g, me, 1, p->mulan.ki)) {
+    } else {
+        tf_strike(g, me, 1, p->mulan.ki);
         p->mulan.ki = 0;
     }
 }
@@ -97,13 +98,17 @@ const character_ops tf_mulan = {
     .status = status,
 };
 
-// An enemy at the edge of the board loses a random hand card.
-void tf_run_discard_at_edge(game* g, tf_step step) {
-    int enemy = tf_enemy(g, step.player), cards = g->players[enemy].hand.size;
-    if (tf_at_edge(g, enemy) && cards > 0) tf_discard_hand_card(g, enemy, (int)tf_random(g, (uint32_t)cards));
-}
-
 // ---------------------------------------------------------------- decisions
+
+bool tf_legal_discard_at_edge(const game* g, tf_step step, int32_t value) {
+    int enemy = tf_enemy(g, step.player);
+    return value == 0 || (tf_at_edge(g, enemy) && g->players[enemy].hand.size > 0);
+}
+void tf_choose_discard_at_edge(game* g, tf_step step, int32_t value) {
+    if (value == 0) return;
+    int enemy = tf_enemy(g, step.player);
+    tf_discard_hand_card(g, enemy, (int)tf_random(g, g->players[enemy].hand.size));
+}
 
 bool tf_legal_spend_ki(const game* g, tf_step step, int32_t value) {
     return value <= g->players[step.player].mulan.ki;
@@ -141,11 +146,7 @@ void tf_choose_redraw(game* g, tf_step step, int32_t value) {
 }
 
 bool tf_legal_ki_guard(const game* g, tf_step step, int32_t value) {
-    const player* p = &g->players[step.player];
-    if (value == 0) return true;
-    if (value > p->hand.size) return false;
-    int type = tf_info(p->hand.at[value - 1])->type;
-    return type == TF_CARD_DEFENSE || type == TF_CARD_GENERAL;
+    return value == 0 || tf_hand_fits(g, step.player, value, TF_DEFENSE);
 }
 void tf_choose_ki_guard(game* g, tf_step step, int32_t value) {
     if (value == 0) return;

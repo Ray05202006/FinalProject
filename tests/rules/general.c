@@ -1,14 +1,64 @@
 #include "rules.h"
 
-static void attacks_need_range_but_always_give_energy(void) {
+static void attacks_need_an_enemy_in_range(void) {
     scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
     play_action(1, CARD_ATTACK_2);
     CHECK_LOSS(FOE, 2);
     CHECK_EQUAL(ME->energy, 2);
+    stand(3, 5);
+    give(0, CARD_GENERAL);
+    CHECK(!tf_is_legal(&g, 1));
+    CHECK(tf_is_legal(&g, 2));
+    CHECK(tf_is_legal(&g, 3));
+}
+
+static void skills_need_an_enemy_in_range(void) {
+    scene(TF_SNOW_WHITE, TF_LITTLE_RED_HOOD);
+    stand(3, 5);
+    give(0, CARD_SNOW_WHITE_ATTACK_3);
+    give(0, CARD_ATTACK_3);
+    CHECK(!tf_is_legal(&g, 4));
+    // The basic card can be what makes the range long enough.
+    give(0, CARD_SNOW_WHITE_MOVE_1);
+    give(0, CARD_MOVE_1);
+    CHECK(!tf_is_legal(&g, 4));
+    give(0, CARD_MOVE_2);
+    answer(TF_MENU, 4);
+    CHECK(!tf_is_legal(&g, 1));
+    answer(TF_CHOOSE_SKILL, 3);
+    CHECK(!tf_is_legal(&g, 4));
+    answer(TF_PAY_BASIC, 5);
+    answer(TF_STEP_BESIDE, 1);
+    CHECK_LOSS(FOE, 1);
+
+    scene(TF_MULAN, TF_LITTLE_RED_HOOD);
+    stand(0, 8);
+    play_skill(CARD_MULAN_DEFENSE_1, CARD_DEFENSE_2);
+    CHECK_EQUAL(ME->defense, 2);
+
+    scene(TF_SLEEPING_BEAUTY, TF_LITTLE_RED_HOOD);
+    stand(1, 5);
+    unlock(0, CARD_SLEEPING_BEAUTY_META_ATTACK);
+    give(0, CARD_SLEEPING_BEAUTY_MOVE_2);
+    CHECK(!tf_is_legal(&g, 4));
     stand(2, 5);
-    play_action(1, CARD_ATTACK_3);
-    CHECK_LOSS(FOE, 2);
-    CHECK_EQUAL(ME->energy, 5);
+    CHECK(tf_is_legal(&g, 4));
+}
+
+static void ultimates_need_an_enemy_in_range(void) {
+    scene(TF_SNOW_WHITE, TF_LITTLE_RED_HOOD);
+    stand(3, 5);
+    give(0, CARD_SNOW_WHITE_ULTIMATE_1);
+    CHECK(!tf_is_legal(&g, 5));
+    give(0, CARD_SNOW_WHITE_ULTIMATE_3);
+    answer(TF_MENU, 5);
+    CHECK(!tf_is_legal(&g, 1));
+    CHECK(tf_is_legal(&g, 2));
+
+    scene(TF_KAGUYA, TF_LITTLE_RED_HOOD);
+    stand(0, 8);
+    give(0, CARD_KAGUYA_ULTIMATE_2);
+    CHECK(tf_is_legal(&g, 5));
 }
 
 static void defense_is_capped_and_absorbs_damage(void) {
@@ -59,6 +109,38 @@ static void buying_costs_energy_and_reveals_metamorphosis(void) {
     CHECK_EQUAL(ME->metamorphosis.at[0], CARD_LITTLE_RED_HOOD_META_ATTACK);
     CHECK_EQUAL(tf_supply_cost(&g, 0, -1), 4);
     CHECK_EQUAL(ME->discard.at[ME->discard.size - 1], CARD_LITTLE_RED_HOOD_ATTACK_2);
+}
+
+static void everyone_may_redraw_the_opening_hand_once(void) {
+    tf_setup setup = {.player_count = 2, .character = {TF_LITTLE_RED_HOOD, TF_SNOW_WHITE}, .seed = 1};
+    tf_new_game(&g, &setup);
+    int first = g.turn_order[0];
+    CHECK_EQUAL(tf_state(&g), TF_MULLIGAN);
+    CHECK_EQUAL(tf_actor(&g), first);
+    CHECK_EQUAL(g.players[first].hand.size, 4);
+    CHECK_EQUAL(g.players[1 - first].hand.size, 6);
+    tf_pile before = g.players[first].hand;
+    answer(TF_MULLIGAN, 1);
+    CHECK_EQUAL(tf_actor(&g), 1 - first);
+    CHECK_EQUAL(g.players[first].hand.size, 4);
+    CHECK_EQUAL(g.players[first].deck.size, 8);
+    int same = 0;
+    for (int i = 0; i < 4; i++) same += g.players[first].hand.at[i] == before.at[i];
+    CHECK(same < 4);
+    before = g.players[1 - first].hand;
+    answer(TF_MULLIGAN, 0);
+    CHECK_EQUAL(tf_state(&g), TF_MENU);
+    for (int i = 0; i < 6; i++) CHECK_EQUAL(g.players[1 - first].hand.at[i], before.at[i]);
+}
+
+static void duels_have_fewer_basic_cards(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    CHECK_EQUAL(tf_supply_left(&g, 0, CARD_ATTACK_1), 12 - 2 * 3);
+    CHECK_EQUAL(tf_supply_left(&g, 0, CARD_MOVE_3), 12);
+    CHECK_EQUAL(tf_supply_left(&g, 0, CARD_GENERAL), 12);
+    team_scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE, TF_ALICE, TF_MULAN);
+    CHECK_EQUAL(tf_supply_left(&g, 0, CARD_ATTACK_1), 18 - 4 * 3);
+    CHECK_EQUAL(tf_supply_left(&g, 0, CARD_GENERAL), 18);
 }
 
 static void focus_removes_a_card_and_ends_the_turn(void) {
@@ -116,11 +198,15 @@ static void cancelling_changes_nothing(void) {
 }
 
 void test_general(void) {
-    attacks_need_range_but_always_give_energy();
+    attacks_need_an_enemy_in_range();
+    skills_need_an_enemy_in_range();
+    ultimates_need_an_enemy_in_range();
     defense_is_capped_and_absorbs_damage();
     moves_go_past_the_enemy_but_never_on_top();
     general_cards_count_as_level_one();
     buying_costs_energy_and_reveals_metamorphosis();
+    everyone_may_redraw_the_opening_hand_once();
+    duels_have_fewer_basic_cards();
     focus_removes_a_card_and_ends_the_turn();
     low_life_gives_one_ultimate_once();
     energy_and_defense_reset();

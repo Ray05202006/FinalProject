@@ -27,6 +27,7 @@ static void put_pile(writer* w, const char* name, const tf_pile* pile) {
 static void put_player(writer* w, const game* g, int pid) {
     const player* p = &g->players[pid];
     char status[256];
+    if (g->player_count > 2) put(w, "  lane=%d", p->lane);
     put(w, "  p%d %s life=%d/%d def=%d/%d energy=%d cell=%d", pid, tf_character_name(p->character), p->life,
         p->max_life, p->defense, p->max_defense, p->energy, p->cell);
     tf_character_status(g, pid, status, sizeof(status));
@@ -51,6 +52,12 @@ size_t dump_game(const game* g, char* out, size_t cap) {
     put_pile(&w, "removed", &g->removed);
     put_pile(&w, "revealed", &g->revealed);
     put_pile(&w, "shown", &g->shown);
+    if (g->relics) {
+        put(&w, " relics=");
+        for (int cell = 0; cell < g->cells; cell++) put(&w, cell ? ",%d" : "%d", g->relic[cell]);
+        put_pile(&w, "relicdeck", &g->relic_deck);
+        put_pile(&w, "relicdiscard", &g->relic_discard);
+    }
     put(&w, " rng=%016llx\n", (unsigned long long)g->rng);
     for (int pid = 0; pid < g->player_count; pid++) put_player(&w, g, pid);
     return w.length;
@@ -67,6 +74,9 @@ void count_cards(const game* g, int count[TF_CARD_COUNT]) {
     for (int card = 1; card <= TF_BASIC_CARDS; card++) count[card] += g->supply[card];
     count_pile(&g->removed, count);
     count_pile(&g->revealed, count);
+    count_pile(&g->relic_deck, count);
+    count_pile(&g->relic_discard, count);
+    for (int cell = 0; cell < g->cells; cell++) count[g->relic[cell]]++;
     for (int pid = 0; pid < g->player_count; pid++) {
         const player* p = &g->players[pid];
         const tf_pile* piles[] = {&p->hand,          &p->deck,      &p->discard,   &p->play,      &p->snow_white.poison,
@@ -80,6 +90,13 @@ void count_cards(const game* g, int count[TF_CARD_COUNT]) {
         count[CARD_MATCH] += p->match_girl.matches;
     }
     count[TF_NO_CARD] = 0;
+}
+
+static bool must_meet(const game* g) {
+    int living = 0;
+    for (int pid = 0; pid < g->player_count; pid++) living += g->players[pid].life > 0;
+    int actor = tf_actor(g);
+    return living == 2 && !tf_same_lane(g, actor, tf_enemy(g, actor));
 }
 
 const char* broken_invariant(const game* g, const int initial[TF_CARD_COUNT]) {
@@ -96,7 +113,7 @@ const char* broken_invariant(const game* g, const int initial[TF_CARD_COUNT]) {
         const char* wrong = p->life > p->max_life             ? "life above its maximum"
                             : p->defense > p->max_defense     ? "defense above its maximum"
                             : p->energy > TF_MAX_ENERGY       ? "energy above its maximum"
-                            : p->cell >= TF_CELLS             ? "a player off the board"
+                            : p->cell >= g->cells             ? "a player off the board"
                             : p->mulan.ki > TF_MAX_KI         ? "too much ki"
                             : p->dorothy.combo > TF_MAX_COMBO ? "too many combo tokens"
                                                               : NULL;
@@ -105,10 +122,14 @@ const char* broken_invariant(const game* g, const int initial[TF_CARD_COUNT]) {
             if (p->life > 0 && g->players[other].life > 0 && p->lane == g->players[other].lane &&
                 p->cell == g->players[other].cell)
                 return "two players on one cell";
+        const player* partner = &g->players[(pid + 2) % g->player_count];
+        if (partner != p && p->life > 0 && partner->life > 0 && p->lane == partner->lane) return "partners in one lane";
     }
     if (!tf_is_over(g) && tf_state(g) == TF_MENU) {
         if (g->step_count != 1) return "steps left over behind the menu";
         if (g->revealed.size > 0) return "revealed cards left over";
+        if (g->players[tf_enemy(g, tf_actor(g))].life == 0) return "facing a defeated player";
+        if (must_meet(g)) return "the last two players are in different lanes";
         if (tf_actor(g) != g->turn_player) return "the menu belongs to the wrong player";
     }
     return NULL;

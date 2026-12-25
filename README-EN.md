@@ -1,10 +1,10 @@
 # Twisted Fables
 
-A card battle game written in C, played against the computer in a terminal. All ten fairy tale characters are playable, each with its own skills, ultimate cards, metamorphosis cards and mechanics.
+A card battle game written in C, played against the computer in a terminal, one against one or 2v2, with or without the relic mode. All ten fairy tale characters are playable, each with its own skills, ultimate cards, metamorphosis cards and mechanics.
 
 The rules are in [TwistedFables_Introduction.md](TwistedFables_Introduction.md), and [docs/rules.md](docs/rules.md) lists how the engine reads the unclear ones (both in Chinese).
 
-One against one is playable. For 2v2 only the data structures are prepared, and the relic mode is not implemented.
+In 2v2 the computer plays your partner and both opponents. The relic deck has the ten kinds of the printed game, 50 cards. Ten relics of our own can be switched on. They are off by default and marked 「（自訂）」.
 
 ## Play
 
@@ -27,10 +27,11 @@ The window has to be at least 80 x 24.
 | h | help |
 | q | quit |
 
-The screen only lists what is legal right now. The characters and the strength of the computer can also be given directly. Characters are numbered from 0 in the order of the menu:
+The screen only lists what is legal right now. Any key skips the wait during the computer's turn. The mode, the characters and the strength of the computer can also be given directly. Characters are numbered from 0 in the order of the menu:
 
 ```sh
 ./tui_test --character 3 --enemy 6 --level 2 --seed 42 --log game.log
+./tui_test --teams 1 --relics 1 --custom-relics 0 --character 3 --partner 4
 ```
 
 The same `--seed` and the same choices give the same game.
@@ -38,7 +39,7 @@ The same `--seed` and the same choices give the same game.
 ## Develop
 
 ```sh
-make verify          # rule tests, screen tests and 600 complete games, needs python3
+make verify          # rule tests, screen tests and 1320 complete games, needs python3
 make install-hooks   # from then on every commit runs make verify first
 ```
 

@@ -11,11 +11,13 @@ enum {
     DAYDREAM = CARD_SLEEPING_BEAUTY_ULTIMATE_2,
     BLOODLINE = CARD_SLEEPING_BEAUTY_ULTIMATE_3,
     AWAKEN_LIMIT = 6,
+    DAYDREAM_CARDS = 6,
 };
 
 static void turn_start(game* g, int me) {
     player* p = &g->players[me];
-    p->sleeping_beauty.daydream = p->sleeping_beauty.bled = p->sleeping_beauty.gifted = false;
+    p->sleeping_beauty.bled = p->sleeping_beauty.gifted = false;
+    p->sleeping_beauty.daydream = 0;
     p->sleeping_beauty.burst_count = 0;
 }
 
@@ -28,7 +30,7 @@ static bool cannot_defend(const game* g, int me) { return g->players[me].sleepin
 
 static void before_use(game* g, int me) {
     const player* p = &g->players[me];
-    if (g->use.kind == TF_USE_SKILL && g->use.slot == TF_ATTACK && tf_in_range(g, me, 1))
+    if (g->use.kind == TF_USE_SKILL && g->use.slot == TF_ATTACK)
         tf_then(g, TF_HURT_SELF, me, g->use.level, 0, 0);
     if (g->use.kind == TF_USE_SKILL && g->use.slot != TF_ATTACK && p->sleeping_beauty.awake)
         tf_then(g, TF_SPEND_AWAKEN, me, 0, 0, 0);
@@ -50,10 +52,21 @@ static void skill(game* g, int me, const tf_use* use) {
             p->sleeping_beauty.burst_count++;
             break;
         default:
-            if (tf_metas(p, MENTAL_BARRIER)) tf_gain_defense(g, me, use->level);
-            if (tf_strike(g, me, use->level + 1, strength)) tf_then(g, TF_DO_PULL, me, use->o, 0, 0);
+            if (tf_metas(p, MENTAL_BARRIER)) tf_offer(g, me, MENTAL_BARRIER, use->level);
+            tf_then(g, TF_DO_PULL, me, use->o, 0, 0);
+            tf_strike(g, me, use->level + 1, strength);
             break;
     }
+}
+
+static bool can_apply(const game* g, int me, tf_card card, int x) {
+    (void)card;
+    (void)x;
+    return g->players[me].defense < g->players[me].max_defense;
+}
+static void apply(game* g, int me, tf_card card, int x) {
+    (void)card;
+    tf_gain_defense(g, me, x);
 }
 
 static void after_use(game* g, int me) {
@@ -76,7 +89,9 @@ static void hurt(game* g, int me, int source, int lost) {
             tf_log(g, "睡美人進入覺醒狀態");
         }
     }
-    if (p->sleeping_beauty.daydream) tf_draw(g, me, tf_min(6, lost));
+    int cards = tf_min(p->sleeping_beauty.daydream, lost);
+    p->sleeping_beauty.daydream = (uint8_t)(p->sleeping_beauty.daydream - cards);
+    tf_draw(g, me, cards);
 }
 
 static void spend_tokens(game* g, int me, int count) {
@@ -94,7 +109,7 @@ static void ultimate(game* g, int me, tf_card card) {
         p->sleeping_beauty.tokens = (uint8_t)(p->sleeping_beauty.tokens + 3);
         if (!p->sleeping_beauty.awake) tf_then(g, TF_WAKE_UP, me, 0, 0, 0);
     } else if (card == DAYDREAM) {
-        p->sleeping_beauty.daydream = true;
+        p->sleeping_beauty.daydream = DAYDREAM_CARDS;
         tf_make_lasting(g, me);
     } else {
         tf_heal(g, me, p->sleeping_beauty.tokens);
@@ -125,6 +140,8 @@ const character_ops tf_sleeping_beauty = {
     .before_use = before_use,
     .skill = skill,
     .after_use = after_use,
+    .can_apply = can_apply,
+    .apply = apply,
     .hurt = hurt,
     .ultimate = ultimate,
     .unlock = unlock,

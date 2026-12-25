@@ -12,6 +12,8 @@ enum menu_action {
     MENU_CHARACTER,
     MENU_POISON,
     MENU_END_TURN,
+    MENU_RELIC,
+    MENU_SWITCH_LANE,
 };
 
 static bool hand_has(const game* g, int pid, bool (*fits)(const game* g, int pid, int index)) {
@@ -33,11 +35,22 @@ static bool is_usable_ultimate(const game* g, int pid, int index) {
     tf_card card = g->players[pid].hand.at[index];
     const character_ops* ops = tf_ops(g, pid);
     return tf_info(card)->type == TF_CARD_ULTIMATE && tf_info(card)->owner == g->players[pid].character &&
+           (tf_info(card)->range == TF_ANY_RANGE || tf_in_range(g, pid, tf_info(card)->range)) &&
            (!ops->can_use_ultimate || ops->can_use_ultimate(g, pid, card));
 }
 
 static bool is_poison(const game* g, int pid, int index) {
     return tf_info(g->players[pid].hand.at[index])->type == TF_CARD_POISON;
+}
+
+static bool has_removable_card(const player* p) {
+    for (int i = -p->discard.size; i <= p->hand.size; i++)
+        if (tf_can_remove(p, i)) return true;
+    return false;
+}
+
+static bool is_step(const game* g, int pid, int index) {
+    return tf_fits(g, g->players[pid].hand.at[index], TF_MOVE);
 }
 
 static bool can_buy_from(const game* g, int pid, int supply) {
@@ -52,7 +65,7 @@ static bool can_use_meta(const game* g, int pid, int index) {
 }
 
 // Anything but an action or a skill breaks the link to the one before it.
-static void did_something_else(game* g) {
+void tf_did_something_else(game* g) {
     g->acted = true;
     g->previous.kind = TF_USE_NONE;
 }
@@ -63,10 +76,13 @@ bool tf_legal_menu(const game* g, tf_step step, int32_t value) {
     int pid = step.player;
     const player* p = &g->players[pid];
     switch ((enum menu_action)value) {
-        case MENU_FOCUS: return !g->acted && p->hand.size + p->discard.size > 0;
+        case MENU_FOCUS: return !g->acted && has_removable_card(p);
         case MENU_ATTACK:
         case MENU_DEFEND:
-        case MENU_MOVE: return tf_has_basic(g, pid, (enum tf_slot)(value - MENU_ATTACK), -1) || tf_can_bleed(g, pid, 1);
+        case MENU_MOVE: {
+            enum tf_slot slot = (enum tf_slot)(value - MENU_ATTACK);
+            return tf_action_reaches(g, pid, slot) && (tf_has_basic(g, pid, slot) || tf_can_bleed(g, pid, 1));
+        }
         case MENU_SKILL: return hand_has(g, pid, is_usable_skill);
         case MENU_ULTIMATE: return hand_has(g, pid, is_usable_ultimate);
         case MENU_BUY:
@@ -80,6 +96,8 @@ bool tf_legal_menu(const game* g, tf_step step, int32_t value) {
         case MENU_CHARACTER: return tf_ops(g, pid)->can_act && tf_ops(g, pid)->can_act(g, pid);
         case MENU_POISON: return hand_has(g, pid, is_poison);
         case MENU_END_TURN: return true;
+        case MENU_RELIC: return tf_can_use_relic(g, pid);
+        case MENU_SWITCH_LANE: return tf_can_switch_lane(g, pid) && hand_has(g, pid, is_step);
     }
     return false;
 }
@@ -100,17 +118,19 @@ void tf_choose_menu(game* g, tf_step step, int32_t value) {
         case MENU_BUY: tf_then(g, TF_BUY, pid, 0, 0, 0); break;
         case MENU_METAMORPHOSIS: tf_then(g, TF_USE_METAMORPHOSIS, pid, 0, 0, 0); break;
         case MENU_CHARACTER:
-            did_something_else(g);
+            tf_did_something_else(g);
             tf_ops(g, pid)->act(g, pid);
             break;
         case MENU_POISON: tf_then(g, TF_USE_POISON, pid, 0, 0, 0); break;
+        case MENU_RELIC: tf_then(g, TF_PICK_RELIC, pid, 0, 0, 0); break;
+        case MENU_SWITCH_LANE: tf_then(g, TF_SWITCH_LANE, pid, 0, 0, 0); break;
     }
     tf_then(g, TF_MENU, pid, 0, 0, 0);
 }
 
 // Focusing takes the whole action phase.
 bool tf_legal_focus(const game* g, tf_step step, int32_t value) {
-    return value == 0 || tf_card_at(&g->players[step.player], value) != TF_NO_CARD;
+    return value == 0 || tf_can_remove(&g->players[step.player], value);
 }
 
 void tf_choose_focus(game* g, tf_step step, int32_t value) {
@@ -161,7 +181,7 @@ void tf_choose_play_basic(game* g, tf_step step, int32_t value) {
 // board, or one cell early instead of on top of someone. a: distance
 static int landing_cell(const game* g, int pid, int side, int distance) {
     const player* p = &g->players[pid];
-    int cell = tf_max(0, tf_min(TF_CELLS - 1, p->cell + side * distance));
+    int cell = tf_max(0, tf_min(g->cells - 1, p->cell + side * distance));
     while (cell != p->cell && tf_occupant(g, p->lane, cell) >= 0) cell -= side;
     return cell;
 }
@@ -192,9 +212,10 @@ void tf_choose_choose_skill(game* g, tf_step step, int32_t value) {
 bool tf_legal_pay_basic(const game* g, tf_step step, int32_t value) {
     const player* p = &g->players[step.player];
     if (value == 0) return true;
-    if (value < 0) return tf_can_bleed(g, step.player, -value);
-    return in_hand(p, value) && value - 1 != step.a &&
-           tf_basic_value(g, step.player, p->hand.at[value - 1], tf_skill_slot(p->hand.at[step.a])) >= 0;
+    if (value < 0) return tf_can_bleed(g, step.player, -value) && tf_skill_reaches(g, step.player, step.a, -value);
+    if (!in_hand(p, value) || value - 1 == step.a) return false;
+    int o = tf_basic_value(g, step.player, p->hand.at[value - 1], tf_skill_slot(p->hand.at[step.a]));
+    return o >= 0 && tf_skill_reaches(g, step.player, step.a, o);
 }
 
 void tf_choose_pay_basic(game* g, tf_step step, int32_t value) {
@@ -250,7 +271,7 @@ void tf_choose_buy(game* g, tf_step step, int32_t value) {
     int pid = step.player;
     player* p = &g->players[pid];
     p->energy = (uint8_t)(p->energy - tf_supply_cost(g, pid, value));
-    did_something_else(g);
+    tf_did_something_else(g);
     tf_card card = (tf_card)value;
     if (value > 0) {
         g->supply[value]--;
@@ -260,7 +281,7 @@ void tf_choose_buy(game* g, tf_step step, int32_t value) {
     tf_log(g, "玩家 %d 購買 %s", pid + 1, tf_info(card)->name);
     tf_to_discard(g, pid, card);
     for (int other = 0; other < g->player_count; other++)
-        if (g->players[other].team != p->team && tf_ops(g, other)->enemy_bought)
+        if (tf_opposes(g, other, pid) && tf_ops(g, other)->enemy_bought)
             tf_ops(g, other)->enemy_bought(g, other, pid, value);
 }
 
@@ -270,11 +291,9 @@ bool tf_legal_use_poison(const game* g, tf_step step, int32_t value) {
 
 void tf_choose_use_poison(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
-    tf_card card = tf_take(&g->players[step.player].hand, value - 1);
-    did_something_else(g);
-    tf_log(g, "玩家 %d 使用 %s", step.player + 1, tf_info(card)->name);
-    tf_remove_card(g, card);
-    tf_lose_life(g, step.player, tf_info(card)->level);
+    tf_did_something_else(g);
+    tf_discard_hand_card(g, step.player, value - 1);
+    tf_gain_energy(g, step.player, 1);
 }
 
 bool tf_legal_use_metamorphosis(const game* g, tf_step step, int32_t value) {
@@ -283,8 +302,19 @@ bool tf_legal_use_metamorphosis(const game* g, tf_step step, int32_t value) {
 
 void tf_choose_use_metamorphosis(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
-    did_something_else(g);
+    tf_did_something_else(g);
     tf_ops(g, step.player)->use_metamorphosis(g, step.player, value - 1);
+}
+
+bool tf_legal_switch_lane(const game* g, tf_step step, int32_t value) {
+    return value == 0 || (in_hand(&g->players[step.player], value) && is_step(g, step.player, value - 1));
+}
+
+void tf_choose_switch_lane(game* g, tf_step step, int32_t value) {
+    if (value == 0) return;
+    tf_did_something_else(g);
+    tf_discard_hand_card(g, step.player, value - 1);
+    if (g->players[step.player].life > 0) tf_switch_lane(g, g->players[step.player].team);
 }
 
 // ---------------------------------------------------------------- choices that several cards ask for
@@ -315,7 +345,9 @@ void tf_choose_step_beside(game* g, tf_step step, int32_t value) {
 
 // a: farthest distance
 bool tf_legal_move_enemy(const game* g, tf_step step, int32_t value) {
-    return value >= -step.a && value <= step.a && tf_can_move_by(g, tf_enemy(g, step.player), value);
+    int enemy = tf_enemy(g, step.player);
+    return value == 0 || (value >= -step.a && value <= step.a && tf_same_lane(g, step.player, enemy) &&
+                          tf_can_move_by(g, enemy, value));
 }
 
 void tf_choose_move_enemy(game* g, tf_step step, int32_t value) {
@@ -326,9 +358,7 @@ void tf_choose_move_enemy(game* g, tf_step step, int32_t value) {
 // Decides about the last revealed card. The first one lay on top of the deck, so
 // going backwards puts them back in their old order. a: owner of the deck
 bool tf_legal_keep_revealed(const game* g, tf_step step, int32_t value) {
-    (void)step;
-    (void)value;
-    return g->revealed.size > 0;
+    return g->revealed.size > 0 && (value || g->players[step.a].life > 0);
 }
 
 void tf_choose_keep_revealed(game* g, tf_step step, int32_t value) {
@@ -340,6 +370,16 @@ void tf_choose_keep_revealed(game* g, tf_step step, int32_t value) {
         tf_to_discard(g, step.a, card);
     }
     if (g->revealed.size > 0) tf_then(g, TF_KEEP_REVEALED, step.player, step.a, 0, 0);
+}
+
+// a: farthest distance, b: cards drawn for passing the enemy
+bool tf_legal_glide(const game* g, tf_step step, int32_t value) {
+    return value >= -step.a && value <= step.a && tf_can_move_by(g, step.player, value);
+}
+void tf_choose_glide(game* g, tf_step step, int32_t value) {
+    int me = step.player, enemy = tf_enemy(g, me), side = tf_toward(g, me, enemy);
+    tf_move(g, me, g->players[me].cell + value, TF_BY_SKILL);
+    if (tf_same_lane(g, me, enemy) && tf_toward(g, me, enemy) != side) tf_draw(g, me, step.b);
 }
 
 // ---------------------------------------------------------------- effects that wait for earlier ones

@@ -32,30 +32,23 @@ static void skill(game* g, int me, const tf_use* use) {
     switch (use->slot) {
         case TF_ATTACK: {
             int blocked = tf_max(0, use->o - tf_room_behind(g, me, enemy));
-            if (tf_strike(g, me, 1, use->level + use->o + blocked)) tf_then(g, TF_DO_PUSH_BACK, me, use->o, 0, 0);
+            tf_then(g, TF_DO_PUSH_BACK, me, use->o, 0, 0);
+            tf_strike(g, me, 1, use->level + use->o + blocked);
             break;
         }
         case TF_DEFENSE:
-            tf_strike(g, me, 5 + use->level, use->o);
             tf_then(g, TF_SWAP_BASIC, me, use->level, 0, 0);
+            tf_strike(g, me, 5 + use->level, use->o);
             break;
         // The damage is one more than the number of cells between the two.
         default: tf_strike(g, me, use->level + use->o, tf_distance(g, me, enemy)); break;
     }
 }
 
-static bool has_execution_card(const player* p) {
-    for (int i = 0; i < p->hand.size; i++) {
-        int type = tf_info(p->hand.at[i])->type;
-        if (type == TF_CARD_MOVE || type == TF_CARD_GENERAL) return true;
-    }
-    return false;
-}
-
 static void after_use(game* g, int me) {
     const player* p = &g->players[me];
     if (g->use.kind == TF_USE_SKILL) {
-        if (tf_metas(p, LICENSE_TO_EXECUTE) && has_execution_card(p)) tf_then(g, TF_EXECUTE, me, 0, 0, 0);
+        if (tf_metas(p, LICENSE_TO_EXECUTE)) tf_then(g, TF_EXECUTE, me, 0, 0, 0);
         return;
     }
     bool second_attack = g->use.slot == TF_ATTACK && g->previous.kind == TF_USE_ACTION && g->previous.slot == TF_ATTACK;
@@ -63,7 +56,8 @@ static void after_use(game* g, int me) {
 }
 
 static bool can_use_ultimate(const game* g, int me, tf_card card) {
-    return g->players[me].dorothy.combo > 0 && (card != LION || tf_in_range(g, me, 1));
+    (void)card;
+    return g->players[me].dorothy.combo > 0;
 }
 
 static void ultimate(game* g, int me, tf_card card) { tf_then(g, TF_SPEND_COMBO, me, card, 0, 0); }
@@ -99,8 +93,7 @@ void tf_choose_pack_ultimate(game* g, tf_step step, int32_t value) {
 
 // a: hand index of the skill
 bool tf_legal_combo(const game* g, tf_step step, int32_t value) {
-    const player* p = &g->players[step.player];
-    return value || tf_has_basic(g, step.player, tf_skill_slot(p->hand.at[step.a]), step.a);
+    return value ? tf_skill_reaches(g, step.player, step.a, 0) : tf_can_pay_basic(g, step.player, step.a);
 }
 void tf_choose_combo(game* g, tf_step step, int32_t value) {
     int me = step.player;
@@ -127,16 +120,12 @@ void tf_choose_swap_basic(game* g, tf_step step, int32_t value) {
             return;
         }
     }
-    tf_draw(g, step.player, gone + 1);
+    if (gone > 0) tf_draw(g, step.player, gone + 1);
 }
 
 // a: cells collected so far
 bool tf_legal_execute(const game* g, tf_step step, int32_t value) {
-    const player* p = &g->players[step.player];
-    if (value == 0) return true;
-    if (value > p->hand.size) return false;
-    int type = tf_info(p->hand.at[value - 1])->type;
-    return type == TF_CARD_MOVE || type == TF_CARD_GENERAL;
+    return value == 0 || tf_hand_fits(g, step.player, value, TF_MOVE);
 }
 void tf_choose_execute(game* g, tf_step step, int32_t value) {
     if (value == 0) {

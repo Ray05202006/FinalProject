@@ -7,11 +7,14 @@
 #include "tf/bot.h"
 #include "view.h"
 
-enum { MAX_VALUES = 600 };
+enum { MAX_VALUES = 600, END_TURN = 10 };
 
 typedef struct {
-    int character, enemy, level;  // -1 asks the player, or picks a random enemy
-    int delay;                     // milliseconds before each choice of the computer
+    int character, level;          // -1 asks the player
+    int enemy, partner;            // -1 picks a random character
+    int teams, relics;             // -1 asks the player
+    int custom_relics;             // -1 asks the player of a game with relics
+    int delay;                     // milliseconds before each choice of the computer, -1 for the usual
     uint64_t seed;
     const char* log_path;
 } options;
@@ -44,6 +47,27 @@ static int ask_character(void) {
     return choose_from_list("選擇你的角色", "上下選擇  Enter 確定  q 離開", items, TF_CHARACTER_COUNT);
 }
 
+static bool ask_mode(options* chosen) {
+    static const list_item MODES[] = {
+        {"一對一", "你對一個電腦對手，場地 9 格。"},
+        {"一對一（遺跡模式）", "場地每一格都有一張遺跡牌，可以棄技能牌來觸發。"},
+        {"2v2", "你和電腦隊友對兩個電腦對手，兩條軌道，場地 11 格。"},
+        {"2v2（遺跡模式）", "2v2，加上兩條軌道共用的遺跡牌。"},
+    };
+    int mode = choose_from_list("遊戲模式", "上下選擇  Enter 確定  q 離開", MODES, 4);
+    chosen->teams = mode / 2;
+    chosen->relics = mode % 2;
+    return mode >= 0;
+}
+
+static int ask_custom_relics(void) {
+    static const list_item ITEMS[] = {
+        {"不使用", "只有原版的遺跡牌。"},
+        {"使用", "把自訂的遺跡牌和原版的洗在一起。名稱後面會標明「（自訂）」，場地上則是星號。"},
+    };
+    return choose_from_list("自訂遺跡牌", "上下選擇  Enter 確定  q 離開", ITEMS, 2);
+}
+
 static int ask_level(void) {
     static const char* const NOTES[TF_BOT_LEVELS] = {"照簡單的原則出牌。", "每個選擇都先試想一次結果。",
                                                       "每個選擇都多試想幾次結果。"};
@@ -55,6 +79,46 @@ static int ask_level(void) {
 static bool confirm_quit(void) {
     static const list_item ANSWERS[] = {{"繼續遊戲", ""}, {"離開", "這一局不會保存。"}};
     return choose_from_list("要離開嗎？", "上下選擇  Enter 確定", ANSWERS, 2) == 1;
+}
+
+// Ending the turn comes last, after everything that can still be done.
+static int list_options(const game* g, int32_t* values) {
+    int count = tf_legal_values(g, values, MAX_VALUES);
+    if (tf_state(g) != TF_MENU) return count;
+    for (int i = 0; i + 1 < count; i++) {
+        if (values[i] != END_TURN) continue;
+        values[i] = values[i + 1];
+        values[i + 1] = END_TURN;
+    }
+    return count;
+}
+
+// Waits so that the choices of the computer can be followed. Any key goes on
+// at once. Returns false when the player leaves.
+static bool wait_for_computer(int delay) {
+    timeout(delay);
+    int key = getch();
+    timeout(-1);
+    return key != 'q' || !confirm_quit();
+}
+
+// Different characters for everyone who has none yet.
+static void fill_table(const options* chosen, tf_setup* setup) {
+    int wanted[TF_MAX_PLAYERS] = {chosen->character, chosen->enemy, chosen->partner, -1};
+    uint32_t taken = 0;
+    uint64_t dice = chosen->seed;
+    setup->player_count = chosen->teams == 1 ? 4 : 2;
+    for (int pid = 0; pid < setup->player_count; pid++)
+        if (wanted[pid] >= 0) taken |= 1u << wanted[pid];
+    for (int pid = 0; pid < setup->player_count; pid++) {
+        for (; wanted[pid] < 0; dice = dice / 7 + 1) {
+            int pick = (int)(dice % TF_CHARACTER_COUNT);
+            while (taken & 1u << pick) pick = (pick + 1) % TF_CHARACTER_COUNT;
+            taken |= 1u << pick;
+            wanted[pid] = pick;
+        }
+        setup->character[pid] = (uint8_t)wanted[pid];
+    }
 }
 
 // Lets the player at the keyboard decide. Returns false when they leave.
@@ -75,7 +139,7 @@ static bool ask_player(view* v, int32_t* choice) {
                 }
                 break;
             case 'h': show_help(); break;
-            case 'p': show_piles(v->g, v->viewer); break;
+            case 'p': show_piles(v); break;
             case 'q':
                 if (confirm_quit()) return false;
                 break;
@@ -85,30 +149,33 @@ static bool ask_player(view* v, int32_t* choice) {
     }
 }
 
-static void play(const options* chosen) {
+static bool play(const options* chosen) {
     static game g;
     static journal log;
     static int32_t values[MAX_VALUES];
     if (chosen->log_path) log.file = fopen(chosen->log_path, "w");
     tf_listener listener = journal_listener(&log);
-    tf_setup setup = {.player_count = 2,
-                      .character = {(uint8_t)chosen->character, (uint8_t)chosen->enemy},
+    tf_setup setup = {.relics = chosen->relics == 1,
+                      .custom_relics = chosen->custom_relics == 1,
                       .seed = chosen->seed,
                       .listener = &listener};
-    tf_new_game(&g, &setup);
+    fill_table(chosen, &setup);
+    if (!tf_new_game(&g, &setup)) return false;
+    int delay = chosen->delay >= 0 ? chosen->delay : setup.player_count > 2 ? 200 : 350;
 
     view v = {.g = &g, .viewer = 0, .log = &log, .values = values};
+    uint64_t thoughts = chosen->seed;  // never the same twice, or a bot that goes back to the menu does so forever
     bool leaving = false;
     while (!tf_is_over(&g) && !leaving) {
         int32_t choice = 0;
         if (tf_actor(&g) == v.viewer) {
-            v.count = tf_legal_values(&g, values, MAX_VALUES);
+            v.count = list_options(&g, values);
             leaving = !ask_player(&v, &choice);
         } else {
             v.count = 0;
             draw_game(&v);
-            napms(chosen->delay);
-            choice = tf_bot_choose(&g, (tf_bot_level)chosen->level, chosen->seed + g.turn_number);
+            leaving = !wait_for_computer(delay);
+            choice = tf_bot_choose(&g, (tf_bot_level)chosen->level, ++thoughts);
         }
         if (!leaving) tf_apply(&g, choice);
     }
@@ -120,12 +187,15 @@ static void play(const options* chosen) {
         getch();
     }
     if (log.file) fclose(log.file);
+    return true;
 }
 
 static int usage(void) {
     fprintf(stderr,
-            "tui_test [--character 0-9] [--enemy 0-9] [--level 0-2] [--delay MS] [--seed N] [--log FILE]\n"
-            "Without options the game asks for the character and the level.\n");
+            "tui_test [--character 0-9] [--enemy 0-9] [--partner 0-9] [--teams 0-1] [--relics 0-1]\n"
+            "         [--custom-relics 0-1] [--level 0-2] [--delay MS] [--seed N] [--log FILE]\n"
+            "Without options the game asks for the mode, the character and the level.\n"
+            "In a game of four everyone needs a different character.\n");
     return 2;
 }
 
@@ -135,28 +205,32 @@ static bool read_options(int argc, char** argv, options* out) {
         const char *name = argv[i], *value = argv[i + 1];
         if (strcmp(name, "--character") == 0) out->character = atoi(value);
         else if (strcmp(name, "--enemy") == 0) out->enemy = atoi(value);
+        else if (strcmp(name, "--partner") == 0) out->partner = atoi(value);
+        else if (strcmp(name, "--teams") == 0) out->teams = atoi(value);
+        else if (strcmp(name, "--relics") == 0) out->relics = atoi(value);
+        else if (strcmp(name, "--custom-relics") == 0) out->custom_relics = atoi(value);
         else if (strcmp(name, "--level") == 0) out->level = atoi(value);
         else if (strcmp(name, "--delay") == 0) out->delay = atoi(value);
         else if (strcmp(name, "--seed") == 0) out->seed = strtoull(value, NULL, 10);
         else if (strcmp(name, "--log") == 0) out->log_path = value;
         else return false;
     }
-    return out->character < TF_CHARACTER_COUNT && out->enemy < TF_CHARACTER_COUNT && out->level < TF_BOT_LEVELS;
+    return out->character < TF_CHARACTER_COUNT && out->enemy < TF_CHARACTER_COUNT &&
+           out->partner < TF_CHARACTER_COUNT && out->level < TF_BOT_LEVELS;
 }
 
 int main(int argc, char** argv) {
-    options chosen = {.character = -1, .enemy = -1, .level = -1, .delay = 350, .seed = (uint64_t)time(NULL)};
+    options chosen = {.character = -1, .level = -1, .enemy = -1, .partner = -1, .teams = -1, .relics = -1,
+                      .custom_relics = -1, .delay = -1, .seed = (uint64_t)time(NULL)};
     if (!read_options(argc, argv, &chosen)) return usage();
     if (!screen_open()) return 1;
-    if (chosen.character < 0) chosen.character = ask_character();
-    if (chosen.character >= 0 && chosen.level < 0) chosen.level = ask_level();
-    if (chosen.character >= 0 && chosen.level >= 0) {
-        if (chosen.enemy < 0) {
-            chosen.enemy = (int)(chosen.seed % (TF_CHARACTER_COUNT - 1));
-            if (chosen.enemy >= chosen.character) chosen.enemy++;
-        }
-        play(&chosen);
-    }
+    // Someone who names a character on the command line gets a duel unless told otherwise.
+    bool ready = chosen.character >= 0 || chosen.teams >= 0 || chosen.relics >= 0 || ask_mode(&chosen);
+    if (ready && chosen.relics == 1 && chosen.custom_relics < 0)
+        ready = (chosen.custom_relics = ask_custom_relics()) >= 0;
+    if (ready && chosen.character < 0) ready = (chosen.character = ask_character()) >= 0;
+    if (ready && chosen.level < 0) ready = (chosen.level = ask_level()) >= 0;
+    bool possible = !ready || play(&chosen);
     screen_close();
-    return 0;
+    return possible ? 0 : usage();
 }

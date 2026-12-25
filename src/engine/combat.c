@@ -11,6 +11,18 @@ void tf_check_winner(game* g) {
     tf_log(g, "遊戲結束");
 }
 
+// The cards of a defeated player stay where they are and are out of the game.
+static void defeat(game* g, int pid) {
+    tf_check_winner(g);
+    if (g->winner >= 0) return;
+    g->last_fallen = (int8_t)pid;
+    tf_log(g, "玩家 %d 被擊敗", pid + 1);
+    if (tf_ops(g, pid)->defeated) tf_ops(g, pid)->defeated(g, pid);
+    for (int other = 0; other < g->player_count; other++)
+        if (tf_opposes(g, other, pid) && tf_ops(g, other)->enemy_defeated)
+            tf_ops(g, other)->enemy_defeated(g, other, pid);
+}
+
 static bool is_untouchable(const game* g, int pid) {
     return tf_ops(g, pid)->untouchable && tf_ops(g, pid)->untouchable(g, pid);
 }
@@ -18,12 +30,12 @@ static bool is_untouchable(const game* g, int pid) {
 // Losing life is not damage: neither defense nor answers to damage apply.
 int tf_lose_life(game* g, int pid, int amount) {
     player* p = &g->players[pid];
-    if (is_untouchable(g, pid) || amount <= 0 || g->winner >= 0) return 0;
+    if (is_untouchable(g, pid) || amount <= 0 || p->life == 0 || g->winner >= 0) return 0;
     amount = tf_min(amount, p->life);
     p->life = (uint8_t)(p->life - amount);
     tf_log(g, "玩家 %d 失去 %d 點生命，剩 %d", pid + 1, amount, p->life);
     if (p->life == 0) {
-        tf_check_winner(g);
+        defeat(g, pid);
     } else if (p->life <= p->ultimate_gate && !p->ultimate_taken) {
         p->ultimate_taken = true;
         tf_then(g, TF_TAKE_ULTIMATE, pid, 0, 0, 0);
@@ -34,7 +46,7 @@ int tf_lose_life(game* g, int pid, int amount) {
 void tf_heal(game* g, int pid, int amount) {
     player* p = &g->players[pid];
     amount = tf_min(amount, p->max_life - p->life);
-    if (amount <= 0) return;
+    if (amount <= 0 || p->life == 0) return;
     p->life = (uint8_t)(p->life + amount);
     tf_log(g, "玩家 %d 恢復 %d 點生命", pid + 1, amount);
 }
@@ -53,13 +65,9 @@ void tf_damage(game* g, int source, int target, int amount) {
     tf_then(g, TF_DO_DAMAGE, target, source, tf_max(0, amount), 0);
 }
 
-bool tf_strike(game* g, int pid, int range, int amount) {
-    if (!tf_in_range(g, pid, range)) {
-        tf_log(g, "對手不在射程 %d 內", range);
-        return false;
-    }
-    tf_damage(g, pid, tf_enemy(g, pid), amount);
-    return true;
+void tf_strike(game* g, int pid, int range, int amount) {
+    if (tf_in_range(g, pid, range)) tf_damage(g, pid, tf_enemy(g, pid), amount);
+    else tf_log(g, "對手不在射程 %d 內", range);
 }
 
 // Damage from an enemy may be reduced, first by what always applies and then by

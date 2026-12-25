@@ -8,17 +8,17 @@ static void skills(void) {
     CHECK_EQUAL(ME->energy, 0);
     stand(4, 5);
     play_skill(CARD_LITTLE_RED_HOOD_MOVE_1, CARD_MOVE_3);
-    CHECK_LOSS(FOE, 6);
     CHECK(!tf_is_legal(&g, 4));
     answer(TF_KNOCK_BACK, 2);
+    CHECK_LOSS(FOE, 6);
     CHECK_EQUAL(FOE->cell, 7);
 }
 
 static void shields_strike_back_next_turn(void) {
     scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
-    play_skill(CARD_LITTLE_RED_HOOD_DEFENSE_2, CARD_DEFENSE_1);
+    play_skill(CARD_LITTLE_RED_HOOD_DEFENSE_2, CARD_DEFENSE_3);
     CHECK_LOSS(FOE, 2);
-    CHECK_EQUAL(ME->defense, 1);
+    CHECK_EQUAL(ME->defense, 3);
     end_turn();
     CHECK_LOSS(FOE, 6);
     CHECK_EQUAL(ME->lasting_count, 0);
@@ -32,9 +32,26 @@ static void discarded_skills_add_damage_and_range(void) {
     give(0, CARD_LITTLE_RED_HOOD_DEFENSE_2);
     give(0, CARD_LITTLE_RED_HOOD_DEFENSE_3);
     play_skill(CARD_LITTLE_RED_HOOD_ATTACK_1, CARD_ATTACK_1);
-    answer(TF_OVERLOAD, 2);
     answer(TF_SENSE, 1);
+    answer(TF_OVERLOAD, 1);
     CHECK_LOSS(FOE, 5);
+
+    // Using the skill from too far away obliges her to extend the range.
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    stand(1, 5);
+    unlock(0, CARD_LITTLE_RED_HOOD_META_MOVE);
+    give(0, CARD_LITTLE_RED_HOOD_DEFENSE_1);
+    give(0, CARD_LITTLE_RED_HOOD_ATTACK_2);
+    give(0, CARD_ATTACK_1);
+    CHECK(!tf_is_legal(&g, 4));
+    give(0, CARD_LITTLE_RED_HOOD_MOVE_2);
+    answer(TF_MENU, 4);
+    CHECK(!tf_is_legal(&g, 1));
+    answer(TF_CHOOSE_SKILL, 2);
+    answer(TF_PAY_BASIC, 3);
+    CHECK_LOSS(FOE, 3);
+    CHECK_EQUAL(ME->hand.size, 1);
+    CHECK_EQUAL(ME->hand.at[0], CARD_LITTLE_RED_HOOD_DEFENSE_1);
 }
 
 static void hood_system_reduces_damage(void) {
@@ -45,6 +62,35 @@ static void hood_system_reduces_damage(void) {
     CHECK_EQUAL(tf_actor(&g), 1);
     answer(TF_HOOD, 1);
     CHECK_LOSS(FOE, 1);
+}
+
+static void she_answers_when_the_card_is_done(void) {
+    // She has to discard three cards before she may use one to reduce the damage.
+    scene(TF_LITTLE_RED_HOOD, TF_LITTLE_RED_HOOD);
+    unlock(1, CARD_LITTLE_RED_HOOD_META_DEFENSE);
+    give(1, CARD_LITTLE_RED_HOOD_ATTACK_3);
+    give(1, CARD_LITTLE_RED_HOOD_ATTACK_2);
+    give(1, CARD_ATTACK_1);
+    give(1, CARD_ATTACK_1);
+    play_ultimate(CARD_LITTLE_RED_HOOD_ULTIMATE_3);
+    answer(TF_KNOCK_BACK, 0);
+    answer(TF_DISCARD, 1);
+    answer(TF_DISCARD, 2);
+    answer(TF_DISCARD, 2);
+    CHECK_LOSS(FOE, 0);
+    answer(TF_HOOD, 1);
+    CHECK_LOSS(FOE, 1);
+
+    // The card that Mulan takes at the edge cannot help any more.
+    scene(TF_MULAN, TF_LITTLE_RED_HOOD);
+    stand(7, 8);
+    unlock(1, CARD_LITTLE_RED_HOOD_META_DEFENSE);
+    give(1, CARD_LITTLE_RED_HOOD_ATTACK_3);
+    play_skill(CARD_MULAN_ATTACK_1, CARD_ATTACK_1);
+    answer(TF_SWITCH_SIDE, 0);
+    answer(TF_DISCARD_AT_EDGE, 1);
+    CHECK_EQUAL(FOE->hand.size, 0);
+    CHECK_LOSS(FOE, 2);
 }
 
 static void cache_keeps_a_card(void) {
@@ -78,6 +124,14 @@ static void ultimates(void) {
     play_ultimate(CARD_LITTLE_RED_HOOD_ULTIMATE_2);
     CHECK_LOSS(FOE, 8);
 
+    // An attack is not repeated against an enemy who is out of range by then.
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    play_action(1, CARD_ATTACK_1);
+    give(0, CARD_LITTLE_RED_HOOD_ULTIMATE_2);
+    CHECK(tf_is_legal(&g, 5));
+    stand(2, 5);
+    CHECK(!tf_is_legal(&g, 5));
+
     scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
     stand(2, 5);
     for (int i = 0; i < 4; i++) give(1, CARD_ATTACK_1);
@@ -94,6 +148,7 @@ void test_red_hood(void) {
     shields_strike_back_next_turn();
     discarded_skills_add_damage_and_range();
     hood_system_reduces_damage();
+    she_answers_when_the_card_is_done();
     cache_keeps_a_card();
     ultimates();
 }

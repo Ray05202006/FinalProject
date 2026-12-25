@@ -39,12 +39,24 @@ static void enemy_shows_cards(void) {
     CHECK_EQUAL(tf_actor(&g), 1);
     answer(TF_SHOW_CARD, 1);
     answer(TF_SHOW_CARD, 0);
-    CHECK_LOSS(FOE, 1 + 2 * 2);
     answer(TF_COPY_SHOWN, 1);
     CHECK_EQUAL(ME->discard.at[ME->discard.size - 1], CARD_ATTACK_2);
     CHECK_EQUAL(FOE->hand.size, 3);
     answer(TF_BECOME, 1);
     CHECK_EQUAL(ME->alice.identity, TF_RED_QUEEN);
+    CHECK_LOSS(FOE, 1 + 2 * 2);
+
+    // Off With Her Head may bring the copy into her hand.
+    unlock(0, CARD_ALICE_META_ATTACK);
+    for (int yes = 0; yes < 2; yes++) {
+        ME->hand.size = 0;
+        play_skill(CARD_ALICE_ATTACK_1, CARD_ATTACK_1);
+        answer(TF_SHOW_CARD, 1);
+        answer(TF_SHOW_CARD, 0);
+        answer(TF_COPY_SHOWN, 1);
+        answer(TF_APPLY_EFFECT, yes);
+        CHECK_EQUAL(ME->hand.size, yes);
+    }
 }
 
 static void trick_swaps_a_basic_card(void) {
@@ -52,11 +64,42 @@ static void trick_swaps_a_basic_card(void) {
     as(TF_MAD_HATTER);
     unlock(0, CARD_ALICE_META_DEFENSE);
     give(0, CARD_ATTACK_1);
-    play_skill(CARD_ALICE_DEFENSE_2, CARD_DEFENSE_2);
-    CHECK_EQUAL(ME->defense, 2);
+    play_skill(CARD_ALICE_DEFENSE_1, CARD_DEFENSE_1);  // counts as 2 for the Mad Hatter
+    CHECK_EQUAL(ME->defense, 1);
     answer(TF_REMOVE_BASIC, 1);
+    CHECK(!tf_is_legal(&g, 0));
+    CHECK(!tf_is_legal(&g, CARD_ATTACK_3));
+    answer(TF_GAIN_BASIC, CARD_ATTACK_2);
+    answer(TF_APPLY_EFFECT, 1);
+    CHECK_EQUAL(ME->hand.at[0], CARD_ATTACK_2);
+}
+
+static void higher_tricks_swap_more_cards(void) {
+    scene(TF_ALICE, TF_LITTLE_RED_HOOD);
+    as(TF_MAD_HATTER);
+    unlock(0, CARD_ALICE_META_DEFENSE);
+    for (int i = 0; i < 4; i++) give(0, CARD_ATTACK_1);
+    play_skill(CARD_ALICE_DEFENSE_3, CARD_DEFENSE_3);
+    for (int i = 0; i < 3; i++) answer(TF_REMOVE_BASIC, 1);
+    CHECK_EQUAL(ME->hand.size, 1);
+    // Wonderland brings only one of them into the hand.
     answer(TF_GAIN_BASIC, CARD_ATTACK_3);
-    CHECK_EQUAL(ME->hand.at[0], CARD_ATTACK_3);
+    answer(TF_APPLY_EFFECT, 0);
+    answer(TF_GAIN_BASIC, CARD_MOVE_3);
+    answer(TF_APPLY_EFFECT, 1);
+    answer(TF_GAIN_BASIC, CARD_ATTACK_3);
+    CHECK_EQUAL(tf_state(&g), TF_MENU);
+    CHECK_EQUAL(ME->hand.size, 2);
+    CHECK_EQUAL(ME->hand.at[1], CARD_MOVE_3);
+    CHECK_EQUAL(ME->discard.size, 2);
+
+    // She may stop earlier and gets as many cards as she gave.
+    play_skill(CARD_ALICE_DEFENSE_2, CARD_DEFENSE_1);
+    answer(TF_REMOVE_BASIC, 1);
+    answer(TF_REMOVE_BASIC, 0);
+    answer(TF_GAIN_BASIC, CARD_MOVE_1);
+    answer(TF_APPLY_EFFECT, 0);
+    CHECK_EQUAL(tf_state(&g), TF_MENU);
 }
 
 static void glide_draws_for_passing(void) {
@@ -69,6 +112,19 @@ static void glide_draws_for_passing(void) {
     CHECK_EQUAL(ME->hand.size, 2);
     answer(TF_BECOME, 0);
     CHECK_EQUAL(ME->alice.identity, TF_RED_QUEEN);
+}
+
+static void all_mad_here_needs_a_move_action(void) {
+    scene(TF_ALICE, TF_LITTLE_RED_HOOD);
+    as(TF_CHESHIRE_CAT);
+    unlock(0, CARD_ALICE_META_MOVE);
+    play_skill(CARD_ALICE_MOVE_1, CARD_MOVE_1);
+    answer(TF_GLIDE, 2);
+    CHECK_EQUAL(ME->hand.size, 1);  // from the skill itself
+    play_action(3, CARD_MOVE_1);
+    answer(TF_MOVE_DIRECTION, -1);
+    answer(TF_APPLY_EFFECT, 1);
+    CHECK_EQUAL(ME->hand.size, 2);
 }
 
 static void ultimates(void) {
@@ -102,6 +158,8 @@ void test_alice(void) {
     every_turn_needs_another_identity();
     enemy_shows_cards();
     trick_swaps_a_basic_card();
+    higher_tricks_swap_more_cards();
     glide_draws_for_passing();
+    all_mad_here_needs_a_move_action();
     ultimates();
 }

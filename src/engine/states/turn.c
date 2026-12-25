@@ -7,6 +7,23 @@ void tf_run_opening_hand(game* g, tf_step step) {
     tf_draw(g, step.player, step.a);
 }
 
+// Whoever draws again has to keep the second hand.
+bool tf_legal_mulligan(const game* g, tf_step step, int32_t value) {
+    (void)g;
+    (void)step;
+    (void)value;
+    return true;
+}
+void tf_choose_mulligan(game* g, tf_step step, int32_t value) {
+    if (value == 0) return;
+    player* p = &g->players[step.player];
+    int cards = p->hand.size;
+    while (p->hand.size > 0) tf_push(&p->deck, tf_take_top(&p->hand));
+    tf_shuffle(g, &p->deck);
+    tf_log(g, "玩家 %d 重抽起手牌", step.player + 1);
+    tf_draw(g, step.player, cards);
+}
+
 // What lasts from the last turn works before the clean-up takes the defense away.
 void tf_run_start_turn(game* g, tf_step step) {
     int pid = step.player;
@@ -14,7 +31,7 @@ void tf_run_start_turn(game* g, tf_step step) {
     const character_ops* ops = tf_ops(g, pid);
     g->turn_player = (int8_t)pid;
     g->turn_number++;
-    g->acted = false;
+    g->acted = g->relic_used = false;
     g->use = g->previous = (tf_use){.kind = TF_USE_NONE, .player = (int8_t)pid};
     tf_log(g, "── 第 %d 回合：玩家 %d（%s）──", g->turn_number, pid + 1, ops->name);
     if (ops->lasting)
@@ -49,7 +66,7 @@ void tf_run_end_turn(game* g, tf_step step) {
     clear_play(g, pid);
     if (tf_ops(g, pid)->before_draw) tf_ops(g, pid)->before_draw(g, pid);
     for (int other = 0; other < g->player_count; other++)
-        if (g->players[other].team != g->players[pid].team && tf_ops(g, other)->enemy_before_draw)
+        if (tf_opposes(g, other, pid) && tf_ops(g, other)->enemy_before_draw)
             tf_ops(g, other)->enemy_before_draw(g, other, pid);
     tf_then(g, TF_DO_DRAW_PHASE, pid, 0, 0, 0);
     tf_then(g, TF_DO_AFTER_DRAW, pid, 0, 0, 0);
@@ -78,7 +95,8 @@ static int player_for_seat(const game* g, int seat) {
 
 void tf_run_next_turn(game* g, tf_step step) {
     const character_ops* ops = tf_ops(g, step.player);
-    if (ops->takes_another_turn && ops->takes_another_turn(g, step.player)) {
+    tf_refill_relics(g);
+    if (g->players[step.player].life > 0 && ops->takes_another_turn && ops->takes_another_turn(g, step.player)) {
         tf_then(g, TF_DO_START_TURN, step.player, 0, 0, 0);
         return;
     }

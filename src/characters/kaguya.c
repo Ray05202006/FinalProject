@@ -34,31 +34,33 @@ static void played_basic(game* g, int me, tf_card card, enum tf_slot slot) {
 // Defense cards on top of the deck go to the hand; the rest wait for a decision.
 static void reveal(game* g, int me, int count) {
     player* p = &g->players[me];
-    for (int i = 0; i < count && p->deck.size > 0; i++) {
+    for (int i = 0; i < count && tf_ready_deck(g, me); i++) {
         tf_card card = tf_take_top(&p->deck);
         tf_log(g, "輝夜姬展示 %s", tf_info(card)->name);
         tf_push(tf_info(card)->type == TF_CARD_DEFENSE ? &p->hand : &g->revealed, card);
     }
-    tf_then(g, TF_KEEP_REVEALED, me, me, 0, 0);
+    tf_then(g, TF_STACK_REVEALED, me, me, 0, 0);
 }
 
 static void skill(game* g, int me, const tf_use* use) {
     const player* p = &g->players[me];
     switch (use->slot) {
-        case TF_ATTACK: tf_strike(g, me, 1, use->level + use->o + (p->defense >= 3 ? 1 : 0)); break;
+        case TF_ATTACK: tf_strike(g, me, 1, use->level + use->o + p->defense / 3); break;
         case TF_DEFENSE:
             tf_gain_defense(g, me, use->level + use->o);
             reveal(g, me, use->level);
             break;
         default:
-            tf_strike(g, me, use->o, use->level);
             tf_then(g, TF_PURGE, me, 0, 0, 0);
-            if (use->level > 1) tf_make_lasting(g, me);
+            tf_strike(g, me, use->o, use->level);
+            tf_make_lasting(g, me);
             break;
     }
 }
 
+// All of them mean an enemy in her own lane.
 static void lasting(game* g, int me, tf_lasting effect) {
+    if (!tf_same_lane(g, me, tf_enemy(g, me))) return;
     int enemy = tf_enemy(g, me), level = tf_info(effect.card)->level;
     if (effect.card == DESTINED_JUDGMENT) {
         tf_lose_life(g, enemy, g->players[me].defense - g->players[enemy].defense);
@@ -97,7 +99,7 @@ static bool unlock(game* g, int me, tf_card card) {
 static bool can_use_metamorphosis(const game* g, int me, int index) {
     const player* p = &g->players[me];
     return p->metamorphosis.at[index] == SPIRITUAL_INSTINCT && !p->kaguya.instinct_used &&
-           g->players[tf_enemy(g, me)].defense < p->defense;
+           tf_same_lane(g, me, tf_enemy(g, me)) && g->players[tf_enemy(g, me)].defense < p->defense;
 }
 
 static void use_metamorphosis(game* g, int me, int index) {
@@ -133,9 +135,27 @@ const character_ops tf_kaguya = {
 
 // ---------------------------------------------------------------- decisions
 
+// Puts one revealed card after the other back in any order. a: owner of the deck
+bool tf_legal_stack_revealed(const game* g, tf_step step, int32_t value) {
+    (void)step;
+    return value <= g->revealed.size;
+}
+void tf_choose_stack_revealed(game* g, tf_step step, int32_t value) {
+    if (value == 0) {
+        while (g->revealed.size > 0) {
+            tf_card card = tf_take(&g->revealed, 0);
+            tf_log(g, "玩家 %d 的 %s 被棄掉", step.a + 1, tf_info(card)->name);
+            tf_to_discard(g, step.a, card);
+        }
+        return;
+    }
+    tf_push(&g->players[step.a].deck, tf_take(&g->revealed, value - 1));
+    if (g->revealed.size > 0) tf_then(g, TF_STACK_REVEALED, step.player, step.a, 0, 0);
+}
+
 bool tf_legal_purge(const game* g, tf_step step, int32_t value) {
     const player* p = &g->players[step.player];
-    return value == 0 || (p->life > 1 && tf_card_at(p, value) != TF_NO_CARD);
+    return value == 0 || (p->life > 1 && tf_can_remove(p, value));
 }
 void tf_choose_purge(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
@@ -146,11 +166,7 @@ void tf_choose_purge(game* g, tf_step step, int32_t value) {
 }
 
 bool tf_legal_retaliate(const game* g, tf_step step, int32_t value) {
-    const player* p = &g->players[step.player];
-    if (value == 0) return true;
-    if (value > p->hand.size) return false;
-    int type = tf_info(p->hand.at[value - 1])->type;
-    return type == TF_CARD_ATTACK || type == TF_CARD_GENERAL;
+    return value == 0 || tf_hand_fits(g, step.player, value, TF_ATTACK);
 }
 void tf_choose_retaliate(game* g, tf_step step, int32_t value) {
     if (value == 0) return;

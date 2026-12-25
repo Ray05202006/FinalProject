@@ -22,14 +22,30 @@ static int first_legal(void) {
     return value;
 }
 
-void scene(int my_character, int enemy_character) {
-    tf_setup setup = {.player_count = 2, .character = {(uint8_t)my_character, (uint8_t)enemy_character}};
+static void set_scene(tf_setup setup) {
     do {
         setup.seed++;
         if (!tf_new_game(&g, &setup)) abort();
         while (tf_state(&g) != TF_MENU) tf_apply(&g, first_legal());
     } while (g.turn_player != 0);
-    ME->hand.size = FOE->hand.size = 0;
+    for (int pid = 0; pid < g.player_count; pid++) g.players[pid].hand.size = 0;
+}
+
+void team_scene(int first, int second, int third, int fourth) {
+    set_scene((tf_setup){.player_count = 4,
+                         .character = {(uint8_t)first, (uint8_t)second, (uint8_t)third, (uint8_t)fourth}});
+}
+
+void scene(int my_character, int enemy_character) {
+    set_scene((tf_setup){.player_count = 2, .character = {(uint8_t)my_character, (uint8_t)enemy_character}});
+    stand(4, 5);
+}
+
+void relic_scene(int my_character, int enemy_character) {
+    set_scene((tf_setup){.player_count = 2,
+                         .character = {(uint8_t)my_character, (uint8_t)enemy_character},
+                         .relics = true,
+                         .custom_relics = true});
     stand(4, 5);
 }
 
@@ -107,7 +123,8 @@ void end_turn(void) {
     X(mermaid) \
     X(match_girl) \
     X(dorothy) \
-    X(scheherazade)
+    X(scheherazade) \
+    X(teams) X(relics)
 
 #define DECLARE(name) void test_##name(void);
 SCENES(DECLARE)
