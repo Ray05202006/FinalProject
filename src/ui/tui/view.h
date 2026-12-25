@@ -16,6 +16,6 @@ typedef struct {
 
 void draw_game(const view* v);
 void show_help(void);
-void show_piles(const game* g, int viewer);
+void show_piles(const view* v);
 
 #endif

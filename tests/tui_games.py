@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Play one complete game per character through the real terminal interface.
+"""Play two complete games per character through the real terminal interface:
+a duel, and a game of four with relics.
 
 usage: tui_games.py PROGRAM
 
@@ -36,14 +37,14 @@ def keys(chance):
     return b"".join(pressed)
 
 
-def play(program, character, log):
+def play(program, character, teams, log):
     """Returns what went wrong, or an empty string."""
-    chance = random.Random(character)
+    chance = random.Random(character * 2 + teams)
     child, terminal = pty.fork()
     if child == 0:
         os.environ.update(TERM="xterm-256color", LC_ALL="C.UTF-8")
         os.execv(program, [program, "--character", str(character), "--enemy", str((character + 1) % CHARACTERS),
-                           "--level", "0", "--delay", "0", "--seed", str(character), "--log", log])
+                           "--teams", str(teams), "--relics", str(teams), "--level", "0", "--delay", "0", "--seed", str(character), "--log", log])
     resize(terminal, SIZES[1])
     screen, waiting, started = b"", b"", time.monotonic()
     while time.monotonic() - started < TIMEOUT:
@@ -72,18 +73,19 @@ def main():
     program = os.path.abspath(sys.argv[1])
     failures = 0
     with tempfile.TemporaryDirectory() as folder:
-        players = {}
-        for character in range(CHARACTERS):
+        players = []
+        for number in range(CHARACTERS * 2):
+            character, teams = divmod(number, 2)
             player = os.fork()
             if player == 0:
-                problem = play(program, character, f"{folder}/{character}.log")
+                problem = play(program, character, teams, f"{folder}/{number}.log")
                 if problem:
-                    print(f"character {character}: {problem}", file=sys.stderr, flush=True)
+                    print(f"character {character}, teams {teams}: {problem}", file=sys.stderr, flush=True)
                 os._exit(1 if problem else 0)
-            players[player] = character
+            players.append(player)
         for player in players:
             failures += os.waitpid(player, 0)[1] != 0
-    print(f"{CHARACTERS} games through the terminal, {failures} failed")
+    print(f"{CHARACTERS * 2} games through the terminal, {failures} failed")
     return 1 if failures else 0
 
 
