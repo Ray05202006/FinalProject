@@ -1,124 +1,47 @@
-# Twisted Fables Card Game
+# Twisted Fables
 
-## Project Introduction
-Twisted Fables is a card game implementation featuring characters from reimagined fairy tales such as the Match Girl, Mermaid, and Alice. The game includes character-specific card effects, state transitions, and passive abilities in a turn-based strategy format.
+A card battle game written in C, played against the computer in a terminal. All ten fairy tale characters are playable, each with its own skills, ultimate cards, metamorphosis cards and mechanics.
 
-This project implements the game's core engine, character abilities, card system, state management, and a text-based user interface (TUI) for playing the game.
+The rules are in [TwistedFables_Introduction.md](TwistedFables_Introduction.md), and [docs/rules.md](docs/rules.md) lists how the engine reads the unclear ones (both in Chinese).
 
-## Requirements
+One against one is playable. For 2v2 only the data structures are prepared, and the relic mode is not implemented.
 
-### System Requirements
-- Linux Operating System
-- GCC Compiler (Version 9.0 or higher recommended)
-- Make build system
-- Bash shell
+## Play
 
-### Dependencies
-- Standard C libraries
-- JSON parsing capability (for card data)
+You need a C compiler, make and ncurses. On Ubuntu or Debian:
 
-## Installation
-
-1. Clone the repository:
-```bash
-git clone <repository-url>
-cd FinalProject
-```
-
-2. Ensure you have the required dependencies installed:
-```bash
-# For Ubuntu/Debian systems
-sudo apt-get update
-sudo apt-get install build-essential
-```
-
-## Compilation
-
-### Using Makefile
-The project includes a Makefile for easy compilation:
-
-```bash
-# Compile the entire project
-make all
-
-# Compile specific tests
-make test_match_girl_phase3_4
-make simple_match_girl_test
-make minimal_real_test
-```
-
-### Manual Compilation
-You can also compile individual files using GCC:
-
-```bash
-gcc -g src/<file>.c -o <output_name>
-```
-
-### Running Tests
-There are several test scripts included to verify functionality:
-
-```bash
-# Run card data tests
-./run_carddata_tests.sh
-
-# Run specific test executables
-./simple_match_girl_test
-./test_match_girl_phase3_4
-./minimal_real_test
-```
-
-## Usage Guide
-
-### Game Structure
-The game follows a turn-based structure with the following phases:
-1. Draw Phase
-2. Main Phase
-3. Attack Phase
-4. End Phase
-
-Each character has unique abilities and passive effects that can influence gameplay during these phases.
-
-### Playing the Game
-1. Start the game by running the compiled executable:
-```bash
+```sh
+sudo apt-get install build-essential libncurses-dev
+make
 ./tui_test
 ```
 
-2. Navigate through the text interface using keyboard commands:
-   - Use arrow keys or WASD for navigation
-   - Enter/Space to select cards or actions
-   - Q to quit or return to previous menu
+The window has to be at least 80 x 24.
 
-3. During your turn:
-   - Draw cards in the Draw Phase
-   - Play cards from your hand during the Main Phase
-   - Attack opponent's characters or directly during Attack Phase
-   - End your turn to proceed to opponent's turn
+| Key | What it does |
+| --- | --- |
+| Up, Down | move the selection |
+| Enter, Space | confirm |
+| Esc | go back |
+| p | look at discard piles, metamorphosis cards and supplies |
+| h | help |
+| q | quit |
 
-### Character Abilities
-Each character has unique abilities:
-- **Match Girl**: Fire-based abilities and passive heat generation
-- **Mermaid**: Water manipulation and mobility effects
-- **Alice**: Defense mechanisms and reality-altering cards
+The screen only lists what is legal right now. The characters and the strength of the computer can also be given directly. Characters are numbered from 0 in the order of the menu:
 
-### Debugging and Logs
-The game produces several log files that can be useful for debugging:
-- `engine.log` - Core game engine logs
-- `card_debug.log` - Card interaction details
-- `hand_debug.log` - Hand management operations
-- `tui.log` - Interface events
+```sh
+./tui_test --character 3 --enemy 6 --level 2 --seed 42 --log game.log
+```
 
-## Project Architecture
+The same `--seed` and the same choices give the same game.
 
-The codebase is organized into several key components:
-- `API/` - Core interfaces and data structures
-- `src/` - Main source code for game mechanics
-- `assets/` - Game data files including card information
+## Develop
 
-For detailed technical information about the game's implementation, refer to the documentation files in the `log/` directory.
+```sh
+make verify          # rule tests, screen tests and 600 complete games, needs python3
+make install-hooks   # from then on every commit runs make verify first
+```
 
-## Contributing
-Please refer to the development roadmaps and implementation plans in the `log/` directory for information on ongoing development and future plans.
+See [docs/architecture.md](docs/architecture.md) for the design and [tests/README.md](tests/README.md) for the tests (both in Chinese).
 
-## License
-[License information]
+`log/` holds development notes about the old engine. They do not describe the current code.

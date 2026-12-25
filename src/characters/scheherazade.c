@@ -1,0 +1,218 @@
+#include "engine/rules.h"
+
+#include <stdio.h>
+
+enum {
+    HAND_OF_FATE = CARD_SCHEHERAZADE_META_ATTACK,
+    REWRITTEN_DESIRE = CARD_SCHEHERAZADE_META_DEFENSE,
+    REBUILT_THOUGHT = CARD_SCHEHERAZADE_META_MOVE,
+    TALE_WEAVER = CARD_SCHEHERAZADE_META_LAST,
+    SYSTEM_DELETE = CARD_SCHEHERAZADE_ULTIMATE_1,
+    CANNOT_ESCAPE = CARD_SCHEHERAZADE_ULTIMATE_2,
+    OPENING_TOKENS = 3,
+};
+
+static int tokens_on(const game* g, int me, int supply) {
+    const player* p = &g->players[me];
+    int count = 0;
+    for (int i = 0; i < p->scheherazade.token_count; i++) count += p->scheherazade.token_at[i] == supply;
+    return supply == 0 ? 0 : count;
+}
+
+// A token of the given colour on the supply, or -1.
+static int find_token(const game* g, int me, int supply, bool red) {
+    const player* p = &g->players[me];
+    for (int i = 0; i < p->scheherazade.token_count; i++)
+        if (p->scheherazade.token_at[i] == supply && p->scheherazade.token_red[i] == red) return i;
+    return -1;
+}
+
+static void add_token(game* g, int me, bool on_a_supply_of_its_own) {
+    player* p = &g->players[me];
+    if (p->scheherazade.token_count == TF_MAX_DESTINY) return;
+    int token = p->scheherazade.token_count++;
+    p->scheherazade.token_at[token] = 0;
+    p->scheherazade.token_red[token] = false;
+    tf_then(g, TF_PLACE_TOKEN, me, token, on_a_supply_of_its_own, 0);
+}
+
+static void turn_start(game* g, int me) {
+    player* p = &g->players[me];
+    if (!p->scheherazade.opened) {
+        p->scheherazade.opened = true;
+        for (int i = 0; i < OPENING_TOKENS; i++) add_token(g, me, true);
+        return;
+    }
+    int red = 0;
+    for (int i = 0; i < p->scheherazade.token_count; i++) {
+        red += p->scheherazade.token_red[i];
+        p->scheherazade.token_red[i] = false;
+        tf_then(g, TF_PLACE_TOKEN, me, i, 0, 0);
+    }
+    tf_lose_life(g, tf_enemy(g, me), red);
+}
+
+// Lifts cards from the enemy's deck so that they can be looked at.
+static void reveal(game* g, int me, int count) {
+    player* enemy = &g->players[tf_enemy(g, me)];
+    for (int i = 0; i < count && enemy->deck.size > 0; i++) {
+        tf_push(&g->revealed, tf_take_top(&enemy->deck));
+        tf_log(g, "展示對手的 %s", tf_info(g->revealed.at[g->revealed.size - 1])->name);
+    }
+}
+
+static void skill(game* g, int me, const tf_use* use) {
+    int enemy = tf_enemy(g, me);
+    player* p = &g->players[me];
+    switch (use->slot) {
+        case TF_ATTACK:
+            if (tf_strike(g, me, use->level, use->level + use->o)) tf_then(g, TF_FLIP_TOKEN, me, use->level, 0, 0);
+            break;
+        case TF_DEFENSE:
+            tf_gain_defense(g, me, use->o);
+            tf_then(g, TF_MOVE_TOKEN, me, use->level, 0, 0);
+            tf_make_lasting(g, me);
+            break;
+        default:
+            if (!tf_strike(g, me, use->level, use->level)) break;
+            reveal(g, me, use->o);
+            for (int i = 0; i < g->revealed.size; i++) {
+                int token = find_token(g, me, tf_supply_of(g, enemy, g->revealed.at[i]), false);
+                if (token >= 0) p->scheherazade.token_red[token] = true;
+            }
+            tf_then(g, TF_KEEP_REVEALED, me, enemy, 0, 0);
+            break;
+    }
+}
+
+static void after_use(game* g, int me) {
+    if (g->use.kind == TF_USE_ACTION && g->use.slot == TF_ATTACK && g->use.dealt >= 3 &&
+        tf_metas(&g->players[me], HAND_OF_FATE))
+        tf_then(g, TF_FLIP_TOKEN, me, 1, 0, 0);
+}
+
+static void ultimate(game* g, int me, tf_card card) {
+    if (!tf_in_range(g, me, 3)) return;
+    if (card == SYSTEM_DELETE || card == CANNOT_ESCAPE) {
+        tf_then(g, TF_ERASE_SUPPLY, me, card, 0, 0);
+        tf_then(g, TF_DO_STRIKE, me, 3, 3, 0);
+    } else {
+        tf_then(g, TF_FLIP_TOKEN, me, 3, 1, 0);
+        tf_then(g, TF_DO_STRIKE, me, 3, 0, 0);
+    }
+}
+
+static void enemy_before_draw(game* g, int me, int enemy) {
+    if (!tf_metas(&g->players[me], REBUILT_THOUGHT)) return;
+    reveal(g, me, 2);
+    while (g->revealed.size > 0) {
+        tf_card card = tf_take_top(&g->revealed);
+        int tokens = tokens_on(g, me, tf_supply_of(g, enemy, card));
+        if (tokens > 0) {
+            tf_lose_life(g, enemy, tokens);
+            tf_to_discard(g, enemy, card);
+        } else {
+            tf_push(&g->players[enemy].deck, card);
+        }
+    }
+}
+
+// While one of her nets lasts, every token on a supply makes it more expensive.
+static int buy_surcharge(const game* g, int me, int supply) {
+    const player* p = &g->players[me];
+    for (int i = 0; i < p->lasting_count; i++)
+        if (tf_info(p->lasting[i].card)->type == TF_CARD_SKILL_DEFENSE) return tokens_on(g, me, supply);
+    return 0;
+}
+
+static void enemy_bought(game* g, int me, int enemy, int supply) {
+    player* p = &g->players[me];
+    if (tf_metas(p, REWRITTEN_DESIRE)) tf_lose_life(g, enemy, tokens_on(g, me, supply));
+    int token = find_token(g, me, supply, true);
+    if (token >= 0) p->scheherazade.token_red[token] = false;
+}
+
+static bool unlock(game* g, int me, tf_card card) {
+    if (card != TALE_WEAVER) return false;
+    add_token(g, me, false);
+    return true;
+}
+
+static void status(const game* g, int me, char* out, size_t cap) {
+    const player* p = &g->players[me];
+    int length = snprintf(out, cap, "命運：");
+    for (int i = 0; i < p->scheherazade.token_count && p->scheherazade.token_at[i]; i++)
+        length += snprintf(out + length, cap - (size_t)length, "%s%s ", tf_supply_name(p->scheherazade.token_at[i]),
+                           p->scheherazade.token_red[i] ? "（紅）" : "（藍）");
+}
+
+const character_ops tf_scheherazade = {
+    .name = "山魯佐德",
+    .life = 36,
+    .defense = 6,
+    .ultimate_gate = 18,
+    .turn_start = turn_start,
+    .skill = skill,
+    .after_use = after_use,
+    .ultimate = ultimate,
+    .enemy_before_draw = enemy_before_draw,
+    .buy_surcharge = buy_surcharge,
+    .enemy_bought = enemy_bought,
+    .unlock = unlock,
+    .status = status,
+};
+
+// ---------------------------------------------------------------- decisions
+
+// a: token, b: 1 when it needs a supply without tokens
+bool tf_legal_place_token(const game* g, tf_step step, int32_t value) {
+    const player* p = &g->players[step.player];
+    if (!tf_is_supply(value) || value == p->scheherazade.token_at[step.a]) return false;
+    return !step.b || tokens_on(g, step.player, value) == 0;
+}
+void tf_choose_place_token(game* g, tf_step step, int32_t value) {
+    g->players[step.player].scheherazade.token_at[step.a] = (int8_t)value;
+}
+
+// a: tokens that may still be flipped, b: 1 when each one adds to the damage
+bool tf_legal_flip_token(const game* g, tf_step step, int32_t value) {
+    const player* p = &g->players[step.player];
+    return value == 0 || (value <= p->scheherazade.token_count && !p->scheherazade.token_red[value - 1]);
+}
+void tf_choose_flip_token(game* g, tf_step step, int32_t value) {
+    if (value == 0) return;
+    g->players[step.player].scheherazade.token_red[value - 1] = true;
+    g->use.bonus = (int16_t)(g->use.bonus + step.b);
+    if (step.a > 1) tf_then(g, TF_FLIP_TOKEN, step.player, step.a - 1, step.b, 0);
+}
+
+// a: tokens that may still be moved
+bool tf_legal_move_token(const game* g, tf_step step, int32_t value) {
+    return value <= g->players[step.player].scheherazade.token_count;
+}
+void tf_choose_move_token(game* g, tf_step step, int32_t value) {
+    if (value == 0) return;
+    tf_then(g, TF_PLACE_TOKEN, step.player, value - 1, 0, 0);
+    if (step.a > 1) tf_then(g, TF_MOVE_TOKEN, step.player, step.a - 1, 0, 0);
+}
+
+// a: the ultimate that asks
+bool tf_legal_erase_supply(const game* g, tf_step step, int32_t value) {
+    return tokens_on(g, step.player, value) > 0;
+}
+void tf_choose_erase_supply(game* g, tf_step step, int32_t value) {
+    int me = step.player, enemy = tf_enemy(g, me), found = 0;
+    player* target = &g->players[enemy];
+    if (step.a == CANNOT_ESCAPE) {
+        for (int i = 0; i < target->discard.size; i++) found += tf_supply_of(g, enemy, target->discard.at[i]) == value;
+        g->use.bonus = (int16_t)(g->use.bonus + found * (find_token(g, me, value, true) >= 0 ? 2 : 1));
+        return;
+    }
+    for (int i = target->deck.size - 1; i >= 0; i--) {
+        if (tf_supply_of(g, enemy, target->deck.at[i]) != value) continue;
+        tf_to_discard(g, enemy, tf_take(&target->deck, i));
+        found++;
+    }
+    tf_shuffle(g, &target->deck);
+    g->use.bonus = (int16_t)(g->use.bonus + found);
+}

@@ -1,0 +1,158 @@
+#include <string.h>
+
+#include "rules.h"
+
+bool tf_is_skill(tf_card card) {
+    int type = tf_info(card)->type;
+    return type >= TF_CARD_SKILL_ATTACK && type <= TF_CARD_SKILL_MOVE;
+}
+
+bool tf_is_basic(tf_card card) { return card >= 1 && card <= TF_BASIC_CARDS; }
+
+enum tf_slot tf_skill_slot(tf_card skill) { return (enum tf_slot)(tf_info(skill)->type - TF_CARD_SKILL_ATTACK); }
+
+bool tf_has_skill_card(const player* p) {
+    for (int i = 0; i < p->hand.size; i++)
+        if (tf_is_skill(p->hand.at[i])) return true;
+    return false;
+}
+
+static int basic_level(const game* g, int pid, tf_card card, enum tf_slot slot) {
+    const character_ops* ops = tf_ops(g, pid);
+    int type = tf_info(card)->type;
+    if (type == TF_CARD_ATTACK + (int)slot) return tf_info(card)->level;
+    if (type == TF_CARD_GENERAL) return 1;
+    if (type == TF_CARD_MATCH) {
+        for (int other = 0; other < g->player_count; other++)
+            if (tf_ops(g, other)->blocks_basic && tf_ops(g, other)->blocks_basic(g, other, card, slot)) return -1;
+        return 0;
+    }
+    return ops->basic_level ? ops->basic_level(g, pid, card, slot) : -1;
+}
+
+int tf_basic_energy(const game* g, int pid, tf_card card, enum tf_slot slot) {
+    return tf_max(0, basic_level(g, pid, card, slot));
+}
+
+int tf_basic_value(const game* g, int pid, tf_card card, enum tf_slot slot) {
+    const character_ops* ops = tf_ops(g, pid);
+    int level = basic_level(g, pid, card, slot);
+    if (level <= 0) return level;
+    return tf_max(0, level + (ops->basic_bonus ? ops->basic_bonus(g, pid, slot) : 0));
+}
+
+bool tf_has_basic(const game* g, int pid, enum tf_slot slot, int except_index) {
+    const player* p = &g->players[pid];
+    for (int i = 0; i < p->hand.size; i++)
+        if (i != except_index && tf_basic_value(g, pid, p->hand.at[i], slot) >= 0) return true;
+    return false;
+}
+
+bool tf_can_bleed(const game* g, int pid, int level) {
+    return tf_ops(g, pid)->can_bleed && tf_ops(g, pid)->can_bleed(g, pid, level);
+}
+
+bool tf_can_skip_basic(const game* g, int pid) {
+    return tf_ops(g, pid)->can_skip_basic && tf_ops(g, pid)->can_skip_basic(g, pid);
+}
+
+bool tf_can_pay(const game* g, int pid, int skill_index) {
+    const player* p = &g->players[pid];
+    enum tf_slot slot = tf_skill_slot(p->hand.at[skill_index]);
+    return tf_has_basic(g, pid, slot, skill_index) || tf_can_bleed(g, pid, 1) ||
+           tf_can_skip_basic(g, pid);
+}
+
+static void note_use(game* g, int pid, tf_card card) {
+    for (int other = 0; other < g->player_count; other++)
+        if (g->players[other].team != g->players[pid].team && tf_ops(g, other)->enemy_used)
+            tf_ops(g, other)->enemy_used(g, other, pid, card);
+}
+
+void tf_play_from_hand(game* g, int pid, int index) {
+    player* p = &g->players[pid];
+    tf_card card = tf_take(&p->hand, index);
+    tf_push(&p->play, card);
+    note_use(g, pid, card);
+}
+
+void tf_begin_skill(game* g, int pid, int skill_index, int paid_index, int o) {
+    player* p = &g->players[pid];
+    tf_card skill = p->hand.at[skill_index];
+    tf_card paid = paid_index >= 0 ? p->hand.at[paid_index] : TF_NO_CARD;
+    enum tf_slot slot = tf_skill_slot(skill);
+    g->use = (tf_use){.kind = TF_USE_SKILL,
+                      .player = (int8_t)pid,
+                      .slot = (uint8_t)slot,
+                      .card = skill,
+                      .paid = paid,
+                      .level = tf_info(skill)->level,
+                      .o = (int16_t)o};
+    g->acted = true;
+    tf_log(g, "玩家 %d 使用技能 %s（%s）", pid + 1, tf_info(skill)->name, paid ? tf_info(paid)->name : "沒有基本牌");
+    if (paid && tf_ops(g, pid)->played_basic) tf_ops(g, pid)->played_basic(g, pid, paid, slot);
+    tf_play_from_hand(g, pid, skill_index);
+    if (paid) tf_play_from_hand(g, pid, paid_index > skill_index ? paid_index - 1 : paid_index);
+    tf_repeat_use(g, pid);
+}
+
+void tf_repeat_use(game* g, int pid) {
+    g->use.dealt = g->use.awaken = g->use.range_bonus = g->use.bonus = 0;
+    if (tf_ops(g, pid)->before_use) tf_ops(g, pid)->before_use(g, pid);
+    tf_then(g, g->use.kind == TF_USE_SKILL ? TF_DO_RESOLVE_SKILL : TF_DO_RESOLVE_ACTION, pid, 0, 0, 0);
+    tf_then(g, TF_DO_USE_DONE, pid, 0, 0, 0);
+}
+
+static void take_from_play(player* p, tf_card card) {
+    for (int i = p->play.size - 1; i >= 0; i--) {
+        if (p->play.at[i] != card) continue;
+        tf_take(&p->play, i);
+        return;
+    }
+}
+
+void tf_make_lasting(game* g, int pid) {
+    player* p = &g->players[pid];
+    if (p->lasting_count == TF_MAX_LASTING) return;
+    take_from_play(p, g->use.card);
+    if (g->use.paid) take_from_play(p, g->use.paid);
+    p->lasting[p->lasting_count++] = (tf_lasting){g->use.card, g->use.paid, (uint8_t)g->use.o};
+}
+
+void tf_run_resolve_action(game* g, tf_step step) {
+    int pid = step.player;
+    const character_ops* ops = tf_ops(g, pid);
+    tf_use* use = &g->use;
+    tf_gain_energy(g, pid, use->energy);
+    switch ((enum tf_slot)use->slot) {
+        case TF_ATTACK: {
+            bool anywhere = ops->attacks_anywhere && ops->attacks_anywhere(g, pid);
+            tf_log(g, "玩家 %d 攻擊 %d", pid + 1, use->o + use->bonus);
+            tf_strike(g, pid, anywhere ? TF_CELLS : 1, use->o + use->bonus);
+            break;
+        }
+        case TF_DEFENSE:
+            if (ops->cannot_defend && ops->cannot_defend(g, pid)) break;
+            tf_log(g, "玩家 %d 防禦 %d", pid + 1, use->o);
+            tf_gain_defense(g, pid, use->o);
+            break;
+        default:
+            if (use->o + use->bonus > 0) tf_then(g, TF_MOVE_DIRECTION, pid, use->o + use->bonus, 0, 0);
+            break;
+    }
+}
+
+void tf_run_resolve_skill(game* g, tf_step step) {
+    tf_use use = g->use;
+    tf_ops(g, step.player)->skill(g, step.player, &use);
+}
+
+void tf_run_resolve_ultimate(game* g, tf_step step) {
+    tf_ops(g, step.player)->ultimate(g, step.player, (tf_card)step.a);
+    g->previous.kind = TF_USE_NONE;
+}
+
+void tf_run_use_done(game* g, tf_step step) {
+    if (tf_ops(g, step.player)->after_use) tf_ops(g, step.player)->after_use(g, step.player);
+    g->previous = g->use;
+}

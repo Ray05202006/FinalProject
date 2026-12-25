@@ -1,0 +1,54 @@
+#ifndef TF_ENGINE_H
+#define TF_ENGINE_H
+
+#include <stddef.h>
+
+#include "tf/game.h"
+
+// The whole interface that front ends, bots and tests use.
+
+typedef struct {
+    uint8_t player_count;  // only 2 is playable so far, see docs/architecture.md
+    uint8_t character[TF_MAX_PLAYERS];
+    uint64_t seed;         // the same seed and the same answers give the same game
+    const tf_listener* listener;
+} tf_setup;
+
+bool tf_new_game(game* g, const tf_setup* setup);
+
+// The decision the game waits for and the player who has to make it.
+enum tf_step_kind tf_state(const game* g);
+int tf_actor(const game* g);
+bool tf_is_over(const game* g);
+
+bool tf_is_legal(const game* g, int32_t value);
+// Every legal value in ascending order; returns how many there are.
+int tf_legal_values(const game* g, int32_t* out, int cap);
+// Applies the value and runs the game up to the next decision. Changes nothing
+// and returns false when the value is not legal.
+bool tf_apply(game* g, int32_t value);
+
+// Replaces what the viewer cannot see (the order of the decks, enemy hands) by a
+// random arrangement, so that a bot can plan on a copy without peeking.
+void tf_hide(game* g, int viewer, uint64_t seed);
+
+const char* tf_state_name(int state);
+const char* tf_prompt(const game* g);
+// Writes what a value of the current decision means.
+void tf_describe(const game* g, int32_t value, char* out, size_t cap);
+// The card that a value stands for, or TF_NO_CARD.
+tf_card tf_value_card(const game* g, int32_t value);
+
+const char* tf_character_name(int character);
+const char* tf_supply_name(int supply);
+// Tokens and other things that only this player's character has.
+void tf_character_status(const game* g, int pid, char* out, size_t cap);
+
+int tf_enemy(const game* g, int pid);
+int tf_distance(const game* g, int a, int b);
+// Copies left in a supply, its next card and what that costs the player.
+int tf_supply_left(const game* g, int pid, int supply);
+tf_card tf_supply_top(const game* g, int pid, int supply);
+int tf_supply_cost(const game* g, int pid, int supply);
+
+#endif

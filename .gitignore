@@ -4,12 +4,6 @@ tui_test
 *.o
 obj/
 
-# Test files
-src/testing/*
-!src/testing/test_framework.c
-!src/testing/test_framework.h
-!src/testing/test_main.c
-
 # Log files
 *.log
 engine.log
@@ -50,13 +44,6 @@ log/MATCH_GIRL_REPAIR_IMPLEMENTATION_PLAN.md
 log/MATCH_GIRL_PHASE1_REPAIR_REPORT.md
 test_match_girl_repair.c
 
-# All test executables and source files
-test_*
-*_test
-*_test.c
-minimal_*
-simple_*
-verify_*
 
 # Additional build artifacts
 build/
@@ -75,6 +62,7 @@ obj/
 # Debug files
 *.dSYM/
 *.su
+__pycache__/
 *.idb
 *.pdb
 

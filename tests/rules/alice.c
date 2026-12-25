@@ -1,0 +1,107 @@
+#include "rules.h"
+
+static void as(enum tf_identity identity) { ME->alice.identity = (uint8_t)identity; }
+
+static void identities_change_card_values_but_not_energy(void) {
+    scene(TF_ALICE, TF_LITTLE_RED_HOOD);
+    as(TF_RED_QUEEN);
+    play_action(1, CARD_ATTACK_1);
+    CHECK_LOSS(FOE, 2);
+    CHECK_EQUAL(ME->energy, 1);
+    as(TF_MAD_HATTER);
+    play_action(1, CARD_ATTACK_1);
+    CHECK_LOSS(FOE, 2);
+    play_action(2, CARD_DEFENSE_1);
+    CHECK_EQUAL(ME->defense, 2);
+    as(TF_CHESHIRE_CAT);
+    play_action(3, CARD_MOVE_1);
+    answer(TF_MOVE_DIRECTION, -1);
+    CHECK_EQUAL(ME->cell, 2);
+}
+
+static void every_turn_needs_another_identity(void) {
+    scene(TF_ALICE, TF_LITTLE_RED_HOOD);
+    as(TF_RED_QUEEN);
+    end_my_turn();
+    answer(TF_MENU, 10);
+    CHECK_EQUAL(tf_state(&g), TF_CHOOSE_IDENTITY);
+    CHECK(!tf_is_legal(&g, TF_RED_QUEEN));
+    CHECK(tf_is_legal(&g, TF_MAD_HATTER));
+}
+
+static void enemy_shows_cards(void) {
+    scene(TF_ALICE, TF_LITTLE_RED_HOOD);
+    as(TF_CHESHIRE_CAT);
+    give(1, CARD_ATTACK_2);
+    give(1, CARD_DEFENSE_1);
+    give(1, CARD_MOVE_1);
+    play_skill(CARD_ALICE_ATTACK_1, CARD_ATTACK_2);
+    CHECK_EQUAL(tf_actor(&g), 1);
+    answer(TF_SHOW_CARD, 1);
+    answer(TF_SHOW_CARD, 0);
+    CHECK_LOSS(FOE, 1 + 2 * 2);
+    answer(TF_COPY_SHOWN, 1);
+    CHECK_EQUAL(ME->discard.at[ME->discard.size - 1], CARD_ATTACK_2);
+    CHECK_EQUAL(FOE->hand.size, 3);
+    answer(TF_BECOME, 1);
+    CHECK_EQUAL(ME->alice.identity, TF_RED_QUEEN);
+}
+
+static void trick_swaps_a_basic_card(void) {
+    scene(TF_ALICE, TF_LITTLE_RED_HOOD);
+    as(TF_MAD_HATTER);
+    unlock(0, CARD_ALICE_META_DEFENSE);
+    give(0, CARD_ATTACK_1);
+    play_skill(CARD_ALICE_DEFENSE_2, CARD_DEFENSE_2);
+    CHECK_EQUAL(ME->defense, 2);
+    answer(TF_REMOVE_BASIC, 1);
+    answer(TF_GAIN_BASIC, CARD_ATTACK_3);
+    CHECK_EQUAL(ME->hand.at[0], CARD_ATTACK_3);
+}
+
+static void glide_draws_for_passing(void) {
+    scene(TF_ALICE, TF_LITTLE_RED_HOOD);
+    as(TF_RED_QUEEN);
+    play_skill(CARD_ALICE_MOVE_2, CARD_MOVE_2);
+    CHECK(!tf_is_legal(&g, 1));
+    CHECK(!tf_is_legal(&g, 4));
+    answer(TF_GLIDE, 3);
+    CHECK_EQUAL(ME->hand.size, 2);
+    answer(TF_BECOME, 0);
+    CHECK_EQUAL(ME->alice.identity, TF_RED_QUEEN);
+}
+
+static void ultimates(void) {
+    scene(TF_ALICE, TF_LITTLE_RED_HOOD);
+    as(TF_RED_QUEEN);
+    unlock(0, CARD_ALICE_META_LAST);
+    play_ultimate(CARD_ALICE_ULTIMATE_1);
+    answer(TF_MENU, 10);
+    CHECK_EQUAL(ME->hand.size, 7);
+    for (int i = 0; i < 3; i++) answer(TF_DISCARD, 1);
+    answer(TF_CHOOSE_IDENTITY, TF_CHESHIRE_CAT);
+    CHECK_EQUAL(g.turn_player, 0);
+    CHECK_EQUAL(ME->hand.size, 4);
+
+    ME->hand.size = 0;
+    play_ultimate(CARD_ALICE_ULTIMATE_2);
+    play_action(1, CARD_ATTACK_1);
+    CHECK_LOSS(FOE, 2);
+
+    int deck = FOE->deck.size;
+    give(0, CARD_ATTACK_1);
+    play_ultimate(CARD_ALICE_ULTIMATE_3);
+    answer(TF_SEND_CARD, 1);
+    answer(TF_SEND_CARD, 0);
+    CHECK_EQUAL(FOE->deck.size, deck + 1);
+    CHECK_LOSS(FOE, 5);
+}
+
+void test_alice(void) {
+    identities_change_card_values_but_not_energy();
+    every_turn_needs_another_identity();
+    enemy_shows_cards();
+    trick_swaps_a_basic_card();
+    glide_draws_for_passing();
+    ultimates();
+}
