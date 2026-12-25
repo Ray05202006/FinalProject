@@ -1,6 +1,7 @@
 #ifndef TF_CARDS_H
 #define TF_CARDS_H
 
+#include <stdbool.h>
 #include <stdint.h>
 
 #include "tf/card_ids.h"
@@ -42,6 +43,8 @@ enum tf_card_type {
 // What a card is played as, and which supply a skill card comes from.
 enum tf_slot { TF_ATTACK, TF_DEFENSE, TF_MOVE, TF_SLOT_COUNT };
 
+enum { TF_ANY_RANGE = 255 };
+
 typedef struct {
     const char* name;
     const char* text;
@@ -50,6 +53,8 @@ typedef struct {
     uint8_t cost;   // energy needed to buy it
     uint8_t owner;  // enum tf_character, or TF_NO_CHARACTER
     uint8_t copies; // in the relic deck; 0 for every other card
+    uint8_t range;  // the enemy has to be this close, or TF_ANY_RANGE
+    bool range_grows;  // by the value of the basic card played with it
 } tf_card_info;
 
 extern const tf_card_info tf_card_table[TF_CARD_COUNT];

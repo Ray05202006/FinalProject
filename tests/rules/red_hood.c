@@ -32,9 +32,26 @@ static void discarded_skills_add_damage_and_range(void) {
     give(0, CARD_LITTLE_RED_HOOD_DEFENSE_2);
     give(0, CARD_LITTLE_RED_HOOD_DEFENSE_3);
     play_skill(CARD_LITTLE_RED_HOOD_ATTACK_1, CARD_ATTACK_1);
-    answer(TF_OVERLOAD, 2);
     answer(TF_SENSE, 1);
+    answer(TF_OVERLOAD, 1);
     CHECK_LOSS(FOE, 5);
+
+    // Using the skill from too far away obliges her to extend the range.
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    stand(1, 5);
+    unlock(0, CARD_LITTLE_RED_HOOD_META_MOVE);
+    give(0, CARD_LITTLE_RED_HOOD_DEFENSE_1);
+    give(0, CARD_LITTLE_RED_HOOD_ATTACK_2);
+    give(0, CARD_ATTACK_1);
+    CHECK(!tf_is_legal(&g, 4));
+    give(0, CARD_LITTLE_RED_HOOD_MOVE_2);
+    answer(TF_MENU, 4);
+    CHECK(!tf_is_legal(&g, 1));
+    answer(TF_CHOOSE_SKILL, 2);
+    answer(TF_PAY_BASIC, 3);
+    CHECK_LOSS(FOE, 3);
+    CHECK_EQUAL(ME->hand.size, 1);
+    CHECK_EQUAL(ME->hand.at[0], CARD_LITTLE_RED_HOOD_DEFENSE_1);
 }
 
 static void hood_system_reduces_damage(void) {

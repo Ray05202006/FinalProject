@@ -42,6 +42,8 @@ tests/             規則測試、畫面測試、對局測試
 
 `assets/cardData.json` 是卡牌的唯一來源。改過之後執行 `make cards`，程式碼用 `CARD_ALICE_ULTIMATE_2` 這樣的名稱，不寫數字。
 
+`range` 是牌上寫的射程，沒有寫就不填。射程要加上基本牌的數值時，再加一個 `"range_adds_basic": true`。引擎用它判斷技能和必殺現在能不能用。
+
 ## 2v2
 
 玩家 0、2 對玩家 1、3，`team` 和 `lane` 決定誰遇到誰。`g->cells` 是場地長度，一對一是 9，2v2 是 11。

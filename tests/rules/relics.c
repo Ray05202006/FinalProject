@@ -167,6 +167,16 @@ static void alakazam(void) {
     CHECK_EQUAL(ME->play.at[0], CARD_LITTLE_RED_HOOD_ATTACK_1);
     CHECK_EQUAL(ME->discard.size, 0);
     CHECK_EQUAL(ME->energy, 0);
+
+    relic_scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    g.relic[4] = CARD_RELIC_WAND;
+    stand(4, 6);
+    give(0, CARD_LITTLE_RED_HOOD_ATTACK_1);
+    CHECK(!tf_is_legal(&g, 11));
+    give(0, CARD_LITTLE_RED_HOOD_ATTACK_2);
+    answer(TF_MENU, 11);
+    CHECK(!tf_is_legal(&g, 1));
+    CHECK(tf_is_legal(&g, 2));
 }
 
 static void fairest_of_all(void) {

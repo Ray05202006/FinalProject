@@ -328,62 +328,66 @@ MENU 10
     hand=74,4,10,75,1,4 deck=8 discard=1,10,10,7,78,71,77,1,5,81,6,2,7,8,10,7,4 ultimates=80,82 skills=7,6,6
 MENU 5
 CHOOSE_ULTIMATE 2
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 3
 MENU 3
-PLAY_BASIC 3
-PLAY_BASIC -2
 PLAY_BASIC 2
-MOVE_DIRECTION -1
+PLAY_BASIC 4
+PLAY_BASIC -1
+MOVE_DIRECTION 1
 MENU 2
 PLAY_BASIC 1
 MENU 6
 BUY -3
+MENU 6
+BUY 1
 MENU 10
-# turn=21 player=1 supply=11,16,18,11,17,17,10,16,18,13 removed=7 rng=865691719cbbdb7d
-  p0 睡美人 life=6/42 def=0/6 energy=0 cell=2 (覺醒 TOKEN 6（覺醒）)
-    hand=4,7,1,37,7,35 deck=41,4,1,4,36,42,10,38,1,1 discard=42,44,36,2,7,7,4 meta=143,145 ultimates=45,46 skills=3,7,4
+# turn=21 player=1 supply=10,16,18,11,17,17,10,16,18,13 removed=7 rng=865691719cbbdb7d
+  p0 睡美人 life=8/42 def=0/6 energy=0 cell=8 (覺醒 TOKEN 6（覺醒）)
+    hand=4,7,1,37,7,35 deck=41,4,1,4,36,42,10,38,1,1 discard=42,1,2,36,44,7,7,4 meta=143,145 ultimates=45,46 skills=3,7,4
   p1 輝夜姬 life=11/32 def=0/6 energy=0 cell=3
     hand=74,4,10,75,1,4 deck=8 discard=1,10,10,7,78,71,77,1,5,81,6,2,7,8,10,7,4 ultimates=80,82 skills=7,6,6
-MENU 1
-PLAY_BASIC 3
-PLAY_BASIC 4
-MENU 6
-BUY 10
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 4
-KEEP_REVEALED 1
 MENU 4
 CHOOSE_SKILL 1
 PAY_BASIC 2
 KEEP_REVEALED 0
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 4
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION 1
 MENU 10
-# turn=22 player=0 supply=11,16,18,11,17,17,10,16,18,12 removed=7 rng=5b89fad58bb77d75
-  p0 睡美人 life=4/42 def=0/6 energy=0 cell=2 (覺醒 TOKEN 6（覺醒）)
-    hand=4,7,1,37,7,35 deck=41,4,1,4,36,42,10,38,1,1 discard=42,44,36,2,7,7,4 meta=143,145 ultimates=45,46 skills=3,7,4
-  p1 輝夜姬 life=11/32 def=5/6 energy=0 cell=3
-    hand=4,10,8,7,10,78 deck=4,77,5,8,1,71,10,2,4,6,75,74,10,1,7,1,10,81,7 ultimates=80,82 skills=7,6,6
-MENU 1
-PLAY_BASIC 3
-PLAY_BASIC -1
+# turn=22 player=0 supply=10,16,18,11,17,17,10,16,18,13 removed=7 rng=bd52811c0c6d0160
+  p0 睡美人 life=8/42 def=0/6 energy=0 cell=8 (覺醒 TOKEN 6（覺醒）)
+    hand=4,7,1,37,7,35 deck=41,4,1,4,36,42,10,38,1,1 discard=42,1,2,36,44,7,7,4 meta=143,145 ultimates=45,46 skills=3,7,4
+  p1 輝夜姬 life=11/32 def=5/6 energy=0 cell=4
+    hand=7,4,7,2,1,78 deck=75,10,10,71,74,1,6,1,4,4,5,10,77,8,7,8,81,10 ultimates=80,82 skills=7,6,6
+MENU 3
+PLAY_BASIC 5
+PLAY_BASIC 2
+PLAY_BASIC -3
+MOVE_DIRECTION -1
 MENU 2
 PLAY_BASIC 1
-MENU 6
-BUY -2
-MENU 10
-# turn=23 player=1 supply=11,16,18,11,17,17,10,16,18,12 removed=7 rng=5b89fad58bb77d75
-  p0 睡美人 life=2/42 def=0/6 energy=0 cell=2 (覺醒 TOKEN 6（覺醒）)
-    hand=1,1,38,10,42,36 deck=41,4,1,4 discard=42,44,36,2,7,7,4,39,7,37,7,35,1,4 meta=143,145 ultimates=45,46 skills=3,6,4
-  p1 輝夜姬 life=11/32 def=0/6 energy=0 cell=3
-    hand=4,10,8,7,10,78 deck=4,77,5,8,1,71,10,2,4,6,75,74,10,1,7,1,10,81,7 ultimates=80,82 skills=7,6,6
 MENU 4
-CHOOSE_SKILL 6
-PAY_BASIC 3
-# turn=23 player=1 supply=11,16,18,11,17,17,10,16,18,12 removed=7 rng=5b89fad58bb77d75
-  p0 睡美人 life=0/42 def=0/6 energy=0 cell=2 (覺醒 TOKEN 6（覺醒）)
-    hand=1,1,38,10,42,36 deck=41,4,1,4 discard=42,44,36,2,7,7,4,39,7,37,7,35,1,4 meta=143,145 ultimates=45,46 skills=3,6,4
-  p1 輝夜姬 life=11/32 def=0/6 energy=0 cell=3
-    hand=4,10,7,10 deck=4,77,5,8,1,71,10,2,4,6,75,74,10,1,7,1,10,81,7 lasting=78,8,2 ultimates=80,82 skills=7,6,6
-result easy 2 5 1 winner=1 turns=23 steps=267 hash=b517a25fa1d1d51d
+CHOOSE_SKILL 2
+PAY_BASIC 1
+HURT_SELF 0
+MENU 6
+BUY 10
+MENU 10
+# turn=23 player=1 supply=10,16,18,11,17,17,10,16,18,12 removed=7 rng=bd52811c0c6d0160
+  p0 睡美人 life=2/42 def=0/6 energy=0 cell=3 (覺醒 TOKEN 6（覺醒）)
+    hand=1,1,38,10,42,36 deck=41,4,1,4 discard=42,1,2,36,44,7,7,4,10,35,7,7,4,37,1 meta=143,145 ultimates=45,46 skills=3,7,4
+  p1 輝夜姬 life=11/32 def=0/6 energy=0 cell=4
+    hand=7,4,7,2,1,78 deck=75,10,10,71,74,1,6,1,4,4,5,10,77,8,7,8,81,10 ultimates=80,82 skills=7,6,6
+MENU 2
+PLAY_BASIC 2
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 1
+# turn=23 player=1 supply=10,16,18,11,17,17,10,16,18,12 removed=7 rng=bd52811c0c6d0160
+  p0 睡美人 life=0/42 def=0/6 energy=0 cell=3 (覺醒 TOKEN 6（覺醒）)
+    hand=1,1,38,10,42,36 deck=41,4,1,4 discard=42,1,2,36,44,7,7,4,10,35,7,7,4,37,1 meta=143,145 ultimates=45,46 skills=3,7,4
+  p1 輝夜姬 life=11/32 def=1/6 energy=1 cell=4
+    hand=7,2,1 deck=75,10,10,71,74,1,6,1,4,4,5,10,77,8,7,8,81,10 play=4 lasting=78,7,1 ultimates=80,82 skills=7,6,6
+result easy 2 5 1 winner=1 turns=23 steps=271 hash=77319daad1fe3610

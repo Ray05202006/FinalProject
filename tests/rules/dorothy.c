@@ -38,6 +38,16 @@ static void combos_need_no_basic_card(void) {
     answer(TF_CHOOSE_SKILL, 1);
     CHECK_LOSS(FOE, 4);
     CHECK_EQUAL(ME->dorothy.combo, 3);
+    stand(2, 5);
+    give(0, CARD_DOROTHY_MOVE_2);
+    CHECK(!tf_is_legal(&g, 4));  // range 2 without a basic card
+    give(0, CARD_MOVE_1);
+    answer(TF_MENU, 4);
+    answer(TF_CHOOSE_SKILL, 1);
+    answer(TF_PAY_BASIC, 2);
+    CHECK_EQUAL(ME->dorothy.combo, 3);
+    CHECK_LOSS(FOE, 4 + 3);
+    stand(4, 5);
     play_action(2, CARD_DEFENSE_1);
     give(0, CARD_DOROTHY_ATTACK_2);
     CHECK(!tf_is_legal(&g, 4));

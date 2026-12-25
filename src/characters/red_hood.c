@@ -16,11 +16,21 @@ static void turn_start(game* g, int me) {
     for (int slot = 0; slot < TF_CACHES; slot++) g->players[me].red_hood.filled[slot] = false;
 }
 
+static int extra_range(const game* g, int me, tf_card skill, int skill_index) {
+    const player* p = &g->players[me];
+    int most = 0;
+    if (tf_skill_slot(skill) == TF_DEFENSE || !tf_metas(p, MUTANT_SENSE)) return 0;
+    for (int i = 0; i < p->hand.size; i++)
+        if (i != skill_index && tf_is_skill(p->hand.at[i])) most = tf_max(most, tf_info(p->hand.at[i])->level);
+    return most;
+}
+
 static void before_use(game* g, int me) {
     const player* p = &g->players[me];
     if (g->use.kind != TF_USE_SKILL || g->use.slot == TF_DEFENSE) return;
-    if (tf_metas(p, OVERLOAD_BURN)) tf_then(g, TF_OVERLOAD, me, 0, 0, 0);
+    // The range first, because without it the skill may not reach the enemy at all.
     if (tf_metas(p, MUTANT_SENSE)) tf_then(g, TF_SENSE, me, 0, 0, 0);
+    if (tf_metas(p, OVERLOAD_BURN)) tf_then(g, TF_OVERLOAD, me, 0, 0, 0);
 }
 
 static void skill(game* g, int me, const tf_use* use) {
@@ -115,6 +125,7 @@ const character_ops tf_red_hood = {
     .defense = 6,
     .ultimate_gate = 15,
     .turn_start = turn_start,
+    .extra_range = extra_range,
     .before_use = before_use,
     .skill = skill,
     .lasting = lasting,
@@ -148,8 +159,12 @@ void tf_choose_overload(game* g, tf_step step, int32_t value) {
     g->use.bonus = (int16_t)(g->use.bonus + discard_skill(g, step.player, value));
 }
 
+// The enemy has to be in range in the end.
 bool tf_legal_sense(const game* g, tf_step step, int32_t value) {
-    return is_skill_in_hand(&g->players[step.player], value);
+    const player* p = &g->players[step.player];
+    if (!is_skill_in_hand(p, value)) return false;
+    int extra = value ? tf_info(p->hand.at[value - 1])->level : 0;
+    return tf_in_range(g, step.player, tf_info(g->use.card)->range + extra);
 }
 void tf_choose_sense(game* g, tf_step step, int32_t value) {
     g->use.range_bonus = (int16_t)(g->use.range_bonus + discard_skill(g, step.player, value));

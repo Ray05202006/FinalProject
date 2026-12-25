@@ -1,1320 +1,1320 @@
-fuzz 0 0 1 winner=0 turns=100 steps=840 hash=9f3f98ee43587611
-fuzz 0 0 2 winner=0 turns=178 steps=1661 hash=ed07b747a5f93284
-fuzz 0 0 3 winner=0 turns=89 steps=984 hash=9c9b9ff57a04b654
-fuzz 0 1 1 winner=0 turns=78 steps=737 hash=77c87e162eee1fc3
-fuzz 0 1 2 winner=1 turns=103 steps=952 hash=3ad59c4bbf08b9f4
-fuzz 0 1 3 winner=0 turns=111 steps=986 hash=5afac26caecf0626
-fuzz 0 2 1 winner=0 turns=110 steps=1223 hash=3f3499781b7efa8a
-fuzz 0 2 2 winner=0 turns=68 steps=724 hash=69534ea065a8fe87
-fuzz 0 2 3 winner=0 turns=87 steps=1061 hash=49f4a05557ce6f8f
-fuzz 0 3 1 winner=0 turns=238 steps=2330 hash=10fd63897261813c
-fuzz 0 3 2 winner=0 turns=117 steps=1206 hash=0c57c30cdbbf0996
-fuzz 0 3 3 winner=0 turns=149 steps=1399 hash=a12eee5163ee887e
-fuzz 0 4 1 winner=0 turns=156 steps=1486 hash=a9c6907c3469e95a
-fuzz 0 4 2 winner=1 turns=223 steps=2019 hash=37f6dd31db16b971
-fuzz 0 4 3 winner=0 turns=213 steps=2099 hash=54ba583f90c651dc
-fuzz 0 5 1 winner=0 turns=96 steps=1055 hash=d27b398dee9ed267
-fuzz 0 5 2 winner=1 turns=139 steps=1368 hash=bb2d293e42ab762c
-fuzz 0 5 3 winner=0 turns=121 steps=1110 hash=d0f9d346bca9d2e5
-fuzz 0 6 1 winner=0 turns=442 steps=4112 hash=a8087c8dbdc886ef
-fuzz 0 6 2 winner=1 turns=271 steps=2502 hash=1d56079c73eee487
-fuzz 0 6 3 winner=1 turns=104 steps=929 hash=253273853e8de812
-fuzz 0 7 1 winner=0 turns=120 steps=1312 hash=2f69c3a8216ab473
-fuzz 0 7 2 winner=0 turns=140 steps=1387 hash=3f3908abf4156e9c
-fuzz 0 7 3 winner=0 turns=165 steps=1561 hash=ec8b1c632780cca6
-fuzz 0 8 1 winner=0 turns=102 steps=1065 hash=d29c5ee15c379dec
-fuzz 0 8 2 winner=1 turns=179 steps=1731 hash=31461326d2c8d8f8
-fuzz 0 8 3 winner=1 turns=140 steps=1323 hash=365a9545a0a93af9
-fuzz 0 9 1 winner=1 turns=203 steps=2135 hash=0e22d50a108a5796
-fuzz 0 9 2 winner=1 turns=130 steps=1516 hash=9b00b73168909435
-fuzz 0 9 3 winner=1 turns=136 steps=1542 hash=124155b6a08e3367
-fuzz 1 0 1 winner=1 turns=165 steps=1634 hash=776fd5ebc96a7d28
-fuzz 1 0 2 winner=0 turns=162 steps=1320 hash=41376eb067e14819
-fuzz 1 0 3 winner=1 turns=112 steps=934 hash=91214e4588ac9cba
-fuzz 1 1 1 winner=1 turns=101 steps=1127 hash=0c9e8216b52ff9b2
-fuzz 1 1 2 winner=1 turns=279 steps=2547 hash=ed94cb67ea037218
-fuzz 1 1 3 winner=0 turns=267 steps=2377 hash=77ecc1ac074da23e
-fuzz 1 2 1 winner=0 turns=70 steps=737 hash=d2814af24da4f403
-fuzz 1 2 2 winner=0 turns=166 steps=1435 hash=0a989fff2b9b8b62
-fuzz 1 2 3 winner=0 turns=85 steps=776 hash=4ba617ae095c7408
-fuzz 1 3 1 winner=0 turns=186 steps=1948 hash=38cbcf5374bfe565
-fuzz 1 3 2 winner=0 turns=54 steps=659 hash=f4ed0980ee0ab31b
-fuzz 1 3 3 winner=1 turns=154 steps=1488 hash=94a259c58b4668a9
-fuzz 1 4 1 winner=0 turns=312 steps=2522 hash=566a454c04aadf19
-fuzz 1 4 2 winner=0 turns=181 steps=1656 hash=5332a326c8629867
-fuzz 1 4 3 winner=1 turns=196 steps=1947 hash=b6c7cb6cbe2a0fb5
-fuzz 1 5 1 winner=1 turns=100 steps=1023 hash=80affccba3ddd301
-fuzz 1 5 2 winner=0 turns=94 steps=973 hash=3d657013b13816da
-fuzz 1 5 3 winner=0 turns=195 steps=1810 hash=d64959838de46316
-fuzz 1 6 1 winner=0 turns=159 steps=1645 hash=8469997a83cd5fbc
-fuzz 1 6 2 winner=1 turns=261 steps=2430 hash=630d5d8420169630
-fuzz 1 6 3 winner=1 turns=195 steps=1872 hash=6eb5fbdb17662d76
-fuzz 1 7 1 winner=1 turns=71 steps=691 hash=6ba73e853b6de369
-fuzz 1 7 2 winner=0 turns=156 steps=1533 hash=07b69ecc27bcaae0
-fuzz 1 7 3 winner=0 turns=105 steps=1026 hash=a7443f856395cc84
-fuzz 1 8 1 winner=1 turns=123 steps=1131 hash=23945ad33c6351d9
-fuzz 1 8 2 winner=1 turns=215 steps=1865 hash=e386c8c1e2c5eee9
-fuzz 1 8 3 winner=0 turns=219 steps=2003 hash=f47f4d76e7da49af
-fuzz 1 9 1 winner=1 turns=178 steps=1921 hash=36537b67901bca58
-fuzz 1 9 2 winner=1 turns=89 steps=941 hash=66c3d497a5c613b8
-fuzz 1 9 3 winner=1 turns=159 steps=1787 hash=156ce88099070395
-fuzz 2 0 1 winner=0 turns=68 steps=743 hash=67152cbe58cd7d1f
-fuzz 2 0 2 winner=1 turns=61 steps=659 hash=2bece95480edc157
-fuzz 2 0 3 winner=1 turns=212 steps=2068 hash=addffb4f335a868d
-fuzz 2 1 1 winner=1 turns=83 steps=779 hash=a6a315d04a029b59
-fuzz 2 1 2 winner=1 turns=119 steps=1012 hash=6ac56acade5191cb
-fuzz 2 1 3 winner=1 turns=110 steps=1062 hash=a029b96f04d2e001
-fuzz 2 2 1 winner=0 turns=146 steps=1388 hash=0b0290eae7dfe68f
-fuzz 2 2 2 winner=0 turns=66 steps=580 hash=1791fc3e406ca73d
-fuzz 2 2 3 winner=0 turns=53 steps=565 hash=46f96e926a98d4a1
-fuzz 2 3 1 winner=1 turns=193 steps=1807 hash=9d579ebfac4df862
-fuzz 2 3 2 winner=1 turns=143 steps=1443 hash=7e0c33f201033213
-fuzz 2 3 3 winner=1 turns=69 steps=705 hash=bab592f995ffdba9
-fuzz 2 4 1 winner=1 turns=135 steps=1206 hash=0b24f04c15365a5f
-fuzz 2 4 2 winner=1 turns=133 steps=1439 hash=a64b240dd2f7a1d8
-fuzz 2 4 3 winner=1 turns=212 steps=1995 hash=df9db5e59716026a
-fuzz 2 5 1 winner=1 turns=65 steps=773 hash=93c0717a184e17d5
-fuzz 2 5 2 winner=1 turns=114 steps=1163 hash=904b9991458f0f6e
-fuzz 2 5 3 winner=1 turns=40 steps=409 hash=5746f7b4562a81b0
-fuzz 2 6 1 winner=1 turns=55 steps=516 hash=9dff8c536431b84c
-fuzz 2 6 2 winner=1 turns=115 steps=1045 hash=b983b813f5474320
-fuzz 2 6 3 winner=1 turns=190 steps=1718 hash=d1ca29a5354ddcb3
-fuzz 2 7 1 winner=0 turns=148 steps=1433 hash=a867140041e5534e
-fuzz 2 7 2 winner=0 turns=78 steps=742 hash=c40df1b4e3d10cf6
-fuzz 2 7 3 winner=1 turns=182 steps=1716 hash=ec24beeee83f7137
-fuzz 2 8 1 winner=1 turns=75 steps=805 hash=ec7e0f6b703c4103
-fuzz 2 8 2 winner=1 turns=147 steps=1597 hash=d3f5609b0918a64f
-fuzz 2 8 3 winner=1 turns=202 steps=1952 hash=0bd288a8b383f716
-fuzz 2 9 1 winner=1 turns=99 steps=1061 hash=e227892a7021529b
-fuzz 2 9 2 winner=1 turns=93 steps=1165 hash=14d21e5f4f135986
-fuzz 2 9 3 winner=1 turns=157 steps=1716 hash=cd00d2a0349b1027
-fuzz 3 0 1 winner=1 turns=101 steps=1031 hash=7efe25f8aa8c1ec3
-fuzz 3 0 2 winner=1 turns=105 steps=993 hash=9fdb1cb039e7550c
-fuzz 3 0 3 winner=0 turns=159 steps=1510 hash=ed1190027e7d4918
-fuzz 3 1 1 winner=1 turns=149 steps=1553 hash=dda02de6165e0e7c
-fuzz 3 1 2 winner=1 turns=115 steps=1281 hash=4d2e4cddd2287048
-fuzz 3 1 3 winner=1 turns=196 steps=1969 hash=83406f620d25fc52
-fuzz 3 2 1 winner=0 turns=108 steps=1148 hash=6654c42ac6e741dc
-fuzz 3 2 2 winner=0 turns=110 steps=1160 hash=d80e6135497bac5b
-fuzz 3 2 3 winner=1 turns=170 steps=1719 hash=2da95f78146d3d5b
-fuzz 3 3 1 winner=0 turns=188 steps=2207 hash=31b480c5cebbcc40
-fuzz 3 3 2 winner=1 turns=146 steps=1464 hash=2eebb1fdaca2864b
-fuzz 3 3 3 winner=1 turns=124 steps=1236 hash=ac711bf42ce54585
-fuzz 3 4 1 winner=0 turns=154 steps=1547 hash=3d3d5e1f23624d59
-fuzz 3 4 2 winner=1 turns=261 steps=2750 hash=86450019392f7aa2
-fuzz 3 4 3 winner=0 turns=79 steps=826 hash=efd82901766cb0c3
-fuzz 3 5 1 winner=0 turns=84 steps=862 hash=a973704f119960dd
-fuzz 3 5 2 winner=1 turns=173 steps=1747 hash=48df1658b50e664e
-fuzz 3 5 3 winner=1 turns=106 steps=1147 hash=ab8fe3885e4ae4b3
-fuzz 3 6 1 winner=1 turns=93 steps=998 hash=2615d0a1c3960391
-fuzz 3 6 2 winner=1 turns=175 steps=1945 hash=c39c343335ba280c
-fuzz 3 6 3 winner=1 turns=260 steps=2640 hash=4c67e67e7b4d8b2c
-fuzz 3 7 1 winner=0 turns=292 steps=2878 hash=2f0b04343b138ac8
-fuzz 3 7 2 winner=1 turns=107 steps=1231 hash=cab86ef716a91ae6
-fuzz 3 7 3 winner=0 turns=97 steps=968 hash=786638651d2565e7
-fuzz 3 8 1 winner=1 turns=271 steps=2688 hash=f2ea0d718392b982
-fuzz 3 8 2 winner=1 turns=193 steps=1960 hash=4d6399af7956b124
-fuzz 3 8 3 winner=0 turns=79 steps=858 hash=70f1d4371d7e2a1b
-fuzz 3 9 1 winner=1 turns=189 steps=2082 hash=0b4cd5b92d30bc11
-fuzz 3 9 2 winner=1 turns=125 steps=1432 hash=3348e28393588609
-fuzz 3 9 3 winner=1 turns=100 steps=1160 hash=ef5675d6ebb52bb5
-fuzz 4 0 1 winner=1 turns=265 steps=2418 hash=588e3bbb1f68399b
-fuzz 4 0 2 winner=1 turns=203 steps=1921 hash=bdd442e8a2958bab
-fuzz 4 0 3 winner=1 turns=230 steps=2024 hash=9ee7c7ae772b318d
-fuzz 4 1 1 winner=1 turns=183 steps=1748 hash=367bf7baf1b20364
-fuzz 4 1 2 winner=0 turns=208 steps=2092 hash=1218d192b665ea3b
-fuzz 4 1 3 winner=0 turns=123 steps=1196 hash=a36f4c366e45c362
-fuzz 4 2 1 winner=0 turns=104 steps=919 hash=70d9045ad8af8a2c
-fuzz 4 2 2 winner=0 turns=162 steps=1430 hash=037d335a345aa96a
-fuzz 4 2 3 winner=0 turns=55 steps=547 hash=9ade566ad7a5ac81
-fuzz 4 3 1 winner=0 turns=168 steps=1637 hash=6782b9377ae26049
-fuzz 4 3 2 winner=0 turns=212 steps=2042 hash=e406b99963f47606
-fuzz 4 3 3 winner=1 turns=160 steps=1760 hash=dadd38b2dfb88517
-fuzz 4 4 1 winner=1 turns=201 steps=1960 hash=6038611deed647b3
-fuzz 4 4 2 winner=1 turns=193 steps=1890 hash=04e516c203954196
-fuzz 4 4 3 winner=1 turns=204 steps=2123 hash=88a08b2ff8ad0ae9
-fuzz 4 5 1 winner=1 turns=167 steps=1671 hash=f8119725faac0495
-fuzz 4 5 2 winner=1 turns=179 steps=1768 hash=697345a1350ed469
-fuzz 4 5 3 winner=0 turns=173 steps=1583 hash=36dfed88a374909b
-fuzz 4 6 1 winner=0 turns=98 steps=957 hash=06bd00a9023d05da
-fuzz 4 6 2 winner=0 turns=172 steps=1947 hash=3b1477d7b9eed0b2
-fuzz 4 6 3 winner=0 turns=135 steps=1541 hash=abbccc23472dd6d4
-fuzz 4 7 1 winner=0 turns=172 steps=1463 hash=0071687cd7254104
-fuzz 4 7 2 winner=0 turns=266 steps=2694 hash=4b125ad4fd8292de
-fuzz 4 7 3 winner=1 turns=124 steps=1243 hash=df38259dbd433aff
-fuzz 4 8 1 winner=0 turns=146 steps=1509 hash=15999e4e8ae684f6
-fuzz 4 8 2 winner=1 turns=163 steps=1698 hash=05a4e5fb27ad988b
-fuzz 4 8 3 winner=0 turns=173 steps=1681 hash=3921b2e836b55366
-fuzz 4 9 1 winner=1 turns=147 steps=1584 hash=8d041bb0986059c6
-fuzz 4 9 2 winner=1 turns=162 steps=1749 hash=1d43e115fd54ce56
-fuzz 4 9 3 winner=1 turns=153 steps=1839 hash=23023a953056527f
-fuzz 5 0 1 winner=1 turns=111 steps=956 hash=967b65cd8083e097
-fuzz 5 0 2 winner=1 turns=145 steps=1409 hash=aff2b91020d29499
-fuzz 5 0 3 winner=1 turns=40 steps=430 hash=a6072603fcfdb4be
-fuzz 5 1 1 winner=0 turns=144 steps=1328 hash=5ca5041f4f2afeb4
-fuzz 5 1 2 winner=0 turns=124 steps=1122 hash=1de208880e71060f
-fuzz 5 1 3 winner=0 turns=203 steps=1702 hash=3efb768a8bb624bb
-fuzz 5 2 1 winner=1 turns=95 steps=898 hash=5cea32d6953bf9e9
-fuzz 5 2 2 winner=0 turns=31 steps=380 hash=19b320462f841e81
-fuzz 5 2 3 winner=1 turns=80 steps=891 hash=b92720852ac33e39
-fuzz 5 3 1 winner=1 turns=81 steps=874 hash=b0a2192ca7097fdf
-fuzz 5 3 2 winner=1 turns=176 steps=1632 hash=fa14ebaadb858fdc
-fuzz 5 3 3 winner=0 turns=145 steps=1489 hash=19a67421194e6e6f
-fuzz 5 4 1 winner=1 turns=147 steps=1535 hash=24b62b8d53d6b5be
-fuzz 5 4 2 winner=1 turns=281 steps=2849 hash=131af2880d4b3243
-fuzz 5 4 3 winner=1 turns=146 steps=1376 hash=705cf7bcbafe9f4f
-fuzz 5 5 1 winner=0 turns=136 steps=1291 hash=e64b937b22943f0d
-fuzz 5 5 2 winner=0 turns=100 steps=1008 hash=1008274b85d061f6
-fuzz 5 5 3 winner=1 turns=172 steps=1494 hash=e0837fbda8f74a5f
-fuzz 5 6 1 winner=0 turns=128 steps=1384 hash=d9290685f81b116a
-fuzz 5 6 2 winner=0 turns=103 steps=1002 hash=a71a5279f216018e
-fuzz 5 6 3 winner=0 turns=130 steps=1301 hash=92c94e67f995bd20
-fuzz 5 7 1 winner=1 turns=65 steps=705 hash=46beea5becf90a6b
-fuzz 5 7 2 winner=1 turns=177 steps=1954 hash=6659aaebcbb943a3
-fuzz 5 7 3 winner=0 turns=91 steps=911 hash=ed3a13f9bee00505
-fuzz 5 8 1 winner=1 turns=97 steps=985 hash=33e5ecd0882363c8
-fuzz 5 8 2 winner=0 turns=132 steps=1165 hash=2c553eb9c92886af
-fuzz 5 8 3 winner=0 turns=207 steps=1874 hash=2753aa0cf0a9fc3d
-fuzz 5 9 1 winner=1 turns=64 steps=830 hash=d37a27b0cab6845e
-fuzz 5 9 2 winner=1 turns=87 steps=1061 hash=366466cc3dc547de
-fuzz 5 9 3 winner=1 turns=86 steps=1055 hash=1e5d53700500184c
-fuzz 6 0 1 winner=1 turns=357 steps=3653 hash=63ce7c187f1f2bfd
-fuzz 6 0 2 winner=1 turns=104 steps=1036 hash=a0139edcc6d103e1
-fuzz 6 0 3 winner=1 turns=87 steps=842 hash=e23014117477f69a
-fuzz 6 1 1 winner=1 turns=87 steps=1012 hash=0d2adefc046a3ea8
-fuzz 6 1 2 winner=1 turns=128 steps=1251 hash=fb424c9618ebcb5f
-fuzz 6 1 3 winner=0 turns=193 steps=1832 hash=46ab3d9b59cc45ad
-fuzz 6 2 1 winner=0 turns=146 steps=1645 hash=38a2c1fde5118adc
-fuzz 6 2 2 winner=1 turns=92 steps=918 hash=ce628095f7241d83
-fuzz 6 2 3 winner=0 turns=117 steps=1081 hash=8311205da8531c6d
-fuzz 6 3 1 winner=1 turns=134 steps=1351 hash=232134714dc6b424
-fuzz 6 3 2 winner=0 turns=130 steps=1308 hash=c7497d78d3fe1037
-fuzz 6 3 3 winner=1 turns=116 steps=1251 hash=660ec82a400a58e9
-fuzz 6 4 1 winner=1 turns=122 steps=1341 hash=3f57feae792a4536
-fuzz 6 4 2 winner=1 turns=183 steps=1906 hash=75280c14e7783393
-fuzz 6 4 3 winner=1 turns=129 steps=1314 hash=63b5407361331f35
-fuzz 6 5 1 winner=1 turns=73 steps=628 hash=ad007f37af59d98c
-fuzz 6 5 2 winner=0 turns=108 steps=1191 hash=45ead32e0ae6ca20
-fuzz 6 5 3 winner=0 turns=127 steps=1396 hash=7f5c827cb702146c
-fuzz 6 6 1 winner=0 turns=161 steps=1560 hash=df0bc8a35aeb2541
-fuzz 6 6 2 winner=1 turns=179 steps=1850 hash=885a20671c759ab1
-fuzz 6 6 3 winner=0 turns=70 steps=622 hash=bc353e5f929b8cc7
-fuzz 6 7 1 winner=1 turns=96 steps=1056 hash=a3b8540474cbdc05
-fuzz 6 7 2 winner=0 turns=228 steps=2037 hash=f630b0e2f8198471
-fuzz 6 7 3 winner=1 turns=183 steps=1578 hash=925da6747a9a9251
-fuzz 6 8 1 winner=0 turns=132 steps=1347 hash=3076d0223f586d1a
-fuzz 6 8 2 winner=0 turns=164 steps=1767 hash=650feac3cbd6aa43
-fuzz 6 8 3 winner=0 turns=347 steps=3356 hash=3a168c9247937148
-fuzz 6 9 1 winner=1 turns=112 steps=1305 hash=d8bcc768b1f531ba
-fuzz 6 9 2 winner=0 turns=164 steps=1856 hash=d7e54c562d7ad001
-fuzz 6 9 3 winner=1 turns=155 steps=1756 hash=3d784ccd64ee1332
-fuzz 7 0 1 winner=0 turns=154 steps=1513 hash=4c8855ddede1f432
-fuzz 7 0 2 winner=1 turns=275 steps=2444 hash=dbb13a7054183ae9
-fuzz 7 0 3 winner=1 turns=208 steps=1914 hash=1d0bf54c94619220
-fuzz 7 1 1 winner=0 turns=128 steps=1238 hash=6d9fe36a9a0f0c10
-fuzz 7 1 2 winner=0 turns=224 steps=1987 hash=da91326aba421c83
-fuzz 7 1 3 winner=1 turns=217 steps=1955 hash=a18f000a31e844f8
-fuzz 7 2 1 winner=1 turns=89 steps=988 hash=64192c5c5e159dfd
-fuzz 7 2 2 winner=1 turns=241 steps=2078 hash=3897a78b06c09b0c
-fuzz 7 2 3 winner=1 turns=168 steps=1473 hash=e4fae3e2e0bf3e88
-fuzz 7 3 1 winner=1 turns=75 steps=610 hash=af00613bb3e00589
-fuzz 7 3 2 winner=1 turns=313 steps=3229 hash=8fa7d61e52ffd873
-fuzz 7 3 3 winner=1 turns=166 steps=1636 hash=59169a5d1c8654e6
-fuzz 7 4 1 winner=1 turns=177 steps=1847 hash=675618b3ae396560
-fuzz 7 4 2 winner=1 turns=107 steps=1226 hash=265713b86f23b4de
-fuzz 7 4 3 winner=1 turns=170 steps=1638 hash=dca7048409c17cd8
-fuzz 7 5 1 winner=1 turns=109 steps=1051 hash=d11b5765967e598c
-fuzz 7 5 2 winner=1 turns=97 steps=886 hash=7d13ae25357bf99a
-fuzz 7 5 3 winner=1 turns=132 steps=1276 hash=48fe73b808c3e6a1
-fuzz 7 6 1 winner=1 turns=207 steps=1906 hash=78d9cf4fbe6f87fc
-fuzz 7 6 2 winner=1 turns=175 steps=1786 hash=a6054dc41687cd91
-fuzz 7 6 3 winner=1 turns=68 steps=785 hash=cbbb60be8d7a4bdc
-fuzz 7 7 1 winner=1 turns=177 steps=1731 hash=a27624a7634f95f1
-fuzz 7 7 2 winner=1 turns=101 steps=1130 hash=eb996acdc6441c94
-fuzz 7 7 3 winner=1 turns=130 steps=1220 hash=3d3fb9c08b141fb1
-fuzz 7 8 1 winner=1 turns=75 steps=912 hash=b9c98ce9ba39292e
-fuzz 7 8 2 winner=0 turns=190 steps=1704 hash=fbb1097e169b0e1c
-fuzz 7 8 3 winner=1 turns=182 steps=1781 hash=e881493dc225b413
-fuzz 7 9 1 winner=1 turns=189 steps=1838 hash=10dc9de1e567e30e
-fuzz 7 9 2 winner=1 turns=219 steps=2201 hash=ffc8869496e8cdf2
-fuzz 7 9 3 winner=1 turns=123 steps=1309 hash=2c02f5cad23c551e
-fuzz 8 0 1 winner=0 turns=72 steps=649 hash=5b0d070935afe9e5
-fuzz 8 0 2 winner=1 turns=113 steps=1036 hash=31958fd852287da4
-fuzz 8 0 3 winner=1 turns=134 steps=1459 hash=c3c410e34e4bdafa
-fuzz 8 1 1 winner=0 turns=132 steps=1206 hash=f558a151b2598151
-fuzz 8 1 2 winner=1 turns=47 steps=538 hash=de42335a70ff831a
-fuzz 8 1 3 winner=1 turns=158 steps=1507 hash=1a4472f44c76eea7
-fuzz 8 2 1 winner=0 turns=210 steps=1822 hash=afd9b3e8e7d08cee
-fuzz 8 2 2 winner=0 turns=120 steps=1091 hash=d4c5a115374032a0
-fuzz 8 2 3 winner=0 turns=39 steps=415 hash=5500360d2fb8509c
-fuzz 8 3 1 winner=0 turns=244 steps=2440 hash=b20c2d7ad3ce05ef
-fuzz 8 3 2 winner=0 turns=145 steps=1375 hash=67d0dd5a7eb2af6d
-fuzz 8 3 3 winner=0 turns=189 steps=1974 hash=233a5d8f36efe196
-fuzz 8 4 1 winner=1 turns=339 steps=3331 hash=339ebdf2dad0a734
-fuzz 8 4 2 winner=1 turns=173 steps=1776 hash=397da4793a113fed
-fuzz 8 4 3 winner=0 turns=187 steps=1921 hash=adc3c507dbcbd864
-fuzz 8 5 1 winner=1 turns=161 steps=1571 hash=a112901471528ccc
-fuzz 8 5 2 winner=0 turns=126 steps=1273 hash=3b59de7c100402ac
-fuzz 8 5 3 winner=0 turns=171 steps=1627 hash=58c166dcea76f151
-fuzz 8 6 1 winner=1 turns=305 steps=3086 hash=7017481117c0e8d0
-fuzz 8 6 2 winner=0 turns=99 steps=987 hash=04e9788cef40f5fb
-fuzz 8 6 3 winner=0 turns=111 steps=1112 hash=27b64bd9acf6f304
-fuzz 8 7 1 winner=0 turns=154 steps=1546 hash=68b1545796e4030a
-fuzz 8 7 2 winner=1 turns=179 steps=1799 hash=f53946b3883698d5
-fuzz 8 7 3 winner=0 turns=221 steps=2127 hash=e3dad88d7b9e025a
-fuzz 8 8 1 winner=1 turns=221 steps=2060 hash=05ceb9785e901fd2
-fuzz 8 8 2 winner=1 turns=129 steps=1239 hash=ec36a5646783e2cf
-fuzz 8 8 3 winner=0 turns=93 steps=897 hash=b1afc4e1b27c63a7
-fuzz 8 9 1 winner=1 turns=223 steps=2531 hash=e54ed871985336f3
-fuzz 8 9 2 winner=1 turns=161 steps=1911 hash=783bc57152775512
-fuzz 8 9 3 winner=1 turns=107 steps=1317 hash=1d1daedab9ae751c
-fuzz 9 0 1 winner=1 turns=65 steps=696 hash=bc9294bcf2e12f54
-fuzz 9 0 2 winner=0 turns=104 steps=1129 hash=b28a645d100412c7
-fuzz 9 0 3 winner=0 turns=120 steps=1457 hash=1e07b7c6e5c4f8cf
-fuzz 9 1 1 winner=0 turns=120 steps=1266 hash=926481d3b7248111
-fuzz 9 1 2 winner=0 turns=122 steps=1404 hash=c59831f4f8974eb7
-fuzz 9 1 3 winner=0 turns=188 steps=2096 hash=158b75fff7b7db6f
-fuzz 9 2 1 winner=0 turns=148 steps=1578 hash=c94aca17b932618e
-fuzz 9 2 2 winner=0 turns=177 steps=1921 hash=a39dd1c88ea700b3
-fuzz 9 2 3 winner=0 turns=83 steps=900 hash=b6283a8540b1c8ac
-fuzz 9 3 1 winner=0 turns=72 steps=892 hash=a00b6647a33eff05
-fuzz 9 3 2 winner=1 turns=87 steps=1119 hash=6e9ad4b649e22200
-fuzz 9 3 3 winner=1 turns=106 steps=1380 hash=e67bb8cafc793c80
-fuzz 9 4 1 winner=0 turns=148 steps=1648 hash=b0f4b077c686830e
-fuzz 9 4 2 winner=0 turns=125 steps=1574 hash=2ba4386811bf3a4c
-fuzz 9 4 3 winner=0 turns=198 steps=2240 hash=98a56fb7e51b9728
-fuzz 9 5 1 winner=0 turns=129 steps=1555 hash=d236314363019dc4
-fuzz 9 5 2 winner=0 turns=82 steps=998 hash=e974107367ccd011
-fuzz 9 5 3 winner=0 turns=135 steps=1471 hash=781f5e768949d708
-fuzz 9 6 1 winner=0 turns=178 steps=2041 hash=a7798ed06c6f839c
-fuzz 9 6 2 winner=0 turns=100 steps=1128 hash=f0c563ec8ce11628
-fuzz 9 6 3 winner=0 turns=204 steps=2358 hash=a25f3a62fb25e463
-fuzz 9 7 1 winner=0 turns=152 steps=1611 hash=992cbbb4c2fc3268
-fuzz 9 7 2 winner=0 turns=147 steps=1536 hash=c0b8dc2bc3cbe246
-fuzz 9 7 3 winner=0 turns=61 steps=765 hash=71826fd53404a976
-fuzz 9 8 1 winner=1 turns=187 steps=2037 hash=dc31ddc01aa09997
-fuzz 9 8 2 winner=0 turns=147 steps=1579 hash=0f7c9bdf7e3fa309
-fuzz 9 8 3 winner=0 turns=183 steps=1817 hash=b65b4e7ed69bedcd
-fuzz 9 9 1 winner=1 turns=75 steps=933 hash=afc993d9c752700d
-fuzz 9 9 2 winner=0 turns=154 steps=1895 hash=f63ff93216ee01d3
-fuzz 9 9 3 winner=1 turns=244 steps=2934 hash=2ee4fbfa243288be
-easy 0 0 1 winner=1 turns=45 steps=534 hash=64f222d7cac6e412
-easy 0 0 2 winner=1 turns=43 steps=490 hash=8acd13708fd6b1d2
-easy 0 1 1 winner=0 turns=30 steps=382 hash=60f1ecb5b27380d3
-easy 0 1 2 winner=1 turns=31 steps=390 hash=2e8399b27df46a04
-easy 0 2 1 winner=0 turns=30 steps=328 hash=193655c655e0b2c4
-easy 0 2 2 winner=0 turns=22 steps=249 hash=1b7792cabdf29791
-easy 0 3 1 winner=0 turns=26 steps=292 hash=32af768ef8239b13
-easy 0 3 2 winner=0 turns=30 steps=376 hash=5d380ed4cb8e5a3c
-easy 0 4 1 winner=0 turns=40 steps=465 hash=b1c43ee3cb99639a
-easy 0 4 2 winner=0 turns=50 steps=586 hash=cd766648e7c53a00
-easy 0 5 1 winner=1 turns=27 steps=321 hash=403ceaaff07704f2
-easy 0 5 2 winner=0 turns=38 steps=420 hash=ac710356a3cbe808
-easy 0 6 1 winner=0 turns=60 steps=774 hash=73359617232a2982
-easy 0 6 2 winner=1 turns=89 steps=1022 hash=7004e4a985fab775
-easy 0 7 1 winner=0 turns=36 steps=467 hash=d61fc12b09ee4465
-easy 0 7 2 winner=1 turns=27 steps=349 hash=92878ac2175ca3c2
-easy 0 8 1 winner=0 turns=52 steps=612 hash=2e75de226b612ea5
-easy 0 8 2 winner=0 turns=30 steps=354 hash=db6dee6b9a01d9e2
-easy 0 9 1 winner=1 turns=33 steps=448 hash=8dd318271371859d
-easy 0 9 2 winner=0 turns=36 steps=479 hash=8eff93846de18d58
-easy 1 0 1 winner=1 turns=29 steps=378 hash=8f83682e29773dec
-easy 1 0 2 winner=0 turns=24 steps=290 hash=99c35f2b05d06efc
-easy 1 1 1 winner=0 turns=26 steps=290 hash=e0f86b2a8c8747cb
-easy 1 1 2 winner=1 turns=24 steps=294 hash=2b91e73b77172684
+fuzz 0 0 1 winner=0 turns=72 steps=641 hash=520129fa0b456238
+fuzz 0 0 2 winner=0 turns=120 steps=934 hash=4273cc6d04d1ab40
+fuzz 0 0 3 winner=1 turns=136 steps=1000 hash=287e302ffbbaac90
+fuzz 0 1 1 winner=0 turns=114 steps=838 hash=2ccd4256ad379acf
+fuzz 0 1 2 winner=0 turns=58 steps=486 hash=5ad84fe640e71d5b
+fuzz 0 1 3 winner=1 turns=102 steps=824 hash=120bd22c16940aa3
+fuzz 0 2 1 winner=0 turns=118 steps=1018 hash=0d1d13b00b60edd7
+fuzz 0 2 2 winner=0 turns=72 steps=836 hash=a376a040099fed67
+fuzz 0 2 3 winner=1 turns=78 steps=769 hash=3054b840df85eea9
+fuzz 0 3 1 winner=1 turns=90 steps=900 hash=8a99077dd654828e
+fuzz 0 3 2 winner=0 turns=100 steps=943 hash=74beeb717af3abeb
+fuzz 0 3 3 winner=0 turns=131 steps=1150 hash=07af2f15278ccb12
+fuzz 0 4 1 winner=0 turns=212 steps=1774 hash=55cf90045d3ee45b
+fuzz 0 4 2 winner=0 turns=204 steps=1630 hash=534aac844fec0e88
+fuzz 0 4 3 winner=0 turns=141 steps=1175 hash=73ebe139838b3388
+fuzz 0 5 1 winner=1 turns=107 steps=889 hash=1a27c795d747cbe8
+fuzz 0 5 2 winner=0 turns=104 steps=862 hash=c34a8f180bdd9167
+fuzz 0 5 3 winner=1 turns=209 steps=1631 hash=2b8c1ebb779772f5
+fuzz 0 6 1 winner=0 turns=63 steps=560 hash=d2f7db9c0dde7efb
+fuzz 0 6 2 winner=0 turns=130 steps=1043 hash=32bcd36d072cff12
+fuzz 0 6 3 winner=1 turns=234 steps=2023 hash=0ccbf6c494b9f04e
+fuzz 0 7 1 winner=1 turns=101 steps=824 hash=969003719354cceb
+fuzz 0 7 2 winner=0 turns=126 steps=1168 hash=3540d14afc31d08f
+fuzz 0 7 3 winner=1 turns=160 steps=1413 hash=970f1f3b64816f7a
+fuzz 0 8 1 winner=1 turns=83 steps=723 hash=97ad6a3097eab9ea
+fuzz 0 8 2 winner=0 turns=140 steps=1114 hash=69b3d85f46149644
+fuzz 0 8 3 winner=0 turns=197 steps=1287 hash=c0fa067170fcbbf8
+fuzz 0 9 1 winner=1 turns=91 steps=893 hash=0d6fdb0734e95553
+fuzz 0 9 2 winner=0 turns=64 steps=679 hash=7dee8049cb62480e
+fuzz 0 9 3 winner=1 turns=76 steps=573 hash=e6be7338e8fe99ea
+fuzz 1 0 1 winner=0 turns=136 steps=1075 hash=6195f259027d319d
+fuzz 1 0 2 winner=1 turns=171 steps=1244 hash=b9fab630e9eba47e
+fuzz 1 0 3 winner=1 turns=102 steps=805 hash=b7020b6392e6573e
+fuzz 1 1 1 winner=0 turns=136 steps=1109 hash=d667b36ed34f9618
+fuzz 1 1 2 winner=0 turns=224 steps=1510 hash=2cc41baede2e87bc
+fuzz 1 1 3 winner=0 turns=203 steps=1383 hash=2e067df14be9dc9e
+fuzz 1 2 1 winner=0 turns=122 steps=1069 hash=361d73b394631b00
+fuzz 1 2 2 winner=0 turns=210 steps=1218 hash=ebd328d14814e04a
+fuzz 1 2 3 winner=0 turns=61 steps=418 hash=e2cdc4208b61fdb6
+fuzz 1 3 1 winner=0 turns=141 steps=1181 hash=749aeff221441975
+fuzz 1 3 2 winner=0 turns=54 steps=557 hash=5864c89403140555
+fuzz 1 3 3 winner=1 turns=174 steps=1511 hash=2609d92a600a331b
+fuzz 1 4 1 winner=0 turns=152 steps=1327 hash=0cc6448c618a9f49
+fuzz 1 4 2 winner=1 turns=117 steps=1066 hash=fb2233b0d267d698
+fuzz 1 4 3 winner=1 turns=166 steps=1439 hash=1835d2613212adfe
+fuzz 1 5 1 winner=1 turns=83 steps=611 hash=4df8338e8d537a16
+fuzz 1 5 2 winner=1 turns=89 steps=837 hash=2201e2cfcc993ad3
+fuzz 1 5 3 winner=1 turns=50 steps=511 hash=84bf8fa4c35f08a9
+fuzz 1 6 1 winner=0 turns=243 steps=1937 hash=7a8a2f5f34129c4e
+fuzz 1 6 2 winner=1 turns=247 steps=1766 hash=5098e20883c53fb4
+fuzz 1 6 3 winner=0 turns=140 steps=1191 hash=36c27ed33886d594
+fuzz 1 7 1 winner=0 turns=266 steps=1879 hash=eff090af4168b65b
+fuzz 1 7 2 winner=1 turns=97 steps=835 hash=48bd63fbab4c2644
+fuzz 1 7 3 winner=0 turns=157 steps=1343 hash=41d08ddc14e93fab
+fuzz 1 8 1 winner=0 turns=134 steps=1184 hash=cf1be7b6dc235036
+fuzz 1 8 2 winner=1 turns=179 steps=1480 hash=e298d032d24a0a9a
+fuzz 1 8 3 winner=0 turns=123 steps=1153 hash=c837ab335f08af1e
+fuzz 1 9 1 winner=0 turns=123 steps=1233 hash=8643780639b59590
+fuzz 1 9 2 winner=1 turns=221 steps=1817 hash=b09c615a15025bcb
+fuzz 1 9 3 winner=1 turns=199 steps=1850 hash=0227cd026ce31ed1
+fuzz 2 0 1 winner=1 turns=123 steps=855 hash=9ccd547aa2de0968
+fuzz 2 0 2 winner=1 turns=61 steps=631 hash=81c22463b6f37d59
+fuzz 2 0 3 winner=1 turns=192 steps=1344 hash=ad6eafca3aac9946
+fuzz 2 1 1 winner=1 turns=156 steps=1260 hash=d004223c223fc781
+fuzz 2 1 2 winner=1 turns=123 steps=939 hash=6255e1bfbca84ef5
+fuzz 2 1 3 winner=1 turns=146 steps=1222 hash=aee008008a17c2c1
+fuzz 2 2 1 winner=0 turns=98 steps=913 hash=1e62d15a3126fc5b
+fuzz 2 2 2 winner=0 turns=124 steps=1025 hash=1e5c0a97c94c260c
+fuzz 2 2 3 winner=1 turns=224 steps=1958 hash=1951a6a3d8f14b95
+fuzz 2 3 1 winner=1 turns=61 steps=588 hash=befb64f4897812dc
+fuzz 2 3 2 winner=1 turns=95 steps=1063 hash=3ceb71931cf4757e
+fuzz 2 3 3 winner=0 turns=133 steps=1055 hash=c9a721f0002f0919
+fuzz 2 4 1 winner=1 turns=117 steps=874 hash=81dc02be58341bb6
+fuzz 2 4 2 winner=1 turns=253 steps=2058 hash=bb9a0756cbbf157c
+fuzz 2 4 3 winner=1 turns=60 steps=578 hash=e26cf8820d04c2ad
+fuzz 2 5 1 winner=1 turns=77 steps=731 hash=470e94411465c9ce
+fuzz 2 5 2 winner=1 turns=71 steps=684 hash=a0730339ec8dd4cd
+fuzz 2 5 3 winner=1 turns=86 steps=680 hash=427f55766e4fa589
+fuzz 2 6 1 winner=1 turns=103 steps=817 hash=f490130ecb6e0a0f
+fuzz 2 6 2 winner=0 turns=136 steps=1181 hash=34402269dd24c21c
+fuzz 2 6 3 winner=1 turns=164 steps=1135 hash=bb383e820b08e7b8
+fuzz 2 7 1 winner=0 turns=108 steps=1094 hash=d27e2aaf6800e6e9
+fuzz 2 7 2 winner=1 turns=43 steps=391 hash=ee026737c644bb46
+fuzz 2 7 3 winner=1 turns=168 steps=1437 hash=aa2345f28704bfe5
+fuzz 2 8 1 winner=0 turns=68 steps=761 hash=38e8f2170d0d8eaa
+fuzz 2 8 2 winner=1 turns=175 steps=1375 hash=bebfbc050114b100
+fuzz 2 8 3 winner=1 turns=172 steps=1296 hash=4986f2c4600edd3a
+fuzz 2 9 1 winner=1 turns=187 steps=1777 hash=4324aa7487441299
+fuzz 2 9 2 winner=1 turns=63 steps=741 hash=5e1d3425960c83c4
+fuzz 2 9 3 winner=1 turns=108 steps=1134 hash=d8bd6fae889ed546
+fuzz 3 0 1 winner=1 turns=175 steps=1485 hash=865baffcc050ec8c
+fuzz 3 0 2 winner=1 turns=131 steps=1024 hash=3512dd56403343e9
+fuzz 3 0 3 winner=1 turns=108 steps=1055 hash=c2c70016c4570e8d
+fuzz 3 1 1 winner=1 turns=89 steps=952 hash=e3cc517b1b1e010f
+fuzz 3 1 2 winner=0 turns=172 steps=1511 hash=7118d6d093c3318c
+fuzz 3 1 3 winner=0 turns=137 steps=1150 hash=d9d8ea3a91f4e825
+fuzz 3 2 1 winner=0 turns=100 steps=917 hash=ae50489402a7ad88
+fuzz 3 2 2 winner=1 turns=115 steps=1073 hash=6a15ff9fd2dec05e
+fuzz 3 2 3 winner=0 turns=167 steps=1378 hash=c4d933a93c5ea234
+fuzz 3 3 1 winner=0 turns=98 steps=939 hash=32dc5d07b687762e
+fuzz 3 3 2 winner=0 turns=140 steps=1397 hash=bc672668067f709e
+fuzz 3 3 3 winner=0 turns=238 steps=2131 hash=8c8446d302e53be6
+fuzz 3 4 1 winner=1 turns=279 steps=2714 hash=6351f3362d2e0c10
+fuzz 3 4 2 winner=1 turns=277 steps=2621 hash=aa3b583e478804bc
+fuzz 3 4 3 winner=1 turns=224 steps=2026 hash=2c964fb01b49d77f
+fuzz 3 5 1 winner=0 turns=152 steps=1369 hash=cfecb9cf1b0e5996
+fuzz 3 5 2 winner=1 turns=145 steps=1345 hash=2d4fe12e45720207
+fuzz 3 5 3 winner=1 turns=117 steps=1117 hash=64fb814ad899e736
+fuzz 3 6 1 winner=0 turns=84 steps=912 hash=eaf0ec50764cb727
+fuzz 3 6 2 winner=1 turns=149 steps=1615 hash=e062cd21ecc01a67
+fuzz 3 6 3 winner=1 turns=224 steps=2170 hash=4e01ca68a6a0bf88
+fuzz 3 7 1 winner=0 turns=226 steps=2205 hash=236b472ed2d4bc7b
+fuzz 3 7 2 winner=1 turns=152 steps=1588 hash=e29718f66a1e8cda
+fuzz 3 7 3 winner=0 turns=217 steps=1983 hash=ea4e489df6ec9018
+fuzz 3 8 1 winner=1 turns=173 steps=1447 hash=d592d73e1b037765
+fuzz 3 8 2 winner=1 turns=212 steps=2044 hash=54cec84ad99c80ae
+fuzz 3 8 3 winner=1 turns=246 steps=2102 hash=739d710c8d7c52a0
+fuzz 3 9 1 winner=1 turns=61 steps=775 hash=d05a400829186df7
+fuzz 3 9 2 winner=1 turns=67 steps=743 hash=bdf62a22c61f0b77
+fuzz 3 9 3 winner=1 turns=63 steps=838 hash=5a2ce9f7def6a4a8
+fuzz 4 0 1 winner=1 turns=151 steps=1331 hash=fb94ef1596d30697
+fuzz 4 0 2 winner=0 turns=122 steps=1004 hash=d8e6bd7a422b18ad
+fuzz 4 0 3 winner=1 turns=200 steps=1838 hash=457e8ff5ea451d2f
+fuzz 4 1 1 winner=1 turns=169 steps=1279 hash=ed83f087b1e68a2b
+fuzz 4 1 2 winner=0 turns=202 steps=1487 hash=693cb942ea0ac197
+fuzz 4 1 3 winner=0 turns=153 steps=1360 hash=12d8d2e54834a773
+fuzz 4 2 1 winner=0 turns=110 steps=972 hash=2a589e98bc2a5057
+fuzz 4 2 2 winner=0 turns=172 steps=1192 hash=e50493ee575d1845
+fuzz 4 2 3 winner=0 turns=185 steps=1582 hash=0a0a8e4b08aa2743
+fuzz 4 3 1 winner=0 turns=173 steps=1669 hash=3044cdcc33cf4621
+fuzz 4 3 2 winner=1 turns=248 steps=2615 hash=3b008f7933d65562
+fuzz 4 3 3 winner=0 turns=311 steps=2997 hash=5a0d5c7462eadc84
+fuzz 4 4 1 winner=0 turns=202 steps=1746 hash=1f796d7506c284c5
+fuzz 4 4 2 winner=1 turns=241 steps=2200 hash=f57b94b62d8a69fa
+fuzz 4 4 3 winner=0 turns=265 steps=2449 hash=b6b292933e476b58
+fuzz 4 5 1 winner=0 turns=124 steps=965 hash=0e0c34ec57d404cb
+fuzz 4 5 2 winner=1 turns=69 steps=619 hash=afea635d63de2753
+fuzz 4 5 3 winner=0 turns=189 steps=1483 hash=27e3633384fbe3bf
+fuzz 4 6 1 winner=1 turns=225 steps=1870 hash=26bc930df708a60a
+fuzz 4 6 2 winner=1 turns=173 steps=1921 hash=d969f75000583b01
+fuzz 4 6 3 winner=0 turns=197 steps=2002 hash=d4b3b6af44fc873f
+fuzz 4 7 1 winner=1 turns=117 steps=1122 hash=29eb32f124a872e7
+fuzz 4 7 2 winner=1 turns=183 steps=1659 hash=24d7f189b9eae2a5
+fuzz 4 7 3 winner=0 turns=253 steps=2227 hash=24f41e2b9bce1003
+fuzz 4 8 1 winner=0 turns=298 steps=2447 hash=c72d10c8a5090c6a
+fuzz 4 8 2 winner=0 turns=138 steps=1370 hash=af7199154cefe81f
+fuzz 4 8 3 winner=0 turns=177 steps=1399 hash=4fd7f64ac4d1b427
+fuzz 4 9 1 winner=1 turns=166 steps=1493 hash=5a051a185e78fe7c
+fuzz 4 9 2 winner=1 turns=149 steps=1425 hash=d973d2ccc668ac8f
+fuzz 4 9 3 winner=1 turns=152 steps=1595 hash=9126d0264165d888
+fuzz 5 0 1 winner=0 turns=182 steps=1429 hash=8eb9cbc813a6dbec
+fuzz 5 0 2 winner=0 turns=96 steps=882 hash=915d9f76f02dd293
+fuzz 5 0 3 winner=1 turns=150 steps=1332 hash=ee10d6b48135b2d0
+fuzz 5 1 1 winner=0 turns=158 steps=1345 hash=b979216122e422aa
+fuzz 5 1 2 winner=1 turns=167 steps=1158 hash=ce816dc98f408da8
+fuzz 5 1 3 winner=0 turns=152 steps=1194 hash=e06fc42ee7877f46
+fuzz 5 2 1 winner=0 turns=78 steps=674 hash=915e3efd4f8b94cc
+fuzz 5 2 2 winner=0 turns=98 steps=924 hash=c8475b9e81d477f3
+fuzz 5 2 3 winner=1 turns=142 steps=1237 hash=3b8dbf8a5fc35e30
+fuzz 5 3 1 winner=0 turns=101 steps=997 hash=bfb03f0dcfd594e8
+fuzz 5 3 2 winner=0 turns=82 steps=714 hash=0f7d14e68b56754a
+fuzz 5 3 3 winner=1 turns=104 steps=844 hash=0dec1ba754927485
+fuzz 5 4 1 winner=1 turns=199 steps=1665 hash=b42624b3ecdc37b0
+fuzz 5 4 2 winner=0 turns=124 steps=1208 hash=2a861a5a338f238b
+fuzz 5 4 3 winner=0 turns=103 steps=998 hash=27d5655ba1117d03
+fuzz 5 5 1 winner=1 turns=163 steps=1431 hash=2203cb477379d0ba
+fuzz 5 5 2 winner=1 turns=175 steps=1413 hash=fa616d0d788e112c
+fuzz 5 5 3 winner=1 turns=64 steps=619 hash=b267af09669d37c8
+fuzz 5 6 1 winner=0 turns=158 steps=1598 hash=77b9a1163e3abdcd
+fuzz 5 6 2 winner=0 turns=192 steps=1688 hash=d0fb417e7f3e1bc3
+fuzz 5 6 3 winner=0 turns=115 steps=1211 hash=0a92fd7cfcba3764
+fuzz 5 7 1 winner=1 turns=133 steps=1271 hash=d0e1e5c1ee39a115
+fuzz 5 7 2 winner=0 turns=86 steps=824 hash=34fad4081f17f7ab
+fuzz 5 7 3 winner=0 turns=252 steps=1938 hash=c7e82e3be329aaa1
+fuzz 5 8 1 winner=1 turns=239 steps=1758 hash=b07eb16fae1ed7e7
+fuzz 5 8 2 winner=0 turns=114 steps=941 hash=3707148afd0dd632
+fuzz 5 8 3 winner=1 turns=166 steps=1221 hash=d5cbf429b0423949
+fuzz 5 9 1 winner=1 turns=156 steps=1468 hash=a25dac947953328f
+fuzz 5 9 2 winner=1 turns=141 steps=1337 hash=7d0056dc76fe943d
+fuzz 5 9 3 winner=0 turns=80 steps=843 hash=04032bc4119d85c6
+fuzz 6 0 1 winner=1 turns=117 steps=1066 hash=bb64c1e68f1dbbc7
+fuzz 6 0 2 winner=1 turns=247 steps=2108 hash=b0855d364e1392fd
+fuzz 6 0 3 winner=0 turns=167 steps=1474 hash=d1e188260d958f07
+fuzz 6 1 1 winner=1 turns=262 steps=2123 hash=5c317b186df93eb5
+fuzz 6 1 2 winner=1 turns=215 steps=1859 hash=d88998ce4b8b59e3
+fuzz 6 1 3 winner=1 turns=161 steps=1321 hash=50154faf98b811e5
+fuzz 6 2 1 winner=1 turns=139 steps=1347 hash=2252a8dd19ae014f
+fuzz 6 2 2 winner=0 turns=152 steps=1414 hash=92b31b3d2ffdd44a
+fuzz 6 2 3 winner=0 turns=189 steps=1775 hash=1223a05d22502e98
+fuzz 6 3 1 winner=0 turns=163 steps=1521 hash=92dddd03dd21e001
+fuzz 6 3 2 winner=0 turns=118 steps=1227 hash=2a6102e23857aad0
+fuzz 6 3 3 winner=1 turns=117 steps=1061 hash=15e5c01c452d7040
+fuzz 6 4 1 winner=1 turns=264 steps=2437 hash=45aae5ea81af23d7
+fuzz 6 4 2 winner=1 turns=223 steps=2092 hash=33a436b1368f8986
+fuzz 6 4 3 winner=0 turns=449 steps=4142 hash=db74153481d77d4a
+fuzz 6 5 1 winner=1 turns=189 steps=1651 hash=ebca9a4c7240f559
+fuzz 6 5 2 winner=0 turns=164 steps=1475 hash=0f7ca6468275f09e
+fuzz 6 5 3 winner=0 turns=219 steps=1850 hash=3aadb4e030e23450
+fuzz 6 6 1 winner=1 turns=319 steps=2944 hash=41c9c49dc80f66af
+fuzz 6 6 2 winner=0 turns=403 steps=3555 hash=f4566d48eb0e11f3
+fuzz 6 6 3 winner=1 turns=140 steps=1465 hash=4e2daf6208c40cb2
+fuzz 6 7 1 winner=0 turns=140 steps=1352 hash=886d81025f07662b
+fuzz 6 7 2 winner=0 turns=148 steps=1337 hash=6ca79b6d3a60b06e
+fuzz 6 7 3 winner=0 turns=161 steps=1406 hash=71fb4c7bb3ca04c6
+fuzz 6 8 1 winner=0 turns=148 steps=1315 hash=151ada0681a68907
+fuzz 6 8 2 winner=0 turns=314 steps=2945 hash=fa41f277c9bbc3a7
+fuzz 6 8 3 winner=0 turns=249 steps=2160 hash=f9f664bd445b5f18
+fuzz 6 9 1 winner=1 turns=69 steps=752 hash=104d497009fd13fa
+fuzz 6 9 2 winner=1 turns=117 steps=1304 hash=32430d3f69a11f18
+fuzz 6 9 3 winner=0 turns=157 steps=1753 hash=cd581c765ff35505
+fuzz 7 0 1 winner=1 turns=111 steps=987 hash=e2f18d1006f66e89
+fuzz 7 0 2 winner=1 turns=141 steps=1165 hash=188fb5476586f69f
+fuzz 7 0 3 winner=1 turns=250 steps=1877 hash=8382e2a13979d00d
+fuzz 7 1 1 winner=1 turns=147 steps=1206 hash=a9a7132090f1482a
+fuzz 7 1 2 winner=0 turns=72 steps=687 hash=ecbc824ae1e2fc47
+fuzz 7 1 3 winner=1 turns=206 steps=1503 hash=f78daa363ccd96d7
+fuzz 7 2 1 winner=1 turns=89 steps=984 hash=8ee51f30819bcacf
+fuzz 7 2 2 winner=0 turns=124 steps=1115 hash=d0193b8708b5b0d6
+fuzz 7 2 3 winner=0 turns=59 steps=633 hash=d8dd48b5db76f249
+fuzz 7 3 1 winner=0 turns=116 steps=1133 hash=0cd963760c4053b5
+fuzz 7 3 2 winner=1 turns=153 steps=1345 hash=d21b70e4d28b8f49
+fuzz 7 3 3 winner=0 turns=153 steps=1508 hash=8f041ec862f11dba
+fuzz 7 4 1 winner=1 turns=117 steps=1081 hash=c9e1a8ddcac2f8af
+fuzz 7 4 2 winner=1 turns=173 steps=1729 hash=83e640da66423871
+fuzz 7 4 3 winner=1 turns=144 steps=1108 hash=1ad37697439e609c
+fuzz 7 5 1 winner=1 turns=165 steps=1406 hash=f94038e8c8c1825b
+fuzz 7 5 2 winner=1 turns=109 steps=1023 hash=3c7a111164cecb48
+fuzz 7 5 3 winner=1 turns=166 steps=1629 hash=373ba6bec0d87d78
+fuzz 7 6 1 winner=0 turns=62 steps=478 hash=8f5e1741576afb33
+fuzz 7 6 2 winner=1 turns=233 steps=2053 hash=a85f805302433396
+fuzz 7 6 3 winner=0 turns=101 steps=843 hash=c55835018fb8ec71
+fuzz 7 7 1 winner=1 turns=183 steps=1471 hash=d3a21ef17396bc0a
+fuzz 7 7 2 winner=0 turns=86 steps=862 hash=51630141e861daa6
+fuzz 7 7 3 winner=1 turns=170 steps=1538 hash=a47bc8d23d70efef
+fuzz 7 8 1 winner=1 turns=187 steps=1385 hash=5791fdb68fe677e7
+fuzz 7 8 2 winner=1 turns=113 steps=1016 hash=ce0fcc1e0a14c97f
+fuzz 7 8 3 winner=1 turns=226 steps=1781 hash=72636c5026f76091
+fuzz 7 9 1 winner=1 turns=121 steps=1323 hash=00214dc39944a180
+fuzz 7 9 2 winner=1 turns=59 steps=628 hash=f5b7ebc345c2a718
+fuzz 7 9 3 winner=1 turns=190 steps=1696 hash=a7601f6cf50be4e8
+fuzz 8 0 1 winner=0 turns=116 steps=842 hash=ef626dc46d2a6c6b
+fuzz 8 0 2 winner=1 turns=255 steps=1782 hash=66f605aca484684a
+fuzz 8 0 3 winner=1 turns=150 steps=1137 hash=f62e87206401432a
+fuzz 8 1 1 winner=0 turns=170 steps=1225 hash=f8af706ae5994e0a
+fuzz 8 1 2 winner=1 turns=180 steps=1341 hash=9b62e99b79eda3c1
+fuzz 8 1 3 winner=0 turns=81 steps=757 hash=92277d3e253577a7
+fuzz 8 2 1 winner=0 turns=70 steps=637 hash=1bd5b3eb30c6e773
+fuzz 8 2 2 winner=0 turns=88 steps=922 hash=83b9705357bab964
+fuzz 8 2 3 winner=0 turns=175 steps=1293 hash=803f743068ad2b57
+fuzz 8 3 1 winner=0 turns=146 steps=1391 hash=4842c2bca503839e
+fuzz 8 3 2 winner=0 turns=176 steps=1593 hash=ebd007ac41176d10
+fuzz 8 3 3 winner=1 turns=116 steps=1348 hash=76886c33abe130c0
+fuzz 8 4 1 winner=0 turns=260 steps=2168 hash=2cfc8084c44c9686
+fuzz 8 4 2 winner=1 turns=253 steps=2236 hash=e2bc939b54d83783
+fuzz 8 4 3 winner=0 turns=197 steps=1680 hash=cf1c0cdcd88f857e
+fuzz 8 5 1 winner=1 turns=77 steps=706 hash=7f51e8ed334a31e5
+fuzz 8 5 2 winner=1 turns=157 steps=1389 hash=d00e3e32bc64a633
+fuzz 8 5 3 winner=1 turns=160 steps=1241 hash=025ca5a3529d4c89
+fuzz 8 6 1 winner=1 turns=279 steps=2310 hash=19fc928bb81a9961
+fuzz 8 6 2 winner=1 turns=345 steps=3089 hash=37851dd6ec7f72df
+fuzz 8 6 3 winner=1 turns=160 steps=1321 hash=e50c4dd8da8a6479
+fuzz 8 7 1 winner=0 turns=116 steps=1061 hash=795722b06813a3aa
+fuzz 8 7 2 winner=0 turns=138 steps=1191 hash=08821575e0bee0ec
+fuzz 8 7 3 winner=0 turns=155 steps=1119 hash=1ba7a32ed600ba2c
+fuzz 8 8 1 winner=0 turns=168 steps=1263 hash=bf2e52bd867f0634
+fuzz 8 8 2 winner=1 turns=127 steps=1118 hash=9ce74922a265f118
+fuzz 8 8 3 winner=0 turns=235 steps=1809 hash=09ee83177a106408
+fuzz 8 9 1 winner=1 turns=173 steps=1648 hash=99312e801e9060e3
+fuzz 8 9 2 winner=0 turns=132 steps=1454 hash=5bae921e0374ceb9
+fuzz 8 9 3 winner=1 turns=193 steps=1814 hash=9d3b40fc923229c3
+fuzz 9 0 1 winner=0 turns=153 steps=1446 hash=aa77e0bc6bb28a71
+fuzz 9 0 2 winner=1 turns=107 steps=1104 hash=7d620291fab89aae
+fuzz 9 0 3 winner=0 turns=109 steps=995 hash=c5c971b477e87309
+fuzz 9 1 1 winner=0 turns=119 steps=1091 hash=8eb1a01f7bdbd3ab
+fuzz 9 1 2 winner=0 turns=103 steps=983 hash=8298f5ab675b006c
+fuzz 9 1 3 winner=0 turns=196 steps=1562 hash=ddc634a3aa60acaf
+fuzz 9 2 1 winner=0 turns=186 steps=1767 hash=64981200ea2d7395
+fuzz 9 2 2 winner=0 turns=47 steps=358 hash=f79c064970c2305c
+fuzz 9 2 3 winner=0 turns=75 steps=744 hash=716939e0c0d65fb3
+fuzz 9 3 1 winner=0 turns=86 steps=889 hash=8fed640e4ead575c
+fuzz 9 3 2 winner=0 turns=112 steps=1253 hash=f978db9996dddf6d
+fuzz 9 3 3 winner=0 turns=117 steps=1250 hash=9107d20d431b508c
+fuzz 9 4 1 winner=0 turns=76 steps=751 hash=f8a1c341951117a4
+fuzz 9 4 2 winner=0 turns=214 steps=2264 hash=44f7567f711466b2
+fuzz 9 4 3 winner=0 turns=170 steps=1560 hash=d8d49b38575a13b4
+fuzz 9 5 1 winner=0 turns=130 steps=1193 hash=2e160a14ff2cafef
+fuzz 9 5 2 winner=0 turns=82 steps=941 hash=4155e9017bef77fe
+fuzz 9 5 3 winner=0 turns=111 steps=993 hash=b936324385409780
+fuzz 9 6 1 winner=1 turns=399 steps=3952 hash=9ff6698820bf4944
+fuzz 9 6 2 winner=1 turns=199 steps=2160 hash=1ff9b31b86e00f98
+fuzz 9 6 3 winner=0 turns=169 steps=1924 hash=1ce7d563b3689c05
+fuzz 9 7 1 winner=0 turns=165 steps=1542 hash=8cf7388706b34469
+fuzz 9 7 2 winner=0 turns=182 steps=1785 hash=6ef8e0dc354a4510
+fuzz 9 7 3 winner=0 turns=152 steps=1415 hash=a03ca537d133ce08
+fuzz 9 8 1 winner=1 turns=187 steps=1719 hash=8878d917f6f31303
+fuzz 9 8 2 winner=1 turns=157 steps=1577 hash=0d598b81977c590d
+fuzz 9 8 3 winner=1 turns=168 steps=1769 hash=58431a1e5b3b63b4
+fuzz 9 9 1 winner=1 turns=121 steps=1440 hash=31f711343e50394d
+fuzz 9 9 2 winner=0 turns=119 steps=1328 hash=0f6e7974ff7f2807
+fuzz 9 9 3 winner=0 turns=79 steps=974 hash=787a1ad50921fe5e
+easy 0 0 1 winner=1 turns=47 steps=547 hash=3aaf921fce6f9abd
+easy 0 0 2 winner=0 turns=32 steps=370 hash=c0cc44125207bc35
+easy 0 1 1 winner=1 turns=35 steps=441 hash=c3e722a1c3320f67
+easy 0 1 2 winner=1 turns=39 steps=443 hash=c65b20dd9265fd0a
+easy 0 2 1 winner=1 turns=23 steps=252 hash=f1b13998a3769dc4
+easy 0 2 2 winner=0 turns=38 steps=437 hash=6fb4302fe9b2413a
+easy 0 3 1 winner=1 turns=26 steps=324 hash=020dde5e7f389bf6
+easy 0 3 2 winner=0 turns=36 steps=409 hash=0c174c445bfee2c8
+easy 0 4 1 winner=0 turns=44 steps=527 hash=d06b574012637ac0
+easy 0 4 2 winner=0 turns=36 steps=420 hash=94f1b29cdc9351bc
+easy 0 5 1 winner=0 turns=24 steps=259 hash=ef7591d91806977e
+easy 0 5 2 winner=0 turns=26 steps=241 hash=1af850864e979df0
+easy 0 6 1 winner=1 turns=51 steps=670 hash=0a8e53bae2d063dc
+easy 0 6 2 winner=0 turns=62 steps=673 hash=1186776c6702673a
+easy 0 7 1 winner=1 turns=23 steps=272 hash=1e1f5befb476c23f
+easy 0 7 2 winner=0 turns=34 steps=409 hash=49d224dccadab19f
+easy 0 8 1 winner=1 turns=59 steps=628 hash=43a65f0b291c4a0d
+easy 0 8 2 winner=1 turns=33 steps=390 hash=b058d367320f726a
+easy 0 9 1 winner=1 turns=29 steps=416 hash=3f2430ac0c4f9010
+easy 0 9 2 winner=0 turns=26 steps=378 hash=7040da7882e40ebc
+easy 1 0 1 winner=0 turns=36 steps=391 hash=113dcd875d491377
+easy 1 0 2 winner=0 turns=33 steps=333 hash=c4bfa2ee46aa2407
+easy 1 1 1 winner=0 turns=26 steps=290 hash=3eba5a93cecc6223
+easy 1 1 2 winner=1 turns=24 steps=294 hash=c85198379ea89adc
 easy 1 2 1 winner=0 turns=20 steps=232 hash=6b96145ef9875b8f
-easy 1 2 2 winner=0 turns=26 steps=302 hash=96d9e8d09a319415
-easy 1 3 1 winner=0 turns=28 steps=326 hash=04d141f397391e31
-easy 1 3 2 winner=0 turns=24 steps=321 hash=45026bfa23f2cb07
-easy 1 4 1 winner=0 turns=24 steps=306 hash=3b161b5eed948c98
-easy 1 4 2 winner=0 turns=27 steps=306 hash=1d8e1ec01be154a9
-easy 1 5 1 winner=1 turns=27 steps=331 hash=83a5bbd5dfa32d72
-easy 1 5 2 winner=1 turns=29 steps=295 hash=605888c6c84ac68e
+easy 1 2 2 winner=0 turns=18 steps=224 hash=66f29f91d674c60d
+easy 1 3 1 winner=0 turns=36 steps=409 hash=eed13d884dfb7fc1
+easy 1 3 2 winner=0 turns=24 steps=333 hash=b2d0206187257c69
+easy 1 4 1 winner=0 turns=32 steps=375 hash=8bc36c25ceaabcdc
+easy 1 4 2 winner=0 turns=27 steps=306 hash=2d4b31afa7827be1
+easy 1 5 1 winner=1 turns=26 steps=319 hash=60282567a3b8eac1
+easy 1 5 2 winner=0 turns=18 steps=231 hash=a0e0056a78a47cb0
 easy 1 6 1 winner=0 turns=32 steps=387 hash=adacd1848e98251e
-easy 1 6 2 winner=0 turns=32 steps=374 hash=7da68ff65549c690
-easy 1 7 1 winner=0 turns=40 steps=493 hash=3a95b92cd6cf0bf9
-easy 1 7 2 winner=1 turns=31 steps=425 hash=4071b0ebffefa303
-easy 1 8 1 winner=0 turns=26 steps=358 hash=b224fde75ac2ff0c
-easy 1 8 2 winner=1 turns=43 steps=467 hash=4b801b915fc05227
-easy 1 9 1 winner=1 turns=21 steps=299 hash=47ff6181aaf0bc5a
-easy 1 9 2 winner=0 turns=36 steps=440 hash=6296c8f95ea8a5e8
-easy 2 0 1 winner=1 turns=21 steps=257 hash=bec135f00fdf8a34
-easy 2 0 2 winner=1 turns=29 steps=381 hash=01b1642fa3a3dda6
-easy 2 1 1 winner=1 turns=15 steps=165 hash=936462d6ac61c67d
-easy 2 1 2 winner=1 turns=31 steps=392 hash=df08e50428e423ce
-easy 2 2 1 winner=0 turns=14 steps=199 hash=af7c24d3ff3b3cdd
-easy 2 2 2 winner=1 turns=17 steps=216 hash=dca570db71fc1827
-easy 2 3 1 winner=0 turns=32 steps=407 hash=5b189d4953d9653b
-easy 2 3 2 winner=1 turns=19 steps=243 hash=d8247411a6a4c43b
-easy 2 4 1 winner=1 turns=23 steps=302 hash=9c06eeac1a2f8a35
-easy 2 4 2 winner=1 turns=27 steps=322 hash=22d96c66a06813d8
-easy 2 5 1 winner=1 turns=23 steps=267 hash=b517a25fa1d1d51d
-easy 2 5 2 winner=1 turns=23 steps=291 hash=d3df727123b682f5
-easy 2 6 1 winner=1 turns=25 steps=313 hash=fe8f2ee6535ae7cd
-easy 2 6 2 winner=1 turns=25 steps=326 hash=a502b63c5a252bcc
-easy 2 7 1 winner=1 turns=21 steps=288 hash=8c4fc2bce36a11d1
-easy 2 7 2 winner=0 turns=30 steps=403 hash=b90b2c334146553a
-easy 2 8 1 winner=1 turns=27 steps=345 hash=8cb7ceb1a7b76e88
-easy 2 8 2 winner=1 turns=27 steps=352 hash=13561eade4ebefd6
-easy 2 9 1 winner=1 turns=29 steps=407 hash=f70910070e7b23dc
-easy 2 9 2 winner=1 turns=21 steps=317 hash=085936ccbf7fc361
-easy 3 0 1 winner=1 turns=41 steps=482 hash=c7e273c0a34afa6a
-easy 3 0 2 winner=1 turns=27 steps=370 hash=8d97b214db72fa93
-easy 3 1 1 winner=1 turns=37 steps=404 hash=7fe13108821a2d7a
-easy 3 1 2 winner=1 turns=45 steps=570 hash=2fb58691e402929f
-easy 3 2 1 winner=1 turns=25 steps=323 hash=4784e0bd86a0c998
+easy 1 6 2 winner=0 turns=32 steps=397 hash=3e7170bb6700c261
+easy 1 7 1 winner=1 turns=37 steps=482 hash=86185bcd40b301df
+easy 1 7 2 winner=1 turns=23 steps=289 hash=2ce362ce6ccca28e
+easy 1 8 1 winner=0 turns=34 steps=384 hash=1efb409af4ed9ddc
+easy 1 8 2 winner=1 turns=43 steps=462 hash=d24b7a52ec8eac01
+easy 1 9 1 winner=1 turns=21 steps=299 hash=884c71887e0d4c32
+easy 1 9 2 winner=0 turns=30 steps=433 hash=af21c7b195f72ce2
+easy 2 0 1 winner=1 turns=21 steps=277 hash=7faf828595d3d051
+easy 2 0 2 winner=1 turns=29 steps=342 hash=4f5fbee0ff8b6910
+easy 2 1 1 winner=1 turns=15 steps=179 hash=cba3ecfcb3949761
+easy 2 1 2 winner=1 turns=30 steps=360 hash=ad9f89f73c678d93
+easy 2 2 1 winner=0 turns=14 steps=194 hash=4bf0817ced65a9fe
+easy 2 2 2 winner=0 turns=16 steps=221 hash=4e4f59f2a2e6ac85
+easy 2 3 1 winner=1 turns=29 steps=310 hash=5fd39aedaf2febee
+easy 2 3 2 winner=1 turns=29 steps=361 hash=628aa9c7340d9103
+easy 2 4 1 winner=1 turns=23 steps=302 hash=0fe05eadf33a8ba5
+easy 2 4 2 winner=1 turns=27 steps=324 hash=76ed41a5bfafa47e
+easy 2 5 1 winner=1 turns=23 steps=271 hash=77319daad1fe3610
+easy 2 5 2 winner=0 turns=28 steps=311 hash=f850c078ea170baa
+easy 2 6 1 winner=1 turns=23 steps=283 hash=5c5221cef86563de
+easy 2 6 2 winner=1 turns=33 steps=408 hash=7f63a313933d84f5
+easy 2 7 1 winner=1 turns=21 steps=288 hash=0609c787e88bb4d9
+easy 2 7 2 winner=0 turns=30 steps=403 hash=86f369aa1e5b9b3c
+easy 2 8 1 winner=1 turns=29 steps=356 hash=d0165c797092c095
+easy 2 8 2 winner=1 turns=27 steps=347 hash=2f7116775ceac453
+easy 2 9 1 winner=1 turns=27 steps=368 hash=35af7043a9e0a9d3
+easy 2 9 2 winner=1 turns=28 steps=393 hash=e73a015dff959ebd
+easy 3 0 1 winner=1 turns=28 steps=328 hash=fff662ceae4ab78c
+easy 3 0 2 winner=1 turns=27 steps=333 hash=fa92db54a92f96f1
+easy 3 1 1 winner=1 turns=31 steps=431 hash=2d26e14516b597ee
+easy 3 1 2 winner=1 turns=34 steps=421 hash=754e6c153591b37e
+easy 3 2 1 winner=1 turns=25 steps=323 hash=23e4135d27e89fa7
 easy 3 2 2 winner=1 turns=33 steps=416 hash=66599e52efce403b
-easy 3 3 1 winner=0 turns=36 steps=477 hash=e54ac2e53b0ef3df
-easy 3 3 2 winner=1 turns=33 steps=467 hash=a18280b09af2bbcd
-easy 3 4 1 winner=0 turns=28 steps=355 hash=413a382b363ace45
-easy 3 4 2 winner=0 turns=33 steps=432 hash=4aa5433893b43a12
-easy 3 5 1 winner=0 turns=24 steps=323 hash=66c041c0358e0a6c
-easy 3 5 2 winner=1 turns=29 steps=405 hash=61a6b6b920e8a22e
-easy 3 6 1 winner=0 turns=48 steps=695 hash=fe1b3b643fccb978
-easy 3 6 2 winner=0 turns=45 steps=552 hash=0a6af6d84331209a
-easy 3 7 1 winner=1 turns=31 steps=417 hash=2890a4a01a6c0a9e
-easy 3 7 2 winner=1 turns=43 steps=577 hash=325ccef18cb3a740
-easy 3 8 1 winner=1 turns=40 steps=461 hash=6ca1f966e58666aa
-easy 3 8 2 winner=1 turns=29 steps=329 hash=f3863c2e7a122b02
-easy 3 9 1 winner=1 turns=25 steps=394 hash=05ad7ebaf82c667a
-easy 3 9 2 winner=0 turns=28 steps=411 hash=894385fbe0a04f58
-easy 4 0 1 winner=1 turns=25 steps=304 hash=fb3fb8ada62d2259
-easy 4 0 2 winner=1 turns=45 steps=549 hash=eef50b9b4213f724
-easy 4 1 1 winner=0 turns=34 steps=390 hash=0fdab5bafbafe9e1
-easy 4 1 2 winner=1 turns=29 steps=367 hash=a2453b2a78c389a7
-easy 4 2 1 winner=0 turns=20 steps=225 hash=621ef4cb5143721a
-easy 4 2 2 winner=1 turns=29 steps=348 hash=b06bff6a24adc196
-easy 4 3 1 winner=0 turns=44 steps=554 hash=630f14aa9f598aaf
-easy 4 3 2 winner=1 turns=29 steps=380 hash=3ef2fa0a83d678f7
-easy 4 4 1 winner=0 turns=40 steps=408 hash=519d86530e100b43
-easy 4 4 2 winner=1 turns=53 steps=600 hash=b1a8dece9938e164
-easy 4 5 1 winner=1 turns=38 steps=380 hash=abda81d72f3f0985
-easy 4 5 2 winner=0 turns=34 steps=391 hash=a5887afc86bbbd27
-easy 4 6 1 winner=0 turns=49 steps=595 hash=9d38d9cf16eab1e7
-easy 4 6 2 winner=0 turns=46 steps=569 hash=62ccf2e9b3955c9a
-easy 4 7 1 winner=1 turns=39 steps=496 hash=d0be5ab1692a668c
-easy 4 7 2 winner=1 turns=33 steps=405 hash=aba13e8aa7709b5a
-easy 4 8 1 winner=0 turns=42 steps=454 hash=c9a3d3fc98ab328a
-easy 4 8 2 winner=1 turns=41 steps=528 hash=80e3c62674888c5a
-easy 4 9 1 winner=1 turns=34 steps=474 hash=e138adb82dcc5ead
-easy 4 9 2 winner=0 turns=38 steps=474 hash=742e86a0157aff97
-easy 5 0 1 winner=1 turns=41 steps=434 hash=d0f97e06b29d992e
-easy 5 0 2 winner=1 turns=35 steps=430 hash=c67326fcda65611f
-easy 5 1 1 winner=1 turns=23 steps=283 hash=90079f0b479fb865
-easy 5 1 2 winner=0 turns=20 steps=247 hash=32592aee64b921e4
-easy 5 2 1 winner=0 turns=24 steps=273 hash=d9525ffd92eb4557
-easy 5 2 2 winner=0 turns=20 steps=244 hash=2abe2054a7968e07
-easy 5 3 1 winner=1 turns=31 steps=419 hash=2a9e4d311d49eeb3
-easy 5 3 2 winner=0 turns=36 steps=469 hash=f2219fed0ddb4e98
-easy 5 4 1 winner=1 turns=31 steps=336 hash=3183ff6d09833fc5
-easy 5 4 2 winner=0 turns=28 steps=328 hash=877a50375e682717
-easy 5 5 1 winner=1 turns=26 steps=358 hash=0dd260130d63568f
-easy 5 5 2 winner=0 turns=24 steps=291 hash=8796ce2226041a2f
-easy 5 6 1 winner=1 turns=45 steps=540 hash=0ce9847258979168
-easy 5 6 2 winner=1 turns=51 steps=660 hash=a0db364c486ffcc1
-easy 5 7 1 winner=1 turns=25 steps=305 hash=98ce785a122fad73
-easy 5 7 2 winner=1 turns=25 steps=314 hash=ee549714248e28e4
-easy 5 8 1 winner=1 turns=35 steps=368 hash=9fc366b9af4dc1fa
-easy 5 8 2 winner=0 turns=40 steps=491 hash=c3f6039ed678f81d
-easy 5 9 1 winner=0 turns=20 steps=275 hash=f5608cd2bd9d51a3
-easy 5 9 2 winner=1 turns=25 steps=392 hash=96884cd4350c238c
-easy 6 0 1 winner=1 turns=39 steps=453 hash=f95a14cdbba4af6d
-easy 6 0 2 winner=0 turns=46 steps=606 hash=c73110af1fe05775
-easy 6 1 1 winner=1 turns=29 steps=327 hash=4010efe43b0ab15d
-easy 6 1 2 winner=1 turns=27 steps=316 hash=d69e31cbf90d9340
+easy 3 3 1 winner=0 turns=20 steps=258 hash=4fe854d49f85fe08
+easy 3 3 2 winner=1 turns=57 steps=823 hash=d710d95fe4417afb
+easy 3 4 1 winner=0 turns=28 steps=355 hash=043021f44731a8bd
+easy 3 4 2 winner=1 turns=31 steps=425 hash=ea7ad29870580902
+easy 3 5 1 winner=0 turns=24 steps=323 hash=782f05e0d1e6b0e4
+easy 3 5 2 winner=1 turns=23 steps=280 hash=01fc65054320f4f1
+easy 3 6 1 winner=0 turns=45 steps=663 hash=7a753d1022c2554a
+easy 3 6 2 winner=1 turns=39 steps=440 hash=21a9ea222a5c4cd5
+easy 3 7 1 winner=1 turns=29 steps=398 hash=9a52f60215651d1a
+easy 3 7 2 winner=1 turns=36 steps=500 hash=b625790cde9a5258
+easy 3 8 1 winner=1 turns=35 steps=410 hash=303468000e248bab
+easy 3 8 2 winner=1 turns=49 steps=588 hash=57ab9aa1e7c7d82c
+easy 3 9 1 winner=1 turns=21 steps=283 hash=170eb892e77d63d3
+easy 3 9 2 winner=1 turns=31 steps=447 hash=c1ab17ba1feae55f
+easy 4 0 1 winner=1 turns=29 steps=339 hash=12a5bd86b30c3bd5
+easy 4 0 2 winner=0 turns=34 steps=403 hash=1fbf5de177adc10b
+easy 4 1 1 winner=0 turns=34 steps=390 hash=f0ec66df87ac49e9
+easy 4 1 2 winner=1 turns=31 steps=385 hash=7af719d2e895b3a9
+easy 4 2 1 winner=0 turns=20 steps=225 hash=40c49e79237989aa
+easy 4 2 2 winner=1 turns=29 steps=348 hash=4d5c98fcfe7ebf0e
+easy 4 3 1 winner=1 turns=49 steps=590 hash=f8bb1c64e236986d
+easy 4 3 2 winner=0 turns=42 steps=486 hash=644c40f4122b119f
+easy 4 4 1 winner=0 turns=38 steps=383 hash=4ac46a0d343e7dff
+easy 4 4 2 winner=1 turns=29 steps=320 hash=9709268fe07a450d
+easy 4 5 1 winner=0 turns=30 steps=406 hash=ab004e3b333508c5
+easy 4 5 2 winner=1 turns=47 steps=506 hash=362744d6819f63eb
+easy 4 6 1 winner=0 turns=42 steps=506 hash=9ae436c0143e341d
+easy 4 6 2 winner=1 turns=53 steps=660 hash=1d928b38f2dcdb63
+easy 4 7 1 winner=1 turns=39 steps=508 hash=ee05d8ce2a34d435
+easy 4 7 2 winner=1 turns=37 steps=431 hash=23410d6e5fc536b2
+easy 4 8 1 winner=1 turns=41 steps=464 hash=4c2b7a3815933bb8
+easy 4 8 2 winner=1 turns=45 steps=549 hash=7d13ab6e77f39df7
+easy 4 9 1 winner=1 turns=35 steps=509 hash=3d7620702dd7420a
+easy 4 9 2 winner=1 turns=32 steps=423 hash=e44e437b981b8964
+easy 5 0 1 winner=1 turns=35 steps=376 hash=489d9440c3bf637a
+easy 5 0 2 winner=1 turns=29 steps=357 hash=d0f1496d3d52eb65
+easy 5 1 1 winner=1 turns=23 steps=283 hash=60566d12ddc6aa1d
+easy 5 1 2 winner=0 turns=20 steps=247 hash=d909a8f76ce88204
+easy 5 2 1 winner=0 turns=18 steps=215 hash=0681ff310d384a6f
+easy 5 2 2 winner=0 turns=24 steps=274 hash=7d5ba93287e4ea3b
+easy 5 3 1 winner=0 turns=27 steps=326 hash=7d662bb8b1ce6986
+easy 5 3 2 winner=0 turns=26 steps=358 hash=1dc396c22449ae4f
+easy 5 4 1 winner=1 turns=37 steps=386 hash=f28ceb9f4a053373
+easy 5 4 2 winner=0 turns=26 steps=302 hash=3875b99faeee5c84
+easy 5 5 1 winner=1 turns=27 steps=360 hash=fca5afd9e733931a
+easy 5 5 2 winner=0 turns=36 steps=484 hash=7a0144209d7a0ec0
+easy 5 6 1 winner=0 turns=48 steps=590 hash=7ccee25f5cea45c2
+easy 5 6 2 winner=0 turns=30 steps=367 hash=3fb44048f9546311
+easy 5 7 1 winner=1 turns=23 steps=290 hash=e3c730972e574d8b
+easy 5 7 2 winner=1 turns=41 steps=478 hash=bef6bb2b07519ec3
+easy 5 8 1 winner=1 turns=55 steps=630 hash=27b6c34d6157f8e4
+easy 5 8 2 winner=0 turns=38 steps=472 hash=52ac5096d752b7d7
+easy 5 9 1 winner=1 turns=23 steps=305 hash=16d79208d69cea78
+easy 5 9 2 winner=1 turns=29 steps=386 hash=76cbd37c0664bbe3
+easy 6 0 1 winner=1 turns=46 steps=531 hash=ebb8cdce68f20541
+easy 6 0 2 winner=0 turns=54 steps=588 hash=eb8a52f91521e633
+easy 6 1 1 winner=1 turns=38 steps=396 hash=e811c2fc0e9ee880
+easy 6 1 2 winner=1 turns=27 steps=316 hash=54f8e2b870b315f0
 easy 6 2 1 winner=1 turns=29 steps=384 hash=70c50489aa0d1c68
-easy 6 2 2 winner=0 turns=22 steps=287 hash=9405cdaadf2a4a67
-easy 6 3 1 winner=0 turns=34 steps=437 hash=cfc1149ec065f169
-easy 6 3 2 winner=0 turns=48 steps=644 hash=3da95871d5eee0c7
-easy 6 4 1 winner=1 turns=35 steps=427 hash=51cba41fd4c1f29b
-easy 6 4 2 winner=0 turns=64 steps=762 hash=171825e1cc142147
-easy 6 5 1 winner=1 turns=31 steps=383 hash=aee8bafe25f96d3d
-easy 6 5 2 winner=0 turns=48 steps=569 hash=7f43a000a0a5b426
-easy 6 6 1 winner=0 turns=46 steps=536 hash=8db56391054001c7
-easy 6 6 2 winner=1 turns=75 steps=939 hash=90bdd5fc7dc6f661
-easy 6 7 1 winner=1 turns=31 steps=381 hash=99d2e9a8ed2ce25e
-easy 6 7 2 winner=1 turns=25 steps=275 hash=a10d0a016b3e02ef
-easy 6 8 1 winner=0 turns=50 steps=654 hash=05a0d7747e0e7905
-easy 6 8 2 winner=1 turns=45 steps=595 hash=5c6244614bcb8029
-easy 6 9 1 winner=1 turns=33 steps=395 hash=370111554b667700
+easy 6 2 2 winner=0 turns=22 steps=287 hash=72c58b4db3effe21
+easy 6 3 1 winner=1 turns=37 steps=488 hash=dc4d0bce8acf2e3c
+easy 6 3 2 winner=0 turns=54 steps=737 hash=4e2a4e342bf284cd
+easy 6 4 1 winner=1 turns=42 steps=534 hash=29a7b2c275be7598
+easy 6 4 2 winner=1 turns=35 steps=416 hash=945f5cd3a41c9533
+easy 6 5 1 winner=1 turns=34 steps=440 hash=d232933c6840565b
+easy 6 5 2 winner=1 turns=51 steps=603 hash=637f0028cf518e2b
+easy 6 6 1 winner=1 turns=44 steps=521 hash=7b265bfca4d811a3
+easy 6 6 2 winner=1 turns=75 steps=935 hash=b8bed5754d47c25e
+easy 6 7 1 winner=1 turns=35 steps=393 hash=15c4748513dc1a0e
+easy 6 7 2 winner=1 turns=29 steps=308 hash=ac8a49713823a721
+easy 6 8 1 winner=1 turns=43 steps=540 hash=54c929a6699db926
+easy 6 8 2 winner=0 turns=56 steps=686 hash=3dca99aca3f63066
+easy 6 9 1 winner=1 turns=30 steps=474 hash=dd293ad49e4a912b
 easy 6 9 2 winner=1 turns=29 steps=365 hash=24f473d4db562935
-easy 7 0 1 winner=1 turns=45 steps=522 hash=fa282336c2e1eb56
-easy 7 0 2 winner=0 turns=32 steps=378 hash=a9ea9d6067af3155
-easy 7 1 1 winner=0 turns=28 steps=358 hash=c8e4ecf2a2777deb
-easy 7 1 2 winner=0 turns=26 steps=330 hash=f7f761e03d126c1c
-easy 7 2 1 winner=0 turns=24 steps=316 hash=f5113b2f68d502d0
-easy 7 2 2 winner=1 turns=21 steps=260 hash=bca12ffa1cce99e9
-easy 7 3 1 winner=0 turns=23 steps=306 hash=edc2239c745033f0
-easy 7 3 2 winner=0 turns=36 steps=485 hash=63dc86bd3b652397
-easy 7 4 1 winner=1 turns=41 steps=505 hash=7a60dcd10be16372
-easy 7 4 2 winner=0 turns=40 steps=468 hash=d0d6ea9fb407e47f
-easy 7 5 1 winner=0 turns=36 steps=443 hash=ec0e552a7da7413d
-easy 7 5 2 winner=1 turns=29 steps=395 hash=d137fb02590ddd93
-easy 7 6 1 winner=0 turns=40 steps=536 hash=e477e768cca6835d
-easy 7 6 2 winner=0 turns=36 steps=471 hash=f51ce753ab3ab95c
-easy 7 7 1 winner=0 turns=40 steps=543 hash=5962bb4643db3dc7
-easy 7 7 2 winner=1 turns=45 steps=571 hash=7c14b5f35d9e360b
-easy 7 8 1 winner=0 turns=40 steps=531 hash=250d30c47ea691fd
-easy 7 8 2 winner=1 turns=31 steps=433 hash=24447978a2c66975
-easy 7 9 1 winner=1 turns=40 steps=549 hash=ce4d117f0bdd2c51
-easy 7 9 2 winner=1 turns=25 steps=374 hash=426ca9ed531801c9
-easy 8 0 1 winner=1 turns=31 steps=421 hash=b532943fa741b7d8
-easy 8 0 2 winner=1 turns=37 steps=488 hash=a3dca13a6fc65976
-easy 8 1 1 winner=1 turns=37 steps=452 hash=b64d5da5fae39f08
-easy 8 1 2 winner=1 turns=37 steps=435 hash=a931474675e2690d
-easy 8 2 1 winner=1 turns=37 steps=462 hash=b0ec49d648a78fae
-easy 8 2 2 winner=0 turns=32 steps=388 hash=2de3b1848a32407e
-easy 8 3 1 winner=0 turns=36 steps=461 hash=dee0bcda1a91bc7a
-easy 8 3 2 winner=1 turns=47 steps=581 hash=a2cdc4a2d42d3d4b
-easy 8 4 1 winner=1 turns=73 steps=918 hash=e1f0a6a48badebcf
-easy 8 4 2 winner=0 turns=44 steps=498 hash=873e359d1da96ba3
-easy 8 5 1 winner=1 turns=61 steps=731 hash=6ec9e311abd82b5c
-easy 8 5 2 winner=0 turns=38 steps=463 hash=b3ae60342debcf7d
-easy 8 6 1 winner=1 turns=43 steps=532 hash=2ea049c2cc2a740e
-easy 8 6 2 winner=1 turns=73 steps=837 hash=551315215a16b82e
-easy 8 7 1 winner=1 turns=39 steps=500 hash=d28677b5ec72b84c
-easy 8 7 2 winner=1 turns=33 steps=409 hash=8f82e7d35c94f388
-easy 8 8 1 winner=1 turns=77 steps=935 hash=1004ba5b0f8ad9a0
-easy 8 8 2 winner=1 turns=51 steps=677 hash=f7bec5c07bd9b4bb
-easy 8 9 1 winner=1 turns=51 steps=671 hash=82dcc63fbec539e5
-easy 8 9 2 winner=1 turns=31 steps=448 hash=b694c6893117b01b
-easy 9 0 1 winner=0 turns=32 steps=411 hash=2ea430df6d7f1eea
-easy 9 0 2 winner=0 turns=30 steps=365 hash=01d2f9989b87f3af
-easy 9 1 1 winner=1 turns=25 steps=319 hash=ec9fe04e8d50def6
-easy 9 1 2 winner=1 turns=33 steps=430 hash=0fe2a4ae533049cc
+easy 7 0 1 winner=0 turns=38 steps=481 hash=21f7740ecf727897
+easy 7 0 2 winner=0 turns=26 steps=338 hash=c83443f3be4d195f
+easy 7 1 1 winner=0 turns=26 steps=327 hash=38e1362c0444155e
+easy 7 1 2 winner=1 turns=33 steps=399 hash=cb34d505183433b3
+easy 7 2 1 winner=0 turns=28 steps=346 hash=d50283ec757ec5f2
+easy 7 2 2 winner=1 turns=25 steps=310 hash=3427c73e406e2af5
+easy 7 3 1 winner=0 turns=23 steps=333 hash=45a9be886d772a0f
+easy 7 3 2 winner=0 turns=26 steps=353 hash=9a8411ce3115caa0
+easy 7 4 1 winner=1 turns=27 steps=357 hash=aaf0707c3641de29
+easy 7 4 2 winner=0 turns=24 steps=253 hash=66f02001c50db4bb
+easy 7 5 1 winner=1 turns=25 steps=342 hash=4bddf2aa165a2357
+easy 7 5 2 winner=0 turns=28 steps=358 hash=48002cea82e14512
+easy 7 6 1 winner=1 turns=47 steps=564 hash=d288c021c2210a9e
+easy 7 6 2 winner=1 turns=65 steps=822 hash=43b5d89dcb77cfe0
+easy 7 7 1 winner=1 turns=33 steps=443 hash=38109ad3a17fe9b7
+easy 7 7 2 winner=1 turns=43 steps=539 hash=d2ea02ceacb422c9
+easy 7 8 1 winner=0 turns=36 steps=431 hash=be179e0f91d570a5
+easy 7 8 2 winner=1 turns=33 steps=431 hash=426f96a29e9a69c3
+easy 7 9 1 winner=0 turns=32 steps=478 hash=4af2a37aeedfb8cd
+easy 7 9 2 winner=1 turns=23 steps=334 hash=d6cc8142711f00dc
+easy 8 0 1 winner=1 turns=33 steps=404 hash=36f959e85d41a65a
+easy 8 0 2 winner=1 turns=41 steps=483 hash=a431eeffa6479a88
+easy 8 1 1 winner=1 turns=25 steps=348 hash=808f20feeedab932
+easy 8 1 2 winner=1 turns=35 steps=445 hash=12e4f0a169ed7c44
+easy 8 2 1 winner=1 turns=37 steps=416 hash=a49e6efcbb94e433
+easy 8 2 2 winner=1 turns=29 steps=378 hash=266aa28cd471f441
+easy 8 3 1 winner=0 turns=40 steps=469 hash=6bcc21c445a66e28
+easy 8 3 2 winner=0 turns=42 steps=498 hash=033c8921c6c4fec1
+easy 8 4 1 winner=1 turns=49 steps=621 hash=847f97c61d3e8155
+easy 8 4 2 winner=0 turns=46 steps=553 hash=6298b8439155503f
+easy 8 5 1 winner=1 turns=45 steps=552 hash=a21a694f3611e06c
+easy 8 5 2 winner=1 turns=33 steps=409 hash=d69fbfc1b9ae7b62
+easy 8 6 1 winner=1 turns=45 steps=524 hash=cd0c9e6cd93779da
+easy 8 6 2 winner=0 turns=48 steps=515 hash=f0d835bd07269d4d
+easy 8 7 1 winner=1 turns=29 steps=359 hash=f7456ec2dfbf7b94
+easy 8 7 2 winner=0 turns=32 steps=375 hash=0437d46d5404a49d
+easy 8 8 1 winner=1 turns=69 steps=780 hash=1a99b9cb67e93b17
+easy 8 8 2 winner=0 turns=48 steps=581 hash=d34a3e644a778219
+easy 8 9 1 winner=1 turns=45 steps=659 hash=22cab1cb0b78a841
+easy 8 9 2 winner=1 turns=29 steps=413 hash=57253024824536ff
+easy 9 0 1 winner=0 turns=28 steps=374 hash=a7608554c4a0ca6a
+easy 9 0 2 winner=1 turns=45 steps=573 hash=ed40ef7e9ffcf0c1
+easy 9 1 1 winner=1 turns=25 steps=319 hash=70c965b8a584c8be
+easy 9 1 2 winner=1 turns=28 steps=391 hash=ff9ec41c87d0eaa1
 easy 9 2 1 winner=0 turns=16 steps=217 hash=1e184d0cb61c7d41
-easy 9 2 2 winner=0 turns=24 steps=319 hash=a051ab2254f0a38b
-easy 9 3 1 winner=1 turns=38 steps=531 hash=6043840986db944b
-easy 9 3 2 winner=0 turns=24 steps=358 hash=c223b3e715703571
-easy 9 4 1 winner=1 turns=31 steps=439 hash=80fb0a9d4b3a72a2
-easy 9 4 2 winner=1 turns=37 steps=476 hash=01c13e051eb42330
-easy 9 5 1 winner=0 turns=30 steps=429 hash=3201c30247fb086e
-easy 9 5 2 winner=0 turns=26 steps=378 hash=93ee57ea524a828d
-easy 9 6 1 winner=0 turns=30 steps=448 hash=1fee7788ad9762fe
-easy 9 6 2 winner=1 turns=39 steps=540 hash=f486cfa8e4810a48
-easy 9 7 1 winner=1 turns=23 steps=320 hash=522038f6159228f4
-easy 9 7 2 winner=0 turns=30 steps=402 hash=2cc0d1f90dd7d7dc
-easy 9 8 1 winner=0 turns=28 steps=442 hash=ec3b671fb5d87e7e
-easy 9 8 2 winner=0 turns=40 steps=570 hash=f3a6fb8c86f7afa7
-easy 9 9 1 winner=0 turns=28 steps=395 hash=677d261b58c56283
-easy 9 9 2 winner=1 turns=31 steps=457 hash=33ae0883ed9ce6a2
-normal 0 0 1 winner=0 turns=42 steps=573 hash=925ded34ade7e76f
-normal 0 1 1 winner=0 turns=32 steps=391 hash=d6b42bb932e98abf
-normal 0 2 1 winner=0 turns=22 steps=293 hash=27bf927da14a94eb
-normal 0 3 1 winner=0 turns=24 steps=335 hash=ecc36a738b8b0b5d
-normal 0 4 1 winner=1 turns=19 steps=262 hash=dffa5e43859fd934
-normal 0 5 1 winner=0 turns=34 steps=432 hash=5c185ff574a24020
-normal 0 6 1 winner=0 turns=34 steps=382 hash=ec2a8959de3b5553
-normal 0 7 1 winner=0 turns=32 steps=468 hash=70e81dddf78c3ee0
-normal 0 8 1 winner=0 turns=26 steps=414 hash=01153ce29f50d681
-normal 0 9 1 winner=1 turns=24 steps=383 hash=206c1bd3d153d308
-normal 1 0 1 winner=1 turns=29 steps=390 hash=3d3620e2dcf841a9
-normal 1 1 1 winner=0 turns=24 steps=316 hash=146475543da6f2ed
-normal 1 2 1 winner=1 turns=19 steps=264 hash=68a67354c20ac697
-normal 1 3 1 winner=1 turns=21 steps=306 hash=c04156ae06e89d4c
-normal 1 4 1 winner=0 turns=30 steps=343 hash=d1317f8a64b47b3d
-normal 1 5 1 winner=0 turns=26 steps=315 hash=988ead804850f54b
-normal 1 6 1 winner=0 turns=24 steps=308 hash=95d3cbe1ba84846b
-normal 1 7 1 winner=0 turns=24 steps=333 hash=63063cf08d7f8667
-normal 1 8 1 winner=0 turns=24 steps=342 hash=124c0fa0ebfd9fd7
-normal 1 9 1 winner=1 turns=16 steps=235 hash=c9db67a12b4e6b2c
-normal 2 0 1 winner=0 turns=38 steps=451 hash=04f19b4b94b8e2bd
-normal 2 1 1 winner=0 turns=18 steps=240 hash=fe9962fd5a3c6edb
+easy 9 2 2 winner=0 turns=24 steps=326 hash=190fa62ef6855b5a
+easy 9 3 1 winner=0 turns=36 steps=511 hash=d323f3077b134917
+easy 9 3 2 winner=0 turns=26 steps=336 hash=09f21f056ddb50a4
+easy 9 4 1 winner=0 turns=30 steps=384 hash=3916ebb2ba77d6e6
+easy 9 4 2 winner=0 turns=34 steps=457 hash=0f94c68b49faaa62
+easy 9 5 1 winner=0 turns=30 steps=429 hash=6c00457a17b0bdb6
+easy 9 5 2 winner=0 turns=26 steps=378 hash=832c37c2a182089d
+easy 9 6 1 winner=0 turns=30 steps=448 hash=64dc8b4776ebf7fc
+easy 9 6 2 winner=0 turns=39 steps=510 hash=807ab46f7e2143af
+easy 9 7 1 winner=1 turns=23 steps=320 hash=8a5496d8c01448cc
+easy 9 7 2 winner=0 turns=28 steps=365 hash=a70b601aefe8b1ad
+easy 9 8 1 winner=0 turns=44 steps=656 hash=7657043cde31df5a
+easy 9 8 2 winner=0 turns=28 steps=437 hash=7c420f58c7954435
+easy 9 9 1 winner=0 turns=28 steps=392 hash=edfd65ca6e4436e1
+easy 9 9 2 winner=1 turns=41 steps=555 hash=6e0b8e00583ead76
+normal 0 0 1 winner=0 turns=42 steps=511 hash=2c5425a6a44491be
+normal 0 1 1 winner=0 turns=28 steps=346 hash=1ff8071ab32d62bb
+normal 0 2 1 winner=1 turns=23 steps=334 hash=06dd044dab9bb71a
+normal 0 3 1 winner=0 turns=22 steps=317 hash=8b774e2d8474e798
+normal 0 4 1 winner=0 turns=32 steps=373 hash=88e65862178661df
+normal 0 5 1 winner=0 turns=30 steps=347 hash=6fd125b3e0553be4
+normal 0 6 1 winner=0 turns=53 steps=667 hash=14d3eade06e51165
+normal 0 7 1 winner=0 turns=30 steps=442 hash=eaf67a5fdb619617
+normal 0 8 1 winner=1 turns=31 steps=482 hash=d085c192e2c1863d
+normal 0 9 1 winner=0 turns=28 steps=440 hash=84686f6da590fffe
+normal 1 0 1 winner=1 turns=27 steps=366 hash=f997b6d07d41c629
+normal 1 1 1 winner=0 turns=22 steps=294 hash=b2ce65e34ae0db26
+normal 1 2 1 winner=1 turns=17 steps=238 hash=12ac8cd76521ced4
+normal 1 3 1 winner=0 turns=21 steps=327 hash=6c8655e43b3eb54c
+normal 1 4 1 winner=1 turns=23 steps=298 hash=8edbc4b3fac98973
+normal 1 5 1 winner=0 turns=24 steps=301 hash=e7b0117f1ad231ac
+normal 1 6 1 winner=0 turns=26 steps=337 hash=8887da6fef9848d3
+normal 1 7 1 winner=0 turns=20 steps=293 hash=333d5c5a731298d6
+normal 1 8 1 winner=1 turns=23 steps=319 hash=69fc32e564925993
+normal 1 9 1 winner=1 turns=16 steps=235 hash=58c7d7f9eff1aa44
+normal 2 0 1 winner=1 turns=41 steps=498 hash=2f216af4f78544b7
+normal 2 1 1 winner=0 turns=18 steps=240 hash=b7a0ffbd5489d6ca
 normal 2 2 1 winner=1 turns=21 steps=304 hash=d950e15c8736edc3
 normal 2 3 1 winner=0 turns=21 steps=318 hash=f7fe07c292ea62d3
-normal 2 4 1 winner=0 turns=22 steps=292 hash=9568f1625374da46
-normal 2 5 1 winner=0 turns=26 steps=325 hash=6d65555e7d0f05e3
-normal 2 6 1 winner=0 turns=30 steps=370 hash=55357bf1803bf7af
-normal 2 7 1 winner=1 turns=25 steps=341 hash=9c94be2b969e0738
-normal 2 8 1 winner=0 turns=26 steps=396 hash=f303a01bad18ffa1
-normal 2 9 1 winner=0 turns=16 steps=295 hash=5a4d364e818a3978
-normal 3 0 1 winner=0 turns=23 steps=334 hash=c20f1d1eeac55830
-normal 3 1 1 winner=0 turns=21 steps=297 hash=7c3ad714b7a416e1
-normal 3 2 1 winner=0 turns=21 steps=310 hash=6ff9d4cf546e11ad
-normal 3 3 1 winner=0 turns=25 steps=366 hash=cea067b5fd03dfba
-normal 3 4 1 winner=1 turns=24 steps=326 hash=62992d9bd6ba2399
-normal 3 5 1 winner=0 turns=27 steps=408 hash=6ce1d3f3e61fd585
+normal 2 4 1 winner=1 turns=27 steps=356 hash=b560c054a2e2c725
+normal 2 5 1 winner=0 turns=22 steps=297 hash=9b2d5e5b3362ca49
+normal 2 6 1 winner=1 turns=41 steps=547 hash=90a2ce7e8ee25903
+normal 2 7 1 winner=1 turns=27 steps=336 hash=900798be9e77b640
+normal 2 8 1 winner=0 turns=26 steps=348 hash=41850796c491ec02
+normal 2 9 1 winner=0 turns=16 steps=288 hash=19ef6accce2392ad
+normal 3 0 1 winner=1 turns=28 steps=380 hash=6e82ab02ab8039c7
+normal 3 1 1 winner=0 turns=22 steps=307 hash=57ca4d482a76cd99
+normal 3 2 1 winner=0 turns=21 steps=310 hash=7e8e085e9fc35a85
+normal 3 3 1 winner=0 turns=27 steps=433 hash=0efabbe86bf8c52e
+normal 3 4 1 winner=1 turns=28 steps=383 hash=42ae8be7f1dea031
+normal 3 5 1 winner=0 turns=27 steps=417 hash=5c3dbcbd7b2380f4
 normal 3 6 1 winner=0 turns=22 steps=351 hash=39f95061c947d9ce
-normal 3 7 1 winner=0 turns=26 steps=367 hash=c7a82d5095da3577
-normal 3 8 1 winner=1 turns=34 steps=473 hash=2090066d6ce9f0cd
-normal 3 9 1 winner=1 turns=22 steps=361 hash=5704d28c5f9fa961
-normal 4 0 1 winner=1 turns=23 steps=311 hash=44bb26d53ac7cec8
-normal 4 1 1 winner=0 turns=28 steps=324 hash=57833eb61d6d2ae4
+normal 3 7 1 winner=0 turns=20 steps=294 hash=b9b48713ba19cd05
+normal 3 8 1 winner=1 turns=25 steps=341 hash=de330d3dadfbe0ce
+normal 3 9 1 winner=0 turns=21 steps=339 hash=b25b0cb3a47a9337
+normal 4 0 1 winner=1 turns=23 steps=283 hash=055a1ffbd3eebc62
+normal 4 1 1 winner=0 turns=28 steps=304 hash=c7ffaa68db6bdd0a
 normal 4 2 1 winner=1 turns=19 steps=270 hash=6406ca93b9973608
-normal 4 3 1 winner=0 turns=24 steps=337 hash=593af1c7cfa06da0
-normal 4 4 1 winner=0 turns=26 steps=306 hash=fbfc97ff25d6492f
-normal 4 5 1 winner=0 turns=32 steps=346 hash=33db5fd19dd76d83
-normal 4 6 1 winner=0 turns=48 steps=548 hash=e9a8950caa489e4c
-normal 4 7 1 winner=1 turns=19 steps=284 hash=7ea7153f657dad44
-normal 4 8 1 winner=0 turns=20 steps=296 hash=d51b85a7cbafaed3
-normal 4 9 1 winner=1 turns=21 steps=309 hash=a4d49d6e00dbb9d9
-normal 5 0 1 winner=1 turns=45 steps=573 hash=eeefe2f623bdb1bd
-normal 5 1 1 winner=0 turns=18 steps=227 hash=ed5a8db2193ba6dd
-normal 5 2 1 winner=1 turns=23 steps=303 hash=f9bcd6a8c27affef
-normal 5 3 1 winner=0 turns=21 steps=275 hash=962fd5bd4a6bad27
-normal 5 4 1 winner=0 turns=30 steps=392 hash=67015443a2db3387
-normal 5 5 1 winner=1 turns=43 steps=472 hash=a06905f515f13d0e
-normal 5 6 1 winner=0 turns=60 steps=804 hash=4303f718f1cd416f
-normal 5 7 1 winner=1 turns=23 steps=337 hash=c6d158b1cbf609b8
-normal 5 8 1 winner=1 turns=27 steps=384 hash=7910b226caca1c87
-normal 5 9 1 winner=1 turns=17 steps=251 hash=6a792ba9991277df
-normal 6 0 1 winner=0 turns=38 steps=485 hash=d46b92bb1bc04380
-normal 6 1 1 winner=1 turns=31 steps=355 hash=11a9124ca22c78f7
-normal 6 2 1 winner=1 turns=37 steps=486 hash=cbbf45ac80b7a8d5
-normal 6 3 1 winner=1 turns=32 steps=413 hash=28068a5eae6b0e42
-normal 6 4 1 winner=0 turns=38 steps=436 hash=a3c501c071c8febc
-normal 6 5 1 winner=0 turns=34 steps=395 hash=9363145b506e9594
+normal 4 3 1 winner=0 turns=25 steps=332 hash=4ff44727db86da40
+normal 4 4 1 winner=0 turns=24 steps=289 hash=65823a5ac72fdeac
+normal 4 5 1 winner=1 turns=37 steps=391 hash=6b002d87bf591332
+normal 4 6 1 winner=1 turns=37 steps=422 hash=c7d7c2549db8d60b
+normal 4 7 1 winner=1 turns=19 steps=284 hash=4087f91a0d15da0c
+normal 4 8 1 winner=0 turns=22 steps=335 hash=6525eae9908f3deb
+normal 4 9 1 winner=1 turns=21 steps=306 hash=bed00f367dbc3f0c
+normal 5 0 1 winner=1 turns=27 steps=361 hash=19b4e17d9a42d9c1
+normal 5 1 1 winner=0 turns=22 steps=296 hash=74b268aa6d63ef3c
+normal 5 2 1 winner=1 turns=23 steps=303 hash=8b716c20f0fb770f
+normal 5 3 1 winner=0 turns=23 steps=283 hash=fdd3f1dd2e4c3efb
+normal 5 4 1 winner=1 turns=39 steps=443 hash=0ea5ac6f38eff8bd
+normal 5 5 1 winner=0 turns=38 steps=428 hash=71f45aa2549ff033
+normal 5 6 1 winner=0 turns=63 steps=905 hash=bc5bc07188622da7
+normal 5 7 1 winner=0 turns=25 steps=360 hash=2f82ffd3c5873be6
+normal 5 8 1 winner=0 turns=28 steps=378 hash=292009f49189ec73
+normal 5 9 1 winner=1 turns=17 steps=251 hash=7e278063f18e6657
+normal 6 0 1 winner=0 turns=40 steps=534 hash=87ce5d9bff9432e9
+normal 6 1 1 winner=1 turns=35 steps=403 hash=393ce72e0f626933
+normal 6 2 1 winner=1 turns=27 steps=362 hash=8dd91e6bb73a04a4
+normal 6 3 1 winner=0 turns=32 steps=436 hash=e99583ff85efc8a1
+normal 6 4 1 winner=0 turns=26 steps=322 hash=a66ae5c7295bf55e
+normal 6 5 1 winner=0 turns=40 steps=476 hash=cd8744bdb43d0ce6
 normal 6 6 1 winner=0 turns=42 steps=554 hash=fcdd6057361fb1a7
-normal 6 7 1 winner=0 turns=32 steps=400 hash=838bb7e9ef63cd90
-normal 6 8 1 winner=1 turns=31 steps=395 hash=11ef932f7526f367
-normal 6 9 1 winner=0 turns=34 steps=485 hash=95001cb7dcb89081
-normal 7 0 1 winner=1 turns=21 steps=304 hash=6e8ed668b2b75e64
-normal 7 1 1 winner=0 turns=24 steps=317 hash=b11b8b7c73424cee
-normal 7 2 1 winner=1 turns=27 steps=331 hash=aee328a4e4e157dd
-normal 7 3 1 winner=1 turns=35 steps=445 hash=e0af489c8acdcdfb
-normal 7 4 1 winner=1 turns=21 steps=281 hash=6a8ecfa28c897ce9
-normal 7 5 1 winner=1 turns=35 steps=447 hash=04e2517d41381aed
-normal 7 6 1 winner=0 turns=27 steps=378 hash=864d37165313b521
-normal 7 7 1 winner=1 turns=25 steps=365 hash=e45abb35a67cb16c
-normal 7 8 1 winner=1 turns=23 steps=327 hash=9b9c6e808b09f515
-normal 7 9 1 winner=1 turns=23 steps=339 hash=99c1a0dd5d53fcaa
-normal 8 0 1 winner=0 turns=22 steps=361 hash=d9a1ba6e85af2904
-normal 8 1 1 winner=1 turns=23 steps=326 hash=00e43912e24f393e
-normal 8 2 1 winner=1 turns=23 steps=388 hash=05d7009ac96e9923
-normal 8 3 1 winner=0 turns=18 steps=309 hash=3ffc3b64309707a9
-normal 8 4 1 winner=0 turns=16 steps=255 hash=10689864755965e7
-normal 8 5 1 winner=0 turns=18 steps=286 hash=193cbec460f2e6da
-normal 8 6 1 winner=1 turns=41 steps=590 hash=4acd634447df568e
-normal 8 7 1 winner=0 turns=24 steps=368 hash=aa557fc62354880c
-normal 8 8 1 winner=0 turns=32 steps=519 hash=bfead47142d84bf6
-normal 8 9 1 winner=1 turns=21 steps=340 hash=f3165918c5dfa5e8
-normal 9 0 1 winner=0 turns=16 steps=261 hash=0bd698597f14d72b
-normal 9 1 1 winner=0 turns=18 steps=295 hash=1320553968d92592
+normal 6 7 1 winner=1 turns=32 steps=403 hash=b8183088e0cb7c6d
+normal 6 8 1 winner=1 turns=27 steps=343 hash=887de4e3e8747156
+normal 6 9 1 winner=1 turns=34 steps=427 hash=abcbf0f2c37be513
+normal 7 0 1 winner=1 turns=27 steps=369 hash=572b0dc96c957f54
+normal 7 1 1 winner=0 turns=24 steps=329 hash=34e5135b93427648
+normal 7 2 1 winner=1 turns=21 steps=339 hash=b301a383bdf9c0fd
+normal 7 3 1 winner=1 turns=35 steps=448 hash=66230ec2275bc32a
+normal 7 4 1 winner=1 turns=21 steps=280 hash=1d5c3132bc19011e
+normal 7 5 1 winner=0 turns=36 steps=426 hash=6a38510f026b18c8
+normal 7 6 1 winner=0 turns=40 steps=475 hash=9295cc90b48f67a5
+normal 7 7 1 winner=1 turns=35 steps=474 hash=87f875452600f739
+normal 7 8 1 winner=1 turns=23 steps=332 hash=2e64faaac33f29c3
+normal 7 9 1 winner=1 turns=35 steps=406 hash=f836e9696459cb27
+normal 8 0 1 winner=1 turns=35 steps=479 hash=28ef1afba036b244
+normal 8 1 1 winner=0 turns=20 steps=290 hash=c82ba926dc04c410
+normal 8 2 1 winner=1 turns=27 steps=388 hash=2fc414068113e832
+normal 8 3 1 winner=0 turns=26 steps=418 hash=1c6e3a6494df6685
+normal 8 4 1 winner=0 turns=16 steps=255 hash=3b1c7b090640d0e7
+normal 8 5 1 winner=0 turns=20 steps=278 hash=8420c35befdb6687
+normal 8 6 1 winner=0 turns=26 steps=385 hash=7999750158a10637
+normal 8 7 1 winner=1 turns=35 steps=485 hash=19ffb8ef62bedecb
+normal 8 8 1 winner=0 turns=20 steps=290 hash=3f98072b46e726d5
+normal 8 9 1 winner=1 turns=23 steps=326 hash=252991af86e9f3a8
+normal 9 0 1 winner=1 turns=21 steps=319 hash=b98f34a79349d874
+normal 9 1 1 winner=1 turns=21 steps=308 hash=648c16ec3195e36e
 normal 9 2 1 winner=0 turns=18 steps=290 hash=042321fba60a3ae4
 normal 9 3 1 winner=0 turns=20 steps=307 hash=dbbf8fe084669546
-normal 9 4 1 winner=1 turns=19 steps=279 hash=e10d71bb9340db4e
-normal 9 5 1 winner=0 turns=24 steps=343 hash=9b578d2c1aa74b7a
-normal 9 6 1 winner=0 turns=24 steps=355 hash=41c7c070c78ea307
-normal 9 7 1 winner=1 turns=19 steps=311 hash=78bcd3876d474541
-normal 9 8 1 winner=0 turns=22 steps=342 hash=e0ef0395da194de5
-normal 9 9 1 winner=1 turns=17 steps=271 hash=e64fc8733ff44a6b
-fuzz teams 1 7 5 3 1 winner=0 turns=321 steps=3194 hash=b16b5ccd6c20f9d1
-fuzz teams 1 4 3 8 2 winner=1 turns=401 steps=3945 hash=d8ff69631bf8daa1
-fuzz teams 2 1 0 5 3 winner=0 turns=237 steps=2103 hash=ca590cf92ac82b8d
-fuzz teams 3 7 8 0 4 winner=0 turns=466 steps=4415 hash=3d016eed2bb394cc
-fuzz teams 3 0 6 8 5 winner=0 turns=610 steps=6048 hash=fc0a2d3af60e445c
-fuzz teams 4 9 5 2 6 winner=0 turns=253 steps=2559 hash=9f9f7288e9b77062
-fuzz teams 4 6 3 2 7 winner=0 turns=323 steps=3001 hash=30a3b1e3cc759e3e
-fuzz teams 5 3 2 7 8 winner=0 turns=259 steps=2645 hash=49013f20dc561cb5
-fuzz teams 6 9 8 5 9 winner=0 turns=343 steps=3768 hash=fbe2304e5939e816
-fuzz teams 6 5 7 3 10 winner=1 turns=362 steps=3520 hash=9d1b7c04083c307d
-fuzz teams 7 2 5 0 11 winner=0 turns=314 steps=2754 hash=e6b62e620200a21f
-fuzz teams 7 8 3 5 12 winner=1 turns=382 steps=3930 hash=9255ea63c3da0bf9
-fuzz teams 8 5 2 3 13 winner=1 turns=514 steps=4821 hash=0c5bb0541a1ca488
-fuzz teams 9 2 8 7 14 winner=0 turns=286 steps=2855 hash=911282e08ab1eb7b
-fuzz teams 9 7 1 5 15 winner=0 turns=234 steps=2671 hash=c49336fafe17ec60
-fuzz teams 0 4 5 3 16 winner=0 turns=266 steps=2749 hash=b444b72386d99ad0
-fuzz teams 0 1 4 7 17 winner=1 turns=430 steps=3964 hash=671e982d76200279
-fuzz teams 1 7 2 5 18 winner=1 turns=348 steps=3142 hash=8c61f84d14bfbbb5
-fuzz teams 2 4 8 3 19 winner=0 turns=301 steps=3015 hash=b8607a9430d187c9
-fuzz teams 2 1 7 0 20 winner=1 turns=354 steps=3226 hash=2fe6cd4156310d63
-fuzz teams 3 6 5 2 21 winner=0 turns=369 steps=3324 hash=838d012aa0f6d0ac
-fuzz teams 3 0 4 1 22 winner=1 turns=333 steps=3372 hash=d443d353ed9a8b38
-fuzz teams 4 9 2 7 23 winner=1 turns=377 steps=3736 hash=ab3ac28cb01f8116
-fuzz teams 4 6 8 5 24 winner=0 turns=259 steps=2516 hash=3a5be8d1de431bb9
-fuzz teams 5 3 7 1 25 winner=1 turns=306 steps=3122 hash=a58632f852acc63d
-fuzz teams 6 8 5 7 26 winner=0 turns=272 steps=2780 hash=1504b32b94f6ac38
-fuzz teams 6 5 4 1 27 winner=1 turns=344 steps=3411 hash=53f62eebcb0f83ba
-fuzz teams 7 2 1 9 28 winner=1 turns=292 steps=2884 hash=bde20f63ebc2a007
-fuzz teams 7 8 9 0 29 winner=0 turns=244 steps=2668 hash=62f17cefb92ca161
-fuzz teams 8 5 7 1 30 winner=1 turns=432 steps=4078 hash=c9e69700a5c37e71
-fuzz teams 9 1 5 0 31 winner=0 turns=511 steps=5008 hash=58cc6462dc5b3061
-fuzz teams 9 7 4 1 32 winner=0 turns=582 steps=6082 hash=c0471b008cb0c60d
-fuzz teams 0 4 2 5 33 winner=0 turns=303 steps=3018 hash=f2dd6b82a30a5bc2
-fuzz teams 0 1 9 2 34 winner=0 turns=171 steps=2021 hash=ff489beac393653e
-fuzz teams 1 7 0 2 35 winner=0 turns=388 steps=3640 hash=c48d2863db7553cd
-fuzz teams 2 3 6 5 36 winner=1 turns=354 steps=3676 hash=ef00416227cebf67
-fuzz teams 2 9 4 1 37 winner=1 turns=320 steps=3275 hash=da10af7e9d41449d
-fuzz teams 3 6 2 7 38 winner=0 turns=252 steps=2546 hash=cfd4b7d27e759059
-fuzz teams 3 0 9 5 39 winner=0 turns=340 steps=3664 hash=5d4cbdb45cf1922d
-fuzz teams 4 9 7 1 40 winner=1 turns=295 steps=2987 hash=31749489f89ab9fb
-fuzz teams 5 0 6 7 41 winner=0 turns=375 steps=3769 hash=c00d2cc412688b38
-fuzz teams 5 2 4 0 42 winner=0 turns=383 steps=3680 hash=fb2f2dc652d39b09
-fuzz teams 6 8 2 9 43 winner=1 turns=282 steps=3216 hash=303822763f016550
-fuzz teams 6 5 9 7 44 winner=1 turns=267 steps=2961 hash=baea4e85ba08788c
-fuzz teams 7 2 0 4 45 winner=1 turns=609 steps=5765 hash=0aa3478dee612730
-fuzz teams 7 0 6 9 46 winner=1 turns=295 steps=2974 hash=acb93e65d27b57fb
-fuzz teams 8 4 1 7 47 winner=0 turns=507 steps=4920 hash=1a07f9ac789d3bcf
-fuzz teams 9 1 3 4 48 winner=0 turns=421 steps=4401 hash=5d7b31ea23582ca7
-fuzz teams 9 7 0 2 49 winner=0 turns=205 steps=2189 hash=ddf7b3fef276d877
-fuzz teams 0 4 7 2 50 winner=0 turns=565 steps=5644 hash=abbb6a9865235887
-fuzz teams 0 9 6 4 51 winner=1 turns=455 steps=4606 hash=721a8e55d07ea245
-fuzz teams 1 6 4 9 52 winner=1 turns=471 steps=4520 hash=5eb24a39e955a1b3
-fuzz teams 2 3 1 7 53 winner=0 turns=213 steps=2254 hash=e7d444fd7993751b
-fuzz teams 2 9 1 4 54 winner=1 turns=331 steps=3463 hash=f345f9facb07ef3e
-fuzz teams 3 6 8 9 55 winner=1 turns=285 steps=3088 hash=d50893f8c6fbb46d
-fuzz teams 3 0 6 7 56 winner=0 turns=371 steps=3686 hash=8168b43ff8ad5bd3
-fuzz teams 4 8 0 2 57 winner=0 turns=383 steps=3928 hash=465f0670ba95a731
-fuzz teams 5 0 3 9 58 winner=0 turns=294 steps=3009 hash=4683fc46b952d949
-fuzz teams 5 2 9 7 59 winner=0 turns=343 steps=3239 hash=346356dffefec0be
-fuzz teams 6 8 1 4 60 winner=1 turns=660 steps=6214 hash=267f6ef296f72a4d
-fuzz teams 6 5 0 9 61 winner=0 turns=343 steps=3599 hash=b7d408767cfcc8b4
-fuzz teams 7 1 4 0 62 winner=1 turns=329 steps=3406 hash=7f7945cf73e8734d
-fuzz teams 8 7 3 4 63 winner=1 turns=674 steps=6729 hash=0fda1fd829664b3b
-fuzz teams 8 4 9 2 64 winner=0 turns=379 steps=3937 hash=0eaf7fd77c6750a4
-fuzz teams 9 1 8 6 65 winner=0 turns=212 steps=2286 hash=041aa696e662ce45
-fuzz teams 9 7 6 4 66 winner=0 turns=628 steps=6603 hash=f0a0b798e234e087
-fuzz teams 0 3 5 9 67 winner=0 turns=210 steps=2216 hash=3dcf3bfc12b27775
-fuzz teams 0 9 3 6 68 winner=0 turns=479 steps=5004 hash=5176ff545cc7eb6b
-fuzz teams 1 6 9 4 69 winner=0 turns=261 steps=2478 hash=c8c74b2feec99c85
-fuzz teams 2 3 8 9 70 winner=0 turns=274 steps=3011 hash=1098c606bd6c41f4
-fuzz teams 2 9 6 0 71 winner=1 turns=364 steps=3705 hash=0630ba5330da9513
-fuzz teams 3 5 1 4 72 winner=1 turns=246 steps=2475 hash=2fac9596278ecce0
-fuzz teams 3 2 0 9 73 winner=1 turns=326 steps=3393 hash=07535596b3008d5f
-fuzz teams 4 8 2 6 74 winner=0 turns=468 steps=4691 hash=b6fd79a0bffc6374
-fuzz teams 5 0 8 4 75 winner=0 turns=473 steps=4635 hash=1a90505a11884752
-fuzz teams 5 2 6 9 76 winner=1 turns=233 steps=2416 hash=fd7bde9a57f4a09b
-fuzz teams 6 7 5 0 77 winner=1 turns=323 steps=3217 hash=1f6ed23040f46f99
-fuzz teams 6 4 3 1 78 winner=0 turns=570 steps=5425 hash=758c86861d85a229
-fuzz teams 7 1 2 9 79 winner=1 turns=373 steps=3721 hash=fc2821cbb731ee53
-fuzz teams 8 7 0 6 80 winner=0 turns=371 steps=3807 hash=9381d81f253bc170
-easy teams 4 2 5 3 1 winner=0 turns=69 steps=794 hash=98d6192b45e89812
-easy teams 5 8 4 7 2 winner=1 turns=80 steps=1021 hash=a4d36d0fbede044c
-easy teams 6 5 2 1 3 winner=1 turns=59 steps=737 hash=c603fee64c6e67a3
-easy teams 6 1 8 3 4 winner=1 turns=101 steps=1195 hash=d77675b5175a3122
-easy teams 7 0 1 2 5 winner=1 turns=61 steps=772 hash=cfe9805cead2505b
-easy teams 7 4 5 2 6 winner=0 turns=53 steps=713 hash=4355448bd037e0c3
-easy teams 8 1 4 3 7 winner=0 turns=74 steps=910 hash=f1cb63218518ad22
-easy teams 8 7 2 1 8 winner=1 turns=74 steps=846 hash=eb170bd8038a9d61
-easy teams 9 3 8 5 9 winner=0 turns=79 steps=1013 hash=b0241933661e7ac4
-easy teams 0 9 7 3 10 winner=1 turns=70 steps=957 hash=1b3d30741f652c36
-easy teams 0 6 5 7 11 winner=0 turns=78 steps=903 hash=745103f2fbeefe21
-easy teams 1 3 4 5 12 winner=0 turns=87 steps=1067 hash=834f16c5326d34f8
-easy teams 1 9 2 3 13 winner=1 turns=59 steps=738 hash=96d176b7c4945a10
-easy teams 2 5 9 7 14 winner=1 turns=65 steps=873 hash=580478c527d0e084
-easy teams 3 2 7 5 15 winner=0 turns=58 steps=790 hash=e633065470053b4b
-easy teams 3 8 5 0 16 winner=0 turns=97 steps=1290 hash=4a8512556cd6bd69
-easy teams 4 5 0 7 17 winner=0 turns=61 steps=756 hash=fae150b237ccd761
-easy teams 4 2 1 5 18 winner=0 turns=47 steps=551 hash=0adfc5110e96537b
-easy teams 5 7 9 3 19 winner=1 turns=70 steps=929 hash=6a4eb6172601a75f
-easy teams 6 4 7 2 20 winner=0 turns=89 steps=1082 hash=200667653246bdee
-easy teams 6 1 0 5 21 winner=0 turns=63 steps=756 hash=c1f60e0fe8011f60
-easy teams 7 0 4 9 22 winner=0 turns=72 steps=898 hash=8dfd3f2180c503f9
-easy teams 7 4 2 0 23 winner=0 turns=88 steps=1072 hash=70a1e382e50e135c
-easy teams 8 9 1 5 24 winner=1 turns=62 steps=848 hash=e05b55e3551f1f47
-easy teams 9 6 7 0 25 winner=0 turns=91 steps=1282 hash=f8e9c905efca84d8
-easy teams 9 3 6 7 26 winner=0 turns=84 steps=1041 hash=5325243679639fb1
-easy teams 0 9 4 5 27 winner=1 turns=66 steps=865 hash=ad59d9be333d85c5
-easy teams 0 6 2 9 28 winner=1 turns=92 steps=1093 hash=220f6be2991b04a8
-easy teams 1 2 9 7 29 winner=0 turns=67 steps=819 hash=ed2d175617cf82cb
-easy teams 1 8 7 5 30 winner=0 turns=73 steps=826 hash=9d71b523c6ac4e62
-easy teams 2 5 6 9 31 winner=1 turns=95 steps=1112 hash=0fe885f2676ba60e
-easy teams 3 2 4 7 32 winner=1 turns=73 steps=934 hash=4af5cb91f265c6bb
-easy teams 3 8 0 5 33 winner=1 turns=58 steps=740 hash=a4627b2e8e83b3e3
-easy teams 4 0 9 2 34 winner=0 turns=61 steps=764 hash=b7c87f225a811eaf
-easy teams 4 1 7 2 35 winner=0 turns=70 steps=890 hash=bcafbc79f44c4394
-easy teams 5 7 6 0 36 winner=0 turns=66 steps=853 hash=084399161df08e57
-easy teams 6 4 1 9 37 winner=0 turns=72 steps=904 hash=3831d328576dfae7
-easy teams 6 1 3 7 38 winner=1 turns=91 steps=1147 hash=f6b88cb7a04f4dba
-easy teams 7 6 9 4 39 winner=0 turns=68 steps=916 hash=59d15b2878d6c3ab
-easy teams 7 3 8 9 40 winner=1 turns=98 steps=1163 hash=cc44e9a45d2253e5
-easy teams 8 9 6 7 41 winner=1 turns=88 steps=1177 hash=d0f6fcd0e3e36c0a
-easy teams 9 6 4 2 42 winner=0 turns=81 steps=1015 hash=4c1a5f06c0d53741
-easy teams 9 3 1 0 43 winner=0 turns=61 steps=775 hash=76a1d9a33e7bf865
-easy teams 0 9 1 7 44 winner=0 turns=66 steps=846 hash=f99c24a6bac49c3c
-easy teams 0 5 8 4 45 winner=1 turns=83 steps=974 hash=926a58cdc72a5127
-easy teams 1 2 6 9 46 winner=1 turns=63 steps=864 hash=d90ba9b5c4ae448e
-easy teams 2 8 4 7 47 winner=0 turns=72 steps=867 hash=79f00ce887f91ad7
-easy teams 2 5 3 4 48 winner=1 turns=82 steps=1010 hash=79710e72f5e48992
-easy teams 3 2 9 1 49 winner=0 turns=61 steps=780 hash=6249cf36269f75b1
-easy teams 3 7 8 1 50 winner=1 turns=79 steps=1029 hash=21a383630d1de6ab
-easy teams 4 0 6 1 51 winner=1 turns=91 steps=967 hash=7e8a27e35f13f733
-easy teams 4 1 5 9 52 winner=1 turns=51 steps=643 hash=e27d241be5c705be
-easy teams 5 7 3 1 53 winner=1 turns=73 steps=917 hash=e8c7da3479a1d22c
-easy teams 6 4 9 1 54 winner=0 turns=73 steps=927 hash=365fed4efdedf87b
-easy teams 6 9 8 1 55 winner=0 turns=64 steps=819 hash=cc08d119690b36d1
-easy teams 7 6 1 2 56 winner=1 turns=80 steps=1014 hash=551c142caff3746d
-easy teams 7 3 5 4 57 winner=0 turns=65 steps=853 hash=0180459075088ae3
-easy teams 8 9 3 1 58 winner=0 turns=96 steps=1219 hash=85998cebc96e6bff
-easy teams 9 6 2 1 59 winner=0 turns=75 steps=924 hash=7ecd49d3381e921f
-easy teams 9 2 8 4 60 winner=0 turns=73 steps=870 hash=f856d2e1340057fe
-normal teams 8 6 5 3 1 winner=0 turns=68 steps=961 hash=c79fd63b7a30068f
-normal teams 8 2 4 7 2 winner=0 turns=51 steps=703 hash=62668b4931a01c39
-normal teams 9 8 2 5 3 winner=0 turns=49 steps=702 hash=a426b0174b2ecf4f
-normal teams 0 5 9 3 4 winner=1 turns=92 steps=1248 hash=26f09d02cacb633c
-normal teams 0 2 7 1 5 winner=0 turns=58 steps=786 hash=02c16b573d1661a8
-normal teams 1 8 6 5 6 winner=0 turns=77 steps=980 hash=c81106b865170593
-normal teams 1 4 0 3 7 winner=0 turns=61 steps=724 hash=dde0c14f3719af78
-normal teams 2 1 0 7 8 winner=0 turns=45 steps=662 hash=9753e87abf6123ba
-normal teams 2 7 9 5 9 winner=0 turns=93 steps=1023 hash=69a871456e4ae150
-normal teams 3 4 7 0 10 winner=1 turns=66 steps=776 hash=05e29a28ac24b4f3
-normal teams 4 1 6 7 11 winner=1 turns=57 steps=741 hash=e01f189c9891c822
-normal teams 4 6 0 5 12 winner=0 turns=82 steps=1023 hash=feb3541c42e055eb
-normal teams 5 3 1 9 13 winner=0 turns=48 steps=689 hash=e0ceb2f087b9b382
-normal teams 5 9 1 7 14 winner=0 turns=58 steps=770 hash=e36b1c8f3b14a577
-normal teams 6 0 7 5 15 winner=1 turns=91 steps=1130 hash=888702441fd9359f
-normal teams 7 3 6 9 16 winner=0 turns=76 steps=1040 hash=53062d73022c9e03
-normal teams 7 8 4 0 17 winner=1 turns=66 steps=856 hash=d364790e867ffb19
-normal teams 8 5 3 1 18 winner=0 turns=53 steps=716 hash=a26744c742952362
-normal teams 8 2 9 1 19 winner=1 turns=50 steps=693 hash=b5bab2ca7da5aef4
-normal teams 9 8 7 2 20 winner=1 turns=54 steps=791 hash=b61deb45bdbcbac6
-fuzz relics 0 0 1 winner=1 turns=123 steps=1318 hash=ab789d8985810f1f
-fuzz relics 0 1 1 winner=1 turns=125 steps=1282 hash=a21c40d790fa656f
-fuzz relics 0 2 1 winner=0 turns=108 steps=1226 hash=da951ceb3f8463e8
-fuzz relics 0 3 1 winner=0 turns=274 steps=3042 hash=c28a932c38004b4c
-fuzz relics 0 4 1 winner=0 turns=182 steps=2029 hash=4e254e301ceac6e4
-fuzz relics 0 5 1 winner=0 turns=92 steps=1068 hash=3ed7c6aa4d3147da
-fuzz relics 0 6 1 winner=0 turns=264 steps=2403 hash=6d5fac272d0ffce5
-fuzz relics 0 7 1 winner=0 turns=186 steps=1928 hash=9b92b97137f36823
-fuzz relics 0 8 1 winner=0 turns=98 steps=965 hash=bbd5863eefb53c04
-fuzz relics 0 9 1 winner=1 turns=158 steps=1952 hash=c88da69d9ac390d7
-fuzz relics 1 0 1 winner=1 turns=187 steps=1763 hash=7969bf5d95671e03
-fuzz relics 1 1 1 winner=0 turns=176 steps=1790 hash=59f18602ba0507d9
-fuzz relics 1 2 1 winner=0 turns=200 steps=1819 hash=fa2f8ed37f8b5f81
-fuzz relics 1 3 1 winner=0 turns=90 steps=1004 hash=47c9c28fe4e7f82a
-fuzz relics 1 4 1 winner=1 turns=239 steps=2351 hash=c35f682c4c64a278
-fuzz relics 1 5 1 winner=1 turns=130 steps=1382 hash=c1567ac57789b4e0
-fuzz relics 1 6 1 winner=0 turns=170 steps=1873 hash=09c50763746cb40a
-fuzz relics 1 7 1 winner=0 turns=72 steps=891 hash=915c9dee48a4eb76
-fuzz relics 1 8 1 winner=1 turns=143 steps=1343 hash=f07606395eb35af5
-fuzz relics 1 9 1 winner=1 turns=104 steps=1372 hash=a8d7ef857f008068
-fuzz relics 2 0 1 winner=1 turns=125 steps=1534 hash=bf37ee16a94b5125
-fuzz relics 2 1 1 winner=1 turns=157 steps=1639 hash=c548a85d00d42e4c
-fuzz relics 2 2 1 winner=0 turns=100 steps=1091 hash=8204855d3bed9448
-fuzz relics 2 3 1 winner=1 turns=229 steps=2404 hash=c720d848045d9717
-fuzz relics 2 4 1 winner=1 turns=111 steps=1040 hash=c64a49470fa863fe
-fuzz relics 2 5 1 winner=1 turns=87 steps=896 hash=7b01a61711b5a936
-fuzz relics 2 6 1 winner=1 turns=173 steps=1610 hash=3b6686926f831267
-fuzz relics 2 7 1 winner=0 turns=68 steps=860 hash=c11631cf0d177229
-fuzz relics 2 8 1 winner=1 turns=95 steps=957 hash=e24c2b3ab8639788
-fuzz relics 2 9 1 winner=1 turns=72 steps=870 hash=0e43180a92fcccf3
-fuzz relics 3 0 1 winner=0 turns=126 steps=1392 hash=05cbfa400cb8df37
-fuzz relics 3 1 1 winner=1 turns=199 steps=2011 hash=68df0d994c903123
-fuzz relics 3 2 1 winner=0 turns=160 steps=1871 hash=4fdf01d94ac00371
-fuzz relics 3 3 1 winner=0 turns=188 steps=2273 hash=98c82ce9894dbfd6
-fuzz relics 3 4 1 winner=0 turns=79 steps=947 hash=0ac4a470171848c7
-fuzz relics 3 5 1 winner=1 turns=125 steps=1463 hash=ac404d62f91398b2
-fuzz relics 3 6 1 winner=1 turns=163 steps=1836 hash=32c7f2cc31f8e953
-fuzz relics 3 7 1 winner=0 turns=344 steps=3658 hash=6bba1a42583d90a9
-fuzz relics 3 8 1 winner=1 turns=239 steps=2762 hash=345f2aedbb66d364
-fuzz relics 3 9 1 winner=1 turns=124 steps=1704 hash=2b2a89a5137bf056
-fuzz relics 4 0 1 winner=0 turns=162 steps=1655 hash=22ad66aa5108a28d
-fuzz relics 4 1 1 winner=0 turns=140 steps=1324 hash=c22daa8acc060f5d
-fuzz relics 4 2 1 winner=0 turns=236 steps=2510 hash=b3ad045c0fd7ebd8
-fuzz relics 4 3 1 winner=1 turns=267 steps=2886 hash=0a6b2b65a55e9e2d
-fuzz relics 4 4 1 winner=1 turns=187 steps=1920 hash=a99f636425b5104b
-fuzz relics 4 5 1 winner=1 turns=156 steps=1632 hash=db68088704399a9d
-fuzz relics 4 6 1 winner=1 turns=429 steps=4608 hash=9d07736ae24ac273
-fuzz relics 4 7 1 winner=0 turns=198 steps=1935 hash=475afa0d69265d89
-fuzz relics 4 8 1 winner=1 turns=227 steps=2349 hash=66bcc07339d3ef00
-fuzz relics 4 9 1 winner=1 turns=166 steps=2013 hash=7d0fe142d2287deb
-fuzz relics 5 0 1 winner=1 turns=59 steps=618 hash=572bc9e446349ee9
-fuzz relics 5 1 1 winner=0 turns=158 steps=1541 hash=60fc4a96b6878d8a
-fuzz relics 5 2 1 winner=0 turns=84 steps=836 hash=b3aa8ad12c7114ea
-fuzz relics 5 3 1 winner=0 turns=146 steps=1704 hash=4df726f2dcc78c25
-fuzz relics 5 4 1 winner=1 turns=117 steps=1466 hash=076603092c4bc85e
-fuzz relics 5 5 1 winner=0 turns=60 steps=731 hash=1fdcb15ccce195e1
-fuzz relics 5 6 1 winner=0 turns=196 steps=2068 hash=2d56e36b8af2ca3a
-fuzz relics 5 7 1 winner=1 turns=163 steps=1866 hash=bae47aa2fb0604dd
-fuzz relics 5 8 1 winner=0 turns=120 steps=1182 hash=686c48d4ca0742a9
-fuzz relics 5 9 1 winner=0 turns=126 steps=1484 hash=a666928d3e7a1014
-fuzz relics 6 0 1 winner=0 turns=172 steps=1805 hash=212810191072aec2
-fuzz relics 6 1 1 winner=1 turns=154 steps=1534 hash=a7ddb8b0fde93b93
-fuzz relics 6 2 1 winner=0 turns=164 steps=1793 hash=8186f675a758c493
-fuzz relics 6 3 1 winner=1 turns=224 steps=2352 hash=b0a19c6efdaaaf61
-fuzz relics 6 4 1 winner=1 turns=188 steps=2285 hash=be615f7a2651a77e
-fuzz relics 6 5 1 winner=1 turns=164 steps=1757 hash=09f1922c90de6dab
-fuzz relics 6 6 1 winner=1 turns=106 steps=1195 hash=80f516eddb87bfdc
-fuzz relics 6 7 1 winner=0 turns=248 steps=2730 hash=97f95f189f08ef22
-fuzz relics 6 8 1 winner=1 turns=109 steps=1198 hash=e0c9685ce45952b3
-fuzz relics 6 9 1 winner=0 turns=286 steps=3254 hash=3fe828274aeda8b2
-fuzz relics 7 0 1 winner=1 turns=115 steps=1365 hash=e717346cbc52f23f
-fuzz relics 7 1 1 winner=1 turns=193 steps=1916 hash=4a126ee298cf6c8b
-fuzz relics 7 2 1 winner=0 turns=76 steps=897 hash=1965e67ed90ce320
-fuzz relics 7 3 1 winner=1 turns=207 steps=2148 hash=4f76127d2d24da05
-fuzz relics 7 4 1 winner=1 turns=321 steps=3377 hash=a6f21ac77d9f3122
-fuzz relics 7 5 1 winner=0 turns=72 steps=968 hash=9c4d5865f566fb94
-fuzz relics 7 6 1 winner=1 turns=313 steps=3311 hash=fe821f2cb061c7cb
-fuzz relics 7 7 1 winner=0 turns=194 steps=1974 hash=1218cb75d5f29611
-fuzz relics 7 8 1 winner=1 turns=125 steps=1337 hash=3dba5c766d06f9ca
-fuzz relics 7 9 1 winner=1 turns=83 steps=1088 hash=2a798937fc5f7b76
-fuzz relics 8 0 1 winner=0 turns=186 steps=1891 hash=5c14f285faea5de5
-fuzz relics 8 1 1 winner=0 turns=144 steps=1518 hash=6ac2da109fa75f36
-fuzz relics 8 2 1 winner=0 turns=176 steps=1924 hash=6b27014c48293a7b
-fuzz relics 8 3 1 winner=0 turns=260 steps=2817 hash=21282f63bb848830
-fuzz relics 8 4 1 winner=0 turns=262 steps=2441 hash=f010e87fcf116b74
-fuzz relics 8 5 1 winner=0 turns=128 steps=1339 hash=9090987e781634e5
-fuzz relics 8 6 1 winner=1 turns=333 steps=3520 hash=53ae3cf0c671cdf4
-fuzz relics 8 7 1 winner=0 turns=136 steps=1387 hash=225658caf3091229
-fuzz relics 8 8 1 winner=1 turns=179 steps=1810 hash=0919125fc550f07f
-fuzz relics 8 9 1 winner=0 turns=216 steps=2588 hash=1ef3eb0b490b1dd4
-fuzz relics 9 0 1 winner=0 turns=169 steps=1853 hash=b70f3501883047d3
-fuzz relics 9 1 1 winner=0 turns=182 steps=2139 hash=6c9a378f5dfa1afb
-fuzz relics 9 2 1 winner=0 turns=125 steps=1448 hash=d3e1ef2a64aecea5
-fuzz relics 9 3 1 winner=0 turns=98 steps=1296 hash=856ea934ee8dea47
-fuzz relics 9 4 1 winner=0 turns=117 steps=1438 hash=516eca5a8f5c7229
-fuzz relics 9 5 1 winner=0 turns=163 steps=1705 hash=75c2d8efb708dba6
-fuzz relics 9 6 1 winner=0 turns=171 steps=1880 hash=db9793fe2f107fa9
-fuzz relics 9 7 1 winner=0 turns=65 steps=900 hash=d0c7caa2e7d4f747
-fuzz relics 9 8 1 winner=0 turns=173 steps=2223 hash=29fc85d993064966
-fuzz relics 9 9 1 winner=0 turns=206 steps=2530 hash=a8e819b2c7902671
-easy relics 0 0 1 winner=0 turns=42 steps=563 hash=dc5a176316df49af
-easy relics 0 1 1 winner=1 turns=34 steps=445 hash=d07825db46cc2061
-easy relics 0 2 1 winner=0 turns=22 steps=317 hash=5eb0423c576b2dd8
-easy relics 0 3 1 winner=0 turns=34 steps=537 hash=14fe8d0c9a098477
-easy relics 0 4 1 winner=1 turns=61 steps=878 hash=bc25f1b43707e1b9
-easy relics 0 5 1 winner=1 turns=19 steps=264 hash=590ba7b631bcaf48
-easy relics 0 6 1 winner=1 turns=39 steps=519 hash=e5b32a8facb1e4ae
-easy relics 0 7 1 winner=1 turns=25 steps=364 hash=a9ce1b0ef23b9846
-easy relics 0 8 1 winner=0 turns=32 steps=420 hash=6e930a43c6d99f02
-easy relics 0 9 1 winner=1 turns=35 steps=500 hash=a15660e313232753
-easy relics 1 0 1 winner=0 turns=32 steps=394 hash=dab57a3a7842c779
-easy relics 1 1 1 winner=1 turns=37 steps=507 hash=1d4c27c047c44180
-easy relics 1 2 1 winner=0 turns=20 steps=292 hash=2f2168d7b639ce33
-easy relics 1 3 1 winner=1 turns=37 steps=584 hash=78d0daa2150c6d73
-easy relics 1 4 1 winner=0 turns=34 steps=470 hash=de2dfe0838513372
-easy relics 1 5 1 winner=1 turns=23 steps=330 hash=83f6d4a34ed572aa
-easy relics 1 6 1 winner=0 turns=39 steps=585 hash=ad775adc2c498d72
-easy relics 1 7 1 winner=0 turns=26 steps=398 hash=479b792e63452988
-easy relics 1 8 1 winner=0 turns=30 steps=371 hash=f212f5a9ea57c6ec
-easy relics 1 9 1 winner=1 turns=33 steps=531 hash=ed8c08499fdc868f
-easy relics 2 0 1 winner=0 turns=22 steps=315 hash=668f243e3dab4161
-easy relics 2 1 1 winner=1 turns=25 steps=368 hash=71e4d9118ce2d85a
-easy relics 2 2 1 winner=1 turns=15 steps=216 hash=d6b0423671c1b278
-easy relics 2 3 1 winner=1 turns=21 steps=314 hash=4171c00d6bf2b082
-easy relics 2 4 1 winner=1 turns=19 steps=259 hash=3cb960f318628429
-easy relics 2 5 1 winner=1 turns=13 steps=179 hash=7b3695dea727e5c6
-easy relics 2 6 1 winner=0 turns=40 steps=524 hash=85510ab02ccbf248
-easy relics 2 7 1 winner=1 turns=17 steps=259 hash=fc27ffafc6d8ed44
-easy relics 2 8 1 winner=1 turns=19 steps=261 hash=9d8a51321ff8a84a
-easy relics 2 9 1 winner=1 turns=35 steps=545 hash=7fe86af996a78e62
-easy relics 3 0 1 winner=0 turns=35 steps=485 hash=72dafeb5bf0e2d8e
-easy relics 3 1 1 winner=0 turns=44 steps=615 hash=0a03c6517d64d049
-easy relics 3 2 1 winner=0 turns=18 steps=258 hash=e00b1fd7e9b037e9
-easy relics 3 3 1 winner=1 turns=37 steps=588 hash=365f5caf466008bd
-easy relics 3 4 1 winner=0 turns=32 steps=482 hash=0a91958b1624ab3f
-easy relics 3 5 1 winner=1 turns=24 steps=342 hash=ceb808a875c3f4c0
-easy relics 3 6 1 winner=1 turns=33 steps=494 hash=23b986596d478eb1
-easy relics 3 7 1 winner=0 turns=26 steps=366 hash=21c1361bd92075b0
-easy relics 3 8 1 winner=1 turns=41 steps=605 hash=0834d4bd348f5bea
-easy relics 3 9 1 winner=1 turns=23 steps=389 hash=67ca527d11d11097
-easy relics 4 0 1 winner=0 turns=32 steps=424 hash=9cfb497c43a796d0
-easy relics 4 1 1 winner=0 turns=26 steps=379 hash=9ef211c46b72fe6b
-easy relics 4 2 1 winner=0 turns=18 steps=254 hash=83130feed230da96
-easy relics 4 3 1 winner=0 turns=30 steps=427 hash=f17e3580b110b81d
-easy relics 4 4 1 winner=0 turns=28 steps=386 hash=bdcadbc0ed0ee907
-easy relics 4 5 1 winner=1 turns=29 steps=421 hash=e3345b7054e9ae6f
-easy relics 4 6 1 winner=0 turns=41 steps=477 hash=f8ab617c4fb1704f
-easy relics 4 7 1 winner=1 turns=21 steps=305 hash=eb7ebc5787b94efb
-easy relics 4 8 1 winner=0 turns=26 steps=396 hash=ab2ec8176bba4c36
-easy relics 4 9 1 winner=0 turns=34 steps=483 hash=29e2e0141b50b7a1
-easy relics 5 0 1 winner=1 turns=37 steps=511 hash=e94d1cb3162ece54
-easy relics 5 1 1 winner=1 turns=23 steps=338 hash=37586e6a5e143560
-easy relics 5 2 1 winner=0 turns=22 steps=369 hash=d40972a2d7700bc0
-easy relics 5 3 1 winner=0 turns=34 steps=478 hash=48fa00a3157b79f6
-easy relics 5 4 1 winner=0 turns=24 steps=304 hash=230b8a2007eb77e7
-easy relics 5 5 1 winner=1 turns=35 steps=536 hash=ca2e1829475f4fad
-easy relics 5 6 1 winner=0 turns=26 steps=348 hash=131ff6d72858ea11
-easy relics 5 7 1 winner=1 turns=39 steps=586 hash=5d7c03dab1070975
-easy relics 5 8 1 winner=1 turns=33 steps=495 hash=ee54c6e3cd6a97de
-easy relics 5 9 1 winner=1 turns=23 steps=359 hash=05ed82bfbd6728da
-easy relics 6 0 1 winner=1 turns=27 steps=359 hash=7664793748e5849d
-easy relics 6 1 1 winner=1 turns=31 steps=402 hash=5c9eb2e23a815d11
-easy relics 6 2 1 winner=0 turns=26 steps=345 hash=b3e2199a21261b12
-easy relics 6 3 1 winner=1 turns=32 steps=464 hash=cc1221f287e0ee8d
-easy relics 6 4 1 winner=1 turns=37 steps=530 hash=61c0d64b2db05e9e
-easy relics 6 5 1 winner=1 turns=22 steps=320 hash=2a0f46042e825410
-easy relics 6 6 1 winner=1 turns=37 steps=524 hash=04cc2d8e6238f0f1
-easy relics 6 7 1 winner=1 turns=35 steps=497 hash=3f35c17159e900f9
-easy relics 6 8 1 winner=1 turns=54 steps=770 hash=ced640bd2cf768d6
-easy relics 6 9 1 winner=1 turns=37 steps=578 hash=1b9cdeb47566e4c5
-easy relics 7 0 1 winner=0 turns=46 steps=709 hash=027a8e24a35e430f
-easy relics 7 1 1 winner=1 turns=37 steps=497 hash=9fd537d3657a94b8
+normal 9 4 1 winner=1 turns=19 steps=279 hash=7964e7b1cd180be6
+normal 9 5 1 winner=0 turns=28 steps=390 hash=3d786b12ad77b89e
+normal 9 6 1 winner=1 turns=35 steps=440 hash=8e2821d9ff69a98a
+normal 9 7 1 winner=1 turns=19 steps=311 hash=d77310555fe4ced1
+normal 9 8 1 winner=1 turns=23 steps=348 hash=0c06d763b0489d6c
+normal 9 9 1 winner=1 turns=17 steps=285 hash=1b131bb07202b4e5
+fuzz teams 1 7 5 3 1 winner=0 turns=248 steps=1928 hash=2dbc6f7d8e2b5c4e
+fuzz teams 1 4 3 8 2 winner=0 turns=389 steps=3375 hash=cf8351ccdabbe83c
+fuzz teams 2 1 0 5 3 winner=1 turns=323 steps=2324 hash=0c5221b104a1a9d2
+fuzz teams 3 7 8 0 4 winner=0 turns=490 steps=4260 hash=9ff822155c902ba4
+fuzz teams 3 0 6 8 5 winner=0 turns=704 steps=6402 hash=ad4999532bc4b494
+fuzz teams 4 9 5 2 6 winner=0 turns=205 steps=2090 hash=b9353af2c8e4d798
+fuzz teams 4 6 3 2 7 winner=1 turns=557 steps=5213 hash=92292486f261c585
+fuzz teams 5 3 2 7 8 winner=1 turns=249 steps=2473 hash=388f85fbe5549fce
+fuzz teams 6 9 8 5 9 winner=1 turns=177 steps=1881 hash=441af616306d8ed7
+fuzz teams 6 5 7 3 10 winner=0 turns=449 steps=4040 hash=ad369f404e49d8fb
+fuzz teams 7 2 5 0 11 winner=0 turns=202 steps=1725 hash=67e45d467b17d207
+fuzz teams 7 8 3 5 12 winner=0 turns=331 steps=3037 hash=222d77a91bd6d7f4
+fuzz teams 8 5 2 3 13 winner=1 turns=283 steps=2456 hash=f2f68f21e9f68079
+fuzz teams 9 2 8 7 14 winner=0 turns=339 steps=2656 hash=3148d1151f090d0d
+fuzz teams 9 7 1 5 15 winner=0 turns=188 steps=2208 hash=30c369db7c559afa
+fuzz teams 0 4 5 3 16 winner=0 turns=260 steps=1989 hash=dcd9033fa334998f
+fuzz teams 0 1 4 7 17 winner=0 turns=243 steps=2000 hash=68ec50a65e8bcfb4
+fuzz teams 1 7 2 5 18 winner=1 turns=278 steps=2406 hash=a1d87d783ead5b9a
+fuzz teams 2 4 8 3 19 winner=1 turns=384 steps=3412 hash=1fbd787a67683259
+fuzz teams 2 1 7 0 20 winner=1 turns=302 steps=2531 hash=b9ceff4a3e54b508
+fuzz teams 3 6 5 2 21 winner=1 turns=244 steps=2404 hash=2658d18685bd1b3a
+fuzz teams 3 0 4 1 22 winner=1 turns=407 steps=3404 hash=2ec4f458fa08cb75
+fuzz teams 4 9 2 7 23 winner=1 turns=419 steps=3774 hash=4365812d59b83b4c
+fuzz teams 4 6 8 5 24 winner=1 turns=432 steps=3873 hash=ac9561179507fabe
+fuzz teams 5 3 7 1 25 winner=1 turns=339 steps=2859 hash=d6a5eaed77053482
+fuzz teams 6 8 5 7 26 winner=0 turns=576 steps=4726 hash=23d16d41bf7b03d3
+fuzz teams 6 5 4 1 27 winner=1 turns=430 steps=3591 hash=557185f08a84965d
+fuzz teams 7 2 1 9 28 winner=0 turns=323 steps=2969 hash=3fc447f0caa8fa29
+fuzz teams 7 8 9 0 29 winner=0 turns=294 steps=2752 hash=21ed08ab702e0fb2
+fuzz teams 8 5 7 1 30 winner=1 turns=446 steps=3354 hash=0d008bc279bbdada
+fuzz teams 9 1 5 0 31 winner=0 turns=391 steps=3283 hash=e2b53ca9a7ed000b
+fuzz teams 9 7 4 1 32 winner=0 turns=276 steps=2777 hash=bf75e8837d88cffa
+fuzz teams 0 4 2 5 33 winner=0 turns=397 steps=3137 hash=ea1cce2ce1b50d36
+fuzz teams 0 1 9 2 34 winner=0 turns=368 steps=2563 hash=e9f0ca1dc0f05b9e
+fuzz teams 1 7 0 2 35 winner=0 turns=296 steps=2160 hash=2ffb7bef8ca3374e
+fuzz teams 2 3 6 5 36 winner=1 turns=183 steps=1731 hash=860c2e66c554c029
+fuzz teams 2 9 4 1 37 winner=1 turns=327 steps=2933 hash=bdb0fe35f9ca1972
+fuzz teams 3 6 2 7 38 winner=0 turns=433 steps=4095 hash=37685a5850ca5740
+fuzz teams 3 0 9 5 39 winner=0 turns=257 steps=2522 hash=0afabae6cbc2b5fb
+fuzz teams 4 9 7 1 40 winner=1 turns=408 steps=3515 hash=19646ac81b66c951
+fuzz teams 5 0 6 7 41 winner=0 turns=324 steps=2872 hash=7443aad2f4794ab1
+fuzz teams 5 2 4 0 42 winner=1 turns=264 steps=2071 hash=a9a25f2ef84840f7
+fuzz teams 6 8 2 9 43 winner=1 turns=185 steps=1641 hash=43ce4a9df963e7a6
+fuzz teams 6 5 9 7 44 winner=0 turns=323 steps=2752 hash=af76b7f9a67c4a17
+fuzz teams 7 2 0 4 45 winner=0 turns=226 steps=1898 hash=2034c182d7e32659
+fuzz teams 7 0 6 9 46 winner=0 turns=433 steps=3882 hash=a7e98c1c8ae08286
+fuzz teams 8 4 1 7 47 winner=1 turns=373 steps=2822 hash=5df2eb940316b70b
+fuzz teams 9 1 3 4 48 winner=0 turns=274 steps=2621 hash=be4960a929d1ab3d
+fuzz teams 9 7 0 2 49 winner=0 turns=271 steps=2650 hash=cce53d1cb4792fae
+fuzz teams 0 4 7 2 50 winner=0 turns=473 steps=3682 hash=2e93830d4b548c98
+fuzz teams 0 9 6 4 51 winner=0 turns=526 steps=5037 hash=7e38249179f68a76
+fuzz teams 1 6 4 9 52 winner=1 turns=539 steps=4979 hash=75656735dac27229
+fuzz teams 2 3 1 7 53 winner=0 turns=331 steps=2782 hash=bf2d15cdedab12a8
+fuzz teams 2 9 1 4 54 winner=1 turns=324 steps=2560 hash=51b05ba8a1649321
+fuzz teams 3 6 8 9 55 winner=1 turns=358 steps=3459 hash=502ea11a674073c6
+fuzz teams 3 0 6 7 56 winner=0 turns=354 steps=3235 hash=a5d27c5f924dc808
+fuzz teams 4 8 0 2 57 winner=0 turns=403 steps=3169 hash=5b39ab879f8d35de
+fuzz teams 5 0 3 9 58 winner=1 turns=313 steps=2714 hash=b333a939d61ee09c
+fuzz teams 5 2 9 7 59 winner=0 turns=206 steps=2103 hash=ee7e70ee78f8a3d7
+fuzz teams 6 8 1 4 60 winner=0 turns=314 steps=2720 hash=72232f72385c1ef7
+fuzz teams 6 5 0 9 61 winner=1 turns=202 steps=1736 hash=0170c65514d00978
+fuzz teams 7 1 4 0 62 winner=1 turns=475 steps=3763 hash=d6b2cf2809c8ace3
+fuzz teams 8 7 3 4 63 winner=0 turns=503 steps=4552 hash=f061b7a26a676926
+fuzz teams 8 4 9 2 64 winner=1 turns=209 steps=2062 hash=0f28f6ee20cb220c
+fuzz teams 9 1 8 6 65 winner=0 turns=354 steps=3087 hash=62fc910d15bdf455
+fuzz teams 9 7 6 4 66 winner=0 turns=236 steps=2372 hash=cc1bcd94f339ece1
+fuzz teams 0 3 5 9 67 winner=0 turns=256 steps=2515 hash=bd1ad40c1f600c89
+fuzz teams 0 9 3 6 68 winner=1 turns=388 steps=3581 hash=94087e32435cbd21
+fuzz teams 1 6 9 4 69 winner=0 turns=335 steps=2804 hash=758554fb7eb1af4a
+fuzz teams 2 3 8 9 70 winner=1 turns=311 steps=2654 hash=7f8396e6cb4440f6
+fuzz teams 2 9 6 0 71 winner=1 turns=193 steps=1799 hash=a90febef34646784
+fuzz teams 3 5 1 4 72 winner=1 turns=508 steps=4237 hash=a14a57e68ec210a3
+fuzz teams 3 2 0 9 73 winner=1 turns=209 steps=2073 hash=062145cfa45ce1d6
+fuzz teams 4 8 2 6 74 winner=1 turns=399 steps=3398 hash=e3a89af2275b0797
+fuzz teams 5 0 8 4 75 winner=1 turns=540 steps=4290 hash=20767f6471594379
+fuzz teams 5 2 6 9 76 winner=1 turns=307 steps=2907 hash=67a13d05b2e26131
+fuzz teams 6 7 5 0 77 winner=0 turns=254 steps=2354 hash=a8be6d84891c2133
+fuzz teams 6 4 3 1 78 winner=0 turns=658 steps=5684 hash=bdbcce072f421922
+fuzz teams 7 1 2 9 79 winner=1 turns=198 steps=1875 hash=46e7e66be3167fe3
+fuzz teams 8 7 0 6 80 winner=1 turns=632 steps=5283 hash=1ed0bad675da9ac5
+easy teams 4 2 5 3 1 winner=0 turns=85 steps=1014 hash=0b3fd28411ed7058
+easy teams 5 8 4 7 2 winner=0 turns=81 steps=1023 hash=7800a9691d2a02ce
+easy teams 6 5 2 1 3 winner=1 turns=60 steps=698 hash=d4da7ae487b36cf7
+easy teams 6 1 8 3 4 winner=1 turns=89 steps=1003 hash=ec41ecb37c1614d2
+easy teams 7 0 1 2 5 winner=1 turns=57 steps=700 hash=d54e5a05c1effb6e
+easy teams 7 4 5 2 6 winner=1 turns=58 steps=694 hash=89f7b619e58d69fc
+easy teams 8 1 4 3 7 winner=0 turns=62 steps=799 hash=d9c2b21aa5a41cc7
+easy teams 8 7 2 1 8 winner=1 turns=82 steps=899 hash=0b4ba6fa50ae5aae
+easy teams 9 3 8 5 9 winner=0 turns=91 steps=1101 hash=e1867592b68e053b
+easy teams 0 9 7 3 10 winner=1 turns=50 steps=665 hash=94fb8b41a20c6e6d
+easy teams 0 6 5 7 11 winner=0 turns=60 steps=727 hash=8f51bb2813a006d6
+easy teams 1 3 4 5 12 winner=0 turns=91 steps=1105 hash=29e0ea5edcc2fcf2
+easy teams 1 9 2 3 13 winner=1 turns=59 steps=768 hash=da72e7e9c8ae2a40
+easy teams 2 5 9 7 14 winner=0 turns=54 steps=697 hash=000e645f44113607
+easy teams 3 2 7 5 15 winner=0 turns=55 steps=684 hash=608e4b3a77bef0f7
+easy teams 3 8 5 0 16 winner=0 turns=85 steps=1058 hash=a82ac515a82f58ef
+easy teams 4 5 0 7 17 winner=1 turns=60 steps=785 hash=5066e8be31ed0679
+easy teams 4 2 1 5 18 winner=0 turns=67 steps=721 hash=8252a4120daf7eb7
+easy teams 5 7 9 3 19 winner=0 turns=81 steps=976 hash=34574c904485546a
+easy teams 6 4 7 2 20 winner=0 turns=101 steps=1155 hash=bf2501d5e795e257
+easy teams 6 1 0 5 21 winner=0 turns=65 steps=806 hash=af6fbc6f6ae378e5
+easy teams 7 0 4 9 22 winner=1 turns=67 steps=841 hash=efc05a1639608d47
+easy teams 7 4 2 0 23 winner=1 turns=77 steps=893 hash=8633403031c1075c
+easy teams 8 9 1 5 24 winner=1 turns=60 steps=773 hash=0c7b72f1fbc29033
+easy teams 9 6 7 0 25 winner=0 turns=79 steps=1029 hash=af0284abbd826dd3
+easy teams 9 3 6 7 26 winner=0 turns=69 steps=903 hash=310017ac137f259c
+easy teams 0 9 4 5 27 winner=1 turns=62 steps=790 hash=c4726f00059fcf15
+easy teams 0 6 2 9 28 winner=0 turns=71 steps=942 hash=8239e3c0c6d785bf
+easy teams 1 2 9 7 29 winner=1 turns=66 steps=889 hash=4dc1aa9d7064c4cb
+easy teams 1 8 7 5 30 winner=0 turns=67 steps=777 hash=07a33c229ad2e146
+easy teams 2 5 6 9 31 winner=1 turns=58 steps=729 hash=d9346c3d26ee4c6c
+easy teams 3 2 4 7 32 winner=1 turns=79 steps=935 hash=ad9fc0550bf389b2
+easy teams 3 8 0 5 33 winner=1 turns=82 steps=960 hash=25872ce6acad7561
+easy teams 4 0 9 2 34 winner=0 turns=59 steps=737 hash=c5320a4f60cc05ab
+easy teams 4 1 7 2 35 winner=0 turns=76 steps=897 hash=82207fafd79d6d0a
+easy teams 5 7 6 0 36 winner=0 turns=78 steps=922 hash=44cfa41102e7d04d
+easy teams 6 4 1 9 37 winner=0 turns=68 steps=798 hash=09aaed95677d562f
+easy teams 6 1 3 7 38 winner=1 turns=108 steps=1238 hash=c34e3a12d2753ca9
+easy teams 7 6 9 4 39 winner=0 turns=79 steps=954 hash=583d8e3f1cc9f9dc
+easy teams 7 3 8 9 40 winner=1 turns=119 steps=1390 hash=8593edd77cb75a0b
+easy teams 8 9 6 7 41 winner=1 turns=116 steps=1477 hash=c42f8a8160e197a0
+easy teams 9 6 4 2 42 winner=0 turns=74 steps=968 hash=f5cc960fa383c452
+easy teams 9 3 1 0 43 winner=0 turns=90 steps=1074 hash=8d00a8e361c44b5d
+easy teams 0 9 1 7 44 winner=0 turns=84 steps=1059 hash=658032f6187d2ba6
+easy teams 0 5 8 4 45 winner=0 turns=88 steps=966 hash=108f2c14305ce667
+easy teams 1 2 6 9 46 winner=1 turns=68 steps=878 hash=0404cfc4bc2ac8ed
+easy teams 2 8 4 7 47 winner=1 turns=61 steps=725 hash=7269617aadccb417
+easy teams 2 5 3 4 48 winner=1 turns=80 steps=985 hash=ee34167685aa83b3
+easy teams 3 2 9 1 49 winner=0 turns=61 steps=715 hash=7d4b71cbba4a7214
+easy teams 3 7 8 1 50 winner=1 turns=69 steps=852 hash=1a06df51aa650300
+easy teams 4 0 6 1 51 winner=1 turns=68 steps=773 hash=f1e963487c27d092
+easy teams 4 1 5 9 52 winner=1 turns=57 steps=748 hash=17b89cfcdc30a941
+easy teams 5 7 3 1 53 winner=1 turns=77 steps=995 hash=212bd73e62b89957
+easy teams 6 4 9 1 54 winner=0 turns=102 steps=1230 hash=83c9d79af51e0232
+easy teams 6 9 8 1 55 winner=0 turns=58 steps=759 hash=514aec0b871cb229
+easy teams 7 6 1 2 56 winner=0 turns=67 steps=799 hash=3da71645629611f1
+easy teams 7 3 5 4 57 winner=0 turns=105 steps=1287 hash=9a08d5abe4a0b50b
+easy teams 8 9 3 1 58 winner=1 turns=59 steps=826 hash=98ccecf90a3381fc
+easy teams 9 6 2 1 59 winner=1 turns=82 steps=1032 hash=923a444d196e3c6e
+easy teams 9 2 8 4 60 winner=0 turns=54 steps=692 hash=a57b9b72cb785c06
+normal teams 8 6 5 3 1 winner=0 turns=73 steps=958 hash=13f95e5065755b90
+normal teams 8 2 4 7 2 winner=0 turns=59 steps=786 hash=f69c894a197aadd3
+normal teams 9 8 2 5 3 winner=0 turns=43 steps=594 hash=b77f152fa4a6097f
+normal teams 0 5 9 3 4 winner=1 turns=46 steps=647 hash=337460c135ae041b
+normal teams 0 2 7 1 5 winner=0 turns=66 steps=838 hash=11dd5e495393722a
+normal teams 1 8 6 5 6 winner=0 turns=101 steps=1313 hash=5b67a62a4d1c57d5
+normal teams 1 4 0 3 7 winner=0 turns=55 steps=684 hash=c7325183cff4869c
+normal teams 2 1 0 7 8 winner=1 turns=62 steps=783 hash=baa7848c8bc2cb83
+normal teams 2 7 9 5 9 winner=0 turns=65 steps=845 hash=eb10dbee88b24f21
+normal teams 3 4 7 0 10 winner=0 turns=70 steps=877 hash=4790d11841a0e65d
+normal teams 4 1 6 7 11 winner=0 turns=82 steps=998 hash=241e230eda0061c6
+normal teams 4 6 0 5 12 winner=0 turns=85 steps=1041 hash=56b5eacccfb57304
+normal teams 5 3 1 9 13 winner=0 turns=53 steps=707 hash=d2f0c1c6c6b13768
+normal teams 5 9 1 7 14 winner=1 turns=55 steps=749 hash=2c19c6d5a24a12bd
+normal teams 6 0 7 5 15 winner=0 turns=71 steps=834 hash=10625e712702a731
+normal teams 7 3 6 9 16 winner=0 turns=68 steps=935 hash=9d4b0db91ec56edc
+normal teams 7 8 4 0 17 winner=1 turns=74 steps=1003 hash=a7d8f63f1b9311f5
+normal teams 8 5 3 1 18 winner=0 turns=72 steps=938 hash=983b1ce7eb984b16
+normal teams 8 2 9 1 19 winner=0 turns=43 steps=647 hash=c596e9355d8e754d
+normal teams 9 8 7 2 20 winner=1 turns=52 steps=759 hash=bfc4cc937fb02ba2
+fuzz relics 0 0 1 winner=1 turns=149 steps=1191 hash=cf5f8bf1d96db8fb
+fuzz relics 0 1 1 winner=0 turns=132 steps=1076 hash=fdd51576c88ae242
+fuzz relics 0 2 1 winner=0 turns=124 steps=1099 hash=d32d37f44317ceb2
+fuzz relics 0 3 1 winner=0 turns=106 steps=957 hash=be0fec1b71161d27
+fuzz relics 0 4 1 winner=0 turns=108 steps=864 hash=7f67ac3ed2110cb1
+fuzz relics 0 5 1 winner=0 turns=82 steps=763 hash=27e6ad2322db2705
+fuzz relics 0 6 1 winner=0 turns=105 steps=1042 hash=262ee925cef56658
+fuzz relics 0 7 1 winner=0 turns=68 steps=658 hash=13beb02b7cf8702e
+fuzz relics 0 8 1 winner=0 turns=72 steps=533 hash=2b30f2f1fdeb0ebd
+fuzz relics 0 9 1 winner=0 turns=124 steps=1325 hash=e84868cbf0d471b8
+fuzz relics 1 0 1 winner=1 turns=57 steps=657 hash=c4b7ad1702fd4787
+fuzz relics 1 1 1 winner=1 turns=167 steps=1428 hash=3392e234d0156bc0
+fuzz relics 1 2 1 winner=0 turns=204 steps=1676 hash=584648ae3e7781e4
+fuzz relics 1 3 1 winner=1 turns=98 steps=1111 hash=eba72894041902ad
+fuzz relics 1 4 1 winner=0 turns=185 steps=1594 hash=9604407b2ca9d5d0
+fuzz relics 1 5 1 winner=1 turns=211 steps=1789 hash=130e5ad1955c1eb1
+fuzz relics 1 6 1 winner=0 turns=226 steps=2132 hash=65c8311f07438b08
+fuzz relics 1 7 1 winner=0 turns=102 steps=1120 hash=b4581c666994affe
+fuzz relics 1 8 1 winner=0 turns=114 steps=1111 hash=441794207b8a3f03
+fuzz relics 1 9 1 winner=1 turns=140 steps=1315 hash=13a9ed000f3508d6
+fuzz relics 2 0 1 winner=1 turns=71 steps=699 hash=f92152bf35a9ba64
+fuzz relics 2 1 1 winner=1 turns=99 steps=974 hash=7d1399c114569a70
+fuzz relics 2 2 1 winner=1 turns=165 steps=1442 hash=1ed47c4deee2909f
+fuzz relics 2 3 1 winner=1 turns=75 steps=726 hash=a36510139a10915d
+fuzz relics 2 4 1 winner=1 turns=109 steps=1059 hash=cd4d8c72dde503b8
+fuzz relics 2 5 1 winner=1 turns=145 steps=1384 hash=71efb3a5521f2c04
+fuzz relics 2 6 1 winner=1 turns=43 steps=460 hash=14692397706a62f5
+fuzz relics 2 7 1 winner=1 turns=99 steps=1062 hash=b97e71164478736f
+fuzz relics 2 8 1 winner=1 turns=79 steps=721 hash=4a757cc728bc827d
+fuzz relics 2 9 1 winner=1 turns=81 steps=823 hash=27e755a613ca5b03
+fuzz relics 3 0 1 winner=1 turns=76 steps=769 hash=933e29c4537d9342
+fuzz relics 3 1 1 winner=1 turns=89 steps=877 hash=01a4c82f06448447
+fuzz relics 3 2 1 winner=0 turns=138 steps=1521 hash=21ce355733275fd9
+fuzz relics 3 3 1 winner=1 turns=189 steps=2077 hash=9be4c29606a1e4a8
+fuzz relics 3 4 1 winner=1 turns=257 steps=2476 hash=a9e2447501a54538
+fuzz relics 3 5 1 winner=1 turns=131 steps=1480 hash=57cb6156d6b51efa
+fuzz relics 3 6 1 winner=1 turns=91 steps=1164 hash=063f2f20c26e9f0f
+fuzz relics 3 7 1 winner=0 turns=192 steps=1865 hash=3409c671c1fa8f16
+fuzz relics 3 8 1 winner=1 turns=238 steps=2414 hash=f69216c3ef152145
+fuzz relics 3 9 1 winner=1 turns=214 steps=2414 hash=5e2daf1b895ad6e1
+fuzz relics 4 0 1 winner=1 turns=221 steps=1943 hash=6f6b9d02986f4f9b
+fuzz relics 4 1 1 winner=0 turns=246 steps=1870 hash=c694958d70f36335
+fuzz relics 4 2 1 winner=0 turns=100 steps=1148 hash=e63fdc50f401e1df
+fuzz relics 4 3 1 winner=0 turns=236 steps=2412 hash=700dac07ac3e25a9
+fuzz relics 4 4 1 winner=1 turns=287 steps=2616 hash=beaee2199af68b4c
+fuzz relics 4 5 1 winner=0 turns=80 steps=836 hash=3f1a62b9d7c37539
+fuzz relics 4 6 1 winner=1 turns=353 steps=3942 hash=6055623a02411e5a
+fuzz relics 4 7 1 winner=0 turns=398 steps=3447 hash=521b53d978598200
+fuzz relics 4 8 1 winner=1 turns=169 steps=1778 hash=79dc0e2c034dba8d
+fuzz relics 4 9 1 winner=0 turns=74 steps=728 hash=e9f2bff6a6a33944
+fuzz relics 5 0 1 winner=1 turns=97 steps=934 hash=1c84a2dbd979b8a5
+fuzz relics 5 1 1 winner=0 turns=88 steps=744 hash=73eb6529b0be21c9
+fuzz relics 5 2 1 winner=0 turns=104 steps=1009 hash=2d25e1884c9bd13e
+fuzz relics 5 3 1 winner=0 turns=118 steps=1312 hash=e6b4cc2e1e950212
+fuzz relics 5 4 1 winner=1 turns=195 steps=2182 hash=327bd2bfe52fa9c6
+fuzz relics 5 5 1 winner=0 turns=162 steps=1657 hash=d42b8c759380b685
+fuzz relics 5 6 1 winner=0 turns=316 steps=3004 hash=0a1d2033a5ad5acd
+fuzz relics 5 7 1 winner=0 turns=176 steps=2018 hash=571214ac02e6bd99
+fuzz relics 5 8 1 winner=0 turns=176 steps=1572 hash=4c9cdb6ef900b2bb
+fuzz relics 5 9 1 winner=0 turns=184 steps=1898 hash=bd19892617389a43
+fuzz relics 6 0 1 winner=1 turns=207 steps=1708 hash=bfafbf3f67621d29
+fuzz relics 6 1 1 winner=1 turns=59 steps=646 hash=337f96a6e89cdb55
+fuzz relics 6 2 1 winner=1 turns=170 steps=1566 hash=c7af49d80fb70ac3
+fuzz relics 6 3 1 winner=0 turns=200 steps=2130 hash=c4450f27b8f1aefe
+fuzz relics 6 4 1 winner=0 turns=338 steps=3650 hash=d61081dafb81d0bb
+fuzz relics 6 5 1 winner=1 turns=71 steps=602 hash=28d5747722ee4943
+fuzz relics 6 6 1 winner=0 turns=241 steps=2281 hash=97a9083cb89422ba
+fuzz relics 6 7 1 winner=1 turns=216 steps=2149 hash=1d6b46d9bfd9e949
+fuzz relics 6 8 1 winner=1 turns=150 steps=1602 hash=2ece6553c8eb9fad
+fuzz relics 6 9 1 winner=1 turns=99 steps=1379 hash=75ff5aa98b8508f1
+fuzz relics 7 0 1 winner=0 turns=224 steps=1898 hash=064b5c3054fe9d20
+fuzz relics 7 1 1 winner=1 turns=121 steps=1048 hash=2ea6213ae09255de
+fuzz relics 7 2 1 winner=0 turns=122 steps=1273 hash=281b1f3085492af4
+fuzz relics 7 3 1 winner=1 turns=249 steps=2486 hash=00889760df30b7ce
+fuzz relics 7 4 1 winner=1 turns=201 steps=1974 hash=6e082d0cbcf7e34c
+fuzz relics 7 5 1 winner=0 turns=82 steps=775 hash=d339770e6f64c805
+fuzz relics 7 6 1 winner=0 turns=153 steps=1446 hash=6fbe5c1ded9995f0
+fuzz relics 7 7 1 winner=1 turns=117 steps=1224 hash=8c3130b3c84dda1c
+fuzz relics 7 8 1 winner=1 turns=65 steps=690 hash=e7da7f0601d845a3
+fuzz relics 7 9 1 winner=0 turns=102 steps=1105 hash=13bb4576833e0f3b
+fuzz relics 8 0 1 winner=0 turns=112 steps=1188 hash=7de280c9e11cfad4
+fuzz relics 8 1 1 winner=1 turns=145 steps=1304 hash=276f48e2f959b6c1
+fuzz relics 8 2 1 winner=0 turns=138 steps=1366 hash=6e556ca1dba26fe3
+fuzz relics 8 3 1 winner=0 turns=107 steps=1280 hash=64fc3d17db2e0981
+fuzz relics 8 4 1 winner=1 turns=247 steps=2466 hash=16772126569cca08
+fuzz relics 8 5 1 winner=0 turns=226 steps=2260 hash=38cf8e73defbfa8b
+fuzz relics 8 6 1 winner=1 turns=185 steps=1976 hash=958d8fadd1ebf34e
+fuzz relics 8 7 1 winner=0 turns=212 steps=1663 hash=6c04a4246c3e3554
+fuzz relics 8 8 1 winner=1 turns=191 steps=1749 hash=f7be32e2c9f04aed
+fuzz relics 8 9 1 winner=1 turns=169 steps=2053 hash=958ba1d2818dde07
+fuzz relics 9 0 1 winner=0 turns=160 steps=1592 hash=fb438909ea10517b
+fuzz relics 9 1 1 winner=0 turns=123 steps=1321 hash=6ca8eb24ab52fb78
+fuzz relics 9 2 1 winner=0 turns=88 steps=946 hash=912b379d5b509ece
+fuzz relics 9 3 1 winner=0 turns=131 steps=1848 hash=8c04d81a3477bc8e
+fuzz relics 9 4 1 winner=0 turns=142 steps=1363 hash=e4da07a19f333677
+fuzz relics 9 5 1 winner=1 turns=153 steps=1458 hash=3c2b7dacd2f9c7c9
+fuzz relics 9 6 1 winner=1 turns=429 steps=4804 hash=56c96981f7f1cefe
+fuzz relics 9 7 1 winner=0 turns=93 steps=1054 hash=ce64a4eec70cde3b
+fuzz relics 9 8 1 winner=0 turns=116 steps=1396 hash=eebe4d9798277c4a
+fuzz relics 9 9 1 winner=1 turns=149 steps=1877 hash=16086a9905be4785
+easy relics 0 0 1 winner=0 turns=40 steps=543 hash=c60517512a15a004
+easy relics 0 1 1 winner=1 turns=29 steps=371 hash=fce9f59eb2775350
+easy relics 0 2 1 winner=1 turns=17 steps=217 hash=d9d92256122f5ed1
+easy relics 0 3 1 winner=0 turns=36 steps=522 hash=eba9aaa4f667f0e9
+easy relics 0 4 1 winner=1 turns=27 steps=386 hash=f0b645545bed8f26
+easy relics 0 5 1 winner=0 turns=22 steps=301 hash=5055762e546e6e85
+easy relics 0 6 1 winner=0 turns=58 steps=807 hash=a34c2d58e86dc3c9
+easy relics 0 7 1 winner=1 turns=25 steps=364 hash=16f53176b1d47bb4
+easy relics 0 8 1 winner=0 turns=38 steps=465 hash=bf2726c6a046096c
+easy relics 0 9 1 winner=1 turns=38 steps=567 hash=bdd9d7ff98d6bf61
+easy relics 1 0 1 winner=0 turns=22 steps=257 hash=08f09623b8c25052
+easy relics 1 1 1 winner=1 turns=35 steps=479 hash=7d70db6659ca8c0e
+easy relics 1 2 1 winner=0 turns=18 steps=245 hash=e5f7afec47be1090
+easy relics 1 3 1 winner=0 turns=28 steps=425 hash=cee0582fa81030ac
+easy relics 1 4 1 winner=0 turns=32 steps=433 hash=1ed2e9d1a39372ee
+easy relics 1 5 1 winner=1 turns=27 steps=407 hash=535f28ae11c154b5
+easy relics 1 6 1 winner=0 turns=29 steps=421 hash=c5885b54821c9122
+easy relics 1 7 1 winner=0 turns=32 steps=481 hash=183424b53379cbdc
+easy relics 1 8 1 winner=0 turns=35 steps=473 hash=53077803688dae62
+easy relics 1 9 1 winner=1 turns=31 steps=430 hash=d93e9081f168c7e0
+easy relics 2 0 1 winner=1 turns=13 steps=173 hash=1135a8606a4842c5
+easy relics 2 1 1 winner=1 turns=27 steps=396 hash=f73c8af80042dcd4
+easy relics 2 2 1 winner=1 turns=15 steps=216 hash=d683633712665580
+easy relics 2 3 1 winner=1 turns=21 steps=314 hash=9a42e056bebcabca
+easy relics 2 4 1 winner=1 turns=19 steps=259 hash=254d2a6fda6e0e31
+easy relics 2 5 1 winner=1 turns=13 steps=179 hash=a563038994128dde
+easy relics 2 6 1 winner=1 turns=29 steps=376 hash=9b39bba0a491dba8
+easy relics 2 7 1 winner=1 turns=17 steps=259 hash=a70af881684b723c
+easy relics 2 8 1 winner=1 turns=21 steps=294 hash=94a12a647fb21528
+easy relics 2 9 1 winner=1 turns=35 steps=545 hash=12c41ffef8d10ff2
+easy relics 3 0 1 winner=1 turns=35 steps=512 hash=2e294927450adc3d
+easy relics 3 1 1 winner=1 turns=24 steps=350 hash=ddf5ee940f8a69e1
+easy relics 3 2 1 winner=0 turns=18 steps=258 hash=c8b64c700e5b1e48
+easy relics 3 3 1 winner=1 turns=27 steps=358 hash=5a16f372b1f78df4
+easy relics 3 4 1 winner=1 turns=29 steps=432 hash=0799bd1a386ee089
+easy relics 3 5 1 winner=1 turns=24 steps=342 hash=8e4f36dd90273f58
+easy relics 3 6 1 winner=0 turns=60 steps=879 hash=d6a627f618929470
+easy relics 3 7 1 winner=0 turns=26 steps=395 hash=94f6c2c2fc37d06a
+easy relics 3 8 1 winner=1 turns=51 steps=700 hash=8067f3644f83c150
+easy relics 3 9 1 winner=1 turns=23 steps=389 hash=c93a07e925b15257
+easy relics 4 0 1 winner=0 turns=30 steps=431 hash=bf1d22b2253a4b51
+easy relics 4 1 1 winner=1 turns=29 steps=406 hash=fd99aba884945d3e
+easy relics 4 2 1 winner=0 turns=18 steps=254 hash=2057cf63bcc91c06
+easy relics 4 3 1 winner=1 turns=33 steps=489 hash=6953ae352a01b1e9
+easy relics 4 4 1 winner=0 turns=34 steps=484 hash=0cd66f4d928f7bce
+easy relics 4 5 1 winner=1 turns=41 steps=589 hash=316fed6642ab4bc8
+easy relics 4 6 1 winner=1 turns=45 steps=528 hash=22677858c78e5d10
+easy relics 4 7 1 winner=1 turns=29 steps=418 hash=ad21ccb7434c7aef
+easy relics 4 8 1 winner=0 turns=26 steps=396 hash=dd49ef054350beee
+easy relics 4 9 1 winner=1 turns=33 steps=492 hash=a6d55a11dd78fed3
+easy relics 5 0 1 winner=0 turns=27 steps=374 hash=89329819fc843909
+easy relics 5 1 1 winner=1 turns=23 steps=338 hash=d5c3018b45b552a8
+easy relics 5 2 1 winner=0 turns=38 steps=549 hash=ad45d7a860fe16ab
+easy relics 5 3 1 winner=1 turns=31 steps=429 hash=90943d962b308476
+easy relics 5 4 1 winner=0 turns=32 steps=502 hash=166e098760ab03a3
+easy relics 5 5 1 winner=0 turns=22 steps=328 hash=48931d1a358fb86b
+easy relics 5 6 1 winner=0 turns=27 steps=380 hash=e5945e1ae81efa03
+easy relics 5 7 1 winner=0 turns=38 steps=539 hash=d72a8ac2e2cff297
+easy relics 5 8 1 winner=0 turns=36 steps=522 hash=6fbc6fd125bf02cf
+easy relics 5 9 1 winner=1 turns=23 steps=359 hash=0de8da23428fd9f2
+easy relics 6 0 1 winner=1 turns=51 steps=686 hash=928f756328d2f1f8
+easy relics 6 1 1 winner=1 turns=37 steps=507 hash=f5204c497fbe005f
+easy relics 6 2 1 winner=0 turns=24 steps=366 hash=6f37a914db46f702
+easy relics 6 3 1 winner=1 turns=32 steps=447 hash=56f4ceecca2fa9bd
+easy relics 6 4 1 winner=1 turns=29 steps=418 hash=280984a4d61a65a7
+easy relics 6 5 1 winner=1 turns=22 steps=320 hash=e2dbed99369e05f0
+easy relics 6 6 1 winner=1 turns=49 steps=752 hash=1300bd2a9f9f71bd
+easy relics 6 7 1 winner=0 turns=32 steps=456 hash=2a054448783be0f5
+easy relics 6 8 1 winner=0 turns=40 steps=576 hash=52ebe702d71b22f3
+easy relics 6 9 1 winner=1 turns=37 steps=542 hash=d1ae41ebb3a599dc
+easy relics 7 0 1 winner=1 turns=41 steps=602 hash=a0685f6c6cf5f92f
+easy relics 7 1 1 winner=0 turns=32 steps=478 hash=575aabbda462cafb
 easy relics 7 2 1 winner=0 turns=20 steps=281 hash=e892550c2cbc8e2e
-easy relics 7 3 1 winner=0 turns=30 steps=428 hash=5e2ca7bd5311a9f8
-easy relics 7 4 1 winner=0 turns=26 steps=374 hash=8a554a652a50c633
-easy relics 7 5 1 winner=0 turns=26 steps=365 hash=0b494763f9995ab8
+easy relics 7 3 1 winner=0 turns=32 steps=474 hash=aaac059f23581464
+easy relics 7 4 1 winner=1 turns=31 steps=428 hash=126f2963cd524d44
+easy relics 7 5 1 winner=0 turns=26 steps=365 hash=1ff34caf742dde20
 easy relics 7 6 1 winner=0 turns=34 steps=493 hash=2650cc9b3b4441b1
-easy relics 7 7 1 winner=0 turns=24 steps=394 hash=14f031fdc409f121
-easy relics 7 8 1 winner=0 turns=26 steps=397 hash=88ef42ace86efac7
-easy relics 7 9 1 winner=1 turns=27 steps=442 hash=21c5337a1ce4c185
-easy relics 8 0 1 winner=1 turns=29 steps=384 hash=242811303ec6c832
-easy relics 8 1 1 winner=1 turns=27 steps=326 hash=eaa4dc151fb01ac4
-easy relics 8 2 1 winner=0 turns=16 steps=219 hash=25658c8781b31f51
-easy relics 8 3 1 winner=0 turns=36 steps=587 hash=9eed7718246db3ed
-easy relics 8 4 1 winner=0 turns=42 steps=601 hash=897a7806583f27b5
-easy relics 8 5 1 winner=0 turns=34 steps=469 hash=9da8b58757d3f1da
-easy relics 8 6 1 winner=0 turns=32 steps=414 hash=f4070962ae7decdd
-easy relics 8 7 1 winner=1 turns=29 steps=438 hash=68b56e55d97515fa
-easy relics 8 8 1 winner=1 turns=33 steps=479 hash=f29e3bb549d7d74c
-easy relics 8 9 1 winner=1 turns=21 steps=345 hash=adb328171fffd07e
-easy relics 9 0 1 winner=0 turns=31 steps=494 hash=0391f6d47f42e781
-easy relics 9 1 1 winner=0 turns=26 steps=415 hash=9b609dff4e4cc32f
+easy relics 7 7 1 winner=0 turns=26 steps=411 hash=49afef485977af46
+easy relics 7 8 1 winner=0 turns=26 steps=373 hash=b9e064cb96a88ca7
+easy relics 7 9 1 winner=1 turns=25 steps=406 hash=b21c2fa4124524da
+easy relics 8 0 1 winner=1 turns=29 steps=384 hash=8b67b7ee9eb62742
+easy relics 8 1 1 winner=1 turns=27 steps=326 hash=45b051c510e78df4
+easy relics 8 2 1 winner=0 turns=26 steps=366 hash=d02537e04bc26319
+easy relics 8 3 1 winner=0 turns=48 steps=678 hash=131c9f69e8d49f9a
+easy relics 8 4 1 winner=1 turns=65 steps=820 hash=0247e39f585dfc70
+easy relics 8 5 1 winner=1 turns=29 steps=426 hash=0b1f970d6afa0c3e
+easy relics 8 6 1 winner=0 turns=32 steps=414 hash=172c12e8499bf445
+easy relics 8 7 1 winner=0 turns=32 steps=485 hash=9a0b5155d280b108
+easy relics 8 8 1 winner=1 turns=31 steps=467 hash=94c660e42991ca8d
+easy relics 8 9 1 winner=1 turns=21 steps=345 hash=9575b7f2676652d6
+easy relics 9 0 1 winner=0 turns=38 steps=616 hash=00405966b28a2383
+easy relics 9 1 1 winner=1 turns=25 steps=380 hash=4f025bf8de499536
 easy relics 9 2 1 winner=0 turns=24 steps=353 hash=7dba2d1e04db00a5
-easy relics 9 3 1 winner=1 turns=38 steps=681 hash=082c5459d11a96a9
-easy relics 9 4 1 winner=1 turns=31 steps=458 hash=cb7d309facfe58fd
-easy relics 9 5 1 winner=1 turns=43 steps=653 hash=723ce11d4d8e4e97
-easy relics 9 6 1 winner=0 turns=41 steps=673 hash=d83b266f56de2626
-easy relics 9 7 1 winner=1 turns=21 steps=321 hash=ceb57d57a5c37603
-easy relics 9 8 1 winner=0 turns=30 steps=469 hash=9aac59707aa9d9d5
-easy relics 9 9 1 winner=1 turns=24 steps=429 hash=3216a7c346ad7cb6
-fuzz teams relics 0 3 7 6 101 winner=0 turns=464 steps=4985 hash=430fa04e2831638c
-fuzz teams relics 1 9 5 3 102 winner=0 turns=320 steps=3738 hash=4cc988fab2e5ec38
-fuzz teams relics 1 5 4 8 103 winner=1 turns=190 steps=2051 hash=78272032be848c99
-fuzz teams relics 2 0 1 6 104 winner=0 turns=377 steps=3945 hash=09239714a843b0e4
-fuzz teams relics 2 8 9 3 105 winner=1 turns=290 steps=3251 hash=2fb975a405f5edf4
-fuzz teams relics 3 5 7 8 106 winner=1 turns=286 steps=3030 hash=67a670d1ecfa169b
-fuzz teams relics 4 2 5 6 107 winner=0 turns=199 steps=1937 hash=e3a1f9237dbf632b
-fuzz teams relics 4 7 0 3 108 winner=0 turns=304 steps=3515 hash=d4fece90247002d2
-fuzz teams relics 5 4 2 8 109 winner=1 turns=238 steps=2513 hash=dd4bf2f1a9c0e160
-fuzz teams relics 5 1 9 6 110 winner=0 turns=353 steps=3822 hash=36e9670b3fd1cf3a
-fuzz teams relics 6 7 1 3 111 winner=0 turns=288 steps=3258 hash=85ffa6759ae2db74
-fuzz teams relics 6 4 0 8 112 winner=0 turns=524 steps=5754 hash=78b9cf12f4adcb6e
-fuzz teams relics 7 9 4 6 113 winner=0 turns=325 steps=3939 hash=79d802a0d930b6f4
-fuzz teams relics 8 6 2 3 114 winner=1 turns=517 steps=5249 hash=4fa0eb503f4ca0bc
-fuzz teams relics 8 3 9 0 115 winner=1 turns=307 steps=3204 hash=b0f3877c75717798
-fuzz teams relics 9 0 7 6 116 winner=1 turns=495 steps=5122 hash=b8d6cce08a103cb6
-fuzz teams relics 9 6 1 3 117 winner=0 turns=346 steps=3986 hash=e1c91154387719e7
-fuzz teams relics 0 2 4 8 118 winner=1 turns=359 steps=3668 hash=e725684953924e1d
-fuzz teams relics 1 8 2 5 119 winner=1 turns=284 steps=3237 hash=d65c768fcb006429
-fuzz teams relics 1 5 9 3 120 winner=0 turns=313 steps=3526 hash=25a1c3a3a4953fec
-fuzz teams relics 2 0 7 8 121 winner=1 turns=226 steps=2168 hash=1d1684a880a60a3d
-fuzz teams relics 2 8 6 5 122 winner=1 turns=192 steps=2160 hash=938ad96af802bfc4
-fuzz teams relics 3 4 1 0 123 winner=1 turns=370 steps=4196 hash=ebcd10625432b8db
-fuzz teams relics 4 1 3 8 124 winner=1 turns=627 steps=6798 hash=62426f5a91f6a6fa
-fuzz teams relics 4 7 9 5 125 winner=0 turns=324 steps=3636 hash=47b4c2683ff4ad14
-fuzz teams relics 5 4 7 3 126 winner=0 turns=433 steps=4755 hash=7bbaa4b820acb951
-fuzz teams relics 5 1 6 8 127 winner=0 turns=457 steps=5032 hash=f1d3d77e347e306f
-fuzz teams relics 6 7 4 5 128 winner=0 turns=421 steps=4207 hash=b15b80b39346c02f
-fuzz teams relics 7 3 1 2 129 winner=0 turns=272 steps=3171 hash=436a19d398ec117b
-fuzz teams relics 7 9 1 8 130 winner=0 turns=386 steps=4331 hash=c92147387f1a24b2
-fuzz teams relics 8 6 0 5 131 winner=0 turns=637 steps=6838 hash=a38e9756412a3030
-fuzz teams relics 8 3 6 1 132 winner=1 turns=430 steps=4595 hash=1f1d5324e375435f
-fuzz teams relics 9 0 4 8 133 winner=0 turns=413 steps=4817 hash=aff165a24b401a17
-fuzz teams relics 9 5 3 1 134 winner=0 turns=320 steps=3755 hash=e51f35037d5043e4
-fuzz teams relics 0 2 9 3 135 winner=0 turns=459 steps=4444 hash=2d92db40434c1c4b
-fuzz teams relics 1 8 0 2 136 winner=0 turns=203 steps=1929 hash=8c52eb6a9d39c884
-fuzz teams relics 1 5 6 0 137 winner=0 turns=746 steps=7882 hash=86a405364b54ce49
-fuzz teams relics 2 0 4 3 138 winner=0 turns=397 steps=4290 hash=fee38376b8e2c483
-fuzz teams relics 2 7 3 1 139 winner=0 turns=349 steps=3837 hash=08915dc2225811f7
-fuzz teams relics 3 4 9 5 140 winner=1 turns=316 steps=3653 hash=733d90046d840f43
-easy teams relics 3 6 7 1 101 winner=0 turns=60 steps=873 hash=10c82aae4db18dde
-easy teams relics 4 3 6 1 102 winner=1 turns=54 steps=766 hash=78692a21674c9d74
-easy teams relics 5 9 4 8 103 winner=0 turns=65 steps=987 hash=3ab62965fe4292f7
-easy teams relics 5 6 2 1 104 winner=1 turns=63 steps=791 hash=ed8dedfb4c52b3cb
-easy teams relics 6 3 9 1 105 winner=1 turns=66 steps=1044 hash=d5a0d654bd2d4589
-easy teams relics 6 8 7 1 106 winner=1 turns=74 steps=1064 hash=0de6a967c6134bf3
-easy teams relics 7 5 6 2 107 winner=1 turns=82 steps=1228 hash=a6160276c5161c15
-easy teams relics 8 2 4 3 108 winner=1 turns=93 steps=1309 hash=dd5afd0a4aa9f738
-easy teams relics 8 0 3 1 109 winner=1 turns=78 steps=1095 hash=9195a7f0449e9d10
-easy teams relics 9 5 0 6 110 winner=0 turns=56 steps=801 hash=ef6d951c6c052e2f
-easy teams relics 9 1 7 3 111 winner=0 turns=82 steps=1290 hash=2a283519db83d267
-easy teams relics 0 7 6 8 112 winner=1 turns=97 steps=1374 hash=c02ae1635ac405e1
-easy teams relics 0 4 1 5 113 winner=1 turns=59 steps=843 hash=75ffabb79e840f53
-easy teams relics 1 0 3 2 114 winner=0 turns=56 steps=825 hash=bb8f97672744e7a5
-easy teams relics 2 7 9 8 115 winner=0 turns=86 steps=1240 hash=f4dba47e56f86aa2
-easy teams relics 2 4 8 5 116 winner=1 turns=49 steps=659 hash=f04e9dcfc17873b9
-easy teams relics 3 9 6 0 117 winner=1 turns=90 steps=1390 hash=d8da7c2d4846a387
-easy teams relics 3 6 4 8 118 winner=1 turns=70 steps=992 hash=6e4d255ee252606c
-easy teams relics 4 3 1 5 119 winner=0 turns=87 steps=1292 hash=8b583197a552c45d
-easy teams relics 5 9 1 3 120 winner=0 turns=76 steps=1209 hash=1b6b29f21d165010
-easy teams relics 5 6 8 2 121 winner=0 turns=74 steps=1018 hash=ab52a20e3bd070e6
-easy teams relics 6 2 0 5 122 winner=1 turns=65 steps=983 hash=f08204e91bcbc4e8
-easy teams relics 6 8 4 3 123 winner=0 turns=163 steps=2283 hash=3977c3f84b3ee183
-easy teams relics 7 5 3 8 124 winner=0 turns=80 steps=1138 hash=96ea93ce1ed752b3
-easy teams relics 8 2 9 5 125 winner=0 turns=64 steps=982 hash=419c912345b3b6aa
-easy teams relics 8 0 1 3 126 winner=1 turns=63 steps=884 hash=e3431c2d2bb0e92b
-easy teams relics 9 4 6 8 127 winner=0 turns=71 steps=1031 hash=a6034bb11ec7db65
-easy teams relics 9 1 5 2 128 winner=1 turns=56 steps=811 hash=6a8ff06dbdbc5c50
-easy teams relics 0 7 3 2 129 winner=1 turns=79 steps=1157 hash=1d1eed857d12d097
-easy teams relics 1 4 9 7 130 winner=0 turns=66 steps=943 hash=dd86cdd9e92a0bfe
-normal teams relics 7 1 8 6 101 winner=1 turns=85 steps=1188 hash=03a9419581224133
-normal teams relics 7 0 6 3 102 winner=0 turns=105 steps=1490 hash=0a43e7494783af5e
-normal teams relics 8 4 1 0 103 winner=0 turns=49 steps=787 hash=c40ff41c94026fde
-normal teams relics 9 1 3 5 104 winner=1 turns=64 steps=999 hash=2cf6aae0b63efcc0
-normal teams relics 9 6 0 3 105 winner=0 turns=68 steps=1091 hash=a6ad8832127bd345
-normal teams relics 0 3 8 2 106 winner=0 turns=54 steps=850 hash=81d45a7f97e63e6b
-normal teams relics 0 9 6 5 107 winner=1 turns=69 steps=1006 hash=5896843af2900c83
-normal teams relics 1 6 5 3 108 winner=0 turns=87 steps=1339 hash=5a18f6e3b85e1e6e
-normal teams relics 2 3 1 8 109 winner=0 turns=46 steps=814 hash=b3aaac30ec65aaa1
-normal teams relics 2 8 9 5 110 winner=1 turns=48 steps=818 hash=9e25f27332dbe82f
-fuzz relics custom 0 0 1 winner=0 turns=158 steps=1641 hash=692f4921318c7b1b
-fuzz relics custom 0 1 1 winner=1 turns=83 steps=890 hash=d655b6c2b342d255
-fuzz relics custom 0 2 1 winner=0 turns=100 steps=1083 hash=2272c586b6f49007
-fuzz relics custom 0 3 1 winner=0 turns=202 steps=2223 hash=be87c78c0a9a0159
-fuzz relics custom 0 4 1 winner=1 turns=129 steps=1303 hash=40bf0c86548d9b78
-fuzz relics custom 0 5 1 winner=1 turns=153 steps=1661 hash=656690667187f6f3
-fuzz relics custom 0 6 1 winner=1 turns=375 steps=3661 hash=e84e053874698330
-fuzz relics custom 0 7 1 winner=0 turns=164 steps=1622 hash=fe244035362a6fd5
-fuzz relics custom 0 8 1 winner=0 turns=228 steps=2462 hash=69897da0659bb0d5
-fuzz relics custom 0 9 1 winner=0 turns=62 steps=736 hash=882946927b08541f
-fuzz relics custom 1 0 1 winner=1 turns=115 steps=1205 hash=65c88c29b5d370b1
-fuzz relics custom 1 1 1 winner=1 turns=285 steps=2738 hash=8a7de92798906238
-fuzz relics custom 1 2 1 winner=0 turns=201 steps=1921 hash=d02ca543e4129411
-fuzz relics custom 1 3 1 winner=0 turns=244 steps=2396 hash=56ba173de8da6c3d
-fuzz relics custom 1 4 1 winner=0 turns=197 steps=2028 hash=eace187b2ec7c398
-fuzz relics custom 1 5 1 winner=0 turns=229 steps=2263 hash=f00ea46daca6f6cf
-fuzz relics custom 1 6 1 winner=1 turns=129 steps=1520 hash=eb603b84ebb25ba1
-fuzz relics custom 1 7 1 winner=0 turns=261 steps=2383 hash=6d3e97ea767063c1
-fuzz relics custom 1 8 1 winner=0 turns=224 steps=2044 hash=26fe2b3a8c5a7b15
-fuzz relics custom 1 9 1 winner=0 turns=132 steps=1506 hash=362c3269bec1bf54
-fuzz relics custom 2 0 1 winner=0 turns=86 steps=953 hash=afbbc95bb29619e2
-fuzz relics custom 2 1 1 winner=1 turns=177 steps=1814 hash=07106edf8747eca9
-fuzz relics custom 2 2 1 winner=0 turns=108 steps=1160 hash=ee76dc215d0ce2b0
-fuzz relics custom 2 3 1 winner=1 turns=55 steps=619 hash=768c1c6db7914aad
-fuzz relics custom 2 4 1 winner=1 turns=127 steps=1266 hash=1f8d553ba5a48cda
-fuzz relics custom 2 5 1 winner=1 turns=137 steps=1512 hash=5cfafd2e8ebb0944
-fuzz relics custom 2 6 1 winner=1 turns=117 steps=1258 hash=31e969aa00c11112
-fuzz relics custom 2 7 1 winner=0 turns=96 steps=1062 hash=2612d3dc08fbf110
-fuzz relics custom 2 8 1 winner=1 turns=113 steps=1187 hash=a36500b98f62429f
-fuzz relics custom 2 9 1 winner=1 turns=109 steps=1292 hash=04f78c1ac6d57a6b
-fuzz relics custom 3 0 1 winner=1 turns=108 steps=1072 hash=14c7d3f086a3ffcb
-fuzz relics custom 3 1 1 winner=0 turns=62 steps=644 hash=fedd4ceec7b6e9f5
-fuzz relics custom 3 2 1 winner=0 turns=82 steps=1066 hash=0f54931303437adf
-fuzz relics custom 3 3 1 winner=1 turns=144 steps=1764 hash=5f2da90f3c7902d7
-fuzz relics custom 3 4 1 winner=1 turns=189 steps=2013 hash=d85d6c3888b5fe1a
-fuzz relics custom 3 5 1 winner=1 turns=70 steps=798 hash=a28a85175b8612cb
-fuzz relics custom 3 6 1 winner=1 turns=207 steps=2079 hash=85d5c3521abe2131
-fuzz relics custom 3 7 1 winner=1 turns=215 steps=2257 hash=8cc175e1bbddead8
-fuzz relics custom 3 8 1 winner=1 turns=159 steps=1859 hash=e796cffd86c575b3
-fuzz relics custom 3 9 1 winner=0 turns=188 steps=2278 hash=a11cc308cedc00f1
-fuzz relics custom 4 0 1 winner=0 turns=146 steps=1417 hash=9cf8ae1eb397ea37
-fuzz relics custom 4 1 1 winner=1 turns=152 steps=1425 hash=51cdc0f785c54613
-fuzz relics custom 4 2 1 winner=1 turns=193 steps=1988 hash=f2ec993c2774683c
-fuzz relics custom 4 3 1 winner=0 turns=212 steps=2176 hash=b944b80ace28523a
-fuzz relics custom 4 4 1 winner=1 turns=313 steps=3220 hash=14bd60a95bdcbe9c
-fuzz relics custom 4 5 1 winner=1 turns=101 steps=987 hash=8c7eef60e35ec53b
-fuzz relics custom 4 6 1 winner=0 turns=291 steps=3069 hash=8ba23e78e65e9c13
-fuzz relics custom 4 7 1 winner=0 turns=270 steps=2379 hash=3aedf314bfa63446
-fuzz relics custom 4 8 1 winner=0 turns=196 steps=1918 hash=d2aa5cc17b237ae4
-fuzz relics custom 4 9 1 winner=0 turns=172 steps=2079 hash=6311d6cd159bd5dc
-fuzz relics custom 5 0 1 winner=1 turns=137 steps=1475 hash=4b1a419466b8a784
-fuzz relics custom 5 1 1 winner=0 turns=82 steps=898 hash=8eae60c596505ff5
-fuzz relics custom 5 2 1 winner=0 turns=129 steps=1263 hash=259a6610b87757c0
-fuzz relics custom 5 3 1 winner=0 turns=98 steps=1107 hash=d3ba0e0875ee6949
-fuzz relics custom 5 4 1 winner=1 turns=175 steps=1959 hash=8bd633c6236aad80
-fuzz relics custom 5 5 1 winner=0 turns=126 steps=1179 hash=c501551c4f9827f4
-fuzz relics custom 5 6 1 winner=1 turns=85 steps=1078 hash=d00ecc9c89d435f7
-fuzz relics custom 5 7 1 winner=0 turns=92 steps=1043 hash=67c6fce3fb6b0a48
-fuzz relics custom 5 8 1 winner=0 turns=130 steps=1236 hash=8b79892f8e74f85c
-fuzz relics custom 5 9 1 winner=1 turns=97 steps=1198 hash=6d21a55e2b93f4ba
-fuzz relics custom 6 0 1 winner=0 turns=174 steps=1874 hash=a1e4c333ef876030
-fuzz relics custom 6 1 1 winner=1 turns=129 steps=1488 hash=468cdf615de6c7fb
-fuzz relics custom 6 2 1 winner=0 turns=108 steps=1023 hash=8c676e74a485c89c
-fuzz relics custom 6 3 1 winner=0 turns=208 steps=2252 hash=89b9cd2bb1058f37
-fuzz relics custom 6 4 1 winner=1 turns=196 steps=2171 hash=24f46ca25986d7c4
-fuzz relics custom 6 5 1 winner=1 turns=174 steps=1990 hash=b58c765507d0f5bd
-fuzz relics custom 6 6 1 winner=0 turns=207 steps=2096 hash=cac36fc3b89b0e3d
-fuzz relics custom 6 7 1 winner=0 turns=210 steps=2255 hash=ed344f6c56d5b738
-fuzz relics custom 6 8 1 winner=0 turns=366 steps=3868 hash=d676d14fa955a95b
-fuzz relics custom 6 9 1 winner=1 turns=109 steps=1342 hash=39deca37ecd2624e
-fuzz relics custom 7 0 1 winner=1 turns=151 steps=1546 hash=2b941d77dbe0973e
-fuzz relics custom 7 1 1 winner=1 turns=151 steps=1486 hash=935e7adbc6b5b295
-fuzz relics custom 7 2 1 winner=1 turns=103 steps=1143 hash=4e46f94b85fc2b01
-fuzz relics custom 7 3 1 winner=1 turns=181 steps=1785 hash=4634e8fea46a1531
-fuzz relics custom 7 4 1 winner=1 turns=141 steps=1295 hash=d42b72a8ebf39015
-fuzz relics custom 7 5 1 winner=0 turns=122 steps=1357 hash=d8e05c1cdd76a200
-fuzz relics custom 7 6 1 winner=1 turns=181 steps=1816 hash=7d0f96c8ff1ef62a
-fuzz relics custom 7 7 1 winner=1 turns=349 steps=3433 hash=7892f7998b4d2685
-fuzz relics custom 7 8 1 winner=1 turns=273 steps=2643 hash=6aade021d52675b2
-fuzz relics custom 7 9 1 winner=0 turns=94 steps=1170 hash=f82ba12bedb66385
-fuzz relics custom 8 0 1 winner=0 turns=208 steps=2004 hash=9e7e89db88251475
-fuzz relics custom 8 1 1 winner=0 turns=184 steps=1732 hash=f0dbcbcfe9fc55cb
-fuzz relics custom 8 2 1 winner=0 turns=104 steps=1244 hash=15771c381733b3bd
-fuzz relics custom 8 3 1 winner=1 turns=121 steps=1423 hash=8e4b929240c849cc
-fuzz relics custom 8 4 1 winner=1 turns=333 steps=3688 hash=14c537a3dccfc618
-fuzz relics custom 8 5 1 winner=0 turns=178 steps=1532 hash=e8fefdd3d383a368
-fuzz relics custom 8 6 1 winner=0 turns=199 steps=2094 hash=680075bdd9609bc4
-fuzz relics custom 8 7 1 winner=0 turns=84 steps=894 hash=57b4a6de4556491c
-fuzz relics custom 8 8 1 winner=1 turns=183 steps=1994 hash=d4d5972362b70465
-fuzz relics custom 8 9 1 winner=0 turns=74 steps=1039 hash=5c311cdb5baddd6b
-fuzz relics custom 9 0 1 winner=1 turns=115 steps=1322 hash=be3ebfe8ce2f7981
-fuzz relics custom 9 1 1 winner=0 turns=118 steps=1300 hash=f129737c088a0da8
-fuzz relics custom 9 2 1 winner=0 turns=207 steps=2514 hash=7fad3f1afee106f7
-fuzz relics custom 9 3 1 winner=0 turns=82 steps=1032 hash=eb93ae7fcb1bd2a4
-fuzz relics custom 9 4 1 winner=0 turns=219 steps=2377 hash=94c6af96f55a2b5c
-fuzz relics custom 9 5 1 winner=0 turns=116 steps=1195 hash=360aef088ede91e4
-fuzz relics custom 9 6 1 winner=1 turns=161 steps=1898 hash=93753cb65e545c46
-fuzz relics custom 9 7 1 winner=0 turns=149 steps=1749 hash=58fb9a876e3ecd8b
-fuzz relics custom 9 8 1 winner=0 turns=130 steps=1482 hash=08caf5b599c2d955
-fuzz relics custom 9 9 1 winner=0 turns=215 steps=2750 hash=cbcf7b11aec27b63
-easy relics custom 0 0 1 winner=0 turns=30 steps=359 hash=721bec8eb1e36558
-easy relics custom 0 1 1 winner=1 turns=27 steps=351 hash=5189bc7e8a440545
-easy relics custom 0 2 1 winner=0 turns=18 steps=236 hash=0c3e14b9c27c4012
-easy relics custom 0 3 1 winner=0 turns=34 steps=417 hash=4711cecc4d2a0a24
-easy relics custom 0 4 1 winner=1 turns=41 steps=512 hash=5b31fb591fd92cd7
-easy relics custom 0 5 1 winner=1 turns=27 steps=359 hash=c9eda8ea1be558ac
-easy relics custom 0 6 1 winner=1 turns=89 steps=1295 hash=c01ac24b4c920dba
-easy relics custom 0 7 1 winner=1 turns=37 steps=535 hash=d3b3215092240362
-easy relics custom 0 8 1 winner=0 turns=44 steps=663 hash=9b8c8cc720e523c2
-easy relics custom 0 9 1 winner=1 turns=36 steps=536 hash=49a4647b7188ae8f
-easy relics custom 1 0 1 winner=0 turns=22 steps=303 hash=bdd960e68ba0d964
-easy relics custom 1 1 1 winner=1 turns=29 steps=366 hash=1a6020ae71e26ea0
-easy relics custom 1 2 1 winner=0 turns=20 steps=294 hash=663f15dcfafe4f58
-easy relics custom 1 3 1 winner=0 turns=34 steps=434 hash=e365ab8d094b78b1
-easy relics custom 1 4 1 winner=1 turns=29 steps=412 hash=16beb571f610ef41
-easy relics custom 1 5 1 winner=0 turns=30 steps=447 hash=ab672a4b135bba44
-easy relics custom 1 6 1 winner=0 turns=35 steps=478 hash=24b316f02c1647fb
-easy relics custom 1 7 1 winner=0 turns=54 steps=715 hash=a7e43db906904bbb
-easy relics custom 1 8 1 winner=0 turns=42 steps=530 hash=a80d9bf1377bd322
-easy relics custom 1 9 1 winner=0 turns=34 steps=566 hash=86c420fd46a36930
-easy relics custom 2 0 1 winner=1 turns=15 steps=217 hash=4b25c9b2ac406f6f
-easy relics custom 2 1 1 winner=1 turns=23 steps=295 hash=d99fae479b59b004
+easy relics 9 3 1 winner=0 turns=33 steps=565 hash=102e5d68a6f53aad
+easy relics 9 4 1 winner=1 turns=31 steps=458 hash=b63f057a212e5e0d
+easy relics 9 5 1 winner=0 turns=41 steps=679 hash=6f74b4b38294cf7f
+easy relics 9 6 1 winner=0 turns=33 steps=540 hash=c6c9018f687ef827
+easy relics 9 7 1 winner=1 turns=33 steps=482 hash=5870dce14f2aafc0
+easy relics 9 8 1 winner=0 turns=28 steps=435 hash=df5ab57e75a16d9f
+easy relics 9 9 1 winner=1 turns=24 steps=429 hash=1a30f4efd55264ae
+fuzz teams relics 0 3 7 6 101 winner=0 turns=396 steps=3939 hash=1dc4ed458b6cd3e5
+fuzz teams relics 1 9 5 3 102 winner=0 turns=261 steps=2879 hash=5d3b475fb0b6042b
+fuzz teams relics 1 5 4 8 103 winner=0 turns=439 steps=3517 hash=d206c8d96ed81248
+fuzz teams relics 2 0 1 6 104 winner=0 turns=402 steps=3584 hash=79193870113ed2d1
+fuzz teams relics 2 8 9 3 105 winner=1 turns=284 steps=2609 hash=d109bfa58d0f0ff3
+fuzz teams relics 3 5 7 8 106 winner=1 turns=467 steps=4492 hash=24eabec2b5766d40
+fuzz teams relics 4 2 5 6 107 winner=1 turns=546 steps=5258 hash=7854c11b699225d5
+fuzz teams relics 4 7 0 3 108 winner=1 turns=407 steps=4281 hash=4e467f33f6493e2b
+fuzz teams relics 5 4 2 8 109 winner=1 turns=478 steps=4234 hash=73d1e8c8b83575a6
+fuzz teams relics 5 1 9 6 110 winner=0 turns=210 steps=2119 hash=23cb52ca5a2c459d
+fuzz teams relics 6 7 1 3 111 winner=0 turns=396 steps=3967 hash=35d8a66a204460f6
+fuzz teams relics 6 4 0 8 112 winner=0 turns=396 steps=3793 hash=890c230cd050b0c8
+fuzz teams relics 7 9 4 6 113 winner=0 turns=373 steps=3917 hash=589938083c30c4b6
+fuzz teams relics 8 6 2 3 114 winner=1 turns=345 steps=3387 hash=f2e6e6a5de6682c1
+fuzz teams relics 8 3 9 0 115 winner=0 turns=389 steps=3928 hash=63704a2f87b295b0
+fuzz teams relics 9 0 7 6 116 winner=1 turns=425 steps=4071 hash=20d85034d62a0caf
+fuzz teams relics 9 6 1 3 117 winner=1 turns=531 steps=6052 hash=13c02de31cb1804f
+fuzz teams relics 0 2 4 8 118 winner=0 turns=352 steps=3231 hash=33b0d34b04b56dc1
+fuzz teams relics 1 8 2 5 119 winner=0 turns=169 steps=1682 hash=73f8bf3050609b43
+fuzz teams relics 1 5 9 3 120 winner=0 turns=303 steps=3331 hash=517597df82ed5ee2
+fuzz teams relics 2 0 7 8 121 winner=1 turns=216 steps=1899 hash=a1f9d1155ad74ab3
+fuzz teams relics 2 8 6 5 122 winner=0 turns=407 steps=3992 hash=d3786416d1979bc9
+fuzz teams relics 3 4 1 0 123 winner=1 turns=322 steps=2792 hash=4e0077b1ba9fb71b
+fuzz teams relics 4 1 3 8 124 winner=1 turns=472 steps=4452 hash=ea342753f6519bee
+fuzz teams relics 4 7 9 5 125 winner=0 turns=369 steps=3804 hash=d154e9e4b22eb509
+fuzz teams relics 5 4 7 3 126 winner=0 turns=489 steps=4840 hash=ff11217718e162ff
+fuzz teams relics 5 1 6 8 127 winner=1 turns=294 steps=2817 hash=c965e4d10ecf40a0
+fuzz teams relics 6 7 4 5 128 winner=1 turns=328 steps=3441 hash=28c67aca26c14cdd
+fuzz teams relics 7 3 1 2 129 winner=0 turns=363 steps=3294 hash=db032d9019cf1981
+fuzz teams relics 7 9 1 8 130 winner=0 turns=274 steps=2989 hash=cc5d36342f1dcc9d
+fuzz teams relics 8 6 0 5 131 winner=1 turns=658 steps=6524 hash=aefe464548559074
+fuzz teams relics 8 3 6 1 132 winner=1 turns=265 steps=2502 hash=1f755623e8c33404
+fuzz teams relics 9 0 4 8 133 winner=1 turns=296 steps=2931 hash=76a562996951a930
+fuzz teams relics 9 5 3 1 134 winner=1 turns=215 steps=2416 hash=dd20dbe3f623dab1
+fuzz teams relics 0 2 9 3 135 winner=0 turns=258 steps=2832 hash=b4708a54fded66f4
+fuzz teams relics 1 8 0 2 136 winner=1 turns=292 steps=2669 hash=50c54962ebb025c8
+fuzz teams relics 1 5 6 0 137 winner=1 turns=669 steps=5963 hash=39092e4f6a6c2020
+fuzz teams relics 2 0 4 3 138 winner=0 turns=781 steps=7440 hash=869cba7334d05e04
+fuzz teams relics 2 7 3 1 139 winner=1 turns=362 steps=3170 hash=a4fb8a9c7846f455
+fuzz teams relics 3 4 9 5 140 winner=0 turns=338 steps=3788 hash=d7432f410dcf9698
+easy teams relics 3 6 7 1 101 winner=1 turns=129 steps=1916 hash=32b24ea7e6f3c6e0
+easy teams relics 4 3 6 1 102 winner=1 turns=53 steps=718 hash=cfa53fb6632d422d
+easy teams relics 5 9 4 8 103 winner=0 turns=85 steps=1209 hash=9628c2f17f9ceb43
+easy teams relics 5 6 2 1 104 winner=0 turns=61 steps=838 hash=7385d4aaacfaeff9
+easy teams relics 6 3 9 1 105 winner=1 turns=64 steps=923 hash=5de6ec91eb5c5c7d
+easy teams relics 6 8 7 1 106 winner=0 turns=71 steps=1037 hash=f9a4b98584482978
+easy teams relics 7 5 6 2 107 winner=1 turns=100 steps=1487 hash=06d59598b3c281e1
+easy teams relics 8 2 4 3 108 winner=1 turns=69 steps=989 hash=37702d4253153746
+easy teams relics 8 0 3 1 109 winner=1 turns=64 steps=892 hash=526b45f36d820ba3
+easy teams relics 9 5 0 6 110 winner=0 turns=79 steps=1101 hash=d18364d29c0f5aa6
+easy teams relics 9 1 7 3 111 winner=0 turns=64 steps=984 hash=0e46b36551e6c20d
+easy teams relics 0 7 6 8 112 winner=1 turns=75 steps=1056 hash=074eed146653d51f
+easy teams relics 0 4 1 5 113 winner=0 turns=66 steps=896 hash=fd8baf60d7ef2f43
+easy teams relics 1 0 3 2 114 winner=1 turns=55 steps=788 hash=99e8d101444655cd
+easy teams relics 2 7 9 8 115 winner=0 turns=78 steps=1196 hash=d544920ce6e4e7f8
+easy teams relics 2 4 8 5 116 winner=1 turns=71 steps=911 hash=99ebede77b75c636
+easy teams relics 3 9 6 0 117 winner=1 turns=80 steps=1147 hash=08de9160e6242624
+easy teams relics 3 6 4 8 118 winner=0 turns=130 steps=1738 hash=f22c20fbeb35395c
+easy teams relics 4 3 1 5 119 winner=0 turns=105 steps=1529 hash=28f623832a854168
+easy teams relics 5 9 1 3 120 winner=1 turns=78 steps=1174 hash=f18e8b26923a2ab3
+easy teams relics 5 6 8 2 121 winner=0 turns=51 steps=670 hash=2f9c4e215f112249
+easy teams relics 6 2 0 5 122 winner=1 turns=70 steps=988 hash=11d38a3e241c96a1
+easy teams relics 6 8 4 3 123 winner=1 turns=94 steps=1275 hash=32b137da6af103f7
+easy teams relics 7 5 3 8 124 winner=0 turns=64 steps=968 hash=5821abe75db69d12
+easy teams relics 8 2 9 5 125 winner=0 turns=55 steps=804 hash=b48647d502fb59fb
+easy teams relics 8 0 1 3 126 winner=0 turns=91 steps=1253 hash=4288f86e9c958fc4
+easy teams relics 9 4 6 8 127 winner=1 turns=90 steps=1249 hash=34947d01da218a36
+easy teams relics 9 1 5 2 128 winner=0 turns=43 steps=653 hash=e528539ba6a4029a
+easy teams relics 0 7 3 2 129 winner=0 turns=81 steps=1170 hash=ab5da499cde8dd5b
+easy teams relics 1 4 9 7 130 winner=0 turns=60 steps=891 hash=1713ef3783df097c
+normal teams relics 7 1 8 6 101 winner=0 turns=55 steps=891 hash=33b26a4fdd0d9e29
+normal teams relics 7 0 6 3 102 winner=1 turns=42 steps=690 hash=eeee9d0d00fcac38
+normal teams relics 8 4 1 0 103 winner=1 turns=58 steps=835 hash=f00aab7a52f22f13
+normal teams relics 9 1 3 5 104 winner=1 turns=43 steps=674 hash=eccf0ba729b0d89d
+normal teams relics 9 6 0 3 105 winner=0 turns=51 steps=799 hash=9ad27f2ff6b145be
+normal teams relics 0 3 8 2 106 winner=0 turns=65 steps=1038 hash=b093555620e08133
+normal teams relics 0 9 6 5 107 winner=1 turns=92 steps=1484 hash=632d01a19ae21300
+normal teams relics 1 6 5 3 108 winner=0 turns=77 steps=1123 hash=23ae705b380f96cd
+normal teams relics 2 3 1 8 109 winner=0 turns=56 steps=896 hash=7eda29f2b2b50c34
+normal teams relics 2 8 9 5 110 winner=1 turns=52 steps=897 hash=755024987d59e817
+fuzz relics custom 0 0 1 winner=1 turns=63 steps=624 hash=ab15a264479efd5a
+fuzz relics custom 0 1 1 winner=0 turns=94 steps=851 hash=d5376f84284224f6
+fuzz relics custom 0 2 1 winner=0 turns=132 steps=1406 hash=bbf9aff75905bfe5
+fuzz relics custom 0 3 1 winner=0 turns=260 steps=2525 hash=477d250b59917cba
+fuzz relics custom 0 4 1 winner=0 turns=76 steps=737 hash=6b3c51be697518c0
+fuzz relics custom 0 5 1 winner=1 turns=117 steps=1000 hash=648e8717b0ea4845
+fuzz relics custom 0 6 1 winner=0 turns=87 steps=780 hash=4a973c5593f35fa4
+fuzz relics custom 0 7 1 winner=0 turns=56 steps=571 hash=5fb5163307493da0
+fuzz relics custom 0 8 1 winner=0 turns=208 steps=1671 hash=c63304791127ded1
+fuzz relics custom 0 9 1 winner=0 turns=148 steps=1435 hash=8db25d064ab5f944
+fuzz relics custom 1 0 1 winner=1 turns=171 steps=1593 hash=1fbbcd019fb43b64
+fuzz relics custom 1 1 1 winner=0 turns=84 steps=862 hash=324bfda73ed68e7e
+fuzz relics custom 1 2 1 winner=0 turns=144 steps=1351 hash=b549bfc582318751
+fuzz relics custom 1 3 1 winner=0 turns=92 steps=961 hash=381a26eabdc6cf86
+fuzz relics custom 1 4 1 winner=0 turns=176 steps=1376 hash=91c06d766ce79fb9
+fuzz relics custom 1 5 1 winner=0 turns=172 steps=1400 hash=53e672234881a201
+fuzz relics custom 1 6 1 winner=1 turns=133 steps=1280 hash=f8db3e817a689ffb
+fuzz relics custom 1 7 1 winner=1 turns=127 steps=1287 hash=62c2f59504036cee
+fuzz relics custom 1 8 1 winner=1 turns=131 steps=1301 hash=fb491ab03887316c
+fuzz relics custom 1 9 1 winner=1 turns=132 steps=1423 hash=99b74fc12146ef2d
+fuzz relics custom 2 0 1 winner=1 turns=201 steps=1701 hash=a39639576a4123f1
+fuzz relics custom 2 1 1 winner=1 turns=47 steps=437 hash=6defa65d33ddcf4a
+fuzz relics custom 2 2 1 winner=0 turns=140 steps=1288 hash=0326016b9df85638
+fuzz relics custom 2 3 1 winner=1 turns=145 steps=1440 hash=627910923a34dbb0
+fuzz relics custom 2 4 1 winner=1 turns=115 steps=1199 hash=9ec793e9b8e213c7
+fuzz relics custom 2 5 1 winner=0 turns=94 steps=1008 hash=24a6e4ccb045ee1b
+fuzz relics custom 2 6 1 winner=1 turns=113 steps=1310 hash=15207bbe4b0f10ee
+fuzz relics custom 2 7 1 winner=1 turns=239 steps=2181 hash=a7057400fae0e2ae
+fuzz relics custom 2 8 1 winner=1 turns=55 steps=556 hash=4cce4b5dd8e9a48e
+fuzz relics custom 2 9 1 winner=1 turns=85 steps=1017 hash=ad39f2137cb6ce3d
+fuzz relics custom 3 0 1 winner=0 turns=154 steps=1381 hash=f48f57a0f2008ca5
+fuzz relics custom 3 1 1 winner=1 turns=165 steps=1568 hash=34b4ae4e9c2bf734
+fuzz relics custom 3 2 1 winner=1 turns=111 steps=1202 hash=f8a106fc1fcba231
+fuzz relics custom 3 3 1 winner=0 turns=267 steps=2879 hash=b0fa6547be2f2b8b
+fuzz relics custom 3 4 1 winner=1 turns=99 steps=985 hash=d11f7659016b190e
+fuzz relics custom 3 5 1 winner=1 turns=136 steps=1410 hash=ce53926449996b37
+fuzz relics custom 3 6 1 winner=1 turns=181 steps=1734 hash=b7d3ddc28685eb3f
+fuzz relics custom 3 7 1 winner=0 turns=276 steps=2594 hash=97fffb6b2e5e8fd7
+fuzz relics custom 3 8 1 winner=1 turns=170 steps=1805 hash=f97f400804ba94a4
+fuzz relics custom 3 9 1 winner=1 turns=129 steps=1565 hash=2e426166d28e0032
+fuzz relics custom 4 0 1 winner=0 turns=192 steps=1690 hash=364dce375e0c60d0
+fuzz relics custom 4 1 1 winner=1 turns=168 steps=1360 hash=8d59442e9c7e7e5e
+fuzz relics custom 4 2 1 winner=0 turns=88 steps=862 hash=c5dc6a9869f968be
+fuzz relics custom 4 3 1 winner=0 turns=340 steps=3195 hash=d1e1a7b626be824f
+fuzz relics custom 4 4 1 winner=1 turns=461 steps=4565 hash=46e8d467bfdb6941
+fuzz relics custom 4 5 1 winner=0 turns=132 steps=1329 hash=0500cab6743f4da5
+fuzz relics custom 4 6 1 winner=1 turns=305 steps=2950 hash=b9b91e37d15c0399
+fuzz relics custom 4 7 1 winner=0 turns=176 steps=1724 hash=21f958325dcb4139
+fuzz relics custom 4 8 1 winner=0 turns=282 steps=2286 hash=ac0e5fdc6dba1b5a
+fuzz relics custom 4 9 1 winner=1 turns=92 steps=1001 hash=b74bc2d8f8bd933d
+fuzz relics custom 5 0 1 winner=0 turns=112 steps=1028 hash=147faff4afc0a017
+fuzz relics custom 5 1 1 winner=1 turns=170 steps=1477 hash=64b606ead9818be9
+fuzz relics custom 5 2 1 winner=0 turns=85 steps=818 hash=f242d7b0802fa5ae
+fuzz relics custom 5 3 1 winner=1 turns=77 steps=873 hash=f51871413929e6f2
+fuzz relics custom 5 4 1 winner=0 turns=292 steps=2562 hash=6b50946e42654e5b
+fuzz relics custom 5 5 1 winner=1 turns=199 steps=1760 hash=4eadc1c3607a12f7
+fuzz relics custom 5 6 1 winner=0 turns=248 steps=2548 hash=151f05369c7e8e3d
+fuzz relics custom 5 7 1 winner=0 turns=182 steps=1661 hash=b3bc00b9bd11125f
+fuzz relics custom 5 8 1 winner=1 turns=199 steps=1711 hash=6bc0c53dd3797d92
+fuzz relics custom 5 9 1 winner=0 turns=116 steps=1236 hash=b4ee5247ef6a07b0
+fuzz relics custom 6 0 1 winner=0 turns=146 steps=1300 hash=724e6485751fa660
+fuzz relics custom 6 1 1 winner=0 turns=140 steps=1240 hash=c67df3c126aa4fa3
+fuzz relics custom 6 2 1 winner=0 turns=146 steps=1593 hash=47127e2717aed7da
+fuzz relics custom 6 3 1 winner=0 turns=133 steps=1471 hash=3132b140cb10e351
+fuzz relics custom 6 4 1 winner=1 turns=106 steps=1057 hash=a90e70c1664be1af
+fuzz relics custom 6 5 1 winner=0 turns=360 steps=3627 hash=8cd53770ef3e5dbc
+fuzz relics custom 6 6 1 winner=1 turns=1209 steps=13257 hash=10665c0a0123092c
+fuzz relics custom 6 7 1 winner=0 turns=230 steps=2169 hash=dbb1f8b4cf158f48
+fuzz relics custom 6 8 1 winner=1 turns=157 steps=1494 hash=993931a22701b86d
+fuzz relics custom 6 9 1 winner=0 turns=176 steps=1915 hash=384fd39a7f2127d5
+fuzz relics custom 7 0 1 winner=0 turns=142 steps=1471 hash=3414e56c2fb46df9
+fuzz relics custom 7 1 1 winner=1 turns=161 steps=1511 hash=ac4c53d164cd950f
+fuzz relics custom 7 2 1 winner=0 turns=170 steps=1498 hash=97b2ca6b5d85c837
+fuzz relics custom 7 3 1 winner=0 turns=366 steps=3253 hash=7d985a9da4e3ce39
+fuzz relics custom 7 4 1 winner=1 turns=193 steps=1764 hash=9a5cb817077b6d9c
+fuzz relics custom 7 5 1 winner=1 turns=213 steps=1908 hash=e0852150bfbac11a
+fuzz relics custom 7 6 1 winner=1 turns=195 steps=1902 hash=6cd127aa510ae7ef
+fuzz relics custom 7 7 1 winner=1 turns=255 steps=2118 hash=81d8e94879cffda3
+fuzz relics custom 7 8 1 winner=0 turns=186 steps=1646 hash=7fe69a0d1c3bc6c9
+fuzz relics custom 7 9 1 winner=1 turns=190 steps=2081 hash=8195349325520a12
+fuzz relics custom 8 0 1 winner=1 turns=159 steps=1505 hash=436177d463256afc
+fuzz relics custom 8 1 1 winner=0 turns=178 steps=1472 hash=f652eb1c3c77318d
+fuzz relics custom 8 2 1 winner=0 turns=66 steps=611 hash=ad2d8fa83d773aa2
+fuzz relics custom 8 3 1 winner=1 turns=293 steps=2883 hash=828cd85b8801cc51
+fuzz relics custom 8 4 1 winner=0 turns=266 steps=2339 hash=31a65e7b7d10cc02
+fuzz relics custom 8 5 1 winner=1 turns=173 steps=1694 hash=632fbeff57f499a6
+fuzz relics custom 8 6 1 winner=0 turns=169 steps=1568 hash=43599312a1f8ae59
+fuzz relics custom 8 7 1 winner=0 turns=296 steps=2536 hash=e3b3e6da8e26a23f
+fuzz relics custom 8 8 1 winner=0 turns=198 steps=1724 hash=88fa62a8e9954c09
+fuzz relics custom 8 9 1 winner=1 turns=87 steps=1016 hash=71c6f7f3102eb332
+fuzz relics custom 9 0 1 winner=0 turns=124 steps=1055 hash=d56d12c92e5e6c01
+fuzz relics custom 9 1 1 winner=1 turns=151 steps=1506 hash=6368edeb31116a4f
+fuzz relics custom 9 2 1 winner=0 turns=106 steps=1064 hash=0e3d2b4605b112d6
+fuzz relics custom 9 3 1 winner=0 turns=103 steps=1215 hash=0d3d4dc9271e3393
+fuzz relics custom 9 4 1 winner=0 turns=108 steps=1208 hash=2a59d41039e2d624
+fuzz relics custom 9 5 1 winner=0 turns=162 steps=1831 hash=db3a74ef9dfc4a93
+fuzz relics custom 9 6 1 winner=1 turns=297 steps=3272 hash=9527450642496f53
+fuzz relics custom 9 7 1 winner=0 turns=111 steps=1232 hash=4ade83a5a97fe7f7
+fuzz relics custom 9 8 1 winner=0 turns=190 steps=2267 hash=d359a8793c5965f2
+fuzz relics custom 9 9 1 winner=1 turns=108 steps=1396 hash=de4f5ffae0ce7d75
+easy relics custom 0 0 1 winner=1 turns=35 steps=500 hash=66c86d6dea13c0d2
+easy relics custom 0 1 1 winner=1 turns=27 steps=360 hash=294fd7d8dd4111fa
+easy relics custom 0 2 1 winner=0 turns=18 steps=261 hash=5952ff14fc16ce65
+easy relics custom 0 3 1 winner=0 turns=34 steps=472 hash=6f7e94307e4a77fb
+easy relics custom 0 4 1 winner=1 turns=33 steps=398 hash=b450a9b86d99badc
+easy relics custom 0 5 1 winner=1 turns=41 steps=513 hash=4a942ace70c8aad2
+easy relics custom 0 6 1 winner=1 turns=29 steps=371 hash=93dc9423f47ccb66
+easy relics custom 0 7 1 winner=1 turns=25 steps=300 hash=dca58a80272d841a
+easy relics custom 0 8 1 winner=0 turns=56 steps=702 hash=edcf3c77e8c1211d
+easy relics custom 0 9 1 winner=1 turns=35 steps=533 hash=a338a47f572d1ad2
+easy relics custom 1 0 1 winner=0 turns=35 steps=450 hash=780eeb04b0e62a06
+easy relics custom 1 1 1 winner=1 turns=23 steps=331 hash=f154e00e32738456
+easy relics custom 1 2 1 winner=0 turns=20 steps=294 hash=92be4d3d13ac1990
+easy relics custom 1 3 1 winner=0 turns=32 steps=459 hash=ebc591648068df17
+easy relics custom 1 4 1 winner=1 turns=31 steps=408 hash=fca514960e0f9a3d
+easy relics custom 1 5 1 winner=0 turns=22 steps=298 hash=7740fea1e15f93e5
+easy relics custom 1 6 1 winner=0 turns=27 steps=360 hash=eceb5306d600c18c
+easy relics custom 1 7 1 winner=1 turns=35 steps=514 hash=6cebe111d8ac0c7d
+easy relics custom 1 8 1 winner=0 turns=46 steps=556 hash=99ed3e98b282a4ec
+easy relics custom 1 9 1 winner=1 turns=35 steps=523 hash=240ef9af81fa7857
+easy relics custom 2 0 1 winner=1 turns=15 steps=233 hash=a93df0b57e428757
+easy relics custom 2 1 1 winner=1 turns=23 steps=308 hash=4981dd21dfdb4832
 easy relics custom 2 2 1 winner=1 turns=21 steps=288 hash=786e966064030e5b
-easy relics custom 2 3 1 winner=1 turns=31 steps=429 hash=b5b80cb6c602d4b9
-easy relics custom 2 4 1 winner=1 turns=29 steps=381 hash=7661a343b1de8e53
-easy relics custom 2 5 1 winner=1 turns=23 steps=327 hash=98c8244c44985245
-easy relics custom 2 6 1 winner=1 turns=25 steps=389 hash=c8e0ea7dda664b5e
-easy relics custom 2 7 1 winner=1 turns=15 steps=245 hash=e79d27c6ecce5577
-easy relics custom 2 8 1 winner=1 turns=13 steps=209 hash=9936b2918a69ac55
-easy relics custom 2 9 1 winner=1 turns=20 steps=325 hash=105a5d489f882172
-easy relics custom 3 0 1 winner=1 turns=41 steps=651 hash=7065a95ec76dc3c8
-easy relics custom 3 1 1 winner=0 turns=32 steps=460 hash=0d39b5c56d85b714
-easy relics custom 3 2 1 winner=1 turns=37 steps=547 hash=54d6c23d8ffaa074
-easy relics custom 3 3 1 winner=1 turns=23 steps=344 hash=273debda5bcd3292
-easy relics custom 3 4 1 winner=1 turns=33 steps=479 hash=847250b890edddd0
-easy relics custom 3 5 1 winner=1 turns=24 steps=371 hash=f213cf72a3994913
-easy relics custom 3 6 1 winner=0 turns=34 steps=504 hash=de0d02f1f0bbc49a
-easy relics custom 3 7 1 winner=1 turns=29 steps=424 hash=1d15cca4122be180
-easy relics custom 3 8 1 winner=0 turns=28 steps=408 hash=d14004c8e9ad8f52
-easy relics custom 3 9 1 winner=0 turns=28 steps=477 hash=2623f8c5c3e686f3
-easy relics custom 4 0 1 winner=0 turns=26 steps=349 hash=fba0e29046547ded
-easy relics custom 4 1 1 winner=1 turns=41 steps=571 hash=33c26bb4eeda72c7
-easy relics custom 4 2 1 winner=0 turns=22 steps=299 hash=9a9c5acb1f52387f
-easy relics custom 4 3 1 winner=0 turns=32 steps=419 hash=a4e37c72ca8aa71d
-easy relics custom 4 4 1 winner=0 turns=40 steps=562 hash=6bf30dd8479720e4
-easy relics custom 4 5 1 winner=1 turns=27 steps=409 hash=16e249bcaf81513f
-easy relics custom 4 6 1 winner=0 turns=26 steps=384 hash=9039b426e72fcb5d
-easy relics custom 4 7 1 winner=0 turns=26 steps=398 hash=5aa5d9b10c3dfcf0
-easy relics custom 4 8 1 winner=0 turns=34 steps=483 hash=21ff868543abc916
-easy relics custom 4 9 1 winner=0 turns=28 steps=436 hash=02bd46735fdd75fc
-easy relics custom 5 0 1 winner=0 turns=18 steps=229 hash=c81eba65b07f25f5
-easy relics custom 5 1 1 winner=1 turns=23 steps=319 hash=76074daa4ecbca88
+easy relics custom 2 3 1 winner=1 turns=29 steps=438 hash=32a830781cbb6c41
+easy relics custom 2 4 1 winner=1 turns=29 steps=381 hash=164f6c1658bed553
+easy relics custom 2 5 1 winner=1 turns=23 steps=346 hash=90b9e727429033bc
+easy relics custom 2 6 1 winner=1 turns=27 steps=367 hash=4de05103e059bc66
+easy relics custom 2 7 1 winner=1 turns=15 steps=245 hash=09777dffb6127c1f
+easy relics custom 2 8 1 winner=1 turns=13 steps=209 hash=b3f66eae74244c4d
+easy relics custom 2 9 1 winner=1 turns=17 steps=262 hash=236c5e0aeeca8e6f
+easy relics custom 3 0 1 winner=1 turns=49 steps=750 hash=300495d57c57acd3
+easy relics custom 3 1 1 winner=1 turns=27 steps=354 hash=515d1a4901a12567
+easy relics custom 3 2 1 winner=0 turns=26 steps=431 hash=d96ad5a8df6d9020
+easy relics custom 3 3 1 winner=1 turns=26 steps=384 hash=217dd7d930cbe4b1
+easy relics custom 3 4 1 winner=1 turns=33 steps=479 hash=008d49f64cc7bff8
+easy relics custom 3 5 1 winner=1 turns=28 steps=434 hash=f2da7086ef8ff876
+easy relics custom 3 6 1 winner=0 turns=24 steps=362 hash=f0694eadc0977637
+easy relics custom 3 7 1 winner=0 turns=18 steps=293 hash=dddacc560b213576
+easy relics custom 3 8 1 winner=1 turns=48 steps=713 hash=4df6c8860999ef4d
+easy relics custom 3 9 1 winner=0 turns=28 steps=477 hash=e4369b95a3974e9b
+easy relics custom 4 0 1 winner=0 turns=26 steps=349 hash=4b7615a3f34f3835
+easy relics custom 4 1 1 winner=0 turns=34 steps=448 hash=61a41040abc11b9e
+easy relics custom 4 2 1 winner=0 turns=22 steps=299 hash=2e72c36493529187
+easy relics custom 4 3 1 winner=0 turns=40 steps=567 hash=cf718cae949611e0
+easy relics custom 4 4 1 winner=1 turns=43 steps=601 hash=5f0a23cb7026d88e
+easy relics custom 4 5 1 winner=1 turns=35 steps=442 hash=46d8cfca5d493fe5
+easy relics custom 4 6 1 winner=0 turns=26 steps=384 hash=0eed43fed8b79145
+easy relics custom 4 7 1 winner=1 turns=27 steps=424 hash=c66086538453c5d2
+easy relics custom 4 8 1 winner=1 turns=27 steps=397 hash=0540876c0c4df83c
+easy relics custom 4 9 1 winner=0 turns=26 steps=408 hash=f23e279c89b0f6b9
+easy relics custom 5 0 1 winner=0 turns=20 steps=239 hash=91783300af9a1a83
+easy relics custom 5 1 1 winner=1 turns=25 steps=331 hash=dd341e70023d1084
 easy relics custom 5 2 1 winner=0 turns=20 steps=294 hash=2f4a418536ca1413
-easy relics custom 5 3 1 winner=0 turns=52 steps=792 hash=fc2696a78d7b8e79
-easy relics custom 5 4 1 winner=0 turns=36 steps=501 hash=dbcd1467f2471edc
-easy relics custom 5 5 1 winner=0 turns=23 steps=319 hash=09a3362a5c5176a8
-easy relics custom 5 6 1 winner=0 turns=26 steps=382 hash=aefa1f32f499b21a
-easy relics custom 5 7 1 winner=1 turns=35 steps=498 hash=778ec09937360591
-easy relics custom 5 8 1 winner=1 turns=21 steps=320 hash=fdf10529faf6e45e
-easy relics custom 5 9 1 winner=1 turns=28 steps=454 hash=0ab797f97afd5d67
-easy relics custom 6 0 1 winner=1 turns=27 steps=371 hash=61d3d19d673261ff
-easy relics custom 6 1 1 winner=1 turns=41 steps=568 hash=ed41a8cc59d9b3c9
-easy relics custom 6 2 1 winner=1 turns=31 steps=466 hash=471476e5d97a2573
-easy relics custom 6 3 1 winner=0 turns=58 steps=872 hash=494fa21aa9e0bc22
-easy relics custom 6 4 1 winner=1 turns=41 steps=570 hash=b57d43aed385b1a4
-easy relics custom 6 5 1 winner=1 turns=33 steps=450 hash=178834fc08aa8d3e
-easy relics custom 6 6 1 winner=1 turns=141 steps=2206 hash=c5f32851a550317f
-easy relics custom 6 7 1 winner=1 turns=33 steps=479 hash=22f365c8fbf6adf9
-easy relics custom 6 8 1 winner=1 turns=89 steps=1275 hash=ed358a7f4c1d028b
-easy relics custom 6 9 1 winner=1 turns=31 steps=459 hash=eba6e46baf94f297
-easy relics custom 7 0 1 winner=0 turns=34 steps=498 hash=9d6c1625c947572a
-easy relics custom 7 1 1 winner=1 turns=27 steps=408 hash=8019bb3c99eaa532
-easy relics custom 7 2 1 winner=0 turns=24 steps=369 hash=ebe5e41fba00290b
-easy relics custom 7 3 1 winner=0 turns=26 steps=401 hash=6e749ade0ef92ee2
-easy relics custom 7 4 1 winner=0 turns=36 steps=519 hash=b37e374c890ac15b
-easy relics custom 7 5 1 winner=1 turns=27 steps=426 hash=f9c76b446323a5f2
-easy relics custom 7 6 1 winner=1 turns=43 steps=671 hash=e68b1e159dbc896d
-easy relics custom 7 7 1 winner=0 turns=40 steps=573 hash=bb33fa7830d3a9fe
-easy relics custom 7 8 1 winner=1 turns=41 steps=622 hash=c636d50d9948a06a
-easy relics custom 7 9 1 winner=0 turns=22 steps=368 hash=ffbcc58f44163ac2
-easy relics custom 8 0 1 winner=1 turns=47 steps=632 hash=12771427f185df3e
-easy relics custom 8 1 1 winner=1 turns=31 steps=414 hash=a704b906fde2a080
-easy relics custom 8 2 1 winner=0 turns=32 steps=439 hash=9ada125175713387
-easy relics custom 8 3 1 winner=1 turns=27 steps=409 hash=8be3948e9be8b856
-easy relics custom 8 4 1 winner=1 turns=35 steps=508 hash=34e6ab21eb0b700d
-easy relics custom 8 5 1 winner=1 turns=39 steps=535 hash=fa945bd66124948b
-easy relics custom 8 6 1 winner=0 turns=28 steps=396 hash=d6eebd00ff92f346
-easy relics custom 8 7 1 winner=0 turns=40 steps=523 hash=a3705235a07bfb06
-easy relics custom 8 8 1 winner=0 turns=56 steps=718 hash=193cfa2415c2880d
-easy relics custom 8 9 1 winner=1 turns=35 steps=551 hash=9ecc8bb8d66a93c9
-easy relics custom 9 0 1 winner=0 turns=20 steps=294 hash=d4a0fd2c776bd01e
-easy relics custom 9 1 1 winner=1 turns=25 steps=403 hash=83952b1eae464dac
-easy relics custom 9 2 1 winner=0 turns=24 steps=408 hash=49d89c20fbdb876a
-easy relics custom 9 3 1 winner=0 turns=24 steps=428 hash=a4d4cbda0a06faa4
-easy relics custom 9 4 1 winner=0 turns=32 steps=507 hash=ded5775a7c5ddc89
-easy relics custom 9 5 1 winner=1 turns=21 steps=326 hash=c79047385f7bd132
-easy relics custom 9 6 1 winner=0 turns=30 steps=459 hash=df17933c87f5f3a3
-easy relics custom 9 7 1 winner=0 turns=24 steps=370 hash=f2f6ef53fa26f2f3
-easy relics custom 9 8 1 winner=1 turns=31 steps=468 hash=4c716e256b59551d
-easy relics custom 9 9 1 winner=1 turns=27 steps=452 hash=60c6f95dcb395995
-fuzz teams relics custom 0 3 7 6 101 winner=1 turns=635 steps=6542 hash=882e8d6f28a36c0c
-fuzz teams relics custom 1 9 5 3 102 winner=1 turns=309 steps=3653 hash=f3fe637f3d80ae06
-fuzz teams relics custom 1 5 4 8 103 winner=0 turns=337 steps=3733 hash=1c2fc50dcf5f3892
-fuzz teams relics custom 2 0 1 6 104 winner=1 turns=355 steps=3611 hash=981b9c1d49a012cc
-fuzz teams relics custom 2 8 9 3 105 winner=1 turns=224 steps=2552 hash=84a6ae434e3d382f
-fuzz teams relics custom 3 5 7 8 106 winner=0 turns=417 steps=4321 hash=032392f43246077c
-fuzz teams relics custom 4 2 5 6 107 winner=1 turns=560 steps=6486 hash=29cabf986187ab40
-fuzz teams relics custom 4 7 0 3 108 winner=0 turns=465 steps=5385 hash=b8492161c2248c97
-fuzz teams relics custom 5 4 2 8 109 winner=0 turns=331 steps=3473 hash=f84ad67d63ad0d21
-fuzz teams relics custom 5 1 9 6 110 winner=1 turns=378 steps=4554 hash=80cedf5fa5cf5901
-fuzz teams relics custom 6 7 1 3 111 winner=0 turns=258 steps=2676 hash=afe6d1afc9a40ee5
-fuzz teams relics custom 6 4 0 8 112 winner=1 turns=387 steps=4000 hash=4d39a100bfeb97ba
-fuzz teams relics custom 7 9 4 6 113 winner=1 turns=311 steps=3550 hash=a0116495ab0f0144
-fuzz teams relics custom 8 6 2 3 114 winner=0 turns=382 steps=4321 hash=116ae94b93093b14
-fuzz teams relics custom 8 3 9 0 115 winner=0 turns=459 steps=5468 hash=61f333e69961f826
-fuzz teams relics custom 9 0 7 6 116 winner=1 turns=503 steps=5549 hash=2f04311f25915d6f
-fuzz teams relics custom 9 6 1 3 117 winner=0 turns=490 steps=5218 hash=8632f6ad7a67dbda
-fuzz teams relics custom 0 2 4 8 118 winner=1 turns=547 steps=6045 hash=997d523b887bf06c
-fuzz teams relics custom 1 8 2 5 119 winner=1 turns=298 steps=3006 hash=75762d952094e6f6
-fuzz teams relics custom 1 5 9 3 120 winner=0 turns=216 steps=2584 hash=aade307f78120f6b
-fuzz teams relics custom 2 0 7 8 121 winner=1 turns=574 steps=5775 hash=d535d4a2f30dab6a
-fuzz teams relics custom 2 8 6 5 122 winner=1 turns=140 steps=1653 hash=2a8e921141889a23
-fuzz teams relics custom 3 4 1 0 123 winner=1 turns=470 steps=4776 hash=adf6bb4bad0bbb11
-fuzz teams relics custom 4 1 3 8 124 winner=1 turns=511 steps=5367 hash=b36e1364c722dc72
-fuzz teams relics custom 4 7 9 5 125 winner=1 turns=391 steps=4279 hash=c5370788d8c34c0b
-fuzz teams relics custom 5 4 7 3 126 winner=0 turns=395 steps=4135 hash=93fa8241f5597788
-fuzz teams relics custom 5 1 6 8 127 winner=1 turns=253 steps=2536 hash=a6c207bbf7349411
-fuzz teams relics custom 6 7 4 5 128 winner=1 turns=394 steps=4569 hash=9435fe3107e64128
-fuzz teams relics custom 7 3 1 2 129 winner=0 turns=624 steps=6024 hash=09b434def22286cc
-fuzz teams relics custom 7 9 1 8 130 winner=1 turns=287 steps=3298 hash=b76cea754bc6f608
-fuzz teams relics custom 8 6 0 5 131 winner=0 turns=453 steps=4566 hash=5f623b015987bacd
-fuzz teams relics custom 8 3 6 1 132 winner=1 turns=566 steps=5929 hash=7a3cf20f40aba258
-fuzz teams relics custom 9 0 4 8 133 winner=0 turns=285 steps=3082 hash=6dc19d3c82f250bb
-fuzz teams relics custom 9 5 3 1 134 winner=1 turns=497 steps=5545 hash=dd0e8bd0eb137914
-fuzz teams relics custom 0 2 9 3 135 winner=0 turns=333 steps=3402 hash=bf25a2fb05ef289e
-fuzz teams relics custom 1 8 0 2 136 winner=0 turns=455 steps=4635 hash=23ca82874f0aea83
-fuzz teams relics custom 1 5 6 0 137 winner=1 turns=373 steps=3814 hash=3f88e23870f73289
-fuzz teams relics custom 2 0 4 3 138 winner=0 turns=557 steps=5744 hash=6f0f3a70650fe8b0
-fuzz teams relics custom 2 7 3 1 139 winner=0 turns=399 steps=4119 hash=ff3efea23dbc7680
-fuzz teams relics custom 3 4 9 5 140 winner=0 turns=398 steps=5014 hash=c8beb802f7ce1691
-easy teams relics custom 3 6 7 1 101 winner=1 turns=53 steps=809 hash=11fcf6f175b3bbba
-easy teams relics custom 4 3 6 1 102 winner=0 turns=77 steps=1113 hash=99e09dd75df7ea81
-easy teams relics custom 5 9 4 8 103 winner=1 turns=78 steps=1166 hash=12caf6943f44ecd4
-easy teams relics custom 5 6 2 1 104 winner=0 turns=99 steps=1363 hash=42b1565ffbbbdc7d
-easy teams relics custom 6 3 9 1 105 winner=1 turns=73 steps=1057 hash=615d4a4613eeadca
-easy teams relics custom 6 8 7 1 106 winner=0 turns=73 steps=1057 hash=c6cc11893290922c
-easy teams relics custom 7 5 6 2 107 winner=1 turns=56 steps=822 hash=05a285d14ffc7e78
-easy teams relics custom 8 2 4 3 108 winner=1 turns=89 steps=1154 hash=881ef55672744882
-easy teams relics custom 8 0 3 1 109 winner=1 turns=118 steps=1543 hash=ada2010aab487525
-easy teams relics custom 9 5 0 6 110 winner=0 turns=65 steps=1002 hash=2bee5bd1ee37f619
-easy teams relics custom 9 1 7 3 111 winner=0 turns=60 steps=921 hash=10a701d60ffac6df
-easy teams relics custom 0 7 6 8 112 winner=1 turns=81 steps=1184 hash=1bc444cd2464bac5
-easy teams relics custom 0 4 1 5 113 winner=0 turns=82 steps=1182 hash=e1ace34673bf8ae8
-easy teams relics custom 1 0 3 2 114 winner=1 turns=69 steps=917 hash=705f4a6688db16fd
-easy teams relics custom 2 7 9 8 115 winner=0 turns=84 steps=1255 hash=766f7e10578d1a66
-easy teams relics custom 2 4 8 5 116 winner=1 turns=81 steps=1162 hash=45b2368713525f4a
-easy teams relics custom 3 9 6 0 117 winner=1 turns=90 steps=1427 hash=8ee68f06f7968cee
-easy teams relics custom 3 6 4 8 118 winner=0 turns=104 steps=1476 hash=ffeabc1739f6f8ca
-easy teams relics custom 4 3 1 5 119 winner=0 turns=84 steps=1202 hash=ae22bb7c8ad2eb16
-easy teams relics custom 5 9 1 3 120 winner=0 turns=65 steps=1037 hash=6b6ee65337a82814
-easy teams relics custom 5 6 8 2 121 winner=0 turns=101 steps=1431 hash=f3b89b9c1f29558f
-easy teams relics custom 6 2 0 5 122 winner=0 turns=69 steps=955 hash=f25ae1c261285fe5
-easy teams relics custom 6 8 4 3 123 winner=1 turns=110 steps=1632 hash=c8d25f5c14aba5bc
-easy teams relics custom 7 5 3 8 124 winner=1 turns=75 steps=1080 hash=c1f0a8b2d0ca9911
-easy teams relics custom 8 2 9 5 125 winner=0 turns=72 steps=1049 hash=ca31ec6c75318dbd
-easy teams relics custom 8 0 1 3 126 winner=0 turns=68 steps=1011 hash=dc14061c719adec8
-easy teams relics custom 9 4 6 8 127 winner=0 turns=109 steps=1588 hash=eb8c9da6b32776de
-easy teams relics custom 9 1 5 2 128 winner=0 turns=73 steps=1035 hash=a2f940daf379dc44
-easy teams relics custom 0 7 3 2 129 winner=1 turns=52 steps=775 hash=99a27da9b7a127be
-easy teams relics custom 1 4 9 7 130 winner=1 turns=61 steps=913 hash=9ac22f14653828fd
-normal teams relics custom 7 1 8 6 101 winner=0 turns=62 steps=949 hash=3dee73685dbc2bb6
-normal teams relics custom 7 0 6 3 102 winner=1 turns=74 steps=1162 hash=e7c435fdae530854
-normal teams relics custom 8 4 1 0 103 winner=1 turns=94 steps=1265 hash=1969b4db8db9b6d0
-normal teams relics custom 9 1 3 5 104 winner=1 turns=58 steps=915 hash=9ba9c291d28db8c8
-normal teams relics custom 9 6 0 3 105 winner=0 turns=103 steps=1504 hash=37e0d279a02ddca4
-normal teams relics custom 0 3 8 2 106 winner=0 turns=74 steps=893 hash=38a096abce3f6f3a
-normal teams relics custom 0 9 6 5 107 winner=1 turns=110 steps=1774 hash=34fffca1ad0ff3cc
-normal teams relics custom 1 6 5 3 108 winner=0 turns=88 steps=1332 hash=cb6ac7ff03fc8132
-normal teams relics custom 2 3 1 8 109 winner=1 turns=62 steps=917 hash=def8fa6d06ed9559
-normal teams relics custom 2 8 9 5 110 winner=0 turns=61 steps=864 hash=b8058dfcf0b1158c
+easy relics custom 5 3 1 winner=0 turns=30 steps=449 hash=f2fcee6d92d07616
+easy relics custom 5 4 1 winner=0 turns=39 steps=516 hash=798dcdb0869566f9
+easy relics custom 5 5 1 winner=1 turns=25 steps=379 hash=32b12d54b8ebfb66
+easy relics custom 5 6 1 winner=0 turns=33 steps=478 hash=dbd8438217371071
+easy relics custom 5 7 1 winner=0 turns=24 steps=372 hash=41a359ca16726ff7
+easy relics custom 5 8 1 winner=1 turns=23 steps=355 hash=c9da40e27e5858a0
+easy relics custom 5 9 1 winner=1 turns=21 steps=316 hash=6cae04fb53c1cc3f
+easy relics custom 6 0 1 winner=1 turns=29 steps=387 hash=c6d477da577fe6a4
+easy relics custom 6 1 1 winner=1 turns=37 steps=503 hash=87eb0516522d1552
+easy relics custom 6 2 1 winner=1 turns=41 steps=575 hash=e651ad5d985cc1f7
+easy relics custom 6 3 1 winner=0 turns=54 steps=722 hash=9245dac2ed8191e1
+easy relics custom 6 4 1 winner=1 turns=33 steps=464 hash=b7dffc340c25d23a
+easy relics custom 6 5 1 winner=1 turns=41 steps=582 hash=84028d8b84fe5d12
+easy relics custom 6 6 1 winner=1 turns=83 steps=1249 hash=7e850a6edcaa8f62
+easy relics custom 6 7 1 winner=0 turns=42 steps=610 hash=5a0979791350074d
+easy relics custom 6 8 1 winner=0 turns=62 steps=915 hash=e73199a9817237e2
+easy relics custom 6 9 1 winner=1 turns=31 steps=459 hash=be97d9497b0c86ff
+easy relics custom 7 0 1 winner=0 turns=32 steps=390 hash=ef3a4432e72c247b
+easy relics custom 7 1 1 winner=1 turns=30 steps=436 hash=dc56e1f9deaa5a64
+easy relics custom 7 2 1 winner=1 turns=33 steps=443 hash=1eda40dd7539c039
+easy relics custom 7 3 1 winner=0 turns=25 steps=372 hash=99c1c8583c5b9d04
+easy relics custom 7 4 1 winner=1 turns=35 steps=529 hash=a1f349a47ff46a97
+easy relics custom 7 5 1 winner=1 turns=29 steps=384 hash=040ee75869d0eb7a
+easy relics custom 7 6 1 winner=0 turns=36 steps=557 hash=f245af516c66b300
+easy relics custom 7 7 1 winner=0 turns=32 steps=453 hash=b07d76168d396d26
+easy relics custom 7 8 1 winner=0 turns=36 steps=512 hash=5afa4708bf05d000
+easy relics custom 7 9 1 winner=0 turns=22 steps=368 hash=fab8ef722a2aa9ea
+easy relics custom 8 0 1 winner=1 turns=55 steps=738 hash=c3af931d76802be1
+easy relics custom 8 1 1 winner=1 turns=29 steps=399 hash=27bd1e44882b832a
+easy relics custom 8 2 1 winner=0 turns=22 steps=344 hash=f08e156447587b02
+easy relics custom 8 3 1 winner=0 turns=34 steps=480 hash=3bb087c2bcf6bf28
+easy relics custom 8 4 1 winner=1 turns=33 steps=491 hash=10564ee115e2e6b2
+easy relics custom 8 5 1 winner=0 turns=38 steps=547 hash=870aa2f407fc4118
+easy relics custom 8 6 1 winner=1 turns=41 steps=575 hash=d6bedbf7762339c4
+easy relics custom 8 7 1 winner=0 turns=32 steps=417 hash=75cdca0a6f56a7ee
+easy relics custom 8 8 1 winner=1 turns=53 steps=670 hash=7389c36a3ce05fe1
+easy relics custom 8 9 1 winner=1 turns=31 steps=454 hash=5419ea44feb13cb5
+easy relics custom 9 0 1 winner=0 turns=20 steps=294 hash=29f31a91b7c2f776
+easy relics custom 9 1 1 winner=1 turns=29 steps=426 hash=bbbac2f16ecdac85
+easy relics custom 9 2 1 winner=0 turns=25 steps=429 hash=cffd51fdc170c806
+easy relics custom 9 3 1 winner=0 turns=34 steps=530 hash=d3477f8544c83f06
+easy relics custom 9 4 1 winner=0 turns=32 steps=498 hash=e95dc726deb0cee5
+easy relics custom 9 5 1 winner=1 turns=21 steps=326 hash=9aa9a1ac12d63fca
+easy relics custom 9 6 1 winner=1 turns=41 steps=636 hash=a9d9d49d9e7672e7
+easy relics custom 9 7 1 winner=0 turns=34 steps=510 hash=81e310cd58cc817f
+easy relics custom 9 8 1 winner=0 turns=32 steps=479 hash=3d15776a7e95b863
+easy relics custom 9 9 1 winner=0 turns=20 steps=334 hash=e2f4c4db5a46b137
+fuzz teams relics custom 0 3 7 6 101 winner=0 turns=482 steps=4453 hash=ed92281c441cd89d
+fuzz teams relics custom 1 9 5 3 102 winner=1 turns=511 steps=5180 hash=d6a67709b129836e
+fuzz teams relics custom 1 5 4 8 103 winner=1 turns=243 steps=2234 hash=00b23ea9038db9fd
+fuzz teams relics custom 2 0 1 6 104 winner=1 turns=373 steps=3419 hash=4c238d27b6e284eb
+fuzz teams relics custom 2 8 9 3 105 winner=0 turns=317 steps=3287 hash=ce25ceb414edd3e0
+fuzz teams relics custom 3 5 7 8 106 winner=1 turns=446 steps=4243 hash=c242fb251654af15
+fuzz teams relics custom 4 2 5 6 107 winner=1 turns=384 steps=4066 hash=369a829a6725ab74
+fuzz teams relics custom 4 7 0 3 108 winner=0 turns=470 steps=4460 hash=77b205a73a3663ea
+fuzz teams relics custom 5 4 2 8 109 winner=1 turns=402 steps=3777 hash=800ed9d3cb4594f1
+fuzz teams relics custom 5 1 9 6 110 winner=0 turns=302 steps=2781 hash=f19132d2ff9891dd
+fuzz teams relics custom 6 7 1 3 111 winner=0 turns=427 steps=4511 hash=8ca154f0e19b66f8
+fuzz teams relics custom 6 4 0 8 112 winner=0 turns=408 steps=3820 hash=f538de6220235863
+fuzz teams relics custom 7 9 4 6 113 winner=0 turns=459 steps=4616 hash=a0045db608d5e2cc
+fuzz teams relics custom 8 6 2 3 114 winner=0 turns=440 steps=4468 hash=f8559e5813552ca4
+fuzz teams relics custom 8 3 9 0 115 winner=0 turns=344 steps=3308 hash=d814f83eb3906fd0
+fuzz teams relics custom 9 0 7 6 116 winner=1 turns=291 steps=2856 hash=85934f9a2c841a5c
+fuzz teams relics custom 9 6 1 3 117 winner=0 turns=225 steps=2483 hash=7f98242c2ace70b3
+fuzz teams relics custom 0 2 4 8 118 winner=0 turns=454 steps=4184 hash=7ea0176a058e4460
+fuzz teams relics custom 1 8 2 5 119 winner=1 turns=260 steps=2723 hash=1eae9bb1878908f9
+fuzz teams relics custom 1 5 9 3 120 winner=0 turns=279 steps=3042 hash=ad5249d6615f4ea4
+fuzz teams relics custom 2 0 7 8 121 winner=1 turns=354 steps=2964 hash=99ceab8427db6bcf
+fuzz teams relics custom 2 8 6 5 122 winner=1 turns=147 steps=1363 hash=032f1b113d3daf3b
+fuzz teams relics custom 3 4 1 0 123 winner=0 turns=482 steps=4558 hash=be2edd085299b7f6
+fuzz teams relics custom 4 1 3 8 124 winner=1 turns=608 steps=5442 hash=a32b9b6492204839
+fuzz teams relics custom 4 7 9 5 125 winner=1 turns=407 steps=3972 hash=38d028e9e5331034
+fuzz teams relics custom 5 4 7 3 126 winner=1 turns=366 steps=3838 hash=c06e5304d6537f60
+fuzz teams relics custom 5 1 6 8 127 winner=0 turns=427 steps=4400 hash=7ba75eb8789cdcbd
+fuzz teams relics custom 6 7 4 5 128 winner=1 turns=676 steps=6971 hash=5acb1f531d0e29be
+fuzz teams relics custom 7 3 1 2 129 winner=0 turns=357 steps=3304 hash=e29f498da4b885b1
+fuzz teams relics custom 7 9 1 8 130 winner=1 turns=293 steps=2995 hash=37fdc2b40ec60323
+fuzz teams relics custom 8 6 0 5 131 winner=1 turns=312 steps=2812 hash=d2a89920ab52964e
+fuzz teams relics custom 8 3 6 1 132 winner=1 turns=693 steps=6724 hash=b3b459cc8cd38cf3
+fuzz teams relics custom 9 0 4 8 133 winner=0 turns=460 steps=4416 hash=515e8dfe4f5ee806
+fuzz teams relics custom 9 5 3 1 134 winner=1 turns=242 steps=2567 hash=42d6909157fc0dc3
+fuzz teams relics custom 0 2 9 3 135 winner=0 turns=283 steps=2822 hash=5ad7ad3aeba2b557
+fuzz teams relics custom 1 8 0 2 136 winner=0 turns=317 steps=2663 hash=fe0b03d95c3ffd94
+fuzz teams relics custom 1 5 6 0 137 winner=1 turns=425 steps=3521 hash=d3b88fbe544b265e
+fuzz teams relics custom 2 0 4 3 138 winner=0 turns=551 steps=5210 hash=a98a161c618cc05e
+fuzz teams relics custom 2 7 3 1 139 winner=1 turns=386 steps=3743 hash=90a6d15c31ea40d6
+fuzz teams relics custom 3 4 9 5 140 winner=1 turns=338 steps=3959 hash=034d3f755554119d
+easy teams relics custom 3 6 7 1 101 winner=0 turns=62 steps=941 hash=5ee5765144240f6c
+easy teams relics custom 4 3 6 1 102 winner=0 turns=71 steps=978 hash=2ffdeb05e4d060c7
+easy teams relics custom 5 9 4 8 103 winner=0 turns=77 steps=1115 hash=7496bf7bedde6700
+easy teams relics custom 5 6 2 1 104 winner=1 turns=67 steps=889 hash=6816512092bedbc8
+easy teams relics custom 6 3 9 1 105 winner=1 turns=122 steps=1678 hash=af6c744f3c9a6855
+easy teams relics custom 6 8 7 1 106 winner=0 turns=119 steps=1573 hash=7deccff2813c509e
+easy teams relics custom 7 5 6 2 107 winner=0 turns=57 steps=799 hash=47c29af2ecc8fb8f
+easy teams relics custom 8 2 4 3 108 winner=0 turns=102 steps=1350 hash=59b169afcde3527d
+easy teams relics custom 8 0 3 1 109 winner=1 turns=80 steps=1038 hash=5a168cf61da75e72
+easy teams relics custom 9 5 0 6 110 winner=0 turns=75 steps=1075 hash=ffc01bbb77ff6127
+easy teams relics custom 9 1 7 3 111 winner=0 turns=74 steps=1086 hash=eb12da80f6efb059
+easy teams relics custom 0 7 6 8 112 winner=1 turns=89 steps=1214 hash=c2f896f9842c8b08
+easy teams relics custom 0 4 1 5 113 winner=0 turns=67 steps=895 hash=0a768d9d9086f678
+easy teams relics custom 1 0 3 2 114 winner=0 turns=72 steps=981 hash=035f9d9073c65c6b
+easy teams relics custom 2 7 9 8 115 winner=0 turns=56 steps=863 hash=2c45f0154a8f8be4
+easy teams relics custom 2 4 8 5 116 winner=1 turns=50 steps=764 hash=5c42f32d57fdca3f
+easy teams relics custom 3 9 6 0 117 winner=1 turns=87 steps=1332 hash=0938862a8f782122
+easy teams relics custom 3 6 4 8 118 winner=0 turns=91 steps=1251 hash=df5b391068dd4000
+easy teams relics custom 4 3 1 5 119 winner=0 turns=83 steps=1139 hash=380fd67ab5894697
+easy teams relics custom 5 9 1 3 120 winner=0 turns=77 steps=1187 hash=fdc9fef0006c2692
+easy teams relics custom 5 6 8 2 121 winner=0 turns=110 steps=1464 hash=2c253dd9feb97177
+easy teams relics custom 6 2 0 5 122 winner=0 turns=61 steps=852 hash=a38e454d5d05dac8
+easy teams relics custom 6 8 4 3 123 winner=0 turns=139 steps=2006 hash=c8b35ad66aa84a78
+easy teams relics custom 7 5 3 8 124 winner=0 turns=82 steps=1183 hash=c76781e13b25649c
+easy teams relics custom 8 2 9 5 125 winner=0 turns=54 steps=787 hash=02c981254c39465c
+easy teams relics custom 8 0 1 3 126 winner=0 turns=131 steps=1843 hash=e0c99bfa4d70faf0
+easy teams relics custom 9 4 6 8 127 winner=0 turns=91 steps=1360 hash=2e8b5a006823cc82
+easy teams relics custom 9 1 5 2 128 winner=0 turns=56 steps=815 hash=5fdb7237383e71be
+easy teams relics custom 0 7 3 2 129 winner=1 turns=88 steps=1231 hash=5932b4a885146d2b
+easy teams relics custom 1 4 9 7 130 winner=0 turns=64 steps=926 hash=6cc919e334df8bd1
+normal teams relics custom 7 1 8 6 101 winner=0 turns=58 steps=859 hash=c2f971c1f79afa2a
+normal teams relics custom 7 0 6 3 102 winner=1 turns=91 steps=1403 hash=36d7ab46d75ed8a1
+normal teams relics custom 8 4 1 0 103 winner=0 turns=83 steps=1173 hash=5165745579434d71
+normal teams relics custom 9 1 3 5 104 winner=1 turns=48 steps=775 hash=c8c313a4e133e39b
+normal teams relics custom 9 6 0 3 105 winner=0 turns=55 steps=892 hash=e04874198a5cbe8a
+normal teams relics custom 0 3 8 2 106 winner=0 turns=54 steps=845 hash=615068f5a6b0f196
+normal teams relics custom 0 9 6 5 107 winner=1 turns=98 steps=1575 hash=f2ad5cfe29033a16
+normal teams relics custom 1 6 5 3 108 winner=1 turns=84 steps=1187 hash=55bbc00ccf2257b4
+normal teams relics custom 2 3 1 8 109 winner=1 turns=52 steps=795 hash=f7b31590a0b7329e
+normal teams relics custom 2 8 9 5 110 winner=1 turns=56 steps=911 hash=caf1fc19c193cb8d

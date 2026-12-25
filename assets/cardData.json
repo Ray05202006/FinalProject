@@ -355,6 +355,7 @@
           "level": 1,
           "type": "skill_move",
           "range": 0,
+          "range_adds_basic": true,
           "base_damage": 1,
           "energy_cost": 0,
           "effect": "射程O 傷害1，將你放置到與對手相鄰的格子"
@@ -365,6 +366,7 @@
           "level": 2,
           "type": "skill_move",
           "range": 1,
+          "range_adds_basic": true,
           "base_damage": 2,
           "energy_cost": 2,
           "effect": "射程1+O 傷害2，將你放置到與對手相鄰的格子"
@@ -375,6 +377,7 @@
           "level": 3,
           "type": "skill_move",
           "range": 2,
+          "range_adds_basic": true,
           "base_damage": 3,
           "energy_cost": 4,
           "effect": "射程2+O 傷害3，將你放置到與對手相鄰的格子"
@@ -811,6 +814,7 @@
           "level": 1,
           "type": "skill_move",
           "range": 0,
+          "range_adds_basic": true,
           "base_damage": 1,
           "energy_cost": 0,
           "effect": "射程O 傷害1，你可以失去1點生命來移除你手牌或棄牌堆中的一張牌"
@@ -821,6 +825,7 @@
           "level": 2,
           "type": "skill_move",
           "range": 0,
+          "range_adds_basic": true,
           "base_damage": 2,
           "energy_cost": 2,
           "effect": "射程O 傷害2，你可以失去1點生命來移除你手牌或棄牌堆中的一張牌，持續：在你下個回合開始階段，如果對手超出射程4-O，對他造成4點傷害"
@@ -831,6 +836,7 @@
           "level": 3,
           "type": "skill_move",
           "range": 0,
+          "range_adds_basic": true,
           "base_damage": 3,
           "energy_cost": 4,
           "effect": "射程O 傷害3，你可以失去1點生命來移除你手牌或棄牌堆中的一張牌，持續：在你下個回合開始階段，如果對手超出射程4-O，對他造成6點傷害"
@@ -1151,6 +1157,7 @@
           "level": 1,
           "type": "skill_move",
           "range": 1,
+          "range_adds_basic": true,
           "base_damage": 1,
           "energy_cost": 0,
           "effect": "射程1+O 傷害X+1，X等於你與對手之間格子數量"
@@ -1161,6 +1168,7 @@
           "level": 2,
           "type": "skill_move",
           "range": 2,
+          "range_adds_basic": true,
           "base_damage": 1,
           "energy_cost": 2,
           "effect": "射程2+O 傷害X+1，X等於你與對手之間格子數量"
@@ -1171,6 +1179,7 @@
           "level": 3,
           "type": "skill_move",
           "range": 3,
+          "range_adds_basic": true,
           "base_damage": 1,
           "energy_cost": 4,
           "effect": "射程3+O 傷害X+1，X等於你與對手之間格子數量"
