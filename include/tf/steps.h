@@ -50,7 +50,16 @@ enum tf_choice {
     X(KNOCK_BACK, knock_back, AMOUNT, 0, 9, "選擇擊退的格數")                                            \
     X(STEP_BESIDE, step_beside, SIDE, -1, 1, "選擇要站到對手的哪一側")                                   \
     X(MOVE_ENEMY, move_enemy, DISTANCE, -9, 9, "選擇將對手移動幾格")                                     \
-    X(KEEP_REVEALED, keep_revealed, YES_NO, 0, 1, "將展示的牌放回牌庫頂？（否則棄掉）")
+    X(KEEP_REVEALED, keep_revealed, YES_NO, 0, 1, "將展示的牌放回牌庫頂？（否則棄掉）")                  \
+    /* Little Red Riding Hood */                                                                         \
+    X(OVERLOAD, overload, CARD, 0, 255, "過載燃燒：棄一張技能牌增加傷害")                                \
+    X(SENSE, sense, CARD, 0, 255, "變異感應：棄一張技能牌增加射程")                                      \
+    X(HOOD, hood, CARD, 0, 255, "兜帽系統：棄一張技能牌減少傷害")                                        \
+    X(STORE_CARD, store_card, CARD, 1, 255, "板載緩存：選擇要存放的手牌")                                \
+    X(DEVOUR, devour, SKILL_SUPPLY, 1, 3, "餓狼吞噬：從哪個技能牌庫拿牌")                                \
+    /* Snow White */                                                                                     \
+    X(BURY_POISON, bury_poison, YES_NO, 0, 1, "墮落之劫：將其中一張中毒牌洗入對手牌庫？")                \
+    X(BREW, brew, ENEMY_DISCARD, 0, 255, "醞釀之災：選擇要洗入對手牌庫的棄牌")
 
 // X(NAME, name): steps without a choice
 #define TF_AUTOMATIC(X)                       \

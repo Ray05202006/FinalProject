@@ -1,0 +1,99 @@
+#include "rules.h"
+
+static void skills(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    stand(2, 5);
+    play_skill(CARD_LITTLE_RED_HOOD_ATTACK_3, CARD_ATTACK_2);
+    CHECK_LOSS(FOE, 5);
+    CHECK_EQUAL(ME->energy, 0);
+    stand(4, 5);
+    play_skill(CARD_LITTLE_RED_HOOD_MOVE_1, CARD_MOVE_3);
+    CHECK_LOSS(FOE, 6);
+    CHECK(!tf_is_legal(&g, 4));
+    answer(TF_KNOCK_BACK, 2);
+    CHECK_EQUAL(FOE->cell, 7);
+}
+
+static void shields_strike_back_next_turn(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    play_skill(CARD_LITTLE_RED_HOOD_DEFENSE_2, CARD_DEFENSE_1);
+    CHECK_LOSS(FOE, 2);
+    CHECK_EQUAL(ME->defense, 1);
+    end_turn();
+    CHECK_LOSS(FOE, 6);
+    CHECK_EQUAL(ME->lasting_count, 0);
+}
+
+static void discarded_skills_add_damage_and_range(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    stand(2, 5);
+    unlock(0, CARD_LITTLE_RED_HOOD_META_ATTACK);
+    unlock(0, CARD_LITTLE_RED_HOOD_META_MOVE);
+    give(0, CARD_LITTLE_RED_HOOD_DEFENSE_2);
+    give(0, CARD_LITTLE_RED_HOOD_DEFENSE_3);
+    play_skill(CARD_LITTLE_RED_HOOD_ATTACK_1, CARD_ATTACK_1);
+    answer(TF_OVERLOAD, 2);
+    answer(TF_SENSE, 1);
+    CHECK_LOSS(FOE, 5);
+}
+
+static void hood_system_reduces_damage(void) {
+    scene(TF_SNOW_WHITE, TF_LITTLE_RED_HOOD);
+    unlock(1, CARD_LITTLE_RED_HOOD_META_DEFENSE);
+    give(1, CARD_LITTLE_RED_HOOD_ATTACK_2);
+    play_action(1, CARD_ATTACK_3);
+    CHECK_EQUAL(tf_actor(&g), 1);
+    answer(TF_HOOD, 1);
+    CHECK_LOSS(FOE, 1);
+}
+
+static void cache_keeps_a_card(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    unlock(0, CARD_LITTLE_RED_HOOD_META_LAST);
+    unlock(0, CARD_LITTLE_RED_HOOD_META_LAST);
+    give(0, CARD_ATTACK_3);
+    give(0, CARD_ATTACK_1);
+    answer(TF_MENU, 7);
+    answer(TF_USE_METAMORPHOSIS, 2);
+    answer(TF_STORE_CARD, 1);
+    CHECK_EQUAL(ME->red_hood.cache[1], CARD_ATTACK_3);
+    end_turn();
+    int cards = ME->hand.size;
+    answer(TF_MENU, 7);
+    answer(TF_USE_METAMORPHOSIS, 2);
+    CHECK_EQUAL(ME->hand.size, cards + 1);
+    CHECK_EQUAL(ME->hand.at[cards], CARD_ATTACK_3);
+}
+
+static void ultimates(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    play_ultimate(CARD_LITTLE_RED_HOOD_ULTIMATE_1);
+    answer(TF_DEVOUR, 3);
+    answer(TF_DEVOUR, 3);
+    CHECK_EQUAL(ME->hand.size, 2);
+    CHECK_EQUAL(ME->metamorphosis.size, 1);
+
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    play_skill(CARD_LITTLE_RED_HOOD_ATTACK_1, CARD_ATTACK_3);
+    play_ultimate(CARD_LITTLE_RED_HOOD_ULTIMATE_2);
+    CHECK_LOSS(FOE, 8);
+
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    stand(2, 5);
+    for (int i = 0; i < 4; i++) give(1, CARD_ATTACK_1);
+    play_ultimate(CARD_LITTLE_RED_HOOD_ULTIMATE_3);
+    answer(TF_KNOCK_BACK, 3);
+    for (int i = 0; i < 3; i++) answer(TF_DISCARD, 1);
+    CHECK_LOSS(FOE, 3);
+    CHECK_EQUAL(FOE->cell, 8);
+    CHECK_EQUAL(FOE->hand.size, 1);
+}
+
+void test_red_hood(void) {
+    skills();
+    shields_strike_back_next_turn();
+    discarded_skills_add_damage_and_range();
+    hood_system_reduces_damage();
+    cache_keeps_a_card();
+    ultimates();
+}

@@ -1,0 +1,128 @@
+#include "rules.h"
+
+static void attacks_need_range_but_always_give_energy(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    play_action(1, CARD_ATTACK_2);
+    CHECK_LOSS(FOE, 2);
+    CHECK_EQUAL(ME->energy, 2);
+    stand(2, 5);
+    play_action(1, CARD_ATTACK_3);
+    CHECK_LOSS(FOE, 2);
+    CHECK_EQUAL(ME->energy, 5);
+}
+
+static void defense_is_capped_and_absorbs_damage(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    play_action(2, CARD_DEFENSE_3);
+    play_action(2, CARD_DEFENSE_3);
+    play_action(2, CARD_DEFENSE_3);
+    CHECK_EQUAL(ME->defense, 6);
+    FOE->defense = 2;
+    play_action(1, CARD_ATTACK_3);
+    CHECK_LOSS(FOE, 1);
+    CHECK_EQUAL(FOE->defense, 0);
+}
+
+static void moves_go_past_the_enemy_but_never_on_top(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    play_action(3, CARD_MOVE_2);
+    answer(TF_MOVE_DIRECTION, 1);
+    CHECK_EQUAL(ME->cell, 6);
+    play_action(3, CARD_MOVE_1);
+    answer(TF_MOVE_DIRECTION, -1);
+    CHECK_EQUAL(ME->cell, 6);
+    play_action(3, CARD_MOVE_3);
+    answer(TF_MOVE_DIRECTION, 1);
+    CHECK_EQUAL(ME->cell, 8);
+}
+
+static void general_cards_count_as_level_one(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    play_action(1, CARD_GENERAL);
+    play_action(2, CARD_GENERAL);
+    CHECK_LOSS(FOE, 1);
+    CHECK_EQUAL(ME->defense, 1);
+}
+
+static void buying_costs_energy_and_reveals_metamorphosis(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    CHECK(!tf_is_legal(&g, 6));
+    ME->energy = 5;
+    answer(TF_MENU, 6);
+    CHECK(!tf_is_legal(&g, CARD_ATTACK_3));
+    answer(TF_BUY, -1);
+    CHECK_EQUAL(ME->energy, 3);
+    CHECK_EQUAL(ME->metamorphosis.size, 0);
+    answer(TF_MENU, 6);
+    answer(TF_BUY, -1);
+    CHECK_EQUAL(ME->energy, 1);
+    CHECK_EQUAL(ME->metamorphosis.at[0], CARD_LITTLE_RED_HOOD_META_ATTACK);
+    CHECK_EQUAL(tf_supply_cost(&g, 0, -1), 4);
+    CHECK_EQUAL(ME->discard.at[ME->discard.size - 1], CARD_LITTLE_RED_HOOD_ATTACK_2);
+}
+
+static void focus_removes_a_card_and_ends_the_turn(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    give(0, CARD_ATTACK_1);
+    answer(TF_MENU, 0);
+    answer(TF_FOCUS, 1);
+    CHECK_EQUAL(g.removed.size, 1);
+    CHECK_EQUAL(g.turn_player, 1);
+    CHECK_EQUAL(ME->hand.size, 6);
+
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    give(0, CARD_ATTACK_1);
+    play_action(2, CARD_DEFENSE_1);
+    CHECK(!tf_is_legal(&g, 0));
+}
+
+static void low_life_gives_one_ultimate_once(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    FOE->life = 18;
+    play_action(1, CARD_ATTACK_1);
+    CHECK_EQUAL(tf_actor(&g), 1);
+    answer(TF_TAKE_ULTIMATE, 2);
+    CHECK_EQUAL(FOE->hand.at[0], CARD_SNOW_WHITE_ULTIMATE_2);
+    play_action(1, CARD_ATTACK_1);
+    CHECK_EQUAL(tf_state(&g), TF_MENU);
+    FOE->life = 1;
+    play_action(1, CARD_ATTACK_3);
+    CHECK(tf_is_over(&g));
+    CHECK_EQUAL(g.winner, 0);
+}
+
+static void energy_and_defense_reset(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    play_action(2, CARD_DEFENSE_3);
+    end_my_turn();
+    CHECK_EQUAL(ME->energy, 0);
+    CHECK_EQUAL(ME->defense, 3);
+    answer(TF_MENU, 10);
+    CHECK_EQUAL(ME->defense, 0);
+}
+
+static void cancelling_changes_nothing(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    give(0, CARD_ATTACK_1);
+    give(0, CARD_LITTLE_RED_HOOD_ATTACK_1);
+    answer(TF_MENU, 1);
+    answer(TF_PLAY_BASIC, 0);
+    answer(TF_MENU, 4);
+    answer(TF_CHOOSE_SKILL, 2);
+    answer(TF_PAY_BASIC, 0);
+    CHECK_EQUAL(ME->hand.size, 2);
+    CHECK(!g.acted);
+    CHECK(!tf_apply(&g, 77));
+}
+
+void test_general(void) {
+    attacks_need_range_but_always_give_energy();
+    defense_is_capped_and_absorbs_damage();
+    moves_go_past_the_enemy_but_never_on_top();
+    general_cards_count_as_level_one();
+    buying_costs_energy_and_reveals_metamorphosis();
+    focus_removes_a_card_and_ends_the_turn();
+    low_life_gives_one_ultimate_once();
+    energy_and_defense_reset();
+    cancelling_changes_nothing();
+}
