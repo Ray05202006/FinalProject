@@ -352,42 +352,83 @@ KEEP_REVEALED 0
 MENU 4
 CHOOSE_SKILL 2
 PAY_BASIC 4
+KEEP_REVEALED 0
+KEEP_REVEALED 1
 MENU 3
 PLAY_BASIC 1
 MOVE_DIRECTION 1
+MENU 6
+BUY 1
 MENU 10
-# turn=22 player=0 supply=10,16,18,11,17,17,10,16,18,13 removed=7 rng=bd52811c0c6d0160
+# turn=22 player=0 supply=9,16,18,11,17,17,10,16,18,13 removed=7 rng=0805a6c310ae18e2
   p0 睡美人 life=8/42 def=0/6 energy=0 cell=8 (覺醒 TOKEN 6（覺醒）)
     hand=4,7,1,37,7,35 deck=41,4,1,4,36,42,10,38,1,1 discard=42,1,2,36,44,7,7,4 meta=143,145 ultimates=45,46 skills=3,7,4
   p1 輝夜姬 life=11/32 def=5/6 energy=0 cell=4
-    hand=7,4,7,2,1,78 deck=75,10,10,71,74,1,6,1,4,4,5,10,77,8,7,8,81,10 ultimates=80,82 skills=7,6,6
+    hand=2,81,5,4,7,7 deck=8,6,77,1,78,1,8,10,10,10,71 discard=7,1,1,74,4,75,4,10 ultimates=80,82 skills=7,6,6
 MENU 3
-PLAY_BASIC 5
+PLAY_BASIC -1
 PLAY_BASIC 2
-PLAY_BASIC -3
+PLAY_BASIC 4
 MOVE_DIRECTION -1
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 2
+HURT_SELF 0
 MENU 2
 PLAY_BASIC 1
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 1
-HURT_SELF 0
 MENU 6
-BUY 10
+BUY 5
 MENU 10
-# turn=23 player=1 supply=10,16,18,11,17,17,10,16,18,12 removed=7 rng=bd52811c0c6d0160
-  p0 睡美人 life=2/42 def=0/6 energy=0 cell=3 (覺醒 TOKEN 6（覺醒）)
-    hand=1,1,38,10,42,36 deck=41,4,1,4 discard=42,1,2,36,44,7,7,4,10,35,7,7,4,37,1 meta=143,145 ultimates=45,46 skills=3,7,4
+# turn=23 player=1 supply=9,16,18,11,16,17,10,16,18,13 removed=7 rng=0805a6c310ae18e2
+  p0 睡美人 life=6/42 def=0/6 energy=0 cell=5 (覺醒 TOKEN 6（覺醒）)
+    hand=1,1,38,10,42,36 deck=41,4,1,4 discard=42,1,2,36,44,7,7,4,5,37,7,7,35,1,4 meta=143,145 ultimates=45,46 skills=3,7,4
   p1 輝夜姬 life=11/32 def=0/6 energy=0 cell=4
-    hand=7,4,7,2,1,78 deck=75,10,10,71,74,1,6,1,4,4,5,10,77,8,7,8,81,10 ultimates=80,82 skills=7,6,6
+    hand=2,81,5,4,7,7 deck=8,6,77,1,78,1,8,10,10,10,71 discard=7,1,1,74,4,75,4,10 ultimates=80,82 skills=7,6,6
+MENU 1
+PLAY_BASIC 1
+MENU 6
+BUY -1
+MENU 5
+CHOOSE_ULTIMATE 1
+MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 3
+MOVE_DIRECTION 1
+MENU 6
+BUY -1
 MENU 2
-PLAY_BASIC 2
+PLAY_BASIC 1
+PLAY_BASIC 1
+MENU 6
+BUY -3
+MENU 6
+BUY 1
+MENU 10
+# turn=24 player=0 supply=8,16,18,11,16,17,10,16,18,13 removed=7 rng=0805a6c310ae18e2
+  p0 睡美人 life=4/42 def=0/6 energy=0 cell=5 (覺醒 TOKEN 6（覺醒）)
+    hand=1,1,38,10,42,36 deck=41,4,1,4 discard=42,1,2,36,44,7,7,4,5,37,7,7,35,1,4 meta=143,145 ultimates=45,46 skills=3,7,4
+  p1 輝夜姬 life=11/32 def=7/8 energy=0 cell=6
+    hand=71,10,10,10,8,1 deck=8,6,77,1,78 discard=7,1,1,74,4,75,4,10,72,72,78,1,2,7,7,5,4 lasting=81,0,0 meta=155,157 ultimates=80,82 skills=4,6,4
+MENU 2
+PLAY_BASIC 4
+PLAY_BASIC -1
 MENU 4
 CHOOSE_SKILL 5
 PAY_BASIC 1
-# turn=23 player=1 supply=10,16,18,11,17,17,10,16,18,12 removed=7 rng=bd52811c0c6d0160
-  p0 睡美人 life=0/42 def=0/6 energy=0 cell=3 (覺醒 TOKEN 6（覺醒）)
-    hand=1,1,38,10,42,36 deck=41,4,1,4 discard=42,1,2,36,44,7,7,4,10,35,7,7,4,37,1 meta=143,145 ultimates=45,46 skills=3,7,4
-  p1 輝夜姬 life=11/32 def=1/6 energy=1 cell=4
-    hand=7,2,1 deck=75,10,10,71,74,1,6,1,4,4,5,10,77,8,7,8,81,10 play=4 lasting=78,7,1 ultimates=80,82 skills=7,6,6
-result easy 2 5 1 winner=1 turns=23 steps=271 hash=77319daad1fe3610
+HURT_SELF 0
+MENU 1
+PLAY_BASIC 1
+MENU 6
+BUY 10
+MENU 10
+# turn=25 player=1 supply=8,16,18,11,16,17,10,16,18,12 removed=7 rng=0292a2fa81ca469b
+  p0 睡美人 life=0/42 def=0/6 energy=0 cell=5 (覺醒 TOKEN 6（覺醒）)
+    hand=4,1,4,41,7,36 deck=7,42,4,1,1,10,37,5,1,36,1,7,7,4,44,38,35,2,42,10 meta=143,145 ultimates=45,46 skills=3,7,4
+  p1 輝夜姬 life=11/32 def=4/8 energy=0 cell=6
+    hand=71,10,10,10,8,1 deck=8,6,77,1,78 discard=7,1,1,74,4,75,4,10,72,72,78,1,2,7,7,5,4 lasting=81,0,0 meta=155,157 ultimates=80,82 skills=4,6,4
+# turn=25 player=1 supply=8,16,18,11,16,17,10,16,18,12 removed=7 rng=0292a2fa81ca469b
+  p0 睡美人 life=0/42 def=0/6 energy=0 cell=5 (覺醒 TOKEN 6（覺醒）)
+    hand=4,1,4,41,7,36 deck=7,42,4,1,1,10,37,5,1,36,1,7,7,4,44,38,35,2,42,10 meta=143,145 ultimates=45,46 skills=3,7,4
+  p1 輝夜姬 life=11/32 def=4/8 energy=0 cell=6
+    hand=71,10,10,10,8,1 deck=8,6,77,1,78 discard=7,1,1,74,4,75,4,10,72,72,78,1,2,7,7,5,4 lasting=81,0,0 meta=155,157 ultimates=80,82 skills=4,6,4
+result easy 2 5 1 winner=1 turns=25 steps=302 hash=3007d780bd35cbf9

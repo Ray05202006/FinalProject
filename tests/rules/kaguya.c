@@ -20,6 +20,16 @@ static void defense_skill_reveals_her_deck(void) {
     CHECK_EQUAL(ME->deck.size, 1);
     CHECK_EQUAL(ME->deck.at[0], CARD_ATTACK_1);
     CHECK_EQUAL(ME->discard.at[0], CARD_MOVE_1);
+
+    // With too few cards in the deck, the discard pile becomes the new deck.
+    scene(TF_KAGUYA, TF_LITTLE_RED_HOOD);
+    ME->deck.at[0] = CARD_DEFENSE_1;
+    ME->deck.size = 1;
+    ME->discard.at[0] = CARD_DEFENSE_2;
+    ME->discard.size = 1;
+    play_skill(CARD_KAGUYA_DEFENSE_2, CARD_DEFENSE_1);
+    CHECK_EQUAL(ME->hand.size, 2);
+    CHECK_EQUAL(ME->discard.size, 0);
 }
 
 static void purification_lasts(void) {

@@ -34,7 +34,7 @@ static void played_basic(game* g, int me, tf_card card, enum tf_slot slot) {
 // Defense cards on top of the deck go to the hand; the rest wait for a decision.
 static void reveal(game* g, int me, int count) {
     player* p = &g->players[me];
-    for (int i = 0; i < count && p->deck.size > 0; i++) {
+    for (int i = 0; i < count && tf_ready_deck(g, me); i++) {
         tf_card card = tf_take_top(&p->deck);
         tf_log(g, "輝夜姬展示 %s", tf_info(card)->name);
         tf_push(tf_info(card)->type == TF_CARD_DEFENSE ? &p->hand : &g->revealed, card);

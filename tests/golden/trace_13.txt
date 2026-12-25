@@ -1103,329 +1103,268 @@ MENU 3
 PLAY_BASIC 1
 MOVE_DIRECTION -1
 MENU 10
-# turn=45 player=3 supply=1,12,17,4,15,18,0,11,18,11 removed=4,7,4,35,4,7,131 relics=189,192,191,190,189,190,188,189,194,190,191 relicdeck=195,187,191,194,189 relicdiscard=190,192,193,195,194,188,194,192,195,190,191,191,193,188,188,193,195,187,188,194,192,187,192,193,187,195,189,187,193 rng=ddb6d9fbda74aa03
+# turn=45 player=3 supply=1,12,17,4,15,18,0,11,18,11 removed=4,7,4,35,4,7,131 relics=189,192,191,190,189,190,188,189,194,190,191 relicdeck=195,187,191,194,189 relicdiscard=190,192,193,195,194,188,194,192,195,190,191,191,193,188,188,193,195,187,188,194,192,187,192,193,187,195,189,187,193 rng=3f7f60425b2a2dee
   lane=0  p0 白雪公主 life=19/34 def=1/6 energy=0 cell=2 (中毒牌庫 9 張)
     hand=23,1,24,7,2,1 deck=2,27,7,10,7 discard=30,26,4,1,4,8,7,24,4,7,25,10,29,8,4,1 meta=139 ultimates=32,33,34 skills=3,6,6
   lane=1  p1 山魯佐德 life=6/36 def=0/6 energy=0 cell=9 (命運：LV2移動牌（紅） 玩家 3 的防禦技能（藍） LV2攻擊牌（紅） )
     hand=1,131,1,7,119,120 discard=121,131,131,5,4,7,7,127,126,126,8,128,122,5,10,125,131,7,7,120,1 meta=173,175 ultimates=129,130 skills=3,7,3
   lane=1  p2 睡美人 life=5/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=45,42,36,1,8,38 deck=7,10,1,5,37,1,41,8,42,4,8,7,1,4,2,36,39,7 meta=143,145 ultimates=44,46 skills=3,6,4
+    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
   lane=0  p3 愛麗絲 life=1/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
     hand=47,8,4,48,1,50 deck=54,131,7,1,10,132,7,53,4,4,1,4,2,10 discard=132,3,54,7,10,2,2,1,1,57,1,132 meta=149 ultimates=56,58 skills=6,7,4
-CHOOSE_IDENTITY 1
+CHOOSE_IDENTITY 2
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 5
+SHOW_CARD 2
+SHOW_CARD 5
+SHOW_CARD 0
+COPY_SHOWN 1
+BECOME 1
 MENU 11
 USE_RELIC 1
-RETELL 2
+RETELL 7
 MENU 4
 CHOOSE_SKILL 3
-PAY_BASIC 4
-SHOW_CARD 6
-TAKE_ULTIMATE 1
-COPY_SHOWN 0
-MENU 2
-PLAY_BASIC 2
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION -1
-MENU 6
-BUY 8
+PAY_BASIC 2
+REMOVE_BASIC -6
+GAIN_BASIC 10
+BECOME 0
 MENU 10
-# turn=46 player=0 supply=1,12,17,4,15,18,0,10,18,11 removed=4,7,4,35,4,7,131 relics=189,192,191,189,189,190,188,189,194,190,191 relicdeck=195,187,191,194 relicdiscard=190,192,193,195,194,188,194,192,195,190,191,191,193,188,188,193,195,187,188,194,192,187,192,193,187,195,189,187,193,190 rng=84bf8220d0877329
-  lane=0  p0 白雪公主 life=12/34 def=0/6 energy=0 cell=2 (中毒牌庫 9 張)
-    hand=23,1,24,7,2,1,32 deck=2,27,7,10,7 discard=30,26,4,1,4,8,7,24,4,7,25,10,29,8,4,1 meta=139 ultimates=33,34 skills=3,6,6
+# turn=46 player=0 supply=0,12,17,4,15,18,0,11,18,10 removed=4,7,4,35,4,7,131,2 relics=189,192,191,189,189,190,188,189,194,190,191 relicdeck=195,187,191,194 relicdiscard=190,192,193,195,194,188,194,192,195,190,191,191,193,188,188,193,195,187,188,194,192,187,192,193,187,195,189,187,193,190 rng=e6880867513cf714
+  lane=0  p0 白雪公主 life=18/34 def=0/6 energy=0 cell=2 (中毒牌庫 9 張)
+    hand=23,1,24,7,2,1 deck=2,27,7,10,7 discard=30,26,4,1,4,8,7,24,4,7,25,10,29,8,4,1 meta=139 ultimates=32,33,34 skills=3,6,6
   lane=1  p1 山魯佐德 life=6/36 def=0/6 energy=0 cell=9 (命運：LV2移動牌（紅） 玩家 3 的防禦技能（藍） LV2攻擊牌（紅） )
     hand=1,131,1,7,119,120 discard=121,131,131,5,4,7,7,127,126,126,8,128,122,5,10,125,131,7,7,120,1 meta=173,175 ultimates=129,130 skills=3,7,3
   lane=1  p2 睡美人 life=5/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=45,42,36,1,8,38 deck=7,10,1,5,37,1,41,8,42,4,8,7,1,4,2,36,39,7 meta=143,145 ultimates=44,46 skills=3,6,4
+    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
   lane=0  p3 愛麗絲 life=1/32 def=1/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=54,10,2,132,1,4 deck=7,131,53,10,3,7,1,4,4 discard=132,54,7,10,2,2,1,1,57,1,132,47,8,50,48,1,4,8 meta=149 ultimates=56,58 skills=6,7,4
-MENU 1
-PLAY_BASIC 6
-PLAY_BASIC 2
-PLAY_BASIC 4
-MENU 3
-PLAY_BASIC 3
-MOVE_DIRECTION 1
-MENU 6
-BUY -1
-MENU 11
-USE_RELIC 0
-MENU 11
-USE_RELIC 2
-DISCARD 4
-MENU 12
-SWITCH_LANE 0
+    hand=1,54,2,4,132,4 deck=7,131,1,10,4,7,53,10,2 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4 meta=149 ultimates=56,58 skills=6,7,4
 MENU 10
-# turn=47 player=1 supply=1,12,17,4,15,18,0,10,18,11 removed=4,7,4,35,4,7,131 relics=189,192,191,194,189,190,188,189,194,190,191 relicdeck=195,187,191 relicdiscard=190,192,193,195,194,188,194,192,195,190,191,191,193,188,188,193,195,187,188,194,192,187,192,193,187,195,189,187,193,190,189 rng=f82a653e3ecd9136
-  lane=0  p0 白雪公主 life=12/34 def=0/6 energy=0 cell=3 (中毒牌庫 8 張)
-    hand=7,27,2,24,7,25 deck=25,10,4,4,26,30,23,7,1,29,7,1,7,2,1,4,1,8,10,4,24,32,8 meta=139 ultimates=33,34 skills=2,6,6
+# turn=47 player=1 supply=0,12,17,4,15,18,0,11,18,10 removed=4,7,4,35,4,7,131,2 relics=189,192,191,189,189,190,188,189,194,190,191 relicdeck=195,187,191,194 relicdiscard=190,192,193,195,194,188,194,192,195,190,191,191,193,188,188,193,195,187,188,194,192,187,192,193,187,195,189,187,193,190 rng=e115049ec25924cd
+  lane=0  p0 白雪公主 life=18/34 def=0/6 energy=0 cell=2 (中毒牌庫 9 張)
+    hand=7,10,7,27,2,23 deck=30,26,24,7,8,24,4,4,29,7,1,10,1,4,1,7,1,25,2,4,8 meta=139 ultimates=32,33,34 skills=3,6,6
   lane=1  p1 山魯佐德 life=6/36 def=0/6 energy=0 cell=9 (命運：LV2移動牌（藍） 玩家 3 的防禦技能（藍） LV2攻擊牌（藍） )
     hand=1,131,1,7,119,120 discard=121,131,131,5,4,7,7,127,126,126,8,128,122,5,10,125,131,7,7,120,1 meta=173,175 ultimates=129,130 skills=3,7,3
   lane=1  p2 睡美人 life=3/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=45,42,36,1,8,38 deck=7,10,1,5,37,1,41,8,42,4,8,7,1,4,2,36,39,7 meta=143,145 ultimates=44,46 skills=3,6,4
-  lane=0  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=54,10,2,132,1,4 deck=7,131,53,10,3,7,1,4,4 discard=132,54,7,10,2,2,1,1,57,1,132,47,8,50,48,1,4,8,132 meta=149 ultimates=56,58 skills=6,7,4
-PLACE_TOKEN 2
-PLACE_TOKEN 5
-PLACE_TOKEN 8
-MENU 1
-PLAY_BASIC 1
-PLAY_BASIC 2
-MENU 6
-BUY -2
+    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+  lane=0  p3 愛麗絲 life=1/32 def=1/6 energy=0 cell=3 (身份：紅心皇后)
+    hand=1,54,2,4,132,4 deck=7,131,1,10,4,7,53,10,2 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4 meta=149 ultimates=56,58 skills=6,7,4
+PLACE_TOKEN 6
+PLACE_TOKEN -1
+PLACE_TOKEN 1
 MENU 11
-USE_RELIC 4
+USE_RELIC 6
 RETELL 14
-RETELL 1
-MENU 3
+RETELL 11
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 1
+FLIP_TOKEN 2
+MENU 1
 PLAY_BASIC 2
-MOVE_DIRECTION 1
+MENU 12
+SWITCH_LANE 2
 MENU 9
 USE_POISON 1
 MENU 6
-BUY 10
+BUY -2
 MENU 10
-# turn=48 player=2 supply=1,12,17,4,15,18,0,10,18,10 removed=4,7,4,35,4,7,131 relics=189,192,191,194,189,190,188,189,194,191,191 relicdeck=195,187 relicdiscard=190,192,193,195,194,188,194,192,195,190,191,191,193,188,188,193,195,187,188,194,192,187,192,193,187,195,189,187,193,190,189,190 rng=a8043bceaba8a76d
-  lane=0  p0 白雪公主 life=12/34 def=0/6 energy=0 cell=3 (中毒牌庫 8 張)
-    hand=7,27,2,24,7,25 deck=25,10,4,4,26,30,23,7,1,29,7,1,7,2,1,4,1,8,10,4,24,32,8 meta=139 ultimates=33,34 skills=2,6,6
-  lane=1  p1 山魯佐德 life=6/36 def=0/6 energy=0 cell=9 (命運：LV2攻擊牌（藍） LV2防禦牌（藍） LV2移動牌（藍） )
-    hand=5,121,119,10,4,1 deck=7,122,120,128,8,120,1,125,10,7,126,126,131,131,127,1,131,7,5,131,7,123,7 meta=173,175 ultimates=129,130 skills=3,6,3
-  lane=1  p2 睡美人 life=1/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=45,42,36,1,8,38 deck=7,10,1,5,37,1,41,8,42,4,8,7,1,4,2,36,39,7 meta=143,145 ultimates=44,46 skills=3,6,4
-  lane=0  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=54,10,2,132,1,4 deck=7,131,53,10,3,7,1,4,4 discard=132,54,7,10,2,2,1,1,57,1,132,47,8,50,48,1,4,8,132 meta=149 ultimates=56,58 skills=6,7,4
-MENU 11
-USE_RELIC 0
-MENU 1
-PLAY_BASIC 4
-MENU 5
-CHOOSE_ULTIMATE 1
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 3
-SPEND_AWAKEN 0
+# turn=48 player=0 supply=0,12,17,4,15,18,0,11,18,10 removed=4,7,4,35,4,7,131,2 relics=189,192,191,189,189,190,188,189,194,194,191 relicdeck=195,187,191 relicdiscard=190,192,193,195,194,188,194,192,195,190,191,191,193,188,188,193,195,187,188,194,192,187,192,193,187,195,189,187,193,190,190 rng=f2b76175afe9beef
+  lane=0  p0 白雪公主 life=18/34 def=0/6 energy=0 cell=2 (中毒牌庫 9 張)
+    hand=7,10,7,27,2,23 deck=30,26,24,7,8,24,4,4,29,7,1,10,1,4,1,7,1,25,2,4,8 meta=139 ultimates=32,33,34 skills=3,6,6
+  lane=0  p1 山魯佐德 life=6/36 def=0/6 energy=0 cell=9 (命運：LV3防禦牌（藍） 玩家 1 的攻擊技能（紅） LV1攻擊牌（藍） )
+    hand=5,8,7,131,126,125 deck=7,122,1,10,5,119,127,121,7,1,7,128,131,131,4,1,120,123,131,7,120,126 meta=173,175 ultimates=129,130 skills=3,6,3
+  lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
+    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+  lane=1  p3 愛麗絲 life=1/32 def=1/6 energy=0 cell=3 (身份：紅心皇后)
+    hand=1,54,2,4,132,4 deck=7,131,1,10,4,7,53,10,2 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4 meta=149 ultimates=56,58 skills=6,7,4
+MENU 2
+PLAY_BASIC 2
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 1
+MOVE_DIRECTION 1
 MENU 11
 USE_RELIC 1
-TRIM 0
+DISCARD 1
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 2
+PLAY_BASIC 2
+MENU 6
+BUY 6
 MENU 10
-# turn=49 player=1 supply=1,12,17,4,15,18,0,10,18,10 removed=4,7,4,35,4,7,131 relics=189,192,191,194,189,190,188,189,194,191,187 relicdeck=195 relicdiscard=190,192,193,195,194,188,194,192,195,190,191,191,193,188,188,193,195,187,188,194,192,187,192,193,187,195,189,187,193,190,189,190,191 rng=a8043bceaba8a76d
-  lane=0  p0 白雪公主 life=12/34 def=0/6 energy=0 cell=3 (中毒牌庫 8 張)
-    hand=7,27,2,24,7,25 deck=25,10,4,4,26,30,23,7,1,29,7,1,7,2,1,4,1,8,10,4,24,32,8 meta=139 ultimates=33,34 skills=2,6,6
-  lane=1  p1 山魯佐德 life=3/36 def=0/6 energy=0 cell=9 (命運：LV2攻擊牌（藍） LV2防禦牌（藍） LV2移動牌（藍） )
-    hand=5,121,119,10,4,1 deck=7,122,120,128,8,120,1,125,10,7,126,126,131,131,127,1,131,7,5,131,7,123,7 meta=173,175 ultimates=129,130 skills=3,6,3
-  lane=1  p2 睡美人 life=1/42 def=2/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=7,39,36,2,4,1 deck=7,10,1,5,37,1,41,8,42,4,8,7 discard=36,38,1,42,8 lasting=45,0,0 meta=143,145 ultimates=44,46 skills=3,6,4
-  lane=0  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=54,10,2,132,1,4 deck=7,131,53,10,3,7,1,4,4 discard=132,54,7,10,2,2,1,1,57,1,132,47,8,50,48,1,4,8,132 meta=149 ultimates=56,58 skills=6,7,4
-PLACE_TOKEN -1
-PLACE_TOKEN 9
-PLACE_TOKEN 4
-MENU 1
+TAKE_ULTIMATE 3
+# turn=49 player=3 supply=0,12,17,4,15,17,0,11,18,10 removed=4,7,4,35,4,7,131,2 relics=189,192,191,189,191,190,188,189,194,194,191 relicdeck=195,187 relicdiscard=190,192,193,195,194,188,194,192,195,190,191,191,193,188,188,193,195,187,188,194,192,187,192,193,187,195,189,187,193,190,190,189 rng=f2b76175afe9beef
+  lane=0  p0 白雪公主 life=17/34 def=2/6 energy=0 cell=6 (中毒牌庫 9 張)
+    hand=34,2,1,7,1,4,1 deck=30,26,24,7,8,24,4,4,29,7,1,10 discard=27,2,6,23,10,7,7,8,4,25 meta=139 ultimates=32,33 skills=3,6,6
+  lane=0  p1 山魯佐德 life=6/36 def=0/6 energy=0 cell=9 (命運：LV3防禦牌（藍） 玩家 1 的攻擊技能（紅） LV1攻擊牌（藍） )
+    hand=5,8,7,131,126,125 deck=7,122,1,10,5,119,127,121,7,1,7,128,131,131,4,1,120,123,131,7,120,126 meta=173,175 ultimates=129,130 skills=3,6,3
+  lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
+    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+  lane=1  p3 愛麗絲 life=1/32 def=1/6 energy=0 cell=3 (身份：紅心皇后)
+    hand=1,54,2,4,132,4 deck=7,131,1,10,4,7,53,10,2 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4 meta=149 ultimates=56,58 skills=6,7,4
+CHOOSE_IDENTITY 3
+MENU 11
+USE_RELIC 2
+DISCARD 1
+MENU 9
+USE_POISON 3
+# turn=50 player=0 supply=0,12,17,4,15,17,0,11,18,10 removed=4,7,4,35,4,7,131,2 relics=189,192,191,187,191,190,188,189,194,194,191 relicdeck=195 relicdiscard=190,192,193,195,194,188,194,192,195,190,191,191,193,188,188,193,195,187,188,194,192,187,192,193,187,195,189,187,193,190,190,189,189 rng=f2b76175afe9beef
+  lane=0  p0 白雪公主 life=17/34 def=0/6 energy=0 cell=6 (中毒牌庫 9 張)
+    hand=34,2,1,7,1,4,1 deck=30,26,24,7,8,24,4,4,29,7,1,10 discard=27,2,6,23,10,7,7,8,4,25 meta=139 ultimates=32,33 skills=3,6,6
+  lane=0  p1 山魯佐德 life=6/36 def=0/6 energy=0 cell=9 (命運：LV3防禦牌（藍） 玩家 1 的攻擊技能（紅） LV1攻擊牌（藍） )
+    hand=5,8,7,131,126,125 deck=7,122,1,10,5,119,127,121,7,1,7,128,131,131,4,1,120,123,131,7,120,126 meta=173,175 ultimates=129,130 skills=3,6,3
+  lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
+    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=1 cell=3 (身份：柴郡貓)
+    hand=2,4,4,2,10 deck=7,131,1,10,4,7,53 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4,54,1,132 meta=149 ultimates=56,58 skills=6,7,4
+MENU 2
 PLAY_BASIC 6
-PLAY_BASIC 4
+MENU 5
+CHOOSE_ULTIMATE 1
+MENU 3
+PLAY_BASIC 3
+MOVE_DIRECTION 1
 MENU 6
 BUY -2
 MENU 10
-# turn=50 player=0 supply=1,12,17,4,15,18,0,10,18,10 removed=4,7,4,35,4,7,131 relics=189,192,191,194,189,190,188,189,194,191,187 relicdeck=195 relicdiscard=190,192,193,195,194,188,194,192,195,190,191,191,193,188,188,193,195,187,188,194,192,187,192,193,187,195,189,187,193,190,189,190,191 rng=a8043bceaba8a76d
-  lane=0  p0 白雪公主 life=12/34 def=0/6 energy=0 cell=3 (中毒牌庫 8 張)
-    hand=7,27,2,24,7,25 deck=25,10,4,4,26,30,23,7,1,29,7,1,7,2,1,4,1,8,10,4,24,32,8 meta=139 ultimates=33,34 skills=2,6,6
-  lane=1  p1 山魯佐德 life=3/36 def=0/6 energy=0 cell=9 (命運：玩家 1 的攻擊技能（藍） LV3移動牌（藍） LV1防禦牌（藍） )
-    hand=7,123,7,131,5,7 deck=7,122,120,128,8,120,1,125,10,7,126,126,131,131,127,1,131 discard=123,5,121,119,4,1,10 meta=173,175,174 ultimates=129,130 skills=3,4,3
-  lane=1  p2 睡美人 life=1/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=7,39,36,2,4,1 deck=7,10,1,5,37,1,41,8,42,4,8,7 discard=36,38,1,42,8 lasting=45,0,0 meta=143,145 ultimates=44,46 skills=3,6,4
-  lane=0  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=54,10,2,132,1,4 deck=7,131,53,10,3,7,1,4,4 discard=132,54,7,10,2,2,1,1,57,1,132,47,8,50,48,1,4,8,132 meta=149 ultimates=56,58 skills=6,7,4
+# turn=51 player=1 supply=0,12,17,4,15,17,0,11,18,10 removed=4,7,4,35,4,7,131,2 relics=189,192,191,187,191,190,188,189,194,194,191 relicdeck=195 relicdiscard=190,192,193,195,194,188,194,192,195,190,191,191,193,188,188,193,195,187,188,194,192,187,192,193,187,195,189,187,193,190,190,189,189 rng=f2b76175afe9beef
+  lane=0  p0 白雪公主 life=15/34 def=1/6 energy=0 cell=7 (中毒牌庫 9 張)
+    hand=10,7,29,4,4,24 deck=30,26,24,7,8 discard=27,2,6,23,10,7,7,8,4,25,27,2,1,1,1,4,34,7,1 meta=139,140 ultimates=32,33 skills=3,4,6
+  lane=0  p1 山魯佐德 life=3/36 def=0/6 energy=0 cell=9 (命運：LV3防禦牌（藍） 玩家 1 的攻擊技能（藍） LV1攻擊牌（藍） )
+    hand=5,8,7,131,126,125 deck=7,122,1,10,5,119,127,121,7,1,7,128,131,131,4,1,120,123,131,7,120,126 meta=173,175 ultimates=129,130 skills=3,6,3
+  lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
+    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=1 cell=3 (身份：柴郡貓)
+    hand=2,4,4,2,10 deck=7,131,1,10,4,7,53 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4,54,1,132 meta=149 ultimates=56,58 skills=6,7,4
+PLACE_TOKEN 7
+PLACE_TOKEN 3
+PLACE_TOKEN 10
 MENU 11
-USE_RELIC 6
+USE_RELIC 5
 MENU 3
-PLAY_BASIC 1
-PLAY_BASIC 4
-MOVE_DIRECTION 1
-MENU 10
-# turn=51 player=1 supply=1,12,17,4,15,18,0,10,18,10 removed=4,7,4,35,4,7,131 relics=189,192,191,195,189,190,188,189,194,191,187 relicdiscard=190,192,193,195,194,188,194,192,195,190,191,191,193,188,188,193,195,187,188,194,192,187,192,193,187,195,189,187,193,190,189,190,191,194 rng=a8043bceaba8a76d
-  lane=0  p0 白雪公主 life=12/34 def=0/6 energy=0 cell=5 (中毒牌庫 8 張)
-    hand=4,10,8,1,4,1 deck=25,10,4,4,26,30,23,7,1,29,7,1,7,2 discard=25,8,27,2,24,32,24,7,7 meta=139 ultimates=33,34 skills=2,6,6
-  lane=1  p1 山魯佐德 life=3/36 def=0/6 energy=0 cell=9 (命運：玩家 1 的攻擊技能（藍） LV3移動牌（藍） LV1防禦牌（藍） )
-    hand=7,123,7,131,5,7 deck=7,122,120,128,8,120,1,125,10,7,126,126,131,131,127,1,131 discard=123,5,121,119,4,1,10 meta=173,175,174 ultimates=129,130 skills=3,4,3
-  lane=1  p2 睡美人 life=1/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=7,39,36,2,4,1 deck=7,10,1,5,37,1,41,8,42,4,8,7 discard=36,38,1,42,8 lasting=45,0,0 meta=143,145 ultimates=44,46 skills=3,6,4
-  lane=0  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=54,10,2,132,1,4 deck=7,131,53,10,3,7,1,4,4 discard=132,54,7,10,2,2,1,1,57,1,132,47,8,50,48,1,4,8,132 meta=149 ultimates=56,58 skills=6,7,4
-PLACE_TOKEN -6
-PLACE_TOKEN 4
-PLACE_TOKEN -5
-MENU 11
-USE_RELIC 2
-TRIM -4
-TRIM 1
+PLAY_BASIC 2
+PLAY_BASIC 2
+MOVE_DIRECTION -1
 MENU 2
-PLAY_BASIC 3
+PLAY_BASIC 1
+MENU 6
+BUY -3
+MENU 9
+USE_POISON 1
+MENU 6
+BUY -2
+MENU 10
+# turn=52 player=0 supply=0,12,17,4,15,17,0,11,18,10 removed=4,7,4,35,4,7,131,2 relics=189,192,191,187,191,190,188,189,194,195,191 relicdiscard=190,192,193,195,194,188,194,192,195,190,191,191,193,188,188,193,195,187,188,194,192,187,192,193,187,195,189,187,193,190,190,189,189,194 rng=f2b76175afe9beef
+  lane=0  p0 白雪公主 life=15/34 def=0/6 energy=0 cell=7 (中毒牌庫 9 張)
+    hand=10,7,29,4,4,24 deck=30,26,24,7,8 discard=27,2,6,23,10,7,7,8,4,25,27,2,1,1,1,4,34,7,1 meta=139,140 ultimates=32,33 skills=3,4,6
+  lane=0  p1 山魯佐德 life=3/36 def=2/6 energy=0 cell=6 (命運：LV1移動牌（藍） LV3攻擊牌（藍） 通用牌（藍） )
+    hand=7,131,123,120,1,4 deck=7,122,1,10,5,119,127,121,7,1,7,128,131,131 discard=126,127,131,123,125,126,120,8,7,5 meta=173,175,174 ultimates=129,130 skills=3,4,2
+  lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
+    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=1 cell=3 (身份：柴郡貓)
+    hand=2,4,4,2,10 deck=7,131,1,10,4,7,53 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4,54,1,132 meta=149 ultimates=56,58 skills=6,7,4
+MENU 1
+PLAY_BASIC 1
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 1
+STEP_BESIDE 1
+MENU 2
+PLAY_BASIC 2
+PLAY_BASIC 1
+MENU 6
+BUY -3
+MENU 11
+USE_RELIC 0
+MENU 11
+USE_RELIC 0
+MENU 11
+USE_RELIC 1
+DISCARD 2
+MENU 6
+BUY 4
+MENU 10
+# turn=53 player=1 supply=0,12,17,3,15,17,0,11,18,10 removed=4,7,4,35,4,7,131,2 relics=189,192,191,187,191,190,188,189,194,195,191 relicdeck=189,194,193,193,188,193,195,193,195,194,188,191,190,188,195,187,190,189,192,192,193,187,194,194,191,192,187,195,190,189,187,190,188,192 rng=4426dc6283f3cc05
+  lane=0  p0 白雪公主 life=15/34 def=2/6 energy=0 cell=7 (中毒牌庫 9 張)
+    hand=24,26,30,25,10,7 deck=7,27,4,4,34,7,1,30,6,4,29,8,1,24,8,2,1,27,2,7,10,1,7,23,4,4 meta=139,140,141 ultimates=32,33 skills=3,4,4
+  lane=0  p1 山魯佐德 life=3/36 def=0/6 energy=0 cell=6 (命運：LV1移動牌（藍） LV3攻擊牌（藍） 通用牌（藍） )
+    hand=7,131,123,120,1,4 deck=7,122,1,10,5,119,127,121,7,1,7,128,131,131 discard=126,127,131,123,125,126,120,8,7,5 meta=173,175,174 ultimates=129,130 skills=3,4,2
+  lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
+    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=1 cell=3 (身份：柴郡貓)
+    hand=2,4,4,2,10 deck=7,131,1,10,4,7,53 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4,54,1,132 meta=149 ultimates=56,58 skills=6,7,4
+PLACE_TOKEN 8
+PLACE_TOKEN 6
+PLACE_TOKEN 4
+MENU 10
+# turn=54 player=0 supply=0,12,17,3,15,17,0,11,18,10 removed=4,7,4,35,4,7,131,2 relics=189,192,191,187,191,190,188,189,194,195,191 relicdeck=189,194,193,193,188,193,195,193,195,194,188,191,190,188,195,187,190,189,192,192,193,187,194,194,191,192,187,195,190,189,187,190,188,192 rng=4426dc6283f3cc05
+  lane=0  p0 白雪公主 life=15/34 def=0/6 energy=0 cell=7 (中毒牌庫 9 張)
+    hand=24,26,30,25,10,7 deck=7,27,4,4,34,7,1,30,6,4,29,8,1,24,8,2,1,27,2,7,10,1,7,23,4,4 meta=139,140,141 ultimates=32,33 skills=3,4,4
+  lane=0  p1 山魯佐德 life=3/36 def=0/6 energy=0 cell=6 (命運：LV2移動牌（藍） LV3防禦牌（藍） LV1防禦牌（藍） )
+    hand=131,131,128,7,1,7 deck=7,122,1,10,5,119,127,121 discard=126,127,131,123,125,126,120,8,7,5,7,131,123,120,1,4 meta=173,175,174 ultimates=129,130 skills=3,4,2
+  lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
+    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=1 cell=3 (身份：柴郡貓)
+    hand=2,4,4,2,10 deck=7,131,1,10,4,7,53 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4,54,1,132 meta=149 ultimates=56,58 skills=6,7,4
+MENU 2
+PLAY_BASIC 5
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 5
+STEP_BESIDE -1
+MENU 11
+USE_RELIC 1
+RETELL 0
+MENU 6
+BUY 4
+MENU 10
+# turn=55 player=1 supply=0,12,17,2,15,17,0,11,18,10 removed=4,7,4,35,4,7,131,2 relics=189,192,191,187,191,192,188,189,194,195,191 relicdeck=189,194,193,193,188,193,195,193,195,194,188,191,190,188,195,187,190,189,192,192,193,187,194,194,191,192,187,195,190,189,187,190,188 relicdiscard=190 rng=b791bf7ff239ea12
+  lane=0  p0 白雪公主 life=14/34 def=1/6 energy=0 cell=5 (中毒牌庫 9 張)
+    hand=23,1,7,4,6,1 deck=2,1,10,27,1,7,27,8,30,7,4,24,4,4,34,4,2,29,7,8 discard=24,4,26,25,10,30,7 meta=139,140,141 ultimates=32,33 skills=3,4,4
+  lane=0  p1 山魯佐德 life=1/36 def=0/6 energy=0 cell=6 (命運：LV2移動牌（藍） LV3防禦牌（藍） LV1防禦牌（藍） )
+    hand=131,131,128,7,1,7 deck=7,122,1,10,5,119,127,121 discard=126,127,131,123,125,126,120,8,7,5,7,131,123,120,1,4 meta=173,175,174 ultimates=129,130 skills=3,4,2
+  lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
+    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=1 cell=3 (身份：柴郡貓)
+    hand=2,4,4,2,10 deck=7,131,1,10,4,7,53 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4,54,1,132 meta=149 ultimates=56,58 skills=6,7,4
+PLACE_TOKEN 5
+PLACE_TOKEN -3
+PLACE_TOKEN 8
+MENU 1
+PLAY_BASIC 5
+MENU 5
+CHOOSE_ULTIMATE 3
+ERASE_SUPPLY -3
 MENU 9
 USE_POISON 2
 MENU 6
-BUY 2
-MENU 12
-SWITCH_LANE 2
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION 1
-MENU 6
-BUY 1
-MENU 10
-# turn=52 player=2 supply=0,11,17,4,15,18,0,10,18,10 removed=4,7,4,35,4,7,131,119,7 relics=189,192,191,195,189,190,188,189,194,190,187 relicdeck=195,194,192,191,192,187,188,193,191,193,194,192,188,195,193,188,189,195,195,190,189,187,190,188,187,191,191,193,192,190,194,193,194,187 rng=ab626671938d2237
-  lane=0  p0 白雪公主 life=12/34 def=0/6 energy=0 cell=5 (中毒牌庫 8 張)
-    hand=4,10,8,1,4,1 deck=25,10,4,4,26,30,23,7,1,29,7,1,7,2 discard=25,8,27,2,24,32,24,7,7 meta=139 ultimates=33,34 skills=2,6,6
-  lane=0  p1 山魯佐德 life=3/36 def=2/6 energy=0 cell=10 (命運：玩家 3 的移動技能（藍） LV1防禦牌（藍） 玩家 3 的防禦技能（藍） )
-    hand=131,1,127,131,131,126 deck=7,122,120,128,8,120,1,125,10,7,126 discard=123,5,121,4,1,10,123,131,2,7,1,5,7 meta=173,175,174 ultimates=129,130 skills=3,4,3
-  lane=1  p2 睡美人 life=1/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
-    hand=7,39,36,2,4,1 deck=7,10,1,5,37,1,41,8,42,4,8,7 discard=36,38,1,42,8,45 meta=143,145 ultimates=44,46 skills=3,6,4
-  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=54,10,2,132,1,4 deck=7,131,53,10,3,7,1,4,4 discard=132,54,7,10,2,2,1,1,57,1,132,47,8,50,48,1,4,8,132 meta=149 ultimates=56,58 skills=6,7,4
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION -1
-MENU 11
-USE_RELIC 1
-RETELL 5
-RETELL 1
-MENU 2
-PLAY_BASIC 3
-MENU 10
-# turn=53 player=1 supply=0,11,17,4,15,18,0,10,18,10 removed=4,7,4,35,4,7,131,119,7 relics=189,192,191,195,189,190,188,189,194,187,187 relicdeck=195,194,192,191,192,187,188,193,191,193,194,192,188,195,193,188,189,195,195,190,189,187,190,188,187,191,191,193,192,190,194,193,194 relicdiscard=190 rng=b43394dd0a556f48
-  lane=0  p0 白雪公主 life=12/34 def=0/6 energy=0 cell=5 (中毒牌庫 8 張)
-    hand=4,10,8,1,4,1 deck=25,10,4,4,26,30,23,7,1,29,7,1,7,2 discard=25,8,27,2,24,32,24,7,7 meta=139 ultimates=33,34 skills=2,6,6
-  lane=0  p1 山魯佐德 life=3/36 def=2/6 energy=0 cell=10 (命運：玩家 3 的移動技能（藍） LV1防禦牌（藍） 玩家 3 的防禦技能（藍） )
-    hand=131,1,127,131,131,126 deck=7,122,120,128,8,120,1,125,10,7,126 discard=123,5,121,4,1,10,123,131,2,7,1,5,7 meta=173,175,174 ultimates=129,130 skills=3,4,3
-  lane=1  p2 睡美人 life=1/42 def=0/6 energy=0 cell=9 (覺醒 TOKEN 1（覺醒）)
-    hand=37,8,7,5,8,10 deck=1,41,4,36,1,8,42,7 discard=38,1,42,45,39,36,2,1,7,4 meta=143,145 ultimates=44,46 skills=3,6,4
-  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=54,10,2,132,1,4 deck=7,131,53,10,3,7,1,4,4 discard=132,54,7,10,2,2,1,1,57,1,132,47,8,50,48,1,4,8,132 meta=149 ultimates=56,58 skills=6,7,4
-PLACE_TOKEN -4
-PLACE_TOKEN 3
-PLACE_TOKEN 6
-MENU 11
-USE_RELIC 6
-MENU 9
-USE_POISON 4
-MENU 6
-BUY 8
-MENU 9
-USE_POISON 0
-MENU 9
-USE_POISON 4
-MENU 6
-BUY 4
+BUY 10
 MENU 9
 USE_POISON 1
-MENU 6
-BUY 4
 MENU 10
-# turn=54 player=0 supply=0,11,17,2,15,18,0,9,18,10 removed=4,7,4,35,4,7,131,119,7 relics=189,192,191,195,189,190,188,189,194,187,194 relicdeck=195,194,192,191,192,187,188,193,191,193,194,192,188,195,193,188,189,195,195,190,189,187,190,188,187,191,191,193,192,190,194,193 relicdiscard=190,187 rng=b43394dd0a556f48
-  lane=0  p0 白雪公主 life=12/34 def=0/6 energy=0 cell=5 (中毒牌庫 8 張)
-    hand=4,10,8,1,4,1 deck=25,10,4,4,26,30,23,7,1,29,7,1,7,2 discard=25,8,27,2,24,32,24,7,7 meta=139 ultimates=33,34 skills=2,6,6
-  lane=0  p1 山魯佐德 life=3/36 def=0/6 energy=0 cell=10 (命運：玩家 3 的攻擊技能（藍） LV3攻擊牌（藍） LV3防禦牌（藍） )
-    hand=126,7,10,125,1,120 deck=7,122,120,128,8 discard=123,5,121,4,1,10,123,131,2,7,1,5,7,126,131,8,131,4,131,4,1,127 meta=173,175,174 ultimates=129,130 skills=3,4,3
-  lane=1  p2 睡美人 life=1/42 def=0/6 energy=0 cell=9 (覺醒 TOKEN 1（覺醒）)
-    hand=37,8,7,5,8,10 deck=1,41,4,36,1,8,42,7 discard=38,1,42,45,39,36,2,1,7,4 meta=143,145 ultimates=44,46 skills=3,6,4
-  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=54,10,2,132,1,4 deck=7,131,53,10,3,7,1,4,4 discard=132,54,7,10,2,2,1,1,57,1,132,47,8,50,48,1,4,8,132 meta=149 ultimates=56,58 skills=6,7,4
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 2
-MOVE_DIRECTION -1
-MENU 2
-PLAY_BASIC 1
-PLAY_BASIC 2
-MENU 10
-# turn=55 player=1 supply=0,11,17,2,15,18,0,9,18,10 removed=4,7,4,35,4,7,131,119,7 relics=189,192,191,195,189,190,188,189,194,187,194 relicdeck=195,194,192,191,192,187,188,193,191,193,194,192,188,195,193,188,189,195,195,190,189,187,190,188,187,191,191,193,192,190,194,193 relicdiscard=190,187 rng=b43394dd0a556f48
-  lane=0  p0 白雪公主 life=12/34 def=2/6 energy=0 cell=2 (中毒牌庫 8 張)
-    hand=2,7,1,7,29,1 deck=25,10,4,4,26,30,23,7 discard=25,8,27,2,24,32,24,7,7,1,1,8,10,4,4 meta=139 ultimates=33,34 skills=2,6,6
-  lane=0  p1 山魯佐德 life=3/36 def=0/6 energy=0 cell=10 (命運：玩家 3 的攻擊技能（藍） LV3攻擊牌（藍） LV3防禦牌（藍） )
-    hand=126,7,10,125,1,120 deck=7,122,120,128,8 discard=123,5,121,4,1,10,123,131,2,7,1,5,7,126,131,8,131,4,131,4,1,127 meta=173,175,174 ultimates=129,130 skills=3,4,3
-  lane=1  p2 睡美人 life=1/42 def=0/6 energy=0 cell=9 (覺醒 TOKEN 1（覺醒）)
-    hand=37,8,7,5,8,10 deck=1,41,4,36,1,8,42,7 discard=38,1,42,45,39,36,2,1,7,4 meta=143,145 ultimates=44,46 skills=3,6,4
-  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=54,10,2,132,1,4 deck=7,131,53,10,3,7,1,4,4 discard=132,54,7,10,2,2,1,1,57,1,132,47,8,50,48,1,4,8,132 meta=149 ultimates=56,58 skills=6,7,4
-PLACE_TOKEN -3
-PLACE_TOKEN 9
-PLACE_TOKEN 3
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 2
-MOVE_DIRECTION -1
-MENU 6
-BUY 10
-MENU 11
-USE_RELIC 1
-MENU 10
-# turn=56 player=2 supply=0,11,17,2,15,18,0,9,18,9 removed=4,7,4,35,4,7,131,119,7 relics=189,192,191,195,189,190,188,189,193,187,194 relicdeck=195,194,192,191,192,187,188,193,191,193,194,192,188,195,193,188,189,195,195,190,189,187,190,188,187,191,191,193,192,190,194 relicdiscard=190,187,194 rng=3eb3d899f50ff9be
-  lane=0  p0 白雪公主 life=12/34 def=2/6 energy=0 cell=2 (中毒牌庫 8 張)
-    hand=2,7,1,7,29,1 deck=25,10,4,4,26,30,23,7 discard=25,8,27,2,24,32,24,7,7,1,1,8,10,4,4 meta=139 ultimates=33,34 skills=2,6,6
-  lane=0  p1 山魯佐德 life=3/36 def=0/6 energy=0 cell=8 (命運：玩家 1 的移動技能（藍） LV3移動牌（藍） LV3攻擊牌（藍） )
-    hand=120,122,7,8,120,126 deck=5,1,1,128,131,4,4,8,127,7,4,10,5,131,1,7,10,123,125,131,126,1,10,131,7,2,123,121 meta=173,175,174 ultimates=129,130 skills=3,4,3
-  lane=1  p2 睡美人 life=1/42 def=0/6 energy=0 cell=9 (覺醒 TOKEN 1（覺醒）)
-    hand=37,8,7,5,8,10 deck=1,41,4,36,1,8,42,7 discard=38,1,42,45,39,36,2,1,7,4 meta=143,145 ultimates=44,46 skills=3,6,4
-  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=54,10,2,132,1,4 deck=7,131,53,10,3,7,1,4,4 discard=132,54,7,10,2,2,1,1,57,1,132,47,8,50,48,1,4,8,132 meta=149 ultimates=56,58 skills=6,7,4
-MENU 3
-PLAY_BASIC 2
-PLAY_BASIC 2
-PLAY_BASIC 3
-PLAY_BASIC 3
-MOVE_DIRECTION -1
-MENU 6
-BUY 9
-# turn=57 player=1 supply=0,11,17,2,15,18,0,9,17,9 removed=4,7,4,35,4,7,131,119,7 relics=189,192,191,195,189,190,188,189,193,187,194 relicdeck=195,194,192,191,192,187,188,193,191,193,194,192,188,195,193,188,189,195,195,190,189,187,190,188,187,191,191,193,192,190,194 relicdiscard=190,187,194 rng=3eb3d899f50ff9be
-  lane=0  p0 白雪公主 life=12/34 def=2/6 energy=0 cell=2 (中毒牌庫 8 張)
-    hand=2,7,1,7,29,1 deck=25,10,4,4,26,30,23,7 discard=25,8,27,2,24,32,24,7,7,1,1,8,10,4,4 meta=139 ultimates=33,34 skills=2,6,6
-  lane=0  p1 山魯佐德 life=3/36 def=0/6 energy=0 cell=8 (命運：玩家 1 的移動技能（藍） LV3移動牌（藍） LV3攻擊牌（藍） )
-    hand=120,122,7,8,120,126 deck=5,1,1,128,131,4,4,8,127,7,4,10,5,131,1,7,10,123,125,131,126,1,10,131,7,2,123,121 meta=173,175,174 ultimates=129,130 skills=3,4,3
-  lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=3 (覺醒 TOKEN 1（覺醒）)
-    hand=37,5 deck=1,41,4,36,1,8,42,7 discard=38,1,42,45,39,36,2,1,7,4,9 play=8,7,8,10 meta=143,145 ultimates=44,46 skills=3,6,4
-  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=54,10,2,132,1,4 deck=7,131,53,10,3,7,1,4,4 discard=132,54,7,10,2,2,1,1,57,1,132,47,8,50,48,1,4,8,132 meta=149 ultimates=56,58 skills=6,7,4
-PLACE_TOKEN 3
-PLACE_TOKEN 6
-PLACE_TOKEN 1
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 3
-MOVE_DIRECTION -1
-MENU 11
-USE_RELIC 3
-RETELL 1
-MENU 6
-BUY 8
-MENU 10
-# turn=58 player=0 supply=0,11,17,2,15,18,0,8,17,9 removed=4,7,4,35,4,7,131,119,7 relics=189,192,191,195,189,194,188,189,193,187,194 relicdeck=195,194,192,191,192,187,188,193,191,193,194,192,188,195,193,188,189,195,195,190,189,187,190,188,187,191,191,193,192,190 relicdiscard=190,187,194,190 rng=8cc528e3e1358c0a
-  lane=0  p0 白雪公主 life=12/34 def=0/6 energy=0 cell=2 (中毒牌庫 8 張)
-    hand=2,7,1,7,29,1 deck=25,10,4,4,26,30,23,7 discard=25,8,27,2,24,32,24,7,7,1,1,8,10,4,4 meta=139 ultimates=33,34 skills=2,6,6
-  lane=0  p1 山魯佐德 life=3/36 def=0/6 energy=0 cell=5 (命運：LV3攻擊牌（藍） LV3防禦牌（藍） LV1攻擊牌（藍） )
-    hand=123,123,10,7,125,120 deck=131,131,4,8,10,10,121,128,4,127,7,1,4,1,126,131,7,5,5,1,131,2,1 discard=8,120,122,126,7,8 meta=173,175,174 ultimates=129,130 skills=3,4,3
-  lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=3 (覺醒 TOKEN 1（覺醒）)
-    hand=37,5 deck=1,41,4,36,1,8,42,7 discard=38,1,42,45,39,36,2,1,7,4,9 play=8,7,8,10 meta=143,145 ultimates=44,46 skills=3,6,4
-  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=54,10,2,132,1,4 deck=7,131,53,10,3,7,1,4,4 discard=132,54,7,10,2,2,1,1,57,1,132,47,8,50,48,1,4,8,132 meta=149 ultimates=56,58 skills=6,7,4
-MENU 11
-USE_RELIC 5
-TRIM -10
-MENU 3
-PLAY_BASIC 2
-PLAY_BASIC 3
-MOVE_DIRECTION 1
-MENU 6
-BUY 4
-MENU 1
-PLAY_BASIC 3
-PLAY_BASIC 1
-PLAY_BASIC 1
-# turn=58 player=0 supply=0,11,17,1,15,18,0,8,17,9 removed=4,7,4,35,4,7,131,119,7,1 relics=189,192,0,195,189,194,188,189,193,187,194 relicdeck=195,194,192,191,192,187,188,193,191,193,194,192,188,195,193,188,189,195,195,190,189,187,190,188,187,191,191,193,192,190 relicdiscard=190,187,194,190,191 rng=8cc528e3e1358c0a
-  lane=0  p0 白雪公主 life=12/34 def=0/6 energy=5 cell=4 (中毒牌庫 8 張)
-    deck=25,10,4,4,26,30,23,7 discard=25,8,27,2,24,32,24,7,7,1,8,10,4,4,29,4 play=7,7,1,2,1 meta=139 ultimates=33,34 skills=2,6,6
-  lane=0  p1 山魯佐德 life=0/36 def=0/6 energy=0 cell=5 (命運：LV3攻擊牌（藍） LV3防禦牌（藍） LV1攻擊牌（藍） )
-    hand=123,123,10,7,125,120 deck=131,131,4,8,10,10,121,128,4,127,7,1,4,1,126,131,7,5,5,1,131,2,1 discard=8,120,122,126,7,8 meta=173,175,174 ultimates=129,130 skills=3,4,3
-  lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=3 (覺醒 TOKEN 1（覺醒）)
-    hand=37,5 deck=1,41,4,36,1,8,42,7 discard=38,1,42,45,39,36,2,1,7,4,9 play=8,7,8,10 meta=143,145 ultimates=44,46 skills=3,6,4
-  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=54,10,2,132,1,4 deck=7,131,53,10,3,7,1,4,4 discard=132,54,7,10,2,2,1,1,57,1,132,47,8,50,48,1,4,8,132 meta=149 ultimates=56,58 skills=6,7,4
-result easy teams relics 1 9 2 3 13 winner=0 turns=58 steps=898 hash=2fe7bb3a504a46b3
+# turn=56 player=0 supply=0,12,17,2,15,17,0,11,18,9 removed=4,7,4,35,4,7,131,2 relics=189,192,191,187,191,192,188,189,194,195,191 relicdeck=189,194,193,193,188,193,195,193,195,194,188,191,190,188,195,187,190,189,192,192,193,187,194,194,191,192,187,195,190,189,187,190,188 relicdiscard=190 rng=3940d4d1662c2777
+  lane=0  p0 白雪公主 life=9/34 def=0/6 energy=0 cell=5 (中毒牌庫 9 張)
+    hand=23,1,7,4,6,1 deck=7,27,8,27,4,1,1,7,10,4,8,2,4,7,2,24,4,34 discard=24,4,26,25,10,30,7,29,30 meta=139,140,141 ultimates=32,33 skills=3,4,4
+  lane=0  p1 山魯佐德 life=1/36 def=0/6 energy=0 cell=6 (命運：LV2防禦牌（藍） 玩家 1 的移動技能（藍） LV2移動牌（藍） )
+    hand=121,127,119,5,10,1 deck=7,122 discard=126,127,131,123,125,126,120,8,7,5,7,131,123,120,1,4,131,10,131,7,7,1,128 meta=173,175,174 ultimates=129,130 skills=3,4,2
+  lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
+    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=1 cell=3 (身份：柴郡貓)
+    hand=2,4,4,2,10 deck=7,131,1,10,4,7,53 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4,54,1,132 meta=149 ultimates=56,58 skills=6,7,4
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 2
+# turn=56 player=0 supply=0,12,17,2,15,17,0,11,18,9 removed=4,7,4,35,4,7,131,2 relics=189,192,191,187,191,192,188,189,194,195,191 relicdeck=189,194,193,193,188,193,195,193,195,194,188,191,190,188,195,187,190,189,192,192,193,187,194,194,191,192,187,195,190,189,187,190,188 relicdiscard=190 rng=3940d4d1662c2777
+  lane=0  p0 白雪公主 life=9/34 def=0/6 energy=0 cell=5 (中毒牌庫 9 張)
+    hand=7,4,6,1 deck=7,27,8,27,4,1,1,7,10,4,8,2,4,7,2,24,4,34 discard=24,4,26,25,10,30,7,29,30 play=23,1 meta=139,140,141 ultimates=32,33 skills=3,4,4
+  lane=0  p1 山魯佐德 life=0/36 def=0/6 energy=0 cell=6 (命運：LV2防禦牌（藍） 玩家 1 的移動技能（藍） LV2移動牌（藍） )
+    hand=121,127,119,5,10,1 deck=7 discard=126,127,131,123,125,126,120,8,7,5,7,131,123,120,1,4,131,10,131,7,7,1,128,122 meta=173,175,174 ultimates=129,130 skills=3,4,2
+  lane=1  p2 睡美人 life=0/42 def=0/6 energy=0 cell=10 (覺醒 TOKEN 1（覺醒）)
+    hand=45,5,36,1,8,7 deck=10,1,1,4,42,37,8,4,41,38,8,1,7,7,36,39,42 discard=2 meta=143,145 ultimates=44,46 skills=3,6,4
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=1 cell=3 (身份：柴郡貓)
+    hand=2,4,4,2,10 deck=7,131,1,10,4,7,53 discard=132,3,54,7,10,1,1,57,1,132,1,47,10,8,48,1,50,4,54,1,132 meta=149 ultimates=56,58 skills=6,7,4
+result easy teams relics 1 9 2 3 13 winner=0 turns=56 steps=855 hash=fbdf90856b793d89

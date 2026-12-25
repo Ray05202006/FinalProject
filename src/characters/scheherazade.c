@@ -59,9 +59,9 @@ static void turn_start(game* g, int me) {
 
 // Lifts cards from the enemy's deck so that they can be looked at.
 static void reveal(game* g, int me, int count) {
-    player* enemy = &g->players[tf_enemy(g, me)];
-    for (int i = 0; i < count && enemy->deck.size > 0; i++) {
-        tf_push(&g->revealed, tf_take_top(&enemy->deck));
+    int enemy = tf_enemy(g, me);
+    for (int i = 0; i < count && tf_ready_deck(g, enemy); i++) {
+        tf_push(&g->revealed, tf_take_top(&g->players[enemy].deck));
         tf_log(g, "展示對手的 %s", tf_info(g->revealed.at[g->revealed.size - 1])->name);
     }
 }
