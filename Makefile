@@ -91,8 +91,13 @@ verify-web: web $(BUILD)/engine_test.wasm $(BUILD)/playtest web/node_modules
 serve-web: web
 	node web/tests/serve.mjs
 
+# By hand: also creates the Worker and its domain.
 deploy-web: web web/node_modules
 	cd web && npx wrangler deploy
+
+# In GitHub Actions: only a new version of the Worker.
+publish-web: web web/node_modules
+	node web/publish.mjs
 
 # ---------------------------------------------------------------- housekeeping
 
@@ -104,4 +109,4 @@ clean:
 
 -include $(shell find $(BUILD) -name '*.d' 2>/dev/null)
 
-.PHONY: all cards check-cards verify record-golden web verify-web serve-web deploy-web install-hooks clean
+.PHONY: all cards check-cards verify record-golden web verify-web serve-web deploy-web publish-web install-hooks clean

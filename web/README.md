@@ -8,6 +8,7 @@ public/            網站本身：HTML、CSS、JavaScript，沒有打包步驟
 public/engine.wasm 由 make web 產生，不進 git
 tests/             網頁的測試
 wrangler.jsonc     Cloudflare Worker 的設定
+publish.mjs        GitHub Actions 用來更新網站的指令
 ```
 
 規則只在引擎裡。網頁列出 `tf_legal_values` 給的選擇，卡牌和遺跡的名稱、說明也都從引擎讀出來，所以新增卡牌不需要改網頁。看不到的手牌和牌庫不會出現在 JSON 裡。
@@ -38,6 +39,24 @@ make verify-web
 已經有 Chromium 時，用環境變數 `CHROMIUM` 指定執行檔即可。
 
 ## 部署
+
+### 自動
+
+commit 進到 `main`，而且 GitHub Actions 的 `playtest` 和 `web` 都通過之後，`publish` 會把那個 commit 放上網站。其他分支和 pull request 只測試，不會部署。
+
+`publish` 執行 `make publish-web`：上傳新版本，再把流量全部切過去。它不會改網域和 DNS，所以權杖只需要能編輯 `twistedfable` 這一個 Worker。
+
+設定一次就好：
+
+1. Cloudflare 的 [Account API tokens](https://dash.cloudflare.com/?to=/:account/api-tokens)：建立權杖，範圍選 Specified Workers 的 `twistedfable`，角色選 Editor。
+2. GitHub 的 Settings → Environments：建立 `production`，Deployment branches 選 Selected branches，只加入 `main`。這樣其他分支的 workflow 拿不到權杖。
+3. 在 `production` 加入兩個 environment secret：`CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`。
+
+要回到上一版，在 `web/` 執行 `npx wrangler rollback`，或在 `main` 還原那個 commit。
+
+### 手動
+
+只有第一次建立 Worker，或改了 `wrangler.jsonc` 的網域時才需要。
 
 ```sh
 cd web && npm ci && npx wrangler login && cd ..   # 只有第一次需要
