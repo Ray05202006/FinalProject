@@ -103,6 +103,7 @@ typedef struct {
 
 typedef struct {
     int known, wins, loses;
+    int answered;  // an opponent decides in the viewer's turn, which may still change the result
     visible after[TF_MAX_PLAYERS];
 } forecast;
 
@@ -126,6 +127,8 @@ static forecast try_once(const game* g, int32_t value, int viewer, uint64_t seed
         f.loses = !f.wins;
     } else if (copy.turn_number != g->turn_number) {
         return (forecast){0};
+    } else {
+        f.answered = g->turn_player == viewer && copy.players[tf_actor(&copy)].team != copy.players[viewer].team;
     }
     for (int pid = 0; pid < g->player_count; pid++) f.after[pid] = look_at(&copy.players[pid]);
     return f;
@@ -149,6 +152,7 @@ static void write_change(json* j, const char* key, int before, int after) {
 
 static void write_forecast(json* j, const game* g, const forecast* f) {
     if (f->wins || f->loses) json_text(j, "ends", f->wins ? "win" : "loss");
+    json_flag(j, "answered", f->answered);
     json_open(j, "effects", '[');
     for (int pid = 0; pid < g->player_count; pid++) {
         visible before = look_at(&g->players[pid]), after = f->after[pid];

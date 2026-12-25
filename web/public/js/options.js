@@ -4,21 +4,22 @@ import { cardLabel, cardText } from "./cards.js";
 // Turns the legal values of a decision into what the player reads. Nothing here
 // decides what is legal; the engine lists every value.
 
-// Short enough for one row on a phone.
+// What the actions of the menu are for, short enough for one row on a phone.
+// Their names come from the engine.
 const MENU = {
-  0: ["專注", "移除一張牌，結束回合"],
-  1: ["攻擊", "射程 1，用牌換傷害"],
-  2: ["防禦", "用牌換防禦"],
-  3: ["移動", "用牌換格數"],
-  4: ["使用技能", "技能牌加一張基本牌"],
-  5: ["使用必殺", "打出一張必殺牌"],
-  6: ["購買", "用能量買牌"],
-  7: ["蛻變牌", "發動已解鎖的蛻變"],
-  8: [null, "棄牌發動角色能力"],
-  9: ["使用中毒牌", "失去生命，移除它"],
-  10: ["結束回合", "棄掉手牌，抽 6 張"],
-  11: ["觸發遺跡", "棄一張技能牌"],
-  12: ["轉換軌道", "棄牌，和隊友交換"],
+  0: "移除一張牌，結束回合",
+  1: "對手要在射程 1 內",
+  2: "用牌換防禦",
+  3: "用牌換格數",
+  4: "技能牌加一張基本牌",
+  5: "打出一張必殺牌",
+  6: "用能量買牌",
+  7: "發動已解鎖的蛻變",
+  8: "棄牌發動角色能力",
+  9: "換 1 點能量",
+  10: "棄掉手牌，抽 6 張",
+  11: "棄一張技能牌來觸發",
+  12: "棄牌，和隊友交換",
 };
 const END_TURN = 10;
 
@@ -37,15 +38,14 @@ const CARD_CHOICES = new Set(["CARD", "BASIC", "ENEMY_DISCARD", "OWN_DISCARD"]);
 
 function titleOf(decision, option) {
   const { state, choice, started } = decision;
-  if (choice === "MENU") return MENU[option.value][0] ?? option.label;
   if (state === "KEEP_REVEALED") return option.value ? "放回牌庫頂" : "棄掉";
-  if (option.value !== 0 || TELLING_ZEROS.has(choice)) return option.label;
+  if (option.value !== 0 || choice === "MENU" || TELLING_ZEROS.has(choice)) return option.label;
   if (state === "PLAY_BASIC") return started ? "打出這些牌" : "返回";
   return WAYS_BACK.has(state) ? "返回" : "不選，繼續";
 }
 
 function detailOf(engine, decision, option) {
-  if (decision.choice === "MENU") return option.card ? engine.cards[option.card].name : MENU[option.value][1];
+  if (decision.choice === "MENU") return MENU[option.value];
   if (decision.state === "PAY_BASIC") return "";  // a skill only takes the level of the card
   if (option.card) return cardText(engine.cards[option.card]);
   return "";

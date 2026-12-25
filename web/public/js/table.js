@@ -158,7 +158,8 @@ function drawOption(context, option, index) {
     index < 9 && h("kbd", {}, index + 1)),
   option.detail && h("span", { class: "option-detail" }, option.detail),
   option.ends && h("span", { class: `effect ${option.ends === "win" ? "me" : "foe"}` }, option.ends === "win" ? "這一步就會獲勝" : "這一步就會落敗"),
-  effects.map(({ side, text }) => h("span", { class: `effect ${side}` }, text)));
+  effects.map(({ side, text }) => h("span", { class: `effect ${side}` }, text)),
+  option.answered && h("span", { class: "option-detail" }, "接著由對手決定，結果可能再變"));
 }
 
 function drawDecision(context) {
