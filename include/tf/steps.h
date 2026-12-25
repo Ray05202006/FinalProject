@@ -49,7 +49,7 @@ enum tf_choice {
     X(CHOOSE_ULTIMATE, choose_ultimate, CARD, 0, 255, "選擇要使用的必殺牌")                              \
     X(TAKE_ULTIMATE, take_ultimate, ULTIMATE, 1, 3, "生命低於必殺閥值，選一張必殺牌")                    \
     X(BUY, buy, SUPPLY, TF_SUPPLY_FIRST, TF_SUPPLY_LAST, "選擇要購買的牌庫")                             \
-    X(USE_POISON, use_poison, CARD, 0, 255, "使用中毒牌：失去生命並移除此牌")                            \
+    X(USE_POISON, use_poison, CARD, 0, 255, "棄掉一張中毒牌來獲得 1 點能量")                             \
     X(USE_METAMORPHOSIS, use_metamorphosis, METAMORPHOSIS, 0, 24, "選擇要發動的蛻變牌")                  \
     X(DISCARD, discard, CARD, 0, 255, "選擇要棄掉的手牌")                                                \
     X(KNOCK_BACK, knock_back, AMOUNT, 0, 10, "選擇擊退的格數")                                           \

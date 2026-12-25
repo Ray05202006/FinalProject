@@ -27,10 +27,10 @@ static void attack_flips_and_red_tokens_hurt(void) {
     tokens(ME, 1, 2, -1);
     stand(3, 5);
     play_skill(CARD_SCHEHERAZADE_ATTACK_2, CARD_ATTACK_1);
-    CHECK_LOSS(FOE, 3);
     answer(TF_FLIP_TOKEN, 1);
     CHECK(!tf_is_legal(&g, 1));
     answer(TF_FLIP_TOKEN, 3);
+    CHECK_LOSS(FOE, 3);
     end_my_turn();
     answer(TF_MENU, 10);
     CHECK_LOSS(FOE, 5);
@@ -73,6 +73,17 @@ static void watching_the_enemy_deck(void) {
     answer(TF_KEEP_REVEALED, 1);
     CHECK_EQUAL(FOE->deck.size, 2);
     CHECK_EQUAL(FOE->deck.at[1], CARD_ATTACK_1);
+
+    // With too few cards in the deck, the discard pile becomes the new deck.
+    scene(TF_SCHEHERAZADE, TF_LITTLE_RED_HOOD);
+    tokens(ME, 1, 2, 3);
+    FOE->deck.at[0] = CARD_MOVE_1;
+    FOE->deck.size = 1;
+    FOE->discard.at[0] = CARD_ATTACK_1;
+    FOE->discard.size = 1;
+    play_skill(CARD_SCHEHERAZADE_MOVE_1, CARD_MOVE_2);
+    CHECK_EQUAL(g.revealed.size, 2);
+    CHECK(ME->scheherazade.token_red[0]);
 }
 
 static void rebuilt_thought(void) {

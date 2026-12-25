@@ -120,7 +120,7 @@
         "defense_value": 0,
         "move_value": 0,
         "energy_cost": 0,
-        "effect": "使用時失去1點生命"
+        "effect": "進入棄牌堆時失去0點生命，行動：從手牌棄掉此牌來獲得1點能量"
       },
       {
         "id": 132,
@@ -131,7 +131,7 @@
         "defense_value": 0,
         "move_value": 0,
         "energy_cost": 0,
-        "effect": "使用時失去2點生命"
+        "effect": "進入棄牌堆時失去1點生命，行動：從手牌棄掉此牌來獲得1點能量"
       },
       {
         "id": 133,
@@ -142,7 +142,7 @@
         "defense_value": 0,
         "move_value": 0,
         "energy_cost": 0,
-        "effect": "使用時失去3點生命"
+        "effect": "進入棄牌堆時失去2點生命，行動：從手牌棄掉此牌來獲得1點能量"
       }
     ],
     "match": [
@@ -151,11 +151,11 @@
         "name": "火柴",
         "level": 1,
         "type": "match",
-        "attack_value": 0,
-        "defense_value": 0,
-        "move_value": 0,
+        "attack_value": 1,
+        "defense_value": 1,
+        "move_value": 1,
         "energy_cost": 0,
-        "effect": "火柴女孩專用，使用時給予火柴女孩1點能量"
+        "effect": "可以當作通用牌打出，但是不算基本牌，也不會因此獲得能量，使用時給予火柴女孩1點能量"
       }
     ]
   },
@@ -355,6 +355,7 @@
           "level": 1,
           "type": "skill_move",
           "range": 0,
+          "range_adds_basic": true,
           "base_damage": 1,
           "energy_cost": 0,
           "effect": "射程O 傷害1，將你放置到與對手相鄰的格子"
@@ -365,6 +366,7 @@
           "level": 2,
           "type": "skill_move",
           "range": 1,
+          "range_adds_basic": true,
           "base_damage": 2,
           "energy_cost": 2,
           "effect": "射程1+O 傷害2，將你放置到與對手相鄰的格子"
@@ -375,6 +377,7 @@
           "level": 3,
           "type": "skill_move",
           "range": 2,
+          "range_adds_basic": true,
           "base_damage": 3,
           "energy_cost": 4,
           "effect": "射程2+O 傷害3，將你放置到與對手相鄰的格子"
@@ -811,6 +814,7 @@
           "level": 1,
           "type": "skill_move",
           "range": 0,
+          "range_adds_basic": true,
           "base_damage": 1,
           "energy_cost": 0,
           "effect": "射程O 傷害1，你可以失去1點生命來移除你手牌或棄牌堆中的一張牌"
@@ -821,6 +825,7 @@
           "level": 2,
           "type": "skill_move",
           "range": 0,
+          "range_adds_basic": true,
           "base_damage": 2,
           "energy_cost": 2,
           "effect": "射程O 傷害2，你可以失去1點生命來移除你手牌或棄牌堆中的一張牌，持續：在你下個回合開始階段，如果對手超出射程4-O，對他造成4點傷害"
@@ -831,6 +836,7 @@
           "level": 3,
           "type": "skill_move",
           "range": 0,
+          "range_adds_basic": true,
           "base_damage": 3,
           "energy_cost": 4,
           "effect": "射程O 傷害3，你可以失去1點生命來移除你手牌或棄牌堆中的一張牌，持續：在你下個回合開始階段，如果對手超出射程4-O，對他造成6點傷害"
@@ -1151,6 +1157,7 @@
           "level": 1,
           "type": "skill_move",
           "range": 1,
+          "range_adds_basic": true,
           "base_damage": 1,
           "energy_cost": 0,
           "effect": "射程1+O 傷害X+1，X等於你與對手之間格子數量"
@@ -1161,6 +1168,7 @@
           "level": 2,
           "type": "skill_move",
           "range": 2,
+          "range_adds_basic": true,
           "base_damage": 1,
           "energy_cost": 2,
           "effect": "射程2+O 傷害X+1，X等於你與對手之間格子數量"
@@ -1171,6 +1179,7 @@
           "level": 3,
           "type": "skill_move",
           "range": 3,
+          "range_adds_basic": true,
           "base_damage": 1,
           "energy_cost": 4,
           "effect": "射程3+O 傷害X+1，X等於你與對手之間格子數量"

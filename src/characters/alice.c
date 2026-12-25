@@ -35,13 +35,9 @@ static int basic_bonus(const game* g, int me, enum tf_slot slot) {
 static void skill(game* g, int me, const tf_use* use) {
     switch (use->slot) {
         case TF_ATTACK:
-            if (tf_in_range(g, me, use->level)) {
-                g->shown.size = 0;
-                tf_then(g, TF_SHOW_CARD, tf_enemy(g, me), 2 + use->level, 0, 0);
-                tf_then(g, TF_DO_ALICE_STRIKE, me, 0, 0, 0);
-                tf_then(g, TF_COPY_SHOWN, me, 0, 0, 0);
-            }
-            if (!is(g, me, TF_RED_QUEEN)) tf_then(g, TF_BECOME, me, TF_RED_QUEEN, 0, 0);
+            g->shown.size = 0;
+            tf_then(g, TF_SHOW_CARD, tf_enemy(g, me), 2 + use->level, 0, 0);
+            tf_then(g, TF_DO_ALICE_STRIKE, me, 0, 0, 0);
             break;
         case TF_DEFENSE:
             tf_gain_defense(g, me, use->level);
@@ -73,8 +69,9 @@ static void ultimate(game* g, int me, tf_card card) {
         p->alice.parties_in_a_row++;
     } else if (card == WONDERFUL_DAY) {
         p->alice.wonderful_day = true;
-    } else if (tf_strike(g, me, 3, 3)) {
+    } else {
         tf_then(g, TF_SEND_CARD, me, 5, 0, 0);
+        tf_strike(g, me, 3, 3);
     }
 }
 
@@ -116,9 +113,12 @@ const character_ops tf_alice = {
     .status = status,
 };
 
+// The number of cards shown decides about the damage, which still comes last.
 void tf_run_alice_strike(game* g, tf_step step) {
-    int level = g->use.level, missing = 2 + level - g->shown.size;
-    tf_strike(g, step.player, level, level + missing * g->use.o);
+    int me = step.player, level = g->use.level, missing = 2 + level - g->shown.size;
+    tf_then(g, TF_COPY_SHOWN, me, 0, 0, 0);
+    if (!is(g, me, TF_RED_QUEEN)) tf_then(g, TF_BECOME, me, TF_RED_QUEEN, 0, 0);
+    tf_strike(g, me, level, level + missing * g->use.o);
 }
 
 // ---------------------------------------------------------------- decisions

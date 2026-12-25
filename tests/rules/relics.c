@@ -117,9 +117,11 @@ static void snicker_snack(void) {
     answer(TF_USE_RELIC, 1);
     answer(TF_TRIM, 1);
     answer(TF_TRIM, -1);
+    give(0, CARD_MATCH);
+    CHECK(!tf_is_legal(&g, 1));
     answer(TF_TRIM, 0);
     CHECK_EQUAL(tf_state(&g), TF_MENU);
-    CHECK_EQUAL(ME->hand.size, 0);
+    CHECK_EQUAL(ME->hand.size, 1);
     CHECK_EQUAL(ME->discard.size, 1);
     CHECK_EQUAL(count_of(&g.removed, CARD_ATTACK_1), 1);
     CHECK_EQUAL(count_of(&g.removed, CARD_MOVE_1), 1);
@@ -165,6 +167,16 @@ static void alakazam(void) {
     CHECK_EQUAL(ME->play.at[0], CARD_LITTLE_RED_HOOD_ATTACK_1);
     CHECK_EQUAL(ME->discard.size, 0);
     CHECK_EQUAL(ME->energy, 0);
+
+    relic_scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    g.relic[4] = CARD_RELIC_WAND;
+    stand(4, 6);
+    give(0, CARD_LITTLE_RED_HOOD_ATTACK_1);
+    CHECK(!tf_is_legal(&g, 11));
+    give(0, CARD_LITTLE_RED_HOOD_ATTACK_2);
+    answer(TF_MENU, 11);
+    CHECK(!tf_is_legal(&g, 1));
+    CHECK(tf_is_legal(&g, 2));
 }
 
 static void fairest_of_all(void) {

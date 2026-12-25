@@ -14,7 +14,7 @@ static uint32_t draw_number(uint64_t* state, uint32_t bound) {
 static int card_worth(tf_card card) {
     const tf_card_info* info = tf_info(card);
     switch (info->type) {
-        case TF_CARD_POISON: return -4 * info->level;
+        case TF_CARD_POISON: return 1 - 4 * info->level;
         case TF_CARD_MATCH: return -4;
         case TF_CARD_ULTIMATE: return 14;
         case TF_CARD_GENERAL: return 3;
@@ -30,7 +30,7 @@ static int menu_weight(const game* g, int me, int32_t value) {
     int energy = g->players[me].energy;
     switch (value) {
         case 0: return 0;
-        case 1: return close ? 30 : 4;
+        case 1: return 30;
         case 2: return g->players[me].defense < g->players[me].max_defense ? 10 : 3;
         case 3: return close ? 2 : 30;
         case 4: return close ? 40 : 12;

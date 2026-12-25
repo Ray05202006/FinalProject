@@ -39,12 +39,12 @@ static void enemy_shows_cards(void) {
     CHECK_EQUAL(tf_actor(&g), 1);
     answer(TF_SHOW_CARD, 1);
     answer(TF_SHOW_CARD, 0);
-    CHECK_LOSS(FOE, 1 + 2 * 2);
     answer(TF_COPY_SHOWN, 1);
     CHECK_EQUAL(ME->discard.at[ME->discard.size - 1], CARD_ATTACK_2);
     CHECK_EQUAL(FOE->hand.size, 3);
     answer(TF_BECOME, 1);
     CHECK_EQUAL(ME->alice.identity, TF_RED_QUEEN);
+    CHECK_LOSS(FOE, 1 + 2 * 2);
 }
 
 static void trick_swaps_a_basic_card(void) {

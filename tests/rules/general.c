@@ -1,14 +1,64 @@
 #include "rules.h"
 
-static void attacks_need_range_but_always_give_energy(void) {
+static void attacks_need_an_enemy_in_range(void) {
     scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
     play_action(1, CARD_ATTACK_2);
     CHECK_LOSS(FOE, 2);
     CHECK_EQUAL(ME->energy, 2);
+    stand(3, 5);
+    give(0, CARD_GENERAL);
+    CHECK(!tf_is_legal(&g, 1));
+    CHECK(tf_is_legal(&g, 2));
+    CHECK(tf_is_legal(&g, 3));
+}
+
+static void skills_need_an_enemy_in_range(void) {
+    scene(TF_SNOW_WHITE, TF_LITTLE_RED_HOOD);
+    stand(3, 5);
+    give(0, CARD_SNOW_WHITE_ATTACK_3);
+    give(0, CARD_ATTACK_3);
+    CHECK(!tf_is_legal(&g, 4));
+    // The basic card can be what makes the range long enough.
+    give(0, CARD_SNOW_WHITE_MOVE_1);
+    give(0, CARD_MOVE_1);
+    CHECK(!tf_is_legal(&g, 4));
+    give(0, CARD_MOVE_2);
+    answer(TF_MENU, 4);
+    CHECK(!tf_is_legal(&g, 1));
+    answer(TF_CHOOSE_SKILL, 3);
+    CHECK(!tf_is_legal(&g, 4));
+    answer(TF_PAY_BASIC, 5);
+    answer(TF_STEP_BESIDE, 1);
+    CHECK_LOSS(FOE, 1);
+
+    scene(TF_MULAN, TF_LITTLE_RED_HOOD);
+    stand(0, 8);
+    play_skill(CARD_MULAN_DEFENSE_1, CARD_DEFENSE_2);
+    CHECK_EQUAL(ME->defense, 2);
+
+    scene(TF_SLEEPING_BEAUTY, TF_LITTLE_RED_HOOD);
+    stand(1, 5);
+    unlock(0, CARD_SLEEPING_BEAUTY_META_ATTACK);
+    give(0, CARD_SLEEPING_BEAUTY_MOVE_2);
+    CHECK(!tf_is_legal(&g, 4));
     stand(2, 5);
-    play_action(1, CARD_ATTACK_3);
-    CHECK_LOSS(FOE, 2);
-    CHECK_EQUAL(ME->energy, 5);
+    CHECK(tf_is_legal(&g, 4));
+}
+
+static void ultimates_need_an_enemy_in_range(void) {
+    scene(TF_SNOW_WHITE, TF_LITTLE_RED_HOOD);
+    stand(3, 5);
+    give(0, CARD_SNOW_WHITE_ULTIMATE_1);
+    CHECK(!tf_is_legal(&g, 5));
+    give(0, CARD_SNOW_WHITE_ULTIMATE_3);
+    answer(TF_MENU, 5);
+    CHECK(!tf_is_legal(&g, 1));
+    CHECK(tf_is_legal(&g, 2));
+
+    scene(TF_KAGUYA, TF_LITTLE_RED_HOOD);
+    stand(0, 8);
+    give(0, CARD_KAGUYA_ULTIMATE_2);
+    CHECK(tf_is_legal(&g, 5));
 }
 
 static void defense_is_capped_and_absorbs_damage(void) {
@@ -116,7 +166,9 @@ static void cancelling_changes_nothing(void) {
 }
 
 void test_general(void) {
-    attacks_need_range_but_always_give_energy();
+    attacks_need_an_enemy_in_range();
+    skills_need_an_enemy_in_range();
+    ultimates_need_an_enemy_in_range();
     defense_is_capped_and_absorbs_damage();
     moves_go_past_the_enemy_but_never_on_top();
     general_cards_count_as_level_one();

@@ -33,9 +33,8 @@ static void only_the_own_lane_is_in_reach(void) {
     team_scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE, TF_MULAN, TF_ALICE);
     stand(2, 6);
     OTHER_FOE->cell = 3;
-    play_action(1, CARD_ATTACK_3);
-    CHECK_LOSS(FOE, 0);
-    CHECK_LOSS(OTHER_FOE, 0);
+    give(0, CARD_ATTACK_3);
+    CHECK(!tf_is_legal(&g, 1));
     play_action(3, CARD_MOVE_1);
     answer(TF_MOVE_DIRECTION, 1);
     CHECK_EQUAL(ME->cell, 3);
@@ -114,7 +113,7 @@ static void the_last_two_meet_in_one_lane(void) {
 
 static void dying_in_the_own_turn_ends_it(void) {
     team_scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE, TF_MULAN, TF_KAGUYA);
-    ME->life = 3;
+    ME->life = 2;
     give(0, CARD_POISON_3);
     answer(TF_MENU, 9);
     answer(TF_USE_POISON, 1);
@@ -174,6 +173,21 @@ static void a_bot_does_not_see_its_partners_hand(void) {
     CHECK(changed);
 }
 
+static void judgment_and_instinct_stay_in_the_lane(void) {
+    team_scene(TF_KAGUYA, TF_SNOW_WHITE, TF_MULAN, TF_ALICE);
+    play_ultimate(CARD_KAGUYA_ULTIMATE_2);
+    unlock(0, CARD_KAGUYA_META_MOVE);
+    CHECK(tf_is_legal(&g, 7));
+    FOE->life = 0;  // from the next card on, the other opponent is meant
+    play_action(2, CARD_DEFENSE_1);
+    CHECK_EQUAL(tf_enemy(&g, 0), 3);
+    CHECK(!tf_is_legal(&g, 7));
+    int life = OTHER_FOE->life;
+    pass();
+    while (g.turn_player != 0) pass();
+    CHECK_EQUAL(OTHER_FOE->life, life);
+}
+
 void test_teams(void) {
     four_players_start_in_two_lanes();
     only_the_own_lane_is_in_reach();
@@ -185,4 +199,5 @@ void test_teams(void) {
     things_of_the_defeated_leave_the_game();
     destiny_reaches_both_opponents();
     a_bot_does_not_see_its_partners_hand();
+    judgment_and_instinct_stay_in_the_lane();
 }

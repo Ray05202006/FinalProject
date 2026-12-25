@@ -19,9 +19,9 @@ static void defense_rides_a_tentacle(void) {
     tentacle(0, 5);
     tentacle(1, 8);
     play_skill(CARD_MERMAID_DEFENSE_2, CARD_DEFENSE_3);
-    CHECK_LOSS(FOE, 3);
     CHECK(!tf_is_legal(&g, 1));
     answer(TF_RIDE_TENTACLE, 2);
+    CHECK_LOSS(FOE, 3);
     CHECK_EQUAL(ME->cell, 8);
     CHECK_EQUAL(ME->defense, 2);
 }

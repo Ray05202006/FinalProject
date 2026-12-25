@@ -74,6 +74,9 @@ typedef struct {
     void (*played_basic)(game* g, int me, tf_card card, enum tf_slot slot);
     int (*basic_bonus)(const game* g, int me, enum tf_slot slot);
 
+    // How much farther a skill can reach at most, by means of other cards in the
+    // hand. skill_index is where the skill lies in the hand, or -1.
+    int (*extra_range)(const game* g, int me, tf_card skill, int skill_index);
     void (*before_use)(game* g, int me);
     void (*after_use)(game* g, int me);
     bool (*attacks_anywhere)(const game* g, int me);
@@ -134,6 +137,8 @@ int tf_confiscate(game* g, int pid, tf_card card);
 // Values of TF_CHOICE_CARD: hand card n or discard card -n.
 tf_card tf_card_at(const player* p, int32_t value);
 tf_card tf_take_card_at(player* p, int32_t value);
+// Whether there is such a card and an effect may remove it from the game. Matches stay.
+bool tf_can_remove(const player* p, int32_t value);
 
 // ---------------------------------------------------------------- supplies
 
@@ -151,16 +156,25 @@ enum tf_slot tf_skill_slot(tf_card skill);
 // Value of a card played in the slot, or -1 when it cannot be played there.
 int tf_basic_value(const game* g, int pid, tf_card card, enum tf_slot slot);
 int tf_basic_energy(const game* g, int pid, tf_card card, enum tf_slot slot);
-bool tf_has_basic(const game* g, int pid, enum tf_slot slot, int except_index);
+bool tf_has_basic(const game* g, int pid, enum tf_slot slot);
 bool tf_can_bleed(const game* g, int pid, int level);
 bool tf_can_skip_basic(const game* g, int pid);
+// Whether the enemy is close enough for the skill at the hand index when the basic
+// card played with it is worth o.
+bool tf_skill_reaches(const game* g, int pid, int skill_index, int o);
+// Whether something in the hand can go with the skill so that it reaches the enemy.
 bool tf_can_pay(const game* g, int pid, int skill_index);
+// The same, but only with a basic card or with life.
+bool tf_can_pay_basic(const game* g, int pid, int skill_index);
 void tf_play_from_hand(game* g, int pid, int index);
 // Uses the skill at the hand index. paid_index is -1 when no card pays for it.
 void tf_begin_skill(game* g, int pid, int skill_index, int paid_index, int o);
+// Whether an action or a skill that was used once could be used again from here.
+bool tf_can_repeat(const game* g, int pid, const tf_use* use);
+// Attack actions need an enemy in range; the others can always be used.
+bool tf_action_reaches(const game* g, int pid, enum tf_slot slot);
 // Carries out g->use once more, without cards.
 void tf_repeat_use(game* g, int pid);
-bool tf_has_skill_card(const player* p);
 void tf_make_lasting(game* g, int pid);
 // Anything but an action or a skill breaks the link to the one before it.
 void tf_did_something_else(game* g);
@@ -174,9 +188,11 @@ bool tf_can_use_relic(const game* g, int pid);
 // ---------------------------------------------------------------- combat
 
 bool tf_in_range(const game* g, int pid, int range);
+// Damage is a step of its own. A card schedules it after its other effects, because
+// the enemy may only answer it when the card is done.
 void tf_damage(game* g, int source, int target, int amount);
-// Damages the enemy when the range reaches; false when it does not.
-bool tf_strike(game* g, int pid, int range, int amount);
+// Damages the enemy when the range reaches.
+void tf_strike(game* g, int pid, int range, int amount);
 int tf_lose_life(game* g, int pid, int amount);
 void tf_heal(game* g, int pid, int amount);
 void tf_gain_defense(game* g, int pid, int amount);

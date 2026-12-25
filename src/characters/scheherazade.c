@@ -59,9 +59,9 @@ static void turn_start(game* g, int me) {
 
 // Lifts cards from the enemy's deck so that they can be looked at.
 static void reveal(game* g, int me, int count) {
-    player* enemy = &g->players[tf_enemy(g, me)];
-    for (int i = 0; i < count && enemy->deck.size > 0; i++) {
-        tf_push(&g->revealed, tf_take_top(&enemy->deck));
+    int enemy = tf_enemy(g, me);
+    for (int i = 0; i < count && tf_ready_deck(g, enemy); i++) {
+        tf_push(&g->revealed, tf_take_top(&g->players[enemy].deck));
         tf_log(g, "展示對手的 %s", tf_info(g->revealed.at[g->revealed.size - 1])->name);
     }
 }
@@ -71,7 +71,8 @@ static void skill(game* g, int me, const tf_use* use) {
     player* p = &g->players[me];
     switch (use->slot) {
         case TF_ATTACK:
-            if (tf_strike(g, me, use->level, use->level + use->o)) tf_then(g, TF_FLIP_TOKEN, me, use->level, 0, 0);
+            tf_then(g, TF_FLIP_TOKEN, me, use->level, 0, 0);
+            tf_strike(g, me, use->level, use->level + use->o);
             break;
         case TF_DEFENSE:
             tf_gain_defense(g, me, use->o);
@@ -79,13 +80,13 @@ static void skill(game* g, int me, const tf_use* use) {
             tf_make_lasting(g, me);
             break;
         default:
-            if (!tf_strike(g, me, use->level, use->level)) break;
             reveal(g, me, use->o);
             for (int i = 0; i < g->revealed.size; i++) {
                 int token = find_token(g, me, supply_of(g, enemy, g->revealed.at[i]), false);
                 if (token >= 0) p->scheherazade.token_red[token] = true;
             }
             tf_then(g, TF_KEEP_REVEALED, me, enemy, 0, 0);
+            tf_strike(g, me, use->level, use->level);
             break;
     }
 }
@@ -97,7 +98,6 @@ static void after_use(game* g, int me) {
 }
 
 static void ultimate(game* g, int me, tf_card card) {
-    if (!tf_in_range(g, me, 3)) return;
     if (card == SYSTEM_DELETE || card == CANNOT_ESCAPE) {
         tf_then(g, TF_ERASE_SUPPLY, me, card, 0, 0);
         tf_then(g, TF_DO_STRIKE, me, 3, 3, 0);

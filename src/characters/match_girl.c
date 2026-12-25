@@ -41,7 +41,7 @@ static void plant(game* g, int me, int count) {
 }
 
 static void before_use(game* g, int me) {
-    if (g->use.kind == TF_USE_ULTIMATE || g->use.slot != TF_ATTACK || !tf_in_range(g, me, 1)) return;
+    if (g->use.kind == TF_USE_ULTIMATE || g->use.slot != TF_ATTACK) return;
     if (tf_metas(&g->players[me], PAINFUL_RITUAL)) g->use.bonus = (int16_t)(g->use.bonus + take_back(g, me, 1) * 2);
     if (g->use.kind == TF_USE_SKILL) tf_then(g, TF_BOOST, me, 0, 0, 0);
 }
@@ -55,7 +55,8 @@ static void skill(game* g, int me, const tf_use* use) {
             if (tf_metas(&g->players[me], INDULGENT_DESIRE)) tf_then(g, TF_DO_DRAW, me, take_back(g, me, 1), 0, 0);
             break;
         default:
-            if (tf_strike(g, me, use->level, use->level)) tf_then(g, TF_RECYCLE_MATCHES, me, use->o, use->level, 0);
+            tf_then(g, TF_RECYCLE_MATCHES, me, use->o, use->level, 0);
+            tf_strike(g, me, use->level, use->level);
             break;
     }
 }
@@ -84,7 +85,7 @@ static void ultimate(game* g, int me, tf_card card) {
         tf_strike(g, me, 1, (g->players[me].energy + 1) / 2);
     } else if (card == CURSE_OF_GREED) {
         tf_then(g, TF_CURSE, me, 0, 0, 0);
-    } else if (tf_in_range(g, me, 3)) {
+    } else {
         int before = tf_count(&g->players[enemy].discard, CARD_MATCH);
         tf_mill(g, enemy, 6);
         tf_strike(g, me, 3, tf_count(&g->players[enemy].discard, CARD_MATCH) - before);

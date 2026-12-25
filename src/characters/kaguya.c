@@ -34,7 +34,7 @@ static void played_basic(game* g, int me, tf_card card, enum tf_slot slot) {
 // Defense cards on top of the deck go to the hand; the rest wait for a decision.
 static void reveal(game* g, int me, int count) {
     player* p = &g->players[me];
-    for (int i = 0; i < count && p->deck.size > 0; i++) {
+    for (int i = 0; i < count && tf_ready_deck(g, me); i++) {
         tf_card card = tf_take_top(&p->deck);
         tf_log(g, "輝夜姬展示 %s", tf_info(card)->name);
         tf_push(tf_info(card)->type == TF_CARD_DEFENSE ? &p->hand : &g->revealed, card);
@@ -51,20 +51,22 @@ static void skill(game* g, int me, const tf_use* use) {
             reveal(g, me, use->level);
             break;
         default:
-            tf_strike(g, me, use->o, use->level);
             tf_then(g, TF_PURGE, me, 0, 0, 0);
+            tf_strike(g, me, use->o, use->level);
             if (use->level > 1) tf_make_lasting(g, me);
             break;
     }
 }
 
+// All of them mean an enemy in her own lane.
 static void lasting(game* g, int me, tf_lasting effect) {
+    if (!tf_same_lane(g, me, tf_enemy(g, me))) return;
     int enemy = tf_enemy(g, me), level = tf_info(effect.card)->level;
     if (effect.card == DESTINED_JUDGMENT) {
         tf_lose_life(g, enemy, g->players[me].defense - g->players[enemy].defense);
     } else if (effect.card == RESTLESS_BLOOD) {
         tf_then(g, TF_PULL_BESIDE, me, 1, 0, 0);
-    } else if (effect.card != BAMBOO_BLADE && tf_same_lane(g, me, enemy) && tf_distance(g, me, enemy) > 4 - effect.o) {
+    } else if (effect.card != BAMBOO_BLADE && tf_distance(g, me, enemy) > 4 - effect.o) {
         tf_damage(g, me, enemy, level * 2);
     }
 }
@@ -97,7 +99,7 @@ static bool unlock(game* g, int me, tf_card card) {
 static bool can_use_metamorphosis(const game* g, int me, int index) {
     const player* p = &g->players[me];
     return p->metamorphosis.at[index] == SPIRITUAL_INSTINCT && !p->kaguya.instinct_used &&
-           g->players[tf_enemy(g, me)].defense < p->defense;
+           tf_same_lane(g, me, tf_enemy(g, me)) && g->players[tf_enemy(g, me)].defense < p->defense;
 }
 
 static void use_metamorphosis(game* g, int me, int index) {
@@ -135,7 +137,7 @@ const character_ops tf_kaguya = {
 
 bool tf_legal_purge(const game* g, tf_step step, int32_t value) {
     const player* p = &g->players[step.player];
-    return value == 0 || (p->life > 1 && tf_card_at(p, value) != TF_NO_CARD);
+    return value == 0 || (p->life > 1 && tf_can_remove(p, value));
 }
 void tf_choose_purge(game* g, tf_step step, int32_t value) {
     if (value == 0) return;

@@ -34,7 +34,8 @@ def collect(data, relics):
     def add(card, identifier, kind, owner):
         row = dict(id=card["id"], identifier=identifier, kind=kind, owner=owner, name=card["name"],
                    text=card.get("effect", ""), level=card.get("level", 0), cost=card.get("energy_cost", 0),
-                   copies=card.get("copies", 0))
+                   copies=card.get("copies", 0), range=card.get("range", "TF_ANY_RANGE"),
+                   range_grows=str(card.get("range_adds_basic", False)).lower())
         if cards.setdefault(card["id"], row) is not row:
             sys.exit(f"card id {card['id']} is used twice")
 
@@ -74,10 +75,10 @@ def render(rows):
         ids += f"    {row['identifier']:<{width}} = {row['id']},  // {row['name']}\n"
     ids += f"    TF_CARD_COUNT = {len(rows) + 1},\n}};\n\n#endif\n"
     table = HEADER + '#include "tf/cards.h"\n\nconst tf_card_info tf_card_table[TF_CARD_COUNT] = {\n'
-    table += '    [TF_NO_CARD] = {"", "", TF_CARD_NONE, 0, 0, TF_NO_CHARACTER, 0},\n'
+    table += '    [TF_NO_CARD] = {"", "", TF_CARD_NONE, 0, 0, TF_NO_CHARACTER, 0, TF_ANY_RANGE, false},\n'
     for row in rows:
         table += (f"    [{row['identifier']}] = {{{quote(row['name'])}, {quote(row['text'])}, {row['kind']}, "
-                  f"{row['level']}, {row['cost']}, {row['owner']}, {row['copies']}}},\n")
+                  f"{row['level']}, {row['cost']}, {row['owner']}, {row['copies']}, {row['range']}, {row['range_grows']}}},\n")
     table += "};\n"
     return {IDS: ids, TABLE: table}
 

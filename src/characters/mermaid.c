@@ -47,8 +47,8 @@ static void skill(game* g, int me, const tf_use* use) {
             if (on_tentacle(g, me, me)) tf_gain_energy(g, me, use->level);
             break;
         case TF_DEFENSE:
-            if (on_tentacle(g, me, enemy)) tf_damage(g, me, enemy, use->o);
             tf_then(g, TF_RIDE_TENTACLE, me, use->level, 0, 0);
+            if (on_tentacle(g, me, enemy)) tf_damage(g, me, enemy, use->o);
             break;
         default:
             if (use->o > 0) tf_then(g, TF_PICK_TENTACLE, me, use->o, 0, 0);

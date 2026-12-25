@@ -90,6 +90,16 @@ static void ultimates(void) {
     answer(TF_MENU, 1);
     answer(TF_PLAY_BASIC, 1);
     CHECK_EQUAL(ME->hand.size, cards + 3);
+
+    // Six cards are the limit for the whole time, not for each attack.
+    ME->deck.size = 0;
+    while (ME->deck.size < 12) ME->deck.at[ME->deck.size++] = CARD_ATTACK_1;
+    for (int hit = 0; hit < 2; hit++) {
+        give(1, CARD_ATTACK_2);
+        answer(TF_MENU, 1);
+        answer(TF_PLAY_BASIC, 1);
+    }
+    CHECK_EQUAL(ME->hand.size, cards + 6);
 }
 
 void test_sleeping_beauty(void) {

@@ -70,7 +70,7 @@ typedef struct {
     struct {
         uint8_t tokens;
         bool awake;
-        bool daydream;
+        uint8_t daydream;                 // cards that it may still draw
         bool bled, gifted;                // once each turn
         uint8_t burst_count;
         struct {

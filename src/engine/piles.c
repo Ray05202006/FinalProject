@@ -127,6 +127,11 @@ tf_card tf_card_at(const player* p, int32_t value) {
     return index >= 0 && index < pile->size ? pile->at[index] : TF_NO_CARD;
 }
 
+bool tf_can_remove(const player* p, int32_t value) {
+    int type = tf_info(tf_card_at(p, value))->type;
+    return type != TF_CARD_NONE && type != TF_CARD_MATCH;
+}
+
 tf_card tf_take_card_at(player* p, int32_t value) {
     return value > 0 ? tf_take(&p->hand, value - 1) : tf_take(&p->discard, -value - 1);
 }

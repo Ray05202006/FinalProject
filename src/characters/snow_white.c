@@ -32,17 +32,19 @@ static void skill(game* g, int me, const tf_use* use) {
     int enemy = tf_enemy(g, me);
     switch (use->slot) {
         case TF_ATTACK:
-            if (tf_strike(g, me, 1, use->level + use->o)) tf_mill(g, enemy, use->level);
+            tf_mill(g, enemy, use->level);
+            tf_strike(g, me, 1, use->level + use->o);
             break;
         case TF_DEFENSE: {
-            if (!tf_strike(g, me, 1, use->level)) break;
             int count = tf_min(use->o, g->players[me].snow_white.poison.size);
             if (count > 0 && tf_metas(&g->players[me], FALLEN_CALAMITY)) tf_then(g, TF_BURY_POISON, me, count, 0, 0);
             else poison_discard(g, me, count);
+            tf_strike(g, me, 1, use->level);
             break;
         }
         default:
-            if (tf_strike(g, me, use->level - 1 + use->o, use->level)) tf_then(g, TF_STEP_BESIDE, me, 0, 0, 0);
+            tf_then(g, TF_STEP_BESIDE, me, 0, 0, 0);
+            tf_strike(g, me, use->level - 1 + use->o, use->level);
             break;
     }
 }
@@ -54,7 +56,8 @@ static void after_use(game* g, int me) {
 
 static void enemy_discarded(game* g, int me, int enemy, tf_card card, bool from_hand) {
     (void)from_hand;
-    if (tf_info(card)->type == TF_CARD_POISON) tf_lose_life(g, enemy, tf_metas(&g->players[me], PUREST_POISON));
+    if (tf_info(card)->type != TF_CARD_POISON) return;
+    tf_lose_life(g, enemy, tf_info(card)->level - 1 + tf_metas(&g->players[me], PUREST_POISON));
 }
 
 static void passed(game* g, int me, int mover, tf_move_reason reason) {
@@ -65,13 +68,14 @@ static void passed(game* g, int me, int mover, tf_move_reason reason) {
 static void ultimate(game* g, int me, tf_card card) {
     int enemy = tf_enemy(g, me);
     if (card == WRATH_OF_SEVEN_SNAKES) {
-        if (tf_in_range(g, me, 1)) tf_lose_life(g, enemy, poison_in_discard(g, enemy));
+        tf_lose_life(g, enemy, poison_in_discard(g, enemy));
     } else if (card == MIRROR_RAIN) {
-        if (!tf_strike(g, me, 1, 3)) return;
         tf_discard_hand(g, enemy);
         tf_draw(g, enemy, 4);
-    } else if (tf_strike(g, me, 3, 3)) {
+        tf_strike(g, me, 1, 3);
+    } else {
         tf_then(g, TF_BREW, me, 3, 0, 0);
+        tf_strike(g, me, 3, 3);
     }
 }
 
