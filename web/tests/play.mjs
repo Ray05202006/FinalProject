@@ -62,7 +62,8 @@ const readPage = () => ({
   cells: document.querySelectorAll(".cell.target").length,
   cards: document.querySelectorAll(".card.usable").length,
   lives: [...document.querySelectorAll(".seat .number strong")].map((life) => Number(life.textContent)),
-  overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  wider: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  higher: document.documentElement.scrollHeight - document.documentElement.clientHeight,
 });
 
 async function setUp(page, { character, teams, relics, customRelics }) {
@@ -154,7 +155,8 @@ async function play(browser, url, number) {
       check(mirror.choose(choices[followed]), `illegal choice ${choices[followed]}`);
     }
     check(problems.length === 0, problems[0]);
-    check(state.overflow <= 0, `the page is ${state.overflow} pixels too wide`);
+    check(state.wider <= 0, `the page is ${state.wider} pixels too wide`);
+    check(state.higher <= 0, `the page is ${state.higher} pixels too high`);
     if (state.over) break;
 
     const legal = mirror.legal();
