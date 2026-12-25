@@ -111,6 +111,16 @@ static void buying_costs_energy_and_reveals_metamorphosis(void) {
     CHECK_EQUAL(ME->discard.at[ME->discard.size - 1], CARD_LITTLE_RED_HOOD_ATTACK_2);
 }
 
+static void duels_have_fewer_basic_cards(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    CHECK_EQUAL(tf_supply_left(&g, 0, CARD_ATTACK_1), 12 - 2 * 3);
+    CHECK_EQUAL(tf_supply_left(&g, 0, CARD_MOVE_3), 12);
+    CHECK_EQUAL(tf_supply_left(&g, 0, CARD_GENERAL), 12);
+    team_scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE, TF_ALICE, TF_MULAN);
+    CHECK_EQUAL(tf_supply_left(&g, 0, CARD_ATTACK_1), 18 - 4 * 3);
+    CHECK_EQUAL(tf_supply_left(&g, 0, CARD_GENERAL), 18);
+}
+
 static void focus_removes_a_card_and_ends_the_turn(void) {
     scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
     give(0, CARD_ATTACK_1);
@@ -173,6 +183,7 @@ void test_general(void) {
     moves_go_past_the_enemy_but_never_on_top();
     general_cards_count_as_level_one();
     buying_costs_energy_and_reveals_metamorphosis();
+    duels_have_fewer_basic_cards();
     focus_removes_a_card_and_ends_the_turn();
     low_life_gives_one_ultimate_once();
     energy_and_defense_reset();

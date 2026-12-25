@@ -1,11 +1,11 @@
 game 8 1 1
-# turn=0 player=1 supply=12,18,18,12,18,18,12,18,18,18 rng=9e3779b97f4a7c16
+# turn=0 player=1 supply=6,12,12,6,12,12,6,12,12,12 rng=9e3779b97f4a7c16
   p0 桃樂絲 life=40/40 def=0/6 energy=0 cell=3 (連擊 TOKEN 0)
     deck=107,1,1,1,110,4,4,4,113,7,7,7 ultimates=116,117,118 skills=7,7,7
   p1 白雪公主 life=34/34 def=0/6 energy=0 cell=5 (中毒牌庫 18 張)
     deck=23,1,1,1,26,4,4,4,29,7,7,7 ultimates=32,33,34 skills=7,7,7
 PACK_ULTIMATE 3
-# turn=1 player=1 supply=12,18,18,12,18,18,12,18,18,18 rng=d5336963eefba1f9
+# turn=1 player=1 supply=6,12,12,6,12,12,6,12,12,12 rng=d5336963eefba1f9
   p0 桃樂絲 life=40/40 def=0/6 energy=0 cell=3 (連擊 TOKEN 0)
     hand=4,4,110,1,118,7 deck=1,1,7,4,107,113,7 ultimates=116,117 skills=7,7,7
   p1 白雪公主 life=34/34 def=0/6 energy=0 cell=5 (中毒牌庫 18 張)
@@ -18,7 +18,7 @@ PLAY_BASIC 3
 MENU 6
 BUY -3
 MENU 10
-# turn=2 player=0 supply=12,18,18,12,18,18,12,18,18,18 rng=d5336963eefba1f9
+# turn=2 player=0 supply=6,12,12,6,12,12,6,12,12,12 rng=d5336963eefba1f9
   p0 桃樂絲 life=39/40 def=0/6 energy=0 cell=3 (連擊 TOKEN 0)
     hand=4,4,110,1,118,7 deck=1,1,7,4,107,113,7 ultimates=116,117 skills=7,7,7
   p1 白雪公主 life=34/34 def=0/6 energy=0 cell=4 (中毒牌庫 18 張)
@@ -40,7 +40,7 @@ MOVE_DIRECTION 1
 MENU 6
 BUY 7
 MENU 10
-# turn=3 player=1 supply=12,18,18,12,18,18,10,18,18,18 rng=6526b0e96899feb6
+# turn=3 player=1 supply=6,12,12,6,12,12,4,12,12,12 rng=6526b0e96899feb6
   p0 桃樂絲 life=39/40 def=1/6 energy=0 cell=3 (連擊 TOKEN 0)
     hand=107,4,7,1,1,7 deck=118,4,7,7,4,7,113,110,1 ultimates=116,117 skills=7,7,7
   p1 白雪公主 life=32/34 def=0/6 energy=0 cell=4 (中毒牌庫 18 張)
@@ -56,7 +56,7 @@ BUY 2
 MENU 6
 BUY 7
 MENU 10
-# turn=4 player=0 supply=12,17,18,12,18,18,9,18,18,18 rng=cfc0659b6017cfb2
+# turn=4 player=0 supply=6,11,12,6,12,12,3,12,12,12 rng=cfc0659b6017cfb2
   p0 桃樂絲 life=39/40 def=0/6 energy=0 cell=3 (連擊 TOKEN 0)
     hand=107,4,7,1,1,7 deck=118,4,7,7,4,7,113,110,1 ultimates=116,117 skills=7,7,7
   p1 白雪公主 life=32/34 def=3/6 energy=0 cell=4 (中毒牌庫 18 張)
@@ -77,7 +77,7 @@ PLAY_BASIC 1
 MENU 6
 BUY -1
 MENU 10
-# turn=5 player=1 supply=12,17,18,12,18,18,9,18,18,18 rng=cfc0659b6017cfb2
+# turn=5 player=1 supply=6,11,12,6,12,12,3,12,12,12 rng=cfc0659b6017cfb2
   p0 桃樂絲 life=39/40 def=1/6 energy=0 cell=4 (連擊 TOKEN 0)
     hand=1,110,113,7,4,7 deck=118,4,7 discard=111,108,107,1,7,7,1,4 ultimates=116,117 skills=6,6,7
   p1 白雪公主 life=32/34 def=0/6 energy=0 cell=5 (中毒牌庫 18 張)
@@ -91,7 +91,7 @@ PLAY_BASIC 3
 MENU 6
 BUY 5
 MENU 10
-# turn=6 player=0 supply=12,17,18,12,17,18,9,18,18,18 rng=cfc0659b6017cfb2
+# turn=6 player=0 supply=6,11,12,6,11,12,3,12,12,12 rng=cfc0659b6017cfb2
   p0 桃樂絲 life=37/40 def=0/6 energy=0 cell=4 (連擊 TOKEN 0)
     hand=1,110,113,7,4,7 deck=118,4,7 discard=111,108,107,1,7,7,1,4 ultimates=116,117 skills=6,6,7
   p1 白雪公主 life=32/34 def=2/6 energy=0 cell=5 (中毒牌庫 18 張)
@@ -116,7 +116,7 @@ MOVE_DIRECTION 1
 MENU 6
 BUY 7
 MENU 10
-# turn=7 player=1 supply=12,17,18,12,17,18,8,18,18,18 rng=516f7aecd40a0d17
+# turn=7 player=1 supply=6,11,12,6,11,12,2,12,12,12 rng=516f7aecd40a0d17
   p0 桃樂絲 life=37/40 def=1/6 energy=0 cell=4 (連擊 TOKEN 0)
     hand=118,1,7,107,110,7 deck=7,4,113,7,1,4,7,111,7,111,4,108,1 meta=170 ultimates=116,117 skills=6,4,7
   p1 白雪公主 life=31/34 def=0/6 energy=0 cell=5 (中毒牌庫 18 張)
@@ -137,7 +137,7 @@ BUY -2
 MENU 6
 BUY 1
 MENU 10
-# turn=8 player=0 supply=11,17,18,12,17,18,8,18,18,18 rng=96af9ccb49675252
+# turn=8 player=0 supply=5,11,12,6,11,12,2,12,12,12 rng=96af9ccb49675252
   p0 桃樂絲 life=36/40 def=0/6 energy=0 cell=4 (連擊 TOKEN 0)
     hand=118,1,7,107,110,7 deck=7,4,113,7,1,4,7,111,7,111,4,108,1 meta=170 ultimates=116,117 skills=6,4,7
   p1 白雪公主 life=31/34 def=1/6 energy=0 cell=3 (中毒牌庫 18 張)
@@ -153,7 +153,7 @@ MOVE_DIRECTION -1
 MENU 6
 BUY 1
 MENU 10
-# turn=9 player=1 supply=10,17,18,12,17,18,7,18,18,18 rng=96af9ccb49675252
+# turn=9 player=1 supply=4,11,12,6,11,12,1,12,12,12 rng=96af9ccb49675252
   p0 桃樂絲 life=36/40 def=0/6 energy=0 cell=2 (連擊 TOKEN 0)
     hand=1,108,4,111,7,111 deck=7,4,113,7,1,4,7 discard=7,1,118,107,110,1,7,7 meta=170 ultimates=116,117 skills=6,4,7
   p1 白雪公主 life=31/34 def=0/6 energy=0 cell=3 (中毒牌庫 18 張)
@@ -167,7 +167,7 @@ CHOOSE_SKILL 1
 PAY_BASIC 3
 STEP_BESIDE -1
 MENU 10
-# turn=10 player=0 supply=10,17,18,12,17,18,7,18,18,18 rng=96af9ccb49675252
+# turn=10 player=0 supply=4,11,12,6,11,12,1,12,12,12 rng=96af9ccb49675252
   p0 桃樂絲 life=33/40 def=0/6 energy=0 cell=2 (連擊 TOKEN 0)
     hand=1,108,4,111,7,111 deck=7,4,113,7,1,4,7 discard=7,1,118,107,110,1,7,7 meta=170 ultimates=116,117 skills=6,4,7
   p1 白雪公主 life=31/34 def=0/6 energy=0 cell=1 (中毒牌庫 18 張)
@@ -194,7 +194,7 @@ PLAY_BASIC 1
 MENU 6
 BUY 10
 MENU 10
-# turn=11 player=1 supply=10,17,18,12,17,18,7,18,18,17 rng=b6962bd63ca40bcc
+# turn=11 player=1 supply=4,11,12,6,11,12,1,12,12,11 rng=b6962bd63ca40bcc
   p0 桃樂絲 life=33/40 def=1/6 energy=0 cell=2 (連擊 TOKEN 2)
     hand=113,4,7,1,108,1 deck=7,7,118,7,7,110,4,111,4,7,111,7,1,1,107,10 meta=170 ultimates=116,117 skills=6,4,7
   p1 白雪公主 life=26/34 def=0/6 energy=0 cell=1 (中毒牌庫 18 張)
@@ -203,7 +203,7 @@ MENU 1
 PLAY_BASIC 6
 PLAY_BASIC 1
 MENU 10
-# turn=12 player=0 supply=10,17,18,12,17,18,7,18,18,17 rng=b6962bd63ca40bcc
+# turn=12 player=0 supply=4,11,12,6,11,12,1,12,12,11 rng=b6962bd63ca40bcc
   p0 桃樂絲 life=31/40 def=0/6 energy=0 cell=2 (連擊 TOKEN 2)
     hand=113,4,7,1,108,1 deck=7,7,118,7,7,110,4,111,4,7,111,7,1,1,107,10 meta=170 ultimates=116,117 skills=6,4,7
   p1 白雪公主 life=26/34 def=0/6 energy=0 cell=1 (中毒牌庫 18 張)
@@ -223,7 +223,7 @@ PLAY_BASIC 2
 MENU 6
 BUY 4
 MENU 10
-# turn=13 player=1 supply=10,17,18,11,17,18,7,18,18,17 rng=b6962bd63ca40bcc
+# turn=13 player=1 supply=4,11,12,5,11,12,1,12,12,11 rng=b6962bd63ca40bcc
   p0 桃樂絲 life=31/40 def=1/6 energy=0 cell=1 (連擊 TOKEN 2)
     hand=10,107,1,1,7,111 deck=7,7,118,7,7,110,4,111,4,7 discard=114,4,113,108,1,7,1,4 meta=170 ultimates=116,117 skills=6,4,6
   p1 白雪公主 life=22/34 def=0/6 energy=0 cell=0 (中毒牌庫 18 張)
@@ -243,7 +243,7 @@ PLAY_BASIC 1
 MENU 6
 BUY -2
 MENU 10
-# turn=14 player=0 supply=10,17,18,11,17,18,7,18,18,17 rng=04a77c2028c99e18
+# turn=14 player=0 supply=4,11,12,5,11,12,1,12,12,11 rng=04a77c2028c99e18
   p0 桃樂絲 life=28/40 def=0/6 energy=0 cell=1 (連擊 TOKEN 2)
     hand=10,107,1,1,7,111 deck=7,7,131,110,4,7,118,7,111,4,7 discard=114,4,113,108,1,7,1,4 meta=170 ultimates=116,117 skills=6,4,6
   p1 白雪公主 life=22/34 def=1/6 energy=0 cell=0 (中毒牌庫 17 張)
@@ -260,7 +260,7 @@ BUY 8
 MENU 6
 BUY 1
 MENU 10
-# turn=15 player=1 supply=9,17,18,11,17,18,7,17,18,17 rng=04a77c2028c99e18
+# turn=15 player=1 supply=3,11,12,5,11,12,1,11,12,11 rng=04a77c2028c99e18
   p0 桃樂絲 life=28/40 def=0/6 energy=0 cell=1 (連擊 TOKEN 2)
     hand=7,4,111,7,118,7 deck=7,7,131,110,4 discard=114,4,113,108,1,7,1,4,8,1,107,111,1,1,10,7 meta=170 ultimates=116,117 skills=6,4,6
   p1 白雪公主 life=20/34 def=0/6 energy=0 cell=0 (中毒牌庫 17 張)
@@ -278,7 +278,7 @@ BUY 2
 MENU 6
 BUY 1
 MENU 10
-# turn=16 player=0 supply=8,16,18,11,17,18,7,17,18,17 rng=1bbcdcbfa53e0a81
+# turn=16 player=0 supply=2,10,12,5,11,12,1,11,12,11 rng=1bbcdcbfa53e0a81
   p0 桃樂絲 life=22/40 def=0/6 energy=0 cell=1 (連擊 TOKEN 2)
     hand=7,4,111,7,118,7 deck=4,131,110,7,7,131 discard=114,4,113,108,1,7,1,4,8,1,107,111,1,1,10,7 meta=170 ultimates=116,117 skills=6,4,6
   p1 白雪公主 life=20/34 def=0/6 energy=0 cell=0 (中毒牌庫 16 張)
@@ -301,7 +301,7 @@ MOVE_DIRECTION -1
 MENU 6
 BUY 5
 MENU 10
-# turn=17 player=1 supply=8,16,18,11,16,18,7,17,18,17 rng=8f27bfdd1384288e
+# turn=17 player=1 supply=2,10,12,5,10,12,1,11,12,11 rng=8f27bfdd1384288e
   p0 桃樂絲 life=22/40 def=0/6 energy=0 cell=1 (連擊 TOKEN 2)
     hand=110,131,4,1,8,7 deck=7,7,10,7,7,1,108,107,113,4,7,4,1,5,7,111,131,118,114,1,4,1,111 meta=170 ultimates=116,117 skills=6,4,6
   p1 白雪公主 life=19/34 def=0/6 energy=0 cell=0 (中毒牌庫 16 張)
@@ -322,7 +322,7 @@ BUY -3
 MENU 6
 BUY 7
 MENU 10
-# turn=18 player=0 supply=8,16,18,11,16,18,6,17,18,17 rng=c623af8783354e71
+# turn=18 player=0 supply=2,10,12,5,10,12,0,11,12,11 rng=c623af8783354e71
   p0 桃樂絲 life=18/40 def=0/6 energy=0 cell=1 (連擊 TOKEN 2)
     hand=110,131,4,1,8,7,116 deck=7,131,5,113,107,1,111,118,1,4,4,7,4,7,7,10,7,131,7,111,114,108,1,1 discard=131 meta=170 ultimates=117 skills=6,4,6
   p1 白雪公主 life=19/34 def=0/6 energy=0 cell=2 (中毒牌庫 14 張)
@@ -344,7 +344,7 @@ SPEND_COMBO 2
 MENU 6
 BUY -2
 MENU 10
-# turn=19 player=1 supply=8,16,18,11,16,18,6,17,18,17 rng=c623af8783354e71
+# turn=19 player=1 supply=2,10,12,5,10,12,0,11,12,11 rng=c623af8783354e71
   p0 桃樂絲 life=18/40 def=0/6 energy=0 cell=1 (連擊 TOKEN 0)
     hand=108,114,111,7,131,7 deck=7,131,5,113,107,1,111,118,1,4,4,7,4,7,7,10 discard=131,8,112,131,7,110,4,1,1,1,116 meta=170 ultimates=117 skills=6,3,6
   p1 白雪公主 life=13/34 def=0/6 energy=0 cell=2 (中毒牌庫 14 張)
@@ -366,7 +366,7 @@ PLAY_BASIC 1
 MENU 6
 BUY -1
 MENU 10
-# turn=20 player=0 supply=8,16,18,11,16,18,6,17,18,17 rng=fd1f9f31f2e67454
+# turn=20 player=0 supply=2,10,12,5,10,12,0,11,12,11 rng=fd1f9f31f2e67454
   p0 桃樂絲 life=12/40 def=0/6 energy=0 cell=1 (連擊 TOKEN 0)
     hand=108,114,111,7,131,7 deck=7,131,5,113,107,1,111,118,1,4,4,7,4,7,7,10 discard=131,8,112,131,7,110,4,1,1,1,116 meta=170 ultimates=117 skills=6,3,6
   p1 白雪公主 life=13/34 def=1/6 energy=0 cell=0 (中毒牌庫 14 張)
@@ -386,7 +386,7 @@ USE_POISON 1
 MENU 6
 BUY -1
 MENU 10
-# turn=21 player=1 supply=8,16,18,11,16,18,6,17,18,17 rng=fd1f9f31f2e67454
+# turn=21 player=1 supply=2,10,12,5,10,12,0,11,12,11 rng=fd1f9f31f2e67454
   p0 桃樂絲 life=12/40 def=1/6 energy=0 cell=1 (連擊 TOKEN 2)
     hand=7,4,7,4,4,1 deck=7,131,5,113,107,1,111,118 discard=131,8,112,131,7,110,4,1,1,1,116,7,131,108,7,114,7,108,111,10 meta=170,169 ultimates=117 skills=4,3,6
   p1 白雪公主 life=11/34 def=0/6 energy=0 cell=0 (中毒牌庫 14 張)
@@ -397,7 +397,7 @@ PLAY_BASIC 3
 MENU 6
 BUY 10
 MENU 10
-# turn=22 player=0 supply=8,16,18,11,16,18,6,17,18,16 rng=fd1f9f31f2e67454
+# turn=22 player=0 supply=2,10,12,5,10,12,0,11,12,10 rng=fd1f9f31f2e67454
   p0 桃樂絲 life=12/40 def=0/6 energy=0 cell=1 (連擊 TOKEN 2)
     hand=7,4,7,4,4,1 deck=7,131,5,113,107,1,111,118 discard=131,8,112,131,7,110,4,1,1,1,116,7,131,108,7,114,7,108,111,10 meta=170,169 ultimates=117 skills=4,3,6
   p1 白雪公主 life=11/34 def=2/6 energy=0 cell=0 (中毒牌庫 14 張)
@@ -411,7 +411,7 @@ PLAY_BASIC 2
 MENU 6
 BUY -1
 MENU 10
-# turn=23 player=1 supply=8,16,18,11,16,18,6,17,18,16 rng=fd1f9f31f2e67454
+# turn=23 player=1 supply=2,10,12,5,10,12,0,11,12,10 rng=fd1f9f31f2e67454
   p0 桃樂絲 life=12/40 def=3/6 energy=0 cell=1 (連擊 TOKEN 2)
     hand=118,111,1,107,113,5 deck=7,131 discard=131,8,112,131,7,110,4,1,1,1,116,7,131,108,7,114,7,108,111,10,109,7,7,1,4,4,4 meta=170,169 ultimates=117 skills=3,3,6
   p1 白雪公主 life=11/34 def=0/6 energy=0 cell=0 (中毒牌庫 14 張)
@@ -426,7 +426,7 @@ BURY_POISON 1
 MENU 6
 BUY -1
 MENU 10
-# turn=24 player=0 supply=8,16,18,11,16,18,6,17,18,16 rng=398e92a4f17b6c7e
+# turn=24 player=0 supply=2,10,12,5,10,12,0,11,12,10 rng=398e92a4f17b6c7e
   p0 桃樂絲 life=11/40 def=0/6 energy=0 cell=1 (連擊 TOKEN 2)
     hand=118,111,1,107,113,5 deck=131,7,131 discard=131,8,112,131,7,110,4,1,1,1,116,7,131,108,7,114,7,108,111,10,109,7,7,1,4,4,4 meta=170,169 ultimates=117 skills=3,3,6
   p1 白雪公主 life=11/34 def=0/6 energy=0 cell=0 (中毒牌庫 13 張)
@@ -438,7 +438,7 @@ SWAP_BASIC 0
 MENU 1
 PLAY_BASIC 2
 MENU 10
-# turn=25 player=1 supply=8,16,18,11,16,18,6,17,18,16 rng=9eb5438e5a156b33
+# turn=25 player=1 supply=2,10,12,5,10,12,0,11,12,10 rng=9eb5438e5a156b33
   p0 桃樂絲 life=11/40 def=0/6 energy=0 cell=1 (連擊 TOKEN 2)
     hand=7,131,108,7,7,8 deck=109,4,1,1,131,10,112,1,131,1,4,4,1,111,4,7,111,7,131,108,114,118,113,7,110,116,7,131,107,5 meta=170,169 ultimates=117 skills=3,3,6
   p1 白雪公主 life=8/34 def=0/6 energy=0 cell=0 (中毒牌庫 13 張)
@@ -454,7 +454,7 @@ PLAY_BASIC 1
 MENU 6
 BUY -3
 MENU 10
-# turn=26 player=0 supply=8,16,18,11,16,18,6,17,18,16 rng=2935874b44cff5a9
+# turn=26 player=0 supply=2,10,12,5,10,12,0,11,12,10 rng=2935874b44cff5a9
   p0 桃樂絲 life=1/40 def=0/6 energy=0 cell=1 (連擊 TOKEN 2)
     hand=7,131,108,7,7,8 deck=4,7,131,111,112,108,114,109,116,4,131,107,1,5,7,110,1,111,4,131,131,7,113,118,1,7,1,131,10,4,1 discard=132,132 meta=170,169 ultimates=117 skills=3,3,6
   p1 白雪公主 life=8/34 def=0/6 energy=0 cell=0 (中毒牌庫 10 張)
@@ -468,18 +468,18 @@ MOVE_DIRECTION -1
 MENU 6
 BUY -1
 MENU 6
-BUY 7
+BUY 4
 MENU 10
-# turn=27 player=1 supply=8,16,18,11,16,18,5,17,18,16 rng=2935874b44cff5a9
+# turn=27 player=1 supply=2,10,12,4,10,12,0,11,12,10 rng=2935874b44cff5a9
   p0 桃樂絲 life=1/40 def=0/6 energy=0 cell=1 (連擊 TOKEN 2)
-    hand=1,4,10,131,1,7 deck=4,7,131,111,112,108,114,109,116,4,131,107,1,5,7,110,1,111,4,131,131,7,113,118,1 discard=132,132,109,7,131,108,8,7,7,7 meta=170,169 ultimates=117 skills=2,3,6
+    hand=1,4,10,131,1,7 deck=4,7,131,111,112,108,114,109,116,4,131,107,1,5,7,110,1,111,4,131,131,7,113,118,1 discard=132,132,109,4,131,108,8,7,7,7 meta=170,169 ultimates=117 skills=2,3,6
   p1 白雪公主 life=8/34 def=0/6 energy=0 cell=0 (中毒牌庫 10 張)
     hand=30,32,7,7,1,7 deck=1,7 discard=10,23,26,29,24,4,4,24,30,27,1,1,27,4,31,7,28,5,2,2,1 meta=140,141,139 ultimates=33,34 skills=4,3,3
 MENU 1
 PLAY_BASIC 5
-# turn=27 player=1 supply=8,16,18,11,16,18,5,17,18,16 rng=2935874b44cff5a9
+# turn=27 player=1 supply=2,10,12,4,10,12,0,11,12,10 rng=2935874b44cff5a9
   p0 桃樂絲 life=0/40 def=0/6 energy=0 cell=1 (連擊 TOKEN 2)
-    hand=1,4,10,131,1,7 deck=4,7,131,111,112,108,114,109,116,4,131,107,1,5,7,110,1,111,4,131,131,7,113,118,1 discard=132,132,109,7,131,108,8,7,7,7 meta=170,169 ultimates=117 skills=2,3,6
+    hand=1,4,10,131,1,7 deck=4,7,131,111,112,108,114,109,116,4,131,107,1,5,7,110,1,111,4,131,131,7,113,118,1 discard=132,132,109,4,131,108,8,7,7,7 meta=170,169 ultimates=117 skills=2,3,6
   p1 白雪公主 life=8/34 def=0/6 energy=1 cell=0 (中毒牌庫 10 張)
     hand=30,32,7,7,7 deck=1,7 discard=10,23,26,29,24,4,4,24,30,27,1,1,27,4,31,7,28,5,2,2,1 play=1 meta=140,141,139 ultimates=33,34 skills=4,3,3
-result easy 8 1 1 winner=1 turns=27 steps=338 hash=fb68e4f08aa25dbe
+result easy 8 1 1 winner=1 turns=27 steps=338 hash=3832a970dd285a9d

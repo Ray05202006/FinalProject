@@ -143,7 +143,7 @@ bool tf_new_game(game* g, const tf_setup* setup) {
     g->player_count = setup->player_count;
     g->cells = (uint8_t)cells;
     g->winner = g->last_fallen = -1;
-    for (int card = 1; card <= TF_BASIC_CARDS; card++) g->supply[card] = 18;
+    for (int card = 1; card <= TF_BASIC_CARDS; card++) g->supply[card] = g->player_count == 2 ? 12 : 18;
     int first = (int)tf_random(g, g->player_count);
     for (int seat = 0; seat < g->player_count; seat++) g->turn_order[seat] = (int8_t)((first + seat) % g->player_count);
     g->turn_player = g->turn_order[0];
