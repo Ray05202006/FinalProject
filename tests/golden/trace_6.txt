@@ -1,565 +1,786 @@
-game 6 2 1
+game 6 1 1
 # turn=1 player=1 supply=12,18,18,12,18,18,12,18,18,18 rng=36fbefaa6fb125e4
   p0 美人魚 life=36/36 def=0/3 energy=0 cell=3 (觸手：4 )
     hand=4,7,86,1,7,4 deck=89,1,1,83,4,7 ultimates=92,93,94 skills=7,7,7
-  p1 睡美人 life=42/42 def=0/6 energy=0 cell=5 (覺醒 TOKEN 0（沉睡）)
-    hand=41,7,38,1 deck=35,1,7,4,1,7,4,4 ultimates=44,45,46 skills=7,7,7
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 2
-MENU 1
-PLAY_BASIC 2
-MENU 10
-# turn=2 player=0 supply=12,18,18,12,18,18,12,18,18,18 rng=36fbefaa6fb125e4
-  p0 美人魚 life=34/36 def=0/3 energy=0 cell=4 (觸手：4 )
-    hand=4,7,86,1,7,4 deck=89,1,1,83,4,7 ultimates=92,93,94 skills=7,7,7
-  p1 睡美人 life=42/42 def=0/6 energy=0 cell=5 (覺醒 TOKEN 0（沉睡）)
-    hand=4,4,7,1,4,7 deck=35,1 discard=38,41,7,1 ultimates=44,45,46 skills=7,7,7
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 6
-RIDE_TENTACLE 1
-MENU 2
-PLAY_BASIC 1
+  p1 白雪公主 life=34/34 def=0/6 energy=0 cell=5 (中毒牌庫 18 張)
+    hand=29,7,26,1 deck=23,1,7,4,1,7,4,4 ultimates=32,33,34 skills=7,7,7
 MENU 3
-PLAY_BASIC 1
 PLAY_BASIC 2
-MOVE_DIRECTION 1
-MENU 1
-PLAY_BASIC 1
-MENU 6
-BUY 8
-MENU 6
-BUY 1
-MENU 10
-# turn=3 player=1 supply=11,18,18,12,18,18,12,17,18,18 rng=36fbefaa6fb125e4
-  p0 美人魚 life=34/36 def=2/3 energy=0 cell=4 (觸手：4 )
-    hand=7,4,83,1,1,89 discard=8,1,86,4,4,7,7,1 ultimates=92,93,94 skills=7,7,7
-  p1 睡美人 life=41/42 def=0/6 energy=0 cell=5 (覺醒 TOKEN 1（沉睡）)
-    hand=4,4,7,1,4,7 deck=35,1 discard=38,41,7,1 ultimates=44,45,46 skills=7,7,7
-MENU 1
-PLAY_BASIC 4
-MENU 2
-PLAY_BASIC 4
-PLAY_BASIC 2
-PLAY_BASIC 1
-MENU 6
-BUY 2
-MENU 10
-# turn=4 player=0 supply=11,17,18,12,18,18,12,17,18,18 rng=6526b0e96899feb6
-  p0 美人魚 life=34/36 def=0/3 energy=0 cell=4 (觸手：4 )
-    hand=7,4,83,1,1,89 discard=8,1,86,4,4,7,7,1 ultimates=92,93,94 skills=7,7,7
-  p1 睡美人 life=41/42 def=3/6 energy=0 cell=5 (覺醒 TOKEN 1（沉睡）)
-    hand=1,35,41,7,38,2 deck=1,7,4,4,7,4,1 ultimates=44,45,46 skills=7,7,7
-MENU 2
-PLAY_BASIC 2
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 4
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-MOVE_TENTACLE -1
-MENU 1
-PLAY_BASIC 1
-MENU 6
-BUY -3
-MENU 10
-# turn=5 player=1 supply=11,17,18,12,18,18,12,17,18,18 rng=0c2f590e5eacc7dc
-  p0 美人魚 life=34/36 def=1/3 energy=0 cell=4 (觸手：3 )
-    hand=7,4,1,89,90,83 deck=7,8,86,1,7,1,4,4,1 ultimates=92,93,94 skills=7,7,6
-  p1 睡美人 life=41/42 def=0/6 energy=0 cell=5 (覺醒 TOKEN 1（沉睡）)
-    hand=1,35,41,7,38,2 deck=1,7,4,4,7,4,1 ultimates=44,45,46 skills=7,7,7
-MENU 3
-PLAY_BASIC 4
 MOVE_DIRECTION -1
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 1
-HURT_SELF 0
 MENU 1
 PLAY_BASIC 3
-MENU 10
-# turn=6 player=0 supply=11,17,18,12,18,18,12,17,18,18 rng=0c2f590e5eacc7dc
-  p0 美人魚 life=32/36 def=0/3 energy=0 cell=4 (觸手：3 )
-    hand=7,4,1,89,90,83 deck=7,8,86,1,7,1,4,4,1 ultimates=92,93,94 skills=7,7,6
-  p1 睡美人 life=41/42 def=0/6 energy=0 cell=5 (覺醒 TOKEN 1（沉睡）)
-    hand=1,4,7,4,4,7 deck=1 discard=41,38,7,35,1,2 ultimates=44,45,46 skills=7,7,7
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION 1
-MENU 1
-PLAY_BASIC 2
-MENU 2
-PLAY_BASIC 1
-MENU 6
-BUY 2
-MENU 10
-# turn=7 player=1 supply=11,16,18,12,18,18,12,17,18,18 rng=0c2f590e5eacc7dc
-  p0 美人魚 life=32/36 def=1/3 energy=0 cell=4 (觸手：3 )
-    hand=1,4,4,1,7,1 deck=7,8,86 discard=2,89,90,83,7,1,4 ultimates=92,93,94 skills=7,7,6
-  p1 睡美人 life=40/42 def=0/6 energy=0 cell=5 (覺醒 TOKEN 2（沉睡）)
-    hand=1,4,7,4,4,7 deck=1 discard=41,38,7,35,1,2 ultimates=44,45,46 skills=7,7,7
-MENU 1
-PLAY_BASIC 1
-MENU 2
-PLAY_BASIC 3
-PLAY_BASIC 3
-PLAY_BASIC 1
-MENU 6
-BUY 5
-MENU 3
-PLAY_BASIC 1
-PLAY_BASIC 1
-MOVE_DIRECTION -1
-MENU 6
-BUY -3
-MENU 6
-BUY 7
-MENU 10
-# turn=8 player=0 supply=11,16,18,12,17,18,11,17,18,18 rng=b338013354bf9102
-  p0 美人魚 life=32/36 def=0/3 energy=0 cell=4 (觸手：3 )
-    hand=1,4,4,1,7,1 deck=7,8,86 discard=2,89,90,83,7,1,4 ultimates=92,93,94 skills=7,7,6
-  p1 睡美人 life=40/42 def=3/6 energy=0 cell=3 (覺醒 TOKEN 2（沉睡）)
-    hand=1,7,4,4,35,38 deck=1,4,7,2,5,42,41,1,7,7 ultimates=44,45,46 skills=7,7,6
-MENU 2
-PLAY_BASIC 2
-PLAY_BASIC 2
-MENU 1
-PLAY_BASIC 1
-PLAY_BASIC 3
-PLAY_BASIC 1
-MENU 6
-BUY 8
-MENU 8
-TENTACLE_FUEL 1
-MOVE_TENTACLE 1
 MENU 6
 BUY -2
 MENU 10
-# turn=9 player=1 supply=11,16,18,12,17,18,11,16,18,18 rng=5a40a9584ad25a28
-  p0 美人魚 life=32/36 def=2/3 energy=0 cell=4 (觸手：4 )
-    hand=86,8,7,89,4,4 deck=1,1,90,1,8,1,4,7,87,2,83,7 ultimates=92,93,94 skills=7,6,6
-  p1 睡美人 life=40/42 def=0/6 energy=0 cell=3 (覺醒 TOKEN 2（沉睡）)
-    hand=1,7,4,4,35,38 deck=1,4,7,2,5,42,41,1,7,7 ultimates=44,45,46 skills=7,7,6
+# turn=2 player=0 supply=12,18,18,12,18,18,12,18,18,18 rng=36fbefaa6fb125e4
+  p0 美人魚 life=35/36 def=0/3 energy=0 cell=3 (觸手：4 )
+    hand=4,7,86,1,7,4 deck=89,1,1,83,4,7 ultimates=92,93,94 skills=7,7,7
+  p1 白雪公主 life=34/34 def=0/6 energy=0 cell=4 (中毒牌庫 18 張)
+    hand=4,4,7,1,4,7 deck=23,1 discard=27,29,26,7,1 ultimates=32,33,34 skills=7,6,7
 MENU 1
-PLAY_BASIC 1
-MENU 2
-PLAY_BASIC 3
-PLAY_BASIC 2
-MENU 10
-# turn=10 player=0 supply=11,16,18,12,17,18,11,16,18,18 rng=5a40a9584ad25a28
-  p0 美人魚 life=32/36 def=0/3 energy=0 cell=4 (觸手：4 )
-    hand=86,8,7,89,4,4 deck=1,1,90,1,8,1,4,7,87,2,83,7 ultimates=92,93,94 skills=7,6,6
-  p1 睡美人 life=40/42 def=2/6 energy=0 cell=3 (覺醒 TOKEN 2（沉睡）)
-    hand=7,7,1,41,42,5 deck=1,4,7,2 discard=7,35,38,1,4,4 ultimates=44,45,46 skills=7,7,6
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 5
-MENU 2
 PLAY_BASIC 4
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-MOVE_TENTACLE 1
-MENU 8
-TENTACLE_FUEL 1
-MOVE_TENTACLE -1
-MENU 10
-# turn=11 player=1 supply=11,16,18,12,17,18,11,16,18,18 rng=5a40a9584ad25a28
-  p0 美人魚 life=32/36 def=1/3 energy=0 cell=4 (觸手：4 )
-    hand=83,2,87,7,4,1 deck=1,1,90,1,8 discard=7,7,86,4,4,89,8 ultimates=92,93,94 skills=7,6,6
-  p1 睡美人 life=40/42 def=0/6 energy=0 cell=3 (覺醒 TOKEN 2（沉睡）)
-    hand=7,7,1,41,42,5 deck=1,4,7,2 discard=7,35,38,1,4,4 ultimates=44,45,46 skills=7,7,6
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 1
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-MENU 1
-PLAY_BASIC 1
 MENU 2
+PLAY_BASIC 5
 PLAY_BASIC 1
 MENU 6
-BUY 2
-MENU 10
-# turn=12 player=0 supply=11,15,18,12,17,18,11,16,18,18 rng=c4da5e0a42502b24
-  p0 美人魚 life=30/36 def=0/3 energy=0 cell=4 (觸手：4 )
-    hand=83,2,87,7,4,1 deck=1,1,90,1,8 discard=7,7,86,4,4,89,8 ultimates=92,93,94 skills=7,6,6
-  p1 睡美人 life=40/42 def=2/6 energy=0 cell=3 (覺醒 TOKEN 2（沉睡）)
-    hand=2,7,4,1,2,42 deck=7,5,1,1,4,38,35,4,7,7,41 ultimates=44,45,46 skills=7,7,6
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 5
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 2
-MENU 1
-PLAY_BASIC 2
-MENU 8
-TENTACLE_FUEL 1
-MOVE_TENTACLE -1
+BUY -1
+MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 1
+MOVE_DIRECTION 1
 MENU 6
-BUY 7
+BUY -3
 MENU 10
-# turn=13 player=1 supply=11,15,18,12,17,18,10,16,18,18 rng=cdab8c75b9187835
-  p0 美人魚 life=30/36 def=0/3 energy=0 cell=4 (觸手：3 )
-    hand=8,1,90,1,1,7 deck=1,2,89,87,8,4,4,7,7,4,83,7,86 ultimates=92,93,94 skills=7,6,6
-  p1 睡美人 life=36/42 def=0/6 energy=0 cell=3 (覺醒 TOKEN 6（覺醒）)
-    hand=2,7,4,1,2,42 deck=7,5,1,1,4,38,35,4,7,7,41 ultimates=44,45,46 skills=7,7,6
+# turn=3 player=1 supply=12,18,18,12,18,18,12,18,18,18 rng=36fbefaa6fb125e4
+  p0 美人魚 life=35/36 def=2/3 energy=0 cell=5 (觸手：4 )
+    hand=7,4,83,1,1,89 discard=84,90,86,1,4,4,7,7 ultimates=92,93,94 skills=6,7,6
+  p1 白雪公主 life=33/34 def=0/6 energy=0 cell=4 (中毒牌庫 18 張)
+    hand=4,4,7,1,4,7 deck=23,1 discard=27,29,26,7,1 ultimates=32,33,34 skills=7,6,7
+MENU 1
+PLAY_BASIC 4
+MENU 3
+PLAY_BASIC 5
+PLAY_BASIC 3
+MOVE_DIRECTION -1
 MENU 2
 PLAY_BASIC 3
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 2
-SPEND_AWAKEN 3
-MENU 1
-PLAY_BASIC 1
 PLAY_BASIC 2
 PLAY_BASIC 1
 MENU 6
 BUY 3
 MENU 10
-# turn=14 player=0 supply=11,15,17,12,17,18,10,16,18,18 rng=cdab8c75b9187835
-  p0 美人魚 life=21/36 def=0/3 energy=0 cell=4 (觸手：3 )
-    hand=8,1,90,1,1,7 deck=1,2,89,87,8,4,4,7,7,4,83,7,86 ultimates=92,93,94 skills=7,6,6
-  p1 睡美人 life=36/42 def=0/6 energy=0 cell=3 (覺醒 TOKEN 3（覺醒）)
-    hand=41,7,7,4,35,38 deck=7,5,1,1,4 discard=3,4,42,7,2,2,1 ultimates=44,45,46 skills=7,7,6
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-MOVE_TENTACLE -2
-MENU 1
+# turn=4 player=0 supply=12,18,17,12,18,18,12,18,18,18 rng=035e2aa2e7e47acb
+  p0 美人魚 life=35/36 def=0/3 energy=0 cell=5 (觸手：4 )
+    hand=7,4,83,1,1,89 discard=84,90,86,1,4,4,7,7 ultimates=92,93,94 skills=6,7,6
+  p1 白雪公主 life=33/34 def=3/6 energy=0 cell=2 (中毒牌庫 18 張)
+    hand=1,23,29,7,27,1 deck=4,1,4,7,26,7,4,3 ultimates=32,33,34 skills=7,6,7
+MENU 2
 PLAY_BASIC 2
-PLAY_BASIC 2
-PLAY_BASIC 1
 MENU 8
 TENTACLE_FUEL 1
+MOVE_TENTACLE 1
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 2
+MENU 1
+PLAY_BASIC 1
 MENU 6
-BUY 8
+BUY -3
 MENU 10
-# turn=15 player=1 supply=11,15,17,12,17,18,10,15,18,18 rng=cdab8c75b9187835
-  p0 美人魚 life=21/36 def=0/3 energy=0 cell=4 (觸手：2 )
-    hand=86,7,83,4,7,7 deck=1,2,89,87,8,4,4 discard=7,8,90,8,1,1,1 ultimates=92,93,94 skills=7,6,6
-  p1 睡美人 life=33/42 def=0/6 energy=0 cell=3 (覺醒 TOKEN 3（覺醒）)
-    hand=41,7,7,4,35,38 deck=7,5,1,1,4 discard=3,4,42,7,2,2,1 ultimates=44,45,46 skills=7,7,6
-MENU 2
+# turn=5 player=1 supply=12,18,17,12,18,18,12,18,18,18 rng=aa66d2c7ddf743f1
+  p0 美人魚 life=35/36 def=1/3 energy=0 cell=5 (觸手：5 )
+    hand=1,7,1,7,4,7 deck=90,86,84,89,4,1,90,4,83 meta=161 ultimates=92,93,94 skills=6,7,4
+  p1 白雪公主 life=33/34 def=0/6 energy=0 cell=2 (中毒牌庫 18 張)
+    hand=1,23,29,7,27,1 deck=4,1,4,7,26,7,4,3 ultimates=32,33,34 skills=7,6,7
+MENU 3
 PLAY_BASIC 4
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 2
 MOVE_DIRECTION 1
-MENU 6
-BUY -3
-MENU 10
-# turn=16 player=0 supply=11,15,17,12,17,18,10,15,18,18 rng=d67cbae12fe0c546
-  p0 美人魚 life=21/36 def=0/3 energy=0 cell=4 (觸手：2 )
-    hand=86,7,83,4,7,7 deck=1,2,89,87,8,4,4 discard=7,8,90,8,1,1,1 ultimates=92,93,94 skills=7,6,6
-  p1 睡美人 life=33/42 def=0/6 energy=0 cell=5 (覺醒 TOKEN 3（覺醒）)
-    hand=4,1,1,5,7,38 deck=42,7,1,4,35,4,3,7,41,2,2,7,42 meta=145 ultimates=44,45,46 skills=7,7,4
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 4
-RIDE_TENTACLE 1
-MENU 8
-TENTACLE_FUEL 1
-MOVE_TENTACLE -1
-MENU 3
-PLAY_BASIC 2
-PLAY_BASIC 2
-MOVE_DIRECTION 1
-MENU 6
-BUY -3
-MENU 10
-# turn=17 player=1 supply=11,15,17,12,17,18,10,15,18,18 rng=d67cbae12fe0c546
-  p0 美人魚 life=21/36 def=1/3 energy=0 cell=3 (觸手：1 )
-    hand=4,4,8,87,89,2 deck=1 discard=7,8,90,8,1,1,1,7,90,83,86,4,7,7 meta=161 ultimates=92,93,94 skills=7,6,4
-  p1 睡美人 life=33/42 def=0/6 energy=0 cell=5 (覺醒 TOKEN 3（覺醒）)
-    hand=4,1,1,5,7,38 deck=42,7,1,4,35,4,3,7,41,2,2,7,42 meta=145 ultimates=44,45,46 skills=7,7,4
-MENU 3
-PLAY_BASIC 5
-MOVE_DIRECTION -1
-MENU 1
-PLAY_BASIC 2
-PLAY_BASIC 2
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-SPEND_AWAKEN 3
-MENU 6
-BUY 10
-MENU 2
-PLAY_BASIC 1
-MENU 6
-BUY -2
-MENU 10
-# turn=18 player=0 supply=11,15,17,12,17,18,10,15,18,17 rng=d67cbae12fe0c546
-  p0 美人魚 life=20/36 def=0/3 energy=0 cell=3 (觸手：1 )
-    hand=4,4,8,87,89,2 deck=1 discard=7,8,90,8,1,1,1,7,90,83,86,4,7,7 meta=161 ultimates=92,93,94 skills=7,6,4
-  p1 睡美人 life=33/42 def=2/6 energy=0 cell=4 (覺醒 TOKEN 0（沉睡）)
-    hand=42,7,2,2,41,7 deck=42,7,1,4,35,4,3 discard=10,39,7,1,1,38,4,5 meta=145 ultimates=44,45,46 skills=7,6,4
-MENU 2
-PLAY_BASIC 2
-PLAY_BASIC 1
-MENU 6
-BUY 1
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-MOVE_TENTACLE 2
-MENU 1
-PLAY_BASIC 2
-MENU 6
-BUY 2
-MENU 10
-# turn=19 player=1 supply=10,14,17,12,17,18,10,15,18,17 rng=d109b718a0fcf2ff
-  p0 美人魚 life=20/36 def=2/3 energy=0 cell=3 (觸手：3 )
-    hand=1,7,8,90,4,7 deck=4,87,1,2,4,1,2,8,7,8,89,1,7,1,86,83,90 meta=161 ultimates=92,93,94 skills=7,6,4
-  p1 睡美人 life=33/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 0（沉睡）)
-    hand=42,7,2,2,41,7 deck=42,7,1,4,35,4,3 discard=10,39,7,1,1,38,4,5 meta=145 ultimates=44,45,46 skills=7,6,4
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 6
-MENU 1
-PLAY_BASIC 2
-PLAY_BASIC 2
-TAKE_ULTIMATE 3
 MENU 4
 CHOOSE_SKILL 2
 PAY_BASIC 1
-MENU 6
-BUY -2
+MENU 1
+PLAY_BASIC 3
 MENU 6
 BUY -1
 MENU 10
-# turn=20 player=0 supply=10,14,17,12,17,18,10,15,18,17 rng=d109b718a0fcf2ff
-  p0 美人魚 life=16/36 def=0/3 energy=0 cell=3 (觸手：3 )
-    hand=1,7,8,90,4,7 deck=4,87,1,2,4,1,2,8,7,8,89,1,7,1,86,83,90 meta=161,94 ultimates=92,93 skills=7,6,4
-  p1 睡美人 life=33/42 def=3/6 energy=0 cell=4 (覺醒 TOKEN 0（沉睡）)
-    hand=3,4,35,4,1,7 deck=42 discard=10,39,7,1,1,38,4,5,39,36,42,7,2,2,41,7 meta=145,144 ultimates=44,45,46 skills=6,4,4
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 6
-MOVE_TENTACLE 1
-MENU 1
-PLAY_BASIC 1
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 1
+# turn=6 player=0 supply=12,18,17,12,18,18,12,18,18,18 rng=aa66d2c7ddf743f1
+  p0 美人魚 life=35/36 def=0/3 energy=0 cell=5 (觸手：5 )
+    hand=1,7,1,7,4,7 deck=90,86,84,89,4,1,90,4,83 meta=161 ultimates=92,93,94 skills=6,7,4
+  p1 白雪公主 life=33/34 def=0/6 energy=0 cell=3 (中毒牌庫 18 張)
+    hand=3,4,7,26,7,4 deck=4,1 discard=24,29,27,7,23,1,1 ultimates=32,33,34 skills=6,6,7
+MENU 8
+TENTACLE_FUEL 2
 MOVE_TENTACLE -1
-MENU 8
-TENTACLE_FUEL 1
-MOVE_TENTACLE 1
-MENU 2
-PLAY_BASIC 1
-MENU 6
-BUY -1
-MENU 10
-# turn=21 player=1 supply=10,14,17,12,17,18,10,15,18,17 rng=d109b718a0fcf2ff
-  p0 美人魚 life=16/36 def=1/3 energy=0 cell=3 (觸手：4 )
-    hand=86,1,7,1,89,8 deck=4,87,1,2,4,1,2,8,7 discard=8,84,83,90,7,1,90,7,4 meta=161,94 ultimates=92,93 skills=6,6,4
-  p1 睡美人 life=33/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 0（沉睡）)
-    hand=3,4,35,4,1,7 deck=42 discard=10,39,7,1,1,38,4,5,39,36,42,7,2,2,41,7 meta=145,144 ultimates=44,45,46 skills=6,4,4
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-HURT_SELF 1
-BLOOD_GIFT 14
-MENU 1
-PLAY_BASIC 3
-PLAY_BASIC 4
-MENU 10
-# turn=22 player=0 supply=10,14,17,12,17,18,10,15,18,17 rng=cb96b350121920b8
-  p0 美人魚 life=10/36 def=0/3 energy=0 cell=3 (觸手：4 )
-    hand=86,1,7,1,89,8 deck=4,87,1,2,4,1,2,8,7 discard=8,84,83,90,7,1,90,7,4 meta=161,94 ultimates=92,93 skills=6,6,4
-  p1 睡美人 life=32/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 1（沉睡）)
-    hand=42,42,10,41,1,39 deck=38,1,36,35,7,2,7,4,1,3,7,4,5,39,7,2,4 meta=145,144 ultimates=44,45,46 skills=6,4,4
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 6
-MOVE_TENTACLE 1
-MENU 8
-TENTACLE_FUEL 3
-MOVE_TENTACLE 1
-MENU 1
-PLAY_BASIC 2
-PLAY_BASIC 2
-MENU 6
-BUY -1
-MENU 10
-# turn=23 player=1 supply=10,14,17,12,17,18,10,15,18,17 rng=cb96b350121920b8
-  p0 美人魚 life=10/36 def=0/3 energy=0 cell=3 (觸手：6 )
-    hand=7,8,2,1,4,2 deck=4,87,1 discard=8,84,83,90,7,1,90,7,4,7,84,86,89,8,1,1 meta=161,94,159 ultimates=92,93 skills=4,6,4
-  p1 睡美人 life=29/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 3（沉睡）)
-    hand=42,42,10,41,1,39 deck=38,1,36,35,7,2,7,4,1,3,7,4,5,39,7,2,4 meta=145,144 ultimates=44,45,46 skills=6,4,4
-MENU 1
-PLAY_BASIC 3
-PLAY_BASIC 4
-MENU 6
-BUY -1
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC -3
-MENU 10
-# turn=24 player=0 supply=10,14,17,12,17,18,10,15,18,17 rng=cb96b350121920b8
-  p0 美人魚 life=8/36 def=0/3 energy=0 cell=3 (觸手：6 )
-    hand=7,8,2,1,4,2 deck=4,87,1 discard=8,84,83,90,7,1,90,7,4,7,84,86,89,8,1,1 meta=161,94,159 ultimates=92,93 skills=4,6,4
-  p1 睡美人 life=23/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 3（沉睡）)
-    hand=4,2,7,39,5,4 deck=38,1,36,35,7,2,7,4,1,3,7 discard=36,42,42,41,10,1,39 meta=145,144,143 ultimates=44,45,46 skills=4,4,4
-MENU 1
-PLAY_BASIC 6
-PLAY_BASIC 3
-PLAY_BASIC 3
-TAKE_ULTIMATE 2
-MENU 6
-BUY -3
-MENU 2
-PLAY_BASIC 3
-MENU 6
-BUY 1
 MENU 3
-PLAY_BASIC 2
-PLAY_BASIC 1
-MOVE_DIRECTION 1
+PLAY_BASIC 3
+PLAY_BASIC 4
+MOVE_DIRECTION -1
 PICK_TENTACLE 1
 MOVE_TENTACLE 1
 MENU 6
-BUY -1
-MENU 10
-# turn=25 player=1 supply=9,14,17,12,17,18,10,15,18,17 rng=a0ca1cb40114c2b0
-  p0 美人魚 life=8/36 def=1/3 energy=0 cell=6 (觸手：7 )
-    hand=1,87,4,7,1,90 deck=4,83,91,7,7,84,4,84,85,86,2,1,1,89,1,7,1,8,8,8,2,90 meta=161,94,159 ultimates=92,93 skills=3,6,3
-  p1 睡美人 life=18/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 6（覺醒）)
-    hand=4,2,7,39,5,4,45 deck=38,1,36,35,7,2,7,4,1,3,7 discard=36,42,42,41,10,1,39 meta=145,144,143 ultimates=44,46 skills=4,4,4
-MENU 3
-PLAY_BASIC -2
+BUY -2
+MENU 2
 PLAY_BASIC 3
-MOVE_DIRECTION 1
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-SPEND_AWAKEN 3
-MENU 5
-CHOOSE_ULTIMATE 0
-MENU 5
-CHOOSE_ULTIMATE 4
 MENU 1
 PLAY_BASIC 1
-BLOOD_GIFT 6
+PLAY_BASIC 1
+MENU 10
+# turn=7 player=1 supply=12,18,17,12,18,18,12,18,18,18 rng=aa66d2c7ddf743f1
+  p0 美人魚 life=35/36 def=1/3 energy=0 cell=4 (觸手：5 )
+    hand=83,4,90,1,4,89 deck=90,86,84 discard=7,87,7,7,4,1,1 meta=161 ultimates=92,93,94 skills=6,6,4
+  p1 白雪公主 life=31/34 def=0/6 energy=0 cell=3 (中毒牌庫 18 張)
+    hand=3,4,7,26,7,4 deck=4,1 discard=24,29,27,7,23,1,1 ultimates=32,33,34 skills=6,6,7
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 6
+MENU 1
+PLAY_BASIC 1
+MENU 6
+BUY -3
+MENU 6
+BUY 1
+MENU 2
+PLAY_BASIC 1
+MENU 10
+# turn=8 player=0 supply=11,18,17,12,18,18,12,18,18,18 rng=516f7aecd40a0d17
+  p0 美人魚 life=32/36 def=0/3 energy=0 cell=4 (觸手：5 )
+    hand=83,4,90,1,4,89 deck=90,86,84 discard=7,87,7,7,4,1,1,131 meta=161 ultimates=92,93,94 skills=6,6,4
+  p1 白雪公主 life=31/34 def=1/6 energy=0 cell=3 (中毒牌庫 17 張)
+    hand=1,4,3,4,7,29 deck=27,1,26,1,1,30,23,24,7,7,4 ultimates=32,33,34 skills=6,6,6
+MENU 1
+PLAY_BASIC 4
 MENU 2
 PLAY_BASIC 2
+PLAY_BASIC 3
+MENU 6
+BUY 8
+MENU 10
+# turn=9 player=1 supply=11,18,17,12,18,18,12,17,18,18 rng=f8782311ca1cd63d
+  p0 美人魚 life=32/36 def=2/3 energy=0 cell=4 (觸手：5 )
+    hand=84,86,90,89,131,83 deck=4,4,1,7,8,4,87,1,1,90,7,7 meta=161 ultimates=92,93,94 skills=6,6,4
+  p1 白雪公主 life=31/34 def=0/6 energy=0 cell=3 (中毒牌庫 17 張)
+    hand=1,4,3,4,7,29 deck=27,1,26,1,1,30,23,24,7,7,4 ultimates=32,33,34 skills=6,6,6
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 5
+STEP_BESIDE 1
+MENU 1
+PLAY_BASIC 3
+PLAY_BASIC 1
+MENU 2
+PLAY_BASIC 1
 PLAY_BASIC 1
 MENU 6
 BUY 8
-MENU 1
-PLAY_BASIC 1
 MENU 6
-BUY -1
+BUY 2
 MENU 10
-# turn=26 player=0 supply=9,14,17,12,17,18,10,14,18,17 rng=a0ca1cb40114c2b0
-  p0 美人魚 life=2/36 def=0/3 energy=0 cell=6 (觸手：7 )
-    hand=1,87,4,7,1,90 deck=4,83,91,7,7,84,4,84,85,86,2,1,1,89,1,7,1,8,8,8,2,90 meta=161,94,159 ultimates=92,93 skills=3,6,3
-  p1 睡美人 life=14/42 def=0/6 energy=0 cell=7 (覺醒 TOKEN 3（覺醒）)
-    hand=7,3,1,4,7,2 deck=38,1,36,35,7 discard=36,42,42,41,10,39,8,37,7,39,4,2,4,5,1 lasting=45,0,0 meta=145,144,143 ultimates=44,46 skills=3,4,4
-MENU 8
-TENTACLE_FUEL 0
+# turn=10 player=0 supply=11,17,17,12,18,18,12,16,18,18 rng=f8782311ca1cd63d
+  p0 美人魚 life=29/36 def=0/3 energy=0 cell=4 (觸手：5 )
+    hand=84,86,90,89,131,83 deck=4,4,1,7,8,4,87,1,1,90,7,7 meta=161 ultimates=92,93,94 skills=6,6,4
+  p1 白雪公主 life=31/34 def=2/6 energy=0 cell=5 (中毒牌庫 17 張)
+    hand=4,7,7,24,23,30 deck=27,1,26,1,1 discard=8,2,29,7,3,1,4,4 ultimates=32,33,34 skills=6,6,6
+MENU 9
+USE_POISON 5
+MENU 10
+# turn=11 player=1 supply=11,17,17,12,18,18,12,16,18,18 removed=131 rng=f8782311ca1cd63d
+  p0 美人魚 life=28/36 def=0/3 energy=0 cell=4 (觸手：5 )
+    hand=7,7,90,1,1,87 deck=4,4,1,7,8,4 discard=84,86,90,89,83 meta=161 ultimates=92,93,94 skills=6,6,4
+  p1 白雪公主 life=31/34 def=0/6 energy=0 cell=5 (中毒牌庫 17 張)
+    hand=4,7,7,24,23,30 deck=27,1,26,1,1 discard=8,2,29,7,3,1,4,4 ultimates=32,33,34 skills=6,6,6
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 3
+STEP_BESIDE 1
 MENU 2
-PLAY_BASIC 3
-MENU 1
 PLAY_BASIC 1
-PLAY_BASIC 3
+MENU 10
+# turn=12 player=0 supply=11,17,17,12,18,18,12,16,18,18 removed=131 rng=0149517d40e5234e
+  p0 美人魚 life=26/36 def=0/3 energy=0 cell=4 (觸手：5 )
+    hand=7,7,90,1,1,87 deck=4,4,1,7,8,4 discard=84,86,90,89,83 meta=161 ultimates=92,93,94 skills=6,6,4
+  p1 白雪公主 life=31/34 def=1/6 energy=0 cell=5 (中毒牌庫 17 張)
+    hand=1,1,26,1,27,7 deck=4,29,8,4,1,3,7,7,23,4,2,24,30 ultimates=32,33,34 skills=6,6,6
+MENU 1
+PLAY_BASIC 5
+PLAY_BASIC 4
 MENU 4
 CHOOSE_SKILL 3
 PAY_BASIC 2
-MOVE_TENTACLE 1
-DISCARD 1
+MOVE_TENTACLE -1
 MENU 6
-BUY 5
+BUY -1
+MENU 8
+TENTACLE_FUEL 0
+MENU 8
+TENTACLE_FUEL 1
+MOVE_TENTACLE 1
 MENU 10
-# turn=27 player=1 supply=9,14,17,12,16,18,10,14,18,17 rng=a0ca1cb40114c2b0
-  p0 美人魚 life=2/36 def=1/3 energy=0 cell=6 (觸手：8 )
-    hand=90,2,8,8,8,1 deck=4,83,91,7,7,84,4,84,85,86,2,1,1,89,1,7 discard=5,87,4,1,1,90,7 meta=161,94,159 ultimates=92,93 skills=3,6,3
-  p1 睡美人 life=11/42 def=0/6 energy=0 cell=7 (覺醒 TOKEN 3（覺醒）)
-    hand=3,1,4,7,2,7,35 deck=38,1,36 discard=36,42,42,41,10,39,8,37,7,39,4,2,4,5,1,7,45 meta=145,144,143 ultimates=44,46 skills=3,4,4
-MENU 4
-CHOOSE_SKILL 7
-PAY_BASIC 2
-HURT_SELF 0
+# turn=13 player=1 supply=11,17,17,12,18,18,12,16,18,18 removed=131 rng=0149517d40e5234e
+  p0 美人魚 life=26/36 def=0/3 energy=0 cell=4 (觸手：5 )
+    hand=4,8,7,1,4,4 discard=84,86,90,89,83,84,7,87,1,1,90,7 meta=161,159 ultimates=92,93,94 skills=4,6,4
+  p1 白雪公主 life=30/34 def=0/6 energy=0 cell=5 (中毒牌庫 17 張)
+    hand=1,1,26,1,27,7 deck=4,29,8,4,1,3,7,7,23,4,2,24,30 ultimates=32,33,34 skills=6,6,6
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 1
+PLAY_BASIC 2
+MENU 6
+BUY 2
 MENU 3
 PLAY_BASIC 3
-PLAY_BASIC -3
-PLAY_BASIC 4
-MOVE_DIRECTION -1
+MOVE_DIRECTION 1
+MENU 6
+BUY 4
+MENU 10
+# turn=14 player=0 supply=11,16,17,11,18,18,12,16,18,18 removed=131 rng=0149517d40e5234e
+  p0 美人魚 life=23/36 def=0/3 energy=0 cell=4 (觸手：5 )
+    hand=4,8,7,1,4,4 discard=84,86,90,89,83,84,7,87,1,1,90,7 meta=161,159 ultimates=92,93,94 skills=4,6,4
+  p1 白雪公主 life=30/34 def=0/6 energy=0 cell=6 (中毒牌庫 17 張)
+    hand=30,24,2,4,23,7 deck=4,29,8,4,1,3,7 discard=2,4,26,27,1,1,1,7 ultimates=32,33,34 skills=6,6,6
+MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+PICK_TENTACLE 1
+MOVE_TENTACLE 1
+MENU 1
+PLAY_BASIC 2
 MENU 2
 PLAY_BASIC 2
-MENU 6
-BUY 5
-MENU 1
 PLAY_BASIC 2
 PLAY_BASIC 1
-MENU 10
-# turn=28 player=0 supply=9,14,17,12,15,18,10,14,18,17 rng=75fd8617f01064a8
-  p0 美人魚 life=2/36 def=0/3 energy=0 cell=6 (觸手：8 )
-    hand=90,2,8,8,8,1 deck=4,83,91,7,7,84,4,84,85,86,2,1,1,89,1,7 discard=5,87,4,1,1,90,7 meta=161,94,159 ultimates=92,93 skills=3,6,3
-  p1 睡美人 life=5/42 def=0/6 energy=0 cell=2 (覺醒 TOKEN 3（覺醒）)
-    hand=36,1,38,1,37,4 deck=2,41,4,2,39,35,7,36,7,5,3,4,7,45,42,10,7,1,8,5,39,42 meta=145,144,143 ultimates=44,46 skills=3,4,4
-MENU 3
-PLAY_BASIC 4
-PLAY_BASIC 4
-PLAY_BASIC 3
-MOVE_DIRECTION -1
-PICK_TENTACLE 0
-MENU 6
-BUY -1
 MENU 6
 BUY 7
-MENU 1
-PLAY_BASIC 2
-PLAY_BASIC 2
 MENU 6
-BUY -1
-PLACE_TENTACLE 6
+BUY -3
+MENU 6
+BUY 7
+MENU 6
+BUY 7
 MENU 10
-# turn=29 player=1 supply=9,14,17,12,15,18,9,14,18,17 removed=162 rng=75fd8617f01064a8
-  p0 美人魚 life=2/36 def=0/3 energy=0 cell=0 (觸手：8 6 )
-    hand=7,1,89,1,1,2 deck=4,83,91,7,7,84,4,84,85,86 discard=5,87,4,1,1,90,7,85,7,85,90,8,8,8,2,1 meta=161,94,159 ultimates=92,93 skills=0,6,3
-  p1 睡美人 life=5/42 def=0/6 energy=0 cell=2 (覺醒 TOKEN 3（覺醒）)
-    hand=36,1,38,1,37,4 deck=2,41,4,2,39,35,7,36,7,5,3,4,7,45,42,10,7,1,8,5,39,42 meta=145,144,143 ultimates=44,46 skills=3,4,4
+# turn=15 player=1 supply=11,16,17,11,18,18,9,16,18,18 removed=131 rng=fbd64db4b2015107
+  p0 美人魚 life=23/36 def=3/3 energy=0 cell=7 (觸手：6 )
+    hand=7,4,87,86,8,90 deck=83,7,90,7,7,4,4,91,1,84,1,89,84,7,7,1 meta=161,159 ultimates=92,93,94 skills=4,6,3
+  p1 白雪公主 life=29/34 def=0/6 energy=0 cell=6 (中毒牌庫 17 張)
+    hand=30,24,2,4,23,7 deck=4,29,8,4,1,3,7 discard=2,4,26,27,1,1,1,7 ultimates=32,33,34 skills=6,6,6
 MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 2
+CHOOSE_SKILL 2
+PAY_BASIC 3
+MENU 2
+PLAY_BASIC 2
 MENU 4
 CHOOSE_SKILL 1
 PAY_BASIC 3
+STEP_BESIDE 1
+MENU 10
+# turn=16 player=0 supply=11,16,17,11,18,18,9,16,18,18 removed=131 rng=fbd64db4b2015107
+  p0 美人魚 life=20/36 def=0/3 energy=0 cell=7 (觸手：6 )
+    hand=7,4,87,86,8,90 deck=83,7,90,7,7,4,4,91,1,84,1,89,84,7 discard=1,7 meta=161,159 ultimates=92,93,94 skills=4,6,3
+  p1 白雪公主 life=29/34 def=1/6 energy=0 cell=8 (中毒牌庫 17 張)
+    hand=7,3,1,4,8,29 deck=4 discard=2,4,26,27,1,1,1,7,23,24,2,4,30,7 ultimates=32,33,34 skills=6,6,6
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 2
+RIDE_TENTACLE 1
 MENU 3
-PLAY_BASIC -1
+PLAY_BASIC 1
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+PICK_TENTACLE 0
+MENU 10
+# turn=17 player=1 supply=11,16,17,11,18,18,9,16,18,18 removed=131 rng=fbd64db4b2015107
+  p0 美人魚 life=20/36 def=2/3 energy=0 cell=7 (觸手：6 )
+    hand=7,84,89,1,84,1 deck=83,7,90,7,7,4,4,91 discard=1,7,86,90,87,4,7,8 meta=161,159 ultimates=92,93,94 skills=4,6,3
+  p1 白雪公主 life=29/34 def=0/6 energy=0 cell=8 (中毒牌庫 17 張)
+    hand=7,3,1,4,8,29 deck=4 discard=2,4,26,27,1,1,1,7,23,24,2,4,30,7 ultimates=32,33,34 skills=6,6,6
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 5
+STEP_BESIDE 1
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 2
+PLAY_BASIC 3
+MENU 1
+PLAY_BASIC 2
+PLAY_BASIC 1
+TAKE_ULTIMATE 2
+MENU 6
+BUY 5
+MENU 6
+BUY 10
+MENU 6
+BUY 7
+MENU 10
+# turn=18 player=0 supply=11,16,17,11,17,18,8,16,18,17 removed=131 rng=949ac3a5a267fad5
+  p0 美人魚 life=17/36 def=0/3 energy=0 cell=7 (觸手：角色卡上 1)
+    hand=7,84,89,1,84,1 deck=83,7,90,7,7,4,4,91 discard=1,7,86,90,87,4,7,8 meta=161,159,93 ultimates=92,94 skills=4,6,3
+  p1 白雪公主 life=29/34 def=1/6 energy=0 cell=8 (中毒牌庫 17 張)
+    hand=4,23,27,7,4,1 deck=1,8,10,30,4,26,2,7,29,1,2,3,24,5,7,1,7,4 ultimates=32,33,34 skills=6,6,6
+MENU 1
+PLAY_BASIC 5
+PLAY_BASIC 2
+PLAY_BASIC 4
+PLAY_BASIC 3
+MENU 6
+BUY 3
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY 10
+MENU 10
+# turn=19 player=1 supply=11,16,16,11,17,18,8,16,18,16 removed=131 rng=949ac3a5a267fad5
+  p0 美人魚 life=16/36 def=0/3 energy=0 cell=7 (觸手：角色卡上 1)
+    hand=91,4,4,7,7,90 deck=83,7 discard=1,7,86,90,87,4,7,8,3,10,84,84,1,1,89,7 meta=161,159,93 ultimates=92,94 skills=4,6,3
+  p1 白雪公主 life=24/34 def=0/6 energy=0 cell=8 (中毒牌庫 17 張)
+    hand=4,23,27,7,4,1 deck=1,8,10,30,4,26,2,7,29,1,2,3,24,5,7,1,7,4 ultimates=32,33,34 skills=6,6,6
+MENU 1
+PLAY_BASIC 6
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 5
+MENU 6
+BUY 1
+MENU 3
+PLAY_BASIC 3
+MOVE_DIRECTION -1
+MENU 6
+BUY 7
+MENU 2
+PLAY_BASIC 1
+MENU 6
+BUY 4
+MENU 10
+# turn=20 player=0 supply=10,16,16,10,17,18,7,16,18,16 removed=131 rng=949ac3a5a267fad5
+  p0 美人魚 life=15/36 def=0/3 energy=0 cell=7 (觸手：角色卡上 1)
+    hand=91,4,4,7,7,90 deck=83,7 discard=1,7,86,90,87,4,7,8,3,10,84,84,1,1,89,7,131 meta=161,159,93 ultimates=92,94 skills=4,6,3
+  p1 白雪公主 life=24/34 def=1/6 energy=0 cell=8 (中毒牌庫 16 張)
+    hand=4,7,1,7,5,24 deck=1,8,10,30,4,26,2,7,29,1,2,3 discard=1,7,4,23,1,27,4,7,4 ultimates=32,33,34 skills=6,6,6
+MENU 2
+PLAY_BASIC 3
+PLAY_BASIC 2
+MENU 6
+BUY 7
+MENU 10
+# turn=21 player=1 supply=10,16,16,10,17,18,6,16,18,16 removed=131 rng=cb96b350121920b8
+  p0 美人魚 life=14/36 def=2/3 energy=0 cell=7 (觸手：角色卡上 1)
+    hand=7,83,89,7,84,1 deck=4,90,10,91,4,1,7,131,87,7,86,7,8,3,84,90,7,4,7,1 meta=161,159,93 ultimates=92,94 skills=4,6,3
+  p1 白雪公主 life=24/34 def=0/6 energy=0 cell=8 (中毒牌庫 16 張)
+    hand=4,7,1,7,5,24 deck=1,8,10,30,4,26,2,7,29,1,2,3 discard=1,7,4,23,1,27,4,7,4 ultimates=32,33,34 skills=6,6,6
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 3
+MENU 2
+PLAY_BASIC 4
+PLAY_BASIC 1
+MENU 6
+BUY -1
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 6
+BUY -2
+MENU 10
+# turn=22 player=0 supply=10,16,16,10,17,18,6,16,18,16 removed=131 rng=cb96b350121920b8
+  p0 美人魚 life=14/36 def=0/3 energy=0 cell=7 (觸手：角色卡上 1)
+    hand=7,83,89,7,84,1 deck=4,90,10,91,4,1,7,131,87,7,86,7,8,3,84,90,7,4 discard=1,7 meta=161,159,93 ultimates=92,94 skills=4,6,3
+  p1 白雪公主 life=24/34 def=3/6 energy=0 cell=6 (中毒牌庫 16 張)
+    hand=3,2,1,29,7,2 deck=1,8,10,30,4,26 discard=1,7,4,23,1,27,4,7,4,24,27,24,1,5,4,7,7 meta=139,140 ultimates=32,33,34 skills=4,4,6
+MENU 1
+PLAY_BASIC 6
+PLAY_BASIC 2
+PLAY_BASIC 4
+MENU 6
+BUY 10
+MENU 6
+BUY -2
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 2
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 6
+BUY 8
+MENU 10
+# turn=23 player=1 supply=10,16,16,10,17,18,6,15,18,15 removed=131 rng=cb96b350121920b8
+  p0 美人魚 life=13/36 def=0/3 energy=0 cell=4 (觸手：角色卡上 1)
+    hand=4,7,90,84,3,8 deck=4,90,10,91,4,1,7,131,87,7,86,7 discard=1,7,10,87,8,1,83,84,89,7,7 meta=161,159,93,160 ultimates=92,94 skills=4,4,3
+  p1 白雪公主 life=23/34 def=0/6 energy=0 cell=6 (中毒牌庫 16 張)
+    hand=3,2,1,29,7,2 deck=1,8,10,30,4,26 discard=1,7,4,23,1,27,4,7,4,24,27,24,1,5,4,7,7 meta=139,140 ultimates=32,33,34 skills=4,4,6
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 5
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 1
+PLAY_BASIC 2
+PLAY_BASIC 1
+MENU 6
+BUY 3
+MENU 6
+BUY 10
+MENU 10
+# turn=24 player=0 supply=10,16,15,10,17,18,6,15,18,14 removed=131 rng=cb96b350121920b8
+  p0 美人魚 life=13/36 def=0/3 energy=0 cell=4 (觸手：角色卡上 1)
+    hand=4,7,90,84,3,8 deck=4,90,10,91,4,1,7,131,87,7,86,7 discard=1,7,10,87,8,1,83,84,89,7,7 meta=161,159,93,160 ultimates=92,94 skills=4,4,3
+  p1 白雪公主 life=23/34 def=0/6 energy=0 cell=6 (中毒牌庫 16 張)
+    hand=26,4,30,10,8,1 discard=1,7,4,23,1,27,4,7,4,24,27,24,1,5,4,7,7,3,10,29,7,3,2,2,1 meta=139,140 ultimates=32,33,34 skills=4,4,6
+MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 2
+PLAY_BASIC 4
+MOVE_DIRECTION -1
+MENU 6
+BUY -3
+MENU 2
+PLAY_BASIC 1
+MENU 6
+BUY 7
+MENU 10
+# turn=25 player=1 supply=10,16,15,10,17,18,5,15,18,14 removed=131 rng=cb96b350121920b8
+  p0 美人魚 life=12/36 def=1/3 energy=0 cell=0 (觸手：角色卡上 1)
+    hand=7,86,7,87,131,7 deck=4,90,10,91,4,1 discard=1,7,10,87,8,1,83,84,89,7,7,91,7,84,3,90,7,8,4 meta=161,159,93,160 ultimates=92,94 skills=4,4,2
+  p1 白雪公主 life=23/34 def=0/6 energy=0 cell=6 (中毒牌庫 16 張)
+    hand=26,4,30,10,8,1 discard=1,7,4,23,1,27,4,7,4,24,27,24,1,5,4,7,7,3,10,29,7,3,2,2,1 meta=139,140 ultimates=32,33,34 skills=4,4,6
+MENU 3
+PLAY_BASIC 5
+PLAY_BASIC 4
 MOVE_DIRECTION -1
 MENU 4
 CHOOSE_SKILL 1
 PAY_BASIC 2
-SPEND_AWAKEN 2
+MENU 6
+BUY 10
 MENU 10
-# turn=30 player=0 supply=9,14,17,12,15,18,9,14,18,17 removed=162 rng=75fd8617f01064a8
-  p0 美人魚 life=2/36 def=0/3 energy=0 cell=0 (觸手：8 6 )
-    hand=7,1,89,1,1,2 deck=4,83,91,7,7,84,4,84,85,86 discard=5,87,4,1,1,90,7,85,7,85,90,8,8,8,2,1 meta=161,94,159 ultimates=92,93 skills=0,6,3
-  p1 睡美人 life=3/42 def=0/6 energy=0 cell=1 (覺醒 TOKEN 1（覺醒）)
-    hand=42,39,5,8,1,7 deck=2,41,4,2,39,35,7,36,7,5,3,4,7,45,42,10 discard=37,1,36,1,38,4 meta=145,144,143 ultimates=44,46 skills=3,4,4
-MENU 8
-TENTACLE_FUEL 0
+# turn=26 player=0 supply=10,16,15,10,17,18,5,15,18,13 removed=131 rng=f44e70c67c1e2743
+  p0 美人魚 life=12/36 def=0/3 energy=0 cell=0 (觸手：角色卡上 1)
+    hand=7,86,7,87,131,7 deck=4,90,10,91,4,1 discard=1,7,10,87,8,1,83,84,89,7,7,91,7,84,3,90,7,8,4 meta=161,159,93,160 ultimates=92,94 skills=4,4,2
+  p1 白雪公主 life=23/34 def=0/6 energy=0 cell=3 (中毒牌庫 16 張)
+    hand=24,1,4,1,30,1 deck=4,5,27,27,24,7,4,7,29,23,3,4,10,1,26,2,7,7,3,10,2,7,4,1,10,8 meta=139,140 ultimates=32,33,34 skills=4,4,6
+MENU 2
+PLAY_BASIC 4
+PLAY_BASIC 2
+MENU 6
+BUY 10
+MENU 3
+PLAY_BASIC 4
+PLAY_BASIC 1
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY 2
+MENU 9
+USE_POISON 0
+MENU 10
+# turn=27 player=1 supply=10,15,15,10,17,18,5,15,18,12 removed=131 rng=f44e70c67c1e2743
+  p0 美人魚 life=11/36 def=3/3 energy=0 cell=2 (觸手：角色卡上 1)
+    hand=1,4,91,10,90,4 discard=1,7,10,87,8,1,83,84,89,7,7,91,7,84,3,90,7,8,4,10,2,131,87,86,7,7,7 meta=161,159,93,160 ultimates=92,94 skills=4,4,2
+  p1 白雪公主 life=23/34 def=0/6 energy=0 cell=3 (中毒牌庫 16 張)
+    hand=24,1,4,1,30,1 deck=4,5,27,27,24,7,4,7,29,23,3,4,10,1,26,2,7,7,3,10,2,7,4,1,10,8 meta=139,140 ultimates=32,33,34 skills=4,4,6
 MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-PICK_TENTACLE 2
-MOVE_TENTACLE 1
+CHOOSE_SKILL 1
+PAY_BASIC 4
+MENU 2
+PLAY_BASIC 2
 MENU 1
+PLAY_BASIC 3
+PLAY_BASIC 1
+MENU 6
+BUY 1
+MENU 10
+# turn=28 player=0 supply=9,15,15,10,17,18,5,15,18,12 removed=131 rng=f44e70c67c1e2743
+  p0 美人魚 life=11/36 def=0/3 energy=0 cell=2 (觸手：角色卡上 1)
+    hand=1,4,91,10,90,4 discard=1,7,10,87,8,1,83,84,89,7,7,91,7,84,3,90,7,8,4,10,2,131,87,86,7,7,7,131 meta=161,159,93,160 ultimates=92,94 skills=4,4,2
+  p1 白雪公主 life=23/34 def=1/6 energy=0 cell=3 (中毒牌庫 15 張)
+    hand=8,10,1,4,7,2 deck=4,5,27,27,24,7,4,7,29,23,3,4,10,1,26,2,7,7,3,10 discard=1,30,24,1,4,1,1 meta=139,140 ultimates=32,33,34 skills=4,4,6
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 3
+MENU 2
+PLAY_BASIC 1
+PLAY_BASIC 3
+MENU 6
+BUY -1
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY -3
+MENU 10
+# turn=29 player=1 supply=9,15,15,10,17,18,5,15,18,12 removed=131,162 rng=95e41522e34d1e22
+  p0 美人魚 life=10/36 def=2/3 energy=0 cell=7 (觸手：角色卡上 2)
+    hand=91,4,7,10,4,87 deck=3,87,85,7,131,7,1,4,1,83,7,84,1,131,8,90,10,7,7,2,86,7,10,89,84,90,91,8,91,7 meta=161,159,93,160 ultimates=92,94 skills=3,4,0
+  p1 白雪公主 life=22/34 def=0/6 energy=0 cell=3 (中毒牌庫 15 張)
+    hand=8,10,1,4,7,2 deck=4,5,27,27,24,7,4,7,29,23,3,4,10,1,26,2,7,7,3,10 discard=1,30,24,1,4,1,1 meta=139,140 ultimates=32,33,34 skills=4,4,6
+MENU 3
+PLAY_BASIC 1
+PLAY_BASIC 1
+PLAY_BASIC 3
+MOVE_DIRECTION 1
+MENU 6
+BUY -1
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 2
+MENU 2
+PLAY_BASIC 1
+MENU 10
+# turn=30 player=0 supply=9,15,15,10,17,18,5,15,18,12 removed=131,162 rng=95e41522e34d1e22
+  p0 美人魚 life=10/36 def=0/3 energy=0 cell=7 (觸手：角色卡上 2)
+    hand=91,4,7,10,4,87 deck=3,87,85,7,131,7,1,4,1,83,7,84,1,131,8,90,10,7,7,2,86,7,10,89,84,90,91,8,91,7 meta=161,159,93,160 ultimates=92,94 skills=3,4,0
+  p1 白雪公主 life=22/34 def=1/6 energy=0 cell=6 (中毒牌庫 15 張)
+    hand=10,3,7,7,2,26 deck=4,5,27,27,24,7,4,7,29,23,3,4,10,1 discard=1,30,24,1,4,1,1,25,8,10,7,1,2,4 meta=139,140 ultimates=32,33,34 skills=3,4,6
+MENU 1
+PLAY_BASIC 4
+MENU 2
+PLAY_BASIC 5
+PLAY_BASIC 4
+PLAY_BASIC 2
+MENU 6
+BUY -2
+MENU 6
+BUY 1
+MENU 3
+PLAY_BASIC 1
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 6
+BUY -1
+MENU 10
+# turn=31 player=1 supply=8,15,15,10,17,18,5,15,18,12 removed=131,162 rng=95e41522e34d1e22
+  p0 美人魚 life=9/36 def=3/3 energy=0 cell=3 (觸手：角色卡上 2)
+    hand=7,91,8,91,90,84 deck=3,87,85,7,131,7,1,4,1,83,7,84,1,131,8,90,10,7,7,2,86,7,10,89 discard=88,1,85,10,87,4,4,91,7 meta=161,159,93,160 ultimates=92,94 skills=2,3,0
+  p1 白雪公主 life=22/34 def=0/6 energy=0 cell=6 (中毒牌庫 15 張)
+    hand=10,3,7,7,2,26 deck=4,5,27,27,24,7,4,7,29,23,3,4,10,1 discard=1,30,24,1,4,1,1,25,8,10,7,1,2,4 meta=139,140 ultimates=32,33,34 skills=3,4,6
+MENU 3
+PLAY_BASIC 1
+PLAY_BASIC 2
+PLAY_BASIC 2
+MOVE_DIRECTION -1
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 1
+MENU 6
+BUY -1
+MENU 6
+BUY 1
+MENU 6
+BUY -3
+MENU 10
+# turn=32 player=0 supply=7,15,15,10,17,18,5,15,18,12 removed=131,162 rng=95e41522e34d1e22
+  p0 美人魚 life=9/36 def=0/3 energy=0 cell=3 (觸手：角色卡上 2)
+    hand=7,91,8,91,90,84 deck=3,87,85,7,131,7,1,4,1,83,7,84,1,131,8,90,10,7,7,2,86,7,10,89 discard=88,1,85,10,87,4,4,91,7,131 meta=161,159,93,160 ultimates=92,94 skills=2,3,0
+  p1 白雪公主 life=22/34 def=0/6 energy=0 cell=4 (中毒牌庫 14 張)
+    hand=1,10,4,3,23,29 deck=4,5,27,27,24,7,4,7 discard=1,30,24,1,4,1,1,25,8,10,7,1,2,4,25,1,30,26,10,7,7,3,2 meta=139,140,141 ultimates=32,33,34 skills=2,4,4
+MENU 1
+PLAY_BASIC 6
+MENU 3
+PLAY_BASIC 5
 PLAY_BASIC 2
 PLAY_BASIC 3
 PLAY_BASIC 1
 PLAY_BASIC 1
-# turn=30 player=0 supply=9,14,17,12,15,18,9,14,18,17 removed=162 rng=75fd8617f01064a8
-  p0 美人魚 life=2/36 def=0/3 energy=5 cell=0 (觸手：8 7 )
-    deck=4,83,91,7,7,84,4,84,85,86 discard=5,87,4,1,1,90,7,85,7,85,90,8,8,8,2,1 play=89,7,1,2,1,1 meta=161,94,159 ultimates=92,93 skills=0,6,3
-  p1 睡美人 life=0/42 def=0/6 energy=0 cell=1 (覺醒 TOKEN 1（覺醒）)
-    hand=42,39,5,8,1,7 deck=2,41,4,2,39,35,7,36,7,5,3,4,7,45,42,10 discard=37,1,36,1,38,4 meta=145,144,143 ultimates=44,46 skills=3,4,4
-result easy 6 2 1 winner=0 turns=30 steps=408 hash=ff432aaf962c760e
+MOVE_DIRECTION -1
+MENU 10
+# turn=33 player=1 supply=7,15,15,10,17,18,5,15,18,12 removed=131,162 rng=95e41522e34d1e22
+  p0 美人魚 life=8/36 def=0/3 energy=0 cell=0 (觸手：角色卡上 2)
+    hand=89,10,7,86,2,7 deck=3,87,85,7,131,7,1,4,1,83,7,84,1,131,8,90,10,7 discard=88,1,85,10,87,4,4,91,7,131,84,90,91,91,7,8 meta=161,159,93,160 ultimates=92,94 skills=2,3,0
+  p1 白雪公主 life=20/34 def=0/6 energy=0 cell=4 (中毒牌庫 14 張)
+    hand=1,10,4,3,23,29 deck=4,5,27,27,24,7,4,7 discard=1,30,24,1,4,1,1,25,8,10,7,1,2,4,25,1,30,26,10,7,7,3,2 meta=139,140,141 ultimates=32,33,34 skills=2,4,4
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 4
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION -1
+MENU 2
+PLAY_BASIC 2
+MENU 1
+PLAY_BASIC 1
+MENU 6
+BUY 2
+MENU 10
+# turn=34 player=0 supply=7,14,15,10,17,18,5,15,18,12 removed=131,162 rng=95e41522e34d1e22
+  p0 美人魚 life=8/36 def=0/3 energy=0 cell=0 (觸手：角色卡上 2)
+    hand=89,10,7,86,2,7 deck=3,87,85,7,131,7,1,4,1,83,7,84,1,131,8,90,10,7 discard=88,1,85,10,87,4,4,91,7,131,84,90,91,91,7,8 meta=161,159,93,160 ultimates=92,94 skills=2,3,0
+  p1 白雪公主 life=20/34 def=1/6 energy=0 cell=3 (中毒牌庫 14 張)
+    hand=7,4,7,24,27,27 deck=4,5 discard=1,30,24,1,4,1,1,25,8,10,7,1,2,4,25,1,30,26,10,7,7,3,2,2,29,23,3,10,4,1 meta=139,140,141 ultimates=32,33,34 skills=2,4,4
+MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 1
+PLAY_BASIC 1
+PLAY_BASIC 3
+MOVE_DIRECTION 1
+MENU 1
+PLAY_BASIC 2
+MENU 2
+PLAY_BASIC 1
+MENU 6
+BUY 9
+MENU 10
+# turn=35 player=1 supply=7,14,15,10,17,18,5,15,17,12 removed=131,162 rng=95e41522e34d1e22
+  p0 美人魚 life=7/36 def=1/3 energy=0 cell=4 (觸手：角色卡上 2)
+    hand=7,10,90,8,131,1 deck=3,87,85,7,131,7,1,4,1,83,7,84 discard=88,1,85,10,87,4,4,91,7,131,84,90,91,91,7,8,131,9,7,89,10,7,2,86 meta=161,159,93,160 ultimates=92,94 skills=2,3,0
+  p1 白雪公主 life=19/34 def=0/6 energy=0 cell=3 (中毒牌庫 13 張)
+    hand=7,4,7,24,27,27 deck=4,5 discard=1,30,24,1,4,1,1,25,8,10,7,1,2,4,25,1,30,26,10,7,7,3,2,2,29,23,3,10,4,1 meta=139,140,141 ultimates=32,33,34 skills=2,4,4
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 2
+BURY_POISON 1
+MENU 3
+PLAY_BASIC 1
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY 1
+MENU 6
+BUY 4
+MENU 10
+# turn=36 player=0 supply=6,14,15,9,17,18,5,15,17,12 removed=131,162 rng=de8261a4408ede27
+  p0 美人魚 life=7/36 def=0/3 energy=0 cell=4 (觸手：角色卡上 2)
+    hand=7,10,90,8,131,1 deck=7,87,1,7,131,85,84,7,131,83,1,4,3 discard=88,1,85,10,87,4,4,91,7,131,84,90,91,91,7,8,131,9,7,89,10,7,2,86,132 meta=161,159,93,160 ultimates=92,94 skills=2,3,0
+  p1 白雪公主 life=19/34 def=0/6 energy=0 cell=5 (中毒牌庫 11 張)
+    hand=5,4,25,1,26,1 deck=2,3,7,7,30,1,1,1,2,29,4,2,23,30,3,24,25,8,1,7,7,1,10,4,4,27,27,24,4,10,4,10,1,7 meta=139,140,141 ultimates=32,33,34 skills=2,4,4
+MENU 2
+PLAY_BASIC 2
+MENU 1
+PLAY_BASIC 5
+MENU 6
+BUY 10
+MENU 9
+USE_POISON 4
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 2
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 6
+BUY 5
+MENU 6
+BUY 1
+MENU 6
+BUY 1
+MENU 10
+# turn=37 player=1 supply=4,14,15,9,16,18,5,15,17,11 removed=131,162,131 rng=de8261a4408ede27
+  p0 美人魚 life=5/36 def=1/3 energy=0 cell=0 (觸手：角色卡上 2)
+    hand=3,4,1,83,131,7 deck=7,87,1,7,131,85,84 discard=88,1,85,10,87,4,4,91,7,131,84,90,91,91,7,8,131,9,7,89,10,7,2,86,132,10,5,1,1,10,1,90,8,7 meta=161,159,93,160 ultimates=92,94 skills=2,3,0
+  p1 白雪公主 life=18/34 def=0/6 energy=0 cell=5 (中毒牌庫 11 張)
+    hand=5,4,25,1,26,1 deck=2,3,7,7,30,1,1,1,2,29,4,2,23,30,3,24,25,8,1,7,7,1,10,4,4,27,27,24,4,10,4,10,1,7 meta=139,140,141 ultimates=32,33,34 skills=2,4,4
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 4
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 2
+MENU 2
+PLAY_BASIC 1
+MENU 6
+BUY 7
+MENU 1
+PLAY_BASIC 1
+MENU 6
+BUY 10
+MENU 10
+# turn=38 player=0 supply=4,14,15,9,16,18,4,15,17,10 removed=131,162,131 rng=de8261a4408ede27
+  p0 美人魚 life=5/36 def=0/3 energy=0 cell=0 (觸手：角色卡上 2)
+    hand=3,4,1,83,131,7 deck=7,87,1,7,131,85,84 discard=88,1,85,10,87,4,4,91,7,131,84,90,91,91,7,8,131,9,7,89,10,7,2,86,132,10,5,1,1,10,1,90,8,7 meta=161,159,93,160 ultimates=92,94 skills=2,3,0
+  p1 白雪公主 life=18/34 def=2/6 energy=0 cell=5 (中毒牌庫 11 張)
+    hand=7,1,10,4,10,4 deck=2,3,7,7,30,1,1,1,2,29,4,2,23,30,3,24,25,8,1,7,7,1,10,4,4,27,27,24 discard=7,10,25,1,26,4,5,1 meta=139,140,141 ultimates=32,33,34 skills=2,4,4
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 2
+PLAY_BASIC 2
+MENU 3
+PLAY_BASIC 3
+MOVE_DIRECTION 1
+MENU 6
+BUY 10
+MENU 6
+BUY 5
+MENU 2
+PLAY_BASIC 1
+MENU 6
+BUY 10
+MENU 9
+USE_POISON 0
+MENU 9
+USE_POISON 0
+MENU 9
+USE_POISON 1
+MENU 10
+# turn=39 player=1 supply=4,14,15,9,15,18,4,15,17,8 removed=131,162,131,131 rng=de8261a4408ede27
+  p0 美人魚 life=3/36 def=1/3 energy=0 cell=1 (觸手：角色卡上 2)
+    hand=84,85,131,7,1,87 deck=7 discard=88,1,85,10,87,4,4,91,7,131,84,90,91,91,7,8,131,9,7,89,10,7,2,86,132,10,5,1,1,10,1,90,8,7,10,5,10,3,1,83,7,4 meta=161,159,93,160 ultimates=92,94 skills=2,3,0
+  p1 白雪公主 life=18/34 def=0/6 energy=0 cell=5 (中毒牌庫 11 張)
+    hand=7,1,10,4,10,4 deck=2,3,7,7,30,1,1,1,2,29,4,2,23,30,3,24,25,8,1,7,7,1,10,4,4,27,27,24 discard=7,10,25,1,26,4,5,1 meta=139,140,141 ultimates=32,33,34 skills=2,4,4
+MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 1
+PLAY_BASIC 3
+MOVE_DIRECTION -1
+MENU 6
+BUY 5
+MENU 1
+PLAY_BASIC 1
+MENU 6
+BUY 1
+MENU 2
+PLAY_BASIC 2
+PLAY_BASIC 1
+MENU 6
+BUY 10
+MENU 10
+# turn=40 player=0 supply=3,14,15,9,14,18,4,15,17,7 removed=131,162,131,131 rng=de8261a4408ede27
+  p0 美人魚 life=3/36 def=0/3 energy=0 cell=1 (觸手：角色卡上 2)
+    hand=84,85,131,7,1,87 deck=7 discard=88,1,85,10,87,4,4,91,7,131,84,90,91,91,7,8,131,9,7,89,10,7,2,86,132,10,5,1,1,10,1,90,8,7,10,5,10,3,1,83,7,4 meta=161,159,93,160 ultimates=92,94 skills=2,3,0
+  p1 白雪公主 life=18/34 def=2/6 energy=0 cell=2 (中毒牌庫 11 張)
+    hand=24,27,27,4,4,10 deck=2,3,7,7,30,1,1,1,2,29,4,2,23,30,3,24,25,8,1,7,7,1 discard=7,10,25,1,26,4,5,1,5,1,10,10,7,10,1,4,4 meta=139,140,141 ultimates=32,33,34 skills=2,4,4
+MENU 1
+PLAY_BASIC 2
+PLAY_BASIC 1
+PLAY_BASIC 3
+TAKE_ULTIMATE 3
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 6
+BUY 6
+MENU 10
+# turn=41 player=1 supply=3,14,15,9,14,17,4,15,17,7 removed=131,162,131,131 rng=88e9346c1e862217
+  p0 美人魚 life=2/36 def=0/3 energy=0 cell=1 (觸手：角色卡上 2)
+    hand=7,132,84,8,7,5 deck=7,10,10,1,83,5,3,7,4,86,6,88,1,10,10,1,9,7,91,131,90,10,2,1,4,131,10,91,87,4,87,7,85,84,91,85,89,131,7,1,7,1,8,90 meta=161,159,93,160 ultimates=92,94 skills=2,3,0
+  p1 白雪公主 life=14/34 def=0/6 energy=0 cell=2 (中毒牌庫 11 張)
+    hand=24,27,27,4,4,10,34 deck=2,3,7,7,30,1,1,1,2,29,4,2,23,30,3,24,25,8,1,7,7,1 discard=7,10,25,1,26,4,5,1,5,1,10,10,7,10,1,4,4 meta=139,140,141 ultimates=32,33 skills=2,4,4
+MENU 3
+PLAY_BASIC 6
+MOVE_DIRECTION -1
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 5
+BURY_POISON 0
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 3
+BURY_POISON 0
+MENU 5
+CHOOSE_ULTIMATE 2
+BREW 2
+BREW 1
+MENU 6
+BUY 1
+MENU 10
+# turn=42 player=0 supply=2,14,15,9,14,17,4,15,17,7 removed=131,162,131,131 rng=8a3285e95f6b4564
+  p0 美人魚 life=1/36 def=0/3 energy=0 cell=1 (觸手：角色卡上 2)
+    hand=7,132,84,8,7,5 deck=131,10,10,1,90,7,131,90,85,6,83,10,8,4,131,89,7,4,84,7,7,10,10,1,85,2,1,3,87,1,132,10,1,91,9,86,91,7,88,7,132,1,91,87,5,4 meta=161,159,93,160 ultimates=92,94 skills=2,3,0
+  p1 白雪公主 life=14/34 def=0/6 energy=0 cell=2 (中毒牌庫 9 張)
+    hand=1,7,7,1,8,25 deck=2,3,7,7,30,1,1,1,2,29,4,2,23,30,3,24 discard=7,10,25,1,26,4,5,1,5,1,10,10,7,10,1,4,4,1,24,10,27,4,27,4,34 meta=139,140,141 ultimates=32,33 skills=2,4,4
+MENU 1
+PLAY_BASIC 3
+MENU 6
+BUY 7
+MENU 2
+PLAY_BASIC 5
+MENU 6
+BUY 5
+MENU 3
+PLAY_BASIC 1
+PLAY_BASIC 2
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 6
+BUY -1
+MENU 9
+USE_POISON 0
+MENU 9
+USE_POISON 1
+# turn=42 player=0 supply=2,14,15,9,13,17,3,15,17,7 removed=131,162,131,131,162,132 rng=8a3285e95f6b4564
+  p0 美人魚 life=0/36 def=2/3 energy=0 cell=5 (觸手：角色卡上 3)
+    deck=131,10,10,1,90,7,131,90,85,6,83,10,8,4,131,89,7,4,84,7,7,10,10,1,85,2,1,3,87,1,132,10,1,91,9,86,91,7,88,7,132,1,91,87,5,4 discard=7,5,132,85 play=84,5,7,8,7 meta=161,159,93,160 ultimates=92,94 skills=0,3,0
+  p1 白雪公主 life=12/34 def=0/6 energy=0 cell=2 (中毒牌庫 8 張)
+    hand=1,7,7,1,8,25 deck=2,3,7,7,30,1,1,1,2,29,4,2,23,30,3,24 discard=7,10,25,1,26,4,5,1,5,1,10,10,7,10,1,4,4,1,24,10,27,4,27,4,34 meta=139,140,141 ultimates=32,33 skills=2,4,4
+result easy 6 1 1 winner=1 turns=42 steps=569 hash=ea38e9d169b6cd1d

@@ -1,0 +1,481 @@
+game 7 2 1
+# turn=1 player=1 supply=12,18,18,12,18,18,12,18,18,18 rng=36fbefaa6fb125e4
+  p0 火柴女孩 life=36/36 def=0/6 energy=0 cell=3 (火柴牌庫 12 張)
+    hand=4,7,98,1,7,4 deck=101,1,1,95,4,7 ultimates=104,105,106 skills=7,7,7
+  p1 睡美人 life=42/42 def=0/6 energy=0 cell=5 (覺醒 TOKEN 0（沉睡）)
+    hand=41,7,38,1 deck=35,1,7,4,1,7,4,4 ultimates=44,45,46 skills=7,7,7
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION -1
+MENU 1
+PLAY_BASIC 3
+MENU 6
+BUY -3
+MENU 10
+# turn=2 player=0 supply=12,18,18,12,18,18,12,18,18,18 rng=36fbefaa6fb125e4
+  p0 火柴女孩 life=35/36 def=0/6 energy=0 cell=3 (火柴牌庫 12 張)
+    hand=4,7,98,1,7,4 deck=101,1,1,95,4,7 ultimates=104,105,106 skills=7,7,7
+  p1 睡美人 life=42/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 0（沉睡）)
+    hand=4,4,7,1,4,7 deck=35,1 discard=42,41,38,7,1 ultimates=44,45,46 skills=7,7,6
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 6
+TRADE_LIFE 1
+MENU 2
+PLAY_BASIC 1
+MENU 6
+BUY 1
+MENU 1
+PLAY_BASIC 2
+MENU 8
+MENU 3
+PLAY_BASIC 1
+PLAY_BASIC 2
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY 10
+MENU 6
+BUY 1
+MENU 10
+# turn=3 player=1 supply=10,18,18,12,18,18,12,18,18,17 rng=c6ef372fe94f82a1
+  p0 火柴女孩 life=34/36 def=2/6 energy=0 cell=6 (火柴牌庫 11 張)
+    hand=4,95,1,1,101,10 deck=4,7,7,1,7,4,98,1,1 ultimates=104,105,106 skills=7,7,7
+  p1 睡美人 life=41/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 1（沉睡）)
+    hand=4,4,7,1,4,7 deck=35,1,134 discard=42,41,38,7,1 ultimates=44,45,46 skills=7,7,6
+MENU 2
+PLAY_BASIC 1
+PLAY_BASIC 4
+PLAY_BASIC 1
+MENU 3
+PLAY_BASIC 1
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 6
+BUY 5
+MENU 1
+PLAY_BASIC 1
+MENU 6
+BUY 2
+MENU 10
+# turn=4 player=0 supply=10,17,18,12,17,18,12,18,18,17 rng=3188ebe1e0cd539d
+  p0 火柴女孩 life=34/36 def=0/6 energy=0 cell=6 (火柴牌庫 11 張)
+    hand=4,95,1,1,101,10 deck=4,7,7,1,7,4,98,1,1 ultimates=104,105,106 skills=7,7,7
+  p1 睡美人 life=41/42 def=3/6 energy=0 cell=5 (覺醒 TOKEN 1（沉睡）)
+    hand=134,1,35,5,1,38 deck=7,41,42,7,2,4,4,4,1,7 ultimates=44,45,46 skills=7,7,6
+MENU 1
+PLAY_BASIC 6
+PLAY_BASIC 4
+PLAY_BASIC 3
+MENU 6
+BUY 2
+MENU 8
+MENU 2
+PLAY_BASIC 1
+MENU 10
+# turn=5 player=1 supply=10,16,18,12,17,18,12,18,18,17 rng=3188ebe1e0cd539d
+  p0 火柴女孩 life=34/36 def=1/6 energy=0 cell=6 (火柴牌庫 10 張)
+    hand=1,1,98,4,7,1 deck=4,7,7 discard=2,95,101,10,1,1,4 ultimates=104,105,106 skills=7,7,7
+  p1 睡美人 life=41/42 def=0/6 energy=0 cell=5 (覺醒 TOKEN 1（沉睡）)
+    hand=134,1,35,5,1,38 deck=7,41,42,7,2,4,4,4,1,7,134 ultimates=44,45,46 skills=7,7,6
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 1
+PLAY_BASIC 3
+MENU 2
+PLAY_BASIC 2
+MENU 6
+BUY 5
+MENU 10
+# turn=6 player=0 supply=10,16,18,12,16,18,12,18,18,17 rng=3188ebe1e0cd539d
+  p0 火柴女孩 life=33/36 def=0/6 energy=1 cell=6 (火柴牌庫 10 張)
+    hand=1,1,98,4,7,1 deck=4,7,7 discard=2,95,101,10,1,1,4 ultimates=104,105,106 skills=7,7,7
+  p1 睡美人 life=41/42 def=2/6 energy=0 cell=5 (覺醒 TOKEN 1（沉睡）)
+    hand=134,7,1,4,4,4 deck=7,41,42,7,2 discard=5,35,38,134,1,1,5 ultimates=44,45,46 skills=7,7,6
+MENU 1
+PLAY_BASIC 2
+PLAY_BASIC 5
+PLAY_BASIC 1
+MENU 2
+PLAY_BASIC 2
+MENU 10
+# turn=7 player=1 supply=10,16,18,12,16,18,12,18,18,17 rng=9c22a093d84b2499
+  p0 火柴女孩 life=33/36 def=1/6 energy=0 cell=6 (火柴牌庫 10 張)
+    hand=7,7,4,1,1,10 deck=4,1,1,4,1,2,101,98,7,95 ultimates=104,105,106 skills=7,7,7
+  p1 睡美人 life=40/42 def=0/6 energy=0 cell=5 (覺醒 TOKEN 2（沉睡）)
+    hand=134,7,1,4,4,4 deck=7,41,42,7,2 discard=5,35,38,134,1,1,5 ultimates=44,45,46 skills=7,7,6
+MENU 1
+PLAY_BASIC 3
+PLAY_BASIC 1
+MENU 2
+PLAY_BASIC 4
+PLAY_BASIC 2
+PLAY_BASIC 2
+MENU 6
+BUY 1
+MENU 6
+BUY 2
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY 4
+MENU 10
+# turn=8 player=0 supply=9,15,18,11,16,18,12,18,18,17 rng=e162c2724da869d4
+  p0 火柴女孩 life=33/36 def=0/6 energy=1 cell=6 (火柴牌庫 10 張)
+    hand=7,7,4,1,1,10 deck=4,1,1,4,1,2,101,98,7,95 ultimates=104,105,106 skills=7,7,7
+  p1 睡美人 life=40/42 def=3/6 energy=0 cell=5 (覺醒 TOKEN 2（沉睡）)
+    hand=2,7,42,41,7,4 deck=4,134,2,4,7,1,35,1,1,1,5,5,134,4,38 ultimates=44,45,46 skills=7,7,6
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 5
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 6
+BUY -1
+MENU 6
+BUY -3
+MENU 2
+PLAY_BASIC 1
+MENU 1
+PLAY_BASIC 2
+PLAY_BASIC 1
+MENU 6
+BUY -2
+MENU 6
+BUY 7
+MENU 10
+# turn=9 player=1 supply=9,15,18,11,16,18,11,18,18,17 rng=e162c2724da869d4
+  p0 火柴女孩 life=33/36 def=1/6 energy=0 cell=3 (火柴牌庫 10 張)
+    hand=95,7,98,101,2,1 deck=4,1,1,4 discard=96,102,99,7,7,10,7,4,1,1 ultimates=104,105,106 skills=6,6,6
+  p1 睡美人 life=40/42 def=0/6 energy=0 cell=5 (覺醒 TOKEN 2（沉睡）)
+    hand=2,7,42,41,7,4 deck=4,134,2,4,7,1,35,1,1,1,5,5,134,4,38 ultimates=44,45,46 skills=7,7,6
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 4
+MOVE_DIRECTION -1
+MENU 1
+PLAY_BASIC 1
+MENU 6
+BUY -3
+MENU 6
+BUY 10
+MENU 2
+PLAY_BASIC 3
+MENU 6
+BUY 1
+MENU 10
+# turn=10 player=0 supply=8,15,18,11,16,18,11,18,18,16 rng=e162c2724da869d4
+  p0 火柴女孩 life=32/36 def=0/6 energy=0 cell=3 (火柴牌庫 10 張)
+    hand=95,7,98,101,2,1 deck=4,1,1,4 discard=96,102,99,7,7,10,7,4,1,1 ultimates=104,105,106 skills=6,6,6
+  p1 睡美人 life=40/42 def=1/6 energy=0 cell=4 (覺醒 TOKEN 2（沉睡）)
+    hand=38,4,134,5,5,1 deck=4,134,2,4,7,1,35,1,1 discard=42,10,1,42,41,7,7,2,4 meta=145 ultimates=44,45,46 skills=7,7,4
+MENU 1
+PLAY_BASIC 5
+PLAY_BASIC 5
+MENU 6
+BUY 2
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 2
+MENU 10
+# turn=11 player=1 supply=8,14,18,11,16,18,11,18,18,16 rng=c4da5e0a42502b24
+  p0 火柴女孩 life=32/36 def=0/6 energy=0 cell=3 (火柴牌庫 10 張)
+    hand=4,1,1,4,2,101 deck=1,98,7,95,7,99,102,10,96,1,1,7,7,4,2 ultimates=104,105,106 skills=6,6,6
+  p1 睡美人 life=37/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 5（沉睡）)
+    hand=38,4,134,5,5,1 deck=4,134,2,4,7,1,35,1,1 discard=42,10,1,42,41,7,7,2,4 meta=145 ultimates=44,45,46 skills=7,7,4
+MENU 1
+PLAY_BASIC 3
+PLAY_BASIC 5
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 4
+MENU 10
+# turn=12 player=0 supply=8,14,18,11,16,18,11,18,18,16 rng=c4da5e0a42502b24
+  p0 火柴女孩 life=31/36 def=0/6 energy=1 cell=3 (火柴牌庫 10 張)
+    hand=4,1,1,4,2,101 deck=1,98,7,95,7,99,102,10,96,1,1,7,7,4,2 ultimates=104,105,106 skills=6,6,6
+  p1 睡美人 life=37/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 5（沉睡）)
+    hand=1,1,35,1,7,4 deck=4,134,2 discard=42,10,1,42,41,7,7,2,4,4,5,134,1,38,5 meta=145 ultimates=44,45,46 skills=7,7,4
+MENU 1
+PLAY_BASIC 3
+PLAY_BASIC 4
+PLAY_BASIC 2
+MENU 6
+BUY 2
+MENU 6
+BUY 4
+MENU 2
+PLAY_BASIC 1
+PLAY_BASIC 1
+MENU 6
+BUY -3
+MENU 8
+MENU 6
+BUY 7
+MENU 10
+# turn=13 player=1 supply=8,13,18,10,16,18,10,18,18,16 rng=c4da5e0a42502b24
+  p0 火柴女孩 life=31/36 def=2/6 energy=0 cell=3 (火柴牌庫 9 張)
+    hand=2,4,7,7,1,1 deck=1,98,7,95,7,99,102,10,96 discard=2,4,102,7,101,1,2,1,4,4 meta=165 ultimates=104,105,106 skills=6,6,4
+  p1 睡美人 life=33/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 6（覺醒）)
+    hand=1,1,35,1,7,4 deck=4,134,2,134 discard=42,10,1,42,41,7,7,2,4,4,5,134,1,38,5 meta=145 ultimates=44,45,46 skills=7,7,4
+MENU 1
+PLAY_BASIC 4
+PLAY_BASIC 2
+PLAY_BASIC 1
+DRIFT -1
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION -1
+MENU 6
+BUY 2
+MENU 2
+PLAY_BASIC 2
+MENU 6
+BUY 7
+MENU 10
+# turn=14 player=0 supply=8,12,18,10,16,18,9,18,18,16 rng=bf675a41b36c58dd
+  p0 火柴女孩 life=30/36 def=0/6 energy=0 cell=2 (火柴牌庫 10 張)
+    hand=2,4,7,7,1,1 deck=1,98,7,95,7,99,102,10,96 discard=2,4,102,7,101,1,2,1,4,4 meta=165 ultimates=104,105,106 skills=6,6,4
+  p1 睡美人 life=33/42 def=0/6 energy=0 cell=3 (覺醒 TOKEN 6（覺醒）)
+    hand=134,2,134,4,1,42 deck=1,38,5,4,7,4,2,41,1,7,42,5,1,35,4,7,10,7,1,2 meta=145 ultimates=44,45,46 skills=7,7,4
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 4
+PLAY_BASIC 4
+MENU 6
+BUY 2
+MENU 8
+MENU 2
+PLAY_BASIC 1
+MENU 6
+BUY 10
+MENU 10
+# turn=15 player=1 supply=8,11,18,10,16,18,9,18,18,15 rng=bf675a41b36c58dd
+  p0 火柴女孩 life=30/36 def=1/6 energy=0 cell=2 (火柴牌庫 9 張)
+    hand=96,10,102,99,7,95 deck=1,98,7 discard=2,4,102,7,101,1,2,1,4,4,2,10,7,7,2,1,1,4 meta=165 ultimates=104,105,106 skills=6,6,4
+  p1 睡美人 life=29/42 def=0/6 energy=0 cell=3 (覺醒 TOKEN 6（覺醒）)
+    hand=134,2,134,4,1,42 deck=1,38,5,4,7,4,2,41,1,7,42,5,1,35,4,7,10,7,1,2,134 meta=145 ultimates=44,45,46 skills=7,7,4
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 1
+SPEND_AWAKEN 2
+DRIFT -1
+MENU 1
+PLAY_BASIC 2
+PLAY_BASIC 3
+PLAY_BASIC 1
+MENU 10
+# turn=16 player=0 supply=8,11,18,10,16,18,9,18,18,15 rng=bf675a41b36c58dd
+  p0 火柴女孩 life=29/36 def=0/6 energy=2 cell=1 (火柴牌庫 9 張)
+    hand=96,10,102,99,7,95 deck=1,98,7 discard=2,4,102,7,101,1,2,1,4,4,2,10,7,7,2,1,1,4 meta=165 ultimates=104,105,106 skills=6,6,4
+  p1 睡美人 life=29/42 def=2/6 energy=0 cell=3 (覺醒 TOKEN 4（覺醒）)
+    hand=134,2,1,7,10,7 deck=1,38,5,4,7,4,2,41,1,7,42,5,1,35,4 discard=4,42,134,134,1,2 meta=145 ultimates=44,45,46 skills=7,7,4
+MENU 3
+PLAY_BASIC 5
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 6
+BUY -3
+MENU 8
+MENU 10
+# turn=17 player=1 supply=8,11,18,10,16,18,9,18,18,15 rng=949ac3a5a267fad5
+  p0 火柴女孩 life=29/36 def=0/6 energy=0 cell=2 (火柴牌庫 8 張)
+    hand=7,98,1,99,10,4 deck=1,103,1,7,102,102,2,96,4,101,2,95,4,2,1,2,1,4,7,10,7,7 meta=165 ultimates=104,105,106 skills=6,6,3
+  p1 睡美人 life=29/42 def=0/6 energy=0 cell=3 (覺醒 TOKEN 4（覺醒）)
+    hand=134,2,1,7,10,7 deck=1,38,5,4,7,4,2,41,1,7,42,5,1,35,4,134 discard=4,42,134,134,1,2 meta=145 ultimates=44,45,46 skills=7,7,4
+MENU 1
+PLAY_BASIC 2
+PLAY_BASIC 2
+PLAY_BASIC 3
+PLAY_BASIC 1
+DRIFT 0
+MENU 6
+BUY 8
+MENU 3
+PLAY_BASIC 1
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 6
+BUY -2
+MENU 6
+BUY 1
+MENU 10
+# turn=18 player=0 supply=7,11,18,10,16,18,9,17,18,15 rng=949ac3a5a267fad5
+  p0 火柴女孩 life=25/36 def=0/6 energy=1 cell=2 (火柴牌庫 9 張)
+    hand=7,98,1,99,10,4 deck=1,103,1,7,102,102,2,96,4,101,2,95,4,2,1,2,1,4,7,10,7,7 meta=165 ultimates=104,105,106 skills=6,6,3
+  p1 睡美人 life=29/42 def=0/6 energy=0 cell=1 (覺醒 TOKEN 4（覺醒）)
+    hand=134,4,35,1,5,42 deck=1,38,5,4,7,4,2,41,1,7 discard=4,42,134,1,2,8,39,1,2,1,10,134,7,7 meta=145 ultimates=44,45,46 skills=7,6,4
+MENU 1
+PLAY_BASIC 5
+PLAY_BASIC 3
+MENU 8
+MENU 2
+PLAY_BASIC 4
+MENU 6
+BUY -1
+MENU 6
+BUY 10
+MENU 10
+# turn=19 player=1 supply=7,11,18,10,16,18,9,17,18,14 rng=949ac3a5a267fad5
+  p0 火柴女孩 life=25/36 def=1/6 energy=0 cell=2 (火柴牌庫 8 張)
+    hand=7,7,10,7,4,1 deck=1,103,1,7,102,102,2,96,4,101,2,95,4,2,1,2 discard=96,10,7,98,99,10,1,4 meta=165,163 ultimates=104,105,106 skills=4,6,3
+  p1 睡美人 life=27/42 def=0/6 energy=0 cell=1 (覺醒 TOKEN 4（覺醒）)
+    hand=134,4,35,1,5,42 deck=1,38,5,4,7,4,2,41,1,7,134 discard=4,42,134,1,2,8,39,1,2,1,10,134,7,7 meta=145 ultimates=44,45,46 skills=7,6,4
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 1
+SPEND_AWAKEN 0
+MENU 1
+PLAY_BASIC 3
+MENU 2
+PLAY_BASIC 3
+PLAY_BASIC 1
+MENU 6
+BUY 8
+MENU 6
+BUY 7
+MENU 10
+# turn=20 player=0 supply=7,11,18,10,16,18,8,16,18,14 rng=949ac3a5a267fad5
+  p0 火柴女孩 life=25/36 def=0/6 energy=1 cell=2 (火柴牌庫 8 張)
+    hand=7,7,10,7,4,1 deck=1,103,1,7,102,102,2,96,4,101,2,95,4,2,1,2 discard=96,10,7,98,99,10,1,4 meta=165,163 ultimates=104,105,106 skills=4,6,3
+  p1 睡美人 life=27/42 def=2/6 energy=0 cell=1 (覺醒 TOKEN 4（覺醒）)
+    hand=134,7,1,41,2,4 deck=1,38,5,4,7 discard=4,42,134,1,2,8,39,1,2,1,10,134,7,7,8,7,35,42,134,1,5,4 meta=145 ultimates=44,45,46 skills=7,6,4
+MENU 1
+PLAY_BASIC 3
+PLAY_BASIC 5
+MENU 6
+BUY 10
+MENU 8
+MENU 2
+PLAY_BASIC 4
+MENU 6
+BUY 7
+MENU 10
+# turn=21 player=1 supply=7,11,18,10,16,18,7,16,18,13 rng=949ac3a5a267fad5
+  p0 火柴女孩 life=25/36 def=1/6 energy=0 cell=2 (火柴牌庫 8 張)
+    hand=2,1,2,4,95,2 deck=1,103,1,7,102,102,2,96,4,101 discard=96,10,7,98,99,10,1,4,10,7,7,7,7,10,1,4 meta=165,163 ultimates=104,105,106 skills=4,6,3
+  p1 睡美人 life=25/42 def=0/6 energy=0 cell=1 (覺醒 TOKEN 4（覺醒）)
+    hand=134,7,1,41,2,4 deck=1,38,5,4,7,134 discard=4,42,134,1,2,8,39,1,2,1,10,134,7,7,8,7,35,42,1,5,4 meta=145 ultimates=44,45,46 skills=7,6,4
+MENU 1
+PLAY_BASIC 5
+PLAY_BASIC 1
+PLAY_BASIC 2
+DRIFT 1
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 2
+PLAY_BASIC 2
+MENU 6
+BUY -3
+MENU 6
+BUY 1
+MENU 10
+# turn=22 player=0 supply=6,11,18,10,16,18,7,16,18,13 rng=949ac3a5a267fad5
+  p0 火柴女孩 life=23/36 def=0/6 energy=1 cell=3 (火柴牌庫 9 張)
+    hand=2,1,2,4,95,2 deck=1,103,1,7,102,102,2,96,4,101 discard=96,10,7,98,99,10,1,4,10,7,7,7,7,10,1,4 meta=165,163 ultimates=104,105,106 skills=4,6,3
+  p1 睡美人 life=25/42 def=0/6 energy=0 cell=2 (覺醒 TOKEN 4（覺醒）)
+    hand=134,7,4,5,38,1 discard=4,42,134,1,2,8,39,1,2,1,10,7,7,8,7,35,42,1,5,4,43,1,41,2,134,1,7,4 meta=145 ultimates=44,45,46 skills=7,6,3
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 2
+TAKE_ULTIMATE 2
+MENU 8
+MENU 1
+PLAY_BASIC 2
+PLAY_BASIC 3
+PLAY_BASIC 1
+MENU 6
+BUY 5
+MENU 6
+BUY 2
+MENU 2
+PLAY_BASIC 1
+MENU 6
+BUY 10
+MENU 10
+# turn=23 player=1 supply=6,10,18,10,15,18,7,16,18,12 rng=949ac3a5a267fad5
+  p0 火柴女孩 life=23/36 def=1/6 energy=0 cell=3 (火柴牌庫 10 張)
+    hand=101,4,96,2,102,102 deck=1,103,1,7 discard=96,10,7,98,99,10,1,4,10,7,7,7,7,10,1,4,5,2,10,95,1,2,2,2,4 meta=165,163 ultimates=104,105,106 skills=4,6,3
+  p1 睡美人 life=13/42 def=0/6 energy=0 cell=2 (覺醒 TOKEN 4（覺醒）)
+    hand=134,7,4,5,38,1,45 deck=134 discard=4,42,1,2,8,39,1,2,1,10,7,7,8,7,35,42,1,5,4,43,1,41,2,1,7,4 meta=145 ultimates=44,46 skills=7,6,3
+MENU 5
+CHOOSE_ULTIMATE 0
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 1
+SPEND_AWAKEN 3
+MENU 10
+# turn=24 player=0 supply=6,10,18,10,15,18,7,16,18,12 rng=5b89fad58bb77d75
+  p0 火柴女孩 life=23/36 def=0/6 energy=1 cell=3 (火柴牌庫 10 張)
+    hand=101,4,96,2,102,102 deck=1,103,1,7 discard=96,10,7,98,99,10,1,4,10,7,7,7,7,10,1,4,5,2,10,95,1,2,2,2,4 meta=165,163 ultimates=104,105,106 skills=4,6,3
+  p1 睡美人 life=13/42 def=0/6 energy=0 cell=2 (覺醒 TOKEN 1（覺醒）)
+    hand=134,43,1,35,42,134 deck=7,1,1,4,4,39,4,7,2,4,41,1,7,2,2,1,45,10,42,8,5,8,7,5,1,7,38,1 meta=145 ultimates=44,46 skills=7,6,3
+MENU 1
+PLAY_BASIC 4
+MENU 8
+MENU 2
+PLAY_BASIC 2
+MENU 6
+BUY -1
+MENU 10
+# turn=25 player=1 supply=6,10,18,10,15,18,7,16,18,12 rng=8441b84bf5bc8400
+  p0 火柴女孩 life=23/36 def=1/6 energy=0 cell=3 (火柴牌庫 9 張)
+    hand=7,1,103,1,7,7 deck=2,1,102,4,4,2,2,95,4,102,98,10,10,101,10,99,10,5,1,7,2,4,1,96,96,7,10,2,7,97 meta=165,163 ultimates=104,105,106 skills=3,6,3
+  p1 睡美人 life=11/42 def=0/6 energy=0 cell=2 (覺醒 TOKEN 1（覺醒）)
+    hand=134,43,1,35,42,134 deck=7,1,1,4,4,39,4,7,2,4,41,1,7,2,2,1,45,10,42,8,5,8,7,5,1,7,38,1,134 meta=145 ultimates=44,46 skills=7,6,3
+MENU 1
+PLAY_BASIC 6
+PLAY_BASIC 1
+PLAY_BASIC 2
+MENU 10
+# turn=26 player=0 supply=6,10,18,10,15,18,7,16,18,12 rng=8441b84bf5bc8400
+  p0 火柴女孩 life=23/36 def=0/6 energy=2 cell=3 (火柴牌庫 9 張)
+    hand=7,1,103,1,7,7 deck=2,1,102,4,4,2,2,95,4,102,98,10,10,101,10,99,10,5,1,7,2,4,1,96,96,7,10,2,7,97 meta=165,163 ultimates=104,105,106 skills=3,6,3
+  p1 睡美人 life=11/42 def=0/6 energy=0 cell=2 (覺醒 TOKEN 1（覺醒）)
+    hand=134,1,38,7,1,5 deck=7,1,1,4,4,39,4,7,2,4,41,1,7,2,2,1,45,10,42,8,5,8,7 discard=43,35,42,134,134,1 meta=145 ultimates=44,46 skills=7,6,3
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 5
+RECYCLE_MATCHES 1
+MENU 6
+BUY -3
+MENU 1
+PLAY_BASIC 2
+PLAY_BASIC 2
+MENU 8
+MENU 10
+# turn=27 player=1 supply=6,10,18,10,15,18,7,16,18,12 rng=8441b84bf5bc8400
+  p0 火柴女孩 life=25/36 def=0/6 energy=0 cell=3 (火柴牌庫 10 張)
+    hand=97,7,2,10,7,96 deck=2,1,102,4,4,2,2,95,4,102,98,10,10,101,10,99,10,5,1,7,2,4,1,96 discard=103,7,7,103,7,1,1 meta=165,163 ultimates=104,105,106 skills=3,6,2
+  p1 睡美人 life=4/42 def=0/6 energy=0 cell=2 (覺醒 TOKEN 1（覺醒）)
+    hand=134,1,38,7,1,5 deck=7,1,1,4,4,39,4,7,2,4,41,1,7,2,2,1,45,10,42,8,5,8,7,134 discard=43,35,42,1 meta=145 ultimates=44,46 skills=7,6,3
+MENU 1
+PLAY_BASIC 5
+PLAY_BASIC 1
+PLAY_BASIC 1
+DRIFT 1
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 2
+SPEND_AWAKEN 1
+MENU 6
+BUY 8
+MENU 10
+# turn=28 player=0 supply=6,10,18,10,15,18,7,15,18,12 rng=8441b84bf5bc8400
+  p0 火柴女孩 life=23/36 def=0/6 energy=1 cell=4 (火柴牌庫 10 張)
+    hand=97,7,2,10,7,96 deck=2,1,102,4,4,2,2,95,4,102,98,10,10,101,10,99,10,5,1,7,2,4,1,96 discard=103,7,7,103,7,1,1 meta=165,163 ultimates=104,105,106 skills=3,6,2
+  p1 睡美人 life=4/42 def=0/6 energy=0 cell=3 (覺醒 TOKEN 0（沉睡）)
+    hand=134,7,8,5,8,42 deck=7,1,1,4,4,39,4,7,2,4,41,1,7,2,2,1,45,10 discard=43,35,42,1,8,1,134,1,7,38,5 meta=145 ultimates=44,46 skills=7,6,3
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 4
+# turn=28 player=0 supply=6,10,18,10,15,18,7,15,18,12 rng=8441b84bf5bc8400
+  p0 火柴女孩 life=23/36 def=0/6 energy=1 cell=4 (火柴牌庫 11 張)
+    hand=97,7,2,7 deck=2,1,102,4,4,2,2,95,4,102,98,10,10,101,10,99,10,5,1,7,2,4,1,96 discard=103,7,7,103,7,1,1 play=96,10 meta=165,163 ultimates=104,105,106 skills=3,6,2
+  p1 睡美人 life=0/42 def=0/6 energy=0 cell=3 (覺醒 TOKEN 0（沉睡）)
+    hand=134,7,8,5,8,42 deck=7,1,1,4,4,39,4,7,2,4,41,1,7,2,2,1,45,10 discard=43,35,42,1,8,1,1,7,38,5 meta=145 ultimates=44,46 skills=7,6,3
+result easy 7 2 1 winner=0 turns=28 steps=334 hash=c78c3ddfa5948ec6

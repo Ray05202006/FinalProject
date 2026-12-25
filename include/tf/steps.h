@@ -89,7 +89,13 @@ enum tf_choice {
     X(RIDE_TENTACLE, ride_tentacle, TENTACLE, 0, TF_MAX_TENTACLES, "移動到一個觸手所在的格子並獲得防禦") \
     X(PICK_TENTACLE, pick_tentacle, TENTACLE, 0, TF_MAX_TENTACLES, "選擇要移動的觸手")                   \
     X(MOVE_TENTACLE, move_tentacle, DISTANCE, -9, 9, "選擇觸手移動的方向與格數")                         \
-    X(TENTACLE_FUEL, tentacle_fuel, CARD, 0, 255, "棄一張移動牌或通用牌來移動觸手")
+    X(TENTACLE_FUEL, tentacle_fuel, CARD, 0, 255, "棄一張移動牌或通用牌來移動觸手")                      \
+    /* The Match Girl */                                                                                 \
+    X(BOOST, boost, AMOUNT, 0, 8, "每花費 3 點能量，傷害 +1，要加多少？")                                \
+    X(TRADE_LIFE, trade_life, AMOUNT, 0, 3, "失去幾點生命來抽牌？")                                      \
+    X(RECYCLE_MATCHES, recycle_matches, AMOUNT, 0, 9, "從對手棄牌堆收回幾張火柴？")                      \
+    X(DRIFT, drift, DISTANCE, -1, 1, "魔鬼的凝視：移動一格")                                             \
+    X(CURSE, curse, AMOUNT, 0, 3, "將幾張火柴放到對手牌庫頂？")
 
 // X(NAME, name): steps without a choice
 #define TF_AUTOMATIC(X)                       \
