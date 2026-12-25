@@ -291,6 +291,17 @@ static void report_first_difference(const char* name, const char* expected, cons
     fprintf(stderr, "%s differs from the golden file at line %d\n", name, row);
 }
 
+// Every decision and every card has to turn up in at least one game; whatever
+// never does is not tested by any of this.
+static int report_gaps(void) {
+    int gaps = 0;
+    for (int state = 0; state < TF_DECISION_COUNT; state++)
+        if (!results->decided[state] && ++gaps) fprintf(stderr, "never decided: %s\n", tf_state_name(state));
+    for (int card = 1; card < TF_CARD_COUNT; card++)
+        if (!results->used[card] && ++gaps) fprintf(stderr, "never used: card %d %s\n", card, tf_info((tf_card)card)->name);
+    return gaps;
+}
+
 static int run_suite(bool record) {
     static game_id games[MAX_GAMES];
     int count = all_games(games), failures = 0, mismatches = 0;
@@ -340,10 +351,11 @@ static int run_suite(bool record) {
         }
         free(actual);
     }
-    printf("%d games: %d finished, %d failed, %ld turns, %ld steps", count,
-           count - failures, failures, turns, steps);
+    int gaps = report_gaps();
+    printf("%d games: %d finished, %d failed, %ld turns, %ld steps, %d cards or decisions never used", count,
+           count - failures, failures, turns, steps, gaps);
     printf(record ? ", golden files recorded\n" : ", %d golden mismatches\n", mismatches);
-    return failures + mismatches > 0 ? 1 : 0;
+    return failures + mismatches + gaps > 0 ? 1 : 0;
 }
 
 // ---------------------------------------------------------------- tools
