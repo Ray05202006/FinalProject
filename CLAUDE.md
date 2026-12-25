@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-C 語言實作的《扭曲寓言 Twisted Fables》一對一卡牌對戰遊戲：引擎、十個角色、bot 和 ncurses 終端機畫面。
+C 語言實作的《扭曲寓言 Twisted Fables》卡牌對戰遊戲，可以一對一或 2v2，並有遺跡模式：引擎、十個角色、bot 和 ncurses 終端機畫面。
 
 ## Commands
 
@@ -10,7 +10,7 @@ C 語言實作的《扭曲寓言 Twisted Fables》一對一卡牌對戰遊戲：
 make                 # build ./tui_test
 make verify          # everything that has to pass before a commit
 make install-hooks   # run make verify on every commit
-make cards           # regenerate the card table after changing assets/cardData.json
+make cards           # regenerate the card table after changing assets/cardData.json or relicData.json
 make record-golden   # only for a commit that changes the rules on purpose
 ```
 
@@ -31,7 +31,7 @@ make record-golden   # only for a commit that changes the rules on purpose
 - Whether something is legal is decided only in a `tf_legal_xxx` function. Ask with `tf_legal_values`; do not repeat the check elsewhere.
 - Everything counts from 0, except the values a player enters, where 0 means none.
 - Use the generated names for cards, never numbers.
-- Do not assume two players: use `tf_enemy`, `team` and `turn_order`.
+- Do not assume two players: use `tf_enemy`, `tf_opposes`, `tf_same_lane`, `team` and `turn_order`. An effect on a position needs the same lane.
 - A refactoring leaves `tests/golden` untouched. A commit that changes results says why in its message.
 - A new or changed effect gets a check in `tests/rules/`.
 - Never skip the pre-commit hook.

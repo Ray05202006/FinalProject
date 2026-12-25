@@ -1,10 +1,10 @@
 # 扭曲寓言 (Twisted Fables)
 
-用 C 寫的卡牌對戰遊戲，在終端機裡和電腦對打。十個童話角色都可以選，每個角色有自己的技能、必殺牌、蛻變牌和特殊機制。
+用 C 寫的卡牌對戰遊戲，在終端機裡和電腦對打，可以一對一或 2v2，也可以加上遺跡模式。十個童話角色都可以選，每個角色有自己的技能、必殺牌、蛻變牌和特殊機制。
 
 遊戲規則在 [TwistedFables_Introduction.md](TwistedFables_Introduction.md)，引擎對規則的解讀在 [docs/rules.md](docs/rules.md)，各角色的打法在 [docs/strategy.md](docs/strategy.md)。
 
-目前可以玩一對一。2v2 只在資料結構上預留，遺跡模式還沒有實作。
+2v2 由電腦操作你的隊友和兩個對手。遺跡牌的效果是自訂的，因為規則文件沒有列出原版 50 張牌的內容，詳見 [docs/rules.md](docs/rules.md)。
 
 ## 開始遊戲
 
@@ -27,10 +27,11 @@ make
 | h | 說明 |
 | q | 離開 |
 
-畫面只列出目前合法的選擇。角色和電腦強度也可以直接指定，角色編號依選單順序從 0 開始：
+畫面只列出目前合法的選擇。電腦行動時按任意鍵可以加快。模式、角色和電腦強度也可以直接指定，角色編號依選單順序從 0 開始：
 
 ```sh
 ./tui_test --character 3 --enemy 6 --level 2 --seed 42 --log game.log
+./tui_test --teams 1 --relics 1 --character 3 --partner 4
 ```
 
 同樣的 `--seed` 和同樣的選擇會得到同一局。
@@ -38,7 +39,7 @@ make
 ## 開發
 
 ```sh
-make verify          # 規則測試、畫面測試、600 局完整對局，需要 python3
+make verify          # 規則測試、畫面測試、1040 局完整對局，需要 python3
 make install-hooks   # 之後每次 commit 都會先跑 make verify
 ```
 
