@@ -22,6 +22,10 @@ const CHARACTERS = 10;
 const MAX_STEPS = 4000;
 const INSTANT = 3;
 
+// Decisions that the page words itself. The games have to reach all of them.
+const WORDED = ["MULLIGAN", "APPLY_EFFECT", "DISCARD_AT_EDGE", "HAND_OUT_POISON", "BURY_POISON", "KEEP_REVEALED",
+  "STACK_REVEALED", "REMOVE_BASIC", "GAIN_BASIC", "SWAP_BASIC"];
+
 // Moves a game forward, while every action stays reachable.
 const MENU_WEIGHTS = [1, 30, 10, 15, 30, 15, 12, 8, 8, 6, 10, 10, 6];
 
@@ -30,6 +34,9 @@ for (let character = 0; character < CHARACTERS; character++) {
   games.push({ character, teams: false, relics: character % 3 === 0, customRelics: character % 2 === 0 });
   games.push({ character, teams: true, relics: character % 3 !== 0, customRelics: character % 2 === 0 });
 }
+// Too rare for random choices. The bot plays up to the decision and the page
+// continues from there as from any saved game.
+games.push({ character: 1, until: "BURY_POISON", setup: { characters: [1, 8], relics: false, customRelics: false, level: 1, seed: 497 } });
 
 function randomFrom(seed) {
   let state = seed;
@@ -64,6 +71,23 @@ async function setUp(page, { character, teams, relics, customRelics }) {
   if (relics) await page.getByRole("group", { name: "遺跡模式" }).getByRole("button", { name: "開" }).click();
   if (relics && customRelics) await page.getByRole("group", { name: "自訂遺跡牌" }).getByRole("button", { name: "使用", exact: true }).click();
   await page.getByRole("button", { name: "開始對戰" }).click();
+}
+
+async function continueFrom(page, mirror, { setup, until }) {
+  const choices = [];
+  mirror.start(setup);
+  while (mirror.state() !== until) {
+    const value = mirror.advise(0, BigInt(choices.length + 1));
+    check(mirror.choose(value) && mirror.winner() < 0, `the bot does not reach ${until}`);
+    choices.push(value);
+  }
+  await page.locator(".option").first().waitFor();
+  await page.evaluate((game) => {
+    const { version } = JSON.parse(localStorage.getItem("twistedfable.game"));
+    localStorage.setItem("twistedfable.game", JSON.stringify({ version, ...game, finished: false }));
+  }, { setup, choices });
+  await page.reload();
+  await page.getByRole("button", { name: "繼續上一局" }).click();
 }
 
 // Chooses in one of the ways a player can: the list, the hand, the board or a digit.
@@ -107,6 +131,7 @@ async function play(browser, url, number) {
   await page.goto(`${url}?seed=${number + 1}`);
   if (number > 0) await page.evaluate((speed) => localStorage.setItem("twistedfable.speed", speed), INSTANT);
   await setUp(page, game);
+  if (game.until) await continueFrom(page, mirror, game);
 
   const trace = [];
   let followed = 0;
@@ -133,6 +158,7 @@ async function play(browser, url, number) {
     if (state.over) break;
 
     const legal = mirror.legal();
+    if (pictures && !decided.has(mirror.state())) await page.screenshot({ path: join(pictures, `${mirror.state()}.png`) });
     decided.add(mirror.state());
     check(state.options.every(({ value }) => legal.includes(value)), `offers an illegal value in ${mirror.state()}`);
     const offered = state.options.reduce((total, { count }) => total + count, 0);
@@ -190,4 +216,6 @@ await browser.close();
 server.close();
 await rm(folder, { recursive: true });
 console.log(`${games.length} games on the page, ${failures} failed, ${steps} steps, ${decided.size} kinds of decisions`);
-process.exitCode = failures > 0 ? 1 : 0;
+const missed = WORDED.filter((state) => !decided.has(state));
+if (missed.length > 0) console.error(`never asked on the page: ${missed.join(", ")}`);
+process.exitCode = failures > 0 || missed.length > 0 ? 1 : 0;

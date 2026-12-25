@@ -2,7 +2,7 @@ import { cardFace, CUSTOM_RELIC, relicMark, showCard, ULTIMATE } from "./cards.j
 import { CHARACTERS } from "./characters.js";
 import { h, icon } from "./dom.js";
 import { readEvent } from "./names.js";
-import { boardTargets, PLAYS_A_CARD, readEffects, readOptions } from "./options.js";
+import { boardTargets, PLAYS_ULTIMATE, readEffects, readOptions } from "./options.js";
 import { eventList, marketView, showLog, showPiles, showRelics } from "./pages.js";
 import { ME } from "./session.js";
 
@@ -43,7 +43,7 @@ function drawSeat(context, pid) {
   const player = view.players[pid];
   const { name, side, role } = names[pid];
   const { color } = CHARACTERS[player.character];
-  const active = !view.over && view.turnPlayer === pid;
+  const active = !view.over && view.turn > 0 && view.turnPlayer === pid;
   const open = () => showPiles(engine, view, names, pid);
   const gate = !player.ultimateTaken && player.life > 0;
   return h("article", { class: `seat ${side} ${active ? "active" : ""} ${player.life === 0 ? "defeated" : ""}`, vars: { own: color } },
@@ -136,8 +136,17 @@ function drawContext({ engine, session, view }) {
   if (["HOOD", "KI_GUARD"].includes(decision.state)) return h("p", { class: "context" }, `即將受到 ${incoming} 點傷害`);
   if (decision.state === "PLAY_BASIC" && decision.started) return h("p", { class: "context" }, `目前等級總和 ${use.o}，可以繼續加牌`);
   if (decision.subject) return drawCardText(engine.cards[decision.subject]);
-  const playing = decision.choice !== "MENU" && use.card && use.player === view.actor && PLAYS_A_CARD.has(session.action);
+  const playing = decision.choice !== "MENU" && use.card && use.player === view.actor
+    && (use.running || session.action === PLAYS_ULTIMATE);
   return playing ? drawCardText(engine.cards[use.card], use.o) : null;
+}
+
+const PROGRESS = { REMOVE_BASIC: "最多還能移除", GAIN_BASIC: "還要拿", SWAP_BASIC: "最多還能棄" };
+
+function drawDetails({ engine, view: { decision } }) {
+  const words = decision.gained ? `剛拿到的牌：${engine.cards[decision.gained].name}`
+    : PROGRESS[decision.state] && `${PROGRESS[decision.state]} ${decision.left} 張`;
+  return words && h("p", { class: "context" }, h("strong", {}, words));
 }
 
 const drawCardText = (card, o) => h("p", { class: "context" }, h("strong", {}, card.name),
@@ -169,8 +178,9 @@ function drawDecision(context) {
   const title = decision.choice === "MENU" ? "輪到你了" : decision.prompt;
   return [
     drawNews(context),
-    h("h2", { class: "prompt" }, view.turnPlayer !== ME && h("small", {}, `${names[view.turnPlayer].name}的回合，你要回應`), title),
+    h("h2", { class: "prompt" }, view.turn > 0 && view.turnPlayer !== ME && h("small", {}, `${names[view.turnPlayer].name}的回合，你要回應`), title),
     drawContext(context),
+    drawDetails(context),
     h("div", { class: `options ${options.every((option) => option.layout !== "with-card") ? "short" : ""}` },
       options.map((option, index) => drawOption(context, option, index))),
   ];
@@ -179,7 +189,7 @@ function drawDecision(context) {
 function drawWaiting(context) {
   const { view, names, session } = context;
   return [
-    h("h2", { class: "prompt waiting" }, `${names[view.actor].name}${view.actor === view.turnPlayer ? "行動中" : "回應中"}`),
+    h("h2", { class: "prompt waiting" }, `${names[view.actor].name}${view.turn === 0 ? "正在看起手牌" : view.actor === view.turnPlayer ? "行動中" : "回應中"}`),
     h("ol", { class: "log" }, eventList(session.news.slice(-6), names)),
     h("button", { class: "skip", type: "button", onclick: context.skip }, "直接跳到我的選擇"),
   ];

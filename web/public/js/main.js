@@ -69,7 +69,7 @@ function play(engine, session) {
   const drawBar = () => {
     const { view } = session;
     return h("header", { class: "bar" },
-      h("strong", { class: "bar-title" }, `第 ${view.turn} 回合`),
+      h("strong", { class: "bar-title" }, view.turn > 0 ? `第 ${view.turn} 回合` : "開局"),
       h("button", { class: "quiet only-narrow", type: "button", onclick: () => showMarket(engine, view) }, "供應"),
       h("button", { class: "quiet only-narrow", type: "button", onclick: () => showLog(session.events, names) }, "紀錄"),
       view.relics && h("button", { class: "quiet", type: "button", onclick: () => showRelics(engine, view) }, "遺跡"),

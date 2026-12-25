@@ -127,7 +127,7 @@ static forecast try_once(const game* g, int32_t value, int viewer, uint64_t seed
         f.loses = !f.wins;
     } else if (copy.turn_number != g->turn_number) {
         return (forecast){0};
-    } else {
+    } else if (g->turn_number > 0) {
         f.answered = g->turn_player == viewer && copy.players[tf_actor(&copy)].team != copy.players[viewer].team;
     }
     for (int pid = 0; pid < g->player_count; pid++) f.after[pid] = look_at(&copy.players[pid]);
@@ -244,9 +244,36 @@ static void write_player(json* j, const game* g, int pid, int viewer) {
 // The card that the current decision is about, when it is not the one in use.
 static tf_card subject(const game* g) {
     const tf_step* step = &g->steps[g->step_count - 1];
-    if (tf_state(g) == TF_PAY_BASIC) return g->players[step->player].hand.at[step->a];
-    if (tf_state(g) == TF_KEEP_REVEALED && g->revealed.size > 0) return g->revealed.at[g->revealed.size - 1];
-    return TF_NO_CARD;
+    switch (tf_state(g)) {
+        case TF_APPLY_EFFECT: return (tf_card)step->a;
+        case TF_BURY_POISON: return CARD_SNOW_WHITE_META_DEFENSE;
+        case TF_PAY_BASIC: return g->players[step->player].hand.at[step->a];
+        case TF_KEEP_REVEALED: return g->revealed.size > 0 ? g->revealed.at[g->revealed.size - 1] : TF_NO_CARD;
+        default: return TF_NO_CARD;
+    }
+}
+
+// What the player has to know besides the card: how often they may still choose
+// and have already chosen, or which new card an effect of Alice takes.
+static void write_details(json* j, const game* g) {
+    const tf_step* step = &g->steps[g->step_count - 1];
+    const tf_pile* discard = &g->players[step->player].discard;
+    switch (tf_state(g)) {
+        case TF_REMOVE_BASIC:
+            json_number(j, "left", step->b);
+            json_number(j, "done", step->c);
+            break;
+        case TF_SWAP_BASIC:
+            json_number(j, "left", step->a);
+            json_number(j, "done", step->b);
+            break;
+        case TF_GAIN_BASIC: json_number(j, "left", step->b); break;
+        case TF_APPLY_EFFECT:
+            if (step->a == CARD_ALICE_META_ATTACK || step->a == CARD_ALICE_META_DEFENSE)
+                json_number(j, "gained", discard->at[discard->size - 1]);
+            break;
+        default: break;
+    }
 }
 
 static void write_decision(json* j, const game* g) {
@@ -256,12 +283,17 @@ static void write_decision(json* j, const game* g) {
     json_text(j, "prompt", tf_prompt(g));
     json_number(j, "subject", subject(g));
     json_flag(j, "started", tf_state(g) == TF_PLAY_BASIC && g->steps[g->step_count - 1].a > 0);
+    write_details(j, g);
     write_options(j, g);
     json_close(j, '}');
 }
 
-static void write_use(json* j, const char* key, const tf_use* use) {
-    json_open(j, key, '{');
+static void write_use(json* j, const game* g) {
+    const tf_use* use = &g->use;
+    bool running = false;
+    for (int i = 0; i < g->step_count; i++) running |= g->steps[i].kind == TF_DO_USE_DONE;
+    json_open(j, "use", '{');
+    json_flag(j, "running", running);
     json_number(j, "kind", use->kind);
     json_number(j, "player", use->player);
     json_number(j, "slot", use->slot);
@@ -284,7 +316,7 @@ const char* EXPORT(web_view)(int viewer) {
     json_number(&j, "winner", g->winner);
     json_number(&j, "cells", g->cells);
     json_number(&j, "incoming", g->incoming);
-    write_use(&j, "use", &g->use);
+    write_use(&j, g);
     if (g->relics) {
         json_open(&j, "relics", '[');
         for (int cell = 0; cell < g->cells; cell++) json_number(&j, NULL, g->relic[cell]);

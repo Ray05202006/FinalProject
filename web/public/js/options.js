@@ -23,29 +23,52 @@ const MENU = {
 };
 const END_TURN = 10;
 
-// Actions that play a card whose text explains the decisions after it.
-export const PLAYS_A_CARD = new Set([4, 5]);
+// The action that plays an ultimate card.
+export const PLAYS_ULTIMATE = 5;
 
 // Choosing 0 in these leads back to the menu.
 const WAYS_BACK = new Set(["FOCUS", "CHOOSE_SKILL", "PAY_BASIC", "CHOOSE_ULTIMATE", "BUY", "USE_POISON",
   "USE_METAMORPHOSIS", "USE_RELIC", "SWITCH_LANE"]);
 
 // Here 0 is an answer like any other.
-const TELLING_ZEROS = new Set(["AMOUNT", "YES_NO"]);
+const TELLING_ZEROS = new Set(["AMOUNT", "YES_NO", "EFFECT"]);
+
+// Decisions with words of their own, by value. The others use the engine's.
+const ANSWERS = {
+  MULLIGAN: (value) => (value ? "整手重抽" : "留下這手牌"),
+  APPLY_EFFECT: (value, { decision }) => (decision.gained ? (value ? "加入手牌" : "留在棄牌堆") : value ? "發動" : "不發動"),
+  DISCARD_AT_EDGE: (value) => (value ? "隨機棄掉一張" : "不棄"),
+  HAND_OUT_POISON: (value) => (value ? `放 ${value} 張` : "不放"),
+  BURY_POISON: (value) => value === 0 && "都放進棄牌堆",
+  KEEP_REVEALED: (value) => (value ? "放回牌庫頂" : "棄掉"),
+  STACK_REVEALED: (value, { revealed }) => value === 0 && (revealed.length > 1 ? `${revealed.length} 張都棄掉` : "棄掉"),
+  REMOVE_BASIC: (value, { decision }) => value === 0 && (decision.done ? "夠了，去拿新的牌" : "不移除"),
+  SWAP_BASIC: (value, { decision }) => value === 0 && (decision.done ? `夠了，抽 ${decision.done + 1} 張` : "不棄，也不抽牌"),
+};
+
+const EXPLANATIONS = {
+  MULLIGAN: (value, { players }) => (value ? `全部洗回牌庫，再抽 ${players[ME].hand.length} 張，抽到的一定要留下` : ""),
+};
 
 // Cards of one name in one place are the same choice.
-const CARD_CHOICES = new Set(["CARD", "BASIC", "ENEMY_DISCARD", "OWN_DISCARD"]);
+const CARD_CHOICES = new Set(["CARD", "BASIC", "ENEMY_DISCARD", "OWN_DISCARD", "REVEALED", "POISON"]);
 
-function titleOf(decision, option) {
-  const { state, choice, started } = decision;
-  if (state === "KEEP_REVEALED") return option.value ? "放回牌庫頂" : "棄掉";
+// These answer with yes or no, and the page shows the card itself above them.
+const ANSWERS_ONLY = new Set(["YES_NO", "EFFECT"]);
+
+function titleOf(view, option) {
+  const { state, choice, started } = view.decision;
+  const answer = ANSWERS[state]?.(option.value, view);
+  if (answer) return answer;
   if (option.value !== 0 || choice === "MENU" || TELLING_ZEROS.has(choice)) return option.label;
   if (state === "PLAY_BASIC") return started ? "打出這些牌" : "返回";
   return WAYS_BACK.has(state) ? "返回" : "不選，繼續";
 }
 
-function detailOf(engine, decision, option) {
+function detailOf(engine, view, option) {
+  const { decision } = view;
   if (decision.choice === "MENU") return MENU[option.value];
+  if (ANSWERS_ONLY.has(decision.choice)) return EXPLANATIONS[decision.state]?.(option.value, view) ?? "";
   if (decision.state === "PAY_BASIC") return "";  // a skill only takes the level of the card
   if (option.card) return cardText(engine.cards[option.card]);
   return "";
@@ -54,6 +77,7 @@ function detailOf(engine, decision, option) {
 function order(decision, { value }) {
   if (decision.choice === "MENU") return value === END_TURN ? 100 : value === 0 ? 99 : value;
   if (value === 0 && !TELLING_ZEROS.has(decision.choice)) return decision.started ? -100 : 1000;
+  if (ANSWERS_ONLY.has(decision.choice)) return -value;
   if (decision.state === "BUY" && value < 0) return -20 - value;
   if (CARD_CHOICES.has(decision.choice) && value < 0) return 300 - value;
   return value;
@@ -69,12 +93,13 @@ export function readOptions(engine, view) {
   }
   return [...groups.values()]
     .sort((a, b) => order(decision, a) - order(decision, b))
-    .map((option) => ({
+    .map((option) => ({ option, card: !["MENU", "EFFECT"].includes(decision.choice) && option.card }))
+    .map(({ option, card }) => ({
       ...option,
-      title: titleOf(decision, option),
-      detail: detailOf(engine, decision, option),
-      tag: option.card && decision.choice !== "MENU" ? cardLabel(engine.cards[option.card]) : "",
-      layout: decision.choice === "MENU" ? "verb" : option.card ? "with-card" : "plain",
+      title: titleOf(view, option),
+      detail: detailOf(engine, view, option),
+      tag: card ? cardLabel(engine.cards[card]) : "",
+      layout: decision.choice === "MENU" ? "verb" : card ? "with-card" : "plain",
       back: option.value === 0 && decision.choice !== "MENU" && !TELLING_ZEROS.has(decision.choice),
       last: decision.choice === "MENU" && option.value === END_TURN,
     }));
