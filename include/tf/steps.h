@@ -83,7 +83,13 @@ enum tf_choice {
     /* Kaguya */                                                                                         \
     X(PURGE, purge, CARD, -255, 255, "失去 1 點生命來移除一張手牌或棄牌")                                \
     X(RETALIATE, retaliate, CARD, 0, 255, "棄一張攻擊牌或通用牌來反擊，之後抽一張牌")                    \
-    X(PULL_BESIDE, pull_beside, SIDE, -1, 1, "躁動的血性：將對手放到你的哪一側")
+    X(PULL_BESIDE, pull_beside, SIDE, -1, 1, "躁動的血性：將對手放到你的哪一側")                         \
+    /* Mermaid */                                                                                        \
+    X(PLACE_TENTACLE, place_tentacle, CELL, 1, TF_CELLS, "選擇新觸手的位置")                             \
+    X(RIDE_TENTACLE, ride_tentacle, TENTACLE, 0, TF_MAX_TENTACLES, "移動到一個觸手所在的格子並獲得防禦") \
+    X(PICK_TENTACLE, pick_tentacle, TENTACLE, 0, TF_MAX_TENTACLES, "選擇要移動的觸手")                   \
+    X(MOVE_TENTACLE, move_tentacle, DISTANCE, -9, 9, "選擇觸手移動的方向與格數")                         \
+    X(TENTACLE_FUEL, tentacle_fuel, CARD, 0, 255, "棄一張移動牌或通用牌來移動觸手")
 
 // X(NAME, name): steps without a choice
 #define TF_AUTOMATIC(X)                       \
@@ -105,7 +111,8 @@ enum tf_choice {
     X(PUSH_BACK, push_back)                   \
     X(PULL, pull)                             \
     X(DISCARD_AT_EDGE, discard_at_edge)       \
-    X(ALICE_STRIKE, alice_strike)
+    X(ALICE_STRIKE, alice_strike)             \
+    X(TIDE, tide)
 
 #define TF_STEP_ENUM_DECISION(NAME, name, choice, low, high, prompt) TF_##NAME,
 #define TF_STEP_ENUM_AUTOMATIC(NAME, name) TF_DO_##NAME,

@@ -1,6 +1,6 @@
 #include "engine/rules.h"
 
-extern const character_ops tf_red_hood, tf_snow_white, tf_sleeping_beauty, tf_alice, tf_mulan, tf_kaguya;
+extern const character_ops tf_red_hood, tf_snow_white, tf_sleeping_beauty, tf_alice, tf_mulan, tf_kaguya, tf_mermaid;
 
 const character_ops* const tf_characters[TF_CHARACTER_COUNT] = {
     [TF_LITTLE_RED_HOOD] = &tf_red_hood,
@@ -9,4 +9,5 @@ const character_ops* const tf_characters[TF_CHARACTER_COUNT] = {
     [TF_ALICE] = &tf_alice,
     [TF_MULAN] = &tf_mulan,
     [TF_KAGUYA] = &tf_kaguya,
+    [TF_MERMAID] = &tf_mermaid,
 };

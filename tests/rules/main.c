@@ -103,7 +103,8 @@ void end_turn(void) {
     X(sleeping_beauty) \
     X(alice) \
     X(mulan) \
-    X(kaguya)
+    X(kaguya) \
+    X(mermaid)
 
 #define DECLARE(name) void test_##name(void);
 SCENES(DECLARE)

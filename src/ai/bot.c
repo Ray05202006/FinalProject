@@ -130,7 +130,8 @@ static bool is_way_back(const game* g, int32_t value) {
         case TF_CHOOSE_ULTIMATE:
         case TF_BUY:
         case TF_USE_POISON:
-        case TF_USE_METAMORPHOSIS: return true;
+        case TF_USE_METAMORPHOSIS:
+        case TF_TENTACLE_FUEL: return true;
         case TF_PLAY_BASIC: return g->steps[g->step_count - 1].a == 0;
         default: return false;
     }
