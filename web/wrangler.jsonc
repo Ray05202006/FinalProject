@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "twistedfable",
+  "compatibility_date": "2026-12-25",
+  // The game runs in the browser, so there is no script, only files.
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "twistedfable.ray-dev.stream", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

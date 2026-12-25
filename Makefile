@@ -78,9 +78,21 @@ web/public/engine.wasm: $(BRIDGE_SRCS) $(HEADERS) | $(ZIG)
 $(BUILD)/engine_test.wasm: $(BRIDGE_SRCS) $(HEADERS) web/tests/inspect.c tests/dump.c | $(ZIG)
 	$(WASM_CC) $(WASM_FLAGS) $(WERROR) -o $@ $(BRIDGE_SRCS) web/tests/inspect.c tests/dump.c
 
-# The same rules in the browser as everywhere else.
-verify-web: web $(BUILD)/engine_test.wasm
+web/node_modules: web/package.json web/package-lock.json
+	npm --prefix web ci
+	touch $@
+
+# The same rules in the browser as everywhere else, then complete games on the page.
+verify-web: web $(BUILD)/engine_test.wasm $(BUILD)/playtest web/node_modules
 	node web/tests/golden.mjs $(BUILD)/engine_test.wasm
+	node web/tests/play.mjs $(BUILD)/engine_test.wasm $(BUILD)/playtest
+	cd web && npx wrangler deploy --dry-run
+
+serve-web: web
+	node web/tests/serve.mjs
+
+deploy-web: web web/node_modules
+	cd web && npx wrangler deploy
 
 # ---------------------------------------------------------------- housekeeping
 
@@ -92,4 +104,4 @@ clean:
 
 -include $(shell find $(BUILD) -name '*.d' 2>/dev/null)
 
-.PHONY: all cards check-cards verify record-golden web verify-web install-hooks clean
+.PHONY: all cards check-cards verify record-golden web verify-web serve-web deploy-web install-hooks clean

@@ -14,3 +14,14 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y libncurses-dev
       - run: make -j"$(nproc)" verify
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: make -j"$(nproc)" web build/engine_test.wasm build/playtest web/node_modules
+      - run: cd web && npx playwright install --with-deps --only-shell chromium
+      - run: make verify-web
