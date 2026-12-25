@@ -4,7 +4,7 @@
 
 1. 確認卡牌表和 `assets/cardData.json` 一致。
 2. `tests/rules/`：每個角色的規則逐條檢查，對照 `TwistedFables_Introduction.md`。
-3. `tests/tui_games.py`：透過虛擬終端機用隨機按鍵操作真正的遊戲畫面，每個角色打完一局一對一和一局有遺跡的 2v2，中途會改變視窗大小、打開說明和牌堆頁面。
+3. `tests/tui_games.py`：透過虛擬終端機用隨機按鍵操作真正的遊戲畫面，每個角色用四個種子各打完一局一對一和一局有遺跡的 2v2，中途會改變視窗大小、打開說明和牌堆頁面。
 4. `tests/playtest.c`：bot 對 bot 打完整局，從開局打到分出勝負。
 
 | 完整對局 | 說明 |

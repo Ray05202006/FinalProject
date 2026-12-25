@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Play two complete games per character through the real terminal interface:
-a duel, and a game of four with relics.
+"""Play complete games with every character through the real terminal interface:
+duels, and games of four with relics.
 
 usage: tui_games.py PROGRAM
 
@@ -20,7 +20,7 @@ import tempfile
 import termios
 import time
 
-CHARACTERS = 10
+CHARACTERS, SEEDS = 10, 4
 TIMEOUT = 50
 DOWN, UP, ENTER, ESCAPE = b"\x1bOB", b"\x1bOA", b"\n", b"\x1b"
 SIZES = [(24, 80), (32, 100), (50, 160), (10, 40)]
@@ -37,14 +37,15 @@ def keys(chance):
     return b"".join(pressed)
 
 
-def play(program, character, teams, log):
+def play(program, character, seed, teams, log):
     """Returns what went wrong, or an empty string."""
-    chance = random.Random(character * 2 + teams)
+    chance = random.Random((seed * CHARACTERS + character) * 2 + teams)
     child, terminal = pty.fork()
     if child == 0:
         os.environ.update(TERM="xterm-256color", LC_ALL="C.UTF-8")
         os.execv(program, [program, "--character", str(character), "--enemy", str((character + 1) % CHARACTERS),
-                           "--teams", str(teams), "--relics", str(teams), "--level", "0", "--delay", "0", "--seed", str(character), "--log", log])
+                           "--teams", str(teams), "--relics", str(teams), "--level", "0", "--delay", "0",
+                           "--seed", str(seed), "--log", log])
     resize(terminal, SIZES[1])
     screen, waiting, started = b"", b"", time.monotonic()
     while time.monotonic() - started < TIMEOUT:
@@ -74,18 +75,18 @@ def main():
     failures = 0
     with tempfile.TemporaryDirectory() as folder:
         players = []
-        for number in range(CHARACTERS * 2):
-            character, teams = divmod(number, 2)
+        for number in range(CHARACTERS * SEEDS * 2):
+            seed, character, teams = number // 2 // CHARACTERS, number // 2 % CHARACTERS, number % 2
             player = os.fork()
             if player == 0:
-                problem = play(program, character, teams, f"{folder}/{number}.log")
+                problem = play(program, character, seed, teams, f"{folder}/{number}.log")
                 if problem:
-                    print(f"character {character}, teams {teams}: {problem}", file=sys.stderr, flush=True)
+                    print(f"character {character}, seed {seed}, teams {teams}: {problem}", file=sys.stderr, flush=True)
                 os._exit(1 if problem else 0)
             players.append(player)
         for player in players:
             failures += os.waitpid(player, 0)[1] != 0
-    print(f"{CHARACTERS * 2} games through the terminal, {failures} failed")
+    print(f"{CHARACTERS * SEEDS * 2} games through the terminal, {failures} failed")
     return 1 if failures else 0
 
 
