@@ -1,0 +1,91 @@
+#ifndef TF_STEPS_H
+#define TF_STEPS_H
+
+#include <stdint.h>
+
+// Everything the engine does is a step. Decisions wait for a player; automatic
+// steps run by themselves. Steps schedule further steps, so an effect that needs
+// three answers is three decisions and no hidden state in between.
+//
+// Values: hand and discard cards are counted from 1 as a player counts them, a
+// negative number is a discard card, 0 declines or stops. What a, b and c of a step
+// mean is written at its handler.
+
+// What the values of a decision stand for, so that every front end can name them.
+enum tf_choice {
+    TF_CHOICE_MENU,
+    TF_CHOICE_CARD,         // hand card, -n discard card
+    TF_CHOICE_BASIC,        // hand card, -n is a life payment that counts as a level n card
+    TF_CHOICE_ENEMY_DISCARD,
+    TF_CHOICE_OWN_DISCARD,
+    TF_CHOICE_ULTIMATE,
+    TF_CHOICE_METAMORPHOSIS,
+    TF_CHOICE_SUPPLY,
+    TF_CHOICE_SKILL_SUPPLY,
+    TF_CHOICE_SHOWN,
+    TF_CHOICE_YES_NO,
+    TF_CHOICE_AMOUNT,
+    TF_CHOICE_DISTANCE,     // negative is left
+    TF_CHOICE_SIDE,         // -1 left, 1 right
+    TF_CHOICE_CELL,
+    TF_CHOICE_TENTACLE,
+    TF_CHOICE_TOKEN,
+    TF_CHOICE_IDENTITY,
+};
+
+// X(NAME, name, kind of choice, lowest value, highest value, prompt)
+#define TF_DECISIONS(X)                                                                                  \
+    X(MENU, menu, MENU, 0, 10, "選擇行動")                                                               \
+    X(FOCUS, focus, CARD, -255, 255, "專注：移除一張手牌或棄牌")                                         \
+    X(PLAY_BASIC, play_basic, BASIC, -3, 255, "打出基本牌，0 結束")                                      \
+    X(MOVE_DIRECTION, move_direction, SIDE, -1, 1, "選擇移動方向")                                       \
+    X(CHOOSE_SKILL, choose_skill, CARD, 0, 255, "選擇要使用的技能牌")                                    \
+    X(PAY_BASIC, pay_basic, BASIC, -3, 255, "選擇搭配技能的基本牌")                                      \
+    X(CHOOSE_ULTIMATE, choose_ultimate, CARD, 0, 255, "選擇要使用的必殺牌")                              \
+    X(TAKE_ULTIMATE, take_ultimate, ULTIMATE, 1, 3, "生命低於必殺閥值，選一張必殺牌")                    \
+    X(BUY, buy, SUPPLY, TF_SUPPLY_FIRST, TF_SUPPLY_LAST, "選擇要購買的牌庫")                             \
+    X(USE_POISON, use_poison, CARD, 0, 255, "使用中毒牌：失去生命並移除此牌")                            \
+    X(USE_METAMORPHOSIS, use_metamorphosis, METAMORPHOSIS, 0, 24, "選擇要發動的蛻變牌")                  \
+    X(DISCARD, discard, CARD, 0, 255, "選擇要棄掉的手牌")                                                \
+    X(KNOCK_BACK, knock_back, AMOUNT, 0, 9, "選擇擊退的格數")                                            \
+    X(STEP_BESIDE, step_beside, SIDE, -1, 1, "選擇要站到對手的哪一側")                                   \
+    X(MOVE_ENEMY, move_enemy, DISTANCE, -9, 9, "選擇將對手移動幾格")                                     \
+    X(KEEP_REVEALED, keep_revealed, YES_NO, 0, 1, "將展示的牌放回牌庫頂？（否則棄掉）")
+
+// X(NAME, name): steps without a choice
+#define TF_AUTOMATIC(X)                       \
+    X(OPENING_HAND, opening_hand)             \
+    X(START_TURN, start_turn)                 \
+    X(CLEAN_UP, clean_up)                     \
+    X(END_TURN, end_turn)                     \
+    X(DRAW_PHASE, draw_phase)                 \
+    X(AFTER_DRAW, after_draw)                 \
+    X(NEXT_TURN, next_turn)                   \
+    X(RESOLVE_ACTION, resolve_action)         \
+    X(RESOLVE_SKILL, resolve_skill)           \
+    X(RESOLVE_ULTIMATE, resolve_ultimate)     \
+    X(USE_DONE, use_done)                     \
+    X(DAMAGE, damage)                         \
+    X(TAKE_DAMAGE, take_damage)               \
+    X(DRAW, draw)                             \
+    X(STRIKE, strike)                         \
+    X(PUSH_BACK, push_back)
+
+#define TF_STEP_ENUM_DECISION(NAME, name, choice, low, high, prompt) TF_##NAME,
+#define TF_STEP_ENUM_AUTOMATIC(NAME, name) TF_DO_##NAME,
+
+enum tf_step_kind {
+    TF_DECISIONS(TF_STEP_ENUM_DECISION)
+    TF_DECISION_COUNT,
+    TF_LAST_DECISION = TF_DECISION_COUNT - 1,
+    TF_AUTOMATIC(TF_STEP_ENUM_AUTOMATIC)
+    TF_STEP_COUNT,
+};
+
+typedef struct {
+    uint8_t kind;   // enum tf_step_kind
+    int8_t player;  // who decides or acts
+    int16_t a, b, c;
+} tf_step;
+
+#endif

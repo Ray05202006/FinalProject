@@ -1,0 +1,262 @@
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "rules.h"
+
+typedef struct {
+    const char* name;
+    const char* prompt;
+    uint8_t choice;
+    int16_t low, high;
+    bool (*legal)(const game* g, tf_step step, int32_t value);
+    void (*choose)(game* g, tf_step step, int32_t value);
+    void (*run)(game* g, tf_step step);
+} step_definition;
+
+#define DEFINE_DECISION(NAME, name, choice, low, high, prompt) \
+    [TF_##NAME] = {#NAME, prompt, TF_CHOICE_##choice, low, high, tf_legal_##name, tf_choose_##name, NULL},
+#define DEFINE_AUTOMATIC(NAME, name) [TF_DO_##NAME] = {#NAME, "", 0, 0, 0, NULL, NULL, tf_run_##name},
+
+static const step_definition STEPS[TF_STEP_COUNT] = {TF_DECISIONS(DEFINE_DECISION) TF_AUTOMATIC(DEFINE_AUTOMATIC)};
+
+void tf_log(game* g, const char* format, ...) {
+    if (!g->listener) return;
+    char text[512];
+    va_list args;
+    va_start(args, format);
+    vsnprintf(text, sizeof(text), format, args);
+    va_end(args);
+    g->listener->write(g->listener->context, text);
+}
+
+void tf_then(game* g, enum tf_step_kind kind, int pid, int a, int b, int c) {
+    if (g->step_count >= TF_MAX_STEPS) abort();
+    g->steps[g->step_count++] = (tf_step){(uint8_t)kind, (int8_t)pid, (int16_t)a, (int16_t)b, (int16_t)c};
+}
+
+static tf_step current_step(const game* g) { return g->steps[g->step_count - 1]; }
+
+// Handlers schedule steps in the order in which they should run, while the
+// stack runs the last one first.
+static void reverse_from(game* g, int first) {
+    for (int low = first, high = g->step_count - 1; low < high; low++, high--) {
+        tf_step step = g->steps[low];
+        g->steps[low] = g->steps[high];
+        g->steps[high] = step;
+    }
+}
+
+static void decide(game* g, int32_t value) {
+    tf_step step = current_step(g);
+    int first = --g->step_count;
+    STEPS[step.kind].choose(g, step, value);
+    reverse_from(g, first);
+}
+
+// Runs automatic steps, and decisions that leave no choice, until a player has
+// to decide. The menu always waits, because only its player may end a turn.
+static void settle(game* g) {
+    while (g->winner < 0) {
+        tf_step step = current_step(g);
+        if (step.kind < TF_DECISION_COUNT) {
+            int32_t values[2];
+            int count = tf_legal_values(g, values, 2);
+            if (step.kind == TF_MENU || count > 1) return;
+            if (count == 1) {
+                decide(g, values[0]);
+            } else {
+                g->step_count--;
+            }
+        } else {
+            int first = --g->step_count;
+            STEPS[step.kind].run(g, step);
+            reverse_from(g, first);
+        }
+    }
+    g->step_count = 0;
+}
+
+static void deal(game* g, int pid) {
+    player* p = &g->players[pid];
+    // From the bottom: the last metamorphosis card, level 3, the first
+    // metamorphosis card, level 2. Level 1 starts in the deck.
+    for (int slot = 0; slot < TF_SLOT_COUNT; slot++) {
+        enum tf_card_type type = (enum tf_card_type)(TF_CARD_SKILL_ATTACK + slot);
+        tf_pile* supply = &p->skills[slot];
+        tf_card last = tf_find_card(p->character, TF_CARD_METAMORPHOSIS, 3 + slot);
+        tf_push(supply, last ? last : tf_find_card(p->character, TF_CARD_METAMORPHOSIS, 3));
+        for (int i = 0; i < 3; i++) tf_push(supply, tf_find_card(p->character, type, 2));
+        tf_push(supply, tf_find_card(p->character, TF_CARD_METAMORPHOSIS, slot));
+        for (int i = 0; i < 2; i++) tf_push(supply, tf_find_card(p->character, type, 1));
+
+        tf_card basic = (tf_card)(CARD_ATTACK_1 + slot * 3);
+        tf_push(&p->deck, tf_find_card(p->character, type, 0));
+        for (int i = 0; i < 3; i++) tf_push(&p->deck, basic);
+        g->supply[basic] = (uint8_t)(g->supply[basic] - 3);
+    }
+    for (int i = 0; i < 3; i++) tf_push(&p->ultimates, tf_find_card(p->character, TF_CARD_ULTIMATE, i));
+}
+
+bool tf_new_game(game* g, const tf_setup* setup) {
+    if (setup->player_count != 2) return false;
+    for (int pid = 0; pid < setup->player_count; pid++)
+        if (setup->character[pid] >= TF_CHARACTER_COUNT) return false;
+
+    memset(g, 0, sizeof(*g));
+    g->rng = setup->seed;
+    g->listener = setup->listener;
+    g->player_count = setup->player_count;
+    g->winner = -1;
+    for (int card = 1; card <= TF_BASIC_CARDS; card++) g->supply[card] = 18;
+    int first = (int)tf_random(g, g->player_count);
+    for (int seat = 0; seat < g->player_count; seat++) g->turn_order[seat] = (int8_t)((first + seat) % g->player_count);
+    g->turn_player = g->turn_order[0];
+
+    for (int pid = 0; pid < g->player_count; pid++) {
+        const character_ops* ops = tf_characters[setup->character[pid]];
+        player* p = &g->players[pid];
+        p->character = setup->character[pid];
+        p->team = (uint8_t)(pid % 2);
+        p->lane = (uint8_t)(pid / 2);
+        p->cell = p->team == 0 ? 3 : 5;
+        p->life = p->max_life = ops->life;
+        p->max_defense = ops->defense;
+        p->ultimate_gate = ops->ultimate_gate;
+    }
+    for (int pid = 0; pid < g->player_count; pid++) deal(g, pid);
+    for (int pid = 0; pid < g->player_count; pid++)
+        if (tf_ops(g, pid)->set_up) tf_ops(g, pid)->set_up(g, pid);
+    for (int seat = 0; seat < g->player_count; seat++)
+        tf_then(g, TF_DO_OPENING_HAND, g->turn_order[seat], seat == 0 ? 4 : 6, 0, 0);
+    tf_then(g, TF_DO_START_TURN, g->turn_player, 0, 0, 0);
+    reverse_from(g, 0);
+    settle(g);
+    return true;
+}
+
+bool tf_is_over(const game* g) { return g->winner >= 0; }
+enum tf_step_kind tf_state(const game* g) { return tf_is_over(g) ? TF_MENU : (enum tf_step_kind)current_step(g).kind; }
+int tf_actor(const game* g) { return tf_is_over(g) ? g->turn_player : current_step(g).player; }
+
+bool tf_is_legal(const game* g, int32_t value) {
+    if (tf_is_over(g)) return false;
+    tf_step step = current_step(g);
+    const step_definition* definition = &STEPS[step.kind];
+    return value >= definition->low && value <= definition->high && definition->legal(g, step, value);
+}
+
+int tf_legal_values(const game* g, int32_t* out, int cap) {
+    if (tf_is_over(g)) return 0;
+    const step_definition* definition = &STEPS[current_step(g).kind];
+    int count = 0;
+    for (int32_t value = definition->low; value <= definition->high && count < cap; value++)
+        if (definition->legal(g, current_step(g), value)) out[count++] = value;
+    return count;
+}
+
+bool tf_apply(game* g, int32_t value) {
+    if (!tf_is_legal(g, value)) return false;
+    decide(g, value);
+    settle(g);
+    return true;
+}
+
+const char* tf_state_name(int state) { return state >= 0 && state < TF_STEP_COUNT ? STEPS[state].name : "UNKNOWN"; }
+const char* tf_prompt(const game* g) { return tf_is_over(g) ? "" : STEPS[current_step(g).kind].prompt; }
+
+// ---------------------------------------------------------------- descriptions
+
+static void describe_card(char* out, size_t cap, const char* before, tf_card card) {
+    const tf_card_info* info = tf_info(card);
+    snprintf(out, cap, "%s%s", before, info->name);
+}
+
+static const char* const MENU_NAMES[] = {"專注", "攻擊", "防禦", "移動", "使用技能", "使用必殺",
+                                         "購買", "蛻變牌", "角色行動", "使用中毒牌", "結束回合"};
+static const char* const IDENTITY_NAMES[] = {"", "紅心皇后", "瘋帽子", "柴郡貓"};
+
+const char* tf_supply_name(int supply) {
+    static const char* const SKILLS[] = {"攻擊技能", "防禦技能", "移動技能"};
+    return supply < 0 ? SKILLS[-supply - 1] : tf_info((tf_card)supply)->name;
+}
+
+void tf_describe(const game* g, int32_t value, char* out, size_t cap) {
+    tf_step step = current_step(g);
+    const player* p = &g->players[step.player];
+    const player* enemy = &g->players[tf_enemy(g, step.player)];
+    switch (STEPS[step.kind].choice) {
+        case TF_CHOICE_MENU:
+            snprintf(out, cap, "%s", value == 8 && tf_ops(g, step.player)->act_name ? tf_ops(g, step.player)->act_name : MENU_NAMES[value]);
+            return;
+        case TF_CHOICE_YES_NO: snprintf(out, cap, "%s", value ? "是" : "否"); return;
+        case TF_CHOICE_AMOUNT: snprintf(out, cap, "%d", value); return;
+        case TF_CHOICE_DISTANCE:
+            if (value == 0) snprintf(out, cap, "不移動");
+            else snprintf(out, cap, "向%s %d 格", value < 0 ? "左" : "右", value < 0 ? -value : value);
+            return;
+        case TF_CHOICE_SIDE: snprintf(out, cap, "%s", value < 0 ? "左" : value > 0 ? "右" : "不移動"); return;
+        case TF_CHOICE_CELL: snprintf(out, cap, "第 %d 格", value); return;
+        case TF_CHOICE_IDENTITY: snprintf(out, cap, "%s", IDENTITY_NAMES[value]); return;
+        default: break;
+    }
+    if (value == 0) {
+        snprintf(out, cap, "不選／結束");
+        return;
+    }
+    int index = (value < 0 ? -value : value) - 1;
+    switch (STEPS[step.kind].choice) {
+        case TF_CHOICE_CARD:
+            describe_card(out, cap, value < 0 ? "棄牌堆 " : "", tf_card_at(p, value));
+            return;
+        case TF_CHOICE_BASIC:
+            if (value < 0) snprintf(out, cap, "失去 %d 點生命，視為 LV%d", -value * 2, -value);
+            else describe_card(out, cap, "", p->hand.at[index]);
+            return;
+        case TF_CHOICE_ENEMY_DISCARD: describe_card(out, cap, "", enemy->discard.at[index]); return;
+        case TF_CHOICE_OWN_DISCARD: describe_card(out, cap, "", p->discard.at[index]); return;
+        case TF_CHOICE_ULTIMATE: describe_card(out, cap, "", p->ultimates.at[index]); return;
+        case TF_CHOICE_METAMORPHOSIS: describe_card(out, cap, "", p->metamorphosis.at[index]); return;
+        case TF_CHOICE_SHOWN: describe_card(out, cap, "", g->shown.at[index]); return;
+        case TF_CHOICE_SUPPLY:
+        case TF_CHOICE_SKILL_SUPPLY: {
+            int supply = STEPS[step.kind].choice == TF_CHOICE_SKILL_SUPPLY ? -value : value;
+            tf_card top = tf_supply_top(g, step.player, supply);
+            if (supply < 0 && top) snprintf(out, cap, "%s：%s", tf_supply_name(supply), tf_info(top)->name);
+            else snprintf(out, cap, "%s", tf_supply_name(supply));
+            return;
+        }
+        case TF_CHOICE_TENTACLE: snprintf(out, cap, "第 %d 格的觸手", p->mermaid.tentacle[index] + 1); return;
+        case TF_CHOICE_TOKEN:
+            snprintf(out, cap, "%s上的%s色命運", tf_supply_name(p->scheherazade.token_at[index]),
+                     p->scheherazade.token_red[index] ? "紅" : "藍");
+            return;
+        default: snprintf(out, cap, "%d", value); return;
+    }
+}
+
+const char* tf_character_name(int character) { return tf_characters[character]->name; }
+
+void tf_character_status(const game* g, int pid, char* out, size_t cap) {
+    out[0] = '\0';
+    if (tf_ops(g, pid)->status) tf_ops(g, pid)->status(g, pid, out, cap);
+}
+
+// ---------------------------------------------------------------- hiding
+
+void tf_hide(game* g, int viewer, uint64_t seed) {
+    g->rng = seed;
+    g->listener = NULL;
+    for (int pid = 0; pid < g->player_count; pid++) {
+        player* p = &g->players[pid];
+        if (p->team != g->players[viewer].team) {
+            int hand = p->hand.size;
+            while (p->hand.size > 0) tf_push(&p->deck, tf_take_top(&p->hand));
+            tf_shuffle(g, &p->deck);
+            while (p->hand.size < hand) tf_push(&p->hand, tf_take_top(&p->deck));
+        } else {
+            tf_shuffle(g, &p->deck);
+        }
+    }
+}
