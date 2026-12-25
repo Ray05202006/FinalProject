@@ -5,6 +5,9 @@ static void attack_counts_her_defense(void) {
     ME->defense = 3;
     play_skill(CARD_KAGUYA_ATTACK_1, CARD_ATTACK_1);
     CHECK_LOSS(FOE, 3);
+    ME->defense = 8;
+    play_skill(CARD_KAGUYA_ATTACK_1, CARD_ATTACK_1);
+    CHECK_LOSS(FOE, 3 + 4);
 }
 
 static void defense_skill_reveals_her_deck(void) {

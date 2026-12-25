@@ -45,7 +45,7 @@ static void reveal(game* g, int me, int count) {
 static void skill(game* g, int me, const tf_use* use) {
     const player* p = &g->players[me];
     switch (use->slot) {
-        case TF_ATTACK: tf_strike(g, me, 1, use->level + use->o + (p->defense >= 3 ? 1 : 0)); break;
+        case TF_ATTACK: tf_strike(g, me, 1, use->level + use->o + p->defense / 3); break;
         case TF_DEFENSE:
             tf_gain_defense(g, me, use->level + use->o);
             reveal(g, me, use->level);
