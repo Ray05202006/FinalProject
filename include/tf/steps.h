@@ -26,6 +26,7 @@ enum tf_choice {
     TF_CHOICE_ENEMY_SUPPLY, // a supply that the opponents buy from
     TF_CHOICE_SKILL_SUPPLY,
     TF_CHOICE_SHOWN,
+    TF_CHOICE_REVEALED,     // a card lifted from a deck
     TF_CHOICE_YES_NO,
     TF_CHOICE_AMOUNT,
     TF_CHOICE_DISTANCE,     // negative is left
@@ -99,6 +100,7 @@ enum tf_choice {
     X(PURGE, purge, CARD, -255, 255, "失去 1 點生命來移除一張手牌或棄牌")                                \
     X(RETALIATE, retaliate, CARD, 0, 255, "棄一張攻擊牌或通用牌來反擊，之後抽一張牌")                    \
     X(PULL_BESIDE, pull_beside, SIDE, -1, 1, "躁動的血性：將對手放到你的哪一側")                         \
+    X(STACK_REVEALED, stack_revealed, REVEALED, 0, 8, "將一張展示的牌放回牌庫頂，後放的在上面（不選就棄掉其餘的）") \
     /* Mermaid */                                                                                        \
     X(PLACE_TENTACLE, place_tentacle, CELL, 1, TF_MAX_CELLS, "選擇新觸手的位置")                         \
     X(RIDE_TENTACLE, ride_tentacle, TENTACLE, 0, TF_MAX_TENTACLES, "移動到一個觸手所在的格子並獲得防禦") \

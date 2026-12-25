@@ -63,7 +63,7 @@ static bool ends_a_card(int kind) {
 // player was looking at go back where they came from.
 static void skip_step(game* g) {
     tf_step step = g->steps[--g->step_count];
-    if (step.kind != TF_KEEP_REVEALED) return;
+    if (step.kind != TF_KEEP_REVEALED && step.kind != TF_STACK_REVEALED) return;
     while (g->revealed.size > 0) tf_push(&g->players[step.a].deck, tf_take_top(&g->revealed));
 }
 
@@ -231,6 +231,7 @@ tf_card tf_value_card(const game* g, int32_t value) {
         case TF_CHOICE_ULTIMATE: return p->ultimates.at[index];
         case TF_CHOICE_METAMORPHOSIS: return p->metamorphosis.at[index];
         case TF_CHOICE_SHOWN: return g->shown.at[index];
+        case TF_CHOICE_REVEALED: return g->revealed.at[index];
         case TF_CHOICE_SUPPLY: return tf_supply_top(g, step.player, value);
         case TF_CHOICE_ENEMY_SUPPLY: return tf_enemy_supply_top(g, step.player, value);
         case TF_CHOICE_SKILL_SUPPLY: return tf_supply_top(g, step.player, -value);

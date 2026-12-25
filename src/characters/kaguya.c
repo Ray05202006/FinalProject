@@ -39,7 +39,7 @@ static void reveal(game* g, int me, int count) {
         tf_log(g, "輝夜姬展示 %s", tf_info(card)->name);
         tf_push(tf_info(card)->type == TF_CARD_DEFENSE ? &p->hand : &g->revealed, card);
     }
-    tf_then(g, TF_KEEP_REVEALED, me, me, 0, 0);
+    tf_then(g, TF_STACK_REVEALED, me, me, 0, 0);
 }
 
 static void skill(game* g, int me, const tf_use* use) {
@@ -134,6 +134,24 @@ const character_ops tf_kaguya = {
 };
 
 // ---------------------------------------------------------------- decisions
+
+// Puts one revealed card after the other back in any order. a: owner of the deck
+bool tf_legal_stack_revealed(const game* g, tf_step step, int32_t value) {
+    (void)step;
+    return value <= g->revealed.size;
+}
+void tf_choose_stack_revealed(game* g, tf_step step, int32_t value) {
+    if (value == 0) {
+        while (g->revealed.size > 0) {
+            tf_card card = tf_take(&g->revealed, 0);
+            tf_log(g, "玩家 %d 的 %s 被棄掉", step.a + 1, tf_info(card)->name);
+            tf_to_discard(g, step.a, card);
+        }
+        return;
+    }
+    tf_push(&g->players[step.a].deck, tf_take(&g->revealed, value - 1));
+    if (g->revealed.size > 0) tf_then(g, TF_STACK_REVEALED, step.player, step.a, 0, 0);
+}
 
 bool tf_legal_purge(const game* g, tf_step step, int32_t value) {
     const player* p = &g->players[step.player];
