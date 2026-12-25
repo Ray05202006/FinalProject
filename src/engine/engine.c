@@ -168,11 +168,6 @@ const char* tf_prompt(const game* g) { return tf_is_over(g) ? "" : STEPS[current
 
 // ---------------------------------------------------------------- descriptions
 
-static void describe_card(char* out, size_t cap, const char* before, tf_card card) {
-    const tf_card_info* info = tf_info(card);
-    snprintf(out, cap, "%s%s", before, info->name);
-}
-
 static const char* const MENU_NAMES[] = {"專注", "攻擊", "防禦", "移動", "使用技能", "使用必殺",
                                          "購買", "蛻變牌", "角色行動", "使用中毒牌", "結束回合"};
 static const char* const IDENTITY_NAMES[] = {"", "紅心皇后", "瘋帽子", "柴郡貓"};
@@ -182,57 +177,68 @@ const char* tf_supply_name(int supply) {
     return supply < 0 ? SKILLS[-supply - 1] : tf_info((tf_card)supply)->name;
 }
 
-void tf_describe(const game* g, int32_t value, char* out, size_t cap) {
+tf_card tf_value_card(const game* g, int32_t value) {
+    if (value == 0 || tf_is_over(g)) return TF_NO_CARD;
     tf_step step = current_step(g);
     const player* p = &g->players[step.player];
     const player* enemy = &g->players[tf_enemy(g, step.player)];
-    switch (STEPS[step.kind].choice) {
-        case TF_CHOICE_MENU:
-            snprintf(out, cap, "%s", value == 8 && tf_ops(g, step.player)->act_name ? tf_ops(g, step.player)->act_name : MENU_NAMES[value]);
-            return;
-        case TF_CHOICE_YES_NO: snprintf(out, cap, "%s", value ? "是" : "否"); return;
-        case TF_CHOICE_AMOUNT: snprintf(out, cap, "%d", value); return;
-        case TF_CHOICE_DISTANCE:
-            if (value == 0) snprintf(out, cap, "不移動");
-            else snprintf(out, cap, "向%s %d 格", value < 0 ? "左" : "右", value < 0 ? -value : value);
-            return;
-        case TF_CHOICE_SIDE: snprintf(out, cap, "%s", value < 0 ? "左" : value > 0 ? "右" : "不移動"); return;
-        case TF_CHOICE_CELL: snprintf(out, cap, "第 %d 格", value); return;
-        case TF_CHOICE_IDENTITY: snprintf(out, cap, "%s", IDENTITY_NAMES[value]); return;
-        default: break;
-    }
-    if (value == 0) {
-        snprintf(out, cap, "不選／結束");
-        return;
-    }
     int index = (value < 0 ? -value : value) - 1;
     switch (STEPS[step.kind].choice) {
-        case TF_CHOICE_CARD:
-            describe_card(out, cap, value < 0 ? "棄牌堆 " : "", tf_card_at(p, value));
-            return;
-        case TF_CHOICE_BASIC:
-            if (value < 0) snprintf(out, cap, "失去 %d 點生命，視為 LV%d", -value * 2, -value);
-            else describe_card(out, cap, "", p->hand.at[index]);
-            return;
-        case TF_CHOICE_ENEMY_DISCARD: describe_card(out, cap, "", enemy->discard.at[index]); return;
-        case TF_CHOICE_OWN_DISCARD: describe_card(out, cap, "", p->discard.at[index]); return;
-        case TF_CHOICE_ULTIMATE: describe_card(out, cap, "", p->ultimates.at[index]); return;
-        case TF_CHOICE_METAMORPHOSIS: describe_card(out, cap, "", p->metamorphosis.at[index]); return;
-        case TF_CHOICE_SHOWN: describe_card(out, cap, "", g->shown.at[index]); return;
-        case TF_CHOICE_SUPPLY:
-        case TF_CHOICE_SKILL_SUPPLY: {
-            int supply = STEPS[step.kind].choice == TF_CHOICE_SKILL_SUPPLY ? -value : value;
-            tf_card top = tf_supply_top(g, step.player, supply);
-            if (supply < 0 && top) snprintf(out, cap, "%s：%s", tf_supply_name(supply), tf_info(top)->name);
-            else snprintf(out, cap, "%s", tf_supply_name(supply));
-            return;
-        }
-        case TF_CHOICE_TENTACLE: snprintf(out, cap, "第 %d 格的觸手", p->mermaid.tentacle[index] + 1); return;
-        case TF_CHOICE_TOKEN:
-            snprintf(out, cap, "%s上的%s色命運", tf_supply_name(p->scheherazade.token_at[index]),
-                     p->scheherazade.token_red[index] ? "紅" : "藍");
-            return;
-        default: snprintf(out, cap, "%d", value); return;
+        case TF_CHOICE_CARD: return tf_card_at(p, value);
+        case TF_CHOICE_BASIC: return value < 0 ? TF_NO_CARD : p->hand.at[index];
+        case TF_CHOICE_ENEMY_DISCARD: return enemy->discard.at[index];
+        case TF_CHOICE_OWN_DISCARD: return p->discard.at[index];
+        case TF_CHOICE_ULTIMATE: return p->ultimates.at[index];
+        case TF_CHOICE_METAMORPHOSIS: return p->metamorphosis.at[index];
+        case TF_CHOICE_SHOWN: return g->shown.at[index];
+        case TF_CHOICE_SUPPLY: return tf_supply_top(g, step.player, value);
+        case TF_CHOICE_SKILL_SUPPLY: return tf_supply_top(g, step.player, -value);
+        default: return TF_NO_CARD;
+    }
+}
+
+static void describe_supply(const game* g, int pid, int supply, char* out, size_t cap) {
+    tf_card top = tf_supply_top(g, pid, supply);
+    int length = snprintf(out, cap, "%s", tf_supply_name(supply));
+    if (supply < 0 && top) length += snprintf(out + length, cap - (size_t)length, "：%s", tf_info(top)->name);
+    if (tf_state(g) == TF_BUY && (size_t)length < cap)
+        snprintf(out + length, cap - (size_t)length, "（%d 能量，剩 %d 張）", tf_supply_cost(g, pid, supply),
+                 tf_supply_left(g, pid, supply));
+}
+
+void tf_describe(const game* g, int32_t value, char* out, size_t cap) {
+    tf_step step = current_step(g);
+    const player* p = &g->players[step.player];
+    int choice = STEPS[step.kind].choice, index = (value < 0 ? -value : value) - 1;
+    const char* act_name = tf_ops(g, step.player)->act_name;
+    if (choice == TF_CHOICE_MENU) {
+        snprintf(out, cap, "%s", value == 8 && act_name ? act_name : MENU_NAMES[value]);
+    } else if (choice == TF_CHOICE_YES_NO) {
+        snprintf(out, cap, "%s", value ? "是" : "否");
+    } else if (choice == TF_CHOICE_AMOUNT) {
+        snprintf(out, cap, "%d", value);
+    } else if (choice == TF_CHOICE_DISTANCE && value != 0) {
+        snprintf(out, cap, "向%s %d 格", value < 0 ? "左" : "右", index + 1);
+    } else if (choice == TF_CHOICE_SIDE && value != 0) {
+        snprintf(out, cap, "%s", value < 0 ? "左" : "右");
+    } else if (choice == TF_CHOICE_CELL) {
+        snprintf(out, cap, "第 %d 格", value);
+    } else if (choice == TF_CHOICE_IDENTITY) {
+        snprintf(out, cap, "%s", IDENTITY_NAMES[value]);
+    } else if (value == 0) {
+        snprintf(out, cap, "不選／結束");
+    } else if (choice == TF_CHOICE_SUPPLY || choice == TF_CHOICE_SKILL_SUPPLY) {
+        describe_supply(g, step.player, choice == TF_CHOICE_SKILL_SUPPLY ? -value : value, out, cap);
+    } else if (choice == TF_CHOICE_BASIC && value < 0) {
+        snprintf(out, cap, "失去 %d 點生命，視為 LV%d", -value * 2, -value);
+    } else if (choice == TF_CHOICE_TENTACLE) {
+        snprintf(out, cap, "第 %d 格的觸手", p->mermaid.tentacle[index] + 1);
+    } else if (choice == TF_CHOICE_TOKEN) {
+        snprintf(out, cap, "%s上的%s色命運", tf_supply_name(p->scheherazade.token_at[index]),
+                 p->scheherazade.token_red[index] ? "紅" : "藍");
+    } else {
+        snprintf(out, cap, "%s%s", choice == TF_CHOICE_CARD && value < 0 ? "棄牌堆 " : "",
+                 tf_info(tf_value_card(g, value))->name);
     }
 }
 

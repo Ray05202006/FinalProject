@@ -36,6 +36,8 @@ const char* tf_state_name(int state);
 const char* tf_prompt(const game* g);
 // Writes what a value of the current decision means.
 void tf_describe(const game* g, int32_t value, char* out, size_t cap);
+// The card that a value stands for, or TF_NO_CARD.
+tf_card tf_value_card(const game* g, int32_t value);
 
 const char* tf_character_name(int character);
 const char* tf_supply_name(int supply);

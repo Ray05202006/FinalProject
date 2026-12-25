@@ -37,7 +37,7 @@ enum tf_choice {
 #define TF_DECISIONS(X)                                                                                  \
     X(MENU, menu, MENU, 0, 10, "選擇行動")                                                               \
     X(FOCUS, focus, CARD, -255, 255, "專注：移除一張手牌或棄牌")                                         \
-    X(PLAY_BASIC, play_basic, BASIC, -3, 255, "打出基本牌，0 結束")                                      \
+    X(PLAY_BASIC, play_basic, BASIC, -3, 255, "打出基本牌")                                              \
     X(MOVE_DIRECTION, move_direction, SIDE, -1, 1, "選擇移動方向")                                       \
     X(CHOOSE_SKILL, choose_skill, CARD, 0, 255, "選擇要使用的技能牌")                                    \
     X(PAY_BASIC, pay_basic, BASIC, -3, 255, "選擇搭配技能的基本牌")                                      \

@@ -62,6 +62,7 @@ obj/
 # Debug files
 *.dSYM/
 *.su
+__pycache__/
 *.idb
 *.pdb
 

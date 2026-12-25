@@ -2,12 +2,11 @@
 
 CC ?= gcc
 CFLAGS ?= -g -O1
-LDLIBS = -lncursesw -lm
+LDLIBS = -lncursesw
 BUILD = build
 
-LEGACY_SRCS := $(wildcard src/core/*.c src/character/*.c src/util/*.c src/Interface/*.c src/bot/*.c src/tui/*.c) \
-               API/vector.c
 CORE_SRCS := $(wildcard src/engine/*.c src/engine/states/*.c src/characters/*.c src/data/*.c src/ai/*.c)
+TUI_SRCS := $(CORE_SRCS) $(wildcard src/ui/tui/*.c)
 PLAYTEST_SRCS := $(CORE_SRCS) $(wildcard tests/*.c)
 RULES_SRCS := $(CORE_SRCS) $(wildcard tests/rules/*.c)
 
@@ -18,7 +17,7 @@ SANITIZE = -fsanitize=address,undefined -fno-sanitize-recover=all
 
 all: tui_test
 
-tui_test: $(LEGACY_SRCS:%.c=$(BUILD)/release/%.o)
+tui_test: $(TUI_SRCS:%.c=$(BUILD)/release/%.o)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDLIBS)
 
 $(BUILD)/playtest: $(PLAYTEST_SRCS:%.c=$(BUILD)/checked/%.o)
@@ -27,9 +26,12 @@ $(BUILD)/playtest: $(PLAYTEST_SRCS:%.c=$(BUILD)/checked/%.o)
 $(BUILD)/rules_test: $(RULES_SRCS:%.c=$(BUILD)/checked/%.o)
 	$(CC) $(CFLAGS) $(SANITIZE) -o $@ $^
 
+$(BUILD)/tui_checked: $(TUI_SRCS:%.c=$(BUILD)/checked/%.o)
+	$(CC) $(CFLAGS) $(SANITIZE) -o $@ $^ $(LDLIBS)
+
 $(BUILD)/release/%.o: %.c
 	@mkdir -p $(@D)
-	$(CC) $(CFLAGS) -Wall -MMD -MP -c -o $@ $<
+	$(CC) $(CFLAGS) $(CORE_FLAGS) -MMD -MP -c -o $@ $<
 
 $(BUILD)/checked/%.o: %.c
 	@mkdir -p $(@D)
@@ -42,10 +44,11 @@ cards:
 check-cards:
 	python3 tools/gen_cards.py --check
 
-# The gate for every commit: the rules one by one, then complete bot games
-# against the golden results.
-verify: tui_test check-cards $(BUILD)/rules_test $(BUILD)/playtest
+# The gate for every commit: the rules one by one, complete games through the
+# terminal, then complete bot games against the golden results.
+verify: tui_test check-cards $(BUILD)/rules_test $(BUILD)/tui_checked $(BUILD)/playtest
 	$(BUILD)/rules_test
+	python3 tests/tui_games.py $(BUILD)/tui_checked
 	$(BUILD)/playtest check
 
 # Only for a commit that changes the rules on purpose. Explain the change in
