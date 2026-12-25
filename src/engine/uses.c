@@ -98,6 +98,19 @@ void tf_begin_skill(game* g, int pid, int skill_index, int paid_index, int o) {
     tf_repeat_use(g, pid);
 }
 
+static int attack_range(const game* g, int pid) {
+    const character_ops* ops = tf_ops(g, pid);
+    return ops->attacks_anywhere && ops->attacks_anywhere(g, pid) ? TF_MAX_CELLS : 1;
+}
+
+bool tf_action_reaches(const game* g, int pid, enum tf_slot slot) {
+    return slot != TF_ATTACK || tf_in_range(g, pid, attack_range(g, pid));
+}
+
+bool tf_can_repeat(const game* g, int pid, const tf_use* use) {
+    return use->kind == TF_USE_SKILL || (use->kind == TF_USE_ACTION && tf_action_reaches(g, pid, (enum tf_slot)use->slot));
+}
+
 void tf_repeat_use(game* g, int pid) {
     g->use.dealt = g->use.awaken = g->use.range_bonus = g->use.bonus = 0;
     if (tf_ops(g, pid)->before_use) tf_ops(g, pid)->before_use(g, pid);
@@ -127,12 +140,10 @@ void tf_run_resolve_action(game* g, tf_step step) {
     tf_use* use = &g->use;
     tf_gain_energy(g, pid, use->energy);
     switch ((enum tf_slot)use->slot) {
-        case TF_ATTACK: {
-            bool anywhere = ops->attacks_anywhere && ops->attacks_anywhere(g, pid);
+        case TF_ATTACK:
             tf_log(g, "玩家 %d 攻擊 %d", pid + 1, use->o + use->bonus);
-            tf_strike(g, pid, anywhere ? TF_MAX_CELLS : 1, use->o + use->bonus);
+            tf_strike(g, pid, attack_range(g, pid), use->o + use->bonus);
             break;
-        }
         case TF_DEFENSE:
             if (ops->cannot_defend && ops->cannot_defend(g, pid)) break;
             tf_log(g, "玩家 %d 防禦 %d", pid + 1, use->o);

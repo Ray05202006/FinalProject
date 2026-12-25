@@ -1,14 +1,15 @@
 #include "rules.h"
 
-static void attacks_need_range_but_always_give_energy(void) {
+static void attacks_need_an_enemy_in_range(void) {
     scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
     play_action(1, CARD_ATTACK_2);
     CHECK_LOSS(FOE, 2);
     CHECK_EQUAL(ME->energy, 2);
-    stand(2, 5);
-    play_action(1, CARD_ATTACK_3);
-    CHECK_LOSS(FOE, 2);
-    CHECK_EQUAL(ME->energy, 5);
+    stand(3, 5);
+    give(0, CARD_GENERAL);
+    CHECK(!tf_is_legal(&g, 1));
+    CHECK(tf_is_legal(&g, 2));
+    CHECK(tf_is_legal(&g, 3));
 }
 
 static void defense_is_capped_and_absorbs_damage(void) {
@@ -116,7 +117,7 @@ static void cancelling_changes_nothing(void) {
 }
 
 void test_general(void) {
-    attacks_need_range_but_always_give_energy();
+    attacks_need_an_enemy_in_range();
     defense_is_capped_and_absorbs_damage();
     moves_go_past_the_enemy_but_never_on_top();
     general_cards_count_as_level_one();

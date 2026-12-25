@@ -66,15 +66,15 @@ MENU 2
 PLAY_BASIC 1
 MENU 6
 BUY 1
-MENU 1
-PLAY_BASIC 2
-PLAY_BASIC 2
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 2
 MENU 6
-BUY 5
+BUY 7
 MENU 10
-# turn=5 player=1 supply=11,17,18,12,17,18,10,18,18,18 rng=850d3ff45bd6b830
+# turn=5 player=1 supply=11,17,18,12,18,18,9,18,18,18 rng=850d3ff45bd6b830
   p0 火柴女孩 life=35/36 def=1/6 energy=0 cell=4 (火柴牌庫 11 張)
-    hand=7,1,5,101,1,1 deck=1,4,95,4,2,98,4,7,7 ultimates=104,105,106 skills=7,7,7
+    hand=7,1,7,101,1,1 deck=95,4,1,4,2,98,4,7,7 ultimates=104,105,106 skills=7,7,7
   p1 小紅帽 life=29/30 def=0/6 energy=0 cell=2 (板載緩存：空 空 空)
     hand=134,1,11,17,1,12 deck=4,4,7,7,12,14,4,7,7,1,7,18 meta=135 ultimates=20,21,22 skills=4,7,6
 MENU 3
@@ -86,9 +86,9 @@ PLAY_BASIC 3
 MENU 6
 BUY -2
 MENU 10
-# turn=6 player=0 supply=11,17,18,12,17,18,10,18,18,18 rng=850d3ff45bd6b830
+# turn=6 player=0 supply=11,17,18,12,18,18,9,18,18,18 rng=850d3ff45bd6b830
   p0 火柴女孩 life=34/36 def=0/6 energy=1 cell=4 (火柴牌庫 11 張)
-    hand=7,1,5,101,1,1 deck=1,4,95,4,2,98,4,7,7 ultimates=104,105,106 skills=7,7,7
+    hand=7,1,7,101,1,1 deck=95,4,1,4,2,98,4,7,7 ultimates=104,105,106 skills=7,7,7
   p1 小紅帽 life=29/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
     hand=18,7,1,7,7,4 deck=4,4,7,7,12,14 discard=15,11,17,12,134,1,1 meta=135 ultimates=20,21,22 skills=4,6,6
 MENU 4
@@ -100,9 +100,9 @@ PLAY_BASIC 3
 PLAY_BASIC 1
 PLAY_BASIC 2
 MENU 10
-# turn=7 player=1 supply=11,17,18,12,17,18,10,18,18,18 rng=850d3ff45bd6b830
+# turn=7 player=1 supply=11,17,18,12,18,18,9,18,18,18 rng=850d3ff45bd6b830
   p0 火柴女孩 life=34/36 def=0/6 energy=0 cell=4 (火柴牌庫 12 張)
-    hand=7,7,4,98,2,4 deck=1,4,95 discard=5,101,7,1,1,1 ultimates=104,105,106 skills=7,7,7
+    hand=7,7,4,98,2,4 deck=95,4,1 discard=7,101,7,1,1,1 ultimates=104,105,106 skills=7,7,7
   p1 小紅帽 life=25/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
     hand=18,7,1,7,7,4 deck=4,4,7,7,12,14 discard=15,11,17,12,1,1 meta=135 ultimates=20,21,22 skills=4,6,6
 MENU 1
@@ -120,9 +120,9 @@ PLAY_BASIC 1
 MENU 6
 BUY -3
 MENU 10
-# turn=8 player=0 supply=11,17,18,12,17,18,10,18,18,18 rng=850d3ff45bd6b830
+# turn=8 player=0 supply=11,17,18,12,18,18,9,18,18,18 rng=850d3ff45bd6b830
   p0 火柴女孩 life=31/36 def=0/6 energy=0 cell=4 (火柴牌庫 12 張)
-    hand=7,7,4,98,2,4 deck=1,4,95 discard=5,101,7,1,1,1 ultimates=104,105,106 skills=7,7,7
+    hand=7,7,4,98,2,4 deck=95,4,1 discard=7,101,7,1,1,1 ultimates=104,105,106 skills=7,7,7
   p1 小紅帽 life=25/30 def=1/6 energy=0 cell=1 (板載緩存：空 空 空)
     hand=14,12,7,7,4,4 discard=15,11,17,12,1,1,18,1,18,7,7,7,4 meta=135,137 ultimates=20,21,22 skills=4,6,4
 MENU 3
@@ -135,459 +135,620 @@ PAY_BASIC 4
 TRADE_LIFE 1
 MENU 1
 PLAY_BASIC 2
+PLAY_BASIC 2
 MENU 8
+MENU 2
+PLAY_BASIC 1
 MENU 6
-BUY -3
-MENU 6
-BUY -2
+BUY 9
 MENU 10
-# turn=9 player=1 supply=11,17,18,12,17,18,10,18,18,18 rng=2c15e81951e98156
-  p0 火柴女孩 life=30/36 def=1/6 energy=0 cell=2 (火柴牌庫 11 張)
-    hand=4,1,101,1,98,4 deck=7,7,4,1,7,1,95,99,2,102,5 ultimates=104,105,106 skills=7,6,6
-  p1 小紅帽 life=24/30 def=0/6 energy=0 cell=1 (板載緩存：空 空 空)
+# turn=9 player=1 supply=11,17,18,12,18,18,9,18,17,18 rng=8dde6e5fd29f0541
+  p0 火柴女孩 life=30/36 def=2/6 energy=0 cell=2 (火柴牌庫 11 張)
+    hand=4,95,101,1,2,1 deck=1,7,4,98,7,7,9,4,1,7 ultimates=104,105,106 skills=7,7,7
+  p1 小紅帽 life=23/30 def=0/6 energy=0 cell=1 (板載緩存：空 空 空)
     hand=14,12,7,7,4,4 deck=134 discard=15,11,17,12,1,1,18,1,18,7,7,7,4 meta=135,137 ultimates=20,21,22 skills=4,6,4
 MENU 4
 CHOOSE_SKILL 1
 PAY_BASIC 5
-MENU 2
-PLAY_BASIC 4
+MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 2
+MOVE_DIRECTION 1
 MENU 6
-BUY 7
+BUY -2
 MENU 10
-# turn=10 player=0 supply=11,17,18,12,17,18,9,18,18,18 rng=adc4fd6ac5dbbebb
+# turn=10 player=0 supply=11,17,18,12,18,18,9,18,17,18 rng=0f8d83b1469142a6
   p0 火柴女孩 life=30/36 def=0/6 energy=0 cell=2 (火柴牌庫 11 張)
-    hand=4,1,101,1,98,4 deck=7,7,4,1,7,1,95,99,2,102,5 ultimates=104,105,106 skills=7,6,6
-  p1 小紅帽 life=24/30 def=2/6 energy=0 cell=1 (板載緩存：空 空 空)
-    hand=134,1,15,7,18,11 deck=4,1,7,7,7,12,1,12,4,18,7,7,17 lasting=14,4,1 meta=135,137 ultimates=20,21,22 skills=4,6,4
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 1
-TRADE_LIFE 1
-MENU 1
-PLAY_BASIC 1
-PLAY_BASIC 2
-MENU 6
-BUY 10
-MENU 2
-PLAY_BASIC 3
-PLAY_BASIC 2
-MENU 10
-# turn=11 player=1 supply=11,17,18,12,17,18,9,18,18,17 rng=adc4fd6ac5dbbebb
-  p0 火柴女孩 life=29/36 def=4/6 energy=0 cell=2 (火柴牌庫 11 張)
-    hand=102,2,99,95,1,7 deck=7,7,4,1 discard=10,101,98,4,1,1,5,4 ultimates=104,105,106 skills=7,6,6
-  p1 小紅帽 life=24/30 def=0/6 energy=0 cell=1 (板載緩存：空 空 空)
-    hand=134,1,15,7,18,11 deck=4,1,7,7,7,12,1,12,4,18,7,7,17 discard=14,4 meta=135,137 ultimates=20,21,22 skills=4,6,4
+    hand=4,95,101,1,2,1 deck=1,7,4,98,7,7,9,4,1,7 ultimates=104,105,106 skills=7,7,7
+  p1 小紅帽 life=23/30 def=1/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=134,4,1,15,4,1 deck=17,7,12,1,15,18,12,7,18,7,7,7,11 lasting=14,4,1 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
 MENU 2
 PLAY_BASIC 1
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 3
-OVERLOAD 3
-SENSE 2
-KNOCK_BACK 1
-MENU 10
-# turn=12 player=0 supply=11,17,18,12,17,18,9,18,18,17 rng=adc4fd6ac5dbbebb
-  p0 火柴女孩 life=29/36 def=0/6 energy=1 cell=3 (火柴牌庫 11 張)
-    hand=102,2,99,95,1,7 deck=7,7,4,1 discard=10,101,98,4,1,1,5,4 ultimates=104,105,106 skills=7,6,6
-  p1 小紅帽 life=24/30 def=1/6 energy=0 cell=1 (板載緩存：空 空 空)
-    hand=17,7,7,18,4,12 deck=4,1,7,7,7,12,1 discard=14,4,11,15,1,134,18,7 meta=135,137 ultimates=20,21,22 skills=4,6,4
-MENU 3
-PLAY_BASIC 6
-MOVE_DIRECTION -1
-MENU 6
-BUY -3
-MENU 1
-PLAY_BASIC 5
-PLAY_BASIC 2
-MENU 8
-MENU 6
-BUY 8
-MENU 10
-# turn=13 player=1 supply=11,17,18,12,17,18,9,17,18,17 rng=f3051f493b3903f6
-  p0 火柴女孩 life=29/36 def=0/6 energy=0 cell=2 (火柴牌庫 10 張)
-    hand=1,4,7,7,5,7 deck=4,99,1,4,1,10,98,102,2,102,101,1,95,8 meta=165 ultimates=104,105,106 skills=7,6,4
-  p1 小紅帽 life=22/30 def=0/6 energy=0 cell=1 (板載緩存：空 空 空)
-    hand=17,7,7,18,4,12 deck=4,1,7,7,7,12,1,134 discard=14,4,11,15,1,134,18,7 meta=135,137 ultimates=20,21,22 skills=4,6,4
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 3
-OVERLOAD 4
-SENSE 1
-DRIFT 0
-KNOCK_BACK 0
-MENU 10
-# turn=14 player=0 supply=11,17,18,12,17,18,9,17,18,17 rng=f3051f493b3903f6
-  p0 火柴女孩 life=25/36 def=0/6 energy=0 cell=2 (火柴牌庫 11 張)
-    hand=1,4,7,7,5,7 deck=4,99,1,4,1,10,98,102,2,102,101,1,95,8 meta=165 ultimates=104,105,106 skills=7,6,4
-  p1 小紅帽 life=22/30 def=0/6 energy=0 cell=1 (板載緩存：空 空 空)
-    hand=134,1,12,7,7,7 deck=4,1 discard=14,4,11,15,1,18,7,12,17,7,4,18,7 meta=135,137 ultimates=20,21,22 skills=4,6,4
-MENU 8
-MENU 2
-PLAY_BASIC 5
-PLAY_BASIC 2
-MENU 1
-PLAY_BASIC 1
-MENU 6
-BUY -3
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 1
-PLAY_BASIC 1
-MOVE_DIRECTION -1
-MENU 6
-BUY -1
-MENU 10
-# turn=15 player=1 supply=11,17,18,12,17,18,9,17,18,17 rng=f3051f493b3903f6
-  p0 火柴女孩 life=25/36 def=3/6 energy=0 cell=0 (火柴牌庫 10 張)
-    hand=8,95,1,101,102,2 deck=4,99,1,4,1,10,98,102 discard=103,96,5,4,1,7,7,7 meta=165 ultimates=104,105,106 skills=6,6,3
-  p1 小紅帽 life=21/30 def=0/6 energy=0 cell=1 (板載緩存：空 空 空)
-    hand=134,1,12,7,7,7 deck=4,1,134 discard=14,4,11,15,1,18,7,12,17,7,4,18,7 meta=135,137 ultimates=20,21,22 skills=4,6,4
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-MENU 1
-PLAY_BASIC 1
-MENU 10
-# turn=16 player=0 supply=11,17,18,12,17,18,9,17,18,17 rng=12ebae542e75bd70
-  p0 火柴女孩 life=24/36 def=0/6 energy=1 cell=0 (火柴牌庫 10 張)
-    hand=8,95,1,101,102,2 deck=4,99,1,4,1,10,98,102 discard=103,96,5,4,1,7,7,7 meta=165 ultimates=104,105,106 skills=6,6,3
-  p1 小紅帽 life=21/30 def=0/6 energy=0 cell=1 (板載緩存：空 空 空)
-    hand=134,1,4,12,14,18 deck=15,1,4,7,7,11,12,7,134,7,4,1,7,7,17,18 meta=135,137 ultimates=20,21,22 skills=4,6,4
-MENU 1
-PLAY_BASIC 3
-PLAY_BASIC 5
-MENU 6
-BUY -3
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION 1
-MENU 6
-BUY -2
-MENU 8
-MENU 10
-# turn=17 player=1 supply=11,17,18,12,17,18,9,17,18,17 rng=12ebae542e75bd70
-  p0 火柴女孩 life=24/36 def=0/6 energy=0 cell=2 (火柴牌庫 9 張)
-    hand=102,98,10,1,4,1 deck=4,99 discard=103,96,5,4,1,7,7,7,103,99,95,101,102,1,2,8 meta=165,164 ultimates=104,105,106 skills=6,4,2
-  p1 小紅帽 life=18/30 def=0/6 energy=0 cell=1 (板載緩存：空 空 空)
-    hand=134,1,4,12,14,18 deck=15,1,4,7,7,11,12,7,134,7,4,1,7,7,17,18,134 meta=135,137 ultimates=20,21,22 skills=4,6,4
-MENU 4
-CHOOSE_SKILL 6
-PAY_BASIC 1
-OVERLOAD 0
-SENSE 3
-DRIFT 0
-KNOCK_BACK 0
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 2
-DRIFT 1
-MENU 10
-# turn=18 player=0 supply=11,17,18,12,17,18,9,17,18,17 rng=12ebae542e75bd70
-  p0 火柴女孩 life=21/36 def=0/6 energy=1 cell=3 (火柴牌庫 9 張)
-    hand=102,98,10,1,4,1 deck=4,99 discard=103,96,5,4,1,7,7,7,103,99,95,101,102,1,2,8 meta=165,164 ultimates=104,105,106 skills=6,4,2
-  p1 小紅帽 life=18/30 def=1/6 energy=0 cell=1 (板載緩存：空 空 空)
-    hand=134,18,17,7,7,1 deck=15,1,4,7,7,11,12,7,134,7,4 discard=12,1,18,134 lasting=14,4,1 meta=135,137 ultimates=20,21,22 skills=4,6,4
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 3
-TRADE_LIFE 1
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 6
-TRADE_LIFE 2
-TAKE_ULTIMATE 1
-MENU 2
-PLAY_BASIC 3
-MENU 5
-CHOOSE_ULTIMATE 0
-MENU 5
-CHOOSE_ULTIMATE 4
-MENU 6
-BUY 10
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 3
-MENU 1
-PLAY_BASIC 2
-PLAY_BASIC 2
-MENU 6
-BUY -1
-MENU 6
-BUY 1
-MENU 10
-# turn=19 player=1 supply=10,17,18,12,17,18,9,17,18,16 rng=582bd032a3d302ab
-  p0 火柴女孩 life=18/36 def=3/6 energy=0 cell=3 (火柴牌庫 10 張)
-    hand=7,7,102,7,95,103 deck=99,5,1,1,103,101,8,4 discard=10,96,1,102,98,10,99,4,4,104,96,1,1,2 meta=165,164,163 ultimates=105,106 skills=4,4,2
-  p1 小紅帽 life=18/30 def=0/6 energy=0 cell=1 (板載緩存：空 空 空)
-    hand=134,18,17,7,7,1 deck=15,1,4,7,7,11,12,7,134,7,4 discard=12,1,18,14,4 meta=135,137 ultimates=20,21,22 skills=4,6,4
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 4
-OVERLOAD 2
-MENU 2
-PLAY_BASIC 1
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION 1
-MENU 1
-PLAY_BASIC 1
-MENU 6
-BUY 1
-MENU 6
-BUY 7
-MENU 10
-# turn=20 player=0 supply=9,17,18,12,17,18,8,17,18,16 rng=582bd032a3d302ab
-  p0 火柴女孩 life=18/36 def=0/6 energy=1 cell=3 (火柴牌庫 10 張)
-    hand=7,7,102,7,95,103 deck=99,5,1,1,103,101,8,4 discard=10,96,1,102,98,10,99,4,4,104,96,1,1,2 meta=165,164,163 ultimates=105,106 skills=4,4,2
-  p1 小紅帽 life=18/30 def=1/6 energy=0 cell=2 (板載緩存：空 空 空)
-    hand=4,7,134,7,12,11 deck=15,1,4,7,7 discard=12,1,18,14,4,18,1,7,17,7,134,7,1 meta=135,137 ultimates=20,21,22 skills=4,6,4
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-RECYCLE_MATCHES 1
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 1
-TAKE_ULTIMATE 1
-MENU 6
-BUY 8
-MENU 10
-# turn=21 player=1 supply=9,17,18,12,17,18,8,16,18,16 rng=582bd032a3d302ab
-  p0 火柴女孩 life=19/36 def=0/6 energy=0 cell=3 (火柴牌庫 11 張)
-    hand=4,8,101,103,1,1 deck=99,5 discard=10,96,1,102,98,10,99,4,4,104,96,1,1,2,8,7,95,102,7,103,7 meta=165,164,163 ultimates=105,106 skills=4,4,2
-  p1 小紅帽 life=14/30 def=0/6 energy=0 cell=2 (板載緩存：空 空 空)
-    hand=4,7,134,7,12,11,20 deck=15,1,4,7,7 discard=12,1,18,14,4,18,1,7,17,7,7,1 meta=135,137 ultimates=21,22 skills=4,6,4
-MENU 4
-CHOOSE_SKILL 6
-PAY_BASIC 3
-OVERLOAD 4
-DRIFT 0
-MENU 5
-CHOOSE_ULTIMATE 0
-MENU 5
-CHOOSE_ULTIMATE 4
-DEVOUR 3
-DEVOUR 1
-MENU 2
-PLAY_BASIC 1
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 2
-OVERLOAD 0
-SENSE 2
-DRIFT 0
-KNOCK_BACK 1
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION -1
-MENU 6
-BUY -2
-MENU 10
-# turn=22 player=0 supply=9,17,18,12,17,18,8,16,18,16 rng=52b8cc6a14ef3064
-  p0 火柴女孩 life=12/36 def=0/6 energy=1 cell=4 (火柴牌庫 11 張)
-    hand=4,8,101,103,1,1 deck=99,5 discard=10,96,1,102,98,10,99,4,4,104,96,1,1,2,8,7,95,102,7,103,7 meta=165,164,163 ultimates=105,106 skills=4,4,2
-  p1 小紅帽 life=14/30 def=1/6 energy=0 cell=1 (板載緩存：空 空 空)
-    hand=7,7,4,1,15,18 deck=1,7,15,14,18,11,13,19,4,12,20,7,7,4,134,7,12,17,1,1,7 meta=135,137,136 ultimates=21,22 skills=3,4,3
-MENU 2
-PLAY_BASIC 1
-MENU 6
-BUY 10
 MENU 1
 PLAY_BASIC 5
 PLAY_BASIC 4
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION 1
+PLAY_BASIC 3
+HOOD 4
+MENU 6
+BUY -3
+MENU 8
 MENU 6
 BUY -1
 MENU 10
-# turn=23 player=1 supply=9,17,18,12,17,18,8,16,18,15 rng=a0ca1cb40114c2b0
-  p0 火柴女孩 life=12/36 def=1/6 energy=0 cell=6 (火柴牌庫 11 張)
-    hand=5,99,8,99,10,1 deck=4,1,95,104,103,96,97,96,7,1,7,7,8,1,10,98,102,2,101,10,103,102,4,1,4 meta=165,164,163 ultimates=105,106 skills=3,4,2
-  p1 小紅帽 life=14/30 def=0/6 energy=0 cell=1 (板載緩存：空 空 空)
-    hand=7,7,4,1,15,18 deck=1,7,15,14,18,11,13,19,4,12,20,7,7,4,134,7,12,17,1,1,7 meta=135,137,136 ultimates=21,22 skills=3,4,3
-MENU 3
+# turn=11 player=1 supply=11,17,18,12,18,18,9,18,17,18 rng=0f8d83b1469142a6
+  p0 火柴女孩 life=30/36 def=1/6 energy=0 cell=2 (火柴牌庫 10 張)
+    hand=7,1,4,9,7,7 deck=1,7,4,98 discard=102,96,95,101,4,1,2,1 ultimates=104,105,106 skills=6,7,6
+  p1 小紅帽 life=22/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=134,4,1,4,1 deck=17,7,12,1,15,18,12,7,18,7,7,7,11,134 discard=15,14,4 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
+MENU 1
+PLAY_BASIC 3
+PLAY_BASIC 4
 PLAY_BASIC 1
+MENU 6
+BUY 1
+MENU 2
+PLAY_BASIC 2
 PLAY_BASIC 1
-MOVE_DIRECTION 1
+MENU 6
+BUY 2
+MENU 10
+# turn=12 player=0 supply=10,16,18,12,18,18,9,18,17,18 rng=0f8d83b1469142a6
+  p0 火柴女孩 life=28/36 def=0/6 energy=1 cell=2 (火柴牌庫 10 張)
+    hand=7,1,4,9,7,7 deck=1,7,4,98 discard=102,96,95,101,4,1,2,1 ultimates=104,105,106 skills=6,7,6
+  p1 小紅帽 life=22/30 def=2/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=134,11,7,7,7,18 deck=17,7,12,1,15,18,12,7 discard=15,14,4,1,2,1,1,134,4,4 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
+MENU 10
+# turn=13 player=1 supply=10,16,18,12,18,18,9,18,17,18 rng=185eb21cbd598fb7
+  p0 火柴女孩 life=28/36 def=0/6 energy=0 cell=2 (火柴牌庫 10 張)
+    hand=98,4,7,1,101,1 deck=95,7,102,7,7,4,9,96,2,1,1,4 ultimates=104,105,106 skills=6,7,6
+  p1 小紅帽 life=22/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=134,11,7,7,7,18 deck=17,7,12,1,15,18,12,7 discard=15,14,4,1,2,1,1,134,4,4 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
 MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
+CHOOSE_SKILL 6
+PAY_BASIC 5
+OVERLOAD 0
+SENSE 0
+KNOCK_BACK 1
+MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 3
+PLAY_BASIC 1
+MOVE_DIRECTION -1
 MENU 6
 BUY 10
-MENU 1
-PLAY_BASIC 1
-MENU 6
-BUY 7
 MENU 10
-# turn=24 player=0 supply=9,17,18,12,17,18,7,16,18,14 rng=a0ca1cb40114c2b0
-  p0 火柴女孩 life=12/36 def=0/6 energy=0 cell=6 (火柴牌庫 11 張)
-    hand=5,99,8,99,10,1 deck=4,1,95,104,103,96,97,96,7,1,7,7,8,1,10,98,102,2,101,10,103,102,4,1,4 meta=165,164,163 ultimates=105,106 skills=3,4,2
-  p1 小紅帽 life=14/30 def=1/6 energy=0 cell=3 (板載緩存：空 空 空)
-    hand=7,1,1,17,12,7 deck=1,7,15,14,18,11,13,19,4,12,20,7,7,4,134 discard=10,7,18,7,7,1 lasting=15,4,1 meta=135,137,136 ultimates=21,22 skills=3,4,3
-MENU 3
-PLAY_BASIC 5
-PLAY_BASIC 3
-MOVE_DIRECTION -1
+# turn=14 player=0 supply=10,16,18,12,18,18,9,18,17,17 rng=185eb21cbd598fb7
+  p0 火柴女孩 life=26/36 def=0/6 energy=1 cell=1 (火柴牌庫 10 張)
+    hand=98,4,7,1,101,1 deck=95,7,102,7,7,4,9,96,2,1,1,4 ultimates=104,105,106 skills=6,7,6
+  p1 小紅帽 life=22/30 def=0/6 energy=0 cell=0 (板載緩存：空 空 空)
+    hand=7,12,18,15,1,12 deck=17,7 discard=15,14,4,1,2,1,1,134,4,4,10,11,18,7,7,7,134 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
 MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 1
-TRADE_LIFE 2
+CHOOSE_SKILL 1
+PAY_BASIC 2
+TRADE_LIFE 1
+MENU 8
 MENU 1
 PLAY_BASIC 4
 PLAY_BASIC 2
 HOOD 4
 MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 2
-TRADE_LIFE 2
-MENU 8
-MENU 6
-BUY -1
+CHOOSE_SKILL 2
+PAY_BASIC 1
+HOOD 2
+RECYCLE_MATCHES 0
 MENU 2
 PLAY_BASIC 1
 MENU 6
-BUY 10
+BUY 2
 MENU 10
-# turn=25 player=1 supply=9,17,18,12,17,18,7,16,18,13 rng=a0ca1cb40114c2b0
-  p0 火柴女孩 life=8/36 def=3/6 energy=0 cell=4 (火柴牌庫 10 張)
-    hand=103,10,101,2,102,98 deck=4,1,95,104,103,96,97,96,7,1,7,7,8,1,10 discard=97,10,102,10,8,99,5,1,1,99,4,4 meta=165,164,163 ultimates=105,106 skills=2,4,2
-  p1 小紅帽 life=14/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
-    hand=7,1,1,12,7 deck=1,7,15,14,18,11,13,19,4,12,20,7,7,4,134,134 discard=10,7,18,7,7,1,17,15,4 meta=135,137,136 ultimates=21,22 skills=3,4,3
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 2
-MENU 1
-PLAY_BASIC 2
-DRIFT 0
-MENU 10
-# turn=26 player=0 supply=9,17,18,12,17,18,7,16,18,13 rng=a0ca1cb40114c2b0
-  p0 火柴女孩 life=7/36 def=0/6 energy=0 cell=4 (火柴牌庫 10 張)
-    hand=103,10,101,2,102,98 deck=4,1,95,104,103,96,97,96,7,1,7,7,8,1,10 discard=97,10,102,10,8,99,5,1,1,99,4,4 meta=165,164,163 ultimates=105,106 skills=2,4,2
-  p1 小紅帽 life=14/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
-    hand=134,134,4,7,7,20 deck=1,7,15,14,18,11,13,19,4,12 discard=10,7,18,7,7,1,17,15,4,7,7,12,1,1 meta=135,137,136 ultimates=21,22 skills=3,4,3
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 2
-MENU 8
+# turn=15 player=1 supply=10,15,18,12,18,18,9,18,17,17 rng=185eb21cbd598fb7
+  p0 火柴女孩 life=25/36 def=2/6 energy=0 cell=1 (火柴牌庫 9 張)
+    hand=1,1,2,96,9,4 deck=95,7,102,7,7 discard=2,98,4,1,1,101,7,4 ultimates=104,105,106 skills=6,7,6
+  p1 小紅帽 life=22/30 def=0/6 energy=0 cell=0 (板載緩存：空 空 空)
+    hand=7,18,1,12 deck=17,7,134 discard=15,14,4,1,2,1,1,134,4,4,10,11,18,7,7,7,134,15,12 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
 MENU 1
 PLAY_BASIC 3
-MENU 10
-# turn=27 player=1 supply=9,17,18,12,17,18,7,16,18,13 rng=a0ca1cb40114c2b0
-  p0 火柴女孩 life=7/36 def=0/6 energy=0 cell=4 (火柴牌庫 9 張)
-    hand=10,1,8,7,7,1 deck=4,1,95,104,103,96,97,96,7 discard=97,10,102,10,8,99,5,1,1,99,4,4,103,101,98,102,10,2 meta=165,164,163 ultimates=105,106 skills=2,4,2
-  p1 小紅帽 life=10/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
-    hand=134,134,4,7,7,20 deck=1,7,15,14,18,11,13,19,4,12,134 discard=10,7,18,7,7,1,17,15,4,7,7,12,1,1 meta=135,137,136 ultimates=21,22 skills=3,4,3
-MENU 1
-PLAY_BASIC 1
-PLAY_BASIC 1
-DRIFT 0
-MENU 2
-PLAY_BASIC 1
-MENU 5
-CHOOSE_ULTIMATE 3
-DEVOUR 2
-DEVOUR 1
-MENU 3
-PLAY_BASIC 2
-PLAY_BASIC 1
-MOVE_DIRECTION 1
-MENU 10
-# turn=28 player=0 supply=9,17,18,12,17,18,7,16,18,13 rng=a0ca1cb40114c2b0
-  p0 火柴女孩 life=5/36 def=0/6 energy=2 cell=4 (火柴牌庫 9 張)
-    hand=10,1,8,7,7,1 deck=4,1,95,104,103,96,97,96,7 discard=97,10,102,10,8,99,5,1,1,99,4,4,103,101,98,102,10,2 meta=165,164,163 ultimates=105,106 skills=2,4,2
-  p1 小紅帽 life=10/30 def=1/6 energy=0 cell=5 (板載緩存：空 空 空)
-    hand=134,12,4,19,13,11 deck=1,7,15,14,18 discard=10,7,18,7,7,1,17,15,4,7,7,12,1,1,16,13,134,134,4,20,7,7 meta=135,137,136 ultimates=21,22 skills=2,3,3
-MENU 6
-BUY 10
-MENU 1
-PLAY_BASIC 2
-PLAY_BASIC 1
-PLAY_BASIC 4
-HOOD 0
-MENU 8
-MENU 10
-# turn=29 player=1 supply=9,17,18,12,17,18,7,16,18,12 rng=a0ca1cb40114c2b0
-  p0 火柴女孩 life=5/36 def=0/6 energy=0 cell=4 (火柴牌庫 9 張)
-    hand=7,96,97,96,103,104 deck=4,1,95 discard=97,10,102,10,8,99,5,1,1,99,4,4,103,101,98,102,10,2,10,8,7,7,1,10,1 meta=165,164,163 ultimates=105,106 skills=2,4,2
-  p1 小紅帽 life=6/30 def=0/6 energy=0 cell=5 (板載緩存：空 空 空)
-    hand=134,12,4,19,13,11 deck=1,7,15,14,18,134 discard=10,7,18,7,7,1,17,15,4,7,7,12,1,1,16,13,134,4,20,7,7 meta=135,137,136 ultimates=21,22 skills=2,3,3
-MENU 1
-PLAY_BASIC 1
-DRIFT -1
-MENU 2
-PLAY_BASIC 2
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 1
+OVERLOAD 0
+SENSE 1
+KNOCK_BACK 1
 MENU 6
 BUY 4
 MENU 10
-# turn=30 player=0 supply=9,17,18,11,17,18,7,16,18,12 rng=a0ca1cb40114c2b0
-  p0 火柴女孩 life=4/36 def=0/6 energy=1 cell=3 (火柴牌庫 10 張)
-    hand=7,96,97,96,103,104 deck=4,1,95 discard=97,10,102,10,8,99,5,1,1,99,4,4,103,101,98,102,10,2,10,8,7,7,1,10,1 meta=165,164,163 ultimates=105,106 skills=2,4,2
-  p1 小紅帽 life=6/30 def=1/6 energy=0 cell=5 (板載緩存：空 空 空)
-    hand=134,18,14,15,7,1 discard=10,7,18,7,7,1,17,15,4,7,7,12,1,1,16,13,4,20,7,7,4,12,19,13,11,134,4 meta=135,137,136 ultimates=21,22 skills=2,3,3
+# turn=16 player=0 supply=10,15,18,11,18,18,9,18,17,17 rng=4f5aa1c72d0ab59a
+  p0 火柴女孩 life=24/36 def=0/6 energy=0 cell=2 (火柴牌庫 9 張)
+    hand=1,1,2,96,9,4 deck=95,7,102,7,7 discard=2,98,4,1,1,101,7,4 ultimates=104,105,106 skills=6,7,6
+  p1 小紅帽 life=22/30 def=0/6 energy=0 cell=0 (板載緩存：空 空 空)
+    hand=134,7,17,7,4,12 deck=2,4,1,7,18,11,14,1,4,4,12,7,18,1,134,134,10,7,1,15,15 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
 MENU 3
+PLAY_BASIC 5
+MOVE_DIRECTION -1
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 2
+BOOST 1
+HOOD 3
+MENU 1
+PLAY_BASIC 2
+PLAY_BASIC 1
+HOOD 5
+MENU 6
+BUY -3
+MENU 8
+MENU 2
+PLAY_BASIC 1
+MENU 6
+BUY 1
+MENU 10
+# turn=17 player=1 supply=9,15,18,11,18,18,9,18,17,17 rng=949ac3a5a267fad5
+  p0 火柴女孩 life=24/36 def=1/6 energy=0 cell=1 (火柴牌庫 8 張)
+    hand=7,7,102,7,95,7 deck=101,1,4,1,2,4,2,96,98,1,9,102,1,1,4 meta=165 ultimates=104,105,106 skills=6,7,4
+  p1 小紅帽 life=18/30 def=0/6 energy=0 cell=0 (板載緩存：空 空 空)
+    hand=134,7,7,4 deck=2,4,1,7,18,11,14,1,4,4,12,7,18,1,134,134,10,7,1,15,15,134 discard=17,12 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
+MENU 2
+PLAY_BASIC 4
+PLAY_BASIC 1
+MENU 6
+BUY 7
+MENU 3
+PLAY_BASIC 2
 PLAY_BASIC 1
 MOVE_DIRECTION 1
-MENU 8
-MENU 5
-CHOOSE_ULTIMATE 5
-HOOD 0
 MENU 6
 BUY 10
 MENU 10
-# turn=31 player=1 supply=9,17,18,11,17,18,7,16,18,11 rng=c981da2a6b19c93b
-  p0 火柴女孩 life=4/36 def=0/6 energy=0 cell=4 (火柴牌庫 9 張)
-    hand=95,1,4,10,99,101 deck=4,2,104,1,7,96,97,4,96,97,8,99,103,8,7,102,102,1,10,98,10,10,5,1,7,1,10,103,10 meta=165,164,163 ultimates=105,106 skills=2,4,2
-  p1 小紅帽 life=6/30 def=0/6 energy=0 cell=5 (板載緩存：空 空 空)
-    hand=134,18,14,15,7,1 deck=134 discard=10,7,18,7,7,1,17,15,4,7,7,12,1,1,16,13,4,20,7,7,4,12,19,13,11,134,4 meta=135,137,136 ultimates=21,22 skills=2,3,3
+# turn=18 player=0 supply=9,15,18,11,18,18,8,18,17,16 rng=949ac3a5a267fad5
+  p0 火柴女孩 life=24/36 def=0/6 energy=1 cell=1 (火柴牌庫 8 張)
+    hand=7,7,102,7,95,7 deck=101,1,4,1,2,4,2,96,98,1,9,102,1,1,4 meta=165 ultimates=104,105,106 skills=6,7,4
+  p1 小紅帽 life=18/30 def=2/6 energy=0 cell=2 (板載緩存：空 空 空)
+    hand=134,15,15,1,7,10 deck=2,4,1,7,18,11,14,1,4,4,12,7,18,1,134,134 discard=17,12,7,10,4,134,7,7 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
+MENU 8
 MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 5
-OVERLOAD 0
-SENSE 2
-DRIFT -1
-KNOCK_BACK 1
+CHOOSE_SKILL 3
+PAY_BASIC 1
+HOOD 2
+RECYCLE_MATCHES 1
+MENU 6
+BUY -1
 MENU 3
 PLAY_BASIC 1
-MOVE_DIRECTION -1
+PLAY_BASIC 1
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 6
+BUY -1
+MENU 10
+# turn=19 player=1 supply=9,15,18,11,18,18,8,18,17,16 rng=949ac3a5a267fad5
+  p0 火柴女孩 life=25/36 def=0/6 energy=0 cell=4 (火柴牌庫 8 張)
+    hand=4,1,1,102,9,1 deck=101,1,4,1,2,4,2,96,98 discard=96,97,95,102,7,7,7,7 meta=165,163 ultimates=104,105,106 skills=3,7,4
+  p1 小紅帽 life=18/30 def=0/6 energy=0 cell=2 (板載緩存：空 空 空)
+    hand=134,15,1,7,10 deck=2,4,1,7,18,11,14,1,4,4,12,7,18,1,134,134,134 discard=17,12,7,10,4,7,7,15 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
+MENU 2
+PLAY_BASIC 5
+PLAY_BASIC 1
+MENU 3
+PLAY_BASIC 3
+MOVE_DIRECTION 1
+MENU 6
+BUY 1
 MENU 1
 PLAY_BASIC 2
+DRIFT 1
+MENU 6
+BUY 1
 MENU 10
-# turn=32 player=0 supply=9,17,18,11,17,18,7,16,18,11 rng=f23997a0d51ecfc6
-  p0 火柴女孩 life=2/36 def=0/6 energy=1 cell=2 (火柴牌庫 10 張)
-    hand=95,1,4,10,99,101 deck=4,2,104,1,7,96,97,4,96,97,8,99,103,8,7,102,102,1,10,98,10,10,5,1,7,1,10,103,10 meta=165,164,163 ultimates=105,106 skills=2,4,2
-  p1 小紅帽 life=6/30 def=0/6 energy=0 cell=4 (板載緩存：空 空 空)
-    hand=134,17,12,7,18,4 deck=16,7,7,1,1,7,7,18,20,13,11,4,7,7,134,1,14,19,12,1,4,15,4,7,15,10,13 meta=135,137,136 ultimates=21,22 skills=2,3,3
+# turn=20 player=0 supply=7,15,18,11,18,18,8,18,17,16 rng=949ac3a5a267fad5
+  p0 火柴女孩 life=24/36 def=0/6 energy=1 cell=5 (火柴牌庫 8 張)
+    hand=4,1,1,102,9,1 deck=101,1,4,1,2,4,2,96,98 discard=96,97,95,102,7,7,7,7 meta=165,163 ultimates=104,105,106 skills=3,7,4
+  p1 小紅帽 life=18/30 def=2/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=134,134,134,1,18,7 deck=2,4,1,7,18,11,14,1,4,4,12 discard=17,12,7,10,4,7,7,15,1,1,15,10,134,7,1 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
+MENU 2
+PLAY_BASIC 1
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 4
+HOOD 5
+RECYCLE_MATCHES 1
+MENU 6
+BUY 8
+MENU 10
+# turn=21 player=1 supply=7,15,18,11,18,18,8,17,17,16 rng=949ac3a5a267fad5
+  p0 火柴女孩 life=25/36 def=1/6 energy=0 cell=5 (火柴牌庫 9 張)
+    hand=98,96,2,4,2,1 deck=101,1,4 discard=96,97,95,102,7,7,7,7,8,1,1,1,4,102,9 meta=165,163 ultimates=104,105,106 skills=3,7,4
+  p1 小紅帽 life=18/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=134,134,134,1,7 deck=2,4,1,7,18,11,14,1,4,4,12 discard=17,12,7,10,4,7,7,15,1,1,15,10,7,1,18 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
 MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 2
+PLAY_BASIC 3
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 10
+# turn=22 player=0 supply=7,15,18,11,18,18,8,17,17,16 rng=949ac3a5a267fad5
+  p0 火柴女孩 life=25/36 def=0/6 energy=3 cell=5 (火柴牌庫 9 張)
+    hand=98,96,2,4,2,1 deck=101,1,4 discard=96,97,95,102,7,7,7,7,8,1,1,1,4,102,9 meta=165,163 ultimates=104,105,106 skills=3,7,4
+  p1 小紅帽 life=18/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
+    hand=12,4,4,1,14,11 deck=2,4,1,7,18 discard=17,12,7,10,4,7,7,15,1,1,15,10,7,1,18,1,134,134,7,134 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
+MENU 6
+BUY 2
+MENU 2
 PLAY_BASIC 4
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 4
+MENU 6
+BUY 1
+MENU 10
+# turn=23 player=1 supply=6,14,18,11,18,18,8,17,17,16 rng=2d5f399692cea4a3
+  p0 火柴女孩 life=25/36 def=1/6 energy=0 cell=5 (火柴牌庫 9 張)
+    hand=4,1,101,102,97,1 deck=102,8,98,2,1,1,7,7,2,95,9,2,7,1,4,7,96,1,4,96 meta=165,163 ultimates=104,105,106 skills=3,7,4
+  p1 小紅帽 life=18/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
+    hand=12,4,4,1,14,11 deck=2,4,1,7,18 discard=17,12,7,10,4,7,7,15,1,1,15,10,7,1,18,1,134,134,7,134 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
+MENU 10
+# turn=24 player=0 supply=6,14,18,11,18,18,8,17,17,16 rng=a0ca1cb40114c2b0
+  p0 火柴女孩 life=25/36 def=0/6 energy=0 cell=5 (火柴牌庫 9 張)
+    hand=4,1,101,102,97,1 deck=102,8,98,2,1,1,7,7,2,95,9,2,7,1,4,7,96,1,4,96 meta=165,163 ultimates=104,105,106 skills=3,7,4
+  p1 小紅帽 life=18/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
+    hand=18,7,1,4,2,7 deck=1,7,134,1,14,12,4,15,7,10,12,1,18,7,7,4,134,1,1,17,134,10,11,4,15 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 6
+MENU 2
+PLAY_BASIC 1
+MENU 6
+BUY 1
+MENU 10
+# turn=25 player=1 supply=5,14,18,11,18,18,8,17,17,16 rng=a0ca1cb40114c2b0
+  p0 火柴女孩 life=25/36 def=1/6 energy=0 cell=5 (火柴牌庫 9 張)
+    hand=96,4,1,96,7,4 deck=102,8,98,2,1,1,7,7,2,95,9,2,7,1 discard=1,1,101,102,97,1,4 meta=165,163 ultimates=104,105,106 skills=3,7,4
+  p1 小紅帽 life=18/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
+    hand=18,7,1,4,2,7 deck=1,7,134,1,14,12,4,15,7,10,12,1,18,7,7,4,134,1,1,17,134,10,11,4,15 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
+MENU 2
+PLAY_BASIC 4
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 4
+MOVE_DIRECTION -1
+MENU 6
+BUY 2
+MENU 1
+PLAY_BASIC 3
+PLAY_BASIC 2
+DRIFT -1
+MENU 6
+BUY 2
+MENU 10
+# turn=26 player=0 supply=5,12,18,11,18,18,8,17,17,16 rng=a0ca1cb40114c2b0
+  p0 火柴女孩 life=23/36 def=0/6 energy=0 cell=4 (火柴牌庫 9 張)
+    hand=96,4,1,96,7,4 deck=102,8,98,2,1,1,7,7,2,95,9,2,7,1 discard=1,1,101,102,97,1,4 meta=165,163 ultimates=104,105,106 skills=3,7,4
+  p1 小紅帽 life=18/30 def=1/6 energy=0 cell=6 (板載緩存：空 空 空)
+    hand=15,4,11,10,134,17 deck=1,7,134,1,14,12,4,15,7,10,12,1,18,7,7,4,134,1,1 discard=2,2,18,4,7,7,2,1 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
+MENU 3
+PLAY_BASIC 5
 MOVE_DIRECTION 1
 MENU 4
 CHOOSE_SKILL 4
 PAY_BASIC 3
-TRADE_LIFE 1
+HOOD 3
 MENU 2
-PLAY_BASIC 4
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 2
-BOOST 1
-HOOD 2
+PLAY_BASIC 3
+PLAY_BASIC 2
 MENU 8
+MENU 6
+BUY 8
 MENU 10
-# turn=33 player=1 supply=9,17,18,11,17,18,7,16,18,11 rng=f23997a0d51ecfc6
-  p0 火柴女孩 life=1/36 def=2/6 energy=0 cell=3 (火柴牌庫 9 張)
-    hand=103,10,1,7,1,5 deck=4,2,104,1,7,96,97,4,96,97,8,99,103,8,7,102,102,1,10,98,10,10 discard=101,10,99,4,10,95,1 meta=165,164,163 ultimates=105,106 skills=2,4,2
-  p1 小紅帽 life=4/30 def=0/6 energy=0 cell=4 (板載緩存：空 空 空)
-    hand=134,12,7,18,4 deck=16,7,7,1,1,7,7,18,20,13,11,4,7,7,134,1,14,19,12,1,4,15,4,7,15,10,13,134 discard=17 meta=135,137,136 ultimates=21,22 skills=2,3,3
+# turn=27 player=1 supply=5,12,18,11,18,18,8,16,17,16 rng=a0ca1cb40114c2b0
+  p0 火柴女孩 life=23/36 def=2/6 energy=0 cell=5 (火柴牌庫 8 張)
+    hand=1,7,2,9,95,2 deck=102,8,98,2,1,1,7,7 discard=1,1,101,102,97,1,4,8,96,7,96,1,4,4 meta=165,163 ultimates=104,105,106 skills=3,7,4
+  p1 小紅帽 life=17/30 def=0/6 energy=0 cell=6 (板載緩存：空 空 空)
+    hand=15,4,10,134,17 deck=1,7,134,1,14,12,4,15,7,10,12,1,18,7,7,4,134,1,1,134 discard=2,2,18,4,7,7,2,1,11 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
+MENU 2
+PLAY_BASIC 3
+PLAY_BASIC 3
+PLAY_BASIC 2
+MENU 6
+BUY 10
+MENU 10
+# turn=28 player=0 supply=5,12,18,11,18,18,8,16,17,15 rng=a0ca1cb40114c2b0
+  p0 火柴女孩 life=23/36 def=0/6 energy=1 cell=5 (火柴牌庫 8 張)
+    hand=1,7,2,9,95,2 deck=102,8,98,2,1,1,7,7 discard=1,1,101,102,97,1,4,8,96,7,96,1,4,4 meta=165,163 ultimates=104,105,106 skills=3,7,4
+  p1 小紅帽 life=17/30 def=3/6 energy=0 cell=6 (板載緩存：空 空 空)
+    hand=134,1,1,134,4,7 deck=1,7,134,1,14,12,4,15,7,10,12,1,18,7 discard=2,2,18,4,7,7,2,1,11,10,15,17,10,134,4 meta=135,137,136 ultimates=20,21,22 skills=4,4,4
 MENU 1
 PLAY_BASIC 1
+PLAY_BASIC 2
+PLAY_BASIC 4
+TAKE_ULTIMATE 3
+MENU 8
+MENU 6
+BUY 3
+MENU 10
+# turn=29 player=1 supply=5,12,17,11,18,18,8,16,17,15 rng=a0ca1cb40114c2b0
+  p0 火柴女孩 life=23/36 def=0/6 energy=0 cell=5 (火柴牌庫 8 張)
+    hand=7,7,1,1,2,98 deck=102,8 discard=1,1,101,102,97,1,4,8,96,7,96,1,4,4,3,7,9,95,1,2,2 meta=165,163 ultimates=104,105,106 skills=3,7,4
+  p1 小紅帽 life=13/30 def=0/6 energy=0 cell=6 (板載緩存：空 空 空)
+    hand=134,1,1,134,4,7,22 deck=1,7,134,1,14,12,4,15,7,10,12,1,18,7,134 discard=2,2,18,4,7,7,2,1,11,10,15,17,10,4 meta=135,137,136 ultimates=20,21 skills=4,4,4
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 3
+PLAY_BASIC 1
+PLAY_BASIC 1
+DRIFT -1
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION -1
+MENU 2
+PLAY_BASIC 1
+MENU 6
+BUY -1
+MENU 5
+CHOOSE_ULTIMATE 1
+TAKE_ULTIMATE 3
+DRIFT -1
+KNOCK_BACK 3
+DISCARD 2
+DISCARD 3
+DISCARD 5
+MENU 10
+# turn=30 player=0 supply=5,12,17,11,18,18,8,16,17,15 rng=a0ca1cb40114c2b0
+  p0 火柴女孩 life=16/36 def=0/6 energy=2 cell=0 (火柴牌庫 8 張)
+    hand=7,1,2,98 deck=102,8 discard=1,1,101,102,97,1,4,8,96,7,96,1,4,4,3,7,9,95,1,2,2,7,1,106 meta=165,163 ultimates=104,105 skills=3,7,4
+  p1 小紅帽 life=13/30 def=1/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=134,7,18,1,12,10 deck=1,7,134,1,14,12,4,15,7 discard=2,2,18,4,7,7,2,1,11,10,15,17,10,4,13,134,134,1,1,7,4,22 meta=135,137,136 ultimates=20,21 skills=3,4,4
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY 2
+MENU 10
+# turn=31 player=1 supply=5,11,17,11,18,18,8,16,17,15 rng=eedb6cfded3a54fc
+  p0 火柴女孩 life=16/36 def=0/6 energy=0 cell=1 (火柴牌庫 8 張)
+    hand=8,102,1,96,4,102 deck=97,95,7,1,98,3,7,1,7,2,1,7,106,101,4,4,2,2,1,1,2,1,8,9,96 meta=165,163 ultimates=104,105 skills=3,7,4
+  p1 小紅帽 life=13/30 def=0/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=134,7,18,1,12,10 deck=1,7,134,1,14,12,4,15,7 discard=2,2,18,4,7,7,2,1,11,10,15,17,10,4,13,134,134,1,1,7,4,22 meta=135,137,136 ultimates=20,21 skills=3,4,4
+MENU 3
+PLAY_BASIC 6
+PLAY_BASIC 2
+PLAY_BASIC 1
+MOVE_DIRECTION -1
 MENU 4
 CHOOSE_SKILL 3
 PAY_BASIC 2
-OVERLOAD 1
-# turn=33 player=1 supply=9,17,18,11,17,18,7,16,18,11 rng=f23997a0d51ecfc6
-  p0 火柴女孩 life=0/36 def=0/6 energy=1 cell=3 (火柴牌庫 9 張)
-    hand=103,10,1,7,1,5 deck=4,2,104,1,7,96,97,4,96,97,8,99,103,8,7,102,102,1,10,98,10,10 discard=101,10,99,4,10,95,1 meta=165,164,163 ultimates=105,106 skills=2,4,2
-  p1 小紅帽 life=4/30 def=0/6 energy=0 cell=4 (板載緩存：空 空 空)
-    hand=4 deck=16,7,7,1,1,7,7,18,20,13,11,4,7,7,134,1,14,19,12,1,4,15,4,7,15,10,13,134 discard=17,12 play=134,18,7 meta=135,137,136 ultimates=21,22 skills=2,3,3
-result easy 7 0 1 winner=1 turns=33 steps=421 hash=0226dd598929eaec
+OVERLOAD 0
+SENSE 1
+DRIFT -1
+MENU 6
+BUY 10
+MENU 10
+# turn=32 player=0 supply=5,11,17,11,18,18,8,16,17,14 rng=eedb6cfded3a54fc
+  p0 火柴女孩 life=13/36 def=0/6 energy=1 cell=0 (火柴牌庫 9 張)
+    hand=8,102,1,96,4,102 deck=97,95,7,1,98,3,7,1,7,2,1,7,106,101,4,4,2,2,1,1,2,1,8,9,96 meta=165,163 ultimates=104,105 skills=3,7,4
+  p1 小紅帽 life=13/30 def=0/6 energy=0 cell=2 (板載緩存：空 空 空)
+    hand=7,15,4,12,14,1 deck=1,7,134 discard=2,2,18,4,7,7,2,1,11,10,15,17,10,4,13,134,1,1,7,4,22,18,10,10,7,134,12,1 meta=135,137,136 ultimates=20,21 skills=3,4,4
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 3
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 1
+HOOD 0
+RECYCLE_MATCHES 2
+MENU 6
+BUY -3
+MENU 2
+PLAY_BASIC 1
+MENU 10
+# turn=33 player=1 supply=5,11,17,11,18,18,8,16,17,14 rng=eedb6cfded3a54fc
+  p0 火柴女孩 life=15/36 def=1/6 energy=0 cell=0 (火柴牌庫 11 張)
+    hand=96,9,8,1,2,1 deck=97,95,7,1,98,3,7,1,7,2,1,7,106,101,4,4,2,2,1 discard=103,102,96,1,102,8,4 meta=165,163 ultimates=104,105 skills=3,7,3
+  p1 小紅帽 life=11/30 def=0/6 energy=0 cell=2 (板載緩存：空 空 空)
+    hand=7,15,4,12,14,1 deck=1,7,134 discard=2,2,18,4,7,7,2,1,11,10,15,17,10,4,13,1,1,7,4,22,18,10,10,7,12,1 meta=135,137,136 ultimates=20,21 skills=3,4,4
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 1
+PLAY_BASIC 5
+MENU 6
+BUY 10
+MENU 2
+PLAY_BASIC 2
+MENU 6
+BUY 1
+MENU 10
+# turn=34 player=0 supply=4,11,17,11,18,18,8,16,17,13 rng=54021de755d453b1
+  p0 火柴女孩 life=15/36 def=0/6 energy=0 cell=0 (火柴牌庫 11 張)
+    hand=96,9,8,1,2,1 deck=97,95,7,1,98,3,7,1,7,2,1,7,106,101,4,4,2,2,1 discard=103,102,96,1,102,8,4 meta=165,163 ultimates=104,105 skills=3,7,3
+  p1 小紅帽 life=11/30 def=1/6 energy=0 cell=1 (板載緩存：空 空 空)
+    hand=134,7,1,18,7,10 deck=7,11,4,7,10,4,1,1,13,7,18,15,7,14,1,1,12,15,17,12,1,1,2,10,2,10,22,4,4,10,2 meta=135,137,136 ultimates=20,21 skills=3,4,4
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 5
+HOOD 4
+MENU 8
+MENU 1
+PLAY_BASIC 3
+PLAY_BASIC 3
+MENU 3
+PLAY_BASIC 1
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY 3
+MENU 6
+BUY 1
+MENU 10
+# turn=35 player=1 supply=3,11,16,11,18,18,8,16,17,13 rng=54021de755d453b1
+  p0 火柴女孩 life=15/36 def=0/6 energy=0 cell=5 (火柴牌庫 10 張)
+    hand=1,2,2,4,4,101 deck=97,95,7,1,98,3,7,1,7,2,1,7,106 discard=103,102,96,1,102,8,4,3,1,96,2,1,1,9,8 meta=165,163 ultimates=104,105 skills=3,7,3
+  p1 小紅帽 life=8/30 def=0/6 energy=0 cell=1 (板載緩存：空 空 空)
+    hand=134,7,1,7,10 deck=7,11,4,7,10,4,1,1,13,7,18,15,7,14,1,1,12,15,17,12,1,1,2,10,2,10,22,4,4,10,2,134 discard=18 meta=135,137,136 ultimates=20,21 skills=3,4,4
+MENU 2
+PLAY_BASIC 1
+PLAY_BASIC 4
+MENU 3
+PLAY_BASIC 1
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 6
+BUY 7
+MENU 6
+BUY 1
+MENU 10
+# turn=36 player=0 supply=2,11,16,11,18,18,7,16,17,13 rng=54021de755d453b1
+  p0 火柴女孩 life=15/36 def=0/6 energy=1 cell=5 (火柴牌庫 10 張)
+    hand=1,2,2,4,4,101 deck=97,95,7,1,98,3,7,1,7,2,1,7,106 discard=103,102,96,1,102,8,4,3,1,96,2,1,1,9,8 meta=165,163 ultimates=104,105 skills=3,7,3
+  p1 小紅帽 life=8/30 def=2/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=134,2,10,4,4,22 deck=7,11,4,7,10,4,1,1,13,7,18,15,7,14,1,1,12,15,17,12,1,1,2,10,2,10 discard=18,7,1,1,134,10,7,7 meta=135,137,136 ultimates=20,21 skills=3,4,4
+MENU 2
+PLAY_BASIC 4
+PLAY_BASIC 4
+MENU 6
+BUY 2
+MENU 10
+# turn=37 player=1 supply=2,10,16,11,18,18,7,16,17,13 rng=54021de755d453b1
+  p0 火柴女孩 life=15/36 def=2/6 energy=0 cell=5 (火柴牌庫 10 張)
+    hand=106,7,1,2,7,1 deck=97,95,7,1,98,3,7 discard=103,102,96,1,102,8,4,3,1,96,2,1,1,9,8,2,1,2,2,101,4,4 meta=165,163 ultimates=104,105 skills=3,7,3
+  p1 小紅帽 life=8/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=134,2,10,4,4,22 deck=7,11,4,7,10,4,1,1,13,7,18,15,7,14,1,1,12,15,17,12,1,1,2,10,2,10 discard=18,7,1,1,134,10,7,7 meta=135,137,136 ultimates=20,21 skills=3,4,4
+MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 5
+CHOOSE_ULTIMATE 4
+MENU 2
+PLAY_BASIC 3
+PLAY_BASIC 2
+MENU 6
+BUY 10
+MENU 6
+BUY 4
+MENU 10
+# turn=38 player=0 supply=2,10,16,10,18,18,7,16,17,12 rng=54021de755d453b1
+  p0 火柴女孩 life=15/36 def=0/6 energy=1 cell=5 (火柴牌庫 10 張)
+    hand=106,7,1,2,7,1 deck=97,95,7,1,98,3,7 discard=103,102,96,1,102,8,4,3,1,96,2,1,1,9,8,2,1,2,2,101,4,4 meta=165,163 ultimates=104,105 skills=3,7,3
+  p1 小紅帽 life=8/30 def=2/6 energy=0 cell=1 (板載緩存：空 空 空)
+    hand=10,2,10,2,1,1 deck=7,11,4,7,10,4,1,1,13,7,18,15,7,14,1,1,12,15,17,12 discard=18,7,1,1,134,10,7,7,10,4,2,10,134,22,4,4 meta=135,137,136 ultimates=20,21 skills=3,4,4
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 4
+MOVE_DIRECTION -1
+MENU 6
+BUY 5
+MENU 5
+CHOOSE_ULTIMATE 1
+CURSE 2
+MENU 10
+# turn=39 player=1 supply=2,10,16,10,17,18,7,16,17,12 rng=54021de755d453b1
+  p0 火柴女孩 life=15/36 def=0/6 energy=0 cell=3 (火柴牌庫 8 張)
+    hand=7,3,98,1,7,95 deck=97 discard=103,102,96,1,102,8,4,3,1,96,2,1,1,9,8,2,1,2,2,101,4,4,5,1,2,1,7,7,106 meta=165,163 ultimates=104,105 skills=3,7,3
+  p1 小紅帽 life=8/30 def=0/6 energy=0 cell=1 (板載緩存：空 空 空)
+    hand=10,2,10,2,1,1 deck=7,11,4,7,10,4,1,1,13,7,18,15,7,14,1,1,12,15,17,12,134,134 discard=18,7,1,1,134,10,7,7,10,4,2,10,134,22,4,4 meta=135,137,136 ultimates=20,21 skills=3,4,4
+MENU 2
+PLAY_BASIC 1
+PLAY_BASIC 2
+MENU 6
+BUY 7
+MENU 10
+# turn=40 player=0 supply=2,10,16,10,17,18,6,16,17,12 rng=54021de755d453b1
+  p0 火柴女孩 life=15/36 def=0/6 energy=0 cell=3 (火柴牌庫 8 張)
+    hand=7,3,98,1,7,95 deck=97 discard=103,102,96,1,102,8,4,3,1,96,2,1,1,9,8,2,1,2,2,101,4,4,5,1,2,1,7,7,106 meta=165,163 ultimates=104,105 skills=3,7,3
+  p1 小紅帽 life=8/30 def=2/6 energy=0 cell=1 (板載緩存：空 空 空)
+    hand=134,134,12,17,15,12 deck=7,11,4,7,10,4,1,1,13,7,18,15,7,14,1,1 discard=18,7,1,1,134,10,7,7,10,4,2,10,134,22,4,4,7,2,2,1,1,10,10 meta=135,137,136 ultimates=20,21 skills=3,4,4
+MENU 3
+PLAY_BASIC 1
+PLAY_BASIC 4
+MOVE_DIRECTION -1
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 2
+HOOD 3
+MENU 6
+BUY 8
+MENU 8
+MENU 6
+BUY 10
+MENU 10
+# turn=41 player=1 supply=2,10,16,10,17,18,6,15,17,11 rng=93cf3bfd3c4dc6a5
+  p0 火柴女孩 life=15/36 def=0/6 energy=0 cell=2 (火柴牌庫 8 張)
+    hand=97,8,95,7,101,9 deck=2,2,1,10,3,2,1,7,2,8,1,103,102,4,7,4,106,8,96,102,98,96,7,1,1,1,2,4,1,5,1,3 meta=165,163 ultimates=104,105 skills=3,7,3
+  p1 小紅帽 life=6/30 def=0/6 energy=0 cell=1 (板載緩存：空 空 空)
+    hand=134,134,17,15,12 deck=7,11,4,7,10,4,1,1,13,7,18,15,7,14,1,1,134 discard=18,7,1,1,134,10,7,7,10,4,2,10,22,4,4,7,2,2,1,1,10,10,12 meta=135,137,136 ultimates=20,21 skills=3,4,4
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 2
+DRIFT 1
+MENU 10
+# turn=42 player=0 supply=2,10,16,10,17,18,6,15,17,11 rng=93cf3bfd3c4dc6a5
+  p0 火柴女孩 life=13/36 def=0/6 energy=2 cell=3 (火柴牌庫 9 張)
+    hand=97,8,95,7,101,9 deck=2,2,1,10,3,2,1,7,2,8,1,103,102,4,7,4,106,8,96,102,98,96,7,1,1,1,2,4,1,5,1,3 meta=165,163 ultimates=104,105 skills=3,7,3
+  p1 小紅帽 life=6/30 def=1/6 energy=0 cell=1 (板載緩存：空 空 空)
+    hand=134,1,1,14,7,15 deck=7,11,4,7,10,4,1,1,13,7,18 discard=18,7,1,1,10,7,7,10,4,2,10,22,4,4,7,2,2,1,1,10,10,12,134,17,12 lasting=15,134,1 meta=135,137,136 ultimates=20,21 skills=3,4,4
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 6
+MENU 3
+PLAY_BASIC 4
+PLAY_BASIC 2
+MOVE_DIRECTION -1
+MENU 6
+BUY 2
+MENU 6
+BUY 10
+MENU 8
+MENU 10
+# turn=43 player=1 supply=2,9,16,10,17,18,6,15,17,10 rng=93cf3bfd3c4dc6a5
+  p0 火柴女孩 life=9/36 def=0/6 energy=0 cell=0 (火柴牌庫 9 張)
+    hand=3,1,5,1,4,2 deck=2,2,1,10,3,2,1,7,2,8,1,103,102,4,7,4,106,8,96,102,98,96,7,1,1,1 discard=2,10,97,95,101,9,7,8 meta=165,163 ultimates=104,105 skills=3,7,3
+  p1 小紅帽 life=6/30 def=0/6 energy=0 cell=1 (板載緩存：空 空 空)
+    hand=134,1,1,14,7,15 deck=7,11,4,7,10,4,1,1,13,7,18,134 discard=18,7,1,1,10,7,7,10,4,2,10,22,4,4,7,2,2,1,1,10,10,12,17,12,15,134 meta=135,137,136 ultimates=20,21 skills=3,4,4
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 1
+MENU 1
+PLAY_BASIC 2
+PLAY_BASIC 1
+MENU 6
+BUY 1
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION -1
+MENU 6
+BUY 7
+MENU 6
+BUY 1
+MENU 10
+# turn=44 player=0 supply=0,9,16,10,17,18,5,15,17,10 rng=93cf3bfd3c4dc6a5
+  p0 火柴女孩 life=5/36 def=0/6 energy=1 cell=0 (火柴牌庫 10 張)
+    hand=3,1,5,1,4,2 deck=2,2,1,10,3,2,1,7,2,8,1,103,102,4,7,4,106,8,96,102,98,96,7,1,1,1 discard=2,10,97,95,101,9,7,8 meta=165,163 ultimates=104,105 skills=3,7,3
+  p1 小紅帽 life=6/30 def=1/6 energy=0 cell=1 (板載緩存：空 空 空)
+    hand=134,18,7,13,1,1 deck=7,11,4,7,10,4 discard=18,7,1,1,10,7,7,10,4,2,10,22,4,4,7,2,2,1,1,10,10,12,17,12,15,1,7,1,14,1,1,7 lasting=15,134,1 meta=135,137,136 ultimates=20,21 skills=3,4,4
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 5
+PLAY_BASIC 1
+PLAY_BASIC 2
+HOOD 4
+MENU 6
+BUY 9
+MENU 10
+# turn=45 player=1 supply=0,9,16,10,17,18,5,15,16,10 rng=93cf3bfd3c4dc6a5
+  p0 火柴女孩 life=5/36 def=0/6 energy=0 cell=0 (火柴牌庫 10 張)
+    hand=1,1,1,7,96,98 deck=2,2,1,10,3,2,1,7,2,8,1,103,102,4,7,4,106,8,96,102 discard=2,10,97,95,101,9,7,8,9,5,4,3,2,1,1 meta=165,163 ultimates=104,105 skills=3,7,3
+  p1 小紅帽 life=3/30 def=0/6 energy=0 cell=1 (板載緩存：空 空 空)
+    hand=134,18,7,1,1 deck=7,11,4,7,10,4 discard=18,7,1,1,10,7,7,10,4,2,10,22,4,4,7,2,2,1,1,10,10,12,17,12,15,1,7,1,14,1,1,7,13,15,134 meta=135,137,136 ultimates=20,21 skills=3,4,4
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 3
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 2
+PLAY_BASIC 1
+# turn=45 player=1 supply=0,9,16,10,17,18,5,15,16,10 rng=93cf3bfd3c4dc6a5
+  p0 火柴女孩 life=0/36 def=0/6 energy=1 cell=0 (火柴牌庫 11 張)
+    hand=1,1,1,7,96,98 deck=2,2,1,10,3,2,1,7,2,8,1,103,102,4,7,4,106,8,96,102 discard=2,10,97,95,101,9,7,8,9,5,4,3,2,1,1 meta=165,163 ultimates=104,105 skills=3,7,3
+  p1 小紅帽 life=3/30 def=0/6 energy=2 cell=1 (板載緩存：空 空 空)
+    deck=7,11,4,7,10,4 discard=18,7,1,1,10,7,7,10,4,2,10,22,4,4,7,2,2,1,1,10,10,12,17,12,15,1,7,1,14,1,1,7,13,15 play=18,7,134,1,1 meta=135,137,136 ultimates=20,21 skills=3,4,4
+result easy 7 0 1 winner=1 turns=45 steps=522 hash=fa282336c2e1eb56

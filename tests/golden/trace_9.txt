@@ -301,4 +301,4 @@ PLAY_BASIC 1
     hand=122 deck=119,7,120,1,4,7,4 discard=10,7,7,125,7,4,4 play=120,1,5,2,1 meta=173 ultimates=128,129,130 skills=4,7,7
   p1 睡美人 life=0/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 2（覺醒）)
     hand=2,41,36,38,7,4,10,4,7 deck=35,42,1,1,36,7,4,10,39,1,1 lasting=45,0,0 meta=143 ultimates=44,46 skills=4,6,6
-result easy 9 2 1 winner=0 turns=16 steps=217 hash=bba7589562276952
+result easy 9 2 1 winner=0 turns=16 steps=217 hash=1e184d0cb61c7d41

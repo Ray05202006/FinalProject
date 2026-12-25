@@ -79,7 +79,10 @@ bool tf_legal_menu(const game* g, tf_step step, int32_t value) {
         case MENU_FOCUS: return !g->acted && has_removable_card(p);
         case MENU_ATTACK:
         case MENU_DEFEND:
-        case MENU_MOVE: return tf_has_basic(g, pid, (enum tf_slot)(value - MENU_ATTACK), -1) || tf_can_bleed(g, pid, 1);
+        case MENU_MOVE: {
+            enum tf_slot slot = (enum tf_slot)(value - MENU_ATTACK);
+            return tf_action_reaches(g, pid, slot) && (tf_has_basic(g, pid, slot, -1) || tf_can_bleed(g, pid, 1));
+        }
         case MENU_SKILL: return hand_has(g, pid, is_usable_skill);
         case MENU_ULTIMATE: return hand_has(g, pid, is_usable_ultimate);
         case MENU_BUY:

@@ -33,9 +33,8 @@ static void only_the_own_lane_is_in_reach(void) {
     team_scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE, TF_MULAN, TF_ALICE);
     stand(2, 6);
     OTHER_FOE->cell = 3;
-    play_action(1, CARD_ATTACK_3);
-    CHECK_LOSS(FOE, 0);
-    CHECK_LOSS(OTHER_FOE, 0);
+    give(0, CARD_ATTACK_3);
+    CHECK(!tf_is_legal(&g, 1));
     play_action(3, CARD_MOVE_1);
     answer(TF_MOVE_DIRECTION, 1);
     CHECK_EQUAL(ME->cell, 3);

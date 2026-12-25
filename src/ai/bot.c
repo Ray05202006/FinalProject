@@ -30,7 +30,7 @@ static int menu_weight(const game* g, int me, int32_t value) {
     int energy = g->players[me].energy;
     switch (value) {
         case 0: return 0;
-        case 1: return close ? 30 : 4;
+        case 1: return 30;
         case 2: return g->players[me].defense < g->players[me].max_defense ? 10 : 3;
         case 3: return close ? 2 : 30;
         case 4: return close ? 40 : 12;

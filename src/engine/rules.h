@@ -160,6 +160,10 @@ bool tf_can_pay(const game* g, int pid, int skill_index);
 void tf_play_from_hand(game* g, int pid, int index);
 // Uses the skill at the hand index. paid_index is -1 when no card pays for it.
 void tf_begin_skill(game* g, int pid, int skill_index, int paid_index, int o);
+// Whether an action or a skill that was used once could be used again from here.
+bool tf_can_repeat(const game* g, int pid, const tf_use* use);
+// Attack actions need an enemy in range; the others can always be used.
+bool tf_action_reaches(const game* g, int pid, enum tf_slot slot);
 // Carries out g->use once more, without cards.
 void tf_repeat_use(game* g, int pid);
 bool tf_has_skill_card(const player* p);

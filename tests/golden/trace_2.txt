@@ -386,4 +386,4 @@ PAY_BASIC 3
     hand=1,1,38,10,42,36 deck=41,4,1,4 discard=42,44,36,2,7,7,4,39,7,37,7,35,1,4 meta=143,145 ultimates=45,46 skills=3,6,4
   p1 輝夜姬 life=11/32 def=0/6 energy=0 cell=3
     hand=4,10,7,10 deck=4,77,5,8,1,71,10,2,4,6,75,74,10,1,7,1,10,81,7 lasting=78,8,2 ultimates=80,82 skills=7,6,6
-result easy 2 5 1 winner=1 turns=23 steps=267 hash=1e2ba1372b283cc2
+result easy 2 5 1 winner=1 turns=23 steps=267 hash=b517a25fa1d1d51d

@@ -78,6 +78,14 @@ static void ultimates(void) {
     play_ultimate(CARD_LITTLE_RED_HOOD_ULTIMATE_2);
     CHECK_LOSS(FOE, 8);
 
+    // An attack is not repeated against an enemy who is out of range by then.
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    play_action(1, CARD_ATTACK_1);
+    give(0, CARD_LITTLE_RED_HOOD_ULTIMATE_2);
+    CHECK(tf_is_legal(&g, 5));
+    stand(2, 5);
+    CHECK(!tf_is_legal(&g, 5));
+
     scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
     stand(2, 5);
     for (int i = 0; i < 4; i++) give(1, CARD_ATTACK_1);

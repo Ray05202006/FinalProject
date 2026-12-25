@@ -45,9 +45,9 @@ static void lasting(game* g, int me, tf_lasting effect) {
 }
 
 static bool can_use_ultimate(const game* g, int me, tf_card card) {
-    (void)me;
     if (card != SYSTEM_INVASION) return true;
-    return g->previous.kind == TF_USE_ACTION || (g->previous.kind == TF_USE_SKILL && g->previous.slot != TF_DEFENSE);
+    bool defense_skill = g->previous.kind == TF_USE_SKILL && g->previous.slot == TF_DEFENSE;
+    return !defense_skill && tf_can_repeat(g, me, &g->previous);
 }
 
 static void ultimate(game* g, int me, tf_card card) {
