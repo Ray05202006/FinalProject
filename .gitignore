@@ -104,3 +104,8 @@ Tasks.prompt.md
 # Design and analysis files
 *Architecture.md
 *Change.md
+
+# Web page
+web/node_modules/
+web/public/engine.wasm
+.wrangler/

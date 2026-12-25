@@ -1,0 +1,79 @@
+import { h, icon, openDialog } from "./dom.js";
+
+// In the order of enum tf_card_type.
+const TYPES = [
+  { icon: "general", label: "" },
+  { icon: "attack", label: "攻擊" },
+  { icon: "defense", label: "防禦" },
+  { icon: "move", label: "移動" },
+  { icon: "general", label: "通用" },
+  { icon: "attack", label: "攻擊技能" },
+  { icon: "defense", label: "防禦技能" },
+  { icon: "move", label: "移動技能" },
+  { icon: "ultimate", label: "必殺" },
+  { icon: "metamorphosis", label: "蛻變" },
+  { icon: "poison", label: "中毒" },
+  { icon: "match", label: "火柴" },
+  { icon: "relic", label: "遺跡" },
+  { icon: "relic", label: "自訂遺跡" },
+];
+
+export const ULTIMATE = 8;
+export const CUSTOM_RELIC = 13;
+
+const BASIC_TEXTS = {
+  1: "當作攻擊打出：傷害和能量都等於等級",
+  2: "當作防禦打出：防禦和能量都等於等級",
+  3: "當作移動打出：格數和能量都等於等級",
+  4: "可以當作任何一種 LV1 基本牌",
+};
+
+export const cardType = (card) => TYPES[card.type];
+export const cardText = (card) => card.text || BASIC_TEXTS[card.type] || "";
+
+export function cardLabel(card) {
+  const type = cardType(card).label;
+  return card.level > 0 ? `${type} LV${card.level}` : type;
+}
+
+// Two characters that tell the relics on the board apart, in Chinese where the
+// card has only a translation behind its English name.
+export function relicMark(card) {
+  const translation = /^[ -~]+（(.+)）/.exec(card.name);
+  return (translation?.[1] ?? card.name).slice(0, 2);
+}
+
+export function typeIcon(card) {
+  const mark = icon(cardType(card).icon);
+  mark.classList.add(`kind-${cardType(card).icon}`);
+  return mark;
+}
+
+export function cardFace(card, properties = {}) {
+  return h(properties.onclick ? "button" : "div",
+    { type: properties.onclick && "button", ...properties, class: `card kind-${cardType(card).icon} ${properties.class ?? ""}` },
+    h("span", { class: "card-kind" }, typeIcon(card), cardLabel(card)),
+    h("strong", {}, card.name),
+    h("span", { class: "card-text" }, cardText(card)));
+}
+
+export function cardRow(card, count = 1) {
+  return h("li", { class: "card-row" },
+    typeIcon(card),
+    h("div", {},
+      h("strong", {}, card.name, count > 1 && h("span", { class: "count" }, `×${count}`)),
+      h("span", { class: "muted" }, cardLabel(card)),
+      h("p", {}, cardText(card))));
+}
+
+// Rows for a pile. The same card appears once with its count.
+export function cardList(cards, pile, empty = "沒有牌") {
+  if (pile.length === 0) return h("p", { class: "muted" }, empty);
+  const counts = new Map();
+  for (const id of [...pile].reverse()) counts.set(id, (counts.get(id) ?? 0) + 1);
+  return h("ul", { class: "card-list" }, [...counts].map(([id, count]) => cardRow(cards[id], count)));
+}
+
+export function showCard(card) {
+  openDialog(card.name, h("ul", { class: "card-list" }, cardRow(card)));
+}
