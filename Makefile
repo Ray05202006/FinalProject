@@ -36,8 +36,15 @@ $(BUILD)/checked/%.o: %.c
 
 build-all: tui_test test_main
 
+# The card table is generated, because the C code never reads the JSON file.
+cards:
+	python3 tools/gen_cards.py
+
+check-cards:
+	python3 tools/gen_cards.py --check
+
 # The gate for every commit: complete bot games against the golden results.
-verify: build-all $(BUILD)/playtest
+verify: build-all check-cards $(BUILD)/playtest
 	$(BUILD)/playtest check
 
 # Only for a commit that changes the rules on purpose. Explain the change in
@@ -53,4 +60,4 @@ clean:
 
 -include $(wildcard $(BUILD)/*/*.d $(BUILD)/*/*/*.d $(BUILD)/*/*/*/*.d)
 
-.PHONY: all build-all verify record-golden install-hooks clean
+.PHONY: all build-all cards check-cards verify record-golden install-hooks clean
