@@ -98,6 +98,7 @@ static void play(const options* chosen) {
     tf_new_game(&g, &setup);
 
     view v = {.g = &g, .viewer = 0, .log = &log, .values = values};
+    uint64_t thoughts = chosen->seed;  // never the same twice, or a bot that goes back to the menu does so forever
     bool leaving = false;
     while (!tf_is_over(&g) && !leaving) {
         int32_t choice = 0;
@@ -108,7 +109,7 @@ static void play(const options* chosen) {
             v.count = 0;
             draw_game(&v);
             napms(chosen->delay);
-            choice = tf_bot_choose(&g, (tf_bot_level)chosen->level, chosen->seed + g.turn_number);
+            choice = tf_bot_choose(&g, (tf_bot_level)chosen->level, ++thoughts);
         }
         if (!leaving) tf_apply(&g, choice);
     }
