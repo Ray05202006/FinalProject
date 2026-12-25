@@ -78,6 +78,50 @@ static void matches_feed_her(void) {
     CHECK_EQUAL(FOE->energy, 4);
 }
 
+// Wherever a general card can be discarded in place of another card.
+static void matches_replace_discarded_cards(void) {
+    scene(TF_MATCH_GIRL, TF_MULAN);
+    give(1, CARD_MATCH);
+    play_action(1, CARD_ATTACK_2);
+    answer(TF_KI_GUARD, 1);
+    CHECK_LOSS(FOE, 1);
+    CHECK_EQUAL(FOE->mulan.ki, 1);
+    CHECK_EQUAL(ME->energy, 2 + 1);
+    // Not while a prank forbids that kind of card.
+    unlock(0, CARD_MATCH_GIRL_META_LAST_DEFENSE);
+    give(1, CARD_MATCH);
+    play_action(1, CARD_ATTACK_2);
+    CHECK_LOSS(FOE, 1 + 2);
+
+    scene(TF_MATCH_GIRL, TF_KAGUYA);
+    give(1, CARD_MATCH);
+    play_action(1, CARD_ATTACK_1);
+    answer(TF_RETALIATE, 1);
+    CHECK_LOSS(ME, 1);
+
+    scene(TF_DOROTHY, TF_MATCH_GIRL);
+    unlock(0, CARD_DOROTHY_META_MOVE);
+    give(0, CARD_MATCH);
+    play_skill(CARD_DOROTHY_MOVE_1, CARD_MOVE_1);
+    answer(TF_EXECUTE, 1);
+    answer(TF_MOVE_ENEMY, 1);
+    CHECK_EQUAL(FOE->cell, 6);
+
+    scene(TF_MERMAID, TF_MATCH_GIRL);
+    ME->mermaid.tentacle[0] = 4;
+    ME->mermaid.tentacle_count = 1;
+    give(0, CARD_MATCH);
+    answer(TF_MENU, 8);
+    answer(TF_TENTACLE_FUEL, 1);
+    answer(TF_MOVE_TENTACLE, 1);
+
+    team_scene(TF_LITTLE_RED_HOOD, TF_MATCH_GIRL, TF_MULAN, TF_ALICE);
+    give(0, CARD_MATCH);
+    answer(TF_MENU, 12);
+    answer(TF_SWITCH_LANE, 1);
+    CHECK_EQUAL(ME->hand.size, 0);
+}
+
 static void matches_cannot_be_removed(void) {
     scene(TF_LITTLE_RED_HOOD, TF_MATCH_GIRL);
     ME->discard.size = 0;
@@ -133,6 +177,7 @@ void test_match_girl(void) {
     recycling_heals();
     planting_once_and_only_when_adjacent();
     matches_feed_her();
+    matches_replace_discarded_cards();
     matches_cannot_be_removed();
     devils_gaze();
     ultimates();

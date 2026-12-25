@@ -162,6 +162,10 @@ bool tf_is_supply(int supply);
 bool tf_is_skill(tf_card card);
 bool tf_is_basic(tf_card card);
 enum tf_slot tf_skill_slot(tf_card skill);
+// Whether the card is of the slot's type, or a general card or a match in its place.
+bool tf_fits(const game* g, tf_card card, enum tf_slot slot);
+// The same for a value that means a hand card.
+bool tf_hand_fits(const game* g, int pid, int32_t value, enum tf_slot slot);
 // Value of a card played in the slot, or -1 when it cannot be played there.
 int tf_basic_value(const game* g, int pid, tf_card card, enum tf_slot slot);
 int tf_basic_energy(const game* g, int pid, tf_card card, enum tf_slot slot);

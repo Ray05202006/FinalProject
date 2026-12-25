@@ -166,11 +166,7 @@ void tf_choose_purge(game* g, tf_step step, int32_t value) {
 }
 
 bool tf_legal_retaliate(const game* g, tf_step step, int32_t value) {
-    const player* p = &g->players[step.player];
-    if (value == 0) return true;
-    if (value > p->hand.size) return false;
-    int type = tf_info(p->hand.at[value - 1])->type;
-    return type == TF_CARD_ATTACK || type == TF_CARD_GENERAL;
+    return value == 0 || tf_hand_fits(g, step.player, value, TF_ATTACK);
 }
 void tf_choose_retaliate(game* g, tf_step step, int32_t value) {
     if (value == 0) return;

@@ -50,8 +50,7 @@ static bool has_removable_card(const player* p) {
 }
 
 static bool is_step(const game* g, int pid, int index) {
-    int type = tf_info(g->players[pid].hand.at[index])->type;
-    return type == TF_CARD_MOVE || type == TF_CARD_GENERAL;
+    return tf_fits(g, g->players[pid].hand.at[index], TF_MOVE);
 }
 
 static bool can_buy_from(const game* g, int pid, int supply) {

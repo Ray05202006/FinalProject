@@ -11,17 +11,23 @@ bool tf_is_basic(tf_card card) { return card >= 1 && card <= TF_BASIC_CARDS; }
 
 enum tf_slot tf_skill_slot(tf_card skill) { return (enum tf_slot)(tf_info(skill)->type - TF_CARD_SKILL_ATTACK); }
 
+bool tf_fits(const game* g, tf_card card, enum tf_slot slot) {
+    int type = tf_info(card)->type;
+    if (type != TF_CARD_MATCH) return type == TF_CARD_ATTACK + (int)slot || type == TF_CARD_GENERAL;
+    for (int other = 0; other < g->player_count; other++)
+        if (g->players[other].life > 0 && tf_ops(g, other)->blocks_basic &&
+            tf_ops(g, other)->blocks_basic(g, other, card, slot)) return false;
+    return true;
+}
+
+bool tf_hand_fits(const game* g, int pid, int32_t value, enum tf_slot slot) {
+    const player* p = &g->players[pid];
+    return value >= 1 && value <= p->hand.size && tf_fits(g, p->hand.at[value - 1], slot);
+}
+
 static int basic_level(const game* g, int pid, tf_card card, enum tf_slot slot) {
     const character_ops* ops = tf_ops(g, pid);
-    int type = tf_info(card)->type;
-    if (type == TF_CARD_ATTACK + (int)slot) return tf_info(card)->level;
-    if (type == TF_CARD_GENERAL) return 1;
-    if (type == TF_CARD_MATCH) {
-        for (int other = 0; other < g->player_count; other++)
-            if (g->players[other].life > 0 && tf_ops(g, other)->blocks_basic &&
-                tf_ops(g, other)->blocks_basic(g, other, card, slot)) return -1;
-        return 1;
-    }
+    if (tf_fits(g, card, slot)) return tf_info(card)->level;
     return ops->basic_level ? ops->basic_level(g, pid, card, slot) : -1;
 }
 

@@ -146,11 +146,7 @@ void tf_choose_redraw(game* g, tf_step step, int32_t value) {
 }
 
 bool tf_legal_ki_guard(const game* g, tf_step step, int32_t value) {
-    const player* p = &g->players[step.player];
-    if (value == 0) return true;
-    if (value > p->hand.size) return false;
-    int type = tf_info(p->hand.at[value - 1])->type;
-    return type == TF_CARD_DEFENSE || type == TF_CARD_GENERAL;
+    return value == 0 || tf_hand_fits(g, step.player, value, TF_DEFENSE);
 }
 void tf_choose_ki_guard(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
