@@ -38,7 +38,15 @@ static void attack_flips_and_red_tokens_hurt(void) {
     CHECK_LOSS(FOE, 5);
     CHECK(!ME->scheherazade.token_red[0]);
     CHECK_EQUAL(tf_state(&g), TF_PLACE_TOKEN);
+    // Every token leaves for a supply that had none; two may meet there.
     CHECK(!tf_is_legal(&g, 1));
+    CHECK(!tf_is_legal(&g, 2));
+    CHECK(!tf_is_legal(&g, -1));
+    answer(TF_PLACE_TOKEN, 5);
+    CHECK(!tf_is_legal(&g, 1));
+    answer(TF_PLACE_TOKEN, 5);
+    answer(TF_PLACE_TOKEN, 6);
+    CHECK_EQUAL(tf_state(&g), TF_MENU);
 }
 
 static void nets_make_supplies_expensive(void) {

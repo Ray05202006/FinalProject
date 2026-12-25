@@ -67,16 +67,16 @@ MENU 10
     hand=7,4,119,1,1,125 discard=2,1,4,7,7 lasting=122,4,1 ultimates=128,129,130 skills=7,7,7
   p1 睡美人 life=41/42 def=3/6 energy=0 cell=6 (覺醒 TOKEN 1（沉睡）)
     hand=1,35,41,7,39,2 deck=1,1,4,7,38,7,4,4,36 ultimates=44,45,46 skills=6,6,7
-PLACE_TOKEN 3
-PLACE_TOKEN 6
-PLACE_TOKEN -3
+PLACE_TOKEN 5
+PLACE_TOKEN 7
+PLACE_TOKEN -2
 MENU 4
 CHOOSE_SKILL 6
 PAY_BASIC 1
 KEEP_REVEALED 1
 MENU 10
 # turn=5 player=1 supply=6,10,12,6,12,12,6,12,12,12 rng=0c2f590e5eacc7dc
-  p0 山魯佐德 life=35/36 def=0/6 energy=0 cell=5 (命運：LV3攻擊牌（藍） LV3防禦牌（藍） 移動技能（藍） )
+  p0 山魯佐德 life=35/36 def=0/6 energy=0 cell=5 (命運：LV2防禦牌（藍） LV1移動牌（藍） 防禦技能（藍） )
     hand=4,7,119,1,125,1 deck=122,2,4,4,7,1,7 ultimates=128,129,130 skills=7,7,7
   p1 睡美人 life=41/42 def=0/6 energy=0 cell=6 (覺醒 TOKEN 1（沉睡）)
     hand=1,35,41,7,39,2 deck=1,1,4,7,38,7,4,4,36 ultimates=44,45,46 skills=6,6,7
@@ -91,13 +91,13 @@ MENU 1
 PLAY_BASIC 1
 MENU 10
 # turn=6 player=0 supply=6,10,12,6,12,12,6,12,12,12 rng=0c2f590e5eacc7dc
-  p0 山魯佐德 life=30/36 def=0/6 energy=0 cell=5 (命運：LV3攻擊牌（藍） LV3防禦牌（藍） 移動技能（藍） )
+  p0 山魯佐德 life=30/36 def=0/6 energy=0 cell=5 (命運：LV2防禦牌（藍） LV1移動牌（藍） 防禦技能（藍） )
     hand=4,7,119,1,125,1 deck=122,2,4,4,7,1,7 ultimates=128,129,130 skills=7,7,7
   p1 睡美人 life=40/42 def=0/6 energy=0 cell=6 (覺醒 TOKEN 2（沉睡）)
     hand=36,4,4,7,38,7 deck=1,1,4 discard=39,35,2,41,7,1 ultimates=44,45,46 skills=6,6,7
 PLACE_TOKEN 1
-PLACE_TOKEN 7
-PLACE_TOKEN -2
+PLACE_TOKEN 6
+PLACE_TOKEN -3
 MENU 4
 CHOOSE_SKILL 3
 PAY_BASIC 6
@@ -114,7 +114,7 @@ MENU 6
 BUY -3
 MENU 10
 # turn=7 player=1 supply=6,10,12,6,12,12,6,12,12,12 rng=0c2f590e5eacc7dc
-  p0 山魯佐德 life=30/36 def=1/6 energy=0 cell=5 (命運：LV1攻擊牌（藍） LV1移動牌（紅） 防禦技能（藍） )
+  p0 山魯佐德 life=30/36 def=1/6 energy=0 cell=5 (命運：LV1攻擊牌（藍） LV3防禦牌（紅） 移動技能（藍） )
     hand=7,1,7,4,4,2 deck=122 discard=126,119,1,4,125,7,1 ultimates=128,129,130 skills=7,7,6
   p1 睡美人 life=36/42 def=0/6 energy=0 cell=6 (覺醒 TOKEN 6（覺醒）)
     hand=36,4,4,7,38,7 deck=1,1,4 discard=39,35,2,41,7,1 ultimates=44,45,46 skills=6,6,7
@@ -132,13 +132,13 @@ MENU 6
 BUY -2
 MENU 10
 # turn=8 player=0 supply=6,10,12,6,12,12,6,12,12,12 rng=76c90dc0562a98d8
-  p0 山魯佐德 life=30/36 def=1/6 energy=0 cell=5 (命運：LV1攻擊牌（藍） LV1移動牌（藍） 防禦技能（藍） )
+  p0 山魯佐德 life=30/36 def=1/6 energy=0 cell=5 (命運：LV1攻擊牌（藍） LV3防禦牌（藍） 移動技能（藍） )
     hand=7,1,7,4,4,2 deck=122 discard=126,119,1,4,125,7,1 ultimates=128,129,130 skills=7,7,6
   p1 睡美人 life=35/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 3（覺醒）)
     hand=4,1,1,2,4,7 deck=4,38,7,1,39,36,39,7,35,41 meta=144 ultimates=44,45,46 skills=6,4,7
-PLACE_TOKEN -1
-PLACE_TOKEN -3
-PLACE_TOKEN -3
+PLACE_TOKEN 2
+PLACE_TOKEN -2
+PLACE_TOKEN -2
 MENU 1
 PLAY_BASIC 6
 PLAY_BASIC 2
@@ -157,7 +157,7 @@ MENU 6
 BUY 1
 MENU 10
 # turn=9 player=1 supply=5,10,12,6,12,12,6,11,12,12 rng=bc092f9ecb87de13
-  p0 山魯佐德 life=30/36 def=2/6 energy=0 cell=3 (命運：攻擊技能（藍） 移動技能（藍） 移動技能（藍） )
+  p0 山魯佐德 life=30/36 def=2/6 energy=0 cell=3 (命運：LV2攻擊牌（藍） 防禦技能（藍） 防禦技能（藍） )
     hand=122,7,8,126,1,1 deck=125,119,4,1,7,2,4,123,4,1,7 ultimates=128,129,130 skills=7,6,6
   p1 睡美人 life=32/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 3（覺醒）)
     hand=4,1,1,2,4,7 deck=4,38,7,1,39,36,39,7,35,41 meta=144 ultimates=44,45,46 skills=6,4,7
@@ -177,7 +177,7 @@ MENU 6
 BUY 2
 MENU 10
 # turn=10 player=0 supply=5,8,12,6,12,12,6,11,12,12 rng=bc092f9ecb87de13
-  p0 山魯佐德 life=28/36 def=0/6 energy=0 cell=3 (命運：攻擊技能（藍） 移動技能（藍） 移動技能（藍） )
+  p0 山魯佐德 life=28/36 def=0/6 energy=0 cell=3 (命運：LV2攻擊牌（藍） 防禦技能（藍） 防禦技能（藍） )
     hand=122,7,8,126,1,1 deck=125,119,4,1,7,2,4,123,4,1,7 ultimates=128,129,130 skills=7,6,6
   p1 睡美人 life=32/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 3（覺醒）)
     hand=41,35,7,39,36,39 deck=4,38,7,1 discard=2,2,1,2,1,7,4,4 meta=144 ultimates=44,45,46 skills=6,4,7
@@ -219,7 +219,7 @@ MENU 10
   p1 睡美人 life=27/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 1（覺醒）)
     hand=1,7,38,4,39,4 deck=41,35,2,7,7,1,2,4,2,36,39,1 meta=144 ultimates=44,45,46 skills=6,4,7
 PLACE_TOKEN -3
-PLACE_TOKEN -1
+PLACE_TOKEN -2
 PLACE_TOKEN 8
 MENU 1
 PLAY_BASIC 6
@@ -241,7 +241,7 @@ MENU 6
 BUY 7
 MENU 10
 # turn=13 player=1 supply=5,7,12,6,12,12,4,11,12,12 rng=cdab8c75b9187835
-  p0 山魯佐德 life=23/36 def=2/6 energy=0 cell=3 (命運：移動技能（藍） 攻擊技能（藍） LV2移動牌（藍） )
+  p0 山魯佐德 life=23/36 def=2/6 energy=0 cell=3 (命運：移動技能（藍） 防禦技能（藍） LV2移動牌（藍） )
     hand=7,1,4,119,125,122 deck=7,4,8,7,7,2,126,2,120,1,1,7,1 lasting=123,4,1 ultimates=128,129,130 skills=6,6,6
   p1 睡美人 life=24/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 1（覺醒）)
     hand=1,7,38,4,39,4 deck=41,35,2,7,7,1,2,4,2,36,39,1 meta=144 ultimates=44,45,46 skills=6,4,7
@@ -258,174 +258,125 @@ MENU 4
 CHOOSE_SKILL 1
 PAY_BASIC 2
 MENU 6
-BUY 10
-MENU 10
-# turn=14 player=0 supply=5,7,12,6,12,12,4,11,12,11 rng=cdab8c75b9187835
-  p0 山魯佐德 life=23/36 def=1/6 energy=0 cell=3 (命運：移動技能（藍） 攻擊技能（藍） LV2移動牌（藍） )
-    hand=7,1,4,119,125,122 deck=7,4,8,7,7,2,126,2,120,1,1,7,1 lasting=123,4,1 ultimates=128,129,130 skills=6,6,6
-  p1 睡美人 life=24/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 0（沉睡）)
-    hand=1,39,36,2,4,2 deck=41,35,2,7,7,1 discard=10,7,1,39,4,38,4 meta=144 ultimates=44,45,46 skills=6,4,7
-PLACE_TOKEN 7
-PLACE_TOKEN 6
-PLACE_TOKEN 4
-MENU 1
-PLAY_BASIC 2
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 2
-MOVE_TOKEN 3
-PLACE_TOKEN -1
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-KEEP_REVEALED 1
-MENU 6
-BUY 4
-MENU 10
-# turn=15 player=1 supply=5,7,12,5,12,12,4,11,12,11 rng=cdab8c75b9187835
-  p0 山魯佐德 life=23/36 def=1/6 energy=0 cell=3 (命運：LV1移動牌（藍） LV3防禦牌（藍） 攻擊技能（藍） )
-    hand=1,7,1,1,120,2 deck=7,4,8,7,7,2,126 discard=123,4,4,119,1,125,7 lasting=122,4,1 ultimates=128,129,130 skills=6,6,6
-  p1 睡美人 life=22/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 2（沉睡）)
-    hand=1,39,36,2,4,2 deck=41,35,2,7,7,1 discard=10,7,1,39,4,38,4 meta=144 ultimates=44,45,46 skills=6,4,7
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 5
-MENU 1
-PLAY_BASIC 3
-PLAY_BASIC 1
-PLAY_BASIC 2
-TAKE_ULTIMATE 3
-BLOOD_GIFT 0
-MENU 6
-BUY -2
-MENU 6
-BUY 4
-MENU 10
-# turn=16 player=0 supply=5,7,12,4,12,12,4,11,12,11 rng=cdab8c75b9187835
-  p0 山魯佐德 life=17/36 def=0/6 energy=0 cell=3 (命運：LV1移動牌（藍） LV3防禦牌（藍） 攻擊技能（藍） )
-    hand=1,7,1,1,120,2,130 deck=7,4,8,7,7,2,126 discard=123,4,4,119,1,125,7 lasting=122,4,1 ultimates=128,129 skills=6,6,6
-  p1 睡美人 life=22/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 2（沉睡）)
-    hand=1,7,7,2,35,41 discard=10,7,1,39,4,38,4,40,4,36,39,4,2,1,2 meta=144 ultimates=44,45,46 skills=6,3,7
-PLACE_TOKEN -1
-PLACE_TOKEN 2
-PLACE_TOKEN 1
-MENU 5
-CHOOSE_ULTIMATE 7
-FLIP_TOKEN 3
-FLIP_TOKEN 1
-FLIP_TOKEN 0
-TAKE_ULTIMATE 3
-MENU 1
-PLAY_BASIC 1
-PLAY_BASIC 2
-PLAY_BASIC 2
-PLAY_BASIC 3
-MENU 6
-BUY 2
-MENU 6
 BUY -1
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION 1
+MENU 2
+PLAY_BASIC -1
 MENU 10
-# turn=17 player=1 supply=5,6,12,4,12,12,4,11,12,11 rng=cdab8c75b9187835
-  p0 山魯佐德 life=17/36 def=0/6 energy=0 cell=3 (命運：攻擊技能（紅） LV2攻擊牌（藍） LV1攻擊牌（紅） )
-    hand=126,2,7,7,8,4 deck=7 discard=123,4,4,119,1,125,7,122,4,2,120,120,130,1,1,1,2,7 meta=173 ultimates=128,129 skills=4,6,6
-  p1 睡美人 life=15/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 6（覺醒）)
-    hand=1,7,7,2,35,41,46 discard=10,7,1,39,4,38,4,40,4,36,39,4,2,1,2 meta=144 ultimates=44,45 skills=6,3,7
-MENU 1
-PLAY_BASIC 1
-PLAY_BASIC 3
-BLOOD_GIFT 3
-MENU 5
-CHOOSE_ULTIMATE 0
-MENU 1
-PLAY_BASIC 6
+# turn=14 player=0 supply=5,7,12,6,12,12,4,11,12,12 rng=cdab8c75b9187835
+  p0 山魯佐德 life=23/36 def=1/6 energy=0 cell=3 (命運：移動技能（藍） 防禦技能（藍） LV2移動牌（藍） )
+    hand=7,1,4,119,125,122 deck=7,4,8,7,7,2,126,2,120,1,1,7,1 lasting=123,4,1 ultimates=128,129,130 skills=6,6,6
+  p1 睡美人 life=22/42 def=1/6 energy=0 cell=4 (覺醒 TOKEN 0（沉睡）)
+    hand=1,39,36,2,4,2 deck=41,35,2,7,7,1 discard=36,7,1,39,4,38,4 meta=144,143 ultimates=44,45,46 skills=4,4,7
+PLACE_TOKEN 5
+PLACE_TOKEN 1
+PLACE_TOKEN -1
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 3
+MOVE_TOKEN 3
+PLACE_TOKEN 1
 MENU 4
 CHOOSE_SKILL 4
 PAY_BASIC 1
-SPEND_AWAKEN 3
+KEEP_REVEALED 1
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 1
+FLIP_TOKEN 3
+TAKE_ULTIMATE 2
+MENU 10
+# turn=15 player=1 supply=5,7,12,6,12,12,4,11,12,12 rng=cdab8c75b9187835
+  p0 山魯佐德 life=23/36 def=1/6 energy=0 cell=3 (命運：LV2防禦牌（藍） LV1攻擊牌（紅） LV1攻擊牌（紅） )
+    hand=1,7,1,1,120,2 deck=7,4,8,7,7,2,126 discard=123,4,125,7,119,1 lasting=122,4,1 ultimates=128,129,130 skills=6,6,6
+  p1 睡美人 life=20/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 2（沉睡）)
+    hand=1,39,36,2,4,2,45 deck=41,35,2,7,7,1 discard=36,7,1,39,4,38,4 meta=144,143 ultimates=44,46 skills=4,4,7
+MENU 1
+PLAY_BASIC 4
+PLAY_BASIC 1
+PLAY_BASIC 4
+PLAY_BASIC -1
+TAKE_ULTIMATE 1
+BLOOD_GIFT 3
+MENU 1
+PLAY_BASIC 5
+MENU 6
+BUY 7
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 3
+MENU 6
+BUY -1
+MENU 10
+# turn=16 player=0 supply=5,7,12,6,12,12,3,11,12,12 rng=cdab8c75b9187835
+  p0 山魯佐德 life=17/36 def=0/6 energy=0 cell=3 (命運：LV2防禦牌（藍） LV1攻擊牌（藍） LV1攻擊牌（藍） )
+    hand=1,7,1,1,120,2,128 deck=7,4,8,7,7,2,126 discard=123,4,125,7,119,1 lasting=122,4,1 ultimates=129,130 skills=6,6,6
+  p1 睡美人 life=16/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 2（沉睡）)
+    hand=1,7,7,2,35,41 discard=36,7,39,4,38,4,7,37,36,45,2,1,2,1,39,4 meta=144,143 ultimates=44,46 skills=3,4,7
+PLACE_TOKEN -2
+PLACE_TOKEN -3
+PLACE_TOKEN 9
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 1
+FLIP_TOKEN 1
+FLIP_TOKEN 2
+MENU 1
+PLAY_BASIC 3
+PLAY_BASIC 3
+PLAY_BASIC 2
+MENU 5
+CHOOSE_ULTIMATE 2
+ERASE_SUPPLY -3
 MENU 6
 BUY -2
-MENU 5
-CHOOSE_ULTIMATE 3
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY -3
+MENU 6
+BUY 1
 MENU 10
-# turn=18 player=0 supply=5,6,12,4,12,12,4,11,12,11 rng=66700266a97f2203
-  p0 山魯佐德 life=9/36 def=0/6 energy=0 cell=3 (命運：攻擊技能（藍） LV2攻擊牌（藍） LV1攻擊牌（藍） )
-    hand=126,2,7,7,8,4 deck=7 discard=123,4,4,119,1,125,7,122,4,2,120,120,130,1,1,1,2,7 meta=173 ultimates=128,129 skills=4,6,6
-  p1 睡美人 life=16/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 0（沉睡）)
-    hand=35,1,2,39,36,1 deck=4,2,4,38,1,39,46,7,2,41,40,7,4,40,7,10,4 meta=144 ultimates=44,45 skills=6,2,7
-PLACE_TOKEN 8
-PLACE_TOKEN 7
-PLACE_TOKEN -2
+# turn=17 player=1 supply=4,7,12,6,12,12,3,11,12,12 rng=cdab8c75b9187835
+  p0 山魯佐德 life=17/36 def=0/6 energy=0 cell=3 (命運：防禦技能（紅） 移動技能（紅） LV3移動牌（藍） )
+    hand=126,2,7,7,8,4 deck=7 discard=123,4,125,7,119,1,122,4,123,126,1,120,1,1,2,1,128,7 meta=174,175 ultimates=129,130 skills=6,4,4
+  p1 睡美人 life=6/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 6（覺醒）)
+    hand=1,7,7,2,35,41 discard=36,7,39,4,38,4,7,37,36,45,2,1,2,1,39,4 meta=144,143 ultimates=44,46 skills=3,4,7
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 3
+PLAY_BASIC -1
+BLOOD_GIFT 11
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 2
+SPEND_AWAKEN 1
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 3
+HURT_SELF 1
+MENU 6
+BUY 5
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 10
+# turn=18 player=0 supply=4,7,12,6,11,12,3,11,12,12 rng=66700266a97f2203
+  p0 山魯佐德 life=8/36 def=0/6 energy=0 cell=3 (命運：防禦技能（藍） 移動技能（藍） LV3移動牌（藍） )
+    hand=126,2,7,7,8,4 deck=7 discard=123,4,125,7,119,1,122,4,123,126,1,120,1,1,2,1,128,7 meta=174,175 ultimates=129,130 skills=6,4,4
+  p1 睡美人 life=1/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 5（覺醒）)
+    hand=1,1,39,45,36,2 deck=37,41,4,38,7,39,7,5,2,35,7,7,4,4,2,36,1 meta=144,143 ultimates=44,46 skills=3,4,7
+PLACE_TOKEN 2
+PLACE_TOKEN -1
+PLACE_TOKEN -1
 MENU 4
 CHOOSE_SKILL 1
 PAY_BASIC 5
-KEEP_REVEALED 1
-KEEP_REVEALED 1
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 2
-MOVE_DIRECTION 1
-MENU 1
-PLAY_BASIC 1
-MENU 6
-BUY -1
-MENU 2
-PLAY_BASIC 1
-MENU 6
-BUY 7
-MENU 10
-# turn=19 player=1 supply=5,6,12,4,12,12,3,11,12,11 rng=d9dae58417c54010
-  p0 山魯佐德 life=9/36 def=1/6 energy=0 cell=5 (命運：LV2移動牌（藍） LV1移動牌（藍） 防禦技能（藍） )
-    hand=7,4,120,125,1,4 deck=7,1,1,1,8,2,2,7,119,120,130,122,123,121,4,2,126,7,7,7,4 meta=173 ultimates=128,129 skills=3,6,6
-  p1 睡美人 life=12/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 4（沉睡）)
-    hand=35,1,2,39,36,1 deck=4,2,4,38,1,39,46,7,2,41,40,7,4,40,7,10,4 meta=144 ultimates=44,45 skills=6,2,7
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 3
-HURT_SELF 1
-MENU 1
-PLAY_BASIC 4
-PLAY_BASIC 2
-MENU 10
-# turn=20 player=0 supply=5,6,12,4,12,12,3,11,12,11 rng=d9dae58417c54010
-  p0 山魯佐德 life=3/36 def=0/6 energy=0 cell=5 (命運：LV2移動牌（藍） LV1移動牌（藍） 防禦技能（藍） )
-    hand=7,4,120,125,1,4 deck=7,1,1,1,8,2,2,7,119,120,130,122,123,121,4,2,126,7,7,7,4 meta=173 ultimates=128,129 skills=3,6,6
-  p1 睡美人 life=11/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 5（沉睡）)
-    hand=4,10,7,40,4,7 deck=4,2,4,38,1,39,46,7,2,41,40 discard=35,39,36,2,1,1 meta=144 ultimates=44,45 skills=6,2,7
-PLACE_TOKEN -1
-PLACE_TOKEN 2
-PLACE_TOKEN 6
-MENU 1
-PLAY_BASIC 5
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 1
 KEEP_REVEALED 0
-MENU 2
-PLAY_BASIC 3
-PLAY_BASIC 1
-MENU 6
-BUY 8
-MENU 10
-# turn=21 player=1 supply=5,6,12,4,12,12,3,10,12,11 rng=d9dae58417c54010
-  p0 山魯佐德 life=3/36 def=2/6 energy=0 cell=5 (命運：攻擊技能（藍） LV2攻擊牌（藍） LV3防禦牌（藍） )
-    hand=4,7,7,7,126,2 deck=7,1,1,1,8,2,2,7,119,120,130,122,123,121,4 discard=8,120,1,125,7,4,4 meta=173 ultimates=128,129 skills=3,6,6
-  p1 睡美人 life=9/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 6（覺醒）)
-    hand=4,10,7,40,4,7 deck=4,2,4,38,1,39,46,7,2,41 discard=35,39,36,2,1,1,40 meta=144 ultimates=44,45 skills=6,2,7
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 5
-SPEND_AWAKEN 3
-MENU 1
-PLAY_BASIC 2
-BLOOD_GIFT 5
-MENU 1
-PLAY_BASIC 4
-# turn=21 player=1 supply=5,6,12,4,12,12,3,10,12,11 rng=d9dae58417c54010
-  p0 山魯佐德 life=0/36 def=0/6 energy=0 cell=5 (命運：攻擊技能（藍） LV2攻擊牌（藍） LV3防禦牌（藍） )
-    hand=4,7,7,7,126,2 deck=7,1,1,1,8,2,2,7,119,120,130,122,123,121,4 discard=8,120,1,125,7,4,4 meta=173 ultimates=128,129 skills=3,6,6
-  p1 睡美人 life=9/42 def=0/6 energy=2 cell=4 (覺醒 TOKEN 3（覺醒）)
-    hand=4,7,7 deck=4,2,4,38,1,39,46,7,2,41 discard=35,39,36,2,1,40 play=40,4,10,1 meta=144 ultimates=44,45 skills=6,2,7
-result easy 9 2 1 winner=1 turns=21 steps=314 hash=171a406be0539e9e
+KEEP_REVEALED 0
+# turn=18 player=0 supply=4,7,12,6,11,12,3,11,12,12 rng=66700266a97f2203
+  p0 山魯佐德 life=8/36 def=0/6 energy=0 cell=3 (命運：LV2攻擊牌（藍） 攻擊技能（紅） 攻擊技能（藍） )
+    hand=2,7,7,4 deck=7 discard=123,4,125,7,119,1,122,4,123,126,1,120,1,1,2,1,128,7 play=126,8 meta=174,175 ultimates=129,130 skills=6,4,4
+  p1 睡美人 life=0/42 def=0/6 energy=0 cell=4 (覺醒 TOKEN 5（覺醒）)
+    hand=1,1,39,45,36,2 deck=37,41,4,38,7,39,7,5,2,35,7,7,4,4,2 discard=36,1 meta=144,143 ultimates=44,46 skills=3,4,7
+result easy 9 2 1 winner=0 turns=18 steps=280 hash=c7b9711b8a528e26
