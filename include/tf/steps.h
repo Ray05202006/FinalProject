@@ -95,7 +95,13 @@ enum tf_choice {
     X(TRADE_LIFE, trade_life, AMOUNT, 0, 3, "失去幾點生命來抽牌？")                                      \
     X(RECYCLE_MATCHES, recycle_matches, AMOUNT, 0, 9, "從對手棄牌堆收回幾張火柴？")                      \
     X(DRIFT, drift, DISTANCE, -1, 1, "魔鬼的凝視：移動一格")                                             \
-    X(CURSE, curse, AMOUNT, 0, 3, "將幾張火柴放到對手牌庫頂？")
+    X(CURSE, curse, AMOUNT, 0, 3, "將幾張火柴放到對手牌庫頂？")                                          \
+    /* Dorothy */                                                                                        \
+    X(PACK_ULTIMATE, pack_ultimate, ULTIMATE, 1, 3, "選一張必殺牌洗入牌庫")                              \
+    X(COMBO, combo, YES_NO, 0, 1, "不打出基本牌，完成一次連擊？")                                        \
+    X(SWAP_BASIC, swap_basic, CARD, 0, 255, "棄掉基本牌，每張都能多抽一張")                              \
+    X(EXECUTE, execute, CARD, 0, 255, "獲准極刑：棄移動牌或通用牌來移動對手")                            \
+    X(SPEND_COMBO, spend_combo, AMOUNT, 0, TF_MAX_COMBO, "花費幾個連擊 TOKEN？")
 
 // X(NAME, name): steps without a choice
 #define TF_AUTOMATIC(X)                       \
