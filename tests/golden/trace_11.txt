@@ -1226,8 +1226,6 @@ MENU 2
 PLAY_BASIC 1
 MENU 6
 BUY 10
-MENU 7
-USE_METAMORPHOSIS 1
 MENU 10
 # turn=59 player=3 supply=0,9,14,0,16,18,0,13,16,9 removed=77,4,74,80 rng=6a4bf6de6c2e8bf4
   lane=1  p0 小紅帽 life=11/30 def=0/6 energy=0 cell=9 (板載緩存：空 空 空)
@@ -1243,8 +1241,6 @@ PLAY_BASIC 3
 PLAY_BASIC 5
 MOVE_DIRECTION 1
 MENU 5
-CHOOSE_ULTIMATE 0
-MENU 5
 CHOOSE_ULTIMATE 3
 MENU 6
 BUY -2
@@ -1258,21 +1254,18 @@ MENU 10
     hand=1,1,4,8,4,134 deck=71,1,7,79,72,4,4,10,1,2,10 discard=78,7,10,10,72,78,1,7,7,5 meta=157,155 ultimates=81,82 skills=4,7,3
   lane=1  p3 火柴女孩 life=3/36 def=0/6 energy=0 cell=6 (火柴牌庫 9 張)
     hand=7,4,96,4,2,3 deck=4,102,4,1,4,10,97,9,101 discard=8,2,96,95,7,7,1,3,5,97,2,7,102,98,1,99,2,3,1,7,10,105 meta=163,165 ultimates=104,106 skills=2,6,4
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION -1
 MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 5
+CHOOSE_SKILL 3
+PAY_BASIC 1
 SENSE 2
 OVERLOAD 1
 # turn=60 player=0 supply=0,9,14,0,16,18,0,13,16,9 removed=77,4,74,80 rng=6a4bf6de6c2e8bf4
-  lane=1  p0 小紅帽 life=11/30 def=0/6 energy=0 cell=8 (板載緩存：空 空 空)
-    hand=15 discard=1,4,7,11,7,10,7,4,18,17,7,4,14,4,13,12,1,134,1,10,2,22,18,12 play=134,13,1 meta=135,137 ultimates=20,21 skills=2,6,4
+  lane=1  p0 小紅帽 life=11/30 def=0/6 energy=0 cell=9 (板載緩存：空 空 空)
+    hand=15,1 discard=1,4,7,11,7,10,7,4,18,17,7,4,14,4,13,12,1,134,1,10,2,22,18,12 play=13,134 meta=135,137 ultimates=20,21 skills=2,6,4
   lane=0  p1 美人魚 life=0/36 def=0/3 energy=0 cell=4 (觸手：角色卡上 1)
     hand=83,86,1,7,8,85 deck=4,1,89,84,1,8,1,7,2,10 discard=9,2,1,87,4,87,4,7,7,7,85,2,4,3,84,8,90,90 meta=161,159,93,160 ultimates=92,94 skills=2,4,4
   lane=0  p2 輝夜姬 life=9/32 def=2/8 energy=0 cell=4
     hand=1,1,4,8,4,134 deck=71,1,7,79,72,4,4,10,1,2,10 discard=78,7,10,10,72,78,1,7,7,5 meta=157,155 ultimates=81,82 skills=4,7,3
   lane=1  p3 火柴女孩 life=0/36 def=0/6 energy=1 cell=6 (火柴牌庫 9 張)
     hand=7,4,96,4,2,3 deck=4,102,4,1,4,10,97,9,101 discard=8,2,96,95,7,7,1,3,5,97,2,7,102,98,1,99,2,3,1,7,10,105 meta=163,165 ultimates=104,106 skills=2,6,4
-result easy teams 0 6 5 7 11 winner=0 turns=60 steps=727 hash=8f51bb2813a006d6
+result easy teams 0 6 5 7 11 winner=0 turns=60 steps=720 hash=63e8cffc186d3821

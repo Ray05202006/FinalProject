@@ -173,6 +173,21 @@ static void a_bot_does_not_see_its_partners_hand(void) {
     CHECK(changed);
 }
 
+static void judgment_and_instinct_stay_in_the_lane(void) {
+    team_scene(TF_KAGUYA, TF_SNOW_WHITE, TF_MULAN, TF_ALICE);
+    play_ultimate(CARD_KAGUYA_ULTIMATE_2);
+    unlock(0, CARD_KAGUYA_META_MOVE);
+    CHECK(tf_is_legal(&g, 7));
+    FOE->life = 0;  // from the next card on, the other opponent is meant
+    play_action(2, CARD_DEFENSE_1);
+    CHECK_EQUAL(tf_enemy(&g, 0), 3);
+    CHECK(!tf_is_legal(&g, 7));
+    int life = OTHER_FOE->life;
+    pass();
+    while (g.turn_player != 0) pass();
+    CHECK_EQUAL(OTHER_FOE->life, life);
+}
+
 void test_teams(void) {
     four_players_start_in_two_lanes();
     only_the_own_lane_is_in_reach();
@@ -184,4 +199,5 @@ void test_teams(void) {
     things_of_the_defeated_leave_the_game();
     destiny_reaches_both_opponents();
     a_bot_does_not_see_its_partners_hand();
+    judgment_and_instinct_stay_in_the_lane();
 }

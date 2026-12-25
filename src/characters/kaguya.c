@@ -58,13 +58,15 @@ static void skill(game* g, int me, const tf_use* use) {
     }
 }
 
+// All of them mean an enemy in her own lane.
 static void lasting(game* g, int me, tf_lasting effect) {
+    if (!tf_same_lane(g, me, tf_enemy(g, me))) return;
     int enemy = tf_enemy(g, me), level = tf_info(effect.card)->level;
     if (effect.card == DESTINED_JUDGMENT) {
         tf_lose_life(g, enemy, g->players[me].defense - g->players[enemy].defense);
     } else if (effect.card == RESTLESS_BLOOD) {
         tf_then(g, TF_PULL_BESIDE, me, 1, 0, 0);
-    } else if (effect.card != BAMBOO_BLADE && tf_same_lane(g, me, enemy) && tf_distance(g, me, enemy) > 4 - effect.o) {
+    } else if (effect.card != BAMBOO_BLADE && tf_distance(g, me, enemy) > 4 - effect.o) {
         tf_damage(g, me, enemy, level * 2);
     }
 }
@@ -97,7 +99,7 @@ static bool unlock(game* g, int me, tf_card card) {
 static bool can_use_metamorphosis(const game* g, int me, int index) {
     const player* p = &g->players[me];
     return p->metamorphosis.at[index] == SPIRITUAL_INSTINCT && !p->kaguya.instinct_used &&
-           g->players[tf_enemy(g, me)].defense < p->defense;
+           tf_same_lane(g, me, tf_enemy(g, me)) && g->players[tf_enemy(g, me)].defense < p->defense;
 }
 
 static void use_metamorphosis(game* g, int me, int index) {
