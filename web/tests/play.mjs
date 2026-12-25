@@ -133,6 +133,7 @@ async function play(browser, url, number) {
     if (state.over) break;
 
     const legal = mirror.legal();
+    decided.add(mirror.state());
     check(state.options.every(({ value }) => legal.includes(value)), `offers an illegal value in ${mirror.state()}`);
     const offered = state.options.reduce((total, { count }) => total + count, 0);
     check(offered === legal.length, `offers ${offered} of ${legal.length} choices in ${mirror.state()}`);
@@ -173,6 +174,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, ar
 let next = 0;
 let steps = 0;
 let failures = 0;
+const decided = new Set();
 await Promise.all(Array.from({ length: Math.min(availableParallelism(), 6) }, async () => {
   while (next < games.length) {
     const number = next++;
@@ -187,5 +189,5 @@ await Promise.all(Array.from({ length: Math.min(availableParallelism(), 6) }, as
 await browser.close();
 server.close();
 await rm(folder, { recursive: true });
-console.log(`${games.length} games on the page, ${failures} failed, ${steps} steps`);
+console.log(`${games.length} games on the page, ${failures} failed, ${steps} steps, ${decided.size} kinds of decisions`);
 process.exitCode = failures > 0 ? 1 : 0;

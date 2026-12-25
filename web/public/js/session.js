@@ -14,6 +14,7 @@ export class Session {
     this.choices = [];
     this.events = [];
     this.seen = 0;  // events before the player's last choice
+    this.action = null;  // what the player last chose from the menu
     if (!engine.start(setup)) throw new Error("these characters cannot play together");
     this.refresh();
   }
@@ -36,6 +37,7 @@ export class Session {
     const mine = this.view.actor === ME;
     if (!this.engine.choose(value)) throw new Error(`the engine rejects ${value}`);
     if (mine) this.seen = this.events.length;
+    if (this.view.decision?.choice === "MENU") this.action = value;
     this.choices.push(value);
     this.refresh();
   }

@@ -22,6 +22,9 @@ const MENU = {
 };
 const END_TURN = 10;
 
+// Actions that play a card whose text explains the decisions after it.
+export const PLAYS_A_CARD = new Set([4, 5]);
+
 // Choosing 0 in these leads back to the menu.
 const WAYS_BACK = new Set(["FOCUS", "CHOOSE_SKILL", "PAY_BASIC", "CHOOSE_ULTIMATE", "BUY", "USE_POISON",
   "USE_METAMORPHOSIS", "USE_RELIC", "SWITCH_LANE"]);

@@ -2,7 +2,7 @@ import { cardFace, CUSTOM_RELIC, relicMark, showCard, ULTIMATE } from "./cards.j
 import { CHARACTERS } from "./characters.js";
 import { h, icon } from "./dom.js";
 import { readEvent } from "./names.js";
-import { boardTargets, readEffects, readOptions } from "./options.js";
+import { boardTargets, PLAYS_A_CARD, readEffects, readOptions } from "./options.js";
 import { eventList, marketView, showLog, showPiles, showRelics } from "./pages.js";
 import { ME } from "./session.js";
 
@@ -131,16 +131,17 @@ function drawNews({ session, names }) {
     news.length > NEWS_ROWS && h("button", { class: "link", type: "button", onclick: () => showLog(session.events, names) }, `剛才共 ${news.length} 件事，看全部`));
 }
 
-function drawContext({ engine, view }) {
+function drawContext({ engine, session, view }) {
   const { decision, use, incoming } = view;
-  const card = engine.cards[decision.subject || use.card];
-  const answering = ["HOOD", "KI_GUARD"].includes(decision.state);
-  if (answering) return h("p", { class: "context" }, `即將受到 ${incoming} 點傷害`);
+  if (["HOOD", "KI_GUARD"].includes(decision.state)) return h("p", { class: "context" }, `即將受到 ${incoming} 點傷害`);
   if (decision.state === "PLAY_BASIC" && decision.started) return h("p", { class: "context" }, `目前等級總和 ${use.o}，可以繼續加牌`);
-  if (decision.choice === "MENU" || !card.name) return null;
-  if (!decision.subject && (use.player !== view.actor || decision.state === "PLAY_BASIC")) return null;
-  return h("p", { class: "context" }, h("strong", {}, card.name), `　${card.text}${!decision.subject && card.type < ULTIMATE ? `（O＝${use.o}）` : ""}`);
+  if (decision.subject) return drawCardText(engine.cards[decision.subject]);
+  const playing = decision.choice !== "MENU" && use.card && use.player === view.actor && PLAYS_A_CARD.has(session.action);
+  return playing ? drawCardText(engine.cards[use.card], use.o) : null;
 }
+
+const drawCardText = (card, o) => h("p", { class: "context" }, h("strong", {}, card.name),
+  `　${card.text}${o !== undefined && card.type < ULTIMATE ? `（O＝${o}）` : ""}`);
 
 function drawOption(context, option, index) {
   const { names, act } = context;
