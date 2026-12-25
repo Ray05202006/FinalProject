@@ -199,7 +199,8 @@ enum tf_card_id {
     CARD_RELIC_WAND                   = 193,  // Alakazam（魔杖）
     CARD_RELIC_FAIREST                = 194,  // Fairest of All（最美的人）
     CARD_RELIC_COW                    = 195,  // 傑克的魔豆
-    TF_CARD_COUNT = 196,
+    CARD_RELIC_SPYING                 = 196,  // Spying the Future（窺探未來）
+    TF_CARD_COUNT = 197,
 };
 
 #endif

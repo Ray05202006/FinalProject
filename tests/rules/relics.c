@@ -32,8 +32,8 @@ static void they_belong_to_a_mode(void) {
 }
 
 static void custom_ones_are_a_setting(void) {
-    CHECK_EQUAL(tf_relic_count(false), 9 * 5);
-    CHECK_EQUAL(tf_relic_count(true), (9 + 10) * 5);
+    CHECK_EQUAL(tf_relic_count(false), 50);
+    CHECK_EQUAL(tf_relic_count(true), 100);
     for (int custom = 0; custom < 2; custom++) {
         tf_setup setup = {.player_count = 2, .relics = true, .custom_relics = custom};
         CHECK(tf_new_game(&g, &setup));
@@ -193,6 +193,33 @@ static void fairest_of_all(void) {
     CHECK_EQUAL(ME->deck.size, 1);
 }
 
+static void spying_the_future(void) {
+    relic_scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    g.relic[4] = CARD_RELIC_SPYING;
+    SET_PILE(&ME->deck, CARD_MOVE_3, CARD_POISON_2, CARD_GENERAL);
+    SET_PILE(&ME->discard, CARD_ATTACK_3);
+    give(0, CARD_LITTLE_RED_HOOD_ATTACK_2);
+    answer(TF_MENU, 11);
+    answer(TF_USE_RELIC, 1);
+    CHECK_EQUAL(ME->hand.size, 1);
+    CHECK_EQUAL(ME->hand.at[0], CARD_GENERAL);
+    CHECK_EQUAL(count_of(&ME->discard, CARD_POISON_2), 1);
+    CHECK_EQUAL(ME->deck.size, 1);
+
+    // The deck runs out, and what was shown before is not shown again.
+    relic_scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    g.relic[4] = CARD_RELIC_SPYING;
+    SET_PILE(&ME->deck, CARD_POISON_1);
+    SET_PILE(&ME->discard, CARD_ATTACK_3);
+    give(0, CARD_LITTLE_RED_HOOD_ATTACK_3);
+    answer(TF_MENU, 11);
+    answer(TF_USE_RELIC, 1);
+    CHECK_EQUAL(ME->hand.size, 1);
+    CHECK_EQUAL(ME->hand.at[0], CARD_ATTACK_3);
+    CHECK_EQUAL(ME->deck.size, 0);
+    CHECK_EQUAL(ME->discard.size, 2);
+}
+
 static void sold_the_cow(void) {
     relic_scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
     g.relic[4] = CARD_RELIC_COW;
@@ -289,6 +316,7 @@ void test_relics(void) {
     navigating_dreams();
     alakazam();
     fairest_of_all();
+    spying_the_future();
     sold_the_cow();
     custom_effects();
     custom_effects_that_choose_a_card();

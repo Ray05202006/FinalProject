@@ -4,7 +4,7 @@
 
 遊戲規則在 [TwistedFables_Introduction.md](TwistedFables_Introduction.md)，引擎對規則的解讀在 [docs/rules.md](docs/rules.md)，各角色的打法在 [docs/strategy.md](docs/strategy.md)。
 
-2v2 由電腦操作你的隊友和兩個對手。遺跡牌有原版十種中的九種，還缺一種。另外有十種自訂的牌可以開關，預設關閉，名稱後面會標明「（自訂）」，詳見 [docs/rules.md](docs/rules.md)。
+2v2 由電腦操作你的隊友和兩個對手。遺跡牌是原版的十種，共 50 張。另外有十種自訂的牌可以開關，預設關閉，名稱後面會標明「（自訂）」，詳見 [docs/rules.md](docs/rules.md)。
 
 ## 開始遊戲
 
