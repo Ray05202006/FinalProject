@@ -1,468 +1,618 @@
-game 0 1 1
+game 0 0 1
 # turn=1 player=1 supply=12,18,18,12,18,18,12,18,18,18 rng=36fbefaa6fb125e4
   p0 小紅帽 life=30/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
     hand=4,7,14,1,7,4 deck=17,1,1,11,4,7 ultimates=20,21,22 skills=7,7,7
-  p1 白雪公主 life=34/34 def=0/6 energy=0 cell=5 (中毒牌庫 18 張)
-    hand=29,7,26,1 deck=23,1,7,4,1,7,4,4 ultimates=32,33,34 skills=7,7,7
+  p1 小紅帽 life=30/30 def=0/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=17,7,14,1 deck=11,1,7,4,1,7,4,4 ultimates=20,21,22 skills=7,7,7
 MENU 3
 PLAY_BASIC 2
 MOVE_DIRECTION -1
 MENU 1
 PLAY_BASIC 3
 MENU 6
-BUY -3
+BUY -1
 MENU 10
 # turn=2 player=0 supply=12,18,18,12,18,18,12,18,18,18 rng=36fbefaa6fb125e4
   p0 小紅帽 life=29/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
     hand=4,7,14,1,7,4 deck=17,1,1,11,4,7 ultimates=20,21,22 skills=7,7,7
-  p1 白雪公主 life=34/34 def=0/6 energy=0 cell=4 (中毒牌庫 18 張)
-    hand=4,4,7,1,4,7 deck=23,1 discard=30,29,26,7,1 ultimates=32,33,34 skills=7,7,6
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-MENU 1
-PLAY_BASIC 2
-MENU 6
-BUY 7
-MENU 3
-PLAY_BASIC 2
-PLAY_BASIC 1
-MOVE_DIRECTION 1
-MENU 6
-BUY -2
-MENU 10
-# turn=3 player=1 supply=12,18,18,12,18,18,11,18,18,18 rng=36fbefaa6fb125e4
-  p0 小紅帽 life=29/30 def=1/6 energy=0 cell=5 (板載緩存：空 空 空)
-    hand=7,4,11,1,1,17 discard=7,15,4,1,7,7 lasting=14,4,1 ultimates=20,21,22 skills=7,6,7
-  p1 白雪公主 life=32/34 def=0/6 energy=0 cell=4 (中毒牌庫 18 張)
-    hand=4,4,7,1,4,7 deck=23,1 discard=30,29,26,7,1 ultimates=32,33,34 skills=7,7,6
-MENU 2
-PLAY_BASIC 1
-PLAY_BASIC 1
-PLAY_BASIC 3
-MENU 3
-PLAY_BASIC 1
-PLAY_BASIC 2
-MOVE_DIRECTION 1
-MENU 1
-PLAY_BASIC 1
-MENU 6
-BUY 2
-MENU 10
-# turn=4 player=0 supply=12,17,18,12,18,18,11,18,18,18 rng=035e2aa2e7e47acb
-  p0 小紅帽 life=29/30 def=0/6 energy=0 cell=5 (板載緩存：空 空 空)
-    hand=7,4,11,1,1,17 discard=7,15,4,1,7,7,14,4 ultimates=20,21,22 skills=7,6,7
-  p1 白雪公主 life=32/34 def=3/6 energy=0 cell=6 (中毒牌庫 18 張)
-    hand=1,23,29,7,30,1 deck=7,4,1,4,26,4,7,2 ultimates=32,33,34 skills=7,7,6
+  p1 小紅帽 life=30/30 def=0/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=4,4,7,1,4,7 deck=11,1 discard=12,17,14,7,1 ultimates=20,21,22 skills=6,7,7
 MENU 1
 PLAY_BASIC 4
-PLAY_BASIC 4
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 1
-KNOCK_BACK 1
-MENU 2
-PLAY_BASIC 1
-MENU 6
-BUY 5
-MENU 10
-# turn=5 player=1 supply=12,17,18,12,17,18,11,18,18,18 rng=aa66d2c7ddf743f1
-  p0 小紅帽 life=29/30 def=1/6 energy=0 cell=5 (板載緩存：空 空 空)
-    hand=1,4,7,5,1,14 deck=11,4,7,1,7,4,15,7,17 ultimates=20,21,22 skills=7,6,7
-  p1 白雪公主 life=32/34 def=0/6 energy=0 cell=7 (中毒牌庫 18 張)
-    hand=1,23,29,7,30,1 deck=7,4,1,4,26,4,7,2 ultimates=32,33,34 skills=7,7,6
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 4
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 1
-MENU 1
-PLAY_BASIC 2
-MENU 6
-BUY 7
-MENU 10
-# turn=6 player=0 supply=12,17,18,12,17,18,10,18,18,18 rng=aa66d2c7ddf743f1
-  p0 小紅帽 life=29/30 def=0/6 energy=0 cell=5 (板載緩存：空 空 空)
-    hand=1,4,7,5,1,14 deck=11,4,7,1,7,4,15,7,17 ultimates=20,21,22 skills=7,6,7
-  p1 白雪公主 life=32/34 def=0/6 energy=0 cell=7 (中毒牌庫 18 張)
-    hand=2,7,4,26,4,1 deck=7,4 discard=7,30,29,7,23,1,1 ultimates=32,33,34 skills=7,7,6
 MENU 3
+PLAY_BASIC 2
 PLAY_BASIC 3
 MOVE_DIRECTION 1
-MENU 1
-PLAY_BASIC 1
-PLAY_BASIC 3
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 2
-MENU 2
-PLAY_BASIC 1
-MENU 6
-BUY 2
-MENU 10
-# turn=7 player=1 supply=12,16,18,12,17,18,10,18,18,18 rng=aa66d2c7ddf743f1
-  p0 小紅帽 life=29/30 def=2/6 energy=0 cell=6 (板載緩存：空 空 空)
-    hand=17,7,15,4,7,1 deck=11,4,7 discard=2,7,1,1,4 lasting=14,5,2 ultimates=20,21,22 skills=7,6,7
-  p1 白雪公主 life=29/34 def=0/6 energy=0 cell=7 (中毒牌庫 18 張)
-    hand=2,7,4,26,4,1 deck=7,4 discard=7,30,29,7,23,1,1 ultimates=32,33,34 skills=7,7,6
-MENU 2
-PLAY_BASIC 5
-PLAY_BASIC 3
-MENU 1
-PLAY_BASIC 4
-PLAY_BASIC 1
-MENU 6
-BUY -3
-MENU 6
-BUY 5
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION -1
-MENU 10
-# turn=8 player=0 supply=12,16,18,12,16,18,10,18,18,18 rng=516f7aecd40a0d17
-  p0 小紅帽 life=28/30 def=0/6 energy=0 cell=6 (板載緩存：空 空 空)
-    hand=17,7,15,4,7,1 deck=11,4,7 discard=2,7,1,1,4,14,5 ultimates=20,21,22 skills=7,6,7
-  p1 白雪公主 life=29/34 def=2/6 energy=0 cell=7 (中毒牌庫 18 張)
-    hand=4,7,2,1,7,30 deck=29,1,4,5,1,30,23,7,4,26,7 meta=141 ultimates=32,33,34 skills=7,7,4
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 5
-KNOCK_BACK 1
-MENU 2
-PLAY_BASIC 3
-MENU 1
-PLAY_BASIC 3
-MENU 6
-BUY -1
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION 1
-MENU 10
-# turn=9 player=1 supply=12,16,18,12,16,18,10,18,18,18 rng=5a40a9584ad25a28
-  p0 小紅帽 life=28/30 def=1/6 energy=0 cell=7 (板載緩存：空 空 空)
-    hand=7,4,11,7,5,15 deck=14,7,1,7,12,1,4,4,17,2,1 ultimates=20,21,22 skills=6,6,7
-  p1 白雪公主 life=29/34 def=0/6 energy=0 cell=8 (中毒牌庫 18 張)
-    hand=4,7,2,1,7,30 deck=29,1,4,5,1,30,23,7,4,26,7 meta=141 ultimates=32,33,34 skills=7,7,4
-MENU 4
-CHOOSE_SKILL 6
-PAY_BASIC 5
-STEP_BESIDE -1
-MENU 3
-PLAY_BASIC 2
-MOVE_DIRECTION 1
-MENU 1
-PLAY_BASIC 2
-PLAY_BASIC 2
-MENU 6
-BUY 8
-MENU 2
-PLAY_BASIC 1
-MENU 6
-BUY -1
-MENU 10
-# turn=10 player=0 supply=12,16,18,12,16,18,10,17,18,18 rng=5a40a9584ad25a28
-  p0 小紅帽 life=24/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
-    hand=7,4,11,7,5,15 deck=14,7,1,7,12,1,4,4,17,2,1 ultimates=20,21,22 skills=6,6,7
-  p1 白雪公主 life=29/34 def=1/6 energy=0 cell=6 (中毒牌庫 18 張)
-    hand=7,26,4,7,23,30 deck=29,1,4,5,1 discard=8,24,30,7,7,2,1,4 meta=141 ultimates=32,33,34 skills=6,7,4
-MENU 2
-PLAY_BASIC 5
-PLAY_BASIC 2
-MENU 10
-# turn=11 player=1 supply=12,16,18,12,16,18,10,17,18,18 rng=5a40a9584ad25a28
-  p0 小紅帽 life=24/30 def=3/6 energy=0 cell=7 (板載緩存：空 空 空)
-    hand=1,2,17,4,4,1 deck=14,7,1,7,12 discard=7,11,7,15,5,4 ultimates=20,21,22 skills=6,6,7
-  p1 白雪公主 life=29/34 def=0/6 energy=0 cell=6 (中毒牌庫 18 張)
-    hand=7,26,4,7,23,30 deck=29,1,4,5,1 discard=8,24,30,7,7,2,1,4 meta=141 ultimates=32,33,34 skills=6,7,4
 MENU 4
 CHOOSE_SKILL 2
 PAY_BASIC 3
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 1
-STEP_BESIDE 1
+MENU 6
+BUY 1
+MENU 2
+PLAY_BASIC 1
+MENU 6
+BUY 8
 MENU 10
-# turn=12 player=0 supply=12,16,18,12,16,18,10,17,18,18 rng=6311d7c3c19aa739
-  p0 小紅帽 life=24/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
-    hand=1,2,17,4,4,1 deck=14,7,1,7,12 discard=7,11,7,15,5,4,131 ultimates=20,21,22 skills=6,6,7
-  p1 白雪公主 life=29/34 def=0/6 energy=0 cell=8 (中毒牌庫 17 張)
-    hand=1,5,4,1,29,1 deck=4,8,7,7,7,4,30,23,2,24,30,26,7 meta=141 ultimates=32,33,34 skills=6,7,4
+# turn=3 player=1 supply=11,18,18,12,18,18,12,17,18,18 rng=36fbefaa6fb125e4
+  p0 小紅帽 life=29/30 def=2/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=7,4,11,1,1,17 discard=1,8,1,7,7,4 lasting=14,4,1 ultimates=20,21,22 skills=7,7,7
+  p1 小紅帽 life=28/30 def=0/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=4,4,7,1,4,7 deck=11,1 discard=12,17,14,7,1 ultimates=20,21,22 skills=6,7,7
+MENU 1
+PLAY_BASIC 4
 MENU 2
 PLAY_BASIC 4
-PLAY_BASIC 4
+PLAY_BASIC 1
+PLAY_BASIC 1
 MENU 6
-BUY -1
-MENU 1
-PLAY_BASIC 2
-PLAY_BASIC 1
-PLAY_BASIC 2
-MENU 6
-BUY -1
-MENU 10
-# turn=13 player=1 supply=12,16,18,12,16,18,10,17,18,18 rng=0a1a7fe8b7ad705f
-  p0 小紅帽 life=24/30 def=2/6 energy=0 cell=7 (板載緩存：空 空 空)
-    hand=12,7,1,7,14,7 deck=4,15,1,2,12,131,13,7,4,17,11,5,1,4 meta=135 ultimates=20,21,22 skills=3,6,7
-  p1 白雪公主 life=25/34 def=0/6 energy=0 cell=8 (中毒牌庫 17 張)
-    hand=1,5,4,1,29,1 deck=4,8,7,7,7,4,30,23,2,24,30,26,7 meta=141 ultimates=32,33,34 skills=6,7,4
-MENU 2
-PLAY_BASIC 2
-PLAY_BASIC 2
-MENU 1
-PLAY_BASIC 1
-PLAY_BASIC 3
-PLAY_BASIC 1
+BUY -2
 MENU 6
 BUY -3
+MENU 3
+PLAY_BASIC 1
+PLAY_BASIC 1
+MOVE_DIRECTION 1
 MENU 6
-BUY 7
+BUY -1
+MENU 10
+# turn=4 player=0 supply=11,18,18,12,18,18,12,17,18,18 rng=3fcd1e15e67972f5
+  p0 小紅帽 life=29/30 def=0/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=7,4,11,1,1,17 discard=1,8,1,7,7,4,14,4 ultimates=20,21,22 skills=7,7,7
+  p1 小紅帽 life=28/30 def=1/6 energy=0 cell=6 (板載緩存：空 空 空)
+    hand=1,11,17,7,12,15 deck=14,4,1,18,7,7,1,4,4,12 meta=135 ultimates=20,21,22 skills=4,6,6
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 1
+KNOCK_BACK 0
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 4
+MENU 1
+PLAY_BASIC 2
+MENU 2
+PLAY_BASIC 1
+MENU 10
+# turn=5 player=1 supply=11,18,18,12,18,18,12,17,18,18 rng=489e4c815d41c006
+  p0 小紅帽 life=29/30 def=1/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=4,7,1,4,17,14 deck=1,7,1,11,1,4,7,8 ultimates=20,21,22 skills=7,7,7
+  p1 小紅帽 life=25/30 def=0/6 energy=0 cell=6 (板載緩存：空 空 空)
+    hand=1,11,17,7,12,15 deck=14,4,1,18,7,7,1,4,4,12 meta=135 ultimates=20,21,22 skills=4,6,6
+MENU 1
+PLAY_BASIC 1
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 3
+OVERLOAD 2
+KNOCK_BACK 1
 MENU 6
 BUY 1
 MENU 10
-# turn=14 player=0 supply=11,16,18,12,16,18,9,17,18,18 rng=0a1a7fe8b7ad705f
-  p0 小紅帽 life=23/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
-    hand=12,7,1,7,14,7 deck=4,15,1,2,12,131,13,7,4,17,11,5,1,4 meta=135 ultimates=20,21,22 skills=3,6,7
-  p1 白雪公主 life=25/34 def=3/6 energy=0 cell=8 (中毒牌庫 17 張)
-    hand=7,26,30,24,2,23 deck=4,8,7,7,7,4,30 discard=31,7,1,29,5,4,1,1,1 meta=141 ultimates=32,33,34 skills=6,7,3
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 3
-OVERLOAD 3
+# turn=6 player=0 supply=10,18,18,12,18,18,12,17,18,18 rng=489e4c815d41c006
+  p0 小紅帽 life=26/30 def=0/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=4,7,1,4,17,14 deck=1,7,1,11,1,4,7,8 ultimates=20,21,22 skills=7,7,7
+  p1 小紅帽 life=25/30 def=0/6 energy=0 cell=6 (板載緩存：空 空 空)
+    hand=12,4,4,1,7,7 deck=14,4,1,18 discard=12,1,11,15,1,17,7 meta=135 ultimates=20,21,22 skills=4,6,6
+MENU 2
+PLAY_BASIC 4
+PLAY_BASIC 1
 MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 2
 PLAY_BASIC 1
 MOVE_DIRECTION 1
+MENU 1
+PLAY_BASIC 1
 MENU 6
 BUY 8
 MENU 10
-# turn=15 player=1 supply=11,16,18,12,16,18,9,16,18,18 rng=0a1a7fe8b7ad705f
-  p0 小紅帽 life=23/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
-    hand=4,1,5,11,17,4 deck=4,15,1,2,12,131,13,7 discard=14,8,12,1,7,7,7 meta=135 ultimates=20,21,22 skills=3,6,7
-  p1 白雪公主 life=24/34 def=0/6 energy=0 cell=8 (中毒牌庫 17 張)
-    hand=7,26,30,24,2,23 deck=4,8,7,7,7,4,30 discard=31,7,1,29,5,4,1,1,1 meta=141 ultimates=32,33,34 skills=6,7,3
-MENU 1
-PLAY_BASIC 5
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-STEP_BESIDE 1
-MENU 6
-BUY -1
-MENU 10
-# turn=16 player=0 supply=11,16,18,12,16,18,9,16,18,18 rng=0a1a7fe8b7ad705f
-  p0 小紅帽 life=19/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
-    hand=4,1,5,11,17,4 deck=4,15,1,2,12,131,13,7 discard=14,8,12,1,7,7,7 meta=135 ultimates=20,21,22 skills=3,6,7
-  p1 白雪公主 life=24/34 def=0/6 energy=0 cell=8 (中毒牌庫 17 張)
-    hand=30,4,7,7,7,8 deck=4 discard=31,7,1,29,5,4,1,1,1,24,26,24,23,2,30,7 meta=141,139 ultimates=32,33,34 skills=4,7,3
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 2
-OVERLOAD 3
-MENU 2
-PLAY_BASIC 2
-PLAY_BASIC 2
-PLAY_BASIC 1
-MENU 6
-BUY -1
-MENU 10
-# turn=17 player=1 supply=11,16,18,12,16,18,9,16,18,18 rng=0a1a7fe8b7ad705f
-  p0 小紅帽 life=19/30 def=4/6 energy=0 cell=7 (板載緩存：空 空 空)
-    hand=7,13,131,12,2,1 deck=4,15 discard=14,8,12,1,7,7,7,17,13,11,1,5,4,4 meta=135 ultimates=20,21,22 skills=2,6,7
-  p1 白雪公主 life=21/34 def=0/6 energy=0 cell=8 (中毒牌庫 17 張)
-    hand=30,4,7,7,7,8 deck=4 discard=31,7,1,29,5,4,1,1,1,24,26,24,23,2,30,7 meta=141,139 ultimates=32,33,34 skills=4,7,3
-MENU 2
-PLAY_BASIC 2
+# turn=7 player=1 supply=10,18,18,12,18,18,12,16,18,18 rng=489e4c815d41c006
+  p0 小紅帽 life=26/30 def=2/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=8,7,4,1,11,1 deck=1,7 discard=8,17,14,4,4,7,1 ultimates=20,21,22 skills=7,7,7
+  p1 小紅帽 life=24/30 def=0/6 energy=0 cell=6 (板載緩存：空 空 空)
+    hand=12,4,4,1,7,7 deck=14,4,1,18 discard=12,1,11,15,1,17,7 meta=135 ultimates=20,21,22 skills=4,6,6
 MENU 4
 CHOOSE_SKILL 1
-PAY_BASIC 2
-STEP_BESIDE 1
-MENU 10
-# turn=18 player=0 supply=11,16,18,12,16,18,9,16,18,18 rng=04a77c2028c99e18
-  p0 小紅帽 life=19/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
-    hand=7,13,131,12,2,1 deck=4,15 discard=14,8,12,1,7,7,7,17,13,11,1,5,4,4 meta=135 ultimates=20,21,22 skills=2,6,7
-  p1 白雪公主 life=21/34 def=1/6 energy=0 cell=8 (中毒牌庫 17 張)
-    hand=4,30,26,24,8,24 deck=1,4,29,5,7,30,1,7,7,23,1,1,7,4,7,2,31 meta=141,139 ultimates=32,33,34 skills=4,7,3
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 5
-OVERLOAD 3
-TAKE_ULTIMATE 1
-MENU 1
-PLAY_BASIC 3
-MENU 6
-BUY 7
-MENU 9
-USE_POISON 2
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION 1
-MENU 10
-# turn=19 player=1 supply=11,16,18,12,16,18,8,16,18,18 removed=131 rng=c2c584e49b50d3a7
-  p0 小紅帽 life=18/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
-    hand=15,4,11,7,1,8 deck=1,12,4,13,7,17,13,7,4,14,5,7,12,1,2,7 meta=135 ultimates=20,21,22 skills=2,6,7
-  p1 白雪公主 life=14/34 def=0/6 energy=0 cell=8 (中毒牌庫 17 張)
-    hand=4,30,26,24,8,24,32 deck=1,4,29,5,7,30,1,7,7,23,1,1,7,4,7,2,31 meta=141,139 ultimates=33,34 skills=4,7,3
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 5
-STEP_BESIDE 1
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 1
-TAKE_ULTIMATE 3
-MENU 5
-CHOOSE_ULTIMATE 3
-MENU 10
-# turn=20 player=0 supply=11,16,18,12,16,18,8,16,18,18 removed=131 rng=c2c584e49b50d3a7
-  p0 小紅帽 life=14/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
-    hand=15,4,11,7,1,8,22 deck=1,12,4,13,7,17,13,7,4,14,5,7,12,1,2,7 discard=131 meta=135 ultimates=20,21 skills=2,6,7
-  p1 白雪公主 life=14/34 def=0/6 energy=0 cell=8 (中毒牌庫 16 張)
-    hand=31,2,7,4,7,1 deck=1,4,29,5,7,30,1,7,7,23,1 discard=24,24,30,8,26,4,32 meta=141,139 ultimates=33,34 skills=4,7,3
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 2
-MENU 1
-PLAY_BASIC 3
-MENU 5
-CHOOSE_ULTIMATE 4
-DISCARD 3
-DISCARD 4
-DISCARD 4
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 2
-MOVE_DIRECTION 1
-MENU 6
-BUY 2
-MENU 10
-# turn=21 player=1 supply=11,15,18,12,16,18,8,16,18,18 removed=131 rng=c2c584e49b50d3a7
-  p0 小紅帽 life=14/30 def=1/6 energy=0 cell=7 (板載緩存：空 空 空)
-    hand=7,2,1,12,7,5 deck=1,12,4,13,7,17,13,7,4,14 discard=131,2,11,1,22,8,7 lasting=15,4,1 meta=135 ultimates=20,21 skills=2,6,7
-  p1 白雪公主 life=8/34 def=0/6 energy=0 cell=8 (中毒牌庫 16 張)
-    hand=31,2,4 deck=1,4,29,5,7,30,1,7,7,23,1 discard=24,24,30,8,26,4,32,7,7,1 meta=141,139 ultimates=33,34 skills=4,7,3
-MENU 1
-PLAY_BASIC 2
+PAY_BASIC 4
 MENU 2
 PLAY_BASIC 2
-MENU 6
-BUY 5
-MENU 10
-# turn=22 player=0 supply=11,15,18,12,15,18,8,16,18,18 removed=131 rng=c2c584e49b50d3a7
-  p0 小紅帽 life=13/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
-    hand=7,2,1,12,7,5 deck=1,12,4,13,7,17,13,7,4,14 discard=131,2,11,1,22,8,7,131,15,4 meta=135 ultimates=20,21 skills=2,6,7
-  p1 白雪公主 life=8/34 def=1/6 energy=0 cell=8 (中毒牌庫 15 張)
-    hand=1,23,7,7,1,30 deck=1,4,29,5,7 discard=24,24,30,8,26,4,32,7,7,1,5,31,2,4 meta=141,139 ultimates=33,34 skills=4,7,3
-MENU 2
-PLAY_BASIC 6
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 2
-MENU 1
-PLAY_BASIC 2
-MENU 3
-PLAY_BASIC 2
 PLAY_BASIC 1
-MOVE_DIRECTION 1
-MENU 6
-BUY -1
-MENU 6
-BUY 7
-MENU 10
-# turn=23 player=1 supply=11,15,18,12,15,18,7,16,18,18 removed=131 rng=c2c584e49b50d3a7
-  p0 小紅帽 life=13/30 def=2/6 energy=0 cell=7 (板載緩存：空 空 空)
-    hand=14,4,7,13,17,7 deck=1,12,4,13 discard=131,2,11,1,22,8,7,131,15,4,13,7,5,12,2,1,7,7 meta=135,138 ultimates=20,21 skills=0,6,7
-  p1 白雪公主 life=4/34 def=0/6 energy=0 cell=8 (中毒牌庫 15 張)
-    hand=1,23,7,7,1,30 deck=1,4,29,5,7 discard=24,24,30,8,26,4,32,7,7,1,5,31,2,4 meta=141,139 ultimates=33,34 skills=4,7,3
-MENU 4
-CHOOSE_SKILL 6
-PAY_BASIC 3
-STEP_BESIDE 1
-MENU 1
-PLAY_BASIC 1
-PLAY_BASIC 3
 MENU 6
 BUY -2
 MENU 3
-PLAY_BASIC 2
+PLAY_BASIC 1
+PLAY_BASIC 1
 MOVE_DIRECTION -1
-MENU 6
-BUY 7
 MENU 10
-# turn=24 player=0 supply=11,15,18,12,15,18,6,16,18,18 removed=131 rng=bd52811c0c6d0160
-  p0 小紅帽 life=11/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
-    hand=14,4,7,13,17,7 deck=1,12,4,13 discard=131,2,11,1,22,8,7,131,15,4,13,7,5,12,2,1,7,7,131 meta=135,138 ultimates=20,21 skills=0,6,7
-  p1 白雪公主 life=4/34 def=0/6 energy=0 cell=8 (中毒牌庫 14 張)
-    hand=7,5,29,4,1,2 deck=7,24,7,4,1,24,5,7,23,1,7,30,32,30,8,4,1,27,26,7,31 meta=141,139 ultimates=33,34 skills=4,6,3
+# turn=8 player=0 supply=10,18,18,12,18,18,12,16,18,18 rng=516f7aecd40a0d17
+  p0 小紅帽 life=25/30 def=0/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=8,7,4,1,11,1 deck=1,7 discard=8,17,14,4,4,7,1 ultimates=20,21,22 skills=7,7,7
+  p1 小紅帽 life=24/30 def=2/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=18,1,4,14,7,15 deck=11,17,4,12,7,15,1,12,4,1,7,1 meta=135,136 ultimates=20,21,22 skills=4,4,6
 MENU 4
 CHOOSE_SKILL 5
 PAY_BASIC 6
-OVERLOAD 1
-MENU 2
-PLAY_BASIC 1
-MENU 7
-USE_METAMORPHOSIS 2
-STORE_CARD 1
-MENU 6
-BUY 7
-MENU 10
-# turn=25 player=1 supply=11,15,18,12,15,18,5,16,18,18 removed=131 rng=9285ea7ffb68a358
-  p0 小紅帽 life=11/30 def=1/6 energy=0 cell=7 (板載緩存：LV1移動牌 空 空)
-    hand=13,4,12,1,14,7 deck=7,7,8,2,17,5,13,11,7,7,1,13,1,22,12,131,7,4,2,131,4,131,15 meta=135,138 ultimates=20,21 skills=0,6,7
-  p1 白雪公主 life=2/34 def=0/6 energy=0 cell=8 (中毒牌庫 14 張)
-    hand=7,5,29,4,1,2 deck=7,24,7,4,1,24,5,7,23,1,7,30,32,30,8,4,1,27,26,7,31 meta=141,139 ultimates=33,34 skills=4,6,3
-MENU 1
-PLAY_BASIC 6
-PLAY_BASIC 5
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-STEP_BESIDE -1
-MENU 6
-BUY 2
-MENU 2
-PLAY_BASIC 1
-PLAY_BASIC 1
-MENU 10
-# turn=26 player=0 supply=11,14,18,12,15,18,5,16,18,18 removed=131 rng=9285ea7ffb68a358
-  p0 小紅帽 life=8/30 def=0/6 energy=0 cell=7 (板載緩存：LV1移動牌 空 空)
-    hand=13,4,12,1,14,7 deck=7,7,8,2,17,5,13,11,7,7,1,13,1,22,12,131,7,4,2,131,4,131,15 discard=131 meta=135,138 ultimates=20,21 skills=0,6,7
-  p1 白雪公主 life=2/34 def=3/6 energy=0 cell=6 (中毒牌庫 13 張)
-    hand=31,7,26,27,1,4 deck=7,24,7,4,1,24,5,7,23,1,7,30,32,30,8 discard=2,2,1,29,7,5,4 meta=141,139 ultimates=33,34 skills=4,6,3
+HOOD 4
 MENU 1
 PLAY_BASIC 4
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 2
+HOOD 5
+MENU 2
+PLAY_BASIC 3
+MENU 6
+BUY -1
 MENU 10
-# turn=27 player=1 supply=11,14,18,12,15,18,5,16,18,18 removed=131 rng=9285ea7ffb68a358
-  p0 小紅帽 life=8/30 def=1/6 energy=0 cell=7 (板載緩存：LV1移動牌 空 空)
-    hand=15,131,4,131,2,4 deck=7,7,8,2,17,5,13,11,7,7,1,13,1,22,12,131,7 discard=131,13,12,7,1 lasting=14,4,1 meta=135,138 ultimates=20,21 skills=0,6,7
-  p1 白雪公主 life=2/34 def=0/6 energy=0 cell=6 (中毒牌庫 13 張)
-    hand=31,7,26,27,1,4 deck=7,24,7,4,1,24,5,7,23,1,7,30,32,30,8 discard=2,2,1,29,7,5,4 meta=141,139 ultimates=33,34 skills=4,6,3
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 6
+# turn=9 player=1 supply=10,18,18,12,18,18,12,16,18,18 rng=5a40a9584ad25a28
+  p0 小紅帽 life=25/30 def=1/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=7,1,11,1,8,4 deck=7,17,14,4,12,1,1,4,7,8 ultimates=20,21,22 skills=6,7,7
+  p1 小紅帽 life=24/30 def=0/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=18,1,4,7 deck=11,17,4,12,7,15,1,12,4,1,7,1 discard=14,15 meta=135,136 ultimates=20,21,22 skills=4,4,6
+MENU 1
+PLAY_BASIC 2
+MENU 2
+PLAY_BASIC 2
 MENU 4
 CHOOSE_SKILL 1
 PAY_BASIC 2
-STEP_BESIDE -1
+KNOCK_BACK 0
+MENU 6
+BUY 1
+MENU 6
+BUY 4
+MENU 10
+# turn=10 player=0 supply=9,18,18,11,18,18,12,16,18,18 rng=5a40a9584ad25a28
+  p0 小紅帽 life=23/30 def=0/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=7,1,11,1,8,4 deck=7,17,14,4,12,1,1,4,7,8 ultimates=20,21,22 skills=6,7,7
+  p1 小紅帽 life=24/30 def=1/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=1,7,1,4,12,1 deck=11,17,4,12,7,15 discard=14,15,1,4,1,4,18,7 meta=135,136 ultimates=20,21,22 skills=4,4,6
 MENU 1
+PLAY_BASIC 4
+PLAY_BASIC 2
+HOOD 5
+MENU 2
+PLAY_BASIC 4
+MENU 6
+BUY 8
+MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 10
+# turn=11 player=1 supply=9,18,18,11,18,18,12,15,18,18 rng=5a40a9584ad25a28
+  p0 小紅帽 life=23/30 def=1/6 energy=0 cell=2 (板載緩存：空 空 空)
+    hand=8,7,4,1,1,12 deck=7,17,14,4 discard=8,11,1,1,4,8,7 ultimates=20,21,22 skills=6,7,7
+  p1 小紅帽 life=24/30 def=0/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=1,7,1,4,1 deck=11,17,4,12,7,15 discard=14,15,1,4,1,4,18,7,12 meta=135,136 ultimates=20,21,22 skills=4,4,6
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 4
+PLAY_BASIC 2
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 6
+BUY 5
+MENU 10
+# turn=12 player=0 supply=9,18,18,11,17,18,12,15,18,18 rng=5a40a9584ad25a28
+  p0 小紅帽 life=23/30 def=0/6 energy=0 cell=2 (板載緩存：空 空 空)
+    hand=8,7,4,1,1,12 deck=7,17,14,4 discard=8,11,1,1,4,8,7 ultimates=20,21,22 skills=6,7,7
+  p1 小紅帽 life=24/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=15,7,12,4,17,11 discard=14,15,1,4,1,4,18,7,12,5,4,1,1,1,7 meta=135,136 ultimates=20,21,22 skills=4,4,6
+MENU 1
+PLAY_BASIC 4
+PLAY_BASIC 4
+HOOD 1
+MENU 2
+PLAY_BASIC 3
+MENU 6
+BUY -1
+MENU 10
+# turn=13 player=1 supply=9,18,18,11,17,18,12,15,18,18 rng=6311d7c3c19aa739
+  p0 小紅帽 life=23/30 def=1/6 energy=0 cell=2 (板載緩存：空 空 空)
+    hand=4,14,17,7,7,8 deck=12,8,4,4,1,1,1,7,8,11,1,12 meta=135 ultimates=20,21,22 skills=4,7,7
+  p1 小紅帽 life=24/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=7,12,4,17,11 discard=14,15,1,4,1,4,18,7,12,5,4,1,1,1,7,15 meta=135,136 ultimates=20,21,22 skills=4,4,6
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 1
+OVERLOAD 3
+KNOCK_BACK 1
+MENU 2
 PLAY_BASIC 2
 MENU 6
 BUY 1
 MENU 10
-# turn=28 player=0 supply=10,14,18,12,15,18,5,16,18,18 removed=131 rng=9285ea7ffb68a358
-  p0 小紅帽 life=3/30 def=0/6 energy=0 cell=7 (板載緩存：LV1移動牌 空 空)
-    hand=15,131,4,131,2,4 deck=7,7,8,2,17,5,13,11,7,7,1,13,1,22,12,131,7 discard=131,13,12,7,1,131,14,4 meta=135,138 ultimates=20,21 skills=0,6,7
-  p1 白雪公主 life=2/34 def=0/6 energy=0 cell=6 (中毒牌庫 12 張)
-    hand=8,30,32,30,7,1 deck=7,24,7,4,1,24,5,7,23 discard=2,2,1,29,7,5,4,1,26,27,4,31,7,1 meta=141,139 ultimates=33,34 skills=4,6,3
+# turn=14 player=0 supply=8,18,18,11,17,18,12,15,18,18 rng=5d9ed3fb32b6d4f2
+  p0 小紅帽 life=22/30 def=0/6 energy=0 cell=1 (板載緩存：空 空 空)
+    hand=4,14,17,7,7,8 deck=12,8,4,4,1,1,1,7,8,11,1,12 meta=135 ultimates=20,21,22 skills=4,7,7
+  p1 小紅帽 life=24/30 def=1/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=4,15,7,7,15,11 deck=18,7,1,17,1,1,1,12,4,12,4,14,4,1,1,5 meta=135,136 ultimates=20,21,22 skills=4,4,6
+MENU 3
+PLAY_BASIC 5
+PLAY_BASIC 5
+PLAY_BASIC 4
+MOVE_DIRECTION 1
+MENU 6
+BUY -1
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 1
+MENU 10
+# turn=15 player=1 supply=8,18,18,11,17,18,12,15,18,18 rng=5d9ed3fb32b6d4f2
+  p0 小紅帽 life=22/30 def=1/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=12,1,11,8,7,1 deck=12,8,4,4,1,1 discard=13,17,7,8,7 lasting=14,4,1 meta=135 ultimates=20,21,22 skills=3,7,7
+  p1 小紅帽 life=24/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=4,15,7,7,15,11 deck=18,7,1,17,1,1,1,12,4,12,4,14,4,1,1,5 meta=135,136 ultimates=20,21,22 skills=4,4,6
+MENU 2
+PLAY_BASIC 1
+MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 6
+BUY 1
+MENU 10
+# turn=16 player=0 supply=7,18,18,11,17,18,12,15,18,18 rng=5d9ed3fb32b6d4f2
+  p0 小紅帽 life=22/30 def=1/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=12,1,11,8,7,1 deck=12,8,4,4,1,1 discard=13,17,7,8,7 lasting=14,4,1 meta=135 ultimates=20,21,22 skills=3,7,7
+  p1 小紅帽 life=24/30 def=1/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=5,1,1,4,14,4 deck=18,7,1,17,1,1,1,12,4,12 discard=1,15,15,11,4,7,7 meta=135,136 ultimates=20,21,22 skills=4,4,6
+HOOD 0
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 2
+OVERLOAD 1
+HOOD 5
+MENU 1
+PLAY_BASIC 3
+MENU 6
+BUY 1
+MENU 10
+# turn=17 player=1 supply=6,18,18,11,17,18,12,15,18,18 rng=5d9ed3fb32b6d4f2
+  p0 小紅帽 life=22/30 def=0/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=1,1,4,4,8,12 discard=13,17,7,8,7,14,4,12,1,8,7,11,1,1 meta=135 ultimates=20,21,22 skills=3,7,7
+  p1 小紅帽 life=19/30 def=0/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=5,1,1,4,4 deck=18,7,1,17,1,1,1,12,4,12 discard=1,15,15,11,4,7,7,14 meta=135,136 ultimates=20,21,22 skills=4,4,6
+MENU 1
+PLAY_BASIC 2
+PLAY_BASIC 2
+MENU 6
+BUY -3
+MENU 2
+PLAY_BASIC 2
+PLAY_BASIC 1
+PLAY_BASIC 1
+MENU 6
+BUY -2
+MENU 10
+# turn=18 player=0 supply=6,18,18,11,17,18,12,15,18,18 rng=5d9ed3fb32b6d4f2
+  p0 小紅帽 life=20/30 def=0/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=1,1,4,4,8,12 discard=13,17,7,8,7,14,4,12,1,8,7,11,1,1 meta=135 ultimates=20,21,22 skills=3,7,7
+  p1 小紅帽 life=19/30 def=4/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=12,4,12,1,1,1 deck=18,7,1,17 discard=1,15,15,11,4,7,7,14,18,16,1,1,4,5,4 meta=135,136,137 ultimates=20,21,22 skills=4,3,4
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 1
+HOOD 3
+MENU 1
+PLAY_BASIC 1
+HOOD 1
+MENU 2
+PLAY_BASIC 2
+PLAY_BASIC 1
+MENU 6
+BUY 2
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 6
+BUY 1
+MENU 6
+BUY 1
+MENU 10
+# turn=19 player=1 supply=4,17,18,11,17,18,12,15,18,18 rng=f66349ec231d7ec0
+  p0 小紅帽 life=20/30 def=2/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=4,1,8,1,11,8 deck=7,7,12,14,1,13,1,1,7,8,1,4,12,2,4,1,17 meta=135 ultimates=20,21,22 skills=3,7,7
+  p1 小紅帽 life=19/30 def=0/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=4,1,1,1 deck=18,7,1,17 discard=1,15,15,11,4,7,7,14,18,16,1,1,4,5,4,12,12 meta=135,136,137 ultimates=20,21,22 skills=4,3,4
+MENU 1
+PLAY_BASIC 4
+PLAY_BASIC 3
+PLAY_BASIC 2
+MENU 2
+PLAY_BASIC 1
+MENU 6
+BUY -1
+MENU 10
+# turn=20 player=0 supply=4,17,18,11,17,18,12,15,18,18 rng=f0f046239439ac79
+  p0 小紅帽 life=19/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=4,1,8,1,11,8 deck=7,7,12,14,1,13,1,1,7,8,1,4,12,2,4,1,17 meta=135 ultimates=20,21,22 skills=3,7,7
+  p1 小紅帽 life=19/30 def=1/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=17,1,7,18,1,4 deck=15,1,12,14,4,11,16,4,12,5,7,1,1,7,1,13,4,1,18,15 meta=135,136,137 ultimates=20,21,22 skills=3,3,4
+MENU 1
+PLAY_BASIC 4
+PLAY_BASIC 2
+HOOD 4
+MENU 10
+# turn=21 player=1 supply=4,17,18,11,17,18,12,15,18,18 rng=f0f046239439ac79
+  p0 小紅帽 life=19/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=17,1,4,2,12,4 deck=7,7,12,14,1,13,1,1,7,8,1 discard=4,8,11,8,1,1 meta=135 ultimates=20,21,22 skills=3,7,7
+  p1 小紅帽 life=19/30 def=0/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=17,1,7,1,4 deck=15,1,12,14,4,11,16,4,12,5,7,1,1,7,1,13,4,1,18,15 discard=18 meta=135,136,137 ultimates=20,21,22 skills=3,3,4
+MENU 1
+PLAY_BASIC 4
+PLAY_BASIC 2
+MENU 2
+PLAY_BASIC 3
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 2
+KNOCK_BACK 0
+MENU 6
+BUY 2
+MENU 10
+# turn=22 player=0 supply=4,16,18,11,17,18,12,15,18,18 rng=f0f046239439ac79
+  p0 小紅帽 life=16/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=17,1,4,2,12,4 deck=7,7,12,14,1,13,1,1,7,8,1 discard=4,8,11,8,1,1 meta=135 ultimates=20,21,22 skills=3,7,7
+  p1 小紅帽 life=19/30 def=1/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=15,18,1,4,13,1 deck=15,1,12,14,4,11,16,4,12,5,7,1,1,7 discard=18,2,1,1,4,17,7 meta=135,136,137 ultimates=20,21,22 skills=3,3,4
+MENU 1
+PLAY_BASIC 2
+PLAY_BASIC 3
+HOOD 2
+MENU 6
+BUY 8
+MENU 2
+PLAY_BASIC 4
+PLAY_BASIC 2
+MENU 10
+# turn=23 player=1 supply=4,16,18,11,17,18,12,14,18,18 rng=f0f046239439ac79
+  p0 小紅帽 life=16/30 def=2/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=1,8,7,1,1,13 deck=7,7,12,14,1 discard=4,8,11,8,1,1,8,17,12,1,2,4,4 meta=135 ultimates=20,21,22 skills=3,7,7
+  p1 小紅帽 life=19/30 def=0/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=15,1,4,13,1 deck=15,1,12,14,4,11,16,4,12,5,7,1,1,7 discard=18,2,1,1,4,17,7,18 meta=135,136,137 ultimates=20,21,22 skills=3,3,4
 MENU 4
 CHOOSE_SKILL 1
 PAY_BASIC 3
-# turn=28 player=0 supply=10,14,18,12,15,18,5,16,18,18 removed=131 rng=9285ea7ffb68a358
-  p0 小紅帽 life=3/30 def=1/6 energy=0 cell=7 (板載緩存：LV1移動牌 空 空)
-    hand=131,131,2,4 deck=7,7,8,2,17,5,13,11,7,7,1,13,1,22,12,131,7 discard=131,13,12,7,1,131,14,4 lasting=15,4,1 meta=135,138 ultimates=20,21 skills=0,6,7
-  p1 白雪公主 life=0/34 def=0/6 energy=0 cell=6 (中毒牌庫 12 張)
-    hand=8,30,32,30,7,1 deck=7,24,7,4,1,24,5,7,23 discard=2,2,1,29,7,5,4,1,26,27,4,31,7,1 meta=141,139 ultimates=33,34 skills=4,6,3
-result easy 0 1 1 winner=0 turns=28 steps=321 hash=6ecac5d439f3d8c2
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 2
+TAKE_ULTIMATE 3
+MENU 6
+BUY 1
+MENU 10
+# turn=24 player=0 supply=3,16,18,11,17,18,12,14,18,18 rng=f0f046239439ac79
+  p0 小紅帽 life=14/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=1,8,7,1,1,13,22 deck=7,7,12,14,1 discard=4,8,11,8,1,1,8,17,12,1,2,4,4 meta=135 ultimates=20,21 skills=3,7,7
+  p1 小紅帽 life=19/30 def=1/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=7,1,1,7,5,12 deck=15,1,12,14,4,11,16,4 discard=18,2,1,1,4,17,7,18,1,13,1,1 lasting=15,4,1 meta=135,136,137 ultimates=20,21,22 skills=3,3,4
+MENU 5
+CHOOSE_ULTIMATE 0
+MENU 5
+CHOOSE_ULTIMATE 0
+MENU 5
+CHOOSE_ULTIMATE 7
+HOOD 0
+KNOCK_BACK 2
+DISCARD 2
+DISCARD 1
+DISCARD 1
+MENU 1
+PLAY_BASIC 5
+PLAY_BASIC 1
+PLAY_BASIC 3
+MENU 6
+BUY -3
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY 8
+MENU 10
+# turn=25 player=1 supply=3,16,18,11,17,18,12,13,18,18 rng=eb7d425b0555da32
+  p0 小紅帽 life=14/30 def=0/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=1,14,12,7,7,1 deck=7,1,17,8,18,1,2,8,8,4,4,12,1,4,8,11,1,13,1,8,22 meta=135 ultimates=20,21 skills=3,7,6
+  p1 小紅帽 life=17/30 def=0/6 energy=0 cell=6 (板載緩存：空 空 空)
+    hand=7,5,12 deck=15,1,12,14,4,11,16,4 discard=18,2,1,1,4,17,7,18,1,13,1,1,1,7,1,15,4 meta=135,136,137 ultimates=20,21,22 skills=3,3,4
+MENU 2
+PLAY_BASIC 2
+MENU 6
+BUY 10
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 6
+BUY 1
+MENU 10
+# turn=26 player=0 supply=2,16,18,11,17,18,12,13,18,17 rng=eb7d425b0555da32
+  p0 小紅帽 life=14/30 def=0/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=1,14,12,7,7,1 deck=7,1,17,8,18,1,2,8,8,4,4,12,1,4,8,11,1,13,1,8,22 meta=135 ultimates=20,21 skills=3,7,6
+  p1 小紅帽 life=17/30 def=2/6 energy=0 cell=6 (板載緩存：空 空 空)
+    hand=4,16,11,4,14,12 deck=15,1 discard=18,2,1,1,4,17,7,18,1,13,1,1,1,7,1,15,4,10,1,12,5,7 meta=135,136,137 ultimates=20,21,22 skills=3,3,4
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 6
+OVERLOAD 2
+HOOD 5
+MENU 1
+PLAY_BASIC 1
+HOOD 3
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY -2
+MENU 10
+# turn=27 player=1 supply=2,16,18,11,17,18,12,13,18,17 rng=eb7d425b0555da32
+  p0 小紅帽 life=14/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
+    hand=22,8,1,13,1,11 deck=7,1,17,8,18,1,2,8,8,4,4,12,1,4,8 discard=14,15,12,1,1,7,7 meta=135 ultimates=20,21 skills=3,6,6
+  p1 小紅帽 life=16/30 def=0/6 energy=0 cell=6 (板載緩存：空 空 空)
+    hand=4,16,4,12 deck=15,1 discard=18,2,1,1,4,17,7,18,1,13,1,1,1,7,1,15,4,10,1,12,5,7,14,11 meta=135,136,137 ultimates=20,21,22 skills=3,3,4
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 1
+MENU 2
+PLAY_BASIC 1
+MENU 6
+BUY 4
+MENU 10
+# turn=28 player=0 supply=2,16,18,10,17,18,12,13,18,17 rng=fd1f9f31f2e67454
+  p0 小紅帽 life=11/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
+    hand=22,8,1,13,1,11 deck=7,1,17,8,18,1,2,8,8,4,4,12,1,4,8 discard=14,15,12,1,1,7,7 meta=135 ultimates=20,21 skills=3,6,6
+  p1 小紅帽 life=16/30 def=2/6 energy=0 cell=6 (板載緩存：空 空 空)
+    hand=1,15,11,1,18,1 deck=2,7,13,17,1,15,10,1,12,1,4,1,7,1,4,1,14,4,12,7,4,5,18 lasting=16,4,1 meta=135,136,137 ultimates=20,21,22 skills=3,3,4
+MENU 1
+PLAY_BASIC 5
+PLAY_BASIC 3
+HOOD 0
+MENU 5
+CHOOSE_ULTIMATE 0
+MENU 5
+CHOOSE_ULTIMATE 1
+HOOD 2
+TAKE_ULTIMATE 1
+KNOCK_BACK 2
+DISCARD 5
+DISCARD 3
+DISCARD 4
+MENU 6
+BUY 10
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 10
+# turn=29 player=1 supply=2,16,18,10,17,18,12,13,18,16 rng=fd1f9f31f2e67454
+  p0 小紅帽 life=11/30 def=0/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=8,4,1,12,4,4 deck=7,1,17,8,18,1,2,8,8 discard=14,15,12,1,1,7,7,10,13,11,1,1,22,8 meta=135 ultimates=20,21 skills=3,6,6
+  p1 小紅帽 life=15/30 def=0/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=1,11,18 deck=2,7,13,17,1,15,10,1,12,1,4,1,7,1,4,1,14,4,12,7,4,5,18 discard=15,1,1,20,16,4 meta=135,136,137 ultimates=21,22 skills=3,3,4
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 1
+OVERLOAD 1
+MENU 10
+# turn=30 player=0 supply=2,16,18,10,17,18,12,13,18,16 rng=fd1f9f31f2e67454
+  p0 小紅帽 life=7/30 def=0/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=8,4,1,12,4,4 deck=7,1,17,8,18,1,2,8,8 discard=14,15,12,1,1,7,7,10,13,11,1,1,22,8 meta=135 ultimates=20,21 skills=3,6,6
+  p1 小紅帽 life=15/30 def=0/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=18,5,4,7,12,4 deck=2,7,13,17,1,15,10,1,12,1,4,1,7,1,4,1,14 discard=15,1,1,20,16,4,18,11,1 meta=135,136,137 ultimates=21,22 skills=3,3,4
+MENU 1
+PLAY_BASIC 3
+HOOD 0
+MENU 2
+PLAY_BASIC 4
+PLAY_BASIC 4
+PLAY_BASIC 2
+MENU 6
+BUY 2
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 6
+BUY 10
+MENU 6
+BUY 1
+MENU 10
+# turn=31 player=1 supply=1,15,18,10,17,18,12,13,18,15 rng=fd1f9f31f2e67454
+  p0 小紅帽 life=7/30 def=3/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=8,8,2,1,18,8 deck=7,1,17 discard=14,15,12,1,1,7,7,10,13,11,1,1,22,8,2,10,1,12,1,4,4,4,8 meta=135 ultimates=20,21 skills=3,6,6
+  p1 小紅帽 life=14/30 def=0/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=18,5,4,7,12,4 deck=2,7,13,17,1,15,10,1,12,1,4,1,7,1,4,1,14 discard=15,1,1,20,16,4,18,11,1 meta=135,136,137 ultimates=21,22 skills=3,3,4
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 4
+OVERLOAD 3
+KNOCK_BACK 0
+MENU 2
+PLAY_BASIC 1
+PLAY_BASIC 2
+PLAY_BASIC 1
+MENU 6
+BUY -3
+MENU 10
+# turn=32 player=0 supply=1,15,18,10,17,18,12,13,18,15 rng=fd1f9f31f2e67454
+  p0 小紅帽 life=6/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=8,8,2,1,18,8 deck=7,1,17 discard=14,15,12,1,1,7,7,10,13,11,1,1,22,8,2,10,1,12,1,4,4,4,8 meta=135 ultimates=20,21 skills=3,6,6
+  p1 小紅帽 life=14/30 def=4/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=14,1,4,1,7,1 deck=2,7,13,17,1,15,10,1,12,1,4 discard=15,1,1,20,16,4,18,11,1,12,19,18,7,5,4,4 meta=135,136,137 ultimates=21,22 skills=3,3,3
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 1
+HOOD 1
+KNOCK_BACK 2
+MENU 10
+# turn=33 player=1 supply=1,15,18,10,17,18,12,13,18,15 rng=4b30ef7bdf0c06a0
+  p0 小紅帽 life=6/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=17,1,7,22,1,1 deck=2,1,13,7,1,12,8,12,7,2,11,14,8,10,4,1,8,4,10,18,8,4,1,15,1,8 meta=135 ultimates=20,21 skills=3,6,6
+  p1 小紅帽 life=14/30 def=0/6 energy=0 cell=6 (板載緩存：空 空 空)
+    hand=1,4,1,7,1 deck=2,7,13,17,1,15,10,1,12,1,4 discard=15,1,1,20,16,4,18,11,1,12,19,18,7,5,4,4,14 meta=135,136,137 ultimates=21,22 skills=3,3,3
+MENU 3
+PLAY_BASIC 4
+MOVE_DIRECTION -1
+MENU 2
+PLAY_BASIC 2
+MENU 10
+# turn=34 player=0 supply=1,15,18,10,17,18,12,13,18,15 rng=4b30ef7bdf0c06a0
+  p0 小紅帽 life=6/30 def=0/6 energy=0 cell=3 (板載緩存：空 空 空)
+    hand=17,1,7,22,1,1 deck=2,1,13,7,1,12,8,12,7,2,11,14,8,10,4,1,8,4,10,18,8,4,1,15,1,8 meta=135 ultimates=20,21 skills=3,6,6
+  p1 小紅帽 life=14/30 def=1/6 energy=0 cell=5 (板載緩存：空 空 空)
+    hand=4,1,12,1,10,15 deck=2,7,13,17,1 discard=15,1,1,20,16,4,18,11,1,12,19,18,7,5,4,4,14,1,1,1,7,4 meta=135,136,137 ultimates=21,22 skills=3,3,3
+MENU 5
+CHOOSE_ULTIMATE 4
+HOOD 6
+KNOCK_BACK 2
+DISCARD 5
+DISCARD 1
+DISCARD 1
+MENU 3
+PLAY_BASIC 3
+MOVE_DIRECTION 1
+MENU 1
+PLAY_BASIC 4
+PLAY_BASIC 3
+PLAY_BASIC 2
+MENU 6
+BUY 8
+MENU 10
+# turn=35 player=1 supply=1,15,18,10,17,18,12,12,18,15 rng=4b30ef7bdf0c06a0
+  p0 小紅帽 life=6/30 def=0/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=8,1,15,1,4,8 deck=2,1,13,7,1,12,8,12,7,2,11,14,8,10,4,1,8,4,10,18 discard=8,17,22,7,1,1,1 meta=135 ultimates=20,21 skills=3,6,6
+  p1 小紅帽 life=14/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
+    hand=12,1 deck=2,7,13,17,1 discard=15,1,1,20,16,4,18,11,1,12,19,18,7,5,4,4,14,1,1,1,7,4,15,10,4,1 meta=135,136,137 ultimates=21,22 skills=3,3,3
+MENU 1
+PLAY_BASIC 2
+MENU 6
+BUY 7
+MENU 10
+# turn=36 player=0 supply=1,15,18,10,17,18,11,12,18,15 rng=99423fc5cb3198ec
+  p0 小紅帽 life=6/30 def=0/6 energy=0 cell=4 (板載緩存：空 空 空)
+    hand=8,1,15,1,4,8 deck=2,1,13,7,1,12,8,12,7,2,11,14,8,10,4,1,8,4,10,18 discard=8,17,22,7,1,1,1 meta=135 ultimates=20,21 skills=3,6,6
+  p1 小紅帽 life=14/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
+    hand=1,17,13,7,2,4 deck=7,7,1,15,15,14,4,1,7,18,10,4,11,1,5,1,12,1,4,20,19,18,16,4,1,1,1,12 meta=135,136,137 ultimates=21,22 skills=3,3,3
+MENU 1
+PLAY_BASIC 2
+PLAY_BASIC 3
+MENU 2
+PLAY_BASIC 3
+MENU 3
+PLAY_BASIC 1
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 6
+BUY 3
+MENU 10
+# turn=37 player=1 supply=1,15,17,10,17,18,11,12,18,15 rng=99423fc5cb3198ec
+  p0 小紅帽 life=6/30 def=1/6 energy=0 cell=8 (板載緩存：空 空 空)
+    hand=18,10,4,8,1,4 deck=2,1,13,7,1,12,8,12,7,2,11,14,8,10 discard=8,17,22,7,1,1,1,3,15,1,1,4,8,8 meta=135 ultimates=20,21 skills=3,6,6
+  p1 小紅帽 life=14/30 def=0/6 energy=0 cell=7 (板載緩存：空 空 空)
+    hand=1,17,13,7,2,4 deck=7,7,1,15,15,14,4,1,7,18,10,4,11,1,5,1,12,1,4,20,19,18,16,4,1,1,1,12 meta=135,136,137 ultimates=21,22 skills=3,3,3
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 1
+OVERLOAD 1
+MENU 1
+PLAY_BASIC 2
+# turn=37 player=1 supply=1,15,17,10,17,18,11,12,18,15 rng=99423fc5cb3198ec
+  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=8 (板載緩存：空 空 空)
+    hand=18,10,4,8,1,4 deck=2,1,13,7,1,12,8,12,7,2,11,14,8,10 discard=8,17,22,7,1,1,1,3,15,1,1,4,8,8 meta=135 ultimates=20,21 skills=3,6,6
+  p1 小紅帽 life=14/30 def=0/6 energy=2 cell=7 (板載緩存：空 空 空)
+    hand=7,4 deck=7,7,1,15,15,14,4,1,7,18,10,4,11,1,5,1,12,1,4,20,19,18,16,4,1,1,1,12 discard=17 play=13,1,2 meta=135,136,137 ultimates=21,22 skills=3,3,3
+result easy 0 0 1 winner=1 turns=37 steps=426 hash=cc539a018284ff13

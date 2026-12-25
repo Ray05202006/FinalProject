@@ -59,7 +59,12 @@ enum tf_choice {
     X(DEVOUR, devour, SKILL_SUPPLY, 1, 3, "餓狼吞噬：從哪個技能牌庫拿牌")                                \
     /* Snow White */                                                                                     \
     X(BURY_POISON, bury_poison, YES_NO, 0, 1, "墮落之劫：將其中一張中毒牌洗入對手牌庫？")                \
-    X(BREW, brew, ENEMY_DISCARD, 0, 255, "醞釀之災：選擇要洗入對手牌庫的棄牌")
+    X(BREW, brew, ENEMY_DISCARD, 0, 255, "醞釀之災：選擇要洗入對手牌庫的棄牌")                           \
+    /* Sleeping Beauty */                                                                                \
+    X(HURT_SELF, hurt_self, AMOUNT, 0, 3, "對自己造成幾點傷害來增加傷害？")                              \
+    X(SPEND_AWAKEN, spend_awaken, AMOUNT, 0, 3, "花費幾個覺醒 TOKEN？")                                  \
+    X(BLOOD_GIFT, blood_gift, OWN_DISCARD, 0, 255, "血祭之禮：從棄牌堆拿回一張攻擊牌")                   \
+    X(WAKE_UP, wake_up, YES_NO, 0, 1, "立即進入覺醒狀態？")
 
 // X(NAME, name): steps without a choice
 #define TF_AUTOMATIC(X)                       \
@@ -78,7 +83,8 @@ enum tf_choice {
     X(TAKE_DAMAGE, take_damage)               \
     X(DRAW, draw)                             \
     X(STRIKE, strike)                         \
-    X(PUSH_BACK, push_back)
+    X(PUSH_BACK, push_back)                   \
+    X(PULL, pull)
 
 #define TF_STEP_ENUM_DECISION(NAME, name, choice, low, high, prompt) TF_##NAME,
 #define TF_STEP_ENUM_AUTOMATIC(NAME, name) TF_DO_##NAME,
