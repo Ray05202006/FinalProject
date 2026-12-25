@@ -1,5 +1,5 @@
 {
-  "note": "The original relics are those of the printed game, in our own words. Copies are inferred: every card number seen fits ten kinds of five. The tenth kind, Spying the Future, is missing because its text is not confirmed. The custom relics are our own. X is the level of the skill card that was discarded.",
+  "note": "The original relics are those of the printed game, in our own words. There are 50 cards of ten kinds, and their numbers go up in steps of five from kind to kind, so every kind has five copies. The custom relics are our own. X is the level of the skill card that was discarded.",
   "original": [
     {
       "id": 187,
@@ -71,6 +71,14 @@
       "english": "Sold the Cow",
       "name": "傑克的魔豆",
       "effect": "X為捨棄的技能牌等級：可以移除至多X張手牌，然後抽取相同數量的牌",
+      "copies": 5
+    },
+    {
+      "id": 196,
+      "key": "spying",
+      "english": "Spying the Future",
+      "name": "Spying the Future（窺探未來）",
+      "effect": "X為捨棄的技能牌等級：展示牌庫頂X張牌，其中的基本牌加入手牌，其餘棄掉",
       "copies": 5
     }
   ],

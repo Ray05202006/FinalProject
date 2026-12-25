@@ -198,4 +198,5 @@ const tf_card_info tf_card_table[TF_CARD_COUNT] = {
     [CARD_RELIC_WAND] = {"Alakazam（魔杖）", "使用捨棄的這張技能牌，視為搭配一張它需要的LV1基本牌", TF_CARD_RELIC, 0, 0, TF_NO_CHARACTER, 5, TF_ANY_RANGE, false},
     [CARD_RELIC_FAIREST] = {"Fairest of All（最美的人）", "X為捨棄的技能牌等級：展示牌庫頂X張牌，其中的技能牌和必殺牌加入手牌，其餘棄掉", TF_CARD_RELIC, 0, 0, TF_NO_CHARACTER, 5, TF_ANY_RANGE, false},
     [CARD_RELIC_COW] = {"傑克的魔豆", "X為捨棄的技能牌等級：可以移除至多X張手牌，然後抽取相同數量的牌", TF_CARD_RELIC, 0, 0, TF_NO_CHARACTER, 5, TF_ANY_RANGE, false},
+    [CARD_RELIC_SPYING] = {"Spying the Future（窺探未來）", "X為捨棄的技能牌等級：展示牌庫頂X張牌，其中的基本牌加入手牌，其餘棄掉", TF_CARD_RELIC, 0, 0, TF_NO_CHARACTER, 5, TF_ANY_RANGE, false},
 };

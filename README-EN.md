@@ -4,7 +4,7 @@ A card battle game written in C, played against the computer in a terminal, one 
 
 The rules are in [TwistedFables_Introduction.md](TwistedFables_Introduction.md), and [docs/rules.md](docs/rules.md) lists how the engine reads the unclear ones (both in Chinese).
 
-In 2v2 the computer plays your partner and both opponents. The relic deck has nine of the ten kinds of the printed game; one is still missing. Ten relics of our own can be switched on. They are off by default and marked 「（自訂）」.
+In 2v2 the computer plays your partner and both opponents. The relic deck has the ten kinds of the printed game, 50 cards. Ten relics of our own can be switched on. They are off by default and marked 「（自訂）」.
 
 ## Play
 
