@@ -120,7 +120,7 @@
         "defense_value": 0,
         "move_value": 0,
         "energy_cost": 0,
-        "effect": "使用時失去1點生命"
+        "effect": "進入棄牌堆時失去0點生命，行動：從手牌棄掉此牌來獲得1點能量"
       },
       {
         "id": 132,
@@ -131,7 +131,7 @@
         "defense_value": 0,
         "move_value": 0,
         "energy_cost": 0,
-        "effect": "使用時失去2點生命"
+        "effect": "進入棄牌堆時失去1點生命，行動：從手牌棄掉此牌來獲得1點能量"
       },
       {
         "id": 133,
@@ -142,7 +142,7 @@
         "defense_value": 0,
         "move_value": 0,
         "energy_cost": 0,
-        "effect": "使用時失去3點生命"
+        "effect": "進入棄牌堆時失去2點生命，行動：從手牌棄掉此牌來獲得1點能量"
       }
     ],
     "match": [

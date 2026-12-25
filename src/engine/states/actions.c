@@ -281,11 +281,9 @@ bool tf_legal_use_poison(const game* g, tf_step step, int32_t value) {
 
 void tf_choose_use_poison(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
-    tf_card card = tf_take(&g->players[step.player].hand, value - 1);
     tf_did_something_else(g);
-    tf_log(g, "玩家 %d 使用 %s", step.player + 1, tf_info(card)->name);
-    tf_remove_card(g, card);
-    tf_lose_life(g, step.player, tf_info(card)->level);
+    tf_discard_hand_card(g, step.player, value - 1);
+    tf_gain_energy(g, step.player, 1);
 }
 
 bool tf_legal_use_metamorphosis(const game* g, tf_step step, int32_t value) {

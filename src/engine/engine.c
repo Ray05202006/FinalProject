@@ -205,7 +205,7 @@ const char* tf_prompt(const game* g) { return tf_is_over(g) ? "" : STEPS[current
 // ---------------------------------------------------------------- descriptions
 
 static const char* const MENU_NAMES[] = {"專注", "攻擊", "防禦", "移動", "使用技能", "使用必殺",
-                                         "購買", "蛻變牌", "角色行動", "使用中毒牌", "結束回合", "遺跡", "轉換軌道"};
+                                         "購買", "蛻變牌", "角色行動", "棄掉中毒牌", "結束回合", "遺跡", "轉換軌道"};
 static const char* const IDENTITY_NAMES[] = {"", "紅心皇后", "瘋帽子", "柴郡貓"};
 
 const char* tf_supply_name(int supply) {

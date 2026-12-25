@@ -50,13 +50,29 @@ static void passing_poisons(void) {
     CHECK_EQUAL(FOE->discard.size, 1);
 }
 
-static void poison_cards_hurt_and_disappear(void) {
+static void poison_hurts_whenever_it_is_discarded(void) {
+    // Discarding it by hand is an action that earns one energy.
     scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
     give(0, CARD_POISON_3);
     answer(TF_MENU, 9);
     answer(TF_USE_POISON, 1);
+    CHECK_LOSS(ME, 2);
+    CHECK_EQUAL(ME->energy, 1);
+    CHECK_EQUAL(ME->discard.at[0], CARD_POISON_3);
+    CHECK_EQUAL(g.removed.size, 0);
+
+    // So does the end of the turn, without the energy.
+    give(0, CARD_POISON_1);
+    give(0, CARD_POISON_2);
+    end_my_turn();
     CHECK_LOSS(ME, 3);
-    CHECK_EQUAL(g.removed.at[0], CARD_POISON_3);
+
+    // And so does her attack that throws the card off the deck.
+    scene(TF_SNOW_WHITE, TF_LITTLE_RED_HOOD);
+    unlock(0, CARD_SNOW_WHITE_META_LAST);
+    FOE->deck.at[FOE->deck.size - 1] = CARD_POISON_3;
+    play_skill(CARD_SNOW_WHITE_ATTACK_1, CARD_ATTACK_1);
+    CHECK_LOSS(FOE, 2 + 2 + 1);
 }
 
 static void ultimates(void) {
@@ -85,6 +101,6 @@ void test_snow_white(void) {
     fallen_calamity_buries_one();
     move_skill_stands_beside();
     passing_poisons();
-    poison_cards_hurt_and_disappear();
+    poison_hurts_whenever_it_is_discarded();
     ultimates();
 }

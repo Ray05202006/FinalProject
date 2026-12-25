@@ -114,7 +114,7 @@ static void the_last_two_meet_in_one_lane(void) {
 
 static void dying_in_the_own_turn_ends_it(void) {
     team_scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE, TF_MULAN, TF_KAGUYA);
-    ME->life = 3;
+    ME->life = 2;
     give(0, CARD_POISON_3);
     answer(TF_MENU, 9);
     answer(TF_USE_POISON, 1);
