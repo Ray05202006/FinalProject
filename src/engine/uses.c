@@ -24,7 +24,8 @@ static int basic_level(const game* g, int pid, tf_card card, enum tf_slot slot) 
     if (type == TF_CARD_GENERAL) return 1;
     if (type == TF_CARD_MATCH) {
         for (int other = 0; other < g->player_count; other++)
-            if (tf_ops(g, other)->blocks_basic && tf_ops(g, other)->blocks_basic(g, other, card, slot)) return -1;
+            if (g->players[other].life > 0 && tf_ops(g, other)->blocks_basic &&
+                tf_ops(g, other)->blocks_basic(g, other, card, slot)) return -1;
         return 0;
     }
     return ops->basic_level ? ops->basic_level(g, pid, card, slot) : -1;
@@ -65,7 +66,7 @@ bool tf_can_pay(const game* g, int pid, int skill_index) {
 
 static void note_use(game* g, int pid, tf_card card) {
     for (int other = 0; other < g->player_count; other++)
-        if (g->players[other].team != g->players[pid].team && tf_ops(g, other)->enemy_used)
+        if (tf_opposes(g, other, pid) && tf_ops(g, other)->enemy_used)
             tf_ops(g, other)->enemy_used(g, other, pid, card);
 }
 
@@ -128,7 +129,7 @@ void tf_run_resolve_action(game* g, tf_step step) {
         case TF_ATTACK: {
             bool anywhere = ops->attacks_anywhere && ops->attacks_anywhere(g, pid);
             tf_log(g, "玩家 %d 攻擊 %d", pid + 1, use->o + use->bonus);
-            tf_strike(g, pid, anywhere ? TF_CELLS : 1, use->o + use->bonus);
+            tf_strike(g, pid, anywhere ? TF_MAX_CELLS : 1, use->o + use->bonus);
             break;
         }
         case TF_DEFENSE:

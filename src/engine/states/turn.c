@@ -49,7 +49,7 @@ void tf_run_end_turn(game* g, tf_step step) {
     clear_play(g, pid);
     if (tf_ops(g, pid)->before_draw) tf_ops(g, pid)->before_draw(g, pid);
     for (int other = 0; other < g->player_count; other++)
-        if (g->players[other].team != g->players[pid].team && tf_ops(g, other)->enemy_before_draw)
+        if (tf_opposes(g, other, pid) && tf_ops(g, other)->enemy_before_draw)
             tf_ops(g, other)->enemy_before_draw(g, other, pid);
     tf_then(g, TF_DO_DRAW_PHASE, pid, 0, 0, 0);
     tf_then(g, TF_DO_AFTER_DRAW, pid, 0, 0, 0);
@@ -78,7 +78,7 @@ static int player_for_seat(const game* g, int seat) {
 
 void tf_run_next_turn(game* g, tf_step step) {
     const character_ops* ops = tf_ops(g, step.player);
-    if (ops->takes_another_turn && ops->takes_another_turn(g, step.player)) {
+    if (g->players[step.player].life > 0 && ops->takes_another_turn && ops->takes_another_turn(g, step.player)) {
         tf_then(g, TF_DO_START_TURN, step.player, 0, 0, 0);
         return;
     }

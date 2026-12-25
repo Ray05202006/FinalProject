@@ -36,7 +36,7 @@ enum tf_choice {
 
 // X(NAME, name, kind of choice, lowest value, highest value, prompt)
 #define TF_DECISIONS(X)                                                                                  \
-    X(MENU, menu, MENU, 0, 10, "選擇行動")                                                               \
+    X(MENU, menu, MENU, 0, 12, "選擇行動")                                                               \
     X(FOCUS, focus, CARD, -255, 255, "專注：移除一張手牌或棄牌")                                         \
     X(PLAY_BASIC, play_basic, BASIC, -3, 255, "打出基本牌")                                              \
     X(MOVE_DIRECTION, move_direction, SIDE, -1, 1, "選擇移動方向")                                       \
@@ -48,10 +48,11 @@ enum tf_choice {
     X(USE_POISON, use_poison, CARD, 0, 255, "使用中毒牌：失去生命並移除此牌")                            \
     X(USE_METAMORPHOSIS, use_metamorphosis, METAMORPHOSIS, 0, 24, "選擇要發動的蛻變牌")                  \
     X(DISCARD, discard, CARD, 0, 255, "選擇要棄掉的手牌")                                                \
-    X(KNOCK_BACK, knock_back, AMOUNT, 0, 9, "選擇擊退的格數")                                            \
+    X(KNOCK_BACK, knock_back, AMOUNT, 0, 10, "選擇擊退的格數")                                           \
     X(STEP_BESIDE, step_beside, SIDE, -1, 1, "選擇要站到對手的哪一側")                                   \
-    X(MOVE_ENEMY, move_enemy, DISTANCE, -9, 9, "選擇將對手移動幾格")                                     \
+    X(MOVE_ENEMY, move_enemy, DISTANCE, -10, 10, "選擇將對手移動幾格")                                   \
     X(KEEP_REVEALED, keep_revealed, YES_NO, 0, 1, "將展示的牌放回牌庫頂？（否則棄掉）")                  \
+    X(SWITCH_LANE, switch_lane, CARD, 0, 255, "棄一張移動牌或通用牌，和隊友交換軌道")                    \
     /* Little Red Riding Hood */                                                                         \
     X(OVERLOAD, overload, CARD, 0, 255, "過載燃燒：棄一張技能牌增加傷害")                                \
     X(SENSE, sense, CARD, 0, 255, "變異感應：棄一張技能牌增加射程")                                      \
@@ -73,7 +74,7 @@ enum tf_choice {
     X(COPY_SHOWN, copy_shown, SHOWN, 0, 8, "從供應牌庫獲得一張與展示的牌相同的牌")                       \
     X(REMOVE_BASIC, remove_basic, CARD, -255, 255, "移除一張基本牌來換取新的基本牌")                     \
     X(GAIN_BASIC, gain_basic, SUPPLY, 0, TF_SUPPLY_LAST, "選擇要獲得的基本牌")                           \
-    X(GLIDE, glide, DISTANCE, -9, 9, "選擇移動的方向與格數")                                             \
+    X(GLIDE, glide, DISTANCE, -10, 10, "選擇移動的方向與格數")                                           \
     X(SEND_CARD, send_card, CARD, -255, 255, "選擇要洗入對手牌庫的基本牌")                               \
     /* Mulan */                                                                                          \
     X(SPEND_KI, spend_ki, AMOUNT, 0, 3, "花費幾點氣？")                                                  \
@@ -86,10 +87,10 @@ enum tf_choice {
     X(RETALIATE, retaliate, CARD, 0, 255, "棄一張攻擊牌或通用牌來反擊，之後抽一張牌")                    \
     X(PULL_BESIDE, pull_beside, SIDE, -1, 1, "躁動的血性：將對手放到你的哪一側")                         \
     /* Mermaid */                                                                                        \
-    X(PLACE_TENTACLE, place_tentacle, CELL, 1, TF_CELLS, "選擇新觸手的位置")                             \
+    X(PLACE_TENTACLE, place_tentacle, CELL, 1, TF_MAX_CELLS, "選擇新觸手的位置")                         \
     X(RIDE_TENTACLE, ride_tentacle, TENTACLE, 0, TF_MAX_TENTACLES, "移動到一個觸手所在的格子並獲得防禦") \
     X(PICK_TENTACLE, pick_tentacle, TENTACLE, 0, TF_MAX_TENTACLES, "選擇要移動的觸手")                   \
-    X(MOVE_TENTACLE, move_tentacle, DISTANCE, -9, 9, "選擇觸手移動的方向與格數")                         \
+    X(MOVE_TENTACLE, move_tentacle, DISTANCE, -10, 10, "選擇觸手移動的方向與格數")                       \
     X(TENTACLE_FUEL, tentacle_fuel, CARD, 0, 255, "棄一張移動牌或通用牌來移動觸手")                      \
     /* The Match Girl */                                                                                 \
     X(BOOST, boost, AMOUNT, 0, 8, "每花費 3 點能量，傷害 +1，要加多少？")                                \
@@ -118,6 +119,7 @@ enum tf_choice {
     X(DRAW_PHASE, draw_phase)                 \
     X(AFTER_DRAW, after_draw)                 \
     X(NEXT_TURN, next_turn)                   \
+    X(REGROUP, regroup)                       \
     X(RESOLVE_ACTION, resolve_action)         \
     X(RESOLVE_SKILL, resolve_skill)           \
     X(RESOLVE_ULTIMATE, resolve_ultimate)     \

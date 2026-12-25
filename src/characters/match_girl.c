@@ -107,6 +107,18 @@ static bool blocks_basic(const game* g, int me, tf_card card, enum tf_slot slot)
     return card == CARD_MATCH && tf_metas(&g->players[me], PRANKS[slot]);
 }
 
+// Her matches leave the game together with her.
+static void defeated(game* g, int me) {
+    for (int pid = 0; pid < g->player_count; pid++)
+        g->players[me].match_girl.matches =
+            (uint8_t)(g->players[me].match_girl.matches + tf_confiscate(g, pid, CARD_MATCH));
+}
+
+static void enemy_defeated(game* g, int me, int enemy) {
+    g->players[me].match_girl.matches =
+        (uint8_t)(g->players[me].match_girl.matches + tf_confiscate(g, enemy, CARD_MATCH));
+}
+
 static void status(const game* g, int me, char* out, size_t cap) {
     snprintf(out, cap, "火柴牌庫 %d 張", g->players[me].match_girl.matches);
 }
@@ -128,6 +140,8 @@ const character_ops tf_match_girl = {
     .enemy_used = enemy_used,
     .enemy_discarded = enemy_discarded,
     .blocks_basic = blocks_basic,
+    .defeated = defeated,
+    .enemy_defeated = enemy_defeated,
     .status = status,
 };
 

@@ -199,7 +199,7 @@ bool tf_legal_glide(const game* g, tf_step step, int32_t value) {
 void tf_choose_glide(game* g, tf_step step, int32_t value) {
     int me = step.player, enemy = tf_enemy(g, me), side = tf_toward(g, me, enemy);
     tf_move(g, me, g->players[me].cell + value, TF_BY_SKILL);
-    if (tf_toward(g, me, enemy) != side) tf_draw(g, me, step.b);
+    if (tf_same_lane(g, me, enemy) && tf_toward(g, me, enemy) != side) tf_draw(g, me, step.b);
 }
 
 // a: cards that may still be sent

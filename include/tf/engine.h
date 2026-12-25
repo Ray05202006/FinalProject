@@ -8,8 +8,8 @@
 // The whole interface that front ends, bots and tests use.
 
 typedef struct {
-    uint8_t player_count;  // only 2 is playable so far, see docs/architecture.md
-    uint8_t character[TF_MAX_PLAYERS];
+    uint8_t player_count;  // 2, or 4 for two teams: players 0 and 2 against 1 and 3
+    uint8_t character[TF_MAX_PLAYERS];  // four players need four different ones
     uint64_t seed;         // the same seed and the same answers give the same game
     const tf_listener* listener;
 } tf_setup;
@@ -44,7 +44,9 @@ const char* tf_supply_name(int supply);
 // Tokens and other things that only this player's character has.
 void tf_character_status(const game* g, int pid, char* out, size_t cap);
 
+// The opponent in the same lane. Without one, the other opponent who is left.
 int tf_enemy(const game* g, int pid);
+bool tf_same_lane(const game* g, int a, int b);
 int tf_distance(const game* g, int a, int b);
 // Copies left in a supply, its next card and what that costs the player.
 int tf_supply_left(const game* g, int pid, int supply);

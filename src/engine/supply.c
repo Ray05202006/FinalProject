@@ -20,7 +20,7 @@ tf_card tf_supply_top(const game* g, int pid, int supply) {
 int tf_supply_cost(const game* g, int pid, int supply) {
     int cost = tf_info(tf_supply_top(g, pid, supply))->cost;
     for (int other = 0; other < g->player_count; other++)
-        if (g->players[other].team != g->players[pid].team && tf_ops(g, other)->buy_surcharge)
+        if (tf_opposes(g, other, pid) && tf_ops(g, other)->buy_surcharge)
             cost += tf_ops(g, other)->buy_surcharge(g, other, pid, supply);
     return cost;
 }

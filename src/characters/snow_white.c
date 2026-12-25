@@ -75,6 +75,13 @@ static void ultimate(game* g, int me, tf_card card) {
     }
 }
 
+static void defeated(game* g, int me) {
+    (void)me;
+    for (tf_card poison = CARD_POISON_1; poison <= CARD_POISON_3; poison++)
+        for (int pid = 0; pid < g->player_count; pid++)
+            for (int left = tf_confiscate(g, pid, poison); left > 0; left--) tf_remove_card(g, poison);
+}
+
 static void status(const game* g, int me, char* out, size_t cap) {
     snprintf(out, cap, "中毒牌庫 %d 張", g->players[me].snow_white.poison.size);
 }
@@ -90,6 +97,7 @@ const character_ops tf_snow_white = {
     .enemy_discarded = enemy_discarded,
     .passed = passed,
     .ultimate = ultimate,
+    .defeated = defeated,
     .status = status,
 };
 

@@ -54,7 +54,7 @@ static void turn_start(game* g, int me) {
         p->scheherazade.token_red[i] = false;
         tf_then(g, TF_PLACE_TOKEN, me, i, 0, 0);
     }
-    tf_lose_life(g, tf_enemy(g, me), red);
+    if (tf_same_lane(g, me, tf_enemy(g, me))) tf_lose_life(g, tf_enemy(g, me), red);
 }
 
 // Lifts cards from the enemy's deck so that they can be looked at.
@@ -108,7 +108,7 @@ static void ultimate(game* g, int me, tf_card card) {
 }
 
 static void enemy_before_draw(game* g, int me, int enemy) {
-    if (!tf_metas(&g->players[me], REBUILT_THOUGHT)) return;
+    if (!tf_metas(&g->players[me], REBUILT_THOUGHT) || !tf_same_lane(g, me, enemy)) return;
     reveal(g, me, 2);
     while (g->revealed.size > 0) {
         tf_card card = tf_take_top(&g->revealed);

@@ -89,6 +89,10 @@ typedef struct {
     void (*enemy_before_draw)(game* g, int me, int enemy);
     bool (*blocks_basic)(const game* g, int me, tf_card card, enum tf_slot slot);
     int (*buy_surcharge)(const game* g, int me, int enemy, int supply);
+    void (*defeated)(game* g, int me);  // takes this character's own things out of the game
+    void (*enemy_defeated)(game* g, int me, int enemy);
+    // Removes every copy of the card from places that only this character has.
+    int (*give_up)(game* g, int me, tf_card card);
     void (*enemy_bought)(game* g, int me, int enemy, int supply);
 
     void (*status)(const game* g, int me, char* out, size_t cap);
@@ -97,6 +101,9 @@ typedef struct {
 extern const character_ops* const tf_characters[TF_CHARACTER_COUNT];
 
 static inline const character_ops* tf_ops(const game* g, int pid) { return tf_characters[g->players[pid].character]; }
+
+// Whether the other player is an opponent who is still in the game.
+bool tf_opposes(const game* g, int other, int pid);
 
 // ---------------------------------------------------------------- piles
 
@@ -117,6 +124,8 @@ void tf_discard_hand_card(game* g, int pid, int index);
 void tf_discard_hand(game* g, int pid);
 void tf_mill(game* g, int pid, int count);
 void tf_remove_card(game* g, tf_card card);
+// Takes every copy of a card away from a player, wherever it is; returns how many.
+int tf_confiscate(game* g, int pid, tf_card card);
 
 // Values of TF_CHOICE_CARD: hand card n or discard card -n.
 tf_card tf_card_at(const player* p, int32_t value);
@@ -164,7 +173,7 @@ void tf_check_winner(game* g);
 
 // ---------------------------------------------------------------- board
 
-bool tf_is_cell(int cell);
+bool tf_is_cell(const game* g, int cell);
 int tf_occupant(const game* g, int lane, int cell);
 void tf_place(game* g, int pid, int cell);
 void tf_move(game* g, int pid, int cell, tf_move_reason reason);
@@ -174,6 +183,14 @@ int tf_toward(const game* g, int from, int to);
 int tf_room_behind(const game* g, int pid, int enemy);
 void tf_knock_back(game* g, int pid, int cells);
 bool tf_at_edge(const game* g, int pid);
+// Looks for the opponent of every player anew. Between two of these calls "the
+// enemy" stays the same, even when that player is defeated in the middle of a card.
+void tf_face(game* g);
+bool tf_can_switch_lane(const game* g, int pid);
+void tf_switch_lane(game* g, int team);
+int tf_starting_cell(const game* g, int team);
+// When one player is left on each side they have to meet in one lane.
+bool tf_must_regroup(const game* g);
 bool tf_can_stand_beside(const game* g, int pid, int other, int side);
 
 #endif

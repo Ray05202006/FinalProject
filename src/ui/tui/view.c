@@ -59,8 +59,8 @@ static void draw_player(const view* v, int pid, area where) {
 
 static void draw_board(const view* v, area where) {
     area a = put_frame(where, COLOR_TEXT, "場地");
-    int left = (a.width - CELL_WIDTH * TF_CELLS) / 2;
-    for (int cell = 0; cell < TF_CELLS; cell++) {
+    int left = (a.width - CELL_WIDTH * v->g->cells) / 2;
+    for (int cell = 0; cell < v->g->cells; cell++) {
         int column = left + cell * CELL_WIDTH, tentacles = 0;
         put_text(a, 0, column, STYLE_DIM, "[%d", cell + 1);
         for (int pid = 0; pid < v->g->player_count; pid++) {

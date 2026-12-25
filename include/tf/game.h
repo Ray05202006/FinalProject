@@ -13,7 +13,7 @@
 enum {
     TF_MAX_PLAYERS = 4,
     TF_LANES = 2,
-    TF_CELLS = 9,
+    TF_MAX_CELLS = 11,
     TF_MAX_ENERGY = 25,
     TF_BASIC_CARDS = 10,      // ids 1..10 are the basic supply
     TF_PILE_CAPACITY = 320,   // more than every card in the box
@@ -46,6 +46,7 @@ typedef struct {
     uint8_t lane;
     uint8_t cell;
     uint8_t character;  // enum tf_character
+    int8_t foe;         // the opponent that cards mean by "the enemy", see tf_enemy
     uint8_t life, max_life;
     uint8_t defense, max_defense;
     uint8_t energy;
@@ -136,11 +137,13 @@ typedef struct {
 typedef struct game {
     uint64_t rng;
     uint8_t player_count;
+    uint8_t cells;         // length of the board: 9, or 11 for four players
     int8_t turn_order[TF_MAX_PLAYERS];
     uint8_t turn_index;
     int8_t turn_player;
     uint16_t turn_number;
     int8_t winner;         // winning team, or -1
+    int8_t last_fallen;    // player who was defeated last, or -1
     bool acted;            // focusing is only possible before anything else
 
     player players[TF_MAX_PLAYERS];

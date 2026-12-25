@@ -27,6 +27,7 @@ static void put_pile(writer* w, const char* name, const tf_pile* pile) {
 static void put_player(writer* w, const game* g, int pid) {
     const player* p = &g->players[pid];
     char status[256];
+    if (g->player_count > 2) put(w, "  lane=%d", p->lane);
     put(w, "  p%d %s life=%d/%d def=%d/%d energy=%d cell=%d", pid, tf_character_name(p->character), p->life,
         p->max_life, p->defense, p->max_defense, p->energy, p->cell);
     tf_character_status(g, pid, status, sizeof(status));
@@ -82,6 +83,13 @@ void count_cards(const game* g, int count[TF_CARD_COUNT]) {
     count[TF_NO_CARD] = 0;
 }
 
+static bool must_meet(const game* g) {
+    int living = 0;
+    for (int pid = 0; pid < g->player_count; pid++) living += g->players[pid].life > 0;
+    int actor = tf_actor(g);
+    return living == 2 && !tf_same_lane(g, actor, tf_enemy(g, actor));
+}
+
 const char* broken_invariant(const game* g, const int initial[TF_CARD_COUNT]) {
     static char text[160];
     int count[TF_CARD_COUNT];
@@ -96,7 +104,7 @@ const char* broken_invariant(const game* g, const int initial[TF_CARD_COUNT]) {
         const char* wrong = p->life > p->max_life             ? "life above its maximum"
                             : p->defense > p->max_defense     ? "defense above its maximum"
                             : p->energy > TF_MAX_ENERGY       ? "energy above its maximum"
-                            : p->cell >= TF_CELLS             ? "a player off the board"
+                            : p->cell >= g->cells             ? "a player off the board"
                             : p->mulan.ki > TF_MAX_KI         ? "too much ki"
                             : p->dorothy.combo > TF_MAX_COMBO ? "too many combo tokens"
                                                               : NULL;
@@ -105,10 +113,14 @@ const char* broken_invariant(const game* g, const int initial[TF_CARD_COUNT]) {
             if (p->life > 0 && g->players[other].life > 0 && p->lane == g->players[other].lane &&
                 p->cell == g->players[other].cell)
                 return "two players on one cell";
+        const player* partner = &g->players[(pid + 2) % g->player_count];
+        if (partner != p && p->life > 0 && partner->life > 0 && p->lane == partner->lane) return "partners in one lane";
     }
     if (!tf_is_over(g) && tf_state(g) == TF_MENU) {
         if (g->step_count != 1) return "steps left over behind the menu";
         if (g->revealed.size > 0) return "revealed cards left over";
+        if (g->players[tf_enemy(g, tf_actor(g))].life == 0) return "facing a defeated player";
+        if (must_meet(g)) return "the last two players are in different lanes";
         if (tf_actor(g) != g->turn_player) return "the menu belongs to the wrong player";
     }
     return NULL;

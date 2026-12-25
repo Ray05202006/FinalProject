@@ -64,7 +64,7 @@ static void lasting(game* g, int me, tf_lasting effect) {
         tf_lose_life(g, enemy, g->players[me].defense - g->players[enemy].defense);
     } else if (effect.card == RESTLESS_BLOOD) {
         tf_then(g, TF_PULL_BESIDE, me, 1, 0, 0);
-    } else if (effect.card != BAMBOO_BLADE && tf_distance(g, me, enemy) > 4 - effect.o) {
+    } else if (effect.card != BAMBOO_BLADE && tf_same_lane(g, me, enemy) && tf_distance(g, me, enemy) > 4 - effect.o) {
         tf_damage(g, me, enemy, level * 2);
     }
 }

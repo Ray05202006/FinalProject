@@ -92,6 +92,17 @@ static void use_metamorphosis(game* g, int me, int index) {
     tf_then(g, TF_STORE_CARD, me, cache_slot(p, index), 0, 0);
 }
 
+static int give_up(game* g, int me, tf_card card) {
+    tf_card* cache = g->players[me].red_hood.cache;
+    int taken = 0;
+    for (int slot = 0; slot < TF_CACHES; slot++) {
+        if (cache[slot] != card) continue;
+        cache[slot] = TF_NO_CARD;
+        taken++;
+    }
+    return taken;
+}
+
 static void status(const game* g, int me, char* out, size_t cap) {
     const tf_card* cache = g->players[me].red_hood.cache;
     snprintf(out, cap, "板載緩存：%s %s %s", cache[0] ? tf_info(cache[0])->name : "空",
@@ -112,6 +123,7 @@ const character_ops tf_red_hood = {
     .answer_damage = answer_damage,
     .can_use_metamorphosis = can_use_metamorphosis,
     .use_metamorphosis = use_metamorphosis,
+    .give_up = give_up,
     .status = status,
 };
 
