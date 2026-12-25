@@ -79,7 +79,11 @@ enum tf_choice {
     X(KI_DRAW, ki_draw, AMOUNT, 0, TF_MAX_KI, "花費幾點氣來額外抽牌？")                                  \
     X(SWITCH_SIDE, switch_side, YES_NO, 0, 1, "將對手放到你的另一側？")                                  \
     X(REDRAW, redraw, CARD, 0, 255, "主宰命運：棄一張手牌再抽一張")                                      \
-    X(KI_GUARD, ki_guard, CARD, 0, 255, "棄一張防禦牌或通用牌來減少傷害並獲得氣")
+    X(KI_GUARD, ki_guard, CARD, 0, 255, "棄一張防禦牌或通用牌來減少傷害並獲得氣")                        \
+    /* Kaguya */                                                                                         \
+    X(PURGE, purge, CARD, -255, 255, "失去 1 點生命來移除一張手牌或棄牌")                                \
+    X(RETALIATE, retaliate, CARD, 0, 255, "棄一張攻擊牌或通用牌來反擊，之後抽一張牌")                    \
+    X(PULL_BESIDE, pull_beside, SIDE, -1, 1, "躁動的血性：將對手放到你的哪一側")
 
 // X(NAME, name): steps without a choice
 #define TF_AUTOMATIC(X)                       \
