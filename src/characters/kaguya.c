@@ -135,7 +135,7 @@ const character_ops tf_kaguya = {
 
 bool tf_legal_purge(const game* g, tf_step step, int32_t value) {
     const player* p = &g->players[step.player];
-    return value == 0 || (p->life > 1 && tf_card_at(p, value) != TF_NO_CARD);
+    return value == 0 || (p->life > 1 && tf_can_remove(p, value));
 }
 void tf_choose_purge(game* g, tf_step step, int32_t value) {
     if (value == 0) return;

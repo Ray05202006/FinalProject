@@ -134,6 +134,8 @@ int tf_confiscate(game* g, int pid, tf_card card);
 // Values of TF_CHOICE_CARD: hand card n or discard card -n.
 tf_card tf_card_at(const player* p, int32_t value);
 tf_card tf_take_card_at(player* p, int32_t value);
+// Whether there is such a card and an effect may remove it from the game. Matches stay.
+bool tf_can_remove(const player* p, int32_t value);
 
 // ---------------------------------------------------------------- supplies
 

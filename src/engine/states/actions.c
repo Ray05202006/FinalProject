@@ -42,6 +42,12 @@ static bool is_poison(const game* g, int pid, int index) {
     return tf_info(g->players[pid].hand.at[index])->type == TF_CARD_POISON;
 }
 
+static bool has_removable_card(const player* p) {
+    for (int i = -p->discard.size; i <= p->hand.size; i++)
+        if (tf_can_remove(p, i)) return true;
+    return false;
+}
+
 static bool is_step(const game* g, int pid, int index) {
     int type = tf_info(g->players[pid].hand.at[index])->type;
     return type == TF_CARD_MOVE || type == TF_CARD_GENERAL;
@@ -70,7 +76,7 @@ bool tf_legal_menu(const game* g, tf_step step, int32_t value) {
     int pid = step.player;
     const player* p = &g->players[pid];
     switch ((enum menu_action)value) {
-        case MENU_FOCUS: return !g->acted && p->hand.size + p->discard.size > 0;
+        case MENU_FOCUS: return !g->acted && has_removable_card(p);
         case MENU_ATTACK:
         case MENU_DEFEND:
         case MENU_MOVE: return tf_has_basic(g, pid, (enum tf_slot)(value - MENU_ATTACK), -1) || tf_can_bleed(g, pid, 1);
@@ -121,7 +127,7 @@ void tf_choose_menu(game* g, tf_step step, int32_t value) {
 
 // Focusing takes the whole action phase.
 bool tf_legal_focus(const game* g, tf_step step, int32_t value) {
-    return value == 0 || tf_card_at(&g->players[step.player], value) != TF_NO_CARD;
+    return value == 0 || tf_can_remove(&g->players[step.player], value);
 }
 
 void tf_choose_focus(game* g, tf_step step, int32_t value) {

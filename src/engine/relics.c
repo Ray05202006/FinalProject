@@ -155,7 +155,7 @@ static void remove_chosen(game* g, int pid, int32_t value) {
 
 // a: cards still to choose
 bool tf_legal_trim(const game* g, tf_step step, int32_t value) {
-    return value == 0 || tf_card_at(&g->players[step.player], value) != TF_NO_CARD;
+    return value == 0 || tf_can_remove(&g->players[step.player], value);
 }
 void tf_choose_trim(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
@@ -183,7 +183,7 @@ void tf_choose_seek(game* g, tf_step step, int32_t value) {
 
 // a: cards still to choose, b: cards removed so far
 bool tf_legal_sell(const game* g, tf_step step, int32_t value) {
-    return value <= g->players[step.player].hand.size;
+    return value == 0 || tf_can_remove(&g->players[step.player], value);
 }
 void tf_choose_sell(game* g, tf_step step, int32_t value) {
     int removed = step.b + (value > 0);
@@ -194,8 +194,8 @@ void tf_choose_sell(game* g, tf_step step, int32_t value) {
 
 // a: highest level
 bool tf_legal_relic_remove(const game* g, tf_step step, int32_t value) {
-    tf_card card = tf_card_at(&g->players[step.player], value);
-    return value == 0 || (card != TF_NO_CARD && tf_info(card)->level <= step.a);
+    const player* p = &g->players[step.player];
+    return value == 0 || (tf_can_remove(p, value) && tf_info(tf_card_at(p, value))->level <= step.a);
 }
 void tf_choose_relic_remove(game* g, tf_step step, int32_t value) {
     if (value != 0) remove_chosen(g, step.player, value);

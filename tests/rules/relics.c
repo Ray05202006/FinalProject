@@ -117,9 +117,11 @@ static void snicker_snack(void) {
     answer(TF_USE_RELIC, 1);
     answer(TF_TRIM, 1);
     answer(TF_TRIM, -1);
+    give(0, CARD_MATCH);
+    CHECK(!tf_is_legal(&g, 1));
     answer(TF_TRIM, 0);
     CHECK_EQUAL(tf_state(&g), TF_MENU);
-    CHECK_EQUAL(ME->hand.size, 0);
+    CHECK_EQUAL(ME->hand.size, 1);
     CHECK_EQUAL(ME->discard.size, 1);
     CHECK_EQUAL(count_of(&g.removed, CARD_ATTACK_1), 1);
     CHECK_EQUAL(count_of(&g.removed, CARD_MOVE_1), 1);
