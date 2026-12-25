@@ -1350,29 +1350,29 @@ MENU 10
   lane=0  p3 愛麗絲 life=14/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
     hand=134,1,7,134,49,4 deck=4,5,134,54,1,53,10,4,134,48,47,10,50,58,134,134,134,8,4 discard=51,4,48,54,1,134,10 meta=147,149 ultimates=56,57 skills=3,6,4
 CHOOSE_IDENTITY 2
+MENU 12
+SWITCH_LANE 3
 MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 4
+CHOOSE_SKILL 4
+PAY_BASIC 3
 BECOME 1
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 1
-MENU 1
-PLAY_BASIC 1
 MENU 2
 PLAY_BASIC 1
+PLAY_BASIC 2
+MENU 1
+PLAY_BASIC 1
 MENU 6
-BUY 2
+BUY -2
 MENU 10
-# turn=61 player=2 supply=0,15,17,0,15,17,0,8,17,7 removed=7 rng=40c8b1bf9c0f5138
+# turn=61 player=2 supply=0,16,17,0,15,17,0,8,17,7 removed=7 rng=40c8b1bf9c0f5138
   lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
     hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=1  p1 山魯佐德 life=19/36 def=0/6 energy=0 cell=6 (命運：LV2防禦牌（紅） LV2防禦牌（藍） LV3攻擊牌（紅） )
+  lane=0  p1 山魯佐德 life=19/36 def=0/6 energy=0 cell=6 (命運：LV2防禦牌（紅） LV2防禦牌（藍） LV3攻擊牌（紅） )
     hand=10,125,7,8,4,1 deck=122,1,126,123,7,10,10,120,126,4,7,4,119 discard=123,4,7,2,120,1,1,1,10 meta=173,175,174 ultimates=128,129,130 skills=4,4,4
   lane=1  p2 火柴女孩 life=27/36 def=0/6 energy=2 cell=1 (火柴牌庫 4 張)
     hand=4,7,1,4,1,102 deck=102,103,101,1,7,4,5,99,99,8,2,4,1,5,97,7,6,97,3,96,8,1,8,10,10,10,95,10,98 discard=9,96,1,7,7,8,8 meta=165,163,164 ultimates=104,105,106 skills=2,4,3
-  lane=0  p3 愛麗絲 life=14/32 def=1/6 energy=0 cell=6 (身份：紅心皇后)
-    hand=4,8,134,134,134,58 deck=4,5,134,54,1,53,10,4,134,48,47,10,50 discard=51,4,48,54,1,134,10,2,49,134,7,134,1,4 meta=147,149 ultimates=56,57 skills=3,6,4
+  lane=1  p3 愛麗絲 life=14/32 def=1/6 energy=0 cell=6 (身份：紅心皇后)
+    hand=4,8,134,134,134,58 deck=4,5,134,54,1,53,10,4,134,48,47,10,50 discard=51,4,48,54,1,134,10,7,51,49,134,134,4,1 meta=147,149,148 ultimates=56,57 skills=3,4,4
 MENU 4
 CHOOSE_SKILL 6
 PAY_BASIC 2
@@ -1389,21 +1389,23 @@ PLAY_BASIC 1
 MENU 6
 BUY 10
 MENU 10
-# turn=62 player=1 supply=0,15,17,0,15,17,0,8,17,4 removed=7 rng=40c8b1bf9c0f5138
+# turn=62 player=1 supply=0,16,17,0,15,17,0,8,17,4 removed=7 rng=40c8b1bf9c0f5138
   lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
     hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=1  p1 山魯佐德 life=19/36 def=0/6 energy=0 cell=6 (命運：LV2防禦牌（藍） LV2防禦牌（藍） LV3攻擊牌（藍） )
+  lane=0  p1 山魯佐德 life=19/36 def=0/6 energy=0 cell=6 (命運：LV2防禦牌（藍） LV2防禦牌（藍） LV3攻擊牌（藍） )
     hand=10,125,7,8,4,1 deck=122,1,126,123,7,10,10,120,126,4,7,4,119 discard=123,4,7,2,120,1,1,1,10 meta=173,175,174 ultimates=128,129,130 skills=4,4,4
-  lane=1  p2 火柴女孩 life=25/36 def=2/6 energy=0 cell=1 (火柴牌庫 4 張)
+  lane=1  p2 火柴女孩 life=27/36 def=2/6 energy=0 cell=1 (火柴牌庫 4 張)
     hand=98,10,95,10,10,10 deck=102,103,101,1,7,4,5,99,99,8,2,4,1,5,97,7,6,97,3,96,8,1,8 discard=9,96,1,7,7,8,8,10,10,10,102,7,4,4,1,1 meta=165,163,164 ultimates=104,105,106 skills=2,4,3
-  lane=0  p3 愛麗絲 life=14/32 def=1/6 energy=0 cell=6 (身份：紅心皇后)
-    hand=4,8,134,134,134,58 deck=4,5,134,54,1,53,10,4,134,48,47,10,50 discard=51,4,48,54,1,134,10,2,49,134,7,134,1,4 meta=147,149 ultimates=56,57 skills=3,6,4
+  lane=1  p3 愛麗絲 life=14/32 def=1/6 energy=0 cell=6 (身份：紅心皇后)
+    hand=4,8,134,134,134,58 deck=4,5,134,54,1,53,10,4,134,48,47,10,50 discard=51,4,48,54,1,134,10,7,51,49,134,134,4,1 meta=147,149,148 ultimates=56,57 skills=3,4,4
 PLACE_TOKEN 8
 PLACE_TOKEN 2
 PLACE_TOKEN 1
 MENU 2
 PLAY_BASIC 1
 PLAY_BASIC 4
+MENU 6
+BUY 10
 MENU 4
 CHOOSE_SKILL 1
 PAY_BASIC 3
@@ -1413,550 +1415,592 @@ MOVE_DIRECTION -1
 MENU 1
 PLAY_BASIC 1
 MENU 6
-BUY -3
+BUY 10
 MENU 10
-# turn=63 player=2 supply=0,15,17,0,15,17,0,8,17,4 removed=7 rng=40c8b1bf9c0f5138
+# turn=63 player=2 supply=0,16,17,0,15,17,0,8,17,2 removed=7 rng=40c8b1bf9c0f5138
   lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
     hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=1  p1 山魯佐德 life=19/36 def=2/6 energy=0 cell=5 (命運：LV2移動牌（藍） LV2攻擊牌（藍） LV1攻擊牌（藍） )
-    hand=119,4,7,4,126,120 deck=122,1,126,123,7,10,10 discard=123,4,7,2,120,1,1,1,10,127,10,4,125,8,7,1 meta=173,175,174 ultimates=128,129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=25/36 def=0/6 energy=0 cell=1 (火柴牌庫 4 張)
+  lane=0  p1 山魯佐德 life=19/36 def=2/6 energy=0 cell=5 (命運：LV2移動牌（藍） LV2攻擊牌（藍） LV1攻擊牌（藍） )
+    hand=119,4,7,4,126,120 deck=122,1,126,123,7,10,10 discard=123,4,7,2,120,1,1,1,10,10,10,10,4,125,8,7,1 meta=173,175,174 ultimates=128,129,130 skills=4,4,4
+  lane=1  p2 火柴女孩 life=27/36 def=0/6 energy=0 cell=1 (火柴牌庫 4 張)
     hand=98,10,95,10,10,10 deck=102,103,101,1,7,4,5,99,99,8,2,4,1,5,97,7,6,97,3,96,8,1,8 discard=9,96,1,7,7,8,8,10,10,10,102,7,4,4,1,1 meta=165,163,164 ultimates=104,105,106 skills=2,4,3
-  lane=0  p3 愛麗絲 life=14/32 def=1/6 energy=0 cell=6 (身份：紅心皇后)
-    hand=4,8,134,134,134,58 deck=4,5,134,54,1,53,10,4,134,48,47,10,50 discard=51,4,48,54,1,134,10,2,49,134,7,134,1,4 meta=147,149 ultimates=56,57 skills=3,6,4
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 5
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 2
-TRADE_LIFE 1
+  lane=1  p3 愛麗絲 life=14/32 def=1/6 energy=0 cell=6 (身份：紅心皇后)
+    hand=4,8,134,134,134,58 deck=4,5,134,54,1,53,10,4,134,48,47,10,50 discard=51,4,48,54,1,134,10,7,51,49,134,134,4,1 meta=147,149,148 ultimates=56,57 skills=3,4,4
 MENU 3
+PLAY_BASIC 6
+PLAY_BASIC 2
 PLAY_BASIC 3
-PLAY_BASIC 1
-PLAY_BASIC 1
+PLAY_BASIC 3
 MOVE_DIRECTION 1
-MENU 6
-BUY 8
 MENU 8
+MENU 6
+BUY -1
 MENU 10
-# turn=64 player=3 supply=0,15,17,0,15,17,0,7,17,4 removed=7 rng=40c8b1bf9c0f5138
+# turn=64 player=3 supply=0,16,17,0,15,17,0,8,17,2 removed=7 rng=40c8b1bf9c0f5138
   lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
     hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=1  p1 山魯佐德 life=19/36 def=2/6 energy=0 cell=5 (命運：LV2移動牌（藍） LV2攻擊牌（藍） LV1攻擊牌（藍） )
-    hand=119,4,7,4,126,120 deck=122,1,126,123,7,10,10,134 discard=123,4,7,2,120,1,1,1,10,127,10,4,125,8,7,1 meta=173,175,174 ultimates=128,129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=21/36 def=1/6 energy=0 cell=4 (火柴牌庫 3 張)
-    hand=96,3,97,6,7,97 deck=102,103,101,1,7,4,5,99,99,8,2,4,1,5 discard=9,96,1,7,7,8,8,10,10,10,102,7,4,4,1,1,8,95,10,98,10,8,10,10,8,1 meta=165,163,164 ultimates=104,105,106 skills=2,4,3
-  lane=0  p3 愛麗絲 life=14/32 def=1/6 energy=0 cell=6 (身份：紅心皇后)
-    hand=4,8,134,134,134,58 deck=4,5,134,54,1,53,10,4,134,48,47,10,50 discard=51,4,48,54,1,134,10,2,49,134,7,134,1,4 meta=147,149 ultimates=56,57 skills=3,6,4
+  lane=0  p1 山魯佐德 life=19/36 def=2/6 energy=0 cell=5 (命運：LV2移動牌（藍） LV2攻擊牌（藍） LV1攻擊牌（藍） )
+    hand=119,4,7,4,126,120 deck=122,1,126,123,7,10,10 discard=123,4,7,2,120,1,1,1,10,10,10,10,4,125,8,7,1 meta=173,175,174 ultimates=128,129,130 skills=4,4,4
+  lane=1  p2 火柴女孩 life=27/36 def=0/6 energy=0 cell=5 (火柴牌庫 3 張)
+    hand=8,1,8,96,3,97 deck=102,103,101,1,7,4,5,99,99,8,2,4,1,5,97,7,6 discard=9,96,1,7,7,8,8,10,10,10,102,7,4,4,1,1,97,98,95,10,10,10,10 meta=165,163,164,166 ultimates=104,105,106 skills=0,4,3
+  lane=1  p3 愛麗絲 life=14/32 def=1/6 energy=0 cell=6 (身份：紅心皇后)
+    hand=4,8,134,134,134,58 deck=4,5,134,54,1,53,10,4,134,48,47,10,50,134 discard=51,4,48,54,1,134,10,7,51,49,134,134,4,1 meta=147,149,148 ultimates=56,57 skills=3,4,4
 CHOOSE_IDENTITY 3
-MENU 3
-PLAY_BASIC 5
-PLAY_BASIC 3
-PLAY_BASIC 2
-PLAY_BASIC 2
-MOVE_DIRECTION -1
-MENU 2
-PLAY_BASIC 1
 MENU 5
-CHOOSE_ULTIMATE 1
-MENU 6
-BUY -2
-MENU 10
-# turn=65 player=2 supply=0,15,17,0,15,17,0,7,17,4 removed=7 rng=40c8b1bf9c0f5138
-  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
-    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=1  p1 山魯佐德 life=19/36 def=2/6 energy=0 cell=5 (命運：LV2移動牌（藍） LV2攻擊牌（藍） LV1攻擊牌（藍） )
-    hand=119,4,7,4,126,120 deck=122,1,126,123,7,10,10,134 discard=123,4,7,2,120,1,1,1,10,127,10,4,125,8,7,1 meta=173,175,174 ultimates=128,129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=21/36 def=0/6 energy=3 cell=4 (火柴牌庫 3 張)
-    hand=96,3,97,6,7,97 deck=102,103,101,1,7,4,5,99,99,8,2,4,1,5 discard=9,96,1,7,7,8,8,10,10,10,102,7,4,4,1,1,8,95,10,98,10,8,10,10,8,1 meta=165,163,164 ultimates=104,105,106 skills=2,4,3
-  lane=0  p3 愛麗絲 life=14/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
-    hand=50,10,47,48,134,4 deck=4,5,134,54,1,53,10 discard=51,4,48,54,1,134,10,2,49,134,7,134,1,4,51,134,134,8,134,4,58 meta=147,149,148 ultimates=56,57 skills=3,4,4
-MENU 1
-PLAY_BASIC 2
-TAKE_ULTIMATE 1
+CHOOSE_ULTIMATE 6
+DRIFT 0
+SEND_CARD -2
+SEND_CARD -6
+SEND_CARD -11
+SEND_CARD -10
+SEND_CARD 2
 MENU 2
-PLAY_BASIC 3
-MENU 6
-BUY 3
-MENU 8
-MENU 6
-BUY 2
-MENU 3
-PLAY_BASIC 3
-MOVE_DIRECTION 1
+PLAY_BASIC 2
+PLAY_BASIC 2
+PLAY_BASIC 2
+PLAY_BASIC 1
 MENU 10
-# turn=66 player=1 supply=0,14,16,0,15,17,0,7,17,4 removed=7 rng=40c8b1bf9c0f5138
+# turn=65 player=2 supply=0,16,17,0,15,17,0,8,17,2 removed=7 rng=f75edd95d8b35d03
   lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
     hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=1  p1 山魯佐德 life=18/36 def=0/6 energy=0 cell=5 (命運：LV2移動牌（藍） LV2攻擊牌（藍） LV1攻擊牌（藍） )
-    hand=119,4,7,4,126,120,128 deck=122,1,126,123,7,10,10,134,134 discard=123,4,7,2,120,1,1,1,10,127,10,4,125,8,7,1 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=19/36 def=3/6 energy=0 cell=4 (火柴牌庫 2 張)
-    hand=5,4,2,8,99,99 deck=102,103,101,1,7,4,5 discard=9,96,1,7,7,8,8,10,10,10,102,7,4,4,1,1,8,95,10,98,10,8,10,10,8,1,3,2,96,97,97,3,6,7,1 meta=165,163,164 ultimates=104,105,106 skills=2,4,3
-  lane=0  p3 愛麗絲 life=14/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
-    hand=50,10,47,48,134,4 deck=4,5,134,54,1,53,10 discard=51,4,48,54,1,134,10,2,49,134,7,134,1,4,51,134,134,8,134,4,58 meta=147,149,148 ultimates=56,57 skills=3,4,4
-PLACE_TOKEN 1
-PLACE_TOKEN 3
+  lane=0  p1 山魯佐德 life=19/36 def=2/6 energy=0 cell=5 (命運：LV2移動牌（藍） LV2攻擊牌（藍） LV1攻擊牌（藍） )
+    hand=119,4,7,4,126,120 deck=122,1,126,123,7,10,10 discard=123,4,7,2,120,1,1,1,10,10,10,10,4,125,8,7,1 meta=173,175,174 ultimates=128,129,130 skills=4,4,4
+  lane=1  p2 火柴女孩 life=24/36 def=0/6 energy=6 cell=5 (火柴牌庫 4 張)
+    hand=8,1,8,96,3,97 deck=99,4,4,4,97,99,102,2,101,6,7,4,8,1,1,5,7,8,5,103,10,1 discard=9,96,1,7,7,8,8,10,10,10,102,7,4,4,1,1,97,98,95,10,10,10,10 meta=165,163,164,166 ultimates=104,105,106 skills=0,4,3
+  lane=1  p3 愛麗絲 life=14/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=134,50,10,47,48,134 deck=4,5,134,54,1,53,10,4 discard=51,48,54,1,134,7,51,49,134,58,134,134,134,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 2
+BOOST 2
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 3
+MENU 8
+MENU 3
+PLAY_BASIC 1
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY -3
+MENU 10
+# turn=66 player=1 supply=0,16,17,0,15,17,0,8,17,2 removed=7 rng=acabb7eed4724581
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=19/36 def=2/6 energy=0 cell=6 (命運：LV2移動牌（藍） LV2攻擊牌（藍） LV1攻擊牌（藍） )
+    hand=119,4,7,4,126,120 deck=122,1,126,123,7,10,10,134 discard=123,4,7,2,120,1,1,1,10,10,10,10,4,125,8,7,1 meta=173,175,174 ultimates=128,129,130 skills=4,4,4
+  lane=1  p2 火柴女孩 life=23/36 def=0/6 energy=0 cell=9 (火柴牌庫 11 張)
+    hand=10,103,5,8,7,5 deck=99,4,4,4,97,99,102,2,101,6,7,4,8,1,1 discard=9,96,1,7,7,8,8,10,10,10,102,7,4,4,1,1,97,98,95,10,10,10,10,103,96,1,97,3,8,8,1 meta=165,163,164,166 ultimates=104,105,106 skills=0,4,2
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+PLACE_TOKEN -5
 PLACE_TOKEN 8
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 3
-KEEP_REVEALED 0
-MENU 5
-CHOOSE_ULTIMATE 5
-ERASE_SUPPLY 8
-TAKE_ULTIMATE 1
-DRIFT 0
-MENU 2
-PLAY_BASIC 3
-PLAY_BASIC 2
-MENU 6
-BUY 10
-MENU 10
-# turn=67 player=2 supply=0,14,16,0,15,17,0,7,17,3 removed=7 rng=57de125f1883bda1
-  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
-    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=1  p1 山魯佐德 life=18/36 def=2/6 energy=0 cell=5 (命運：LV1攻擊牌（藍） LV3攻擊牌（藍） LV2移動牌（藍） )
-    hand=134,134,10,10,7,123 deck=122,1,126 discard=123,4,7,2,120,1,1,1,10,127,10,4,125,8,7,1,10,119,120,126,7,128,4,4 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=17/36 def=0/6 energy=0 cell=4 (火柴牌庫 2 張)
-    hand=5,4,2,8,99,99,104 deck=103,1,101,102,4,7 discard=9,96,1,7,7,8,8,10,10,10,102,7,4,4,1,1,8,95,10,98,10,8,10,10,8,1,3,2,96,97,97,3,6,7,1,5 meta=165,163,164 ultimates=105,106 skills=2,4,3
-  lane=0  p3 愛麗絲 life=14/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
-    hand=50,10,47,48,134,4 deck=4,5,134,54,1,53,10 discard=51,4,48,54,1,134,10,2,49,134,7,134,1,4,51,134,134,8,134,4,58 meta=147,149,148 ultimates=56,57 skills=3,4,4
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 2
-TRADE_LIFE 2
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 7
-TRADE_LIFE 1
-MENU 5
-CHOOSE_ULTIMATE 4
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 3
-MENU 3
-PLAY_BASIC 3
-MOVE_DIRECTION 1
-MENU 8
-MENU 1
-PLAY_BASIC 2
-MENU 2
-PLAY_BASIC 1
-MENU 6
-BUY -1
-MENU 10
-# turn=68 player=3 supply=0,14,16,0,15,17,0,7,17,3 removed=7 rng=640d6b6d7730857c
-  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
-    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=1  p1 山魯佐德 life=16/36 def=0/6 energy=0 cell=5 (命運：LV1攻擊牌（藍） LV3攻擊牌（藍） LV2移動牌（藍） )
-    hand=134,134,10,10,7,123 deck=122,1,126,134 discard=123,4,7,2,120,1,1,1,10,127,10,4,125,8,7,1,10,119,120,126,7,128,4,4 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=13/36 def=4/6 energy=0 cell=4 (火柴牌庫 1 張)
-    hand=101,103,7,8,10,8 deck=97,3,4,8,1,1,2,3,10,1,10,95,1,99,102,97,5,10,96,4,9,1,8,102,10,5,7,97,4,10,1,104,10,7,8,99,2,6,96,8,98,4,7,7 meta=165,163,164,166 ultimates=105,106 skills=0,4,3
-  lane=0  p3 愛麗絲 life=14/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
-    hand=50,10,47,48,134,4 deck=4,5,134,54,1,53,10 discard=51,4,48,54,1,134,10,2,49,134,7,134,1,4,51,134,134,8,134,4,58 meta=147,149,148 ultimates=56,57 skills=3,4,4
-CHOOSE_IDENTITY 2
-MENU 3
-PLAY_BASIC 2
-PLAY_BASIC 4
-MOVE_DIRECTION 1
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 4
-REMOVE_BASIC -2
-GAIN_BASIC 5
-MENU 2
-PLAY_BASIC 3
-MENU 6
-BUY 8
-MENU 10
-# turn=69 player=2 supply=0,14,16,0,14,17,0,6,17,3 removed=7,4 rng=640d6b6d7730857c
-  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
-    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=1  p1 山魯佐德 life=16/36 def=0/6 energy=0 cell=5 (命運：LV1攻擊牌（藍） LV3攻擊牌（藍） LV2移動牌（藍） )
-    hand=134,134,10,10,7,123 deck=122,1,126,134 discard=123,4,7,2,120,1,1,1,10,127,10,4,125,8,7,1,10,119,120,126,7,128,4,4 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=13/36 def=0/6 energy=2 cell=4 (火柴牌庫 1 張)
-    hand=101,103,7,8,10,8 deck=97,3,4,8,1,1,2,3,10,1,10,95,1,99,102,97,5,10,96,4,9,1,8,102,10,5,7,97,4,10,1,104,10,7,8,99,2,6,96,8,98,4,7,7 meta=165,163,164,166 ultimates=105,106 skills=0,4,3
-  lane=0  p3 愛麗絲 life=14/32 def=4/6 energy=0 cell=4 (身份：瘋帽子)
-    hand=10,53,1,54,134,5 deck=4 discard=51,48,54,1,134,10,2,49,134,7,134,1,4,51,134,134,8,134,4,58,8,47,48,10,134,50,4,5 meta=147,149,148 ultimates=56,57 skills=3,4,4
-MENU 1
-PLAY_BASIC 5
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 3
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 3
-MENU 8
-MENU 6
-BUY 8
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION 1
-MENU 6
-BUY 10
-MENU 10
-# turn=70 player=1 supply=0,14,16,0,14,17,0,5,17,2 removed=7,4 rng=640d6b6d7730857c
-  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
-    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=1  p1 山魯佐德 life=11/36 def=0/6 energy=0 cell=5 (命運：LV1攻擊牌（藍） LV3攻擊牌（藍） LV2移動牌（藍） )
-    hand=134,134,10,10,7,123 deck=122,1,126,134,134 discard=123,4,7,2,120,1,1,1,10,127,10,4,125,8,7,1,10,119,120,126,7,128,4,4 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=12/36 def=0/6 energy=0 cell=6 (火柴牌庫 0 張)
-    hand=7,7,4,98,8,96 deck=97,3,4,8,1,1,2,3,10,1,10,95,1,99,102,97,5,10,96,4,9,1,8,102,10,5,7,97,4,10,1,104,10,7,8,99,2,6 discard=8,10,10,103,7,101,8,8 meta=165,163,164,166 ultimates=105,106 skills=0,4,3
-  lane=0  p3 愛麗絲 life=14/32 def=4/6 energy=0 cell=4 (身份：瘋帽子)
-    hand=10,53,1,54,134,5 deck=4 discard=51,48,54,1,134,10,2,49,134,7,134,1,4,51,134,134,8,134,4,58,8,47,48,10,134,50,4,5 meta=147,149,148 ultimates=56,57 skills=3,4,4
-PLACE_TOKEN -6
-PLACE_TOKEN 2
-PLACE_TOKEN 5
-MENU 4
-CHOOSE_SKILL 6
-PAY_BASIC 4
-MOVE_TOKEN 1
-PLACE_TOKEN 7
-MOVE_TOKEN 1
 PLACE_TOKEN -5
-MENU 1
-PLAY_BASIC 3
-DRIFT 0
-MENU 12
-SWITCH_LANE 3
-MENU 2
-PLAY_BASIC 2
-PLAY_BASIC 1
-MENU 10
-# turn=71 player=2 supply=0,14,16,0,14,17,0,5,17,2 removed=7,4 rng=13e741fde40b9bb3
-  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
-    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=0  p1 山魯佐德 life=11/36 def=1/6 energy=0 cell=5 (命運：玩家 3 的防禦技能（藍） LV2攻擊牌（藍） LV2防禦牌（藍） )
-    hand=134,134,126,1,122,127 deck=10,134,4,2,7,8,4,120,7,134,1,1,119,125,128,123,4,10,1,120,126,4,7,1,10,10,7 lasting=123,10,1 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=11/36 def=0/6 energy=4 cell=6 (火柴牌庫 0 張)
-    hand=7,7,4,98,8,96 deck=97,3,4,8,1,1,2,3,10,1,10,95,1,99,102,97,5,10,96,4,9,1,8,102,10,5,7,97,4,10,1,104,10,7,8,99,2,6 discard=8,10,10,103,7,101,8,8 meta=165,163,164,166 ultimates=105,106 skills=0,4,3
-  lane=1  p3 愛麗絲 life=14/32 def=4/6 energy=0 cell=4 (身份：瘋帽子)
-    hand=10,53,1,54,134,5 deck=4 discard=51,48,54,1,134,10,2,49,134,7,134,1,4,51,134,134,8,134,4,58,8,47,48,10,134,50,4,5 meta=147,149,148 ultimates=56,57 skills=3,4,4
-MENU 6
-BUY -3
-MENU 2
-PLAY_BASIC 3
 MENU 3
-PLAY_BASIC 1
 PLAY_BASIC 3
-PLAY_BASIC 1
-MOVE_DIRECTION -1
-MENU 6
-BUY -3
-MENU 10
-# turn=72 player=3 supply=0,14,16,0,14,17,0,5,17,2 removed=7,4 rng=13e741fde40b9bb3
-  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
-    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=0  p1 山魯佐德 life=11/36 def=1/6 energy=0 cell=5 (命運：玩家 3 的防禦技能（藍） LV2攻擊牌（藍） LV2防禦牌（藍） )
-    hand=134,134,126,1,122,127 deck=10,134,4,2,7,8,4,120,7,134,1,1,119,125,128,123,4,10,1,120,126,4,7,1,10,10,7 lasting=123,10,1 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=11/36 def=1/6 energy=0 cell=2 (火柴牌庫 0 張)
-    hand=6,2,99,8,7,10 deck=97,3,4,8,1,1,2,3,10,1,10,95,1,99,102,97,5,10,96,4,9,1,8,102,10,5,7,97,4,10,1,104 discard=8,10,10,103,7,101,8,8,103,103,98,96,4,7,8,7 meta=165,163,164,166,168 ultimates=105,106 skills=0,4,0
-  lane=1  p3 愛麗絲 life=14/32 def=4/6 energy=0 cell=4 (身份：瘋帽子)
-    hand=10,53,1,54,134,5 deck=4 discard=51,48,54,1,134,10,2,49,134,7,134,1,4,51,134,134,8,134,4,58,8,47,48,10,134,50,4,5 meta=147,149,148 ultimates=56,57 skills=3,4,4
-CHOOSE_IDENTITY 1
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 1
-GLIDE -1
-BECOME 1
-MENU 1
-PLAY_BASIC 1
-MENU 2
-PLAY_BASIC 3
-PLAY_BASIC 2
-MENU 6
-BUY 8
-MENU 10
-# turn=73 player=2 supply=0,14,16,0,14,17,0,4,17,2 removed=7,4 rng=17456ca0cbf0167d
-  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
-    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=0  p1 山魯佐德 life=11/36 def=1/6 energy=0 cell=5 (命運：玩家 3 的防禦技能（藍） LV2攻擊牌（藍） LV2防禦牌（藍） )
-    hand=134,134,126,1,122,127 deck=10,134,4,2,7,8,4,120,7,134,1,1,119,125,128,123,4,10,1,120,126,4,7,1,10,10,7 lasting=123,10,1 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=11/36 def=0/6 energy=3 cell=2 (火柴牌庫 0 張)
-    hand=6,2,99,8,7,10 deck=97,3,4,8,1,1,2,3,10,1,10,95,1,99,102,97,5,10,96,4,9,1,8,102,10,5,7,97,4,10,1,104 discard=8,10,10,103,7,101,8,8,103,103,98,96,4,7,8,7 meta=165,163,164,166,168 ultimates=105,106 skills=0,4,0
-  lane=1  p3 愛麗絲 life=14/32 def=1/6 energy=0 cell=3 (身份：柴郡貓)
-    hand=4,10,134,49,8,48 deck=8,2,1,58,4,50,10,51,134,1,4,134,54,48,134,8,134,5,54,134,47,51,134,53,7,5,4,10,1,134 meta=147,149,148 ultimates=56,57 skills=3,4,4
-MENU 2
-PLAY_BASIC 1
-PLAY_BASIC 5
-MENU 1
-PLAY_BASIC 1
-MENU 6
-BUY 3
-MENU 6
-BUY 8
-MENU 3
-PLAY_BASIC 2
-PLAY_BASIC 2
 MOVE_DIRECTION 1
-MENU 6
-BUY 8
 MENU 10
-# turn=74 player=1 supply=0,14,15,0,14,17,0,2,17,2 removed=7,4 rng=17456ca0cbf0167d
+# turn=67 player=2 supply=0,16,17,0,15,17,0,8,17,2 removed=7 rng=acabb7eed4724581
   lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
     hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=0  p1 山魯佐德 life=11/36 def=1/6 energy=0 cell=5 (命運：玩家 3 的防禦技能（藍） LV2攻擊牌（藍） LV2防禦牌（藍） )
-    hand=134,134,126,1,122,127 deck=10,134,4,2,7,8,4,120,7,134,1,1,119,125,128,123,4,10,1,120,126,4,7,1,10,10,7 lasting=123,10,1 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=11/36 def=4/6 energy=0 cell=5 (火柴牌庫 0 張)
-    hand=104,1,10,4,97,7 deck=97,3,4,8,1,1,2,3,10,1,10,95,1,99,102,97,5,10,96,4,9,1,8,102,10,5 discard=8,10,10,103,7,101,8,8,103,103,98,96,4,7,8,7,3,8,8,99,6,10,2,8,7 meta=165,163,164,166,168 ultimates=105,106 skills=0,4,0
-  lane=1  p3 愛麗絲 life=13/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
-    hand=4,10,134,49,8,48,134 deck=8,2,1,58,4,50,10,51,134,1,4,134,54,48,134,8,134,5,54,134,47,51,134,53,7,5,4,10,1 meta=147,149,148 ultimates=56,57 skills=3,4,4
-PLACE_TOKEN 4
-PLACE_TOKEN 7
-PLACE_TOKEN 6
-MENU 1
+  lane=1  p1 山魯佐德 life=19/36 def=0/6 energy=0 cell=7 (命運：玩家 3 的防禦技能（藍） LV2移動牌（藍） 玩家 3 的防禦技能（藍） )
+    hand=134,10,10,7,123,126 deck=122,1 discard=123,4,7,2,120,1,1,1,10,10,10,10,4,125,8,7,1,119,4,4,126,120,7 meta=173,175,174 ultimates=128,129,130 skills=4,4,4
+  lane=1  p2 火柴女孩 life=23/36 def=0/6 energy=0 cell=9 (火柴牌庫 11 張)
+    hand=10,103,5,8,7,5 deck=99,4,4,4,97,99,102,2,101,6,7,4,8,1,1 discard=9,96,1,7,7,8,8,10,10,10,102,7,4,4,1,1,97,98,95,10,10,10,10,103,96,1,97,3,8,8,1 meta=165,163,164,166 ultimates=104,105,106 skills=0,4,2
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+MENU 2
+PLAY_BASIC 3
+PLAY_BASIC 1
 PLAY_BASIC 4
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 2
-MOVE_TOKEN 1
-PLACE_TOKEN -5
-MENU 2
-PLAY_BASIC 1
-MENU 10
-# turn=75 player=2 supply=0,14,15,0,14,17,0,2,17,2 removed=7,4 rng=17456ca0cbf0167d
-  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
-    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=0  p1 山魯佐德 life=11/36 def=0/6 energy=0 cell=5 (命運：玩家 3 的防禦技能（藍） LV1移動牌（藍） LV3防禦牌（藍） )
-    hand=7,10,10,1,7,4 deck=10,134,4,2,7,8,4,120,7,134,1,1,119,125,128,123,4,10,1,120,126 discard=123,10,126,127,1,134 lasting=122,134,0 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=11/36 def=0/6 energy=6 cell=5 (火柴牌庫 0 張)
-    hand=104,1,10,4,97,7 deck=97,3,4,8,1,1,2,3,10,1,10,95,1,99,102,97,5,10,96,4,9,1,8,102,10,5 discard=8,10,10,103,7,101,8,8,103,103,98,96,4,7,8,7,3,8,8,99,6,10,2,8,7 meta=165,163,164,166,168 ultimates=105,106 skills=0,4,0
-  lane=1  p3 愛麗絲 life=13/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
-    hand=4,10,134,49,8,48,134 deck=8,2,1,58,4,50,10,51,134,1,4,134,54,48,134,8,134,5,54,134,47,51,134,53,7,5,4,10,1 meta=147,149,148 ultimates=56,57 skills=3,4,4
-MENU 10
-# turn=76 player=3 supply=0,14,15,0,14,17,0,2,17,2 removed=7,4 rng=17456ca0cbf0167d
-  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
-    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=0  p1 山魯佐德 life=11/36 def=0/6 energy=0 cell=5 (命運：玩家 3 的防禦技能（藍） LV1移動牌（藍） LV3防禦牌（藍） )
-    hand=7,10,10,1,7,4 deck=10,134,4,2,7,8,4,120,7,134,1,1,119,125,128,123,4,10,1,120,126 discard=123,10,126,127,1,134 lasting=122,134,0 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=11/36 def=0/6 energy=0 cell=5 (火柴牌庫 0 張)
-    hand=5,10,102,8,1,9 deck=97,3,4,8,1,1,2,3,10,1,10,95,1,99,102,97,5,10,96,4 discard=8,10,10,103,7,101,8,8,103,103,98,96,4,7,8,7,3,8,8,99,6,10,2,8,7,104,1,10,4,97,7 meta=165,163,164,166,168 ultimates=105,106 skills=0,4,0
-  lane=1  p3 愛麗絲 life=13/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
-    hand=4,10,134,49,8,48,134 deck=8,2,1,58,4,50,10,51,134,1,4,134,54,48,134,8,134,5,54,134,47,51,134,53,7,5,4,10,1 meta=147,149,148 ultimates=56,57 skills=3,4,4
-CHOOSE_IDENTITY 1
 MENU 3
-PLAY_BASIC 5
 PLAY_BASIC 2
-MOVE_DIRECTION 1
-MENU 2
-PLAY_BASIC 1
-PLAY_BASIC 1
-PLAY_BASIC 3
-MENU 6
-BUY -1
-MENU 10
-# turn=77 player=2 supply=0,14,15,0,14,17,0,2,17,2 removed=7,4 rng=17456ca0cbf0167d
-  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
-    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=0  p1 山魯佐德 life=11/36 def=0/6 energy=0 cell=5 (命運：玩家 3 的防禦技能（藍） LV1移動牌（藍） LV3防禦牌（藍） )
-    hand=7,10,10,1,7,4 deck=10,134,4,2,7,8,4,120,7,134,1,1,119,125,128,123,4,10,1,120,126 discard=123,10,126,127,1,134 lasting=122,134,0 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=11/36 def=0/6 energy=6 cell=5 (火柴牌庫 0 張)
-    hand=5,10,102,8,1,9 deck=97,3,4,8,1,1,2,3,10,1,10,95,1,99,102,97,5,10,96,4 discard=8,10,10,103,7,101,8,8,103,103,98,96,4,7,8,7,3,8,8,99,6,10,2,8,7,104,1,10,4,97,7 meta=165,163,164,166,168 ultimates=105,106 skills=0,4,0
-  lane=1  p3 愛麗絲 life=13/32 def=1/6 energy=0 cell=4 (身份：紅心皇后)
-    hand=1,10,4,5,7,53 deck=8,2,1,58,4,50,10,51,134,1,4,134,54,48,134,8,134,5,54,134,47,51,134 discard=49,49,48,8,10,4,134,134 meta=147,149,148 ultimates=56,57 skills=2,4,4
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 4
-RECYCLE_MATCHES 2
-MENU 1
-PLAY_BASIC 3
 PLAY_BASIC 2
-MENU 6
-BUY -2
-MENU 6
-BUY 3
-MENU 8
-MENU 2
-PLAY_BASIC 1
-MENU 3
-PLAY_BASIC 1
 MOVE_DIRECTION -1
 MENU 6
 BUY 9
-MENU 10
-# turn=78 player=1 supply=0,14,14,0,14,17,0,2,16,2 removed=7,4 rng=17456ca0cbf0167d
-  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
-    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=0  p1 山魯佐德 life=11/36 def=0/6 energy=0 cell=5 (命運：玩家 3 的防禦技能（藍） LV1移動牌（藍） LV3防禦牌（藍） )
-    hand=7,10,10,1,7,4 deck=10,134,4,2,7,8,4,120,7,134,1,1,119,125,128,123,4,10,1,120,126 discard=123,10,126,127,1,134 lasting=122,134,0 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=12/36 def=2/6 energy=0 cell=2 (火柴牌庫 1 張)
-    hand=4,96,10,5,97,102 deck=97,3,4,8,1,1,2,3,10,1,10,95,1,99 discard=8,10,10,103,7,101,8,8,103,103,98,96,4,7,8,7,3,8,8,99,6,10,2,8,7,104,1,10,4,97,7,100,3,9,102,8,1,10,5,9 meta=165,163,164,166,168 ultimates=105,106 skills=0,3,0
-  lane=1  p3 愛麗絲 life=10/32 def=0/6 energy=0 cell=4 (身份：紅心皇后)
-    hand=1,10,4,5,7,53 deck=8,2,1,58,4,50,10,51,134,1,4,134,54,48,134,8,134,5,54,134,47,51,134,134 discard=49,49,48,8,10,4 meta=147,149,148 ultimates=56,57 skills=2,4,4
-PLACE_TOKEN 10
-PLACE_TOKEN 1
-PLACE_TOKEN 7
-MENU 3
-PLAY_BASIC 5
-PLAY_BASIC 2
-PLAY_BASIC 2
-PLAY_BASIC 1
-MOVE_DIRECTION -1
-MENU 1
-PLAY_BASIC 1
 MENU 6
 BUY 10
+MENU 8
+MENU 10
+# turn=68 player=1 supply=0,16,17,0,15,17,0,8,16,1 removed=7 rng=acabb7eed4724581
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=19/36 def=0/6 energy=0 cell=7 (命運：玩家 3 的防禦技能（藍） LV2移動牌（藍） 玩家 3 的防禦技能（藍） )
+    hand=134,10,10,7,123,126 deck=122,1,134 discard=123,4,7,2,120,1,1,1,10,10,10,10,4,125,8,7,1,119,4,4,126,120,7 meta=173,175,174 ultimates=128,129,130 skills=4,4,4
+  lane=1  p2 火柴女孩 life=23/36 def=5/6 energy=0 cell=6 (火柴牌庫 10 張)
+    hand=1,1,8,4,7,6 deck=99,4,4,4,97,99,102,2,101 discard=9,96,1,7,7,8,8,10,10,10,102,7,4,4,1,1,97,98,95,10,10,10,10,103,96,1,97,3,8,8,1,9,10,103,5,10,5,8,7 meta=165,163,164,166 ultimates=104,105,106 skills=0,4,2
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+PLACE_TOKEN 7
+PLACE_TOKEN -6
+PLACE_TOKEN -4
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 3
+KEEP_REVEALED 1
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 1
+MOVE_TOKEN 3
+PLACE_TOKEN 10
+MOVE_TOKEN 2
+PLACE_TOKEN 10
+MENU 1
+PLAY_BASIC 1
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 6
+BUY 10
+MENU 10
+# turn=69 player=2 supply=0,16,17,0,15,17,0,8,16,0 removed=7 rng=5c858e7f414d5bb8
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=19/36 def=0/6 energy=0 cell=7 (命運：LV1移動牌（藍） 通用牌（紅） 通用牌（藍） )
+    hand=134,1,122,10,4,1 deck=1,10,7,4,7,123,1,10,8,4,120,119,7,4,7,10,10,125,126,10,10,2,120,1,126 lasting=123,134,0 meta=173,175,174 ultimates=128,129,130 skills=4,4,4
+  lane=1  p2 火柴女孩 life=23/36 def=0/6 energy=2 cell=6 (火柴牌庫 10 張)
+    hand=1,1,8,4,7,6 deck=99,4,4,4,97,99,102,2,101 discard=9,96,1,7,7,8,8,10,10,10,102,7,4,4,1,1,97,98,95,10,10,10,10,103,96,1,97,3,8,8,1,9,10,103,5,10,5,8,7 meta=165,163,164,166 ultimates=104,105,106 skills=0,4,2
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+MENU 8
+MENU 1
+PLAY_BASIC 2
+PLAY_BASIC 1
+TAKE_ULTIMATE 2
+MENU 2
+PLAY_BASIC 4
+PLAY_BASIC 2
+MENU 6
+BUY -3
+MENU 6
+BUY 2
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY -2
+MENU 10
+# turn=70 player=1 supply=0,15,17,0,15,17,0,8,16,0 removed=7 rng=5c858e7f414d5bb8
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=17/36 def=0/6 energy=0 cell=7 (命運：LV1移動牌（藍） 通用牌（藍） 通用牌（藍） )
+    hand=134,1,122,10,4,1,129 deck=1,10,7,4,7,123,1,10,8,4,120,119,7,4,7,10,10,125,126,10,10,2,120,1,126,134 lasting=123,134,0 meta=173,175,174 ultimates=128,130 skills=4,4,4
+  lane=1  p2 火柴女孩 life=22/36 def=4/6 energy=0 cell=9 (火柴牌庫 9 張)
+    hand=101,2,102,99,97,4 deck=99,4,4 discard=9,96,1,7,7,8,8,10,10,10,102,7,4,4,1,1,97,98,95,10,10,10,10,103,96,1,97,3,8,8,1,9,10,103,5,10,5,8,7,103,2,100,1,1,6,4,7,8 meta=165,163,164,166,168 ultimates=104,105,106 skills=0,3,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+PLACE_TOKEN 6
+PLACE_TOKEN -6
+PLACE_TOKEN 1
+MENU 5
+CHOOSE_ULTIMATE 7
+ERASE_SUPPLY -6
+DRIFT 1
+MENU 3
+PLAY_BASIC 4
+MOVE_DIRECTION 1
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 4
+MOVE_TOKEN 3
+PLACE_TOKEN 6
+MENU 1
+PLAY_BASIC 3
+PLAY_BASIC 2
 MENU 6
 BUY 2
 MENU 2
 PLAY_BASIC 1
 MENU 10
-# turn=79 player=2 supply=0,13,14,0,14,17,0,2,16,1 removed=7,4 rng=17456ca0cbf0167d
+# turn=71 player=2 supply=0,14,17,0,15,17,0,8,16,0 removed=7 rng=5c858e7f414d5bb8
   lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
     hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=0  p1 山魯佐德 life=11/36 def=1/6 energy=0 cell=1 (命運：通用牌（藍） LV1攻擊牌（藍） LV1移動牌（藍） )
-    hand=126,120,1,10,4,123 deck=10,134,4,2,7,8,4,120,7,134,1,1,119,125,128 discard=123,10,126,127,1,134,122,134,10,2,7,10,10,7,1,4 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=12/36 def=0/6 energy=0 cell=2 (火柴牌庫 1 張)
-    hand=4,96,10,5,97,102 deck=97,3,4,8,1,1,2,3,10,1,10,95,1,99 discard=8,10,10,103,7,101,8,8,103,103,98,96,4,7,8,7,3,8,8,99,6,10,2,8,7,104,1,10,4,97,7,100,3,9,102,8,1,10,5,9 meta=165,163,164,166,168 ultimates=105,106 skills=0,3,0
-  lane=1  p3 愛麗絲 life=10/32 def=0/6 energy=0 cell=4 (身份：紅心皇后)
-    hand=1,10,4,5,7,53 deck=8,2,1,58,4,50,10,51,134,1,4,134,54,48,134,8,134,5,54,134,47,51,134,134 discard=49,49,48,8,10,4 meta=147,149,148 ultimates=56,57 skills=2,4,4
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 3
-MENU 2
-PLAY_BASIC 1
-PLAY_BASIC 1
-MENU 6
-BUY 5
-MENU 10
-# turn=80 player=3 supply=0,13,14,0,13,17,0,2,16,1 removed=7,4 rng=17456ca0cbf0167d
-  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
-    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=0  p1 山魯佐德 life=11/36 def=1/6 energy=0 cell=1 (命運：通用牌（藍） LV1攻擊牌（藍） LV1移動牌（藍） )
-    hand=126,120,1,10,4,123 deck=10,134,4,2,7,8,4,120,7,134,1,1,119,125,128 discard=123,10,126,127,1,134,122,134,10,2,7,10,10,7,1,4 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=12/36 def=3/6 energy=0 cell=2 (火柴牌庫 1 張)
-    hand=99,1,95,10,1,10 deck=97,3,4,8,1,1,2,3 discard=8,10,10,103,7,101,8,8,103,103,98,96,4,7,8,7,3,8,8,99,6,10,2,8,7,104,1,10,4,97,7,100,3,9,102,8,1,10,5,9,5,97,102,96,10,4,5 meta=165,163,164,166,168 ultimates=105,106 skills=0,3,0
-  lane=1  p3 愛麗絲 life=10/32 def=0/6 energy=0 cell=4 (身份：紅心皇后)
-    hand=1,10,4,5,7,53 deck=8,2,1,58,4,50,10,51,134,1,4,134,54,48,134,8,134,5,54,134,47,51,134,134 discard=49,49,48,8,10,4 meta=147,149,148 ultimates=56,57 skills=2,4,4
-CHOOSE_IDENTITY 3
-MENU 2
-PLAY_BASIC 2
-PLAY_BASIC 2
-PLAY_BASIC 2
-MENU 3
-PLAY_BASIC 2
-MOVE_DIRECTION -1
+  lane=1  p1 山魯佐德 life=17/36 def=1/6 energy=0 cell=8 (命運：LV3防禦牌（藍） 玩家 3 的移動技能（藍） LV3防禦牌（藍） )
+    hand=134,126,1,120,2,10 deck=1,10,7,4,7,123,1,10,8,4,120,119,7,4,7,10,10,125,126,10 discard=123,2,129,10,1,1,134 lasting=122,4,1 meta=173,175,174 ultimates=128,130 skills=4,4,4
+  lane=1  p2 火柴女孩 life=19/36 def=0/6 energy=3 cell=10 (火柴牌庫 10 張)
+    hand=101,2,102,99,97,4 deck=99,4,4 discard=9,96,1,7,7,8,8,10,10,10,102,7,4,4,1,1,97,98,95,10,10,10,10,103,96,1,97,3,8,8,1,9,10,103,5,10,5,8,7,103,2,100,1,1,6,4,7,8 meta=165,163,164,166,168 ultimates=104,105,106 skills=0,3,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
 MENU 1
-PLAY_BASIC 1
-MENU 6
-BUY -3
-MENU 6
-BUY 10
-MENU 10
-# turn=81 player=2 supply=0,13,14,0,13,17,0,2,16,0 removed=7,4 rng=17456ca0cbf0167d
-  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
-    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=0  p1 山魯佐德 life=11/36 def=1/6 energy=0 cell=1 (命運：通用牌（藍） LV1攻擊牌（藍） LV1移動牌（藍） )
-    hand=126,120,1,10,4,123 deck=10,134,4,2,7,8,4,120,7,134,1,1,119,125,128 discard=123,10,126,127,1,134,122,134,10,2,7,10,10,7,1,4 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=12/36 def=0/6 energy=0 cell=2 (火柴牌庫 1 張)
-    hand=99,1,95,10,1,10 deck=97,3,4,8,1,1,2,3 discard=8,10,10,103,7,101,8,8,103,103,98,96,4,7,8,7,3,8,8,99,6,10,2,8,7,104,1,10,4,97,7,100,3,9,102,8,1,10,5,9,5,97,102,96,10,4,5 meta=165,163,164,166,168 ultimates=105,106 skills=0,3,0
-  lane=1  p3 愛麗絲 life=10/32 def=1/6 energy=0 cell=3 (身份：柴郡貓)
-    hand=134,134,51,47,134,54 deck=8,2,1,58,4,50,10,51,134,1,4,134,54,48,134,8,134,5 discard=49,49,48,8,10,4,55,10,53,10,4,5,7,1 meta=147,149,148 ultimates=56,57 skills=2,4,3
-MENU 1
-PLAY_BASIC 4
-PLAY_BASIC 5
-PLAY_BASIC 4
 PLAY_BASIC 2
-MENU 6
-BUY 5
-MENU 8
-MENU 10
-# turn=82 player=1 supply=0,13,14,0,12,17,0,2,16,0 removed=7,4 rng=17456ca0cbf0167d
-  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
-    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=0  p1 山魯佐德 life=11/36 def=1/6 energy=0 cell=1 (命運：通用牌（藍） LV1攻擊牌（藍） LV1移動牌（藍） )
-    hand=126,120,1,10,4,123 deck=10,134,4,2,7,8,4,120,7,134,1,1,119,125,128 discard=123,10,126,127,1,134,122,134,10,2,7,10,10,7,1,4 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=12/36 def=0/6 energy=0 cell=2 (火柴牌庫 0 張)
-    hand=3,2,1,1,8,4 deck=97,3 discard=8,10,10,103,7,101,8,8,103,103,98,96,4,7,8,7,3,8,8,99,6,10,2,8,7,104,1,10,4,97,7,100,3,9,102,8,1,10,5,9,5,97,102,96,10,4,5,5,99,95,10,10,1,1 meta=165,163,164,166,168 ultimates=105,106 skills=0,3,0
-  lane=1  p3 愛麗絲 life=7/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
-    hand=134,134,51,47,134,54 deck=8,2,1,58,4,50,10,51,134,1,4,134,54,48,134,8,134,5,134 discard=49,49,48,8,10,4,55,10,53,10,4,5,7,1 meta=147,149,148 ultimates=56,57 skills=2,4,3
-PLACE_TOKEN 9
-PLACE_TOKEN 8
-PLACE_TOKEN 3
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 3
-MENU 2
-PLAY_BASIC 3
-PLAY_BASIC 2
-MENU 10
-# turn=83 player=2 supply=0,13,14,0,12,17,0,2,16,0 removed=7,4 rng=17456ca0cbf0167d
-  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
-    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=0  p1 山魯佐德 life=11/36 def=2/6 energy=0 cell=1 (命運：LV3移動牌（藍） LV2移動牌（藍） LV3攻擊牌（藍） )
-    hand=128,125,119,1,1,134 deck=10,134,4,2,7,8,4,120,7 discard=123,10,126,127,1,134,122,134,10,2,7,10,10,7,1,4,126,123,120,1,4,10 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=12/36 def=0/6 energy=0 cell=2 (火柴牌庫 0 張)
-    hand=3,2,1,1,8,4 deck=97,3 discard=8,10,10,103,7,101,8,8,103,103,98,96,4,7,8,7,3,8,8,99,6,10,2,8,7,104,1,10,4,97,7,100,3,9,102,8,1,10,5,9,5,97,102,96,10,4,5,5,99,95,10,10,1,1 meta=165,163,164,166,168 ultimates=105,106 skills=0,3,0
-  lane=1  p3 愛麗絲 life=7/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
-    hand=134,134,51,47,134,54 deck=8,2,1,58,4,50,10,51,134,1,4,134,54,48,134,8,134,5,134 discard=49,49,48,8,10,4,55,10,53,10,4,5,7,1 meta=147,149,148 ultimates=56,57 skills=2,4,3
-MENU 2
-PLAY_BASIC 6
-MENU 1
-PLAY_BASIC 3
-PLAY_BASIC 3
-PLAY_BASIC 1
-PLAY_BASIC 1
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION -1
 MENU 6
 BUY -2
-MENU 8
-MENU 6
-BUY 3
 MENU 10
-# turn=84 player=1 supply=0,13,13,0,12,17,0,2,16,0 removed=7,4 rng=718615f916c270a4
+# turn=72 player=1 supply=0,14,17,0,15,17,0,8,16,0 removed=7 rng=bc393ba01b038826
   lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
     hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=1  p1 山魯佐德 life=11/36 def=2/6 energy=0 cell=1 (命運：LV3移動牌（藍） LV2移動牌（藍） LV3攻擊牌（藍） )
-    hand=128,125,119,1,1,134 deck=10,134,4,2,7,8,4,120,7,134 discard=123,10,126,127,1,134,122,134,10,2,7,10,10,7,1,4,126,123,120,1,4,10 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=10/36 def=1/6 energy=0 cell=0 (火柴牌庫 7 張)
-    hand=97,5,7,97,8,10 deck=102,103,3,3,102,8,104,3,96,8,101,6,8,100,5,1,103,5,7,10,103,95,8,3,4,4,7,10,8,1,99,98,10,10,8,2,4,2,96,7,8,1,3,1,97,10,9,100,9,10,7,5,1,4,1,99,10,8 meta=165,163,164,166,168 ultimates=105,106 skills=0,2,0
-  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
-    hand=51,47,54 deck=2,10,1,8,50,4,1,51,5,8,58,48,54,4 discard=49,49,48,8,10,4,55,10,53,10,4,5,7,1 meta=147,149,148 ultimates=56,57 skills=2,4,3
+  lane=1  p1 山魯佐德 life=17/36 def=1/6 energy=0 cell=8 (命運：LV3防禦牌（藍） 玩家 3 的移動技能（藍） LV3防禦牌（藍） )
+    hand=134,126,1,120,2,10 deck=1,10,7,4,7,123,1,10,8,4,120,119,7,4,7,10,10,125,126,10 discard=123,2,129,10,1,1,134 lasting=122,4,1 meta=173,175,174 ultimates=128,130 skills=4,4,4
+  lane=1  p2 火柴女孩 life=19/36 def=0/6 energy=0 cell=10 (火柴牌庫 10 張)
+    hand=4,4,99,8,10,7 deck=96,9,97,2,1,7,10,5,10,4,1,10,7,10,8,1,100,103,97,103,101,1,8,100,3,10,2,95,8,1,102,10,10,4,6,8,1,10,1,7,102,103,8,96,4,5,99,7,97,98,4,9 meta=165,163,164,166,168 ultimates=104,105,106 skills=0,2,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+PLACE_TOKEN 10
+PLACE_TOKEN 8
+PLACE_TOKEN 9
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 6
+TAKE_ULTIMATE 3
+DRIFT -1
+KEEP_REVEALED 1
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 2
+DRIFT 1
+FLIP_TOKEN 2
+FLIP_TOKEN 0
+MENU 2
+PLAY_BASIC 1
+MENU 1
+PLAY_BASIC 1
+MENU 10
+# turn=73 player=2 supply=0,14,17,0,15,17,0,8,16,0 removed=7 rng=bc393ba01b038826
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=17/36 def=0/6 energy=0 cell=8 (命運：通用牌（藍） LV2移動牌（紅） LV3移動牌（紅） )
+    hand=10,126,125,10,10,7 deck=1,10,7,4,7,123,1,10,8,4,120,119,7,4 discard=123,2,129,10,1,1,122,4,126,10,120,1,134,2 meta=173,175,174 ultimates=128,130 skills=4,4,4
+  lane=1  p2 火柴女孩 life=14/36 def=0/6 energy=3 cell=10 (火柴牌庫 11 張)
+    hand=4,4,99,8,10,7,106 deck=96,9,97,2,1,7,10,5,10,4,1,10,7,10,8,1,100,103,97,103,101,1,8,100,3,10,2,95,8,1,102,10,10,4,6,8,1,10,1,7,102,103,8,96,4,5,99,7,97,98,4,9 meta=165,163,164,166,168 ultimates=104,105 skills=0,2,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+MENU 5
+CHOOSE_ULTIMATE 7
+CURSE 3
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 2
+TRADE_LIFE 2
+MENU 6
+BUY 5
+MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 3
+PLAY_BASIC 3
+PLAY_BASIC 2
+MOVE_DIRECTION -1
+MENU 6
+BUY 2
+MENU 6
+BUY 8
+MENU 2
+PLAY_BASIC 2
+PLAY_BASIC 1
+MENU 6
+BUY 2
+MENU 10
+# turn=74 player=1 supply=0,12,17,0,14,17,0,7,16,0 removed=7 rng=bc393ba01b038826
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=17/36 def=0/6 energy=0 cell=8 (命運：通用牌（藍） LV2移動牌（藍） LV3移動牌（藍） )
+    hand=10,126,125,10,10,7 deck=1,10,7,4,7,123,1,10,8,4,120,119,7,4,134,134,134 discard=123,2,129,10,1,1,122,4,126,10,120,1,2 meta=173,175,174 ultimates=128,130 skills=4,4,4
+  lane=1  p2 火柴女孩 life=10/36 def=3/6 energy=0 cell=3 (火柴牌庫 9 張)
+    hand=97,7,99,5,4,96 deck=96,9,97,2,1,7,10,5,10,4,1,10,7,10,8,1,100,103,97,103,101,1,8,100,3,10,2,95,8,1,102,10,10,4,6,8,1,10,1,7,102,103,8 discard=5,2,8,2,98,106,99,4,10,7,9,8,4,4 meta=165,163,164,166,168 ultimates=104,105 skills=0,2,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+PLACE_TOKEN -5
 PLACE_TOKEN 3
 PLACE_TOKEN 4
-PLACE_TOKEN 9
-MENU 5
-CHOOSE_ULTIMATE 1
-ERASE_SUPPLY 4
 MENU 4
 CHOOSE_SKILL 2
-PAY_BASIC 4
-FLIP_TOKEN 3
-MENU 1
-PLAY_BASIC 2
-MENU 10
-# turn=85 player=2 supply=0,13,13,0,12,17,0,2,16,0 removed=7,4 rng=33024960712e20fd
-  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
-    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=1  p1 山魯佐德 life=11/36 def=0/6 energy=0 cell=1 (命運：LV3攻擊牌（藍） LV1防禦牌（藍） LV3移動牌（紅） )
-    hand=134,7,120,4,8,7 deck=10,134,4,2 discard=123,10,126,127,1,122,10,2,7,10,10,7,1,4,126,123,120,1,4,10,125,134,128,119,1,1 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=1/36 def=0/6 energy=3 cell=0 (火柴牌庫 9 張)
-    hand=97,5,7,97,8,10 deck=10,8,8,99,1,10,7,103,1,8,1,5,102,10,1,8,8,6,101,96,100,96,8,7,3,10,3,5,2,10,104,3,103,98,2,1,7,100,97,95,8,10,9,8,103,3,5,99,102,9,7,10,3,1 discard=4,4,4,4 meta=165,163,164,166,168 ultimates=105,106 skills=0,2,0
-  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
-    hand=51,47,54 deck=2,10,1,8,50,4,1,51,5,8,58,48,54,4 discard=49,49,48,8,10,4,55,10,53,10,4,5,7,1 meta=147,149,148 ultimates=56,57 skills=2,4,3
-MENU 2
-PLAY_BASIC 2
-PLAY_BASIC 5
-MENU 6
-BUY -2
-MENU 8
+PAY_BASIC 6
 MENU 3
+PLAY_BASIC 4
+PLAY_BASIC 1
 PLAY_BASIC 2
-PLAY_BASIC 3
-MOVE_DIRECTION 1
+MOVE_DIRECTION -1
 MENU 6
 BUY 8
 MENU 10
-# turn=85 player=2 supply=0,13,13,0,12,17,0,1,16,0 removed=7,4 rng=33024960712e20fd
+# turn=75 player=2 supply=0,12,17,0,14,17,0,6,16,0 removed=7 rng=bc393ba01b038826
   lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
     hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
-  lane=1  p1 山魯佐德 life=11/36 def=0/6 energy=0 cell=1 (命運：LV3攻擊牌（藍） LV1防禦牌（藍） LV3移動牌（紅） )
-    hand=134,7,120,4,8,7 deck=10,134,4,2,134 discard=123,10,126,127,1,122,10,2,7,10,10,7,1,4,126,123,120,1,4,10,125,134,128,119,1,1 meta=173,175,174 ultimates=129,130 skills=4,4,3
-  lane=1  p2 火柴女孩 life=0/36 def=3/6 energy=0 cell=3 (火柴牌庫 8 張)
-    deck=10,8,8,99,1,10,7,103,1,8,1,5,102,10,1,8,8,6,101,96,100,96,8,7,3,10,3,5,2,10,104,3,103,98,2,1,7,100,97,95,8,10,9,8,103,3,5,99,102,9,7,10,1 discard=4,4,4,4,100,8,97,97,5,10,7,8,3 meta=165,163,164,166,168,167 ultimates=105,106 skills=0,0,0
-  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
-    hand=51,47,54 deck=2,10,1,8,50,4,1,51,5,8,58,48,54,4 discard=49,49,48,8,10,4,55,10,53,10,4,5,7,1 meta=147,149,148 ultimates=56,57 skills=2,4,3
-result easy teams 0 9 7 3 10 winner=1 turns=85 steps=1186 hash=24154d4410dce76c
+  lane=1  p1 山魯佐德 life=17/36 def=0/6 energy=0 cell=5 (命運：玩家 3 的防禦技能（藍） LV3攻擊牌（藍） LV1防禦牌（藍） )
+    hand=134,134,134,4,7,119 deck=1,10,7,4,7,123,1,10,8,4,120 discard=123,2,129,10,1,1,122,4,126,10,120,1,2,8,125,126,7,10,10,10 meta=173,175,174 ultimates=128,130 skills=4,4,4
+  lane=1  p2 火柴女孩 life=10/36 def=0/6 energy=0 cell=3 (火柴牌庫 9 張)
+    hand=97,7,99,5,4,96 deck=96,9,97,2,1,7,10,5,10,4,1,10,7,10,8,1,100,103,97,103,101,1,8,100,3,10,2,95,8,1,102,10,10,4,6,8,1,10,1,7,102,103,8 discard=5,2,8,2,98,106,99,4,10,7,9,8,4,4 meta=165,163,164,166,168 ultimates=104,105 skills=0,2,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 2
+PLAY_BASIC 4
+PLAY_BASIC 3
+MENU 8
+MENU 6
+BUY 2
+MENU 10
+# turn=76 player=1 supply=0,11,17,0,14,17,0,6,16,0 removed=7 rng=bc393ba01b038826
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=17/36 def=0/6 energy=0 cell=5 (命運：玩家 3 的防禦技能（藍） LV3攻擊牌（藍） LV1防禦牌（藍） )
+    hand=134,134,134,4,7,119 deck=1,10,7,4,7,123,1,10,8,4,120,134 discard=123,2,129,10,1,1,122,4,126,10,120,1,2,8,125,126,7,10,10,10 meta=173,175,174 ultimates=128,130 skills=4,4,4
+  lane=1  p2 火柴女孩 life=10/36 def=3/6 energy=0 cell=4 (火柴牌庫 8 張)
+    hand=8,103,102,7,1,10 deck=96,9,97,2,1,7,10,5,10,4,1,10,7,10,8,1,100,103,97,103,101,1,8,100,3,10,2,95,8,1,102,10,10,4,6,8,1 discard=5,2,8,2,98,106,99,4,10,7,9,8,4,4,2,97,99,96,7,4,5 meta=165,163,164,166,168 ultimates=104,105 skills=0,2,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+PLACE_TOKEN 8
+PLACE_TOKEN 4
+PLACE_TOKEN 5
+MENU 2
+PLAY_BASIC 2
+PLAY_BASIC 3
+PLAY_BASIC 2
+PLAY_BASIC 1
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 10
+# turn=77 player=2 supply=0,11,17,0,14,17,0,6,16,0 removed=7 rng=bc393ba01b038826
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=17/36 def=1/6 energy=0 cell=6 (命運：LV2移動牌（藍） LV1防禦牌（藍） LV2防禦牌（藍） )
+    hand=134,120,4,8,10,1 deck=1,10,7,4,7,123 discard=123,2,129,10,1,1,122,4,126,10,120,1,2,8,125,126,7,10,10,10,119,134,4,134,134,7 meta=173,175,174 ultimates=128,130 skills=4,4,4
+  lane=1  p2 火柴女孩 life=10/36 def=0/6 energy=9 cell=4 (火柴牌庫 8 張)
+    hand=8,103,102,7,1,10 deck=96,9,97,2,1,7,10,5,10,4,1,10,7,10,8,1,100,103,97,103,101,1,8,100,3,10,2,95,8,1,102,10,10,4,6,8,1 discard=5,2,8,2,98,106,99,4,10,7,9,8,4,4,2,97,99,96,7,4,5 meta=165,163,164,166,168 ultimates=104,105 skills=0,2,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 1
+RECYCLE_MATCHES 2
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 2
+RECYCLE_MATCHES 1
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 6
+BUY 3
+MENU 8
+MENU 6
+BUY 6
+MENU 1
+PLAY_BASIC 1
+MENU 6
+BUY 5
+MENU 6
+BUY 8
+MENU 10
+# turn=78 player=1 supply=0,11,16,0,13,16,0,5,16,0 removed=7 rng=bc393ba01b038826
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=12/36 def=0/6 energy=0 cell=6 (命運：LV2移動牌（藍） LV1防禦牌（藍） LV2防禦牌（藍） )
+    hand=134,120,4,8,10,1 deck=1,10,7,4,7,123,134 discard=123,2,129,10,1,1,122,4,126,10,120,1,2,8,125,126,7,10,10,10,119,4,7 meta=173,175,174 ultimates=128,130 skills=4,4,4
+  lane=1  p2 火柴女孩 life=12/36 def=0/6 energy=0 cell=5 (火柴牌庫 10 張)
+    hand=1,6,4,10,10,102 deck=96,9,97,2,1,7,10,5,10,4,1,10,7,10,8,1,100,103,97,103,101,1,8,100,3,10,2,95,8,1 discard=5,2,8,2,98,106,99,4,10,7,9,8,4,4,2,97,99,96,7,4,5,3,6,5,8,103,8,102,7,10,1,8 meta=165,163,164,166,168 ultimates=104,105 skills=0,2,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+PLACE_TOKEN 5
+PLACE_TOKEN 5
+PLACE_TOKEN 4
+MENU 1
+PLAY_BASIC 6
+PLAY_BASIC 5
+DRIFT -1
+MENU 3
+PLAY_BASIC 4
+MOVE_DIRECTION -1
+MENU 2
+PLAY_BASIC 3
+PLAY_BASIC 1
+MENU 6
+BUY -3
+MENU 10
+# turn=79 player=2 supply=0,11,16,0,13,16,0,5,16,0 removed=7 rng=bc393ba01b038826
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=12/36 def=1/6 energy=0 cell=5 (命運：LV2防禦牌（藍） LV2防禦牌（藍） LV1防禦牌（藍） )
+    hand=134,123,7,4,7,10 deck=1 discard=123,2,129,10,1,1,122,4,126,10,120,1,2,8,125,126,7,10,10,10,119,4,7,127,120,1,10,8,4,134 meta=173,175,174 ultimates=128,130 skills=4,4,3
+  lane=1  p2 火柴女孩 life=10/36 def=0/6 energy=3 cell=4 (火柴牌庫 10 張)
+    hand=1,6,4,10,10,102 deck=96,9,97,2,1,7,10,5,10,4,1,10,7,10,8,1,100,103,97,103,101,1,8,100,3,10,2,95,8,1 discard=5,2,8,2,98,106,99,4,10,7,9,8,4,4,2,97,99,96,7,4,5,3,6,5,8,103,8,102,7,10,1,8 meta=165,163,164,166,168 ultimates=104,105 skills=0,2,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 4
+RECYCLE_MATCHES 1
+MENU 6
+BUY 2
+MENU 8
+MENU 1
+PLAY_BASIC 4
+PLAY_BASIC 1
+MENU 6
+BUY -2
+MENU 2
+PLAY_BASIC 1
+PLAY_BASIC 1
+MENU 6
+BUY 8
+MENU 10
+# turn=80 player=1 supply=0,10,16,0,13,16,0,4,16,0 removed=7 rng=bc393ba01b038826
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=9/36 def=0/6 energy=0 cell=5 (命運：LV2防禦牌（藍） LV2防禦牌（藍） LV1防禦牌（藍） )
+    hand=134,123,7,4,7,10 deck=1,134 discard=123,2,129,10,1,1,122,4,126,10,120,1,2,8,125,126,7,10,10,10,119,4,7,127,120,1,10,8,4 meta=173,175,174 ultimates=128,130 skills=4,4,3
+  lane=1  p2 火柴女孩 life=11/36 def=4/6 energy=0 cell=4 (火柴牌庫 10 張)
+    hand=1,8,95,2,10,3 deck=96,9,97,2,1,7,10,5,10,4,1,10,7,10,8,1,100,103,97,103,101,1,8,100 discard=5,2,8,2,98,106,99,4,10,7,9,8,4,4,2,97,99,96,7,4,5,3,6,5,8,103,8,102,7,10,1,8,2,100,8,102,10,10,1,6,4 meta=165,163,164,166,168,167 ultimates=104,105 skills=0,0,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+PLACE_TOKEN 9
+PLACE_TOKEN -5
+PLACE_TOKEN 6
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 6
+MOVE_TOKEN 1
+PLACE_TOKEN 1
+MOVE_TOKEN 2
+PLACE_TOKEN 4
+MENU 2
+PLAY_BASIC 3
+MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 2
+MOVE_DIRECTION -1
+MENU 6
+BUY 2
+MENU 10
+# turn=81 player=2 supply=0,9,16,0,13,16,0,4,16,0 removed=7 rng=215fec89839d86db
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=9/36 def=2/6 energy=0 cell=3 (命運：LV1攻擊牌（藍） LV1防禦牌（藍） LV3防禦牌（藍） )
+    hand=134,1,10,2,1,4 deck=10,4,122,7,119,120,10,1,10,126,7,10,120,4,1,2,10,8,123,7,2,8,129,4,7,126,1,125,134,127 lasting=123,10,1 meta=173,175,174 ultimates=128,130 skills=4,4,3
+  lane=1  p2 火柴女孩 life=11/36 def=0/6 energy=4 cell=4 (火柴牌庫 10 張)
+    hand=1,8,95,2,10,3 deck=96,9,97,2,1,7,10,5,10,4,1,10,7,10,8,1,100,103,97,103,101,1,8,100 discard=5,2,8,2,98,106,99,4,10,7,9,8,4,4,2,97,99,96,7,4,5,3,6,5,8,103,8,102,7,10,1,8,2,100,8,102,10,10,1,6,4 meta=165,163,164,166,168,167 ultimates=104,105 skills=0,0,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+MENU 8
+MENU 3
+PLAY_BASIC 5
+PLAY_BASIC 2
+MOVE_DIRECTION -1
+MENU 6
+BUY 3
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 3
+MENU 10
+# turn=82 player=1 supply=0,9,15,0,13,16,0,4,16,0 removed=7 rng=215fec89839d86db
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=9/36 def=2/6 energy=0 cell=3 (命運：LV1攻擊牌（藍） LV1防禦牌（藍） LV3防禦牌（藍） )
+    hand=134,1,10,2,1,4 deck=10,4,122,7,119,120,10,1,10,126,7,10,120,4,1,2,10,8,123,7,2,8,129,4,7,126,1,125,134,127,134 lasting=123,10,1 meta=173,175,174 ultimates=128,130 skills=4,4,3
+  lane=1  p2 火柴女孩 life=11/36 def=0/6 energy=0 cell=1 (火柴牌庫 9 張)
+    hand=100,8,1,101,103,97 deck=96,9,97,2,1,7,10,5,10,4,1,10,7,10,8,1,100,103 discard=5,2,8,2,98,106,99,4,10,7,9,8,4,4,2,97,99,96,7,4,5,3,6,5,8,103,8,102,7,10,1,8,2,100,8,102,10,10,1,6,4,3,1,3,10,8,95,2 meta=165,163,164,166,168,167 ultimates=104,105 skills=0,0,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+PLACE_TOKEN 6
+PLACE_TOKEN 3
+PLACE_TOKEN 5
+MENU 3
+PLAY_BASIC 3
+MOVE_DIRECTION -1
+MENU 1
+PLAY_BASIC 3
+PLAY_BASIC 2
+PLAY_BASIC 2
+DRIFT -1
+FLIP_TOKEN 2
+MENU 2
+PLAY_BASIC 2
+MENU 6
+BUY -2
+MENU 10
+# turn=83 player=2 supply=0,9,15,0,13,16,0,4,16,0 removed=7 rng=215fec89839d86db
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=9/36 def=1/6 energy=0 cell=2 (命運：LV3防禦牌（藍） LV3攻擊牌（紅） LV2防禦牌（藍） )
+    hand=134,127,134,125,1,126 deck=10,4,122,7,119,120,10,1,10,126,7,10,120,4,1,2,10,8,123,7,2,8,129,4,7 discard=123,10,124,134,10,2,1,1,4 meta=173,175,174 ultimates=128,130 skills=4,3,3
+  lane=1  p2 火柴女孩 life=7/36 def=0/6 energy=4 cell=0 (火柴牌庫 9 張)
+    hand=100,8,1,101,103,97 deck=96,9,97,2,1,7,10,5,10,4,1,10,7,10,8,1,100,103 discard=5,2,8,2,98,106,99,4,10,7,9,8,4,4,2,97,99,96,7,4,5,3,6,5,8,103,8,102,7,10,1,8,2,100,8,102,10,10,1,6,4,3,1,3,10,8,95,2 meta=165,163,164,166,168,167 ultimates=104,105 skills=0,0,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+MENU 6
+BUY 2
+MENU 1
+PLAY_BASIC 3
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 6
+BUY 2
+MENU 8
+MENU 10
+# turn=84 player=1 supply=0,7,15,0,13,16,0,4,16,0 removed=7 rng=215fec89839d86db
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=9/36 def=1/6 energy=0 cell=2 (命運：LV3防禦牌（藍） LV3攻擊牌（藍） LV2防禦牌（藍） )
+    hand=134,127,134,125,1,126 deck=10,4,122,7,119,120,10,1,10,126,7,10,120,4,1,2,10,8,123,7,2,8,129,4,7,134 discard=123,10,124,134,10,2,1,1,4 meta=173,175,174 ultimates=128,130 skills=4,3,3
+  lane=1  p2 火柴女孩 life=6/36 def=0/6 energy=0 cell=1 (火柴牌庫 8 張)
+    hand=103,100,1,8,10,7 deck=96,9,97,2,1,7,10,5,10,4,1,10 discard=5,2,8,2,98,106,99,4,10,7,9,8,4,4,2,97,99,96,7,4,5,3,6,5,8,103,8,102,7,10,1,8,2,100,8,102,10,10,1,6,4,3,1,3,10,8,95,2,2,2,100,101,103,97,1,8 meta=165,163,164,166,168,167 ultimates=104,105 skills=0,0,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+PLACE_TOKEN 3
+PLACE_TOKEN -5
+PLACE_TOKEN 10
+MENU 1
+PLAY_BASIC 5
+DRIFT -1
+MENU 10
+# turn=85 player=2 supply=0,7,15,0,13,16,0,4,16,0 removed=7 rng=215fec89839d86db
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=9/36 def=0/6 energy=0 cell=2 (命運：LV3攻擊牌（藍） 玩家 3 的防禦技能（藍） 通用牌（藍） )
+    hand=134,7,4,129,8,2 deck=10,4,122,7,119,120,10,1,10,126,7,10,120,4,1,2,10,8,123,7 discard=123,10,124,10,2,1,1,4,134,127,134,125,126,1 meta=173,175,174 ultimates=128,130 skills=4,3,3
+  lane=1  p2 火柴女孩 life=5/36 def=0/6 energy=8 cell=0 (火柴牌庫 9 張)
+    hand=103,100,1,8,10,7 deck=96,9,97,2,1,7,10,5,10,4,1,10 discard=5,2,8,2,98,106,99,4,10,7,9,8,4,4,2,97,99,96,7,4,5,3,6,5,8,103,8,102,7,10,1,8,2,100,8,102,10,10,1,6,4,3,1,3,10,8,95,2,2,2,100,101,103,97,1,8 meta=165,163,164,166,168,167 ultimates=104,105 skills=0,0,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+MENU 3
+PLAY_BASIC 5
+PLAY_BASIC 4
+PLAY_BASIC 4
+MOVE_DIRECTION 1
+MENU 6
+BUY 2
+MENU 1
+PLAY_BASIC 3
+MENU 6
+BUY 3
+MENU 6
+BUY 8
+MENU 10
+# turn=86 player=1 supply=0,6,14,0,13,16,0,3,16,0 removed=7 rng=215fec89839d86db
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=9/36 def=0/6 energy=0 cell=2 (命運：LV3攻擊牌（藍） 玩家 3 的防禦技能（藍） 通用牌（藍） )
+    hand=134,7,4,129,8,2 deck=10,4,122,7,119,120,10,1,10,126,7,10,120,4,1,2,10,8,123,7 discard=123,10,124,10,2,1,1,4,134,127,134,125,126,1 meta=173,175,174 ultimates=128,130 skills=4,3,3
+  lane=1  p2 火柴女孩 life=3/36 def=0/6 energy=0 cell=4 (火柴牌庫 9 張)
+    hand=1,4,10,5,10,7 deck=96,9,97,2,1 discard=5,2,8,2,98,106,99,4,10,7,9,8,4,4,2,97,99,96,7,4,5,3,6,5,8,103,8,102,7,10,1,8,2,100,8,102,10,10,1,6,4,3,1,3,10,8,95,2,2,2,100,101,103,97,1,8,2,3,8,103,100,10,8,7,1,10 meta=165,163,164,166,168,167 ultimates=104,105 skills=0,0,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+PLACE_TOKEN 1
+PLACE_TOKEN 9
+PLACE_TOKEN 6
+MENU 3
+PLAY_BASIC 5
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 6
+BUY 8
+MENU 5
+CHOOSE_ULTIMATE 0
+MENU 5
+CHOOSE_ULTIMATE 3
+ERASE_SUPPLY 9
+# turn=86 player=1 supply=0,6,14,0,13,16,0,2,16,0 removed=7 rng=215fec89839d86db
+  lane=0  p0 小紅帽 life=0/30 def=0/6 energy=0 cell=5 (板載緩存：電流護盾 空 空)
+    hand=4,4,1,4,1,7 deck=13,7,7,4,7,1,15,8,18,7,8,18,7,20,12,4,1,12 discard=11,13,7,13,17,8,14 meta=137,135,136,138 ultimates=21,22 skills=0,4,4
+  lane=1  p1 山魯佐德 life=9/36 def=0/6 energy=0 cell=5 (命運：LV1攻擊牌（藍） LV3移動牌（藍） LV3防禦牌（藍） )
+    hand=134,4,2 deck=10,4,122,7,119,120,10,1,10,126,7,10,120,4,1,2,10,8,123,7 discard=123,10,124,10,2,1,1,4,134,127,134,125,126,1,8 play=8,7,129 meta=173,175,174 ultimates=128,130 skills=4,3,3
+  lane=1  p2 火柴女孩 life=0/36 def=0/6 energy=0 cell=4 (火柴牌庫 9 張)
+    hand=1,4,10,5,10,7 deck=96,9,97,2,1 discard=5,2,8,2,98,106,99,4,10,7,9,8,4,4,2,97,99,96,7,4,5,3,6,5,8,103,8,102,7,10,1,8,2,100,8,102,10,10,1,6,4,3,1,3,10,8,95,2,2,2,100,101,103,97,1,8,2,3,8,103,100,10,8,7,1,10 meta=165,163,164,166,168,167 ultimates=104,105 skills=0,0,0
+  lane=1  p3 愛麗絲 life=0/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=50,10,47,48 deck=10,1,4,53,54,4,5 discard=51,48,54,1,7,51,49,58,4 meta=147,149,148 ultimates=56,57 skills=3,4,4
+result easy teams 0 9 7 3 10 winner=1 turns=86 steps=1221 hash=6e35070ca0463b55

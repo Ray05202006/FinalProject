@@ -13,7 +13,7 @@ static uint32_t draw_number(uint64_t* state, uint32_t bound) {
 
 
 static int menu_weight(const game* g, int me, int32_t value) {
-    bool close = tf_distance(g, me, tf_enemy(g, me)) <= 1;
+    bool close = tf_same_lane(g, me, tf_enemy(g, me)) && tf_distance(g, me, tf_enemy(g, me)) <= 1;
     int energy = g->players[me].energy;
     switch (value) {
         case 0: return 0;
@@ -26,6 +26,7 @@ static int menu_weight(const game* g, int me, int32_t value) {
         case 7: return 3;
         case 8: return 10;
         case 9: return 3;
+        case 12: return tf_same_lane(g, me, tf_enemy(g, me)) ? 1 : 12;
         default: return 1;
     }
 }
@@ -131,6 +132,7 @@ static bool is_way_back(const game* g, int32_t value) {
         case TF_BUY:
         case TF_USE_POISON:
         case TF_USE_METAMORPHOSIS:
+        case TF_SWITCH_LANE:
         case TF_TENTACLE_FUEL: return true;
         case TF_PLAY_BASIC: return g->steps[g->step_count - 1].a == 0;
         default: return false;
