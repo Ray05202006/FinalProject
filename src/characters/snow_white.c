@@ -35,13 +35,10 @@ static void skill(game* g, int me, const tf_use* use) {
             tf_mill(g, enemy, use->level);
             tf_strike(g, me, 1, use->level + use->o);
             break;
-        case TF_DEFENSE: {
-            int count = tf_min(use->o, g->players[me].snow_white.poison.size);
-            if (count > 0 && tf_metas(&g->players[me], FALLEN_CALAMITY)) tf_then(g, TF_BURY_POISON, me, count, 0, 0);
-            else poison_discard(g, me, count);
+        case TF_DEFENSE:
+            tf_then(g, TF_HAND_OUT_POISON, me, use->o, 0, 0);
             tf_strike(g, me, 1, use->level);
             break;
-        }
         default:
             tf_then(g, TF_STEP_BESIDE, me, 0, 0, 0);
             tf_strike(g, me, use->level - 1 + use->o, use->level);
@@ -51,7 +48,19 @@ static void skill(game* g, int me, const tf_use* use) {
 
 static void after_use(game* g, int me) {
     if (g->use.slot == TF_ATTACK && g->use.dealt >= 2 && tf_metas(&g->players[me], CRYSTAL_COFFIN))
-        poison_discard(g, me, 1);
+        tf_offer(g, me, CRYSTAL_COFFIN, 0);
+}
+
+// Both effects put one poison card into the enemy's discard pile.
+static bool can_apply(const game* g, int me, tf_card card, int x) {
+    (void)card;
+    (void)x;
+    return g->players[me].snow_white.poison.size > 0 && g->players[tf_enemy(g, me)].life > 0;
+}
+static void apply(game* g, int me, tf_card card, int x) {
+    (void)card;
+    (void)x;
+    poison_discard(g, me, 1);
 }
 
 static void enemy_discarded(game* g, int me, int enemy, tf_card card, bool from_hand) {
@@ -62,7 +71,7 @@ static void enemy_discarded(game* g, int me, int enemy, tf_card card, bool from_
 
 static void passed(game* g, int me, int mover, tf_move_reason reason) {
     (void)mover;
-    if (reason == TF_BY_ACTION && tf_metas(&g->players[me], TOXIC_ECLIPSE)) poison_discard(g, me, 1);
+    if (reason == TF_BY_ACTION && tf_metas(&g->players[me], TOXIC_ECLIPSE)) tf_offer(g, me, TOXIC_ECLIPSE, 0);
 }
 
 static void ultimate(game* g, int me, tf_card card) {
@@ -100,6 +109,8 @@ const character_ops tf_snow_white = {
     .after_use = after_use,
     .enemy_discarded = enemy_discarded,
     .passed = passed,
+    .can_apply = can_apply,
+    .apply = apply,
     .ultimate = ultimate,
     .defeated = defeated,
     .status = status,
@@ -107,20 +118,28 @@ const character_ops tf_snow_white = {
 
 // ---------------------------------------------------------------- decisions
 
+// a: most poison cards
+bool tf_legal_hand_out_poison(const game* g, tf_step step, int32_t value) {
+    return value <= step.a && value <= g->players[step.player].snow_white.poison.size;
+}
+void tf_choose_hand_out_poison(game* g, tf_step step, int32_t value) {
+    if (value > 0 && tf_metas(&g->players[step.player], FALLEN_CALAMITY)) tf_then(g, TF_BURY_POISON, step.player, value, 0, 0);
+    else poison_discard(g, step.player, value);
+}
+
 // a: poison cards that the skill hands out
 bool tf_legal_bury_poison(const game* g, tf_step step, int32_t value) {
     (void)g;
-    (void)step;
-    (void)value;
-    return true;
+    return value <= step.a;
 }
 void tf_choose_bury_poison(game* g, tf_step step, int32_t value) {
-    if (value) {
+    if (value > 0) {
+        tf_pile* poison = &g->players[step.player].snow_white.poison;
         tf_pile* deck = &g->players[tf_enemy(g, step.player)].deck;
-        tf_push(deck, tf_take_top(&g->players[step.player].snow_white.poison));
+        tf_push(deck, tf_take(poison, poison->size - value));
         tf_shuffle(g, deck);
     }
-    poison_discard(g, step.player, step.a - value);
+    poison_discard(g, step.player, step.a - (value > 0 ? 1 : 0));
 }
 
 // a: cards that may still be chosen

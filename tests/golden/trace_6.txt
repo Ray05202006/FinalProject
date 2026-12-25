@@ -1,23 +1,28 @@
 game 6 9 1
-# turn=1 player=1 supply=12,18,18,12,18,18,12,18,18,18 rng=36fbefaa6fb125e4
+# turn=0 player=1 supply=6,12,12,6,12,12,6,12,12,12 rng=36fbefaa6fb125e4
   p0 美人魚 life=36/36 def=0/3 energy=0 cell=3 (觸手：4 )
     hand=4,7,86,1,7,4 deck=89,1,1,83,4,7 ultimates=92,93,94 skills=7,7,7
   p1 山魯佐德 life=36/36 def=0/6 energy=0 cell=5 (命運：)
     hand=125,7,122,1 deck=119,1,7,4,1,7,4,4 ultimates=128,129,130 skills=7,7,7
-PLACE_TOKEN 10
-PLACE_TOKEN 3
-PLACE_TOKEN -3
+MULLIGAN 0
+MULLIGAN 0
+# turn=1 player=1 supply=6,12,12,6,12,12,6,12,12,12 rng=36fbefaa6fb125e4
+  p0 美人魚 life=36/36 def=0/3 energy=0 cell=3 (觸手：4 )
+    hand=4,7,86,1,7,4 deck=89,1,1,83,4,7 ultimates=92,93,94 skills=7,7,7
+  p1 山魯佐德 life=36/36 def=0/6 energy=0 cell=5 (命運：)
+    hand=125,7,122,1 deck=119,1,7,4,1,7,4,4 ultimates=128,129,130 skills=7,7,7
+PLACE_TOKEN -2
+PLACE_TOKEN 9
+PLACE_TOKEN 6
 MENU 3
 PLAY_BASIC 2
 MOVE_DIRECTION -1
-MENU 1
-PLAY_BASIC 3
 MENU 10
-# turn=2 player=0 supply=12,18,18,12,18,18,12,18,18,18 rng=36fbefaa6fb125e4
-  p0 美人魚 life=35/36 def=0/3 energy=0 cell=3 (觸手：4 )
+# turn=2 player=0 supply=6,12,12,6,12,12,6,12,12,12 rng=36fbefaa6fb125e4
+  p0 美人魚 life=36/36 def=0/3 energy=0 cell=3 (觸手：4 )
     hand=4,7,86,1,7,4 deck=89,1,1,83,4,7 ultimates=92,93,94 skills=7,7,7
-  p1 山魯佐德 life=36/36 def=0/6 energy=0 cell=4 (命運：通用牌（藍） LV3攻擊牌（藍） 移動技能（藍） )
-    hand=4,4,7,1,4,7 deck=119,1 discard=125,122,7,1 ultimates=128,129,130 skills=7,7,7
+  p1 山魯佐德 life=36/36 def=0/6 energy=0 cell=4 (命運：防禦技能（藍） LV3移動牌（藍） LV3防禦牌（藍） )
+    hand=4,4,7,1,4,7 deck=119,1 discard=125,122,1,7 ultimates=128,129,130 skills=7,7,7
 MENU 2
 PLAY_BASIC 1
 PLAY_BASIC 5
@@ -36,14 +41,14 @@ BUY -3
 MENU 6
 BUY 1
 MENU 10
-# turn=3 player=1 supply=11,18,18,11,18,18,12,18,18,18 rng=36fbefaa6fb125e4
-  p0 美人魚 life=35/36 def=2/3 energy=0 cell=3 (觸手：3 )
+# turn=3 player=1 supply=5,12,12,5,12,12,6,12,12,12 rng=36fbefaa6fb125e4
+  p0 美人魚 life=36/36 def=2/3 energy=0 cell=3 (觸手：3 )
     hand=7,4,83,1,1,89 discard=7,4,90,1,86,4,4,1,7 ultimates=92,93,94 skills=7,7,6
-  p1 山魯佐德 life=35/36 def=0/6 energy=0 cell=4 (命運：通用牌（藍） LV3攻擊牌（藍） 移動技能（藍） )
-    hand=4,4,7,1,4,7 deck=119,1 discard=125,122,7,1 ultimates=128,129,130 skills=7,7,7
+  p1 山魯佐德 life=35/36 def=0/6 energy=0 cell=4 (命運：防禦技能（藍） LV3移動牌（藍） LV3防禦牌（藍） )
+    hand=4,4,7,1,4,7 deck=119,1 discard=125,122,1,7 ultimates=128,129,130 skills=7,7,7
 PLACE_TOKEN 4
-PLACE_TOKEN 8
-PLACE_TOKEN 6
+PLACE_TOKEN 7
+PLACE_TOKEN 4
 MENU 1
 PLAY_BASIC 4
 MENU 2
@@ -61,11 +66,11 @@ PLAY_BASIC 2
 PLAY_BASIC 1
 MOVE_DIRECTION -1
 MENU 10
-# turn=4 player=0 supply=10,18,18,10,18,18,12,18,18,18 rng=a195a45c672ef6e0
-  p0 美人魚 life=35/36 def=0/3 energy=0 cell=3 (觸手：3 )
+# turn=4 player=0 supply=4,12,12,4,12,12,6,12,12,12 rng=a195a45c672ef6e0
+  p0 美人魚 life=36/36 def=0/3 energy=0 cell=3 (觸手：3 )
     hand=7,4,83,1,1,89 discard=7,4,90,1,86,4,4,1,7 ultimates=92,93,94 skills=7,7,6
-  p1 山魯佐德 life=35/36 def=3/6 energy=0 cell=2 (命運：LV1防禦牌（藍） LV2移動牌（藍） LV3防禦牌（藍） )
-    hand=1,119,122,1,125,1 deck=120,1,4,7,7,7,4,4,4 ultimates=128,129,130 skills=6,7,7
+  p1 山魯佐德 life=35/36 def=3/6 energy=0 cell=2 (命運：LV1防禦牌（藍） LV1移動牌（藍） LV1防禦牌（藍） )
+    hand=1,119,122,7,125,1 deck=120,1,4,7,1,7,4,4,4 ultimates=128,129,130 skills=6,7,7
 MENU 4
 CHOOSE_SKILL 6
 PAY_BASIC 1
@@ -80,427 +85,638 @@ PLAY_BASIC 1
 MENU 6
 BUY -3
 MENU 10
-# turn=5 player=1 supply=10,18,18,10,18,18,12,18,18,18 rng=e6d5c63adc8c3c1b
-  p0 美人魚 life=35/36 def=1/3 energy=0 cell=3 (觸手：2 )
+# turn=5 player=1 supply=4,12,12,4,12,12,6,12,12,12 rng=e6d5c63adc8c3c1b
+  p0 美人魚 life=36/36 def=1/3 energy=0 cell=3 (觸手：2 )
     hand=7,4,89,1,1,90 deck=1,86,7,7,4,83,4,4,90,1 meta=161 ultimates=92,93,94 skills=7,7,4
-  p1 山魯佐德 life=35/36 def=0/6 energy=0 cell=2 (命運：LV1防禦牌（藍） LV2移動牌（藍） LV3防禦牌（藍） )
-    hand=1,119,122,1,125,1 deck=120,1,4,7,7,7,4,4,4 ultimates=128,129,130 skills=6,7,7
+  p1 山魯佐德 life=35/36 def=0/6 energy=0 cell=2 (命運：LV1防禦牌（藍） LV1移動牌（藍） LV1防禦牌（藍） )
+    hand=1,119,122,7,125,1 deck=120,1,4,7,1,7,4,4,4 ultimates=128,129,130 skills=6,7,7
 PLACE_TOKEN 8
-PLACE_TOKEN 4
+PLACE_TOKEN 5
 PLACE_TOKEN 2
 MENU 4
 CHOOSE_SKILL 2
 PAY_BASIC 6
 FLIP_TOKEN 1
 MENU 1
-PLAY_BASIC 3
 PLAY_BASIC 1
-MENU 10
-# turn=6 player=0 supply=10,18,18,10,18,18,12,18,18,18 rng=e6d5c63adc8c3c1b
-  p0 美人魚 life=32/36 def=0/3 energy=0 cell=3 (觸手：2 )
-    hand=7,4,89,1,1,90 deck=1,86,7,7,4,83,4,4,90,1 meta=161 ultimates=92,93,94 skills=7,7,4
-  p1 山魯佐德 life=35/36 def=0/6 energy=0 cell=2 (命運：LV2移動牌（紅） LV1防禦牌（藍） LV2攻擊牌（藍） )
-    hand=4,4,4,7,7,7 deck=120,1,4 discard=122,125,119,1,1,1 ultimates=128,129,130 skills=6,7,7
 MENU 4
 CHOOSE_SKILL 3
-PAY_BASIC 1
+PAY_BASIC 2
+KEEP_REVEALED 1
+MENU 10
+# turn=6 player=0 supply=4,12,12,4,12,12,6,12,12,12 rng=e6d5c63adc8c3c1b
+  p0 美人魚 life=33/36 def=0/3 energy=0 cell=3 (觸手：2 )
+    hand=7,4,89,1,1,90 deck=1,86,7,7,4,83,4,4,90,1 meta=161 ultimates=92,93,94 skills=7,7,4
+  p1 山魯佐德 life=35/36 def=0/6 energy=0 cell=2 (命運：LV2移動牌（紅） LV2防禦牌（藍） LV2攻擊牌（藍） )
+    hand=4,4,4,7,1,7 deck=120,1,4 discard=122,119,1,1,125,7 ultimates=128,129,130 skills=6,7,7
+MENU 8
+TENTACLE_FUEL 1
 MOVE_TENTACLE 1
-MENU 2
-PLAY_BASIC 1
 MENU 1
-PLAY_BASIC 2
-PLAY_BASIC 1
+PLAY_BASIC 4
+PLAY_BASIC 3
 MENU 6
 BUY -1
-MENU 6
-BUY 1
-MENU 10
-# turn=7 player=1 supply=9,18,18,10,18,18,12,18,18,18 rng=e6d5c63adc8c3c1b
-  p0 美人魚 life=31/36 def=1/3 energy=0 cell=3 (觸手：3 )
-    hand=1,90,4,4,83,4 deck=1,86,7,7 discard=84,1,90,89,7,4,1,1 meta=161 ultimates=92,93,94 skills=6,7,4
-  p1 山魯佐德 life=33/36 def=0/6 energy=0 cell=2 (命運：LV2移動牌（藍） LV1防禦牌（藍） LV2攻擊牌（藍） )
-    hand=4,4,4,7,7,7 deck=120,1,4 discard=122,125,119,1,1,1 ultimates=128,129,130 skills=6,7,7
-PLACE_TOKEN -3
-PLACE_TOKEN 1
-PLACE_TOKEN -3
 MENU 2
 PLAY_BASIC 1
+MENU 10
+# turn=7 player=1 supply=4,12,12,4,12,12,6,12,12,12 rng=e6d5c63adc8c3c1b
+  p0 美人魚 life=32/36 def=1/3 energy=0 cell=3 (觸手：3 )
+    hand=1,90,4,4,83,4 deck=1,86,7,7 discard=7,84,89,90,1,1,4 meta=161 ultimates=92,93,94 skills=6,7,4
+  p1 山魯佐德 life=33/36 def=0/6 energy=0 cell=2 (命運：LV2移動牌（藍） LV2防禦牌（藍） LV2攻擊牌（藍） )
+    hand=4,4,4,7,1,7 deck=120,1,4 discard=122,119,1,1,125,7 ultimates=128,129,130 skills=6,7,7
+PLACE_TOKEN -3
+PLACE_TOKEN -1
+PLACE_TOKEN -3
+MENU 1
+PLAY_BASIC 5
+MENU 2
+PLAY_BASIC 2
+PLAY_BASIC 2
 PLAY_BASIC 1
-PLAY_BASIC 1
-MENU 6
-BUY 2
 MENU 3
-PLAY_BASIC 3
 PLAY_BASIC 2
 PLAY_BASIC 1
 MOVE_DIRECTION 1
 MENU 6
-BUY 10
-MENU 6
-BUY 7
+BUY 6
 MENU 10
-# turn=8 player=0 supply=9,17,18,10,18,18,11,18,18,17 rng=8dde6e5fd29f0541
-  p0 美人魚 life=31/36 def=0/3 energy=0 cell=3 (觸手：3 )
-    hand=1,90,4,4,83,4 deck=1,86,7,7 discard=84,1,90,89,7,4,1,1 meta=161 ultimates=92,93,94 skills=6,7,4
-  p1 山魯佐德 life=33/36 def=3/6 energy=0 cell=5 (命運：移動技能（藍） LV1攻擊牌（藍） 移動技能（藍） )
-    hand=4,1,120,1,125,7 deck=1,10,4,4,119,7,2,7,1,122,7,4 ultimates=128,129,130 skills=6,7,7
-MENU 10
-# turn=9 player=1 supply=9,17,18,10,18,18,11,18,18,17 rng=96af9ccb49675252
-  p0 美人魚 life=31/36 def=0/3 energy=0 cell=3 (觸手：3 )
-    hand=7,7,86,1,4,89 deck=4,7,1,90,83,1,90,1,1,4,4,84 meta=161 ultimates=92,93,94 skills=6,7,4
-  p1 山魯佐德 life=33/36 def=3/6 energy=0 cell=5 (命運：移動技能（藍） LV1攻擊牌（藍） 移動技能（藍） )
-    hand=4,1,120,1,125,7 deck=1,10,4,4,119,7,2,7,1,122,7,4 ultimates=128,129,130 skills=6,7,7
-PLACE_TOKEN 1
-PLACE_TOKEN 3
-PLACE_TOKEN 5
-MENU 3
-PLAY_BASIC 6
-MOVE_DIRECTION -1
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 2
-FLIP_TOKEN 1
-FLIP_TOKEN 0
+# turn=8 player=0 supply=4,12,12,4,12,11,6,12,12,12 rng=516f7aecd40a0d17
+  p0 美人魚 life=32/36 def=0/3 energy=0 cell=3 (觸手：3 )
+    hand=1,90,4,4,83,4 deck=1,86,7,7 discard=7,84,89,90,1,1,4 meta=161 ultimates=92,93,94 skills=6,7,4
+  p1 山魯佐德 life=33/36 def=3/6 energy=0 cell=4 (命運：移動技能（藍） 攻擊技能（藍） 移動技能（藍） )
+    hand=4,1,120,1,119,7 deck=1,7,7,4,6,1,125,122,4,4 ultimates=128,129,130 skills=6,7,7
 MENU 2
-PLAY_BASIC 1
-MENU 1
-PLAY_BASIC 1
-MENU 6
-BUY 10
-MENU 6
-BUY 1
-MENU 10
-# turn=10 player=0 supply=8,17,18,10,18,18,11,18,18,16 rng=96af9ccb49675252
-  p0 美人魚 life=27/36 def=0/3 energy=0 cell=3 (觸手：3 )
-    hand=7,7,86,1,4,89 deck=4,7,1,90,83,1,90,1,1,4,4,84 meta=161 ultimates=92,93,94 skills=6,7,4
-  p1 山魯佐德 life=33/36 def=1/6 energy=0 cell=4 (命運：LV1攻擊牌（紅） LV3攻擊牌（藍） LV2防禦牌（藍） )
-    hand=4,7,122,1,7,2 deck=1,10,4,4,119,7 discard=10,1,125,7,120,1,4,1 ultimates=128,129,130 skills=6,7,7
-MENU 1
-PLAY_BASIC 4
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 1
-MOVE_TENTACLE 1
-MENU 8
-TENTACLE_FUEL 1
-MOVE_TENTACLE 1
-MENU 2
-PLAY_BASIC 2
-MENU 6
-BUY 1
-MENU 6
-BUY 1
-MENU 10
-# turn=11 player=1 supply=6,17,18,10,18,18,11,18,18,16 rng=96af9ccb49675252
-  p0 美人魚 life=27/36 def=1/3 energy=0 cell=3 (觸手：5 )
-    hand=4,4,1,1,90,1 deck=4,7,1,90,83 discard=7,1,1,86,84,1,89,7,4 meta=161 ultimates=92,93,94 skills=6,7,4
-  p1 山魯佐德 life=33/36 def=0/6 energy=0 cell=4 (命運：LV1攻擊牌（藍） LV3攻擊牌（藍） LV2防禦牌（藍） )
-    hand=4,7,122,1,7,2 deck=1,10,4,4,119,7 discard=10,1,125,7,120,1,4,1 ultimates=128,129,130 skills=6,7,7
-PLACE_TOKEN 10
-PLACE_TOKEN 8
-PLACE_TOKEN 7
-MENU 1
 PLAY_BASIC 6
 PLAY_BASIC 4
+PLAY_BASIC 3
 MENU 4
 CHOOSE_SKILL 3
 PAY_BASIC 1
-MOVE_TOKEN 1
+MENU 6
+BUY 4
+MENU 10
+# turn=9 player=1 supply=4,12,12,3,12,11,6,12,12,12 rng=5a40a9584ad25a28
+  p0 美人魚 life=32/36 def=3/3 energy=0 cell=3 (觸手：3 )
+    hand=7,7,86,1,4,4 deck=1,84,89,1,4,83,4,1,4,7,90,90 meta=161 ultimates=92,93,94 skills=6,7,4
+  p1 山魯佐德 life=33/36 def=1/6 energy=0 cell=4 (命運：移動技能（藍） 攻擊技能（藍） 移動技能（藍） )
+    hand=4,1,120,1,119,7 deck=1,7,7,4,6,1,125,122,4,4 ultimates=128,129,130 skills=6,7,7
 PLACE_TOKEN 9
-MENU 3
-PLAY_BASIC 2
-PLAY_BASIC 1
-MOVE_DIRECTION -1
-MENU 6
-BUY 8
-MENU 6
-BUY -1
-MENU 10
-# turn=12 player=0 supply=6,17,18,10,18,18,11,17,18,16 rng=96af9ccb49675252
-  p0 美人魚 life=25/36 def=0/3 energy=0 cell=3 (觸手：5 )
-    hand=4,4,1,1,90,1 deck=4,7,1,90,83 discard=7,1,1,86,84,1,89,7,4 meta=161 ultimates=92,93,94 skills=6,7,4
-  p1 山魯佐德 life=33/36 def=1/6 energy=0 cell=2 (命運：LV3移動牌（藍） LV2移動牌（藍） LV1移動牌（藍） )
-    hand=7,119,4,4,10,1 discard=10,1,125,7,120,1,4,1,8,120,2,1,7,7 lasting=122,4,1 meta=173 ultimates=128,129,130 skills=4,7,7
+PLACE_TOKEN 5
+PLACE_TOKEN 3
 MENU 1
-PLAY_BASIC 6
-PLAY_BASIC 3
-PLAY_BASIC 3
-MENU 2
+PLAY_BASIC 4
 PLAY_BASIC 2
+MENU 2
 PLAY_BASIC 1
+MENU 3
+PLAY_BASIC 3
+MOVE_DIRECTION -1
 MENU 6
 BUY 2
 MENU 6
-BUY -1
+BUY 7
 MENU 10
-# turn=13 player=1 supply=6,16,18,10,18,18,11,17,18,16 rng=7a2738633e0f13a2
-  p0 美人魚 life=25/36 def=2/3 energy=0 cell=3 (觸手：5 )
-    hand=83,90,1,7,4,1 deck=4,7,90,84,86,4,7,84,4,89,1,1,1,2,1,1 meta=161,159 ultimates=92,93,94 skills=4,7,4
-  p1 山魯佐德 life=31/36 def=0/6 energy=0 cell=2 (命運：LV3移動牌（藍） LV2移動牌（藍） LV1移動牌（藍） )
-    hand=7,119,4,4,10,1 discard=10,1,125,7,120,1,4,1,8,120,2,1,7,7 lasting=122,4,1 meta=173 ultimates=128,129,130 skills=4,7,7
-PLACE_TOKEN 10
-PLACE_TOKEN 10
-PLACE_TOKEN 9
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 6
-FLIP_TOKEN 2
+# turn=10 player=0 supply=4,11,12,3,12,11,5,12,12,12 rng=5a40a9584ad25a28
+  p0 美人魚 life=32/36 def=0/3 energy=0 cell=3 (觸手：3 )
+    hand=7,7,86,1,4,4 deck=1,84,89,1,4,83,4,1,4,7,90,90 meta=161 ultimates=92,93,94 skills=6,7,4
+  p1 山魯佐德 life=33/36 def=1/6 energy=0 cell=4 (命運：LV3移動牌（藍） LV2防禦牌（藍） LV3攻擊牌（藍） )
+    hand=4,4,122,125,1,6 deck=1,7,7,4 discard=2,7,120,119,1,1,4,7 ultimates=128,129,130 skills=6,7,7
 MENU 1
 PLAY_BASIC 4
+MENU 6
+BUY 4
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 4
+RIDE_TENTACLE 0
+MENU 2
+PLAY_BASIC 3
+MENU 3
+PLAY_BASIC 1
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+PICK_TENTACLE 1
+MOVE_TENTACLE 1
+MENU 6
+BUY 8
+MENU 10
+# turn=11 player=1 supply=4,11,12,2,12,11,5,11,12,12 rng=5a40a9584ad25a28
+  p0 美人魚 life=32/36 def=1/3 energy=0 cell=5 (觸手：4 )
+    hand=90,90,7,4,1,4 deck=1,84,89,1,4,83 discard=4,8,1,86,4,4,7,7 meta=161 ultimates=92,93,94 skills=6,7,4
+  p1 山魯佐德 life=33/36 def=0/6 energy=0 cell=4 (命運：LV3移動牌（藍） LV2防禦牌（藍） LV3攻擊牌（藍） )
+    hand=4,4,122,125,1,6 deck=1,7,7,4 discard=2,7,120,119,1,1,4,7 ultimates=128,129,130 skills=6,7,7
+PLACE_TOKEN 1
+PLACE_TOKEN 7
+PLACE_TOKEN 4
+MENU 1
+PLAY_BASIC 5
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 5
+MOVE_TOKEN 3
+PLACE_TOKEN -2
+MENU 2
+PLAY_BASIC 1
+PLAY_BASIC 1
+MENU 6
+BUY -1
+MENU 6
+BUY 1
+MENU 10
+# turn=12 player=0 supply=3,11,12,2,12,11,5,11,12,12 rng=6311d7c3c19aa739
+  p0 美人魚 life=32/36 def=0/3 energy=0 cell=5 (觸手：4 )
+    hand=90,90,7,4,1,4 deck=1,84,89,1,4,83 discard=4,8,1,86,4,4,7,7 meta=161 ultimates=92,93,94 skills=6,7,4
+  p1 山魯佐德 life=33/36 def=5/6 energy=0 cell=4 (命運：LV1攻擊牌（藍） LV1移動牌（藍） 防禦技能（藍） )
+    hand=4,7,7,1,4,120 deck=7,2,4,1,119,1,120,1,1,7,4,125 lasting=122,6,3 meta=173 ultimates=128,129,130 skills=4,7,7
+MENU 1
+PLAY_BASIC 5
+MENU 8
+TENTACLE_FUEL 0
+MENU 3
+PLAY_BASIC 3
+MOVE_DIRECTION -1
+MENU 6
+BUY 1
+MENU 2
+PLAY_BASIC 3
+PLAY_BASIC 3
+MENU 6
+BUY -1
+MENU 10
+# turn=13 player=1 supply=2,11,12,2,12,11,5,11,12,12 rng=6311d7c3c19aa739
+  p0 美人魚 life=32/36 def=2/3 energy=0 cell=5 (觸手：4 )
+    hand=83,4,1,89,84,1 discard=4,8,1,86,4,4,7,7,1,84,90,90,1,7,4,4 meta=161,159 ultimates=92,93,94 skills=4,7,4
+  p1 山魯佐德 life=33/36 def=4/6 energy=0 cell=4 (命運：LV1攻擊牌（藍） LV1移動牌（藍） 防禦技能（藍） )
+    hand=4,7,7,1,4,120 deck=7,2,4,1,119,1,120,1,1,7,4,125 lasting=122,6,3 meta=173 ultimates=128,129,130 skills=4,7,7
+PLACE_TOKEN 2
+PLACE_TOKEN -3
+PLACE_TOKEN 3
+MENU 1
+PLAY_BASIC 4
+MENU 10
+# turn=14 player=0 supply=2,11,12,2,12,11,5,11,12,12 rng=6311d7c3c19aa739
+  p0 美人魚 life=32/36 def=0/3 energy=0 cell=5 (觸手：4 )
+    hand=83,4,1,89,84,1 discard=4,8,1,86,4,4,7,7,1,84,90,90,1,7,4,4 meta=161,159 ultimates=92,93,94 skills=4,7,4
+  p1 山魯佐德 life=33/36 def=0/6 energy=0 cell=4 (命運：LV2攻擊牌（藍） 移動技能（藍） LV3攻擊牌（藍） )
+    hand=125,4,7,1,1,120 deck=7,2,4,1,119,1 discard=122,6,4,7,7,4,120,1 meta=173 ultimates=128,129,130 skills=4,7,7
+MENU 1
+PLAY_BASIC 6
+PLAY_BASIC 3
+MENU 10
+# turn=15 player=1 supply=2,11,12,2,12,11,5,11,12,12 rng=5d9ed3fb32b6d4f2
+  p0 美人魚 life=32/36 def=0/3 energy=0 cell=5 (觸手：4 )
+    hand=86,4,1,7,8,83 deck=7,4,7,84,4,1,1,1,4,89,1,4,90,90,4,84 meta=161,159 ultimates=92,93,94 skills=4,7,4
+  p1 山魯佐德 life=31/36 def=0/6 energy=0 cell=4 (命運：LV2攻擊牌（藍） 移動技能（藍） LV3攻擊牌（藍） )
+    hand=125,4,7,1,1,120 deck=7,2,4,1,119,1 discard=122,6,4,7,7,4,120,1 meta=173 ultimates=128,129,130 skills=4,7,7
+PLACE_TOKEN -1
+PLACE_TOKEN -1
+PLACE_TOKEN 10
 MENU 2
 PLAY_BASIC 2
-PLAY_BASIC 2
-MENU 10
-# turn=14 player=0 supply=6,16,18,10,18,18,11,17,18,16 rng=74b4349aaf2b415b
-  p0 美人魚 life=24/36 def=0/3 energy=0 cell=3 (觸手：5 )
-    hand=83,90,1,7,4,1 deck=4,7,90,84,86,4,7,84,4,89,1,1,1,2,1,1 meta=161,159 ultimates=92,93,94 skills=4,7,4
-  p1 山魯佐德 life=31/36 def=2/6 energy=0 cell=2 (命運：通用牌（藍） 通用牌（紅） LV3移動牌（藍） )
-    hand=4,7,1,7,4,10 deck=7,125,119,1,10,4,4,1,2,120,122,1,7,8,1,120 meta=173 ultimates=128,129,130 skills=4,7,7
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 4
+FLIP_TOKEN 2
+FLIP_TOKEN 0
+MENU 1
+PLAY_BASIC 3
 MENU 4
 CHOOSE_SKILL 1
-PAY_BASIC 6
-MENU 1
+PAY_BASIC 2
+KEEP_REVEALED 1
+MENU 6
+BUY 10
+MENU 10
+# turn=16 player=0 supply=2,11,12,2,12,11,5,11,12,11 rng=5d9ed3fb32b6d4f2
+  p0 美人魚 life=27/36 def=0/3 energy=0 cell=5 (觸手：4 )
+    hand=86,4,1,7,8,83 deck=7,4,7,84,4,1,1,1,4,89,1,4,90,90,4,84 meta=161,159 ultimates=92,93,94 skills=4,7,4
+  p1 山魯佐德 life=31/36 def=1/6 energy=0 cell=4 (命運：攻擊技能（紅） 攻擊技能（紅） 通用牌（藍） )
+    hand=1,119,1,4,2,7 discard=122,6,4,7,7,4,120,1,10,4,120,1,1,125,7 meta=173 ultimates=128,129,130 skills=4,7,7
+MENU 2
 PLAY_BASIC 2
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 2
+MENU 8
+TENTACLE_FUEL 2
+MOVE_TENTACLE 1
 MENU 8
 TENTACLE_FUEL 2
 MOVE_TENTACLE -1
-MENU 2
-PLAY_BASIC 2
-MENU 6
-BUY 10
-MENU 10
-# turn=15 player=1 supply=6,16,18,10,18,18,11,17,18,15 rng=74b4349aaf2b415b
-  p0 美人魚 life=24/36 def=1/3 energy=0 cell=3 (觸手：4 )
-    hand=1,1,2,1,1,1 deck=4,7,90,84,86,4,7,84,4,89 discard=7,10,90,83,1,1,4 meta=161,159 ultimates=92,93,94 skills=4,7,4
-  p1 山魯佐德 life=30/36 def=0/6 energy=0 cell=2 (命運：通用牌（藍） 通用牌（藍） LV3移動牌（藍） )
-    hand=4,7,1,7,4,10 deck=7,125,119,1,10,4,4,1,2,120,122,1,7,8,1,120 meta=173 ultimates=128,129,130 skills=4,7,7
-PLACE_TOKEN -1
-PLACE_TOKEN 1
-PLACE_TOKEN 1
-MENU 1
-PLAY_BASIC 6
-PLAY_BASIC 3
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 2
-MOVE_DIRECTION 1
-MENU 6
-BUY -1
-MENU 2
-PLAY_BASIC 2
-PLAY_BASIC 1
-MENU 6
-BUY 10
-MENU 10
-# turn=16 player=0 supply=6,16,18,10,18,18,11,17,18,14 rng=74b4349aaf2b415b
-  p0 美人魚 life=23/36 def=0/3 energy=0 cell=3 (觸手：4 )
-    hand=1,1,2,1,1,1 deck=4,7,90,84,86,4,7,84,4,89 discard=7,10,90,83,1,1,4 meta=161,159 ultimates=92,93,94 skills=4,7,4
-  p1 山魯佐德 life=30/36 def=2/6 energy=0 cell=4 (命運：攻擊技能（藍） LV1攻擊牌（藍） LV1攻擊牌（藍） )
-    hand=120,1,8,7,1,122 deck=7,125,119,1,10,4,4,1,2,120 discard=121,10,10,1,7,7,4,4 meta=173 ultimates=128,129,130 skills=3,7,7
-MENU 1
-PLAY_BASIC 4
-PLAY_BASIC 4
-PLAY_BASIC 3
-PLAY_BASIC 2
-PLAY_BASIC 2
-PLAY_BASIC 1
-MENU 6
-BUY 3
-MENU 6
-BUY 4
-MENU 10
-# turn=17 player=1 supply=6,16,17,9,18,18,11,17,18,14 rng=74b4349aaf2b415b
-  p0 美人魚 life=23/36 def=0/3 energy=0 cell=3 (觸手：4 )
-    hand=89,4,84,7,4,86 deck=4,7,90,84 discard=7,10,90,83,1,1,4,3,4,1,1,2,1,1,1 meta=161,159 ultimates=92,93,94 skills=4,7,4
-  p1 山魯佐德 life=25/36 def=0/6 energy=0 cell=4 (命運：攻擊技能（藍） LV1攻擊牌（藍） LV1攻擊牌（藍） )
-    hand=120,1,8,7,1,122 deck=7,125,119,1,10,4,4,1,2,120 discard=121,10,10,1,7,7,4,4 meta=173 ultimates=128,129,130 skills=3,7,7
-PLACE_TOKEN 10
-PLACE_TOKEN 8
-PLACE_TOKEN 4
-MENU 1
-PLAY_BASIC 5
-PLAY_BASIC 2
-MENU 6
-BUY -3
-MENU 3
-PLAY_BASIC 2
-PLAY_BASIC 2
-MOVE_DIRECTION -1
-MENU 6
-BUY 2
-MENU 10
-# turn=18 player=0 supply=6,15,17,9,18,18,11,17,18,14 rng=74b4349aaf2b415b
-  p0 美人魚 life=21/36 def=0/3 energy=0 cell=3 (觸手：4 )
-    hand=89,4,84,7,4,86 deck=4,7,90,84 discard=7,10,90,83,1,1,4,3,4,1,1,2,1,1,1 meta=161,159 ultimates=92,93,94 skills=4,7,4
-  p1 山魯佐德 life=25/36 def=0/6 energy=0 cell=1 (命運：通用牌（藍） LV2移動牌（藍） LV1防禦牌（藍） )
-    hand=120,2,1,4,4,10 deck=7,125,119,1 discard=121,10,10,1,7,7,4,4,126,2,120,122,1,1,8,7 meta=173 ultimates=128,129,130 skills=3,7,6
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 4
-MOVE_TENTACLE 1
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 1
-RIDE_TENTACLE 0
-MENU 2
-PLAY_BASIC 2
 MENU 6
 BUY 1
 MENU 10
-# turn=19 player=1 supply=5,15,17,9,18,18,11,17,18,14 rng=6f4130d220476f14
-  p0 美人魚 life=21/36 def=1/3 energy=0 cell=3 (觸手：5 )
-    hand=84,90,7,4,1,90 deck=1,89,84,4,1,7,1,10,83,7,1,4,4,1,1,2,1,4,3,86 meta=161,159 ultimates=92,93,94 skills=4,7,4
-  p1 山魯佐德 life=25/36 def=0/6 energy=0 cell=1 (命運：通用牌（藍） LV2移動牌（藍） LV1防禦牌（藍） )
-    hand=120,2,1,4,4,10 deck=7,125,119,1 discard=121,10,10,1,7,7,4,4,126,2,120,122,1,1,8,7 meta=173 ultimates=128,129,130 skills=3,7,6
-PLACE_TOKEN -2
+# turn=17 player=1 supply=1,11,12,2,12,11,5,11,12,11 rng=5d9ed3fb32b6d4f2
+  p0 美人魚 life=25/36 def=1/3 energy=0 cell=5 (觸手：4 )
+    hand=84,4,90,90,4,1 deck=7,4,7,84,4,1,1,1,4,89 discard=7,8,1,86,4,83,1 meta=161,159 ultimates=92,93,94 skills=4,7,4
+  p1 山魯佐德 life=30/36 def=0/6 energy=0 cell=4 (命運：攻擊技能（藍） 攻擊技能（藍） 通用牌（藍） )
+    hand=1,119,1,4,2,7 discard=122,6,4,7,7,4,120,1,10,4,120,1,1,125,7 meta=173 ultimates=128,129,130 skills=4,7,7
 PLACE_TOKEN 1
-PLACE_TOKEN -1
-MENU 3
-PLAY_BASIC 6
-MOVE_DIRECTION 1
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 2
-FLIP_TOKEN 1
-FLIP_TOKEN 2
-TAKE_ULTIMATE 3
-MENU 2
-PLAY_BASIC 2
-PLAY_BASIC 2
-MENU 1
-PLAY_BASIC 1
-MENU 6
-BUY 2
-MENU 6
-BUY 1
-MENU 10
-# turn=20 player=0 supply=4,14,17,9,18,18,11,17,18,14 rng=a63d207c8ff894f7
-  p0 美人魚 life=17/36 def=0/3 energy=0 cell=3 (觸手：5 )
-    hand=84,90,7,4,1,90 deck=1,89,84,4,1,7,1,10,83,7,1,4,4,1,1,2,1,4,3,86 meta=161,159,94 ultimates=92,93 skills=4,7,4
-  p1 山魯佐德 life=25/36 def=2/6 energy=0 cell=2 (命運：防禦技能（紅） LV1攻擊牌（紅） 攻擊技能（藍） )
-    hand=1,119,125,7,10,7 deck=8,4,4,7,122,120,2,7,10,10,2,4,120,1,1,126,2,1,1,4,1,121 meta=173 ultimates=128,129,130 skills=3,7,6
-MENU 4
-CHOOSE_SKILL 6
-PAY_BASIC 3
-MOVE_TENTACLE -1
-MENU 1
-PLAY_BASIC 4
-PLAY_BASIC 5
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 3
-RIDE_TENTACLE 1
-MENU 6
-BUY -3
-MENU 10
-# turn=21 player=1 supply=4,14,17,9,18,18,11,17,18,14 rng=a63d207c8ff894f7
-  p0 美人魚 life=15/36 def=1/3 energy=0 cell=3 (觸手：4 )
-    hand=4,1,2,1,1,4 deck=1,89,84,4,1,7,1,10,83,7,1,4 discard=91,84,90,90,7,1,3,86,4 meta=161,159,94 ultimates=92,93 skills=4,7,3
-  p1 山魯佐德 life=23/36 def=0/6 energy=0 cell=2 (命運：防禦技能（藍） LV1攻擊牌（藍） 攻擊技能（藍） )
-    hand=1,119,125,7,10,7 deck=8,4,4,7,122,120,2,7,10,10,2,4,120,1,1,126,2,1,1,4,1,121 meta=173 ultimates=128,129,130 skills=3,7,6
 PLACE_TOKEN 7
-PLACE_TOKEN 7
-PLACE_TOKEN 4
+PLACE_TOKEN -3
 MENU 4
 CHOOSE_SKILL 2
-PAY_BASIC 1
-FLIP_TOKEN 2
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 4
-KEEP_REVEALED 1
-MENU 1
-PLAY_BASIC 2
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION 1
-MENU 6
-BUY 7
-MENU 6
-BUY 4
-MENU 10
-# turn=22 player=0 supply=4,14,17,8,18,18,10,17,18,14 rng=a63d207c8ff894f7
-  p0 美人魚 life=12/36 def=0/3 energy=0 cell=3 (觸手：4 )
-    hand=4,1,2,1,1,4 deck=1,89,84,4,1,7,1,10,83,7,1,4 discard=91,84,90,90,7,1,3,86,4 meta=161,159,94 ultimates=92,93 skills=4,7,3
-  p1 山魯佐德 life=23/36 def=0/6 energy=0 cell=2 (命運：LV1移動牌（藍） LV1移動牌（紅） LV1防禦牌（紅） )
-    hand=121,1,4,1,1,2 deck=8,4,4,7,122,120,2,7,10,10,2,4,120,1,1,126 discard=7,4,119,1,125,7,10,7 meta=173 ultimates=128,129,130 skills=3,7,6
-MENU 1
-PLAY_BASIC 4
-PLAY_BASIC 3
-PLAY_BASIC 2
-PLAY_BASIC 2
-TAKE_ULTIMATE 3
-MENU 6
-BUY -1
-MENU 6
-BUY 4
-MENU 2
-PLAY_BASIC 2
-PLAY_BASIC 1
-MENU 10
-# turn=23 player=1 supply=4,14,17,7,18,18,10,17,18,14 rng=a63d207c8ff894f7
-  p0 美人魚 life=11/36 def=2/3 energy=0 cell=3 (觸手：4 )
-    hand=4,1,7,83,10,1 deck=1,89,84,4,1,7 discard=91,84,90,90,7,1,3,86,4,85,4,1,2,1,1,4,4 meta=161,159,94 ultimates=92,93 skills=3,7,3
-  p1 山魯佐德 life=18/36 def=0/6 energy=0 cell=2 (命運：LV1移動牌（藍） LV1移動牌（藍） LV1防禦牌（藍） )
-    hand=121,1,4,1,1,2,130 deck=8,4,4,7,122,120,2,7,10,10,2,4,120,1,1,126 discard=7,4,119,1,125,7,10,7 meta=173 ultimates=128,129 skills=3,7,6
-PLACE_TOKEN 5
-PLACE_TOKEN 5
-PLACE_TOKEN -1
-MENU 4
-CHOOSE_SKILL 1
 PAY_BASIC 5
 FLIP_TOKEN 3
-FLIP_TOKEN 2
-FLIP_TOKEN 1
-MENU 5
-CHOOSE_ULTIMATE 0
 MENU 1
-PLAY_BASIC 4
-PLAY_BASIC 3
+PLAY_BASIC 2
 PLAY_BASIC 1
-MENU 6
-BUY 8
-MENU 5
-CHOOSE_ULTIMATE 2
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION 1
 MENU 2
 PLAY_BASIC 1
+MENU 6
+BUY -1
+MENU 10
+# turn=18 player=0 supply=1,11,12,2,12,11,5,11,12,11 rng=582bd032a3d302ab
+  p0 美人魚 life=21/36 def=0/3 energy=0 cell=5 (觸手：4 )
+    hand=84,4,90,90,4,1 deck=7,4,7,84,4,1,1,1,4,89 discard=7,8,1,86,4,83,1 meta=161,159 ultimates=92,93,94 skills=4,7,4
+  p1 山魯佐德 life=30/36 def=1/6 energy=0 cell=4 (命運：LV1攻擊牌（藍） LV1移動牌（藍） 移動技能（紅） )
+    hand=7,10,4,1,120,7 deck=4,1,7,125,122,1,121,119,4,2,1,1,120,4,7,6 meta=173 ultimates=128,129,130 skills=3,7,7
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 6
+MENU 2
+PLAY_BASIC 1
+PLAY_BASIC 3
+MENU 10
+# turn=19 player=1 supply=1,11,12,2,12,11,5,11,12,11 rng=582bd032a3d302ab
+  p0 美人魚 life=20/36 def=2/3 energy=0 cell=5 (觸手：4 )
+    hand=89,4,1,1,1,4 deck=7,4,7,84 discard=7,8,1,86,4,83,1,90,90,84,1,4,4 meta=161,159 ultimates=92,93,94 skills=4,7,4
+  p1 山魯佐德 life=28/36 def=0/6 energy=0 cell=4 (命運：LV1攻擊牌（藍） LV1移動牌（藍） 移動技能（藍） )
+    hand=7,10,4,1,120,7 deck=4,1,7,125,122,1,121,119,4,2,1,1,120,4,7,6 meta=173 ultimates=128,129,130 skills=3,7,7
+PLACE_TOKEN 5
+PLACE_TOKEN 3
+PLACE_TOKEN -1
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 4
+FLIP_TOKEN 1
+FLIP_TOKEN 0
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 3
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 2
+PLAY_BASIC 1
+MENU 6
+BUY -1
+MENU 10
+# turn=20 player=0 supply=1,11,12,2,12,11,5,11,12,11 rng=582bd032a3d302ab
+  p0 美人魚 life=19/36 def=0/3 energy=0 cell=5 (觸手：4 )
+    hand=89,4,1,1,1,4 deck=7,4,7,84 discard=7,8,1,86,4,83,1,90,90,84,1,4,4 meta=161,159 ultimates=92,93,94 skills=4,7,4
+  p1 山魯佐德 life=28/36 def=1/6 energy=0 cell=7 (命運：LV2防禦牌（紅） LV3攻擊牌（藍） 攻擊技能（藍） )
+    hand=6,7,4,120,1,1 deck=4,1,7,125,122,1,121,119,4,2 discard=121,120,1,10,7,7,4 meta=173 ultimates=128,129,130 skills=2,7,7
+MENU 2
+PLAY_BASIC 2
+PLAY_BASIC 5
+MENU 6
+BUY 4
+MENU 6
+BUY 1
+MENU 10
+# turn=21 player=1 supply=0,11,12,1,12,11,5,11,12,11 rng=b48152b095a4b44f
+  p0 美人魚 life=18/36 def=2/3 energy=0 cell=5 (觸手：4 )
+    hand=84,7,4,7,83,1 deck=90,4,86,1,1,4,1,1,4,4,1,4,1,89,84,7,90,8,4 meta=161,159 ultimates=92,93,94 skills=4,7,4
+  p1 山魯佐德 life=28/36 def=1/6 energy=0 cell=7 (命運：LV2防禦牌（藍） LV3攻擊牌（藍） 攻擊技能（藍） )
+    hand=6,7,4,120,1,1 deck=4,1,7,125,122,1,121,119,4,2 discard=121,120,1,10,7,7,4 meta=173 ultimates=128,129,130 skills=2,7,7
+PLACE_TOKEN 10
+PLACE_TOKEN 9
+PLACE_TOKEN 4
+TAKE_ULTIMATE 1
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 6
+FLIP_TOKEN 2
+FLIP_TOKEN 0
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION -1
+MENU 1
+PLAY_BASIC 3
 MENU 6
 BUY -2
 MENU 10
-# turn=24 player=0 supply=4,14,17,7,18,18,10,16,18,14 rng=a63d207c8ff894f7
-  p0 美人魚 life=5/36 def=0/3 energy=0 cell=3 (觸手：4 )
-    hand=4,1,7,83,10,1 deck=1,89,84,4,1,7 discard=91,84,90,90,7,1,3,86,4,85,4,1,2,1,1,4,4 meta=161,159,94 ultimates=92,93 skills=3,7,3
-  p1 山魯佐德 life=18/36 def=1/6 energy=0 cell=2 (命運：LV2防禦牌（紅） LV2防禦牌（紅） 攻擊技能（紅） )
-    hand=126,1,1,120,4,2 deck=8,4,4,7,122,120,2,7,10,10 discard=7,4,119,1,125,7,10,7,8,123,121,1,2,1,1,130,4 meta=173 ultimates=128,129 skills=3,6,6
+# turn=22 player=0 supply=0,11,12,1,12,11,5,11,12,11 rng=b48152b095a4b44f
+  p0 美人魚 life=16/18 def=0/3 energy=0 cell=5 (觸手：4 )
+    hand=84,7,4,7,83,1 deck=90,4,86,1,1,4,1,1,4,4,1,4,1,89,84,7,90,8,4 meta=161,159,92 ultimates=93,94 skills=4,7,4
+  p1 山魯佐德 life=28/36 def=0/6 energy=0 cell=6 (命運：通用牌（藍） LV3移動牌（紅） LV1防禦牌（藍） )
+    hand=2,4,119,121,1,122 deck=4,1,7,125 discard=121,120,1,10,7,7,4,123,6,4,120,1,7,1 meta=173 ultimates=128,129,130 skills=2,6,7
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 6
+MENU 2
+PLAY_BASIC 3
+MENU 8
+TENTACLE_FUEL 3
+MOVE_TENTACLE 1
+MENU 8
+TENTACLE_FUEL 2
+MOVE_TENTACLE 1
+MENU 6
+BUY 4
+MENU 10
+# turn=23 player=1 supply=0,11,12,0,12,11,5,11,12,11 rng=b48152b095a4b44f
+  p0 美人魚 life=17/18 def=1/3 energy=0 cell=5 (觸手：6 )
+    hand=4,8,90,7,84,89 deck=90,4,86,1,1,4,1,1,4,4,1,4,1 discard=7,7,4,84,83,1,4 meta=161,159,92 ultimates=93,94 skills=4,7,4
+  p1 山魯佐德 life=26/36 def=0/6 energy=0 cell=6 (命運：通用牌（藍） LV3移動牌（藍） LV1防禦牌（藍） )
+    hand=2,4,119,121,1,122 deck=4,1,7,125 discard=121,120,1,10,7,7,4,123,6,4,120,1,7,1 meta=173 ultimates=128,129,130 skills=2,6,7
+PLACE_TOKEN 6
+PLACE_TOKEN 6
+PLACE_TOKEN 2
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 2
+MOVE_TOKEN 2
+PLACE_TOKEN 9
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 3
+FLIP_TOKEN 3
+MENU 6
+BUY 8
+MENU 10
+# turn=24 player=0 supply=0,11,12,0,12,11,5,10,12,11 rng=d467e1bb88e16dc9
+  p0 美人魚 life=15/18 def=0/3 energy=0 cell=5 (觸手：6 )
+    hand=4,8,90,7,84,89 deck=90,4,86,1,1,4,1,1,4,4,1,4,1 discard=7,7,4,84,83,1,4 meta=161,159,92 ultimates=93,94 skills=4,7,4
+  p1 山魯佐德 life=26/36 def=1/6 energy=0 cell=6 (命運：LV3防禦牌（藍） LV3移動牌（藍） LV2攻擊牌（紅） )
+    hand=125,7,1,4,7,4 deck=119,6,1,4,123,1,7,120,121,2,120,8,1,1,121,7,10 lasting=122,4,1 meta=173 ultimates=128,129,130 skills=2,6,7
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 4
+MOVE_TENTACLE 1
+DISCARD 1
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 2
+MOVE_TENTACLE 2
+MENU 2
+PLAY_BASIC 1
+MENU 10
+# turn=25 player=1 supply=0,11,12,0,12,11,5,10,12,11 rng=d467e1bb88e16dc9
+  p0 美人魚 life=16/18 def=1/3 energy=0 cell=5 (觸手：9 )
+    hand=1,4,1,4,4,1 deck=90,4,86,1,1,4,1 discard=7,7,4,84,83,1,4,84,90,7,89,8,4 meta=161,159,92 ultimates=93,94 skills=4,7,4
+  p1 山魯佐德 life=26/36 def=1/6 energy=0 cell=6 (命運：LV3防禦牌（藍） LV3移動牌（藍） LV2攻擊牌（藍） )
+    hand=7,1,4,7,4 deck=119,6,1,4,123,1,7,120,121,2,120,8,1,1,121,7,10 discard=125 lasting=122,4,1 meta=173 ultimates=128,129,130 skills=2,6,7
+PLACE_TOKEN 1
+PLACE_TOKEN -3
+PLACE_TOKEN 10
+MENU 2
+PLAY_BASIC 3
+PLAY_BASIC 4
 MENU 1
 PLAY_BASIC 2
-PLAY_BASIC 4
-PLAY_BASIC 4
+MENU 6
+BUY 8
 MENU 3
 PLAY_BASIC 2
+PLAY_BASIC 1
 MOVE_DIRECTION -1
+MENU 6
+BUY 10
+MENU 10
+# turn=26 player=0 supply=0,11,12,0,12,11,5,9,12,10 rng=d467e1bb88e16dc9
+  p0 美人魚 life=16/18 def=0/3 energy=0 cell=5 (觸手：9 )
+    hand=1,4,1,4,4,1 deck=90,4,86,1,1,4,1 discard=7,7,4,84,83,1,4,84,90,7,89,8,4 meta=161,159,92 ultimates=93,94 skills=4,7,4
+  p1 山魯佐德 life=26/36 def=2/6 energy=0 cell=4 (命運：LV1攻擊牌（藍） 移動技能（藍） 通用牌（藍） )
+    hand=10,7,121,1,1,8 deck=119,6,1,4,123,1,7,120,121,2,120 discard=125,122,4,8,10,4,4,1,7,7 meta=173 ultimates=128,129,130 skills=2,6,7
+MENU 1
+PLAY_BASIC 6
+PLAY_BASIC 1
+PLAY_BASIC 2
 MENU 2
+PLAY_BASIC 3
+PLAY_BASIC 1
 PLAY_BASIC 1
 MENU 6
 BUY -3
 MENU 6
-BUY 4
+BUY 10
 MENU 10
-# turn=25 player=1 supply=4,14,17,6,18,18,10,16,18,14 rng=a63d207c8ff894f7
-  p0 美人魚 life=2/36 def=1/3 energy=0 cell=3 (觸手：4 )
-    hand=7,1,4,84,89,1 discard=91,84,90,90,7,1,3,86,4,85,4,1,2,1,1,4,4,91,4,83,1,10,1,7,4 meta=161,159,94 ultimates=92,93 skills=3,7,2
-  p1 山魯佐德 life=16/36 def=0/6 energy=0 cell=2 (命運：LV2防禦牌（藍） LV2防禦牌（藍） 攻擊技能（藍） )
-    hand=126,1,1,120,4,2 deck=8,4,4,7,122,120,2,7,10,10 discard=7,4,119,1,125,7,10,7,8,123,121,1,2,1,1,130,4 meta=173 ultimates=128,129 skills=3,6,6
-PLACE_TOKEN 10
+# turn=27 player=1 supply=0,11,12,0,12,11,5,9,12,9 rng=d467e1bb88e16dc9
+  p0 美人魚 life=18/18 def=3/3 energy=0 cell=5 (觸手：9 )
+    hand=1,4,1,1,86,4 deck=90 discard=7,7,4,84,83,1,4,84,90,7,89,8,4,91,10,1,1,1,4,4,4 meta=161,159,92 ultimates=93,94 skills=4,7,3
+  p1 山魯佐德 life=25/36 def=0/6 energy=0 cell=4 (命運：LV1攻擊牌（藍） 移動技能（藍） 通用牌（藍） )
+    hand=10,7,121,1,1,8 deck=119,6,1,4,123,1,7,120,121,2,120 discard=125,122,4,8,10,4,4,1,7,7 meta=173 ultimates=128,129,130 skills=2,6,7
 PLACE_TOKEN -2
-PLACE_TOKEN 2
+PLACE_TOKEN 3
+PLACE_TOKEN 9
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 4
+FLIP_TOKEN 3
+FLIP_TOKEN 1
+FLIP_TOKEN 2
 MENU 1
 PLAY_BASIC 3
-PLAY_BASIC 5
+PLAY_BASIC 1
+MENU 3
 PLAY_BASIC 2
-# turn=25 player=1 supply=4,14,17,6,18,18,10,16,18,14 rng=a63d207c8ff894f7
-  p0 美人魚 life=0/36 def=0/3 energy=0 cell=3 (觸手：4 )
-    hand=7,1,4,84,89,1 discard=91,84,90,90,7,1,3,86,4,85,4,1,2,1,1,4,4,91,4,83,1,10,1,7,4 meta=161,159,94 ultimates=92,93 skills=3,7,2
-  p1 山魯佐德 life=16/36 def=0/6 energy=4 cell=2 (命運：通用牌（藍） 防禦技能（藍） LV2攻擊牌（藍） )
-    hand=126,120,4 deck=8,4,4,7,122,120,2,7,10,10 discard=7,4,119,1,125,7,10,7,8,123,121,1,2,1,1,130,4 play=1,2,1 meta=173 ultimates=128,129 skills=3,6,6
-result easy 6 9 1 winner=1 turns=25 steps=374 hash=0bbf4bfa6804ea8e
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY -1
+PLACE_TOKEN 7
+MENU 6
+BUY 7
+MENU 10
+# turn=28 player=0 supply=0,11,12,0,12,11,4,9,12,9 removed=176 rng=d467e1bb88e16dc9
+  p0 美人魚 life=15/18 def=0/3 energy=0 cell=5 (觸手：9 )
+    hand=1,4,1,1,86,4 deck=90 discard=7,7,4,84,83,1,4,84,90,7,89,8,4,91,10,1,1,1,4,4,4 meta=161,159,92 ultimates=93,94 skills=4,7,3
+  p1 山魯佐德 life=25/36 def=0/6 energy=0 cell=7 (命運：防禦技能（紅） LV3攻擊牌（紅） LV3移動牌（紅） LV1移動牌（藍） )
+    hand=120,2,121,120,7,1 deck=119,6,1,4,123 discard=125,122,4,8,10,4,4,1,7,7,121,7,121,1,1,10,8,7 meta=173 ultimates=128,129,130 skills=0,6,7
+MENU 2
+PLAY_BASIC 2
+PLAY_BASIC 5
+MENU 6
+BUY -2
+MENU 10
+# turn=29 player=1 supply=0,11,12,0,12,11,4,9,12,9 removed=176 rng=8441b84bf5bc8400
+  p0 美人魚 life=15/18 def=2/3 energy=0 cell=5 (觸手：9 )
+    hand=90,89,7,8,4,7 deck=87,10,4,1,1,1,1,4,7,86,84,90,1,4,4,83,91,1,4,4,1,84,4 meta=161,159,92 ultimates=93,94 skills=4,6,3
+  p1 山魯佐德 life=25/36 def=0/6 energy=0 cell=7 (命運：防禦技能（藍） LV3攻擊牌（藍） LV3移動牌（藍） LV1移動牌（藍） )
+    hand=120,2,121,120,7,1 deck=119,6,1,4,123 discard=125,122,4,8,10,4,4,1,7,7,121,7,121,1,1,10,8,7 meta=173 ultimates=128,129,130 skills=0,6,7
+PLACE_TOKEN -3
+PLACE_TOKEN 10
+PLACE_TOKEN 8
+PLACE_TOKEN 2
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 2
+FLIP_TOKEN 3
+FLIP_TOKEN 2
+FLIP_TOKEN 4
+MENU 3
+PLAY_BASIC 3
+MOVE_DIRECTION -1
+MENU 1
+PLAY_BASIC 3
+MENU 6
+BUY 7
+MENU 6
+BUY 7
+MENU 10
+# turn=30 player=0 supply=0,11,12,0,12,11,2,9,12,9 removed=176 rng=f7ac9b696402a20d
+  p0 美人魚 life=11/18 def=0/3 energy=0 cell=5 (觸手：9 )
+    hand=90,89,7,8,4,7 deck=87,10,4,1,1,1,1,4,7,86,84,90,1,4,4,83,91,1,4,4,1,84,4 meta=161,159,92 ultimates=93,94 skills=4,6,3
+  p1 山魯佐德 life=25/36 def=0/6 energy=0 cell=6 (命運：移動技能（藍） 通用牌（紅） LV2移動牌（紅） LV2攻擊牌（紅） )
+    hand=123,4,1,6,119,1 deck=121,8,7,8,120,4,7,1,4,10,7,10,120,125,1,2,122,121,7,121,7,7,7,1,4 meta=173 ultimates=128,129,130 skills=0,6,7
+MENU 8
+TENTACLE_FUEL 4
+MOVE_TENTACLE -1
+MENU 3
+PLAY_BASIC 3
+PLAY_BASIC 4
+MOVE_DIRECTION 1
+PICK_TENTACLE 1
+MOVE_TENTACLE -1
+MENU 6
+BUY 10
+MENU 2
+PLAY_BASIC 3
+MENU 6
+BUY 7
+MENU 10
+# turn=31 player=1 supply=0,11,12,0,12,11,1,9,12,8 removed=176 rng=f7ac9b696402a20d
+  p0 美人魚 life=11/18 def=1/3 energy=0 cell=7 (觸手：7 )
+    hand=4,84,1,4,4,1 deck=87,10,4,1,1,1,1,4,7,86,84,90,1,4,4,83,91 discard=8,10,7,90,89,7,7,4 meta=161,159,92 ultimates=93,94 skills=4,6,3
+  p1 山魯佐德 life=25/36 def=0/6 energy=0 cell=6 (命運：移動技能（藍） 通用牌（藍） LV2移動牌（藍） LV2攻擊牌（藍） )
+    hand=123,4,1,6,119,1 deck=121,8,7,8,120,4,7,1,4,10,7,10,120,125,1,2,122,121,7,121,7,7,7,1,4 meta=173 ultimates=128,129,130 skills=0,6,7
+PLACE_TOKEN 3
+PLACE_TOKEN 1
+PLACE_TOKEN 3
+PLACE_TOKEN 6
+MENU 1
+PLAY_BASIC 6
+PLAY_BASIC 3
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 3
+MOVE_TOKEN 2
+PLACE_TOKEN 6
+MOVE_TOKEN 3
+PLACE_TOKEN 1
+MENU 2
+PLAY_BASIC 1
+MENU 6
+BUY 8
+MENU 10
+# turn=32 player=0 supply=0,11,12,0,12,11,1,8,12,8 removed=176 rng=f7ac9b696402a20d
+  p0 美人魚 life=10/18 def=0/3 energy=0 cell=7 (觸手：7 )
+    hand=4,84,1,4,4,1 deck=87,10,4,1,1,1,1,4,7,86,84,90,1,4,4,83,91 discard=8,10,7,90,89,7,7,4 meta=161,159,92 ultimates=93,94 skills=4,6,3
+  p1 山魯佐德 life=25/36 def=4/6 energy=0 cell=6 (命運：LV3攻擊牌（藍） LV3防禦牌（藍） LV1攻擊牌（藍） LV3防禦牌（藍） )
+    hand=4,1,7,7,7,121 deck=121,8,7,8,120,4,7,1,4,10,7,10,120,125,1,2,122,121,7 discard=8,119,1,1,4 lasting=123,6,3 meta=173 ultimates=128,129,130 skills=0,6,7
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 3
+MENU 1
+PLAY_BASIC 4
+MENU 2
+PLAY_BASIC 2
+PLAY_BASIC 1
+PLAY_BASIC 1
+MENU 6
+BUY -3
+MENU 10
+# turn=33 player=1 supply=0,11,12,0,12,11,1,8,12,8 removed=176 rng=f7ac9b696402a20d
+  p0 美人魚 life=12/18 def=3/3 energy=0 cell=7 (觸手：7 )
+    hand=91,83,4,4,1,90 deck=87,10,4,1,1,1,1,4,7,86,84 discard=8,10,7,90,89,7,7,4,91,84,1,1,4,4,4 meta=161,159,92 ultimates=93,94 skills=4,6,2
+  p1 山魯佐德 life=23/36 def=0/6 energy=0 cell=6 (命運：LV3攻擊牌（藍） LV3防禦牌（藍） LV1攻擊牌（藍） LV3防禦牌（藍） )
+    hand=4,1,7,7,7,121 deck=121,8,7,8,120,4,7,1,4,10,7,10,120,125,1,2,122,121,7 discard=8,119,1,1,4 lasting=123,6,3 meta=173 ultimates=128,129,130 skills=0,6,7
+PLACE_TOKEN 2
+PLACE_TOKEN -2
+PLACE_TOKEN 8
+PLACE_TOKEN 9
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 2
+FLIP_TOKEN 4
+FLIP_TOKEN 3
+FLIP_TOKEN 2
+MENU 2
+PLAY_BASIC 1
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 1
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY -3
+MENU 10
+# turn=34 player=0 supply=0,11,12,0,12,11,1,8,12,8 removed=176 rng=f7ac9b696402a20d
+  p0 美人魚 life=11/18 def=0/3 energy=0 cell=7 (觸手：7 )
+    hand=91,83,4,4,1,90 deck=87,10,4,1,1,1,1,4,7,86,84 discard=8,10,7,90,89,7,7,4,91,84,1,1,4,4,4 meta=161,159,92 ultimates=93,94 skills=4,6,2
+  p1 山魯佐德 life=23/36 def=1/6 energy=0 cell=8 (命運：LV2攻擊牌（藍） 防禦技能（紅） LV2移動牌（紅） LV3移動牌（紅） )
+    hand=7,121,122,2,1,125 deck=121,8,7,8,120,4,7,1,4,10,7,10,120 discard=8,119,1,1,4,123,6,126,121,1,4,7,7,7 meta=173 ultimates=128,129,130 skills=0,6,6
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 5
+MENU 10
+# turn=35 player=1 supply=0,11,12,0,12,11,1,8,12,8 removed=176 rng=f7ac9b696402a20d
+  p0 美人魚 life=10/18 def=0/3 energy=0 cell=7 (觸手：7 )
+    hand=84,86,7,4,1,1 deck=87,10,4,1,1 discard=8,10,7,90,89,7,7,4,91,84,1,1,4,4,4,91,4,4,90,83,1 meta=161,159,92 ultimates=93,94 skills=4,6,2
+  p1 山魯佐德 life=22/36 def=0/6 energy=0 cell=8 (命運：LV2攻擊牌（藍） 防禦技能（藍） LV2移動牌（藍） LV3移動牌（藍） )
+    hand=7,121,122,2,1,125 deck=121,8,7,8,120,4,7,1,4,10,7,10,120 discard=8,119,1,1,4,123,6,126,121,1,4,7,7,7 meta=173 ultimates=128,129,130 skills=0,6,6
+PLACE_TOKEN 5
+PLACE_TOKEN -1
+PLACE_TOKEN -1
+PLACE_TOKEN -1
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 1
+KEEP_REVEALED 1
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 3
+FLIP_TOKEN 3
+FLIP_TOKEN 1
+FLIP_TOKEN 4
+MENU 1
+PLAY_BASIC 2
+MENU 10
+# turn=36 player=0 supply=0,11,12,0,12,11,1,8,12,8 removed=176 rng=f7ac9b696402a20d
+  p0 美人魚 life=3/18 def=0/3 energy=0 cell=7 (觸手：7 )
+    hand=84,86,7,4,1,1 deck=87,10,4,1,1 discard=8,10,7,90,89,7,7,4,91,84,1,1,4,4,4,91,4,4,90,83,1 meta=161,159,92 ultimates=93,94 skills=4,6,2
+  p1 山魯佐德 life=22/36 def=0/6 energy=0 cell=8 (命運：LV2防禦牌（紅） 攻擊技能（藍） 攻擊技能（紅） 攻擊技能（紅） )
+    hand=120,10,7,10,4,1 deck=121,8,7,8,120,4,7 discard=8,119,1,1,4,123,6,126,121,1,4,7,7,7,122,125,7,121,2,1 meta=173 ultimates=128,129,130 skills=0,6,6
+MENU 1
+PLAY_BASIC 5
+PLAY_BASIC 5
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 4
+RIDE_TENTACLE 1
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 10
+# turn=37 player=1 supply=0,11,12,0,12,11,1,8,12,8 removed=176 rng=094ef84051933c2f
+  p0 美人魚 life=2/18 def=1/3 energy=0 cell=7 (觸手：7 )
+    hand=1,1,4,10,87,84 deck=4,90,1,1,4,1,86,1,4,90,1,7,89,7,83,4,4,4,7,7,91,10,84,4,91,8 meta=161,159,92 ultimates=93,94 skills=4,6,2
+  p1 山魯佐德 life=20/36 def=0/6 energy=0 cell=8 (命運：LV2防禦牌（藍） 攻擊技能（藍） 攻擊技能（藍） 攻擊技能（藍） )
+    hand=120,10,7,10,4,1 deck=121,8,7,8,120,4,7 discard=8,119,1,1,4,123,6,126,121,1,4,7,7,7,122,125,7,121,2,1 meta=173 ultimates=128,129,130 skills=0,6,6
+PLACE_TOKEN 3
+PLACE_TOKEN 7
+PLACE_TOKEN 4
+PLACE_TOKEN 10
+MENU 3
+PLAY_BASIC 4
+PLAY_BASIC 2
+PLAY_BASIC 2
+MOVE_DIRECTION -1
+MENU 6
+BUY 2
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 3
+FLIP_TOKEN 4
+FLIP_TOKEN 3
+# turn=37 player=1 supply=0,10,12,0,12,11,1,8,12,8 removed=176 rng=094ef84051933c2f
+  p0 美人魚 life=0/18 def=0/3 energy=0 cell=7 (觸手：7 )
+    hand=1,1,4,10,87,84 deck=4,90,1,1,4,1,86,1,4,90,1,7,89,7,83,4,4,4,7,7,91,10,84,4,91,8 meta=161,159,92 ultimates=93,94 skills=4,6,2
+  p1 山魯佐德 life=20/36 def=0/6 energy=0 cell=5 (命運：LV3攻擊牌（藍） LV1移動牌（藍） LV1防禦牌（紅） 通用牌（紅） )
+    hand=4 deck=121,8,7,8,120,4,7 discard=8,119,1,1,4,123,6,126,121,1,4,7,7,7,122,125,7,121,2,1,2 play=10,10,7,120,1 meta=173 ultimates=128,129,130 skills=0,6,6
+result easy 6 9 1 winner=1 turns=37 steps=525 hash=8610d2987362c6be

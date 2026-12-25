@@ -1,5 +1,5 @@
 game teams 1 3 4 5 12
-# turn=1 player=2 supply=6,18,18,6,18,18,6,18,18,18 rng=cfc0659b6017cfbd
+# turn=0 player=2 supply=6,18,18,6,18,18,6,18,18,18 rng=cfc0659b6017cfbd
   lane=0  p0 白雪公主 life=34/34 def=0/6 energy=0 cell=4 (中毒牌庫 18 張)
     hand=4,29,1,7,7,4 deck=1,26,23,4,1,7 ultimates=32,33,34 skills=7,7,7
   lane=0  p1 愛麗絲 life=32/32 def=0/6 energy=0 cell=6 (身份：未選擇)
@@ -8,1628 +8,1086 @@ game teams 1 3 4 5 12
     hand=7,1,7,4 deck=1,4,65,4,1,62,59,7 ultimates=68,69,70 skills=7,7,7
   lane=1  p3 輝夜姬 life=32/32 def=0/6 energy=0 cell=6
     hand=4,71,4,1,7,74 deck=77,7,7,1,4,1 ultimates=80,81,82 skills=7,7,7
-MENU 2
-PLAY_BASIC 4
+MULLIGAN 1
+MULLIGAN 0
+MULLIGAN 0
+MULLIGAN 0
+# turn=1 player=2 supply=6,18,18,6,18,18,6,18,18,18 rng=9c22a093d84b24a4
+  lane=0  p0 白雪公主 life=34/34 def=0/6 energy=0 cell=4 (中毒牌庫 18 張)
+    hand=4,29,1,7,7,4 deck=1,26,23,4,1,7 ultimates=32,33,34 skills=7,7,7
+  lane=0  p1 愛麗絲 life=32/32 def=0/6 energy=0 cell=6 (身份：未選擇)
+    hand=53,7,4,1,4,7 deck=1,50,47,4,7,1 ultimates=56,57,58 skills=7,7,7
+  lane=1  p2 花木蘭 life=34/34 def=0/3 energy=0 cell=4 (氣 TOKEN 0)
+    hand=4,7,59,1 deck=7,1,4,65,62,4,1,7 ultimates=68,69,70 skills=7,7,7
+  lane=1  p3 輝夜姬 life=32/32 def=0/6 energy=0 cell=6
+    hand=4,71,4,1,7,74 deck=77,7,7,1,4,1 ultimates=80,81,82 skills=7,7,7
 MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 1
+PLAY_BASIC 2
 MOVE_DIRECTION 1
-MENU 1
-PLAY_BASIC 1
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 3
+SWITCH_SIDE 0
 RETALIATE 4
+MENU 2
+PLAY_BASIC 1
 MENU 6
-BUY 8
+BUY 7
+MENU 6
+BUY 1
 MENU 10
-# turn=2 player=3 supply=6,18,18,6,18,18,6,17,18,18 rng=cfc0659b6017cfbd
+# turn=2 player=3 supply=5,18,18,6,18,18,5,18,18,18 rng=9c22a093d84b24a4
   lane=0  p0 白雪公主 life=34/34 def=0/6 energy=0 cell=4 (中毒牌庫 18 張)
     hand=4,29,1,7,7,4 deck=1,26,23,4,1,7 ultimates=32,33,34 skills=7,7,7
   lane=0  p1 愛麗絲 life=32/32 def=0/6 energy=0 cell=6 (身份：未選擇)
     hand=53,7,4,1,4,7 deck=1,50,47,4,7,1 ultimates=56,57,58 skills=7,7,7
-  lane=1  p2 花木蘭 life=34/34 def=0/3 energy=0 cell=5 (氣 TOKEN 0)
-    hand=7,59,62,1,4,65 deck=1,4 discard=8,4,7,7,1 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=31/32 def=0/6 energy=0 cell=6
+  lane=1  p2 花木蘭 life=33/34 def=1/3 energy=0 cell=5 (氣 TOKEN 0)
+    hand=7,1,4,62,65,4 deck=7,1 discard=7,1,7,59,1,4 ultimates=68,69,70 skills=7,7,7
+  lane=1  p3 輝夜姬 life=30/32 def=0/6 energy=0 cell=6
     hand=4,71,4,7,74,1 deck=77,7,7,1,4 discard=1 ultimates=80,81,82 skills=7,7,7
-MENU 2
-PLAY_BASIC 1
-PLAY_BASIC 2
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 4
-KI_GUARD 5
-MENU 6
-BUY -3
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION -1
-MENU 10
-# turn=3 player=0 supply=6,18,18,6,18,18,6,17,18,18 rng=2344b9addb213450
-  lane=0  p0 白雪公主 life=34/34 def=0/6 energy=0 cell=4 (中毒牌庫 18 張)
-    hand=4,29,1,7,7,4 deck=1,26,23,4,1,7 ultimates=32,33,34 skills=7,7,7
-  lane=0  p1 愛麗絲 life=32/32 def=0/6 energy=0 cell=6 (身份：未選擇)
-    hand=53,7,4,1,4,7 deck=1,50,47,4,7,1 ultimates=56,57,58 skills=7,7,7
-  lane=1  p2 花木蘭 life=33/34 def=0/3 energy=0 cell=5 (氣 TOKEN 1)
-    hand=7,59,62,1,65 deck=1,4 discard=8,4,7,7,1,4 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=31/32 def=2/6 energy=0 cell=6
-    hand=4,1,7,7,77,74 deck=1,4,78,71,1,4,7 ultimates=80,81,82 skills=7,7,6
-MENU 2
-PLAY_BASIC 1
-PLAY_BASIC 5
-MENU 6
-BUY -1
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 3
-MOVE_DIRECTION 1
-MENU 1
-PLAY_BASIC 2
-MENU 6
-BUY 10
-MENU 6
-BUY 1
-MENU 10
-# turn=4 player=1 supply=5,18,18,6,18,18,6,17,18,17 rng=2344b9addb213450
-  lane=0  p0 白雪公主 life=34/34 def=2/6 energy=0 cell=5 (中毒牌庫 18 張)
-    hand=7,1,4,23,26,1 discard=24,10,1,29,4,4,7,7,1 ultimates=32,33,34 skills=6,7,7
-  lane=0  p1 愛麗絲 life=31/32 def=0/6 energy=0 cell=6 (身份：未選擇)
-    hand=53,7,4,1,4,7 deck=1,50,47,4,7,1 ultimates=56,57,58 skills=7,7,7
-  lane=1  p2 花木蘭 life=33/34 def=0/3 energy=0 cell=5 (氣 TOKEN 1)
-    hand=7,59,62,1,65 deck=1,4 discard=8,4,7,7,1,4 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=31/32 def=2/6 energy=0 cell=6
-    hand=4,1,7,7,77,74 deck=1,4,78,71,1,4,7 ultimates=80,81,82 skills=7,7,6
-CHOOSE_IDENTITY 3
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 2
-GLIDE -3
-MENU 3
-PLAY_BASIC 4
-MOVE_DIRECTION 1
-MENU 1
-PLAY_BASIC 2
-PLAY_BASIC 3
-MENU 2
-PLAY_BASIC 2
-PLAY_BASIC 1
-MENU 6
-BUY -2
-MENU 6
-BUY -1
-MENU 10
-# turn=5 player=2 supply=5,18,18,6,18,18,6,17,18,17 rng=15008779d57514f8
-  lane=0  p0 白雪公主 life=34/34 def=0/6 energy=0 cell=5 (中毒牌庫 18 張)
-    hand=7,1,4,23,26,1 discard=24,10,1,29,4,4,7,7,1 ultimates=32,33,34 skills=6,7,7
-  lane=0  p1 愛麗絲 life=31/32 def=0/6 energy=0 cell=4 (身份：柴郡貓)
-    hand=7,4,47,50,1,48 deck=7,4,4,1,53,7,51,1 ultimates=56,57,58 skills=6,6,7
-  lane=1  p2 花木蘭 life=33/34 def=0/3 energy=0 cell=5 (氣 TOKEN 1)
-    hand=7,59,62,1,65 deck=1,4 discard=8,4,7,7,1,4 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=31/32 def=2/6 energy=0 cell=6
-    hand=4,1,7,7,77,74 deck=1,4,78,71,1,4,7 ultimates=80,81,82 skills=7,7,6
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 4
-SWITCH_SIDE 1
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-STEP_BESIDE -1
-RETALIATE 0
-MENU 10
-# turn=6 player=3 supply=5,18,18,6,18,18,6,17,18,17 rng=432b48b8ce5dedca
-  lane=0  p0 白雪公主 life=34/34 def=0/6 energy=0 cell=5 (中毒牌庫 18 張)
-    hand=7,1,4,23,26,1 discard=24,10,1,29,4,4,7,7,1 ultimates=32,33,34 skills=6,7,7
-  lane=0  p1 愛麗絲 life=31/32 def=0/6 energy=0 cell=4 (身份：柴郡貓)
-    hand=7,4,47,50,1,48 deck=7,4,4,1,53,7,51,1 ultimates=56,57,58 skills=6,6,7
-  lane=1  p2 花木蘭 life=33/34 def=0/3 energy=0 cell=2 (氣 TOKEN 1)
-    hand=4,1,62,7,4,7 deck=59,4,7,65,8,1,1 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=30/32 def=0/6 energy=0 cell=3
-    hand=4,1,7,7,77,74 deck=1,4,78,71,1,4,7 ultimates=80,81,82 skills=7,7,6
-MENU 1
-PLAY_BASIC 2
-KI_GUARD 5
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 1
-KEEP_REVEALED 1
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-PURGE 1
-KI_GUARD 1
-MENU 10
-# turn=7 player=0 supply=5,18,18,6,18,18,6,17,18,17 removed=7 rng=432b48b8ce5dedca
-  lane=0  p0 白雪公主 life=34/34 def=0/6 energy=0 cell=5 (中毒牌庫 18 張)
-    hand=7,1,4,23,26,1 discard=24,10,1,29,4,4,7,7,1 ultimates=32,33,34 skills=6,7,7
-  lane=0  p1 愛麗絲 life=31/32 def=0/6 energy=0 cell=4 (身份：柴郡貓)
-    hand=7,4,47,50,1,48 deck=7,4,4,1,53,7,51,1 ultimates=56,57,58 skills=6,6,7
-  lane=1  p2 花木蘭 life=33/34 def=0/3 energy=0 cell=2 (氣 TOKEN 3)
-    hand=1,62,7,7 deck=59,4,7,65,8,1,1 discard=4,4 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=29/32 def=2/6 energy=0 cell=3
-    hand=7,4,1,71,78,4 deck=1 discard=1,74,4,77,7 ultimates=80,81,82 skills=7,7,6
 MENU 1
 PLAY_BASIC 6
-PLAY_BASIC 2
-MENU 6
-BUY -3
-MENU 12
-SWITCH_LANE 1
-MENU 2
-PLAY_BASIC 1
-MENU 6
-BUY 4
-MENU 10
-# turn=8 player=1 supply=5,18,18,5,18,18,6,17,18,17 removed=7 rng=26a2e450c305af1a
-  lane=1  p0 白雪公主 life=34/34 def=1/6 energy=0 cell=5 (中毒牌庫 18 張)
-    hand=7,4,4,1,7,26 deck=4,30,4,24,1,7,23,29,1,10,1 ultimates=32,33,34 skills=6,7,6
-  lane=0  p1 愛麗絲 life=29/32 def=0/6 energy=0 cell=4 (身份：柴郡貓)
-    hand=7,4,47,50,1,48 deck=7,4,4,1,53,7,51,1 ultimates=56,57,58 skills=6,6,7
-  lane=0  p2 花木蘭 life=33/34 def=0/3 energy=0 cell=2 (氣 TOKEN 3)
-    hand=1,62,7,7 deck=59,4,7,65,8,1,1 discard=4,4 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=29/32 def=2/6 energy=0 cell=3
-    hand=7,4,1,71,78,4 deck=1 discard=1,74,4,77,7 ultimates=80,81,82 skills=7,7,6
-CHOOSE_IDENTITY 1
-MENU 3
-PLAY_BASIC 1
-MENU 2
-PLAY_BASIC 1
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 3
-SHOW_CARD 0
-MENU 6
-BUY 10
-MENU 10
-# turn=9 player=2 supply=5,18,18,5,18,18,6,17,18,16 removed=7 rng=26a2e450c305af1a
-  lane=1  p0 白雪公主 life=34/34 def=1/6 energy=0 cell=5 (中毒牌庫 18 張)
-    hand=7,4,4,1,7,26 deck=4,30,4,24,1,7,23,29,1,10,1 ultimates=32,33,34 skills=6,7,6
-  lane=0  p1 愛麗絲 life=29/32 def=1/6 energy=0 cell=4 (身份：紅心皇后)
-    hand=1,51,7,53,1,4 deck=7,4 discard=10,47,50,7,4,48,1 ultimates=56,57,58 skills=6,6,7
-  lane=0  p2 花木蘭 life=23/34 def=0/3 energy=0 cell=2 (氣 TOKEN 3)
-    hand=1,62,7,7 deck=59,4,7,65,8,1,1 discard=4,4 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=29/32 def=2/6 energy=0 cell=3
-    hand=7,4,1,71,78,4 deck=1 discard=1,74,4,77,7 ultimates=80,81,82 skills=7,7,6
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 3
-MOVE_DIRECTION 1
-MENU 10
-# turn=10 player=3 supply=5,18,18,5,18,18,6,17,18,16 removed=7 rng=26a2e450c305af1a
-  lane=1  p0 白雪公主 life=34/34 def=1/6 energy=0 cell=5 (中毒牌庫 18 張)
-    hand=7,4,4,1,7,26 deck=4,30,4,24,1,7,23,29,1,10,1 ultimates=32,33,34 skills=6,7,6
-  lane=0  p1 愛麗絲 life=29/32 def=1/6 energy=0 cell=4 (身份：紅心皇后)
-    hand=1,51,7,53,1,4 deck=7,4 discard=10,47,50,7,4,48,1 ultimates=56,57,58 skills=6,6,7
-  lane=0  p2 花木蘭 life=23/34 def=0/3 energy=0 cell=3 (氣 TOKEN 3)
-    hand=1,1,8,65,7,4 deck=59 discard=4,4,1,62,7,7 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=29/32 def=0/6 energy=0 cell=3
-    hand=7,4,1,71,78,4 deck=1 discard=1,74,4,77,7 ultimates=80,81,82 skills=7,7,6
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION 1
-MENU 1
-PLAY_BASIC 2
-MENU 2
-PLAY_BASIC 4
-PLAY_BASIC 1
-MENU 6
-BUY 8
-MENU 10
-# turn=11 player=0 supply=5,18,18,5,18,18,6,16,18,16 removed=7 rng=f3051f493b390401
-  lane=1  p0 白雪公主 life=34/34 def=0/6 energy=0 cell=5 (中毒牌庫 18 張)
-    hand=7,4,4,1,7,26 deck=4,30,4,24,1,7,23,29,1,10,1 ultimates=32,33,34 skills=6,7,6
-  lane=0  p1 愛麗絲 life=29/32 def=1/6 energy=0 cell=4 (身份：紅心皇后)
-    hand=1,51,7,53,1,4 deck=7,4 discard=10,47,50,7,4,48,1 ultimates=56,57,58 skills=6,6,7
-  lane=0  p2 花木蘭 life=23/34 def=0/3 energy=0 cell=3 (氣 TOKEN 3)
-    hand=1,1,8,65,7,4 deck=59 discard=4,4,1,62,7,7 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=29/32 def=2/6 energy=0 cell=4
-    hand=1,1,71,77,74,7 deck=8,78,4,4,4,1,7 ultimates=80,81,82 skills=7,7,6
-MENU 1
-PLAY_BASIC 4
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 3
-MENU 6
-BUY 7
-MENU 2
-PLAY_BASIC 2
-MENU 3
-PLAY_BASIC 1
-PLAY_BASIC 1
-MOVE_DIRECTION -1
-MENU 10
-# turn=12 player=1 supply=5,18,18,5,18,18,5,16,18,16 removed=7 rng=f3051f493b390401
-  lane=1  p0 白雪公主 life=34/34 def=1/6 energy=0 cell=3 (中毒牌庫 17 張)
-    hand=1,10,1,29,23,7 deck=4,30,4,24,1 discard=7,1,26,4,4,7,7 ultimates=32,33,34 skills=6,7,6
-  lane=0  p1 愛麗絲 life=29/32 def=1/6 energy=0 cell=4 (身份：紅心皇后)
-    hand=1,51,7,53,1,4 deck=7,4 discard=10,47,50,7,4,48,1 ultimates=56,57,58 skills=6,6,7
-  lane=0  p2 花木蘭 life=23/34 def=0/3 energy=0 cell=3 (氣 TOKEN 3)
-    hand=1,1,8,65,7,4 deck=59 discard=4,4,1,62,7,7 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=29/32 def=0/6 energy=0 cell=4
-    hand=1,1,71,77,74,7 deck=8,78,4,4,4,1,7 discard=131 ultimates=80,81,82 skills=7,7,6
-CHOOSE_IDENTITY 3
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 6
-REMOVE_BASIC -7
-BECOME 1
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 2
-GLIDE 2
-BECOME 1
-MENU 10
-# turn=13 player=2 supply=5,18,18,5,18,18,5,16,18,16 removed=7,1 rng=bf675a41b36c58e8
-  lane=1  p0 白雪公主 life=34/34 def=1/6 energy=0 cell=3 (中毒牌庫 17 張)
-    hand=1,10,1,29,23,7 deck=4,30,4,24,1 discard=7,1,26,4,4,7,7 ultimates=32,33,34 skills=6,7,6
-  lane=0  p1 愛麗絲 life=29/32 def=2/6 energy=0 cell=6 (身份：柴郡貓)
-    hand=4,7,7,7,4,1 deck=48,53,4,50,51,47,1,10 ultimates=56,57,58 skills=6,6,7
-  lane=0  p2 花木蘭 life=23/34 def=0/3 energy=0 cell=3 (氣 TOKEN 3)
-    hand=1,1,8,65,7,4 deck=59 discard=4,4,1,62,7,7 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=29/32 def=0/6 energy=0 cell=4
-    hand=1,1,71,77,74,7 deck=8,78,4,4,4,1,7 discard=131 ultimates=80,81,82 skills=7,7,6
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 4
-MOVE_DIRECTION -1
-MENU 2
-PLAY_BASIC 4
-MENU 6
-BUY 8
-MENU 10
-# turn=14 player=3 supply=5,18,18,5,18,18,5,15,18,16 removed=7,1 rng=2a010ef3aaea29e4
-  lane=1  p0 白雪公主 life=34/34 def=1/6 energy=0 cell=3 (中毒牌庫 17 張)
-    hand=1,10,1,29,23,7 deck=4,30,4,24,1 discard=7,1,26,4,4,7,7 ultimates=32,33,34 skills=6,7,6
-  lane=0  p1 愛麗絲 life=29/32 def=2/6 energy=0 cell=6 (身份：柴郡貓)
-    hand=4,7,7,7,4,1 deck=48,53,4,50,51,47,1,10 ultimates=56,57,58 skills=6,6,7
-  lane=0  p2 花木蘭 life=23/34 def=1/3 energy=0 cell=0 (氣 TOKEN 3)
-    hand=59,8,7,1,65,4 deck=4,1,4,7,7,8,1,62 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=29/32 def=0/6 energy=0 cell=4
-    hand=1,1,71,77,74,7 deck=8,78,4,4,4,1,7 discard=131 ultimates=80,81,82 skills=7,7,6
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 2
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 4
-PURGE 2
-MENU 10
-# turn=15 player=0 supply=5,18,18,5,18,18,5,15,18,16 removed=7,1,74 rng=2a010ef3aaea29e4
-  lane=1  p0 白雪公主 life=32/34 def=0/6 energy=0 cell=3 (中毒牌庫 17 張)
-    hand=1,10,1,29,23,7 deck=4,30,4,24,1 discard=7,1,26,4,4,7,7 ultimates=32,33,34 skills=6,7,6
-  lane=0  p1 愛麗絲 life=29/32 def=2/6 energy=0 cell=6 (身份：柴郡貓)
-    hand=4,7,7,7,4,1 deck=48,53,4,50,51,47,1,10 ultimates=56,57,58 skills=6,6,7
-  lane=0  p2 花木蘭 life=23/34 def=1/3 energy=0 cell=0 (氣 TOKEN 3)
-    hand=59,8,7,1,65,4 deck=4,1,4,7,7,8,1,62 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=28/32 def=0/6 energy=0 cell=4
-    hand=7,1,4,4,4,78 deck=8 discard=131,1,71,1,77,7 ultimates=80,81,82 skills=7,7,6
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 6
-STEP_BESIDE 1
-RETALIATE 2
-MENU 1
-PLAY_BASIC 2
-PLAY_BASIC 1
-PLAY_BASIC 1
-MENU 6
-BUY 7
-MENU 6
-BUY 1
-MENU 6
-BUY 4
-MENU 10
-# turn=16 player=1 supply=4,18,18,4,18,18,4,15,18,16 removed=7,1,74 rng=6f4130d220476f1f
-  lane=1  p0 白雪公主 life=31/34 def=0/6 energy=0 cell=5 (中毒牌庫 17 張)
-    hand=1,24,4,30,4,4 deck=23,7,29,4,1,1,1,7,1,4,7,7,26,10,7 ultimates=32,33,34 skills=6,7,6
-  lane=0  p1 愛麗絲 life=29/32 def=2/6 energy=0 cell=6 (身份：柴郡貓)
-    hand=4,7,7,7,4,1 deck=48,53,4,50,51,47,1,10 ultimates=56,57,58 skills=6,6,7
-  lane=0  p2 花木蘭 life=23/34 def=1/3 energy=0 cell=0 (氣 TOKEN 3)
-    hand=59,8,7,1,65,4 deck=4,1,4,7,7,8,1,62 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=24/32 def=0/6 energy=0 cell=4
-    hand=7,4,4,4,78,8 discard=131,1,71,1,77,7,1 ultimates=80,81,82 skills=7,7,6
-CHOOSE_IDENTITY 2
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 3
-PLAY_BASIC 2
-MOVE_DIRECTION -1
-MENU 10
-# turn=17 player=2 supply=4,18,18,4,18,18,4,15,18,16 removed=7,1,74 rng=6f4130d220476f1f
-  lane=1  p0 白雪公主 life=31/34 def=0/6 energy=0 cell=5 (中毒牌庫 17 張)
-    hand=1,24,4,30,4,4 deck=23,7,29,4,1,1,1,7,1,4,7,7,26,10,7 ultimates=32,33,34 skills=6,7,6
-  lane=0  p1 愛麗絲 life=29/32 def=0/6 energy=0 cell=3 (身份：瘋帽子)
-    hand=10,1,47,51,50,4 deck=48,53 discard=4,4,1,7,7,7 ultimates=56,57,58 skills=6,6,7
-  lane=0  p2 花木蘭 life=23/34 def=0/3 energy=0 cell=0 (氣 TOKEN 3)
-    hand=59,8,7,1,65,4 deck=4,1,4,7,7,8,1,62 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=24/32 def=0/6 energy=0 cell=4
-    hand=7,4,4,4,78,8 discard=131,1,71,1,77,7,1 ultimates=80,81,82 skills=7,7,6
-MENU 12
-SWITCH_LANE 2
-MENU 3
-PLAY_BASIC 2
-MOVE_DIRECTION 1
-MENU 2
-PLAY_BASIC 4
-MENU 10
-# turn=18 player=3 supply=4,18,18,4,18,18,4,15,18,16 removed=7,1,74 rng=6f4130d220476f1f
-  lane=0  p0 白雪公主 life=31/34 def=0/6 energy=0 cell=5 (中毒牌庫 17 張)
-    hand=1,24,4,30,4,4 deck=23,7,29,4,1,1,1,7,1,4,7,7,26,10,7 ultimates=32,33,34 skills=6,7,6
-  lane=0  p1 愛麗絲 life=29/32 def=0/6 energy=0 cell=3 (身份：瘋帽子)
-    hand=10,1,47,51,50,4 deck=48,53 discard=4,4,1,7,7,7 ultimates=56,57,58 skills=6,6,7
-  lane=1  p2 花木蘭 life=23/34 def=1/3 energy=0 cell=1 (氣 TOKEN 3)
-    hand=62,1,8,7,7,4 deck=4,1 discard=8,59,1,65,7,4 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=24/32 def=0/6 energy=0 cell=4
-    hand=7,4,4,4,78,8 discard=131,1,71,1,77,7,1 ultimates=80,81,82 skills=7,7,6
-MENU 3
-PLAY_BASIC 6
-PLAY_BASIC 1
-MOVE_DIRECTION -1
-MENU 2
-PLAY_BASIC 1
-PLAY_BASIC 2
-PLAY_BASIC 1
-MENU 6
-BUY 9
-MENU 10
-# turn=19 player=0 supply=4,18,18,4,18,18,4,15,17,16 removed=7,1,74 rng=78125f3d970fbc30
-  lane=0  p0 白雪公主 life=31/34 def=0/6 energy=0 cell=5 (中毒牌庫 17 張)
-    hand=1,24,4,30,4,4 deck=23,7,29,4,1,1,1,7,1,4,7,7,26,10,7 ultimates=32,33,34 skills=6,7,6
-  lane=0  p1 愛麗絲 life=29/32 def=0/6 energy=0 cell=3 (身份：瘋帽子)
-    hand=10,1,47,51,50,4 deck=48,53 discard=4,4,1,7,7,7 ultimates=56,57,58 skills=6,6,7
-  lane=1  p2 花木蘭 life=23/34 def=1/3 energy=0 cell=1 (氣 TOKEN 3)
-    hand=62,1,8,7,7,4 deck=4,1 discard=8,59,1,65,7,4 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=24/32 def=3/6 energy=0 cell=2
-    hand=131,7,8,71,4,1 deck=78,7,77,1,4,1,9,4 ultimates=80,81,82 skills=7,7,6
-MENU 2
-PLAY_BASIC 5
-PLAY_BASIC 5
-PLAY_BASIC 3
-MENU 6
-BUY -2
-MENU 10
-# turn=20 player=1 supply=4,18,18,4,18,18,4,15,17,16 removed=7,1,74 rng=78125f3d970fbc30
-  lane=0  p0 白雪公主 life=31/34 def=3/6 energy=0 cell=5 (中毒牌庫 17 張)
-    hand=7,10,26,7,7,4 deck=23,7,29,4,1,1,1,7,1 discard=27,1,24,30,4,4,4 ultimates=32,33,34 skills=6,6,6
-  lane=0  p1 愛麗絲 life=29/32 def=0/6 energy=0 cell=3 (身份：瘋帽子)
-    hand=10,1,47,51,50,4 deck=48,53 discard=4,4,1,7,7,7 ultimates=56,57,58 skills=6,6,7
-  lane=1  p2 花木蘭 life=23/34 def=1/3 energy=0 cell=1 (氣 TOKEN 3)
-    hand=62,1,8,7,7,4 deck=4,1 discard=8,59,1,65,7,4 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=24/32 def=3/6 energy=0 cell=2
-    hand=131,7,8,71,4,1 deck=78,7,77,1,4,1,9,4 ultimates=80,81,82 skills=7,7,6
-CHOOSE_IDENTITY 1
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 1
-REMOVE_BASIC -5
-GAIN_BASIC 0
-BECOME 1
-MENU 10
-# turn=21 player=2 supply=4,18,18,4,18,18,4,15,17,16 removed=7,1,74,7 rng=a63d207c8ff89502
-  lane=0  p0 白雪公主 life=31/34 def=3/6 energy=0 cell=5 (中毒牌庫 17 張)
-    hand=7,10,26,7,7,4 deck=23,7,29,4,1,1,1,7,1 discard=27,1,24,30,4,4,4 ultimates=32,33,34 skills=6,6,6
-  lane=0  p1 愛麗絲 life=29/32 def=2/6 energy=0 cell=3 (身份：瘋帽子)
-    hand=53,48,4,10,7,1 deck=50,51,4,4,47,7,1 ultimates=56,57,58 skills=6,6,7
-  lane=1  p2 花木蘭 life=23/34 def=0/3 energy=0 cell=1 (氣 TOKEN 3)
-    hand=62,1,8,7,7,4 deck=4,1 discard=8,59,1,65,7,4 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=24/32 def=3/6 energy=0 cell=2
-    hand=131,7,8,71,4,1 deck=78,7,77,1,4,1,9,4 ultimates=80,81,82 skills=7,7,6
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 6
-MENU 1
-PLAY_BASIC 1
-MENU 10
-KI_DRAW 1
-# turn=22 player=3 supply=4,18,18,4,18,18,4,15,17,16 removed=7,1,74,7 rng=729f5b75082be9e9
-  lane=0  p0 白雪公主 life=31/34 def=3/6 energy=0 cell=5 (中毒牌庫 17 張)
-    hand=7,10,26,7,7,4 deck=23,7,29,4,1,1,1,7,1 discard=27,1,24,30,4,4,4 ultimates=32,33,34 skills=6,6,6
-  lane=0  p1 愛麗絲 life=29/32 def=2/6 energy=0 cell=3 (身份：瘋帽子)
-    hand=53,48,4,10,7,1 deck=50,51,4,4,47,7,1 ultimates=56,57,58 skills=6,6,7
-  lane=1  p2 花木蘭 life=23/34 def=1/3 energy=0 cell=1 (氣 TOKEN 2)
-    hand=1,4,4,1,7,4,8 deck=59,7,62,7,65,8,1 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=24/32 def=0/6 energy=0 cell=2
-    hand=131,7,8,71,4,1 deck=78,7,77,1,4,1,9,4 ultimates=80,81,82 skills=7,7,6
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 6
 KI_GUARD 0
-MENU 3
-PLAY_BASIC 2
-PLAY_BASIC 2
-MOVE_DIRECTION 1
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 1
 MENU 2
 PLAY_BASIC 2
-MENU 6
-BUY 8
-MENU 9
-USE_POISON 1
-MENU 6
-BUY -1
-MENU 10
-# turn=23 player=0 supply=4,18,18,4,18,18,4,14,17,16 removed=7,1,74,7 rng=729f5b75082be9e9
-  lane=0  p0 白雪公主 life=31/34 def=0/6 energy=0 cell=5 (中毒牌庫 17 張)
-    hand=7,10,26,7,7,4 deck=23,7,29,4,1,1,1,7,1 discard=27,1,24,30,4,4,4 ultimates=32,33,34 skills=6,6,6
-  lane=0  p1 愛麗絲 life=29/32 def=2/6 energy=0 cell=3 (身份：瘋帽子)
-    hand=53,48,4,10,7,1 deck=50,51,4,4,47,7,1 ultimates=56,57,58 skills=6,6,7
-  lane=1  p2 花木蘭 life=22/34 def=0/3 energy=0 cell=1 (氣 TOKEN 2)
-    hand=1,4,4,1,7,4,8 deck=59,7,62,7,65,8,1 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=24/32 def=1/6 energy=0 cell=5
-    hand=4,9,1,4,1,77 deck=78,7 discard=8,131,72,71,1,7,8,4 ultimates=80,81,82 skills=6,7,6
-MENU 2
-PLAY_BASIC 2
-PLAY_BASIC 5
-MENU 3
 PLAY_BASIC 3
-PLAY_BASIC 3
-PLAY_BASIC 1
-MOVE_DIRECTION -1
 MENU 6
 BUY 2
-MENU 6
-BUY -1
+MENU 12
+SWITCH_LANE 2
 MENU 10
-# turn=24 player=1 supply=4,17,18,4,18,18,4,14,17,16 removed=7,1,74,7 rng=729f5b75082be9e9
-  lane=0  p0 白雪公主 life=31/34 def=2/6 energy=0 cell=2 (中毒牌庫 17 張)
-    hand=1,7,1,1,1,4 deck=23,7,29 discard=27,1,24,30,4,4,4,2,24,26,10,4,7,7,7 meta=139 ultimates=32,33,34 skills=4,6,6
-  lane=0  p1 愛麗絲 life=29/32 def=2/6 energy=0 cell=3 (身份：瘋帽子)
-    hand=53,48,4,10,7,1 deck=50,51,4,4,47,7,1 ultimates=56,57,58 skills=6,6,7
-  lane=1  p2 花木蘭 life=22/34 def=0/3 energy=0 cell=1 (氣 TOKEN 2)
-    hand=1,4,4,1,7,4,8 deck=59,7,62,7,65,8,1 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=24/32 def=1/6 energy=0 cell=5
-    hand=4,9,1,4,1,77 deck=78,7 discard=8,131,72,71,1,7,8,4 ultimates=80,81,82 skills=6,7,6
-CHOOSE_IDENTITY 1
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 4
-SHOW_CARD 1
-SHOW_CARD 3
-SHOW_CARD 5
-SHOW_CARD 6
-COPY_SHOWN 4
+# turn=3 player=0 supply=5,17,18,6,18,18,5,18,18,18 rng=8dde6e5fd29f054c
+  lane=0  p0 白雪公主 life=34/34 def=0/6 energy=0 cell=4 (中毒牌庫 18 張)
+    hand=4,29,1,7,7,4 deck=1,26,23,4,1,7 ultimates=32,33,34 skills=7,7,7
+  lane=1  p1 愛麗絲 life=32/32 def=0/6 energy=0 cell=6 (身份：未選擇)
+    hand=53,7,4,1,4,7 deck=1,50,47,4,7,1 ultimates=56,57,58 skills=7,7,7
+  lane=1  p2 花木蘭 life=33/34 def=0/3 energy=0 cell=5 (氣 TOKEN 0)
+    hand=7,1,4,62,65,4 deck=7,1 discard=7,1,7,59,1,4 ultimates=68,69,70 skills=7,7,7
+  lane=0  p3 輝夜姬 life=30/32 def=4/6 energy=0 cell=6
+    hand=1,7,7,77,74,1 deck=2,1,4,7,71,4,4 ultimates=80,81,82 skills=7,7,7
+MENU 3
+PLAY_BASIC 4
+PLAY_BASIC 4
+MOVE_DIRECTION 1
+MENU 6
+BUY -3
+MENU 1
+PLAY_BASIC 3
+MENU 6
+BUY 1
+MENU 2
+PLAY_BASIC 3
+PLAY_BASIC 1
+MENU 10
+# turn=4 player=1 supply=4,17,18,6,18,18,5,18,18,18 rng=8dde6e5fd29f054c
+  lane=0  p0 白雪公主 life=34/34 def=2/6 energy=0 cell=5 (中毒牌庫 18 張)
+    hand=7,1,4,23,26,1 discard=30,1,29,7,7,1,4,4 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=32/32 def=0/6 energy=0 cell=6 (身份：未選擇)
+    hand=53,7,4,1,4,7 deck=1,50,47,4,7,1 ultimates=56,57,58 skills=7,7,7
+  lane=1  p2 花木蘭 life=33/34 def=0/3 energy=0 cell=5 (氣 TOKEN 0)
+    hand=7,1,4,62,65,4 deck=7,1 discard=7,1,7,59,1,4 ultimates=68,69,70 skills=7,7,7
+  lane=0  p3 輝夜姬 life=30/32 def=3/6 energy=0 cell=6
+    hand=1,7,7,77,74,1 deck=2,1,4,7,71,4,4 ultimates=80,81,82 skills=7,7,7
+CHOOSE_IDENTITY 2
 MENU 1
 PLAY_BASIC 4
+KI_GUARD 6
 MENU 4
 CHOOSE_SKILL 1
-PAY_BASIC 3
+PAY_BASIC 2
 GLIDE 1
 BECOME 1
-MENU 2
-PLAY_BASIC 1
-MENU 6
-BUY 7
-MENU 6
-BUY 7
-MENU 10
-# turn=25 player=2 supply=4,17,18,3,18,18,2,14,17,16 removed=7,1,74,7 rng=729f5b75082be9e9
-  lane=0  p0 白雪公主 life=29/34 def=0/6 energy=0 cell=2 (中毒牌庫 17 張)
-    hand=1,7,1,1,1,4 deck=23,7,29 discard=27,1,24,30,4,4,4,2,24,26,10,4,7,7,7 meta=139 ultimates=32,33,34 skills=4,6,6
-  lane=0  p1 愛麗絲 life=29/32 def=0/6 energy=0 cell=4 (身份：柴郡貓)
-    hand=1,7,47,4,4,51 deck=50 discard=4,7,7,48,10,1,53,7,4 ultimates=56,57,58 skills=6,6,7
-  lane=1  p2 花木蘭 life=22/34 def=0/3 energy=0 cell=1 (氣 TOKEN 2)
-    hand=1,4,4,1,7,4,8 deck=59,7,62,7,65,8,1 ultimates=68,69,70 skills=7,7,7
-  lane=1  p3 輝夜姬 life=24/32 def=1/6 energy=0 cell=5
-    hand=4,9,1,4,1,77 deck=78,7 discard=8,131,72,71,1,7,8,4 ultimates=80,81,82 skills=6,7,6
 MENU 3
-PLAY_BASIC 7
-PLAY_BASIC 5
-MOVE_DIRECTION 1
-MENU 1
-PLAY_BASIC 4
-PLAY_BASIC 1
-RETALIATE 5
-MENU 6
-BUY -1
-MENU 2
-PLAY_BASIC 1
-PLAY_BASIC 2
-PLAY_BASIC 1
-MENU 6
-BUY 3
-MENU 10
-# turn=26 player=3 supply=4,17,17,3,18,18,2,14,17,16 removed=7,1,74,7 rng=729f5b75082be9e9
-  lane=0  p0 白雪公主 life=29/34 def=0/6 energy=0 cell=2 (中毒牌庫 17 張)
-    hand=1,7,1,1,1,4 deck=23,7,29 discard=27,1,24,30,4,4,4,2,24,26,10,4,7,7,7 meta=139 ultimates=32,33,34 skills=4,6,6
-  lane=0  p1 愛麗絲 life=29/32 def=0/6 energy=0 cell=4 (身份：柴郡貓)
-    hand=1,7,47,4,4,51 deck=50 discard=4,7,7,48,10,1,53,7,4 ultimates=56,57,58 skills=6,6,7
-  lane=1  p2 花木蘭 life=21/34 def=3/3 energy=0 cell=4 (氣 TOKEN 2)
-    hand=1,8,65,7,62,7 deck=59 discard=60,3,8,7,1,1,4,4,4 ultimates=68,69,70 skills=6,7,7
-  lane=1  p3 輝夜姬 life=23/32 def=0/6 energy=0 cell=5
-    hand=4,9,1,4,77,7 deck=78 discard=8,131,72,71,1,7,8,4,1 ultimates=80,81,82 skills=6,7,6
-MENU 3
-PLAY_BASIC 2
-PLAY_BASIC 5
+PLAY_BASIC 3
 MOVE_DIRECTION -1
-MENU 6
-BUY 7
 MENU 2
 PLAY_BASIC 1
-PLAY_BASIC 2
+PLAY_BASIC 1
 MENU 6
 BUY 2
 MENU 10
-# turn=27 player=0 supply=4,16,17,3,18,18,1,14,17,16 removed=7,1,74,7 rng=5616f70cfcd3ab39
-  lane=0  p0 白雪公主 life=29/34 def=0/6 energy=0 cell=2 (中毒牌庫 17 張)
-    hand=1,7,1,1,1,4 deck=23,7,29 discard=27,1,24,30,4,4,4,2,24,26,10,4,7,7,7 meta=139 ultimates=32,33,34 skills=4,6,6
-  lane=0  p1 愛麗絲 life=29/32 def=0/6 energy=0 cell=4 (身份：柴郡貓)
-    hand=1,7,47,4,4,51 deck=50 discard=4,7,7,48,10,1,53,7,4 ultimates=56,57,58 skills=6,6,7
-  lane=1  p2 花木蘭 life=21/34 def=3/3 energy=0 cell=4 (氣 TOKEN 2)
-    hand=1,8,65,7,62,7 deck=59 discard=60,3,8,7,1,1,4,4,4 ultimates=68,69,70 skills=6,7,7
-  lane=1  p3 輝夜姬 life=23/32 def=2/6 energy=0 cell=1
-    hand=78,8,7,72,71,1 deck=4,7,131,4,1,9,4,2,7,8,1,77 ultimates=80,81,82 skills=6,7,6
-MENU 3
-PLAY_BASIC 2
-MOVE_DIRECTION 1
-MENU 1
-PLAY_BASIC 1
-PLAY_BASIC 2
-PLAY_BASIC 2
-PLAY_BASIC 1
-MENU 2
-PLAY_BASIC 1
-MENU 6
-BUY 3
-MENU 10
-# turn=28 player=1 supply=4,16,16,3,18,18,1,14,17,16 removed=7,1,74,7 rng=50a3f3446defd8f2
-  lane=0  p0 白雪公主 life=29/34 def=1/6 energy=0 cell=3 (中毒牌庫 16 張)
-    hand=29,7,23,27,4,1 deck=24,24,3,4,4,7,4,1,1,26,1,2,1,10,7,4,7,7,30 meta=139 ultimates=32,33,34 skills=4,6,6
-  lane=0  p1 愛麗絲 life=25/32 def=0/6 energy=0 cell=4 (身份：柴郡貓)
-    hand=1,7,47,4,4,51 deck=50 discard=4,7,7,48,10,1,53,7,4,131 ultimates=56,57,58 skills=6,6,7
-  lane=1  p2 花木蘭 life=21/34 def=3/3 energy=0 cell=4 (氣 TOKEN 2)
-    hand=1,8,65,7,62,7 deck=59 discard=60,3,8,7,1,1,4,4,4 ultimates=68,69,70 skills=6,7,7
-  lane=1  p3 輝夜姬 life=23/32 def=2/6 energy=0 cell=1
-    hand=78,8,7,72,71,1 deck=4,7,131,4,1,9,4,2,7,8,1,77 ultimates=80,81,82 skills=6,7,6
-CHOOSE_IDENTITY 1
-MENU 1
-PLAY_BASIC 1
-MENU 3
-PLAY_BASIC 1
-MENU 2
-PLAY_BASIC 3
-PLAY_BASIC 2
-MENU 6
-BUY 10
-MENU 6
-BUY -3
-MENU 10
-# turn=29 player=2 supply=4,16,16,3,18,18,1,14,17,15 removed=7,1,74,7 rng=d2530895e1e21657
-  lane=0  p0 白雪公主 life=28/34 def=0/6 energy=0 cell=3 (中毒牌庫 16 張)
-    hand=29,7,23,27,4,1 deck=24,24,3,4,4,7,4,1,1,26,1,2,1,10,7,4,7,7,30 meta=139 ultimates=32,33,34 skills=4,6,6
-  lane=0  p1 愛麗絲 life=25/32 def=2/6 energy=0 cell=4 (身份：紅心皇后)
-    hand=50,4,10,10,47,7 deck=7,7,7,1,54,4,1,4,131,4,53,51,48 ultimates=56,57,58 skills=6,6,6
-  lane=1  p2 花木蘭 life=21/34 def=0/3 energy=0 cell=4 (氣 TOKEN 2)
-    hand=1,8,65,7,62,7 deck=59 discard=60,3,8,7,1,1,4,4,4 ultimates=68,69,70 skills=6,7,7
-  lane=1  p3 輝夜姬 life=23/32 def=2/6 energy=0 cell=1
-    hand=78,8,7,72,71,1 deck=4,7,131,4,1,9,4,2,7,8,1,77 ultimates=80,81,82 skills=6,7,6
-MENU 3
-PLAY_BASIC 4
-PLAY_BASIC 2
-PLAY_BASIC 4
-MOVE_DIRECTION -1
-MENU 1
-PLAY_BASIC 1
-MENU 6
-BUY 5
-MENU 6
-BUY 1
-MENU 6
-BUY 7
-MENU 10
-# turn=30 player=3 supply=3,16,16,3,17,18,0,14,17,15 removed=7,1,74,7 rng=54021de755d453bc
-  lane=0  p0 白雪公主 life=28/34 def=0/6 energy=0 cell=3 (中毒牌庫 16 張)
-    hand=29,7,23,27,4,1 deck=24,24,3,4,4,7,4,1,1,26,1,2,1,10,7,4,7,7,30 meta=139 ultimates=32,33,34 skills=4,6,6
-  lane=0  p1 愛麗絲 life=25/32 def=2/6 energy=0 cell=4 (身份：紅心皇后)
-    hand=50,4,10,10,47,7 deck=7,7,7,1,54,4,1,4,131,4,53,51,48 ultimates=56,57,58 skills=6,6,6
-  lane=1  p2 花木蘭 life=21/34 def=0/3 energy=0 cell=0 (氣 TOKEN 2)
-    hand=59,1,4,1,8,7 deck=4,65,60,62,4,7,3,7,7,1,5,1,8 ultimates=68,69,70 skills=6,7,7
-  lane=1  p3 輝夜姬 life=23/32 def=0/6 energy=0 cell=1
-    hand=78,8,7,72,71,1 deck=4,7,131,4,1,9,4,2,7,8,1,77 ultimates=80,81,82 skills=6,7,6
-MENU 3
-PLAY_BASIC 2
-PLAY_BASIC 2
-MOVE_DIRECTION -1
+# turn=5 player=2 supply=4,16,18,6,18,18,5,18,18,18 rng=8dde6e5fd29f054c
+  lane=0  p0 白雪公主 life=34/34 def=2/6 energy=0 cell=5 (中毒牌庫 18 張)
+    hand=7,1,4,23,26,1 discard=30,1,29,7,7,1,4,4 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=32/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=1,7,4,47,50,1 discard=2,1,53,7,7,4,4 ultimates=56,57,58 skills=7,7,7
+  lane=1  p2 花木蘭 life=33/34 def=0/3 energy=0 cell=5 (氣 TOKEN 1)
+    hand=7,1,4,62,65 deck=7,1 discard=7,1,7,59,1,4,4 ultimates=68,69,70 skills=7,7,7
+  lane=0  p3 輝夜姬 life=30/32 def=3/6 energy=0 cell=6
+    hand=1,7,7,77,74,1 deck=2,1,4,7,71,4,4 ultimates=80,81,82 skills=7,7,7
 MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 4
-KI_GUARD 0
-MENU 6
-BUY -1
-MENU 6
-BUY 1
-MENU 10
-# turn=31 player=0 supply=2,16,16,3,17,18,0,14,17,15 removed=7,1,74,7 rng=54021de755d453bc
-  lane=0  p0 白雪公主 life=28/34 def=0/6 energy=0 cell=3 (中毒牌庫 16 張)
-    hand=29,7,23,27,4,1 deck=24,24,3,4,4,7,4,1,1,26,1,2,1,10,7,4,7,7,30 meta=139 ultimates=32,33,34 skills=4,6,6
-  lane=0  p1 愛麗絲 life=25/32 def=2/6 energy=0 cell=4 (身份：紅心皇后)
-    hand=50,4,10,10,47,7 deck=7,7,7,1,54,4,1,4,131,4,53,51,48 ultimates=56,57,58 skills=6,6,6
-  lane=1  p2 花木蘭 life=19/34 def=0/3 energy=0 cell=0 (氣 TOKEN 2)
-    hand=59,1,4,1,8,7 deck=4,65,60,62,4,7,3,7,7,1,5,1,8 ultimates=68,69,70 skills=6,7,7
-  lane=1  p3 輝夜姬 life=23/32 def=0/7 energy=0 cell=1
-    hand=77,1,8,7,2,4 deck=4,7,131,4,1,9 discard=72,1,78,72,8,7,71,1 meta=155 ultimates=80,81,82 skills=4,7,6
-MENU 3
-PLAY_BASIC 2
-MOVE_DIRECTION -1
-MENU 2
-PLAY_BASIC 4
-MENU 6
-BUY -3
-MENU 10
-# turn=32 player=1 supply=2,16,16,3,17,18,0,14,17,15 removed=7,1,74,7 rng=54021de755d453bc
-  lane=0  p0 白雪公主 life=28/34 def=1/6 energy=0 cell=2 (中毒牌庫 16 張)
-    hand=30,7,7,4,7,10 deck=24,24,3,4,4,7,4,1,1,26,1,2,1 discard=30,29,23,27,1,7,4 meta=139,141 ultimates=32,33,34 skills=4,6,4
-  lane=0  p1 愛麗絲 life=25/32 def=2/6 energy=0 cell=4 (身份：紅心皇后)
-    hand=50,4,10,10,47,7 deck=7,7,7,1,54,4,1,4,131,4,53,51,48 ultimates=56,57,58 skills=6,6,6
-  lane=1  p2 花木蘭 life=19/34 def=0/3 energy=0 cell=0 (氣 TOKEN 2)
-    hand=59,1,4,1,8,7 deck=4,65,60,62,4,7,3,7,7,1,5,1,8 ultimates=68,69,70 skills=6,7,7
-  lane=1  p3 輝夜姬 life=23/32 def=0/7 energy=0 cell=1
-    hand=77,1,8,7,2,4 deck=4,7,131,4,1,9 discard=72,1,78,72,8,7,71,1 meta=155 ultimates=80,81,82 skills=4,7,6
-CHOOSE_IDENTITY 3
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 4
-REMOVE_BASIC 1
-BECOME 1
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 1
-MOVE_DIRECTION -1
-MENU 6
-BUY 10
-MENU 10
-# turn=33 player=2 supply=2,16,16,3,17,18,0,14,17,14 removed=7,1,74,7,4 rng=54021de755d453bc
-  lane=0  p0 白雪公主 life=28/34 def=1/6 energy=0 cell=2 (中毒牌庫 16 張)
-    hand=30,7,7,4,7,10 deck=24,24,3,4,4,7,4,1,1,26,1,2,1 discard=30,29,23,27,1,7,4 meta=139,141 ultimates=32,33,34 skills=4,6,4
-  lane=0  p1 愛麗絲 life=25/32 def=1/6 energy=0 cell=3 (身份：瘋帽子)
-    hand=48,51,53,4,131,4 deck=7,7,7,1,54,4,1 discard=10,47,50,10,7,10 ultimates=56,57,58 skills=6,6,6
-  lane=1  p2 花木蘭 life=19/34 def=0/3 energy=0 cell=0 (氣 TOKEN 2)
-    hand=59,1,4,1,8,7 deck=4,65,60,62,4,7,3,7,7,1,5,1,8 ultimates=68,69,70 skills=6,7,7
-  lane=1  p3 輝夜姬 life=23/32 def=0/7 energy=0 cell=1
-    hand=77,1,8,7,2,4 deck=4,7,131,4,1,9 discard=72,1,78,72,8,7,71,1 meta=155 ultimates=80,81,82 skills=4,7,6
+CHOOSE_SKILL 4
+PAY_BASIC 3
 MENU 1
-PLAY_BASIC 4
 PLAY_BASIC 2
-RETALIATE 2
-MENU 2
-PLAY_BASIC 2
-MENU 6
-BUY -3
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 2
-MOVE_DIRECTION -1
-MENU 6
-BUY 5
-MENU 10
-# turn=34 player=3 supply=2,16,16,3,16,18,0,14,17,14 removed=7,1,74,7,4 rng=54021de755d453bc
-  lane=0  p0 白雪公主 life=28/34 def=1/6 energy=0 cell=2 (中毒牌庫 16 張)
-    hand=30,7,7,4,7,10 deck=24,24,3,4,4,7,4,1,1,26,1,2,1 discard=30,29,23,27,1,7,4 meta=139,141 ultimates=32,33,34 skills=4,6,4
-  lane=0  p1 愛麗絲 life=25/32 def=1/6 energy=0 cell=3 (身份：瘋帽子)
-    hand=48,51,53,4,131,4 deck=7,7,7,1,54,4,1 discard=10,47,50,10,7,10 ultimates=56,57,58 skills=6,6,6
-  lane=1  p2 花木蘭 life=18/34 def=1/3 energy=0 cell=0 (氣 TOKEN 2)
-    hand=8,1,5,1,7,7 deck=4,65,60,62,4,7,3 discard=66,5,59,1,1,4,7,8 ultimates=68,69,70 skills=6,7,6
-  lane=1  p3 輝夜姬 life=21/32 def=0/7 energy=0 cell=1
-    hand=77,8,7,2,4,9 deck=4,7,131,4,1 discard=72,1,78,72,8,7,71,1,1 meta=155 ultimates=80,81,82 skills=4,7,6
-MENU 1
-PLAY_BASIC 4
-PLAY_BASIC 4
-KI_GUARD 3
 MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 4
-PURGE -2
-TAKE_ULTIMATE 1
-MENU 3
-PLAY_BASIC 1
-PLAY_BASIC 1
-MOVE_DIRECTION -1
-MENU 6
-BUY 6
-MENU 10
-# turn=35 player=0 supply=2,16,16,3,16,17,0,14,17,14 removed=7,1,74,7,4,1 rng=fb0ac60c4be71ce2
-  lane=0  p0 白雪公主 life=28/34 def=0/6 energy=0 cell=2 (中毒牌庫 16 張)
-    hand=30,7,7,4,7,10 deck=24,24,3,4,4,7,4,1,1,26,1,2,1 discard=30,29,23,27,1,7,4 meta=139,141 ultimates=32,33,34 skills=4,6,4
-  lane=0  p1 愛麗絲 life=25/32 def=1/6 energy=0 cell=3 (身份：瘋帽子)
-    hand=48,51,53,4,131,4 deck=7,7,7,1,54,4,1 discard=10,47,50,10,7,10 ultimates=56,57,58 skills=6,6,6
-  lane=1  p2 花木蘭 life=17/34 def=0/3 energy=0 cell=0 (氣 TOKEN 4)
-    hand=8,1,1,7,7,68 deck=4,65,60,62,4,7,3 discard=66,5,59,1,1,4,7,8,5 ultimates=69,70 skills=6,7,6
-  lane=1  p3 輝夜姬 life=20/32 def=0/7 energy=0 cell=1
-    hand=1,4,131,7,4,71 deck=72,78,9,4,6,72,7,1,8,2,8,1,77,7 meta=155 ultimates=80,81,82 skills=4,7,6
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 2
+CHOOSE_SKILL 2
+PAY_BASIC 1
 STEP_BESIDE -1
-MENU 1
-PLAY_BASIC 4
-MENU 2
-PLAY_BASIC 2
-MENU 12
-SWITCH_LANE 2
 MENU 6
-BUY -2
-MENU 3
-PLAY_BASIC 1
-MOVE_DIRECTION -1
+BUY 7
 MENU 10
-# turn=36 player=1 supply=2,16,16,3,16,17,0,14,17,14 removed=7,1,74,7,4,1 rng=fb0ac60c4be71ce2
-  lane=1  p0 白雪公主 life=28/34 def=1/6 energy=0 cell=2 (中毒牌庫 16 張)
-    hand=1,2,1,26,1,1 deck=24,24,3,4,4,7,4 discard=30,29,23,27,1,7,4,7,27,30,7,10,4,7 meta=139,141,140 ultimates=32,33,34 skills=4,4,4
-  lane=0  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=3 (身份：瘋帽子)
-    hand=48,51,53,4,131,4 deck=7,7,7,1,54,4,1 discard=10,47,50,10,7,10 ultimates=56,57,58 skills=6,6,6
-  lane=0  p2 花木蘭 life=17/34 def=0/3 energy=0 cell=0 (氣 TOKEN 4)
-    hand=8,1,1,7,7,68 deck=4,65,60,62,4,7,3 discard=66,5,59,1,1,4,7,8,5 ultimates=69,70 skills=6,7,6
-  lane=1  p3 輝夜姬 life=20/32 def=0/7 energy=0 cell=1
-    hand=1,4,131,7,4,71 deck=72,78,9,4,6,72,7,1,8,2,8,1,77,7 meta=155 ultimates=80,81,82 skills=4,7,6
-CHOOSE_IDENTITY 1
-MENU 2
-PLAY_BASIC 4
-PLAY_BASIC 5
-MENU 6
-BUY -2
-MENU 9
-USE_POISON 4
-MENU 10
-# turn=37 player=2 supply=2,16,16,3,16,17,0,14,17,14 removed=7,1,74,7,4,1 rng=fb0ac60c4be71ce2
-  lane=1  p0 白雪公主 life=28/34 def=1/6 energy=0 cell=2 (中毒牌庫 16 張)
-    hand=1,2,1,26,1,1 deck=24,24,3,4,4,7,4 discard=30,29,23,27,1,7,4,7,27,30,7,10,4,7 meta=139,141,140 ultimates=32,33,34 skills=4,4,4
-  lane=0  p1 愛麗絲 life=23/32 def=2/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=1,4,54,1,7,7 deck=7 discard=10,47,50,10,7,10,51,131,48,51,53,4,4 meta=148 ultimates=56,57,58 skills=6,4,6
-  lane=0  p2 花木蘭 life=17/34 def=0/3 energy=0 cell=0 (氣 TOKEN 4)
-    hand=8,1,1,7,7,68 deck=4,65,60,62,4,7,3 discard=66,5,59,1,1,4,7,8,5 ultimates=69,70 skills=6,7,6
-  lane=1  p3 輝夜姬 life=20/32 def=0/7 energy=0 cell=1
-    hand=1,4,131,7,4,71 deck=72,78,9,4,6,72,7,1,8,2,8,1,77,7 meta=155 ultimates=80,81,82 skills=4,7,6
-MENU 5
-CHOOSE_ULTIMATE 0
-MENU 5
-CHOOSE_ULTIMATE 0
-MENU 5
-CHOOSE_ULTIMATE 6
-MENU 3
-PLAY_BASIC 1
-PLAY_BASIC 4
-PLAY_BASIC 3
-MOVE_DIRECTION 1
-MENU 6
-BUY 2
-MENU 1
-PLAY_BASIC 1
-PLAY_BASIC 1
-MENU 10
-# turn=38 player=3 supply=2,15,16,3,16,17,0,14,17,14 removed=7,1,74,7,4,1 rng=404ae7eac144621d
-  lane=1  p0 白雪公主 life=28/34 def=1/6 energy=0 cell=2 (中毒牌庫 16 張)
-    hand=1,2,1,26,1,1 deck=24,24,3,4,4,7,4 discard=30,29,23,27,1,7,4,7,27,30,7,10,4,7 meta=139,141,140 ultimates=32,33,34 skills=4,4,4
-  lane=0  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=1,4,54,1,7,7 deck=7 discard=10,47,50,10,7,10,51,131,48,51,53,4,4 meta=148 ultimates=56,57,58 skills=6,4,6
-  lane=0  p2 花木蘭 life=17/34 def=0/3 energy=0 cell=4 (氣 TOKEN 4)
-    hand=3,7,4,62,60,65,4,1,59,4 deck=5,1,66,2,8,7,8,1,7,5,68,7,1 ultimates=69,70 skills=6,7,6
-  lane=1  p3 輝夜姬 life=20/32 def=0/7 energy=0 cell=1
-    hand=1,4,131,7,4,71 deck=72,78,9,4,6,72,7,1,8,2,8,1,77,7 meta=155 ultimates=80,81,82 skills=4,7,6
-MENU 3
-PLAY_BASIC 4
-MOVE_DIRECTION 1
-MENU 1
-PLAY_BASIC 4
-PLAY_BASIC 1
-MENU 9
-USE_POISON 2
-MENU 6
-BUY -3
-MENU 6
-BUY 4
-MENU 10
-# turn=39 player=0 supply=2,15,16,2,16,17,0,14,17,14 removed=7,1,74,7,4,1 rng=404ae7eac144621d
-  lane=1  p0 白雪公主 life=27/34 def=0/6 energy=0 cell=2 (中毒牌庫 16 張)
-    hand=1,2,1,26,1,1 deck=24,24,3,4,4,7,4 discard=30,29,23,27,1,7,4,7,27,30,7,10,4,7 meta=139,141,140 ultimates=32,33,34 skills=4,4,4
-  lane=0  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=1,4,54,1,7,7 deck=7 discard=10,47,50,10,7,10,51,131,48,51,53,4,4 meta=148 ultimates=56,57,58 skills=6,4,6
-  lane=0  p2 花木蘭 life=17/34 def=0/3 energy=0 cell=4 (氣 TOKEN 4)
-    hand=3,7,4,62,60,65,4,1,59,4 deck=5,1,66,2,8,7,8,1,7,5,68,7,1 ultimates=69,70 skills=6,7,6
-  lane=1  p3 輝夜姬 life=20/32 def=0/8 energy=0 cell=1
-    hand=7,77,1,8,2,8 deck=72,78,9,4,6,72,7,1 discard=131,78,4,4,71,7,4,1 meta=155,157 ultimates=80,81,82 skills=4,7,4
+KI_DRAW 1
+# turn=6 player=3 supply=4,16,18,6,18,18,4,18,18,18 rng=f8782311ca1cd648
+  lane=0  p0 白雪公主 life=34/34 def=2/6 energy=0 cell=5 (中毒牌庫 18 張)
+    hand=7,1,4,23,26,1 discard=30,1,29,7,7,1,4,4 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=30/32 def=0/6 energy=0 cell=7 (身份：柴郡貓)
+    hand=1,7,4,47,50,1 discard=2,1,53,7,7,4,4 ultimates=56,57,58 skills=7,7,7
+  lane=1  p2 花木蘭 life=33/34 def=1/3 energy=0 cell=6 (氣 TOKEN 0)
+    hand=1,7,59,4,1,7,1 deck=65,7,4,62,4,1,7,7 ultimates=68,69,70 skills=7,7,7
+  lane=0  p3 輝夜姬 life=30/32 def=0/6 energy=0 cell=6
+    hand=1,7,7,77,74,1 deck=2,1,4,7,71,4,4 ultimates=80,81,82 skills=7,7,7
 MENU 1
 PLAY_BASIC 6
-PLAY_BASIC 2
-PLAY_BASIC 4
-PLAY_BASIC 2
 PLAY_BASIC 1
-TAKE_ULTIMATE 2
-RETALIATE 5
-MENU 6
-BUY 6
-MENU 10
-# turn=40 player=1 supply=2,15,16,2,16,16,0,14,17,14 removed=7,1,74,7,4,1 rng=404ae7eac144621d
-  lane=1  p0 白雪公主 life=25/34 def=0/6 energy=0 cell=2 (中毒牌庫 15 張)
-    hand=4,7,4,4,3,24 deck=24 discard=30,29,23,27,1,7,4,7,27,30,7,10,4,7,6,26,1,2,1,1,1 meta=139,141,140 ultimates=32,33,34 skills=4,4,4
-  lane=0  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=3 (身份：紅心皇后)
-    hand=1,4,54,1,7,7 deck=7 discard=10,47,50,10,7,10,51,131,48,51,53,4,4 meta=148 ultimates=56,57,58 skills=6,4,6
-  lane=0  p2 花木蘭 life=17/34 def=0/3 energy=0 cell=4 (氣 TOKEN 4)
-    hand=3,7,4,62,60,65,4,1,59,4 deck=5,1,66,2,8,7,8,1,7,5,68,7,1 ultimates=69,70 skills=6,7,6
-  lane=1  p3 輝夜姬 life=14/32 def=0/8 energy=0 cell=1
-    hand=7,77,1,8,8,81,1 deck=72,78,9,4,6,72,7 discard=131,78,4,4,71,7,4,1,2,131 meta=155,157 ultimates=80,82 skills=4,7,4
-CHOOSE_IDENTITY 3
 MENU 4
 CHOOSE_SKILL 3
-PAY_BASIC 6
-GLIDE 2
+PAY_BASIC 2
+PURGE 1
+MENU 6
+BUY -2
+MENU 10
+# turn=7 player=0 supply=4,16,18,6,18,18,4,18,18,18 removed=7 rng=f8782311ca1cd648
+  lane=0  p0 白雪公主 life=33/34 def=0/6 energy=0 cell=5 (中毒牌庫 18 張)
+    hand=7,1,4,23,26,1 discard=30,1,29,7,7,1,4,4 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=30/32 def=0/6 energy=0 cell=7 (身份：柴郡貓)
+    hand=1,7,4,47,50,1 discard=2,1,53,7,7,4,4 ultimates=56,57,58 skills=7,7,7
+  lane=1  p2 花木蘭 life=33/34 def=1/3 energy=0 cell=6 (氣 TOKEN 0)
+    hand=1,7,59,4,1,7,1 deck=65,7,4,62,4,1,7,7 ultimates=68,69,70 skills=7,7,7
+  lane=0  p3 輝夜姬 life=29/32 def=0/6 energy=0 cell=6
+    hand=4,4,71,7,4,1 deck=2 discard=75,74,1,1 lasting=77,7,1 ultimates=80,81,82 skills=7,6,7
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 3
+HAND_OUT_POISON 0
+RETALIATE 6
 MENU 1
+PLAY_BASIC 2
 PLAY_BASIC 3
-PLAY_BASIC 1
-KI_GUARD 3
+RETALIATE 0
+MENU 10
+# turn=8 player=1 supply=4,16,18,6,18,18,4,18,18,18 removed=7 rng=0149517d40e52359
+  lane=0  p0 白雪公主 life=32/34 def=0/6 energy=0 cell=5 (中毒牌庫 18 張)
+    hand=29,1,4,7,23,7 deck=1,30,1,4,7,4,1,26 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=30/32 def=0/6 energy=0 cell=7 (身份：柴郡貓)
+    hand=1,7,4,47,50,1 discard=2,1,53,7,7,4,4 ultimates=56,57,58 skills=7,7,7
+  lane=1  p2 花木蘭 life=33/34 def=1/3 energy=0 cell=6 (氣 TOKEN 0)
+    hand=1,7,59,4,1,7,1 deck=65,7,4,62,4,1,7,7 ultimates=68,69,70 skills=7,7,7
+  lane=0  p3 輝夜姬 life=26/32 def=0/6 energy=0 cell=6
+    hand=4,4,71,7,4,2 discard=75,74,1,1,1 lasting=77,7,1 ultimates=80,81,82 skills=7,6,7
+CHOOSE_IDENTITY 1
 MENU 4
 CHOOSE_SKILL 4
 PAY_BASIC 1
-REMOVE_BASIC 2
-BECOME 0
+SHOW_CARD 2
+SHOW_CARD 5
+SHOW_CARD 7
+COPY_SHOWN 2
+KI_GUARD 0
+MENU 1
+PLAY_BASIC 4
+KI_GUARD 4
 MENU 6
-BUY -1
-MENU 12
-SWITCH_LANE 1
+BUY 7
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 2
+REMOVE_BASIC -6
+GAIN_BASIC 4
+BECOME 1
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION 1
 MENU 10
-# turn=41 player=2 supply=2,15,16,2,16,16,0,14,17,14 removed=7,1,74,7,4,1,7 rng=aae49c9cb8c23319
-  lane=1  p0 白雪公主 life=25/34 def=0/6 energy=0 cell=2 (中毒牌庫 15 張)
-    hand=4,7,4,4,3,24 deck=24 discard=30,29,23,27,1,7,4,7,27,30,7,10,4,7,6,26,1,2,1,1,1 meta=139,141,140 ultimates=32,33,34 skills=4,4,4
-  lane=1  p1 愛麗絲 life=23/32 def=2/6 energy=0 cell=5 (身份：柴郡貓)
-    hand=7,10,4,10,50,47 deck=131,4,10,48,51,53 discard=48,7,54,7,1,1,51,4 meta=148,147 ultimates=56,57,58 skills=4,4,6
-  lane=0  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=4 (氣 TOKEN 5)
-    hand=3,7,62,60,65,4,1,59,4 deck=5,1,66,2,8,7,8,1,7,5,68,7,1 discard=4 ultimates=69,70 skills=6,7,6
-  lane=0  p3 輝夜姬 life=14/32 def=0/8 energy=0 cell=1
-    hand=7,77,1,8,8,81,1 deck=72,78,9,4,6,72,7 discard=131,78,4,4,71,7,4,1,2,131 meta=155,157 ultimates=80,82 skills=4,7,4
+# turn=9 player=2 supply=3,16,18,5,18,18,3,18,18,18 removed=7,4 rng=a851f9a236f7ec7f
+  lane=0  p0 白雪公主 life=32/34 def=0/6 energy=0 cell=5 (中毒牌庫 18 張)
+    hand=29,1,4,7,23,7 deck=1,30,1,4,7,4,1,26 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=30/32 def=1/6 energy=0 cell=8 (身份：瘋帽子)
+    hand=53,7,7,2,1,47 deck=4,4,1,7,7,1,50,1,4 ultimates=56,57,58 skills=7,7,7
+  lane=1  p2 花木蘭 life=32/34 def=0/3 energy=0 cell=6 (氣 TOKEN 1)
+    hand=1,7,59,1,7,1 deck=65,7,4,62,4,1,7,7 discard=4 ultimates=68,69,70 skills=7,7,7
+  lane=0  p3 輝夜姬 life=26/32 def=0/6 energy=0 cell=6
+    hand=4,4,71,7,4,2 discard=75,74,1,1,1 lasting=77,7,1 ultimates=80,81,82 skills=7,6,7
+MENU 3
+PLAY_BASIC 5
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 3
+SWITCH_SIDE 1
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 1
+MENU 6
+BUY 10
+MENU 6
+BUY -3
+MENU 10
+# turn=10 player=3 supply=3,16,18,5,18,18,3,18,18,17 removed=7,4 rng=a851f9a236f7ec7f
+  lane=0  p0 白雪公主 life=32/34 def=0/6 energy=0 cell=5 (中毒牌庫 18 張)
+    hand=29,1,4,7,23,7 deck=1,30,1,4,7,4,1,26 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=27/32 def=0/6 energy=0 cell=6 (身份：瘋帽子)
+    hand=53,7,7,2,1,47 deck=4,4,1,7,7,1,50,1,4 ultimates=56,57,58 skills=7,7,7
+  lane=1  p2 花木蘭 life=32/34 def=0/3 energy=0 cell=7 (氣 TOKEN 1)
+    hand=7,7,1,4,62,4 deck=65,7 discard=4,10,66,7,7,59,1,1,1 ultimates=68,69,70 skills=7,7,6
+  lane=0  p3 輝夜姬 life=26/32 def=0/6 energy=0 cell=6
+    hand=4,4,71,7,4,2 discard=75,74,1,1,1,77,7 ultimates=80,81,82 skills=7,6,7
 MENU 4
 CHOOSE_SKILL 3
 PAY_BASIC 6
-MENU 3
-PLAY_BASIC 2
-MOVE_DIRECTION -1
 MENU 2
-PLAY_BASIC 6
-MENU 6
-BUY -1
-MENU 10
-KI_DRAW 1
-# turn=42 player=3 supply=2,15,16,2,16,16,0,14,17,14 removed=7,1,74,7,4,1,7 rng=aae49c9cb8c23319
-  lane=1  p0 白雪公主 life=25/34 def=0/6 energy=0 cell=2 (中毒牌庫 15 張)
-    hand=4,7,4,4,3,24 deck=24 discard=30,29,23,27,1,7,4,7,27,30,7,10,4,7,6,26,1,2,1,1,1 meta=139,141,140 ultimates=32,33,34 skills=4,4,4
-  lane=1  p1 愛麗絲 life=23/32 def=2/6 energy=0 cell=5 (身份：柴郡貓)
-    hand=7,10,4,10,50,47 deck=131,4,10,48,51,53 discard=48,7,54,7,1,1,51,4 meta=148,147 ultimates=56,57,58 skills=4,4,6
-  lane=0  p2 花木蘭 life=16/34 def=2/3 energy=0 cell=3 (氣 TOKEN 4)
-    hand=1,7,68,5,7,1,8 deck=5,1,66,2,8,7 discard=4,60,3,60,65,1,59,62,4,7,4 meta=151 ultimates=69,70 skills=4,7,6
-  lane=0  p3 輝夜姬 life=14/32 def=0/8 energy=0 cell=1
-    hand=7,77,1,8,8,81,1 deck=72,78,9,4,6,72,7 discard=131,78,4,4,71,7,4,1,2,131 meta=155,157 ultimates=80,82 skills=4,7,4
-MENU 5
-CHOOSE_ULTIMATE 0
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 4
-PURGE 4
-KI_GUARD 4
+PLAY_BASIC 1
+PLAY_BASIC 3
+PLAY_BASIC 1
 MENU 3
 PLAY_BASIC 1
-PLAY_BASIC 2
-MOVE_DIRECTION 1
-MENU 1
-PLAY_BASIC 2
-PLAY_BASIC 1
+MOVE_DIRECTION -1
 MENU 6
-BUY -1
+BUY 5
 MENU 6
 BUY 4
 MENU 10
-# turn=43 player=0 supply=2,15,16,1,16,16,0,14,17,14 removed=7,1,74,7,4,1,7,81 rng=aae49c9cb8c23319
-  lane=1  p0 白雪公主 life=25/34 def=0/6 energy=0 cell=2 (中毒牌庫 15 張)
-    hand=4,7,4,4,3,24 deck=24 discard=30,29,23,27,1,7,4,7,27,30,7,10,4,7,6,26,1,2,1,1,1 meta=139,141,140 ultimates=32,33,34 skills=4,4,4
-  lane=1  p1 愛麗絲 life=23/32 def=2/6 energy=0 cell=5 (身份：柴郡貓)
-    hand=7,10,4,10,50,47 deck=131,4,10,48,51,53 discard=48,7,54,7,1,1,51,4 meta=148,147 ultimates=56,57,58 skills=4,4,6
-  lane=0  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=3 (氣 TOKEN 6)
-    hand=1,7,68,7,1,8 deck=5,1,66,2,8,7 discard=4,60,3,60,65,1,59,62,4,7,4,5 meta=151 ultimates=69,70 skills=4,7,6
-  lane=0  p3 輝夜姬 life=13/32 def=0/8 energy=0 cell=4
-    hand=7,72,6,4,9,78 deck=72 discard=131,78,4,4,71,7,4,1,2,131,73,4,77,8,7,8,1,1 meta=155,157 ultimates=80,82 skills=3,7,4
-MENU 3
-PLAY_BASIC 2
-MOVE_DIRECTION -1
-MENU 2
-PLAY_BASIC 1
-PLAY_BASIC 2
-PLAY_BASIC 1
-MENU 6
-BUY -2
-MENU 10
-# turn=44 player=1 supply=2,15,16,1,16,16,0,14,17,14 removed=7,1,74,7,4,1,7,81 rng=5abe732d259d4950
-  lane=1  p0 白雪公主 life=25/34 def=3/6 energy=0 cell=1 (中毒牌庫 15 張)
-    hand=24,7,7,29,24,30 deck=4,4,3,7,2,4,26,1,4,1,30,1,1,1,28,23,10,27,7,27,7,6,4 meta=139,141,140 ultimates=32,33,34 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=2/6 energy=0 cell=5 (身份：柴郡貓)
-    hand=7,10,4,10,50,47 deck=131,4,10,48,51,53 discard=48,7,54,7,1,1,51,4 meta=148,147 ultimates=56,57,58 skills=4,4,6
-  lane=0  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=3 (氣 TOKEN 6)
-    hand=1,7,68,7,1,8 deck=5,1,66,2,8,7 discard=4,60,3,60,65,1,59,62,4,7,4,5 meta=151 ultimates=69,70 skills=4,7,6
-  lane=0  p3 輝夜姬 life=13/32 def=0/8 energy=0 cell=4
-    hand=7,72,6,4,9,78 deck=72 discard=131,78,4,4,71,7,4,1,2,131,73,4,77,8,7,8,1,1 meta=155,157 ultimates=80,82 skills=3,7,4
-CHOOSE_IDENTITY 2
-MENU 3
-PLAY_BASIC 2
-PLAY_BASIC 1
-PLAY_BASIC 2
-MOVE_DIRECTION -1
+# turn=11 player=0 supply=3,16,18,4,17,18,3,18,18,17 removed=7,4 rng=4f5aa1c72d0ab5a5
+  lane=0  p0 白雪公主 life=29/34 def=0/6 energy=0 cell=5 (中毒牌庫 18 張)
+    hand=29,1,4,7,23,7 deck=1,30,1,4,7,4,1,26 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=27/32 def=0/6 energy=0 cell=6 (身份：瘋帽子)
+    hand=53,7,7,2,1,47 deck=4,4,1,7,7,1,50,1,4 ultimates=56,57,58 skills=7,7,7
+  lane=1  p2 花木蘭 life=32/34 def=0/3 energy=0 cell=7 (氣 TOKEN 1)
+    hand=7,7,1,4,62,4 deck=65,7 discard=4,10,66,7,7,59,1,1,1 ultimates=68,69,70 skills=7,7,6
+  lane=0  p3 輝夜姬 life=26/32 def=3/6 energy=0 cell=6
+    hand=1,74,7,1,75,4 deck=2,7,71,5,4,4,4,77,1 ultimates=80,81,82 skills=7,6,7
 MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 1
-REMOVE_BASIC -2
-GAIN_BASIC 5
+CHOOSE_SKILL 5
+PAY_BASIC 2
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 4
+STEP_BESIDE -1
 MENU 2
-PLAY_BASIC 2
-MENU 6
-BUY -2
-MENU 6
-BUY 1
+PLAY_BASIC 1
 MENU 10
-# turn=45 player=2 supply=1,15,16,1,15,16,0,14,17,14 removed=7,1,74,7,4,1,7,81,7 rng=5abe732d259d4950
-  lane=1  p0 白雪公主 life=25/34 def=3/6 energy=0 cell=1 (中毒牌庫 15 張)
-    hand=24,7,7,29,24,30 deck=4,4,3,7,2,4,26,1,4,1,30,1,1,1,28,23,10,27,7,27,7,6,4 meta=139,141,140 ultimates=32,33,34 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=4/6 energy=0 cell=2 (身份：瘋帽子)
-    hand=53,51,48,10,4,131 discard=48,54,7,1,1,51,4,52,1,47,10,7,10,50,4,5 meta=148,147 ultimates=56,57,58 skills=4,3,6
-  lane=0  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=3 (氣 TOKEN 6)
-    hand=1,7,68,7,1,8 deck=5,1,66,2,8,7 discard=4,60,3,60,65,1,59,62,4,7,4,5 meta=151 ultimates=69,70 skills=4,7,6
-  lane=0  p3 輝夜姬 life=13/32 def=0/8 energy=0 cell=4
-    hand=7,72,6,4,9,78 deck=72 discard=131,78,4,4,71,7,4,1,2,131,73,4,77,8,7,8,1,1 meta=155,157 ultimates=80,82 skills=3,7,4
+# turn=12 player=1 supply=3,16,18,4,17,18,3,18,18,17 removed=7,4 rng=4f5aa1c72d0ab5a5
+  lane=0  p0 白雪公主 life=29/34 def=1/6 energy=0 cell=5 (中毒牌庫 18 張)
+    hand=26,1,4,7,4,1 deck=1,30 discard=7,23,1,29,7,4 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=27/32 def=0/6 energy=0 cell=6 (身份：瘋帽子)
+    hand=53,7,7,2,1,47 deck=4,4,1,7,7,1,50,1,4 ultimates=56,57,58 skills=7,7,7
+  lane=1  p2 花木蘭 life=32/34 def=0/3 energy=0 cell=7 (氣 TOKEN 1)
+    hand=7,7,1,4,62,4 deck=65,7 discard=4,10,66,7,7,59,1,1,1 ultimates=68,69,70 skills=7,7,6
+  lane=0  p3 輝夜姬 life=26/32 def=0/6 energy=0 cell=6
+    hand=1,74,7,1,75,4 deck=2,7,71,5,4,4,4,77 discard=1 ultimates=80,81,82 skills=7,6,7
+CHOOSE_IDENTITY 1
 MENU 1
 PLAY_BASIC 5
-PLAY_BASIC 1
-SPEND_KI 3
-MENU 5
-CHOOSE_ULTIMATE 0
+PLAY_BASIC 4
+KI_GUARD 4
 MENU 6
-BUY -3
-MENU 5
-CHOOSE_ULTIMATE 2
-MENU 12
-SWITCH_LANE 1
+BUY -1
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 2
+GLIDE -1
+BECOME 1
 MENU 3
 PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY -1
+MENU 10
+# turn=13 player=2 supply=3,16,18,4,17,18,3,18,18,17 removed=7,4 rng=4f5aa1c72d0ab5a5
+  lane=0  p0 白雪公主 life=29/34 def=1/6 energy=0 cell=5 (中毒牌庫 18 張)
+    hand=26,1,4,7,4,1 deck=1,30 discard=7,23,1,29,7,4 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=27/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=4,1,50,1,7,7 deck=4,4,1 discard=48,48,47,1,2,53,7,7 meta=147 ultimates=56,57,58 skills=4,7,7
+  lane=1  p2 花木蘭 life=28/34 def=0/3 energy=0 cell=7 (氣 TOKEN 2)
+    hand=7,7,1,62,4 deck=65,7 discard=4,10,66,7,7,59,1,1,1,4 ultimates=68,69,70 skills=7,7,6
+  lane=0  p3 輝夜姬 life=26/32 def=0/6 energy=0 cell=6
+    hand=1,74,7,1,75,4 deck=2,7,71,5,4,4,4,77 discard=1 ultimates=80,81,82 skills=7,6,7
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 5
+MENU 1
+PLAY_BASIC 3
+MENU 3
+PLAY_BASIC 2
 PLAY_BASIC 1
-SPEND_KI 1
 MOVE_DIRECTION -1
 MENU 6
 BUY 2
 MENU 10
-# turn=46 player=3 supply=1,14,16,1,15,16,0,14,17,14 removed=7,1,74,7,4,1,7,81,7 rng=18dc7bf198247edf
-  lane=0  p0 白雪公主 life=25/34 def=3/6 energy=0 cell=1 (中毒牌庫 15 張)
-    hand=24,7,7,29,24,30 deck=4,4,3,7,2,4,26,1,4,1,30,1,1,1,28,23,10,27,7,27,7,6,4 meta=139,141,140 ultimates=32,33,34 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=4/6 energy=0 cell=2 (身份：瘋帽子)
-    hand=53,51,48,10,4,131 discard=48,54,7,1,1,51,4,52,1,47,10,7,10,50,4,5 meta=148,147 ultimates=56,57,58 skills=4,3,6
-  lane=1  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=0 (氣 TOKEN 2)
-    hand=7,8,2,66,1,5,66,7,1,7 deck=3,8,59,5,68,2,60,4,7,4,1,4,65,1,60,62 meta=151,153 ultimates=69,70 skills=4,7,4
-  lane=0  p3 輝夜姬 life=8/32 def=0/8 energy=0 cell=4
-    hand=7,72,6,4,9,78 deck=72 discard=131,78,4,4,71,7,4,1,2,131,73,4,77,8,7,8,1,1 meta=155,157 ultimates=80,82 skills=3,7,4
-MENU 3
-PLAY_BASIC 5
-PLAY_BASIC 1
-MOVE_DIRECTION -1
-MENU 1
-PLAY_BASIC 2
-MENU 6
-BUY 9
+KI_DRAW 0
+# turn=14 player=3 supply=3,15,18,4,17,18,3,18,18,17 removed=7,4 rng=949ac3a5a267fae0
+  lane=0  p0 白雪公主 life=29/34 def=1/6 energy=0 cell=5 (中毒牌庫 18 張)
+    hand=26,1,4,7,4,1 deck=1,30 discard=7,23,1,29,7,4 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=26/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=4,1,50,1,7,7 deck=4,4,1 discard=48,48,47,1,2,53,7,7 meta=147 ultimates=56,57,58 skills=4,7,7
+  lane=1  p2 花木蘭 life=28/34 def=1/3 energy=0 cell=5 (氣 TOKEN 2)
+    hand=7,65,4,4,4,66 deck=1,1,7,7,62,7,1,7,1,10,2,59 ultimates=68,69,70 skills=7,7,6
+  lane=0  p3 輝夜姬 life=26/32 def=0/6 energy=0 cell=6
+    hand=1,74,7,1,75,4 deck=2,7,71,5,4,4,4,77 discard=1 ultimates=80,81,82 skills=7,6,7
 MENU 2
-PLAY_BASIC 2
-MENU 7
-USE_METAMORPHOSIS 0
-MENU 7
-USE_METAMORPHOSIS 0
-MENU 7
-USE_METAMORPHOSIS 2
-MOVE_ENEMY 1
-MENU 6
-BUY -2
-MENU 10
-# turn=47 player=0 supply=1,14,16,1,15,16,0,14,16,14 removed=7,1,74,7,4,1,7,81,7 rng=2a7ed8c885b51901
-  lane=0  p0 白雪公主 life=25/34 def=0/6 energy=0 cell=2 (中毒牌庫 14 張)
-    hand=24,7,7,29,24,30 deck=4,4,3,7,2,4,26,1,4,1,30,1,1,1,28,23,10,27,7,27,7,6,4 meta=139,141,140 ultimates=32,33,34 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=4/6 energy=0 cell=2 (身份：瘋帽子)
-    hand=53,51,48,10,4,131 discard=48,54,7,1,1,51,4,52,1,47,10,7,10,50,4,5 meta=148,147 ultimates=56,57,58 skills=4,3,6
-  lane=1  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=0 (氣 TOKEN 2)
-    hand=7,8,2,66,1,5,66,7,1,7 deck=3,8,59,5,68,2,60,4,7,4,1,4,65,1,60,62 meta=151,153 ultimates=69,70 skills=4,7,4
-  lane=0  p3 輝夜姬 life=8/32 def=1/8 energy=0 cell=0
-    hand=72,1,2,1,78,9 deck=77,7,9,7,4,131,131,8,78,71,1,4,4,4,73,7,75,4,8,6,72,131 meta=155,157 ultimates=80,82 skills=3,6,4
+PLAY_BASIC 6
 MENU 3
-PLAY_BASIC 2
-PLAY_BASIC 2
-MOVE_DIRECTION -1
-MENU 10
-# turn=48 player=1 supply=1,14,16,1,15,16,0,14,16,14 removed=7,1,74,7,4,1,7,81,7 rng=2a7ed8c885b51901
-  lane=0  p0 白雪公主 life=25/34 def=0/6 energy=0 cell=1 (中毒牌庫 14 張)
-    hand=4,6,7,27,7,27 deck=4,4,3,7,2,4,26,1,4,1,30,1,1,1,28,23,10 discard=24,29,24,30,7,7 meta=139,141,140 ultimates=32,33,34 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=4/6 energy=0 cell=2 (身份：瘋帽子)
-    hand=53,51,48,10,4,131 discard=48,54,7,1,1,51,4,52,1,47,10,7,10,50,4,5 meta=148,147 ultimates=56,57,58 skills=4,3,6
-  lane=1  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=0 (氣 TOKEN 2)
-    hand=7,8,2,66,1,5,66,7,1,7 deck=3,8,59,5,68,2,60,4,7,4,1,4,65,1,60,62 meta=151,153 ultimates=69,70 skills=4,7,4
-  lane=0  p3 輝夜姬 life=8/32 def=1/8 energy=0 cell=0
-    hand=72,1,2,1,78,9 deck=77,7,9,7,4,131,131,8,78,71,1,4,4,4,73,7,75,4,8,6,72,131 meta=155,157 ultimates=80,82 skills=3,6,4
-CHOOSE_IDENTITY 3
-MENU 2
-PLAY_BASIC 5
-PLAY_BASIC 4
-MENU 6
-BUY -3
-MENU 9
-USE_POISON 4
-MENU 10
-# turn=49 player=2 supply=1,14,16,1,15,16,0,14,16,14 removed=7,1,74,7,4,1,7,81,7 rng=c3434eb9761bc2cf
-  lane=0  p0 白雪公主 life=25/34 def=0/6 energy=0 cell=1 (中毒牌庫 14 張)
-    hand=4,6,7,27,7,27 deck=4,4,3,7,2,4,26,1,4,1,30,1,1,1,28,23,10 discard=24,29,24,30,7,7 meta=139,141,140 ultimates=32,33,34 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=2 (身份：柴郡貓)
-    hand=48,54,1,7,50,48 deck=4,52,4,10,4,1,10,5,1,131,10,54,7,51,53,47,51 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=1  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=0 (氣 TOKEN 2)
-    hand=7,8,2,66,1,5,66,7,1,7 deck=3,8,59,5,68,2,60,4,7,4,1,4,65,1,60,62 meta=151,153 ultimates=69,70 skills=4,7,4
-  lane=0  p3 輝夜姬 life=8/32 def=1/8 energy=0 cell=0
-    hand=72,1,2,1,78,9 deck=77,7,9,7,4,131,131,8,78,71,1,4,4,4,73,7,75,4,8,6,72,131 meta=155,157 ultimates=80,82 skills=3,6,4
-MENU 3
-PLAY_BASIC 10
-PLAY_BASIC 2
-PLAY_BASIC 7
-PLAY_BASIC 1
-SPEND_KI 2
+PLAY_BASIC 3
 MOVE_DIRECTION 1
-MENU 6
-BUY -3
-MENU 2
-PLAY_BASIC 4
-MENU 6
-BUY 8
-MENU 10
-# turn=50 player=3 supply=1,14,16,1,15,16,0,13,16,14 removed=7,1,74,7,4,1,7,81,7 rng=c3434eb9761bc2cf
-  lane=0  p0 白雪公主 life=25/34 def=0/6 energy=0 cell=1 (中毒牌庫 14 張)
-    hand=4,6,7,27,7,27 deck=4,4,3,7,2,4,26,1,4,1,30,1,1,1,28,23,10 discard=24,29,24,30,7,7 meta=139,141,140 ultimates=32,33,34 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=2 (身份：柴郡貓)
-    hand=48,54,1,7,50,48,51 deck=4,52,4,10,4,1,10,5,1,131,10,54,7,51,53,47 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=1  p2 花木蘭 life=16/34 def=2/3 energy=0 cell=7 (氣 TOKEN 0)
-    hand=62,60,1,65,4,1 deck=3,8,59,5,68,2,60,4,7,4 discard=67,8,2,66,1,66,1,7,8,7,7,5 meta=151,153 ultimates=69,70 skills=4,7,3
-  lane=0  p3 輝夜姬 life=8/32 def=0/8 energy=0 cell=0
-    hand=72,1,2,1,78,9 deck=77,7,9,7,4,131,131,8,78,71,1,4,4,4,73,7,75,4,8,6,72,131 meta=155,157 ultimates=80,82 skills=3,6,4
-MENU 1
-PLAY_BASIC 3
-PLAY_BASIC 3
-PLAY_BASIC 2
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 3
-PURGE 1
-MENU 6
-BUY 4
 MENU 6
 BUY 10
 MENU 10
-# turn=51 player=0 supply=1,14,16,0,15,16,0,13,16,13 removed=7,1,74,7,4,1,7,81,7,72 rng=c3434eb9761bc2cf
-  lane=0  p0 白雪公主 life=19/34 def=0/6 energy=0 cell=1 (中毒牌庫 14 張)
-    hand=4,6,7,27,7,27 deck=4,4,3,7,2,4,26,1,4,1,30,1,1,1,28,23,10 discard=24,29,24,30,7,7 meta=139,141,140 ultimates=32,33,34 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=2 (身份：柴郡貓)
-    hand=48,54,1,7,50,48,51 deck=4,52,4,10,4,1,10,5,1,131,10,54,7,51,53,47 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=1  p2 花木蘭 life=16/34 def=2/3 energy=0 cell=7 (氣 TOKEN 0)
-    hand=62,60,1,65,4,1 deck=3,8,59,5,68,2,60,4,7,4 discard=67,8,2,66,1,66,1,7,8,7,7,5 meta=151,153 ultimates=69,70 skills=4,7,3
-  lane=0  p3 輝夜姬 life=7/32 def=0/8 energy=0 cell=0
-    hand=131,72,6,8,4,75 deck=77,7,9,7,4,131,131,8,78,71,1,4,4,4,73,7 discard=4,10,2,1,1 lasting=78,9,3 meta=155,157 ultimates=80,82 skills=3,6,4
+# turn=15 player=0 supply=3,15,18,4,17,18,3,18,18,16 removed=7,4 rng=949ac3a5a267fae0
+  lane=0  p0 白雪公主 life=29/34 def=0/6 energy=0 cell=5 (中毒牌庫 18 張)
+    hand=26,1,4,7,4,1 deck=1,30 discard=7,23,1,29,7,4 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=26/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=4,1,50,1,7,7 deck=4,4,1 discard=48,48,47,1,2,53,7,7 meta=147 ultimates=56,57,58 skills=4,7,7
+  lane=1  p2 花木蘭 life=28/34 def=1/3 energy=0 cell=5 (氣 TOKEN 2)
+    hand=7,65,4,4,4,66 deck=1,1,7,7,62,7,1,7,1,10,2,59 ultimates=68,69,70 skills=7,7,6
+  lane=0  p3 輝夜姬 life=26/32 def=1/6 energy=0 cell=7
+    hand=77,4,4,4,5,71 deck=2,7 discard=1,10,1,74,1,75,4,7 ultimates=80,81,82 skills=7,6,7
 MENU 3
-PLAY_BASIC 3
 PLAY_BASIC 4
+MOVE_DIRECTION 1
+MENU 1
+PLAY_BASIC 2
+PLAY_BASIC 4
+MENU 10
+# turn=16 player=1 supply=3,15,18,4,17,18,3,18,18,16 removed=7,4 rng=60fcfe9e1a9b4fc7
+  lane=0  p0 白雪公主 life=29/34 def=0/6 energy=0 cell=6 (中毒牌庫 18 張)
+    hand=30,1,4,4,1,7 deck=1,7,29,1,4,23,7,26 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=26/32 def=0/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=4,1,50,1,7,7 deck=4,4,1 discard=48,48,47,1,2,53,7,7 meta=147 ultimates=56,57,58 skills=4,7,7
+  lane=1  p2 花木蘭 life=28/34 def=1/3 energy=0 cell=5 (氣 TOKEN 2)
+    hand=7,65,4,4,4,66 deck=1,1,7,7,62,7,1,7,1,10,2,59 ultimates=68,69,70 skills=7,7,6
+  lane=0  p3 輝夜姬 life=25/32 def=0/6 energy=0 cell=7
+    hand=77,4,4,4,5,71 deck=2,7 discard=1,10,1,74,1,75,4,7 ultimates=80,81,82 skills=7,6,7
+CHOOSE_IDENTITY 2
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 1
+REMOVE_BASIC 3
+GAIN_BASIC 5
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 1
+KI_GUARD 3
+MENU 6
+BUY -3
+MENU 3
+PLAY_BASIC 1
 MOVE_DIRECTION -1
+MENU 6
+BUY 1
+MENU 10
+# turn=17 player=2 supply=2,15,18,4,16,18,3,18,18,16 removed=7,4,7 rng=a63d207c8ff89502
+  lane=0  p0 白雪公主 life=29/34 def=0/6 energy=0 cell=6 (中毒牌庫 18 張)
+    hand=30,1,4,4,1,7 deck=1,7,29,1,4,23,7,26 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=26/32 def=1/6 energy=0 cell=6 (身份：瘋帽子)
+    hand=1,4,4,7,47,2 deck=7,54,4,5,7,1,50,53,1,1,48,1,48 meta=147 ultimates=56,57,58 skills=4,7,6
+  lane=1  p2 花木蘭 life=28/34 def=0/3 energy=0 cell=5 (氣 TOKEN 3)
+    hand=7,65,4,4,66 deck=1,1,7,7,62,7,1,7,1,10,2,59 discard=4 ultimates=68,69,70 skills=7,7,6
+  lane=0  p3 輝夜姬 life=25/32 def=0/6 energy=0 cell=7
+    hand=77,4,4,4,5,71 deck=2,7 discard=1,10,1,74,1,75,4,7 ultimates=80,81,82 skills=7,6,7
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 1
+STEP_BESIDE 1
+MENU 10
+# turn=18 player=3 supply=2,15,18,4,16,18,3,18,18,16 removed=7,4,7 rng=a63d207c8ff89502
+  lane=0  p0 白雪公主 life=29/34 def=0/6 energy=0 cell=6 (中毒牌庫 18 張)
+    hand=30,1,4,4,1,7 deck=1,7,29,1,4,23,7,26 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=25/32 def=0/6 energy=0 cell=7 (身份：瘋帽子)
+    hand=1,4,4,7,47,2 deck=7,54,4,5,7,1,50,53,1,1,48,1,48 meta=147 ultimates=56,57,58 skills=4,7,6
+  lane=1  p2 花木蘭 life=28/34 def=0/3 energy=0 cell=8 (氣 TOKEN 3)
+    hand=59,2,10,1,7,1 deck=1,1,7,7,62,7 discard=4,65,4,4,66,7 ultimates=68,69,70 skills=7,7,6
+  lane=0  p3 輝夜姬 life=25/32 def=0/6 energy=0 cell=7
+    hand=77,4,4,4,5,71 deck=2,7 discard=1,10,1,74,1,75,4,7 ultimates=80,81,82 skills=7,6,7
+MENU 2
+PLAY_BASIC 3
+PLAY_BASIC 2
+PLAY_BASIC 3
+PLAY_BASIC 2
+MENU 6
+BUY 2
+MENU 6
+BUY 10
+MENU 10
+# turn=19 player=0 supply=2,14,18,4,16,18,3,18,18,15 removed=7,4,7 rng=eb7d425b0555da3d
+  lane=0  p0 白雪公主 life=29/34 def=0/6 energy=0 cell=6 (中毒牌庫 18 張)
+    hand=30,1,4,4,1,7 deck=1,7,29,1,4,23,7,26 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=25/32 def=0/6 energy=0 cell=7 (身份：瘋帽子)
+    hand=1,4,4,7,47,2 deck=7,54,4,5,7,1,50,53,1,1,48,1,48 meta=147 ultimates=56,57,58 skills=4,7,6
+  lane=1  p2 花木蘭 life=28/34 def=0/3 energy=0 cell=8 (氣 TOKEN 3)
+    hand=59,2,10,1,7,1 deck=1,1,7,7,62,7 discard=4,65,4,4,66,7 ultimates=68,69,70 skills=7,7,6
+  lane=0  p3 輝夜姬 life=25/32 def=5/6 energy=0 cell=7
+    hand=7,2,4,7,71,5 deck=77,1,1,4,4,2,10,75,4,1,74,10 ultimates=80,81,82 skills=7,6,7
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 6
+STEP_BESIDE 1
+MENU 1
+PLAY_BASIC 4
+PLAY_BASIC 1
+MENU 10
+# turn=20 player=1 supply=2,14,18,4,16,18,3,18,18,15 removed=7,4,7 rng=eb7d425b0555da3d
+  lane=0  p0 白雪公主 life=29/34 def=0/6 energy=0 cell=8 (中毒牌庫 18 張)
+    hand=26,7,23,4,1,29 deck=1,7 discard=4,4,30,7,1,1 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=25/32 def=0/6 energy=0 cell=7 (身份：瘋帽子)
+    hand=1,4,4,7,47,2 deck=7,54,4,5,7,1,50,53,1,1,48,1,48 meta=147 ultimates=56,57,58 skills=4,7,6
+  lane=1  p2 花木蘭 life=28/34 def=0/3 energy=0 cell=8 (氣 TOKEN 3)
+    hand=59,2,10,1,7,1 deck=1,1,7,7,62,7 discard=4,65,4,4,66,7 ultimates=68,69,70 skills=7,7,6
+  lane=0  p3 輝夜姬 life=25/32 def=1/6 energy=0 cell=7
+    hand=7,2,4,7,71,5 deck=77,1,1,4,4,2,10,75,4,1,74,10 ultimates=80,81,82 skills=7,6,7
+CHOOSE_IDENTITY 3
+MENU 1
+PLAY_BASIC 6
+PLAY_BASIC 1
+KI_GUARD 3
 MENU 2
 PLAY_BASIC 2
 PLAY_BASIC 1
 MENU 6
-BUY 6
+BUY -1
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 6
+BUY -3
 MENU 10
-# turn=52 player=1 supply=1,14,16,0,15,15,0,13,16,13 removed=7,1,74,7,4,1,7,81,7,72 rng=c3434eb9761bc2cf
-  lane=0  p0 白雪公主 life=19/34 def=4/6 energy=0 cell=1 (中毒牌庫 14 張)
-    hand=10,23,28,1,1,1 deck=4,4,3,7,2,4,26,1,4,1,30 discard=24,29,24,30,7,7,6,27,27,7,7,6,4 meta=139,141,140 ultimates=32,33,34 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=2 (身份：柴郡貓)
-    hand=48,54,1,7,50,48,51 deck=4,52,4,10,4,1,10,5,1,131,10,54,7,51,53,47 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=1  p2 花木蘭 life=16/34 def=2/3 energy=0 cell=7 (氣 TOKEN 0)
-    hand=62,60,1,65,4,1 deck=3,8,59,5,68,2,60,4,7,4 discard=67,8,2,66,1,66,1,7,8,7,7,5 meta=151,153 ultimates=69,70 skills=4,7,3
-  lane=0  p3 輝夜姬 life=7/32 def=0/8 energy=0 cell=0
-    hand=131,72,6,8,4,75 deck=77,7,9,7,4,131,131,8,78,71,1,4,4,4,73,7 discard=4,10,2,1,1 lasting=78,9,3 meta=155,157 ultimates=80,82 skills=3,6,4
-CHOOSE_IDENTITY 2
+# turn=21 player=2 supply=2,14,18,4,16,18,3,18,18,15 removed=7,4,7 rng=eb7d425b0555da3d
+  lane=0  p0 白雪公主 life=29/34 def=0/6 energy=0 cell=8 (中毒牌庫 18 張)
+    hand=26,7,23,4,1,29 deck=1,7 discard=4,4,30,7,1,1 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=25/32 def=0/6 energy=0 cell=5 (身份：柴郡貓)
+    hand=48,1,48,1,1,53 deck=7,54,4,5,7,1,50 discard=49,54,47,2,1,4,4,7 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=26/34 def=0/3 energy=0 cell=8 (氣 TOKEN 4)
+    hand=59,2,1,7,1 deck=1,1,7,7,62,7 discard=4,65,4,4,66,7,10 ultimates=68,69,70 skills=7,7,6
+  lane=0  p3 輝夜姬 life=25/32 def=1/6 energy=0 cell=7
+    hand=7,2,4,7,71,5 deck=77,1,1,4,4,2,10,75,4,1,74,10 ultimates=80,81,82 skills=7,6,7
+MENU 3
+PLAY_BASIC 4
+MOVE_DIRECTION -1
+MENU 6
+BUY 1
+MENU 10
+# turn=22 player=3 supply=1,14,18,4,16,18,3,18,18,15 removed=7,4,7 rng=eb7d425b0555da3d
+  lane=0  p0 白雪公主 life=29/34 def=0/6 energy=0 cell=8 (中毒牌庫 18 張)
+    hand=26,7,23,4,1,29 deck=1,7 discard=4,4,30,7,1,1 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=25/32 def=0/6 energy=0 cell=5 (身份：柴郡貓)
+    hand=48,1,48,1,1,53 deck=7,54,4,5,7,1,50 discard=49,54,47,2,1,4,4,7 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=26/34 def=0/3 energy=0 cell=7 (氣 TOKEN 4)
+    hand=7,62,7,7,1,1 discard=4,65,4,4,66,7,10,1,59,2,1,1,7 ultimates=68,69,70 skills=7,7,6
+  lane=0  p3 輝夜姬 life=25/32 def=0/6 energy=0 cell=7
+    hand=7,2,4,7,71,5 deck=77,1,1,4,4,2,10,75,4,1,74,10 ultimates=80,81,82 skills=7,6,7
 MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 4
-GLIDE -1
-BECOME 0
+CHOOSE_SKILL 5
+PAY_BASIC 2
+MENU 2
+PLAY_BASIC 2
+PLAY_BASIC 3
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+MENU 6
+BUY 2
+MENU 6
+BUY -3
 MENU 10
-# turn=53 player=2 supply=1,14,16,0,15,15,0,13,16,13 removed=7,1,74,7,4,1,7,81,7,72 rng=c3434eb9761bc2cf
-  lane=0  p0 白雪公主 life=19/34 def=4/6 energy=0 cell=1 (中毒牌庫 14 張)
-    hand=10,23,28,1,1,1 deck=4,4,3,7,2,4,26,1,4,1,30 discard=24,29,24,30,7,7,6,27,27,7,7,6,4 meta=139,141,140 ultimates=32,33,34 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=1 (身份：瘋帽子)
-    hand=47,53,51,7,54,10 deck=4,52,4,10,4,1,10,5,1,131 discard=48,1,50,48,51,54,7 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=1  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=7 (氣 TOKEN 0)
-    hand=62,60,1,65,4,1 deck=3,8,59,5,68,2,60,4,7,4 discard=67,8,2,66,1,66,1,7,8,7,7,5 meta=151,153 ultimates=69,70 skills=4,7,3
-  lane=0  p3 輝夜姬 life=7/32 def=0/8 energy=0 cell=0
-    hand=131,72,6,8,4,75 deck=77,7,9,7,4,131,131,8,78,71,1,4,4,4,73,7 discard=4,10,2,1,1 lasting=78,9,3 meta=155,157 ultimates=80,82 skills=3,6,4
+# turn=23 player=0 supply=1,13,18,4,16,18,3,18,18,15 removed=7,4,7 rng=eb7d425b0555da3d
+  lane=0  p0 白雪公主 life=26/34 def=0/6 energy=0 cell=8 (中毒牌庫 18 張)
+    hand=26,7,23,4,1,29 deck=1,7 discard=4,4,30,7,1,1 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=25/32 def=0/6 energy=0 cell=5 (身份：柴郡貓)
+    hand=48,1,48,1,1,53 deck=7,54,4,5,7,1,50 discard=49,54,47,2,1,4,4,7 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=26/34 def=0/3 energy=0 cell=7 (氣 TOKEN 4)
+    hand=7,62,7,7,1,1 discard=4,65,4,4,66,7,10,1,59,2,1,1,7 ultimates=68,69,70 skills=7,7,6
+  lane=0  p3 輝夜姬 life=25/32 def=3/6 energy=0 cell=9
+    hand=10,74,1,4,75,10 deck=77,1,1,4,4,2 discard=2,78,71,2,4,5,7,7 ultimates=80,81,82 skills=7,6,6
+MENU 1
+PLAY_BASIC 5
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 2
+STEP_BESIDE 1
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 3
+HAND_OUT_POISON 1
+MENU 6
+BUY 7
+MENU 10
+# turn=24 player=1 supply=1,13,18,4,16,18,2,18,18,15 removed=7,4,7 rng=5616f70cfcd3ab39
+  lane=0  p0 白雪公主 life=26/34 def=0/6 energy=0 cell=10 (中毒牌庫 17 張)
+    hand=7,1,1,4,26,7 deck=1,29,4,4,1,7,23,7,30 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=25/32 def=0/6 energy=0 cell=5 (身份：柴郡貓)
+    hand=48,1,48,1,1,53 deck=7,54,4,5,7,1,50 discard=49,54,47,2,1,4,4,7 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=26/34 def=0/3 energy=0 cell=7 (氣 TOKEN 4)
+    hand=7,62,7,7,1,1 discard=4,65,4,4,66,7,10,1,59,2,1,1,7 ultimates=68,69,70 skills=7,7,6
+  lane=0  p3 輝夜姬 life=25/32 def=0/6 energy=0 cell=9
+    hand=10,74,1,4,75,10 deck=77,1,1,4,4,2 discard=2,78,71,2,4,5,7,7,131 ultimates=80,81,82 skills=7,6,6
+CHOOSE_IDENTITY 1
 MENU 4
 CHOOSE_SKILL 1
 PAY_BASIC 5
-MENU 10
-# turn=54 player=3 supply=1,14,16,0,15,15,0,13,16,13 removed=7,1,74,7,4,1,7,81,7,72 rng=c3434eb9761bc2cf
-  lane=0  p0 白雪公主 life=19/34 def=4/6 energy=0 cell=1 (中毒牌庫 14 張)
-    hand=10,23,28,1,1,1 deck=4,4,3,7,2,4,26,1,4,1,30 discard=24,29,24,30,7,7,6,27,27,7,7,6,4 meta=139,141,140 ultimates=32,33,34 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=1 (身份：瘋帽子)
-    hand=47,53,51,7,54,10 deck=4,52,4,10,4,1,10,5,1,131 discard=48,1,50,48,51,54,7 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=1  p2 花木蘭 life=16/34 def=1/3 energy=0 cell=7 (氣 TOKEN 0)
-    hand=4,7,4,60,2,68 deck=3,8,59,5 discard=67,8,2,66,1,66,1,7,8,7,7,5,60,1,65,1,62,4 meta=151,153 ultimates=69,70 skills=4,7,3
-  lane=0  p3 輝夜姬 life=7/32 def=0/8 energy=0 cell=0
-    hand=131,72,6,8,4,75 deck=77,7,9,7,4,131,131,8,78,71,1,4,4,4,73,7 discard=4,10,2,1,1,78,9 meta=155,157 ultimates=80,82 skills=3,6,4
-MENU 1
+SHOW_CARD 3
+SHOW_CARD 5
+SHOW_CARD 0
+COPY_SHOWN 1
+APPLY_EFFECT 1
+MENU 3
 PLAY_BASIC 5
 MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 3
-KEEP_REVEALED 1
-KEEP_REVEALED 0
-MENU 10
-# turn=55 player=0 supply=1,14,16,0,15,15,0,13,16,13 removed=7,1,74,7,4,1,7,81,7,72 rng=c3434eb9761bc2cf
-  lane=0  p0 白雪公主 life=19/34 def=0/6 energy=0 cell=1 (中毒牌庫 14 張)
-    hand=10,23,28,1,1,1 deck=4,4,3,7,2,4,26,1,4,1,30 discard=24,29,24,30,7,7,6,27,27,7,7,6,4 meta=139,141,140 ultimates=32,33,34 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=1 (身份：瘋帽子)
-    hand=47,53,51,7,54,10 deck=4,52,4,10,4,1,10,5,1,131 discard=48,1,50,48,51,54,7 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=1  p2 花木蘭 life=16/34 def=1/3 energy=0 cell=7 (氣 TOKEN 0)
-    hand=4,7,4,60,2,68 deck=3,8,59,5 discard=67,8,2,66,1,66,1,7,8,7,7,5,60,1,65,1,62,4 meta=151,153 ultimates=69,70 skills=4,7,3
-  lane=0  p3 輝夜姬 life=7/32 def=5/8 energy=0 cell=0
-    hand=73,4,4,4,1,71 deck=77,7,9,7,4,131,131,8,78 discard=4,10,2,1,1,78,9,7,131,72,8,4,75,6 meta=155,157 ultimates=80,82 skills=3,6,4
-MENU 4
-CHOOSE_SKILL 3
+CHOOSE_SKILL 2
 PAY_BASIC 1
-BURY_POISON 1
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 4
-MENU 1
-PLAY_BASIC 2
-PLAY_BASIC 1
-RETALIATE 5
-MENU 6
-BUY 10
+SHOW_CARD 5
+SHOW_CARD 0
+COPY_SHOWN 0
+TAKE_ULTIMATE 2
 MENU 10
-# turn=56 player=1 supply=1,14,16,0,15,15,0,13,16,12 removed=7,1,74,7,4,1,7,81,7,72 rng=5336963eefba1f8c
-  lane=0  p0 白雪公主 life=18/34 def=0/6 energy=0 cell=1 (中毒牌庫 11 張)
-    hand=30,1,4,1,26,4 deck=4,4,3,7,2 discard=24,29,24,30,7,7,6,27,27,7,7,6,4,10,28,10,23,1,1,1 meta=139,141,140 ultimates=32,33,34 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=1 (身份：瘋帽子)
-    hand=47,53,51,7,54,10 deck=4,52,4,10,4,1,10,5,1,131 discard=48,1,50,48,51,54,7 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=1  p2 花木蘭 life=16/34 def=1/3 energy=0 cell=7 (氣 TOKEN 0)
-    hand=4,7,4,60,2,68 deck=3,8,59,5 discard=67,8,2,66,1,66,1,7,8,7,7,5,60,1,65,1,62,4 meta=151,153 ultimates=69,70 skills=4,7,3
-  lane=0  p3 輝夜姬 life=4/32 def=0/8 energy=0 cell=0
-    hand=73,4,4,4,71,131 deck=78,77,4,131,131,9,8,7 discard=4,10,2,1,1,78,9,7,131,72,8,4,75,6,7,131,1,132 meta=155,157 ultimates=80,82 skills=3,6,4
-CHOOSE_IDENTITY 3
+# turn=25 player=2 supply=1,13,18,4,16,18,1,18,18,15 removed=7,4,7 rng=5616f70cfcd3ab39
+  lane=0  p0 白雪公主 life=26/34 def=0/6 energy=0 cell=10 (中毒牌庫 17 張)
+    hand=7,1,1,4,26,7 deck=1,29,4,4,1,7,23,7,30 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=25/32 def=0/6 energy=0 cell=5 (身份：紅心皇后)
+    hand=50,1,7,5,4,54 deck=7 discard=49,54,47,2,1,4,4,7,1,53,48,1,7,48,1 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=12/34 def=0/3 energy=0 cell=7 (氣 TOKEN 4)
+    hand=7,62,7,7,1,1,69 discard=4,65,4,4,66,7,10,1,59,2,1,1,7 ultimates=68,70 skills=7,7,6
+  lane=0  p3 輝夜姬 life=25/32 def=0/6 energy=0 cell=9
+    hand=10,74,1,4,75,10 deck=77,1,1,4,4,2 discard=2,78,71,2,4,5,7,7,131 ultimates=80,81,82 skills=7,6,6
+MENU 5
+CHOOSE_ULTIMATE 7
+STEP_BESIDE -1
+MENU 1
+PLAY_BASIC 5
+PLAY_BASIC 5
+MENU 6
+BUY -1
 MENU 3
 PLAY_BASIC 4
-PLAY_BASIC 5
+PLAY_BASIC 3
+PLAY_BASIC 1
 MOVE_DIRECTION 1
 MENU 6
-BUY 10
+BUY -2
+MENU 6
+BUY 4
 MENU 10
-# turn=57 player=2 supply=1,14,16,0,15,15,0,13,16,11 removed=7,1,74,7,4,1,7,81,7,72 rng=5336963eefba1f8c
-  lane=0  p0 白雪公主 life=18/34 def=0/6 energy=0 cell=1 (中毒牌庫 11 張)
-    hand=30,1,4,1,26,4 deck=4,4,3,7,2 discard=24,29,24,30,7,7,6,27,27,7,7,6,4,10,28,10,23,1,1,1 meta=139,141,140 ultimates=32,33,34 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=5 (身份：柴郡貓)
-    hand=131,1,5,10,1,4 deck=4,52,4,10 discard=48,1,50,48,51,54,7,10,47,53,51,54,7,10 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=1  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=7 (氣 TOKEN 0)
-    hand=4,7,4,60,2,68 deck=3,8,59,5 discard=67,8,2,66,1,66,1,7,8,7,7,5,60,1,65,1,62,4 meta=151,153 ultimates=69,70 skills=4,7,3
-  lane=0  p3 輝夜姬 life=4/32 def=0/8 energy=0 cell=0
-    hand=73,4,4,4,71,131 deck=78,77,4,131,131,9,8,7 discard=4,10,2,1,1,78,9,7,131,72,8,4,75,6,7,131,1,132 meta=155,157 ultimates=80,82 skills=3,6,4
+# turn=26 player=3 supply=1,13,18,3,16,18,1,18,18,15 removed=7,4,7 rng=eedb6cfded3a5507
+  lane=0  p0 白雪公主 life=26/34 def=0/6 energy=0 cell=10 (中毒牌庫 17 張)
+    hand=7,1,1,4,26,7 deck=1,29,4,4,1,7,23,7,30 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=5 (身份：紅心皇后)
+    hand=50,1,7,5,4,54 deck=7 discard=49,54,47,2,1,4,4,7,1,53,48,1,7,48,1 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=12/34 def=0/3 energy=0 cell=7 (氣 TOKEN 7)
+    hand=4,66,65,4,69,63 deck=2,1,1,7,7,7,7,10,60,4,1,1,59,7,62,4,1 ultimates=68,70 skills=6,6,6
+  lane=0  p3 輝夜姬 life=25/32 def=0/6 energy=0 cell=9
+    hand=10,74,1,4,75,10 deck=77,1,1,4,4,2 discard=2,78,71,2,4,5,7,7,131 ultimates=80,81,82 skills=7,6,6
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 4
+STACK_REVEALED 1
+MENU 1
+PLAY_BASIC 3
+PLAY_BASIC 1
+PLAY_BASIC 2
+MENU 2
+PLAY_BASIC 2
+MENU 6
+BUY -3
+MENU 6
+BUY -1
 MENU 10
-# turn=58 player=3 supply=1,14,16,0,15,15,0,13,16,11 removed=7,1,74,7,4,1,7,81,7,72 rng=8a3285e95f6b456f
-  lane=0  p0 白雪公主 life=18/34 def=0/6 energy=0 cell=1 (中毒牌庫 11 張)
-    hand=30,1,4,1,26,4 deck=4,4,3,7,2 discard=24,29,24,30,7,7,6,27,27,7,7,6,4,10,28,10,23,1,1,1 meta=139,141,140 ultimates=32,33,34 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=5 (身份：柴郡貓)
-    hand=131,1,5,10,1,4 deck=4,52,4,10 discard=48,1,50,48,51,54,7,10,47,53,51,54,7,10 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=1  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=7 (氣 TOKEN 0)
-    hand=5,59,8,3,8,7 deck=1,4,4,1,5,66,65,2,1,7,62,60,60,7,1,67,8,7,2,66,4,68 meta=151,153 ultimates=69,70 skills=4,7,3
-  lane=0  p3 輝夜姬 life=4/32 def=0/8 energy=0 cell=0
-    hand=73,4,4,4,71,131 deck=78,77,4,131,131,9,8,7 discard=4,10,2,1,1,78,9,7,131,72,8,4,75,6,7,131,1,132 meta=155,157 ultimates=80,82 skills=3,6,4
+# turn=27 player=0 supply=1,13,18,3,16,18,1,18,18,15 removed=7,4,7 rng=708a824f612c926c
+  lane=0  p0 白雪公主 life=23/34 def=0/6 energy=0 cell=10 (中毒牌庫 17 張)
+    hand=7,1,1,4,26,7 deck=1,29,4,4,1,7,23,7,30 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=5 (身份：紅心皇后)
+    hand=50,1,7,5,4,54 deck=7 discard=49,54,47,2,1,4,4,7,1,53,48,1,7,48,1 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=12/34 def=0/3 energy=0 cell=7 (氣 TOKEN 7)
+    hand=4,66,65,4,69,63 deck=2,1,1,7,7,7,7,10,60,4,1,1,59,7,62,4,1 ultimates=68,70 skills=6,6,6
+  lane=0  p3 輝夜姬 life=25/32 def=4/7 energy=0 cell=9
+    hand=2,4,1,1,77,5 deck=78,7,131,71,1,4,78,10,4,75,2,7,10,2,74,4,72 meta=157 ultimates=80,81,82 skills=6,6,4
+MENU 2
+PLAY_BASIC 4
+MENU 10
+# turn=28 player=1 supply=1,13,18,3,16,18,1,18,18,15 removed=7,4,7 rng=708a824f612c926c
+  lane=0  p0 白雪公主 life=23/34 def=1/6 energy=0 cell=10 (中毒牌庫 17 張)
+    hand=30,7,23,7,1,4 deck=1,29,4 discard=7,1,1,26,7,4 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=5 (身份：紅心皇后)
+    hand=50,1,7,5,4,54 deck=7 discard=49,54,47,2,1,4,4,7,1,53,48,1,7,48,1 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=12/34 def=0/3 energy=0 cell=7 (氣 TOKEN 7)
+    hand=4,66,65,4,69,63 deck=2,1,1,7,7,7,7,10,60,4,1,1,59,7,62,4,1 ultimates=68,70 skills=6,6,6
+  lane=0  p3 輝夜姬 life=25/32 def=4/7 energy=0 cell=9
+    hand=2,4,1,1,77,5 deck=78,7,131,71,1,4,78,10,4,75,2,7,10,2,74,4,72 meta=157 ultimates=80,81,82 skills=6,6,4
+CHOOSE_IDENTITY 3
+MENU 3
+PLAY_BASIC 3
+MOVE_DIRECTION 1
+MENU 1
+PLAY_BASIC 2
+KI_GUARD 1
 MENU 4
 CHOOSE_SKILL 1
 PAY_BASIC 2
-TAKE_ULTIMATE 3
-MENU 9
-USE_POISON 4
+REMOVE_BASIC -4
+GAIN_BASIC 7
+BECOME 0
 MENU 2
-PLAY_BASIC 2
 PLAY_BASIC 1
-MENU 6
-BUY 2
-MENU 7
-USE_METAMORPHOSIS 0
 MENU 10
-# turn=59 player=0 supply=1,13,16,0,15,15,0,13,16,11 removed=7,1,74,7,4,1,7,81,7,72 rng=8a3285e95f6b456f
-  lane=0  p0 白雪公主 life=14/34 def=0/6 energy=0 cell=1 (中毒牌庫 11 張)
-    hand=30,1,4,1,26,4,34 deck=4,4,3,7,2 discard=24,29,24,30,7,7,6,27,27,7,7,6,4,10,28,10,23,1,1,1 meta=139,141,140 ultimates=32,33 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=5 (身份：柴郡貓)
-    hand=131,1,5,10,1,4 deck=4,52,4,10 discard=48,1,50,48,51,54,7,10,47,53,51,54,7,10 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=1  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=7 (氣 TOKEN 0)
-    hand=5,59,8,3,8,7 deck=1,4,4,1,5,66,65,2,1,7,62,60,60,7,1,67,8,7,2,66,4,68 meta=151,153 ultimates=69,70 skills=4,7,3
-  lane=0  p3 輝夜姬 life=4/32 def=2/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77 discard=4,10,2,1,1,78,9,7,131,72,8,4,75,6,7,131,1,132,131,2,71,73,4,4,4 meta=155,157 ultimates=80,82 skills=3,6,4
+# turn=29 player=2 supply=1,13,18,3,16,18,0,18,18,15 removed=7,4,7,2 rng=cce004cd52fe4410
+  lane=0  p0 白雪公主 life=23/34 def=1/6 energy=0 cell=10 (中毒牌庫 17 張)
+    hand=30,7,23,7,1,4 deck=1,29,4 discard=7,1,1,26,7,4 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=23/32 def=1/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=7,53,4,1,4,5 deck=54,7,7,7,48,1,49,7,1,54,47,4,50,1,48,1 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=12/34 def=0/3 energy=0 cell=7 (氣 TOKEN 8)
+    hand=66,65,4,69,63 deck=2,1,1,7,7,7,7,10,60,4,1,1,59,7,62,4,1 discard=4 ultimates=68,70 skills=6,6,6
+  lane=0  p3 輝夜姬 life=25/32 def=4/7 energy=0 cell=9
+    hand=2,4,1,1,77,5 deck=78,7,131,71,1,4,78,10,4,75,2,7,10,2,74,4,72 meta=157 ultimates=80,81,82 skills=6,6,4
 MENU 4
 CHOOSE_SKILL 5
 PAY_BASIC 3
-BURY_POISON 0
+MENU 5
+CHOOSE_ULTIMATE 3
+STEP_BESIDE -1
+MENU 10
+KI_DRAW 0
+# turn=30 player=3 supply=1,13,18,3,16,18,0,18,18,15 removed=7,4,7,2 rng=cce004cd52fe4410
+  lane=0  p0 白雪公主 life=23/34 def=1/6 energy=0 cell=10 (中毒牌庫 17 張)
+    hand=30,7,23,7,1,4 deck=1,29,4 discard=7,1,1,26,7,4 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=23/32 def=1/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=7,53,4,1,4,5 deck=54,7,7,7,48,1,49,7,1,54,47,4,50,1,48,1 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=12/34 def=1/3 energy=0 cell=5 (氣 TOKEN 11)
+    hand=1,4,62,7,59,1 deck=2,1,1,7,7,7,7,10,60,4,1 discard=4,66,65,63,4,69 ultimates=68,70 skills=6,6,6
+  lane=0  p3 輝夜姬 life=25/32 def=0/7 energy=0 cell=9
+    hand=2,4,1,1,77,5 deck=78,7,131,71,1,4,78,10,4,75,2,7,10,2,74,4,72 meta=157 ultimates=80,81,82 skills=6,6,4
+MENU 1
+PLAY_BASIC 4
+PLAY_BASIC 1
+PLAY_BASIC 2
+MENU 6
+BUY -1
+MENU 1
+PLAY_BASIC 3
+MENU 6
+BUY 10
+MENU 6
+BUY 1
+MENU 10
+# turn=31 player=0 supply=0,13,18,3,16,18,0,18,18,14 removed=7,4,7,2 rng=cce004cd52fe4410
+  lane=0  p0 白雪公主 life=18/34 def=0/6 energy=0 cell=10 (中毒牌庫 17 張)
+    hand=30,7,23,7,1,4 deck=1,29,4 discard=7,1,1,26,7,4 ultimates=32,33,34 skills=7,7,6
+  lane=1  p1 愛麗絲 life=23/32 def=1/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=7,53,4,1,4,5 deck=54,7,7,7,48,1,49,7,1,54,47,4,50,1,48,1 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=12/34 def=1/3 energy=0 cell=5 (氣 TOKEN 11)
+    hand=1,4,62,7,59,1 deck=2,1,1,7,7,7,7,10,60,4,1 discard=4,66,65,63,4,69 ultimates=68,70 skills=6,6,6
+  lane=0  p3 輝夜姬 life=25/32 def=0/8 energy=0 cell=9
+    hand=72,4,74,2,10,7 deck=78,7,131,71,1,4,78,10,4,75,2 discard=72,10,1,4,77,1,2,1,5 meta=157,155 ultimates=80,81,82 skills=4,6,4
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 5
+RETALIATE 4
+TAKE_ULTIMATE 1
+MENU 5
+CHOOSE_ULTIMATE 5
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 3
+STEP_BESIDE -1
+RETALIATE 4
+MENU 2
+PLAY_BASIC 2
+MENU 3
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 6
+BUY -3
+MENU 10
+# turn=32 player=1 supply=0,13,18,3,16,18,0,18,18,14 removed=7,4,7,2 rng=d5b13338c9c69121
+  lane=0  p0 白雪公主 life=15/34 def=1/6 energy=0 cell=7 (中毒牌庫 17 張)
+    hand=4,29,1,30,7,7 deck=1,1,7,4,1,7,32,4,26,23,30 meta=141 ultimates=33,34 skills=7,7,4
+  lane=1  p1 愛麗絲 life=23/32 def=1/6 energy=0 cell=6 (身份：柴郡貓)
+    hand=7,53,4,1,4,5 deck=54,7,7,7,48,1,49,7,1,54,47,4,50,1,48,1 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=12/34 def=1/3 energy=0 cell=5 (氣 TOKEN 11)
+    hand=1,4,62,7,59,1 deck=2,1,1,7,7,7,7,10,60,4,1 discard=4,66,65,63,4,69 ultimates=68,70 skills=6,6,6
+  lane=0  p3 輝夜姬 life=21/32 def=0/8 energy=0 cell=9
+    hand=72,4,74,7,75,4 deck=78,7,131,71,1,4,78,10 discard=72,10,1,4,77,1,2,1,5,2,2,10 meta=157,155 ultimates=80,81,82 skills=4,6,4
+CHOOSE_IDENTITY 1
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 1
+GLIDE 1
+BECOME 1
 MENU 2
 PLAY_BASIC 4
-MENU 1
+PLAY_BASIC 1
 PLAY_BASIC 2
-PLAY_BASIC 2
-MENU 5
-CHOOSE_ULTIMATE 2
-BREW 24
-BREW 14
-BREW 7
 MENU 6
 BUY 8
 MENU 10
-# turn=60 player=1 supply=1,13,16,0,15,15,0,12,16,11 removed=7,1,74,7,4,1,7,81,7,72 rng=c9ffa3ff45e4b863
-  lane=0  p0 白雪公主 life=14/34 def=1/6 energy=0 cell=1 (中毒牌庫 9 張)
-    hand=2,7,3,4,4,23 deck=7,29,7,6,27,26,28,30,30,7,1,34,10,24,4,4,6,27,1,24,7,4,10,1,8,1,1 meta=139,141,140 ultimates=32,33 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=5 (身份：柴郡貓)
-    hand=131,1,5,10,1,4 deck=4,52,4,10 discard=48,1,50,48,51,54,7,10,47,53,51,54,7,10 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=1  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=7 (氣 TOKEN 0)
-    hand=5,59,8,3,8,7 deck=1,4,4,1,5,66,65,2,1,7,62,60,60,7,1,67,8,7,2,66,4,68 meta=151,153 ultimates=69,70 skills=4,7,3
-  lane=0  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
-CHOOSE_IDENTITY 2
+# turn=33 player=2 supply=0,13,18,3,16,18,0,17,18,14 removed=7,4,7,2 rng=d5b13338c9c69121
+  lane=0  p0 白雪公主 life=15/34 def=1/6 energy=0 cell=7 (中毒牌庫 17 張)
+    hand=4,29,1,30,7,7 deck=1,1,7,4,1,7,32,4,26,23,30 meta=141 ultimates=33,34 skills=7,7,4
+  lane=1  p1 愛麗絲 life=23/32 def=1/6 energy=0 cell=7 (身份：柴郡貓)
+    hand=1,48,1,50,4,47 deck=54,7,7,7,48,1,49,7,1,54 discard=8,1,53,7,5,4,4 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=12/34 def=0/3 energy=0 cell=5 (氣 TOKEN 11)
+    hand=1,4,62,7,59,1 deck=2,1,1,7,7,7,7,10,60,4,1 discard=4,66,65,63,4,69 ultimates=68,70 skills=6,6,6
+  lane=0  p3 輝夜姬 life=21/32 def=0/8 energy=0 cell=9
+    hand=72,4,74,7,75,4 deck=78,7,131,71,1,4,78,10 discard=72,10,1,4,77,1,2,1,5,2,2,10 meta=157,155 ultimates=80,81,82 skills=4,6,4
 MENU 3
 PLAY_BASIC 4
 MOVE_DIRECTION 1
-MENU 1
-PLAY_BASIC 2
-PLAY_BASIC 3
-KI_GUARD 1
-MENU 9
-USE_POISON 0
-MENU 6
-BUY 8
 MENU 2
 PLAY_BASIC 2
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 3
+MENU 6
+BUY 8
+MENU 10
+# turn=34 player=3 supply=0,13,18,3,16,18,0,16,18,14 removed=7,4,7,2 rng=d5b13338c9c69121
+  lane=0  p0 白雪公主 life=15/34 def=1/6 energy=0 cell=7 (中毒牌庫 17 張)
+    hand=4,29,1,30,7,7 deck=1,1,7,4,1,7,32,4,26,23,30 meta=141 ultimates=33,34 skills=7,7,4
+  lane=1  p1 愛麗絲 life=22/32 def=0/6 energy=0 cell=7 (身份：柴郡貓)
+    hand=1,48,1,50,4,47 deck=54,7,7,7,48,1,49,7,1,54 discard=8,1,53,7,5,4,4 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=12/34 def=1/3 energy=0 cell=6 (氣 TOKEN 11)
+    hand=1,4,60,10,7,7 deck=2,1,1,7,7 discard=4,66,65,63,4,69,8,62,59,7,4,1,1 ultimates=68,70 skills=6,6,6
+  lane=0  p3 輝夜姬 life=21/32 def=0/8 energy=0 cell=9
+    hand=72,4,74,7,75,4 deck=78,7,131,71,1,4,78,10 discard=72,10,1,4,77,1,2,1,5,2,2,10 meta=157,155 ultimates=80,81,82 skills=4,6,4
+MENU 4
+CHOOSE_SKILL 5
+PAY_BASIC 6
+STACK_REVEALED 1
+STACK_REVEALED 1
+MENU 4
+CHOOSE_SKILL 3
+PAY_BASIC 2
+STACK_REVEALED 0
+MENU 3
+PLAY_BASIC 2
+MOVE_DIRECTION -1
+MENU 6
+BUY 4
+MENU 7
+USE_METAMORPHOSIS 1
+MOVE_ENEMY -1
+MENU 10
+# turn=35 player=0 supply=0,13,18,2,16,18,0,16,18,14 removed=7,4,7,2 rng=d5b13338c9c69121
+  lane=0  p0 白雪公主 life=15/34 def=0/6 energy=0 cell=6 (中毒牌庫 17 張)
+    hand=4,29,1,30,7,7 deck=1,1,7,4,1,7,32,4,26,23,30 meta=141 ultimates=33,34 skills=7,7,4
+  lane=1  p1 愛麗絲 life=22/32 def=0/6 energy=0 cell=7 (身份：柴郡貓)
+    hand=1,48,1,50,4,47 deck=54,7,7,7,48,1,49,7,1,54 discard=8,1,53,7,5,4,4 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=12/34 def=1/3 energy=0 cell=6 (氣 TOKEN 11)
+    hand=1,4,60,10,7,7 deck=2,1,1,7,7 discard=4,66,65,63,4,69,8,62,59,7,4,1,1 ultimates=68,70 skills=6,6,6
+  lane=0  p3 輝夜姬 life=21/32 def=5/8 energy=0 cell=8
+    hand=10,4,1,71,131,7 deck=78 discard=72,10,1,4,77,1,2,1,5,2,2,10,78,4,72,75,4,74,4,7 meta=157,155 ultimates=80,81,82 skills=4,6,4
+MENU 3
+PLAY_BASIC 5
+PLAY_BASIC 5
+MOVE_DIRECTION 1
+MENU 2
+PLAY_BASIC 1
+MENU 1
 PLAY_BASIC 2
 MENU 6
-BUY 1
+BUY -3
+MENU 10
+# turn=36 player=1 supply=0,13,18,2,16,18,0,16,18,14 removed=7,4,7,2 rng=d5b13338c9c69121
+  lane=0  p0 白雪公主 life=15/34 def=1/6 energy=0 cell=7 (中毒牌庫 17 張)
+    hand=30,23,26,4,32,7 deck=1,1,7,4,1 discard=31,29,30,7,7,4,1 meta=141 ultimates=33,34 skills=7,7,3
+  lane=1  p1 愛麗絲 life=22/32 def=0/6 energy=0 cell=7 (身份：柴郡貓)
+    hand=1,48,1,50,4,47 deck=54,7,7,7,48,1,49,7,1,54 discard=8,1,53,7,5,4,4 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=12/34 def=1/3 energy=0 cell=6 (氣 TOKEN 11)
+    hand=1,4,60,10,7,7 deck=2,1,1,7,7 discard=4,66,65,63,4,69,8,62,59,7,4,1,1 ultimates=68,70 skills=6,6,6
+  lane=0  p3 輝夜姬 life=21/32 def=4/8 energy=0 cell=8
+    hand=10,4,1,71,131,7 deck=78 discard=72,10,1,4,77,1,2,1,5,2,2,10,78,4,72,75,4,74,4,7 meta=157,155 ultimates=80,81,82 skills=4,6,4
+CHOOSE_IDENTITY 1
+MENU 4
+CHOOSE_SKILL 2
+PAY_BASIC 3
+SHOW_CARD 1
+SHOW_CARD 0
+KI_GUARD 2
+MENU 1
+PLAY_BASIC 1
+KI_GUARD 3
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 2
+REMOVE_BASIC -7
+GAIN_BASIC 4
+BECOME 1
+MENU 10
+# turn=37 player=2 supply=0,13,18,1,16,18,0,16,18,14 removed=7,4,7,2,4 rng=d5b13338c9c69121
+  lane=0  p0 白雪公主 life=15/34 def=1/6 energy=0 cell=7 (中毒牌庫 17 張)
+    hand=30,23,26,4,32,7 deck=1,1,7,4,1 discard=31,29,30,7,7,4,1 meta=141 ultimates=33,34 skills=7,7,3
+  lane=1  p1 愛麗絲 life=22/32 def=1/6 energy=0 cell=7 (身份：瘋帽子)
+    hand=54,1,7,49,1,48 deck=54,7,7,7 discard=8,1,53,7,5,4,4,47,48,1,1,50,4 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=5/34 def=0/3 energy=0 cell=6 (氣 TOKEN 12)
+    hand=1,60,7,7 deck=2,1,1,7,7 discard=4,66,65,63,4,69,8,62,59,7,4,1,1,4,10 ultimates=68,70 skills=6,6,6
+  lane=0  p3 輝夜姬 life=21/32 def=4/8 energy=0 cell=8
+    hand=10,4,1,71,131,7 deck=78 discard=72,10,1,4,77,1,2,1,5,2,2,10,78,4,72,75,4,74,4,7 meta=157,155 ultimates=80,81,82 skills=4,6,4
+MENU 1
+PLAY_BASIC 1
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 2
+MOVE_DIRECTION 1
+MENU 6
+BUY -2
+MENU 10
+REDRAW 4
+# turn=38 player=3 supply=0,13,18,1,16,18,0,16,18,14 removed=7,4,7,2,4 rng=93cf3bfd3c4dc6b0
+  lane=0  p0 白雪公主 life=15/34 def=1/6 energy=0 cell=7 (中毒牌庫 17 張)
+    hand=30,23,26,4,32,7 deck=1,1,7,4,1 discard=31,29,30,7,7,4,1 meta=141 ultimates=33,34 skills=7,7,3
+  lane=1  p1 愛麗絲 life=22/32 def=0/6 energy=0 cell=7 (身份：瘋帽子)
+    hand=54,1,7,49,1,48 deck=54,7,7,7 discard=8,1,53,7,5,4,4,47,48,1,1,50,4 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=5/34 def=0/3 energy=0 cell=8 (氣 TOKEN 12)
+    hand=7,7,1,2,62,7 deck=10,4,63,63,1,59,1,69,66,4,4,7,4,8,7,1,65,60 discard=1 meta=152 ultimates=68,70 skills=6,4,6
+  lane=0  p3 輝夜姬 life=21/32 def=0/8 energy=0 cell=8
+    hand=10,4,1,71,131,7 deck=78 discard=72,10,1,4,77,1,2,1,5,2,2,10,78,4,72,75,4,74,4,7 meta=157,155 ultimates=80,81,82 skills=4,6,4
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 3
+MENU 1
+PLAY_BASIC 1
+PLAY_BASIC 1
 MENU 6
 BUY 10
 MENU 9
 USE_POISON 1
-MENU 10
-# turn=61 player=2 supply=0,13,16,0,15,15,0,11,16,10 removed=7,1,74,7,4,1,7,81,7,72 rng=62c419f0364b6231
-  lane=0  p0 白雪公主 life=14/34 def=1/6 energy=0 cell=1 (中毒牌庫 9 張)
-    hand=2,7,3,4,4,23 deck=7,29,7,6,27,26,28,30,30,7,1,34,10,24,4,4,6,27,1,24,7,4,10,1,8,1,1 meta=139,141,140 ultimates=32,33 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=5/6 energy=0 cell=6 (身份：瘋帽子)
-    hand=10,4,52,4,48,8 deck=1,50,51,51,47,7,54,4,5,10,53,1,7,54,10,48,1,1,131,10,10 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=1  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=7 (氣 TOKEN 2)
-    hand=59,8,3,8,7 deck=1,4,4,1,5,66,65,2,1,7,62,60,60,7,1,67,8,7,2,66,4,68 discard=5 meta=151,153 ultimates=69,70 skills=4,7,3
-  lane=0  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
 MENU 3
-PLAY_BASIC 5
-PLAY_BASIC 2
+PLAY_BASIC 1
+MOVE_DIRECTION -1
+MENU 6
+BUY -2
+MENU 10
+# turn=39 player=0 supply=0,13,18,1,16,18,0,16,18,13 removed=7,4,7,2,4 rng=43a9128da928dce7
+  lane=0  p0 白雪公主 life=12/34 def=0/6 energy=0 cell=7 (中毒牌庫 17 張)
+    hand=30,23,26,4,32,7 deck=1,1,7,4,1 discard=31,29,30,7,7,4,1 meta=141 ultimates=33,34 skills=7,7,3
+  lane=1  p1 愛麗絲 life=22/32 def=0/6 energy=0 cell=7 (身份：瘋帽子)
+    hand=54,1,7,49,1,48 deck=54,7,7,7 discard=8,1,53,7,5,4,4,47,48,1,1,50,4 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=5/34 def=0/3 energy=0 cell=8 (氣 TOKEN 12)
+    hand=7,7,1,2,62,7 deck=10,4,63,63,1,59,1,69,66,4,4,7,4,8,7,1,65,60 discard=1 meta=152 ultimates=68,70 skills=6,4,6
+  lane=0  p3 輝夜姬 life=21/32 def=0/9 energy=0 cell=8
+    hand=78,4,1,10,4,72 deck=131,75,74,4,4,72,71,4,75,2,78,5,1,2,2,1,10,7,1,7,10,10,77 meta=157,155,156 ultimates=80,81,82 skills=4,4,4
+MENU 4
+CHOOSE_SKILL 1
+PAY_BASIC 6
+STEP_BESIDE -1
+RETALIATE 4
+MENU 5
+CHOOSE_ULTIMATE 0
+MENU 2
 PLAY_BASIC 3
-SPEND_KI 1
-MOVE_DIRECTION -1
+MENU 5
+CHOOSE_ULTIMATE 0
+MENU 5
+CHOOSE_ULTIMATE 0
+MENU 5
+CHOOSE_ULTIMATE 3
 MENU 6
-BUY -1
+BUY 4
 MENU 10
-# turn=62 player=1 supply=0,13,16,0,15,15,0,11,16,10 removed=7,1,74,7,4,1,7,81,7,72 rng=62c419f0364b6231
-  lane=0  p0 白雪公主 life=14/34 def=1/6 energy=0 cell=1 (中毒牌庫 9 張)
-    hand=2,7,3,4,4,23 deck=7,29,7,6,27,26,28,30,30,7,1,34,10,24,4,4,6,27,1,24,7,4,10,1,8,1,1 meta=139,141,140 ultimates=32,33 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=5/6 energy=0 cell=6 (身份：瘋帽子)
-    hand=10,4,52,4,48,8 deck=1,50,51,51,47,7,54,4,5,10,53,1,7,54,10,48,1,1,131,10,10 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=1  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=1 (氣 TOKEN 1)
-    hand=68,4,66,2,7,8 deck=1,4,4,1,5,66,65,2,1,7,62,60,60,7,1,67 discard=5,61,59,3,7,8,8 meta=151,153 ultimates=69,70 skills=3,7,3
-  lane=0  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
-CHOOSE_IDENTITY 3
-MENU 3
-PLAY_BASIC 1
-PLAY_BASIC 5
-MOVE_DIRECTION -1
-MENU 10
-# turn=63 player=0 supply=0,13,16,0,15,15,0,11,16,10 removed=7,1,74,7,4,1,7,81,7,72 rng=62c419f0364b6231
-  lane=0  p0 白雪公主 life=14/34 def=0/6 energy=0 cell=1 (中毒牌庫 9 張)
-    hand=2,7,3,4,4,23 deck=7,29,7,6,27,26,28,30,30,7,1,34,10,24,4,4,6,27,1,24,7,4,10,1,8,1,1 meta=139,141,140 ultimates=32,33 skills=4,3,4
-  lane=1  p1 愛麗絲 life=23/32 def=0/6 energy=0 cell=2 (身份：柴郡貓)
-    hand=10,10,131,1,1,48 deck=1,50,51,51,47,7,54,4,5,10,53,1,7,54,10 discard=4,52,4,48,10,8 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=1  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=1 (氣 TOKEN 1)
-    hand=68,4,66,2,7,8 deck=1,4,4,1,5,66,65,2,1,7,62,60,60,7,1,67 discard=5,61,59,3,7,8,8 meta=151,153 ultimates=69,70 skills=3,7,3
-  lane=0  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
-MENU 12
-SWITCH_LANE 2
-MENU 1
-PLAY_BASIC 2
-PLAY_BASIC 1
-MENU 2
-PLAY_BASIC 1
-PLAY_BASIC 1
-MENU 6
-BUY -1
-MENU 6
-BUY 5
-MENU 10
-# turn=64 player=1 supply=0,13,16,0,14,15,0,11,16,10 removed=7,1,74,7,4,1,7,81,7,72 rng=62c419f0364b6231
-  lane=1  p0 白雪公主 life=14/34 def=2/6 energy=0 cell=1 (中毒牌庫 8 張)
-    hand=1,1,8,1,10,4 deck=7,29,7,6,27,26,28,30,30,7,1,34,10,24,4,4,6,27,1,24,7 discard=7,25,5,23,3,2,4,4 meta=139,141,140 ultimates=32,33 skills=3,3,4
-  lane=1  p1 愛麗絲 life=17/32 def=0/6 energy=0 cell=2 (身份：柴郡貓)
-    hand=10,10,131,1,1,48 deck=1,50,51,51,47,7,54,4,5,10,53,1,7,54,10 discard=4,52,4,48,10,8,132 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=0  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=1 (氣 TOKEN 1)
-    hand=68,4,66,2,7,8 deck=1,4,4,1,5,66,65,2,1,7,62,60,60,7,1,67 discard=5,61,59,3,7,8,8 meta=151,153 ultimates=69,70 skills=3,7,3
-  lane=0  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
-CHOOSE_IDENTITY 2
-MENU 2
-PLAY_BASIC 2
-PLAY_BASIC 1
+# turn=40 player=1 supply=0,13,18,0,16,18,0,16,18,13 removed=7,4,7,2,4 rng=4c7a40f91ff129f8
+  lane=0  p0 白雪公主 life=11/34 def=1/6 energy=0 cell=7 (中毒牌庫 17 張)
+    hand=1,4,7,1,1,7 deck=23,31,26,4,7,4,1,32,4,7,29,30,30 meta=141 ultimates=33,34 skills=7,7,3
+  lane=1  p1 愛麗絲 life=22/32 def=0/6 energy=0 cell=7 (身份：瘋帽子)
+    hand=54,1,7,49,1,48 deck=54,7,7,7 discard=8,1,53,7,5,4,4,47,48,1,1,50,4 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=5/34 def=0/3 energy=0 cell=8 (氣 TOKEN 12)
+    hand=7,7,1,2,62,7 deck=10,4,63,63,1,59,1,69,66,4,4,7,4,8,7,1,65,60 discard=1 meta=152 ultimates=68,70 skills=6,4,6
+  lane=0  p3 輝夜姬 life=19/32 def=0/9 energy=0 cell=8
+    hand=78,4,1,4,72,77 deck=131,75,74,4,4,72,71,4,75,2,78,5,1,2,2,1,10,7,1,7,10,10 discard=10 meta=157,155,156 ultimates=80,81,82 skills=4,4,4
+CHOOSE_IDENTITY 1
 MENU 4
 CHOOSE_SKILL 4
 PAY_BASIC 2
-SHOW_CARD 1
-SHOW_CARD 4
-SHOW_CARD 5
 SHOW_CARD 6
-COPY_SHOWN 3
-BECOME 1
-MENU 1
-PLAY_BASIC 2
-MENU 6
-BUY 5
 MENU 10
-# turn=65 player=2 supply=0,13,16,0,13,15,0,11,16,9 removed=7,1,74,7,4,1,7,81,7,72 rng=62c419f0364b6231
-  lane=1  p0 白雪公主 life=12/34 def=0/6 energy=0 cell=1 (中毒牌庫 8 張)
-    hand=1,1,8,1,10,4 deck=7,29,7,6,27,26,28,30,30,7,1,34,10,24,4,4,6,27,1,24,7 discard=7,25,5,23,3,2,4,4 meta=139,141,140 ultimates=32,33 skills=3,3,4
-  lane=1  p1 愛麗絲 life=17/32 def=4/6 energy=0 cell=2 (身份：紅心皇后)
-    hand=10,54,7,1,53,10 deck=1,50,51,51,47,7,54,4,5 discard=4,52,4,48,10,8,132,10,5,131,10,10,48,1,1 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=0  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=1 (氣 TOKEN 1)
-    hand=68,4,66,2,7,8 deck=1,4,4,1,5,66,65,2,1,7,62,60,60,7,1,67 discard=5,61,59,3,7,8,8 meta=151,153 ultimates=69,70 skills=3,7,3
-  lane=0  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
+# turn=41 player=0 supply=0,13,18,0,16,18,0,16,18,13 removed=7,4,7,2,4 rng=6c60d004132de372
+  lane=0  p0 白雪公主 life=11/34 def=0/6 energy=0 cell=7 (中毒牌庫 17 張)
+    hand=1,4,7,1,1,7 deck=23,31,26,4,7,4,1,32,4,7,29,30,30 meta=141 ultimates=33,34 skills=7,7,3
+  lane=1  p1 愛麗絲 life=22/32 def=0/6 energy=0 cell=7 (身份：紅心皇后)
+    hand=7,7,7,54,8,48 deck=1,4,1,50,4,4,7,48,5,54,53,1,47,7,1,1,49 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=0/34 def=0/3 energy=0 cell=8 (氣 TOKEN 12)
+    hand=7,7,1,2,62,7 deck=10,4,63,63,1,59,1,69,66,4,4,7,4,8,7,1,65,60 discard=1 meta=152 ultimates=68,70 skills=6,4,6
+  lane=0  p3 輝夜姬 life=19/32 def=0/9 energy=0 cell=8
+    hand=78,4,1,4,72,77 deck=131,75,74,4,4,72,71,4,75,2,78,5,1,2,2,1,10,7,1,7,10,10 discard=10 meta=157,155,156 ultimates=80,81,82 skills=4,4,4
 MENU 3
 PLAY_BASIC 6
-PLAY_BASIC 5
-SPEND_KI 1
-MOVE_DIRECTION -1
-MENU 5
-CHOOSE_ULTIMATE 1
-MENU 6
-BUY 10
-MENU 2
-PLAY_BASIC 1
-MENU 6
-BUY 10
-MENU 10
-# turn=66 player=1 supply=0,13,16,0,13,15,0,11,16,7 removed=7,1,74,7,4,1,7,81,7,72 rng=62c419f0364b6231
-  lane=1  p0 白雪公主 life=12/34 def=0/6 energy=0 cell=1 (中毒牌庫 8 張)
-    hand=1,1,8,1,10,4 deck=7,29,7,6,27,26,28,30,30,7,1,34,10,24,4,4,6,27,1,24,7 discard=7,25,5,23,3,2,4,4 meta=139,141,140 ultimates=32,33 skills=3,3,4
-  lane=1  p1 愛麗絲 life=17/32 def=4/6 energy=0 cell=2 (身份：紅心皇后)
-    hand=10,54,7,1,53,10 deck=1,50,51,51,47,7,54,4,5 discard=4,52,4,48,10,8,132,10,5,131,10,10,48,1,1 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=0  p2 花木蘭 life=16/34 def=1/3 energy=0 cell=0 (氣 TOKEN 0)
-    hand=67,1,7,60,60,62,7,1,2,65 deck=1,4,4,1,5,66 discard=5,61,59,3,7,8,8,10,10,66,2,8,7,68,4 meta=151,153 ultimates=69,70 skills=3,7,3
-  lane=0  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
-CHOOSE_IDENTITY 3
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 6
-GLIDE -2
-MENU 1
 PLAY_BASIC 3
-PLAY_BASIC 1
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 1
-GLIDE 3
-MENU 3
-PLAY_BASIC 4
-MOVE_DIRECTION -1
-MENU 6
-BUY 8
+MOVE_DIRECTION 1
+APPLY_EFFECT 1
 MENU 2
-PLAY_BASIC 1
-PLAY_BASIC 1
-MENU 10
-# turn=67 player=0 supply=0,13,16,0,13,15,0,10,16,7 removed=7,1,74,7,4,1,7,81,7,72 rng=746676c723dbfc53
-  lane=1  p0 白雪公主 life=10/34 def=0/6 energy=0 cell=1 (中毒牌庫 8 張)
-    hand=1,1,8,1,10,4 deck=7,29,7,6,27,26,28,30,30,7,1,34,10,24,4,4,6,27,1,24,7 discard=7,25,5,23,3,2,4,4 meta=139,141,140 ultimates=32,33 skills=3,3,4
-  lane=1  p1 愛麗絲 life=17/32 def=1/6 energy=0 cell=2 (身份：柴郡貓)
-    hand=51,51,50,1,7,48 deck=4,4,54,10,1,10,47,8,7,48,8,10,5,10,4,54,131,53,1,132,1,10,10,5,52 meta=148,147,149 ultimates=56,57,58 skills=4,3,4
-  lane=0  p2 花木蘭 life=16/34 def=1/3 energy=0 cell=0 (氣 TOKEN 0)
-    hand=67,1,7,60,60,62,7,1,2,65 deck=1,4,4,1,5,66 discard=5,61,59,3,7,8,8,10,10,66,2,8,7,68,4 meta=151,153 ultimates=69,70 skills=3,7,3
-  lane=0  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
-MENU 2
-PLAY_BASIC 5
-PLAY_BASIC 5
-MENU 1
-PLAY_BASIC 4
 PLAY_BASIC 2
+MENU 6
+BUY 2
+MENU 1
 PLAY_BASIC 1
-TAKE_ULTIMATE 1
+PLAY_BASIC 1
+PLAY_BASIC 1
+TAKE_ULTIMATE 2
+RETALIATE 3
 MENU 6
 BUY -1
 MENU 10
-# turn=68 player=1 supply=0,13,16,0,13,15,0,10,16,7 removed=7,1,74,7,4,1,7,81,7,72 rng=746676c723dbfc53
-  lane=1  p0 白雪公主 life=10/34 def=2/6 energy=0 cell=1 (中毒牌庫 7 張)
-    hand=7,24,1,27,6,4 deck=7,29,7,6,27,26,28,30,30,7,1,34,10,24,4 discard=7,25,5,23,3,2,4,4,25,8,10,4,1,1,1 meta=139,141,140 ultimates=32,33 skills=2,3,4
-  lane=1  p1 愛麗絲 life=14/32 def=0/6 energy=0 cell=2 (身份：柴郡貓)
-    hand=51,51,50,1,7,48,56 deck=4,4,54,10,1,10,47,8,7,48,8,10,5,10,4,54,131,53,1,132,1,10,10,5,52 discard=132 meta=148,147,149 ultimates=57,58 skills=4,3,4
-  lane=0  p2 花木蘭 life=16/34 def=1/3 energy=0 cell=0 (氣 TOKEN 0)
-    hand=67,1,7,60,60,62,7,1,2,65 deck=1,4,4,1,5,66 discard=5,61,59,3,7,8,8,10,10,66,2,8,7,68,4 meta=151,153 ultimates=69,70 skills=3,7,3
-  lane=0  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
-CHOOSE_IDENTITY 2
+# turn=42 player=3 supply=0,12,18,0,16,18,0,16,18,13 removed=7,4,7,2,4 rng=6c60d004132de372
+  lane=0  p0 白雪公主 life=11/34 def=0/6 energy=0 cell=9 (中毒牌庫 16 張)
+    hand=30,30,29,7,4,32 deck=23,31,26,4,7,4,1 discard=2,24,7,7,4,1,1,1 meta=141 ultimates=33,34 skills=6,7,3
+  lane=1  p1 愛麗絲 life=22/32 def=0/6 energy=0 cell=7 (身份：紅心皇后)
+    hand=7,7,7,54,8,48 deck=1,4,1,50,4,4,7,48,5,54,53,1,47,7,1,1,49 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=0/34 def=0/3 energy=0 cell=8 (氣 TOKEN 12)
+    hand=7,7,1,2,62,7 deck=10,4,63,63,1,59,1,69,66,4,4,7,4,8,7,1,65,60 discard=1 meta=152 ultimates=68,70 skills=6,4,6
+  lane=0  p3 輝夜姬 life=16/32 def=0/9 energy=0 cell=8
+    hand=78,4,4,72,77,81,10 deck=131,75,74,4,4,72,71,4,75,2,78,5,1,2,2,1,10,7,1,7,10 discard=10,131,1 meta=157,155,156 ultimates=80,82 skills=4,4,4
+MENU 2
+PLAY_BASIC 7
+PLAY_BASIC 2
+PLAY_BASIC 2
+MENU 7
+USE_METAMORPHOSIS 0
 MENU 5
-CHOOSE_ULTIMATE 0
-MENU 1
-PLAY_BASIC 4
-MENU 5
-CHOOSE_ULTIMATE 6
-MENU 12
-SWITCH_LANE 4
+CHOOSE_ULTIMATE 4
+MENU 7
+USE_METAMORPHOSIS 1
+MOVE_ENEMY 1
+MENU 6
+BUY 10
 MENU 10
-DISCARD 2
-DISCARD 5
-# turn=69 player=1 supply=0,13,16,0,13,15,0,10,16,7 removed=7,1,74,7,4,1,7,81,7,72 rng=746676c723dbfc53
-  lane=1  p0 白雪公主 life=10/34 def=2/6 energy=0 cell=1 (中毒牌庫 7 張)
-    hand=7,24,1,27,6,4 deck=7,29,7,6,27,26,28,30,30,7,1,34,10,24,4 discard=7,25,5,23,3,2,4,4,25,8,10,4,1,1,1 meta=139,141,140 ultimates=32,33 skills=2,3,4
-  lane=0  p1 愛麗絲 life=13/32 def=0/6 energy=0 cell=2 (身份：瘋帽子)
-    hand=52,10,10,1 deck=4,4,54,10,1,10,47,8,7,48,8,10,5,10,4,54,131,53,1 discard=132,7,51,51,50,48,1,56,5,132 meta=148,147,149 ultimates=57,58 skills=4,3,4
-  lane=0  p2 花木蘭 life=16/34 def=1/3 energy=0 cell=0 (氣 TOKEN 0)
-    hand=67,1,7,60,60,62,7,1,2,65 deck=1,4,4,1,5,66 discard=5,61,59,3,7,8,8,10,10,66,2,8,7,68,4 meta=151,153 ultimates=69,70 skills=3,7,3
-  lane=1  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
-CHOOSE_IDENTITY 3
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 3
-REMOVE_BASIC -7
-BECOME 1
+# turn=43 player=0 supply=0,12,18,0,16,18,0,16,18,12 removed=7,4,7,2,4 rng=6c60d004132de372
+  lane=0  p0 白雪公主 life=11/34 def=0/6 energy=0 cell=10 (中毒牌庫 16 張)
+    hand=30,30,29,7,4,32 deck=23,31,26,4,7,4,1 discard=2,24,7,7,4,1,1,1 meta=141 ultimates=33,34 skills=6,7,3
+  lane=1  p1 愛麗絲 life=22/32 def=0/6 energy=0 cell=7 (身份：紅心皇后)
+    hand=7,7,7,54,8,48 deck=1,4,1,50,4,4,7,48,5,54,53,1,47,7,1,1,49 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=0/34 def=0/3 energy=0 cell=8 (氣 TOKEN 12)
+    hand=7,7,1,2,62,7 deck=10,4,63,63,1,59,1,69,66,4,4,7,4,8,7,1,65,60 discard=1 meta=152 ultimates=68,70 skills=6,4,6
+  lane=0  p3 輝夜姬 life=16/32 def=9/9 energy=0 cell=8
+    hand=10,7,1,7,10,1 deck=131,75,74,4,4,72,71,4,75,2,78,5,1,2,2 discard=10,131,1,10,78,72,77,10,4,4 lasting=81,0,0 meta=157,155,156 ultimates=80,82 skills=4,4,4
 MENU 3
+PLAY_BASIC 4
+MOVE_DIRECTION -1
+MENU 5
+CHOOSE_ULTIMATE 5
+MENU 10
+# turn=44 player=1 supply=0,12,18,0,16,18,0,16,18,12 removed=7,4,7,2,4 rng=6c60d004132de372
+  lane=0  p0 白雪公主 life=11/34 def=0/6 energy=0 cell=9 (中毒牌庫 16 張)
+    hand=1,4,7,4,26,31 deck=23 discard=2,24,7,7,4,1,1,1,30,30,29,4,7,32 meta=141 ultimates=33,34 skills=6,7,3
+  lane=1  p1 愛麗絲 life=22/32 def=0/6 energy=0 cell=7 (身份：紅心皇后)
+    hand=7,7,7,54,8,48 deck=1,4,1,50,4,4,7,48,5,54,53,1,47,7,1,1,49 meta=147,149 ultimates=56,57,58 skills=3,7,4
+  lane=1  p2 花木蘭 life=0/34 def=0/3 energy=0 cell=8 (氣 TOKEN 12)
+    hand=7,7,1,2,62,7 deck=10,4,63,63,1,59,1,69,66,4,4,7,4,8,7,1,65,60 discard=1 meta=152 ultimates=68,70 skills=6,4,6
+  lane=0  p3 輝夜姬 life=15/32 def=9/9 energy=0 cell=8
+    hand=10,7,1,7,10,1 deck=131,75,74,4,4,72,71,4,75,2,78,5,1,2,2 discard=10,131,1,10,78,72,77,10,4,4 lasting=81,0,0 meta=157,155,156 ultimates=80,82 skills=4,4,4
+CHOOSE_IDENTITY 2
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 2
+GLIDE 2
+BECOME 0
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 2
 PLAY_BASIC 1
 MOVE_DIRECTION -1
+MENU 6
+BUY -3
+MENU 10
+# turn=45 player=0 supply=0,12,18,0,16,18,0,16,18,12 removed=7,4,7,2,4 rng=6c60d004132de372
+  lane=0  p0 白雪公主 life=11/34 def=0/6 energy=0 cell=9 (中毒牌庫 16 張)
+    hand=1,4,7,4,26,31 deck=23 discard=2,24,7,7,4,1,1,1,30,30,29,4,7,32 meta=141 ultimates=33,34 skills=6,7,3
+  lane=1  p1 愛麗絲 life=22/32 def=0/6 energy=0 cell=5 (身份：瘋帽子)
+    hand=49,1,1,7,47,1 deck=1,4,1,50,4,4,7,48,5,54,53 discard=55,48,54,7,7,8,7 meta=147,149 ultimates=56,57,58 skills=3,7,3
+  lane=1  p2 花木蘭 life=0/34 def=0/3 energy=0 cell=8 (氣 TOKEN 12)
+    hand=7,7,1,2,62,7 deck=10,4,63,63,1,59,1,69,66,4,4,7,4,8,7,1,65,60 discard=1 meta=152 ultimates=68,70 skills=6,4,6
+  lane=0  p3 輝夜姬 life=15/32 def=9/9 energy=0 cell=8
+    hand=10,7,1,7,10,1 deck=131,75,74,4,4,72,71,4,75,2,78,5,1,2,2 discard=10,131,1,10,78,72,77,10,4,4 lasting=81,0,0 meta=157,155,156 ultimates=80,82 skills=4,4,4
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 3
+STEP_BESIDE -1
+MENU 4
+CHOOSE_SKILL 4
+PAY_BASIC 3
+HAND_OUT_POISON 1
 MENU 1
 PLAY_BASIC 1
+MENU 2
+PLAY_BASIC 1
+MENU 6
+BUY 10
 MENU 10
-# turn=70 player=2 supply=0,13,16,0,13,15,0,10,16,7 removed=7,1,74,7,4,1,7,81,7,72,1 rng=746676c723dbfc53
-  lane=1  p0 白雪公主 life=10/34 def=2/6 energy=0 cell=1 (中毒牌庫 7 張)
-    hand=7,24,1,27,6,4 deck=7,29,7,6,27,26,28,30,30,7,1,34,10,24,4 discard=7,25,5,23,3,2,4,4,25,8,10,4,1,1,1 meta=139,141,140 ultimates=32,33 skills=2,3,4
-  lane=0  p1 愛麗絲 life=13/32 def=3/6 energy=0 cell=1 (身份：瘋帽子)
-    hand=1,53,131,54,4,10 deck=4,4,54,10,1,10,47,8,7,48,8,10,5 discard=132,7,51,51,50,48,56,5,132,52,10,10,1 meta=148,147,149 ultimates=57,58 skills=4,3,4
-  lane=0  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=0 (氣 TOKEN 0)
-    hand=67,1,7,60,60,62,7,1,2,65 deck=1,4,4,1,5,66 discard=5,61,59,3,7,8,8,10,10,66,2,8,7,68,4 meta=151,153 ultimates=69,70 skills=3,7,3
-  lane=1  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 7
-STEP_BESIDE -1
+# turn=46 player=3 supply=0,12,18,0,16,18,0,16,18,11 removed=7,4,7,2,4 rng=c8b6528204ff9516
+  lane=0  p0 白雪公主 life=8/34 def=1/6 energy=0 cell=7 (中毒牌庫 15 張)
+    hand=23,30,10,4,24,31 deck=30,7,1,1,26,1,29,1,7,32,4,4,7,7,2,4 meta=141 ultimates=33,34 skills=6,7,3
+  lane=1  p1 愛麗絲 life=22/32 def=0/6 energy=0 cell=5 (身份：瘋帽子)
+    hand=49,1,1,7,47,1 deck=1,4,1,50,4,4,7,48,5,54,53 discard=55,48,54,7,7,8,7 meta=147,149 ultimates=56,57,58 skills=3,7,3
+  lane=1  p2 花木蘭 life=0/34 def=0/3 energy=0 cell=8 (氣 TOKEN 12)
+    hand=7,7,1,2,62,7 deck=10,4,63,63,1,59,1,69,66,4,4,7,4,8,7,1,65,60 discard=1 meta=152 ultimates=68,70 skills=6,4,6
+  lane=0  p3 輝夜姬 life=15/32 def=0/9 energy=0 cell=8
+    hand=10,7,1,7,10,1,2 deck=131,75,74,4,4,72,71,4,75,2,78,5,1,2 discard=10,131,1,10,78,72,77,10,4,4,131,81 meta=157,155,156 ultimates=80,82 skills=4,4,4
 MENU 1
 PLAY_BASIC 7
 PLAY_BASIC 6
 PLAY_BASIC 1
+PLAY_BASIC 4
+PLAY_BASIC 2
 MENU 6
-BUY -1
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 1
-STEP_BESIDE -1
-MENU 10
-# turn=71 player=1 supply=0,13,16,0,13,15,0,10,16,7 removed=7,1,74,7,4,1,7,81,7,72,1 rng=746676c723dbfc53
-  lane=1  p0 白雪公主 life=10/34 def=2/6 energy=0 cell=1 (中毒牌庫 7 張)
-    hand=7,24,1,27,6,4 deck=7,29,7,6,27,26,28,30,30,7,1,34,10,24,4 discard=7,25,5,23,3,2,4,4,25,8,10,4,1,1,1 meta=139,141,140 ultimates=32,33 skills=2,3,4
-  lane=0  p1 愛麗絲 life=8/32 def=0/6 energy=0 cell=3 (身份：瘋帽子)
-    hand=1,53,131,54,4,10 deck=4,4,54,10,1,10,47,8,7,48,8,10,5 discard=132,7,51,51,50,48,56,5,132,52,10,10,1 meta=148,147,149 ultimates=57,58 skills=4,3,4
-  lane=0  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=2 (氣 TOKEN 0)
-    hand=66,5,1,4,4,1 discard=5,61,59,3,7,8,8,10,10,66,2,8,7,68,4,61,60,60,62,67,7,2,1,1,65,7 meta=151,153 ultimates=69,70 skills=2,7,3
-  lane=1  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
-CHOOSE_IDENTITY 3
-MENU 4
-CHOOSE_SKILL 4
-PAY_BASIC 6
-GLIDE 0
-MENU 1
-PLAY_BASIC 1
-KI_GUARD 5
-MENU 10
-# turn=72 player=0 supply=0,13,16,0,13,15,0,10,16,7 removed=7,1,74,7,4,1,7,81,7,72,1 rng=746676c723dbfc53
-  lane=1  p0 白雪公主 life=10/34 def=0/6 energy=0 cell=1 (中毒牌庫 7 張)
-    hand=7,24,1,27,6,4 deck=7,29,7,6,27,26,28,30,30,7,1,34,10,24,4 discard=7,25,5,23,3,2,4,4,25,8,10,4,1,1,1 meta=139,141,140 ultimates=32,33 skills=2,3,4
-  lane=0  p1 愛麗絲 life=8/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
-    hand=5,10,8,48,7,8 deck=4,4,54,10,1,10,47 discard=132,7,51,51,50,48,56,5,132,52,10,10,1,53,131,4,54,10,1 meta=148,147,149 ultimates=57,58 skills=4,3,4
-  lane=0  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=2 (氣 TOKEN 1)
-    hand=66,5,1,4,1 discard=5,61,59,3,7,8,8,10,10,66,2,8,7,68,4,61,60,60,62,67,7,2,1,1,65,7,4 meta=151,153 ultimates=69,70 skills=2,7,3
-  lane=1  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
-MENU 12
-SWITCH_LANE 1
-MENU 2
-PLAY_BASIC 4
-PLAY_BASIC 4
-MENU 10
-# turn=73 player=1 supply=0,13,16,0,13,15,0,10,16,7 removed=7,1,74,7,4,1,7,81,7,72,1 rng=746676c723dbfc53
-  lane=0  p0 白雪公主 life=10/34 def=4/6 energy=0 cell=1 (中毒牌庫 7 張)
-    hand=4,24,10,34,1,7 deck=7,29,7,6,27,26,28,30,30 discard=7,25,5,23,3,2,4,4,25,8,10,4,1,1,1,7,24,1,27,6,4 meta=139,141,140 ultimates=32,33 skills=2,3,4
-  lane=0  p1 愛麗絲 life=8/32 def=0/6 energy=0 cell=3 (身份：柴郡貓)
-    hand=5,10,8,48,7,8 deck=4,4,54,10,1,10,47 discard=132,7,51,51,50,48,56,5,132,52,10,10,1,53,131,4,54,10,1 meta=148,147,149 ultimates=57,58 skills=4,3,4
-  lane=1  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=2 (氣 TOKEN 1)
-    hand=66,5,1,4,1 discard=5,61,59,3,7,8,8,10,10,66,2,8,7,68,4,61,60,60,62,67,7,2,1,1,65,7,4 meta=151,153 ultimates=69,70 skills=2,7,3
-  lane=1  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
-CHOOSE_IDENTITY 2
-MENU 2
-PLAY_BASIC 1
-PLAY_BASIC 1
+BUY 8
+MENU 6
+BUY 2
 MENU 3
 PLAY_BASIC 1
-PLAY_BASIC 3
-PLAY_BASIC 2
-MOVE_DIRECTION -1
-MENU 6
-BUY -2
-MENU 6
-BUY -1
-MENU 10
-# turn=74 player=2 supply=0,13,16,0,13,15,0,10,16,7 removed=7,1,74,7,4,1,7,81,7,72,1 rng=746676c723dbfc53
-  lane=0  p0 白雪公主 life=10/34 def=4/6 energy=0 cell=1 (中毒牌庫 6 張)
-    hand=4,24,10,34,1,7 deck=7,29,7,6,27,26,28,30,30 discard=7,25,5,23,3,2,4,4,25,8,10,4,1,1,1,7,24,1,27,6,4 meta=139,141,140 ultimates=32,33 skills=2,3,4
-  lane=0  p1 愛麗絲 life=7/32 def=5/6 energy=0 cell=0 (身份：瘋帽子)
-    hand=47,10,1,10,54,4 deck=4 discard=132,7,51,51,50,48,56,5,132,52,10,10,1,53,131,4,54,10,1,132,52,49,48,5,10,8,8,7 meta=148,147,149 ultimates=57,58 skills=3,2,4
-  lane=1  p2 花木蘭 life=16/34 def=0/3 energy=0 cell=2 (氣 TOKEN 1)
-    hand=66,5,1,4,1 discard=5,61,59,3,7,8,8,10,10,66,2,8,7,68,4,61,60,60,62,67,7,2,1,1,65,7,4 meta=151,153 ultimates=69,70 skills=2,7,3
-  lane=1  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
-MENU 2
-PLAY_BASIC 2
-PLAY_BASIC 3
-MENU 6
-BUY 5
-MENU 10
-# turn=75 player=1 supply=0,13,16,0,12,15,0,10,16,7 removed=7,1,74,7,4,1,7,81,7,72,1 rng=3b55adf70d2b7ef3
-  lane=0  p0 白雪公主 life=10/34 def=4/6 energy=0 cell=1 (中毒牌庫 6 張)
-    hand=4,24,10,34,1,7 deck=7,29,7,6,27,26,28,30,30 discard=7,25,5,23,3,2,4,4,25,8,10,4,1,1,1,7,24,1,27,6,4 meta=139,141,140 ultimates=32,33 skills=2,3,4
-  lane=0  p1 愛麗絲 life=7/32 def=5/6 energy=0 cell=0 (身份：瘋帽子)
-    hand=47,10,1,10,54,4 deck=4 discard=132,7,51,51,50,48,56,5,132,52,10,10,1,53,131,4,54,10,1,132,52,49,48,5,10,8,8,7 meta=148,147,149 ultimates=57,58 skills=3,2,4
-  lane=1  p2 花木蘭 life=16/34 def=3/3 energy=0 cell=2 (氣 TOKEN 1)
-    hand=3,2,7,1,4,68 deck=66,62,2,5,10,66,8,60,5,5,7,61,10,65,8,60,1,1,4,67,59,7,61,1,7,4,8 meta=151,153 ultimates=69,70 skills=2,7,3
-  lane=1  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
-CHOOSE_IDENTITY 1
-MENU 4
-CHOOSE_SKILL 5
-PAY_BASIC 4
-GLIDE 2
-BECOME 1
-MENU 1
-PLAY_BASIC 3
-PLAY_BASIC 2
-MENU 6
-BUY 10
-MENU 2
-PLAY_BASIC 2
-PLAY_BASIC 2
-MENU 6
-BUY 10
-MENU 10
-# turn=76 player=0 supply=0,13,16,0,12,15,0,10,16,5 removed=7,1,74,7,4,1,7,81,7,72,1 rng=eb2f84877a06952a
-  lane=0  p0 白雪公主 life=10/34 def=0/6 energy=0 cell=1 (中毒牌庫 6 張)
-    hand=4,24,10,34,1,7 deck=7,29,7,6,27,26,28,30,30 discard=7,25,5,23,3,2,4,4,25,8,10,4,1,1,1,7,24,1,27,6,4 meta=139,141,140 ultimates=32,33 skills=2,3,4
-  lane=0  p1 愛麗絲 life=7/32 def=0/6 energy=0 cell=2 (身份：柴郡貓)
-    hand=5,10,51,4,10,52 deck=5,7,132,1,8,131,7,53,132,48,48,132,52,50,54,51,10,10,56,8,1 discard=10,10,47,49,54,10,1,10,4,4 meta=148,147,149 ultimates=57,58 skills=3,2,4
-  lane=1  p2 花木蘭 life=16/34 def=3/3 energy=0 cell=2 (氣 TOKEN 1)
-    hand=3,2,7,1,4,68 deck=66,62,2,5,10,66,8,60,5,5,7,61,10,65,8,60,1,1,4,67,59,7,61,1,7,4,8 meta=151,153 ultimates=69,70 skills=2,7,3
-  lane=1  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 3
-MENU 2
 PLAY_BASIC 1
-MENU 5
-CHOOSE_ULTIMATE 1
-BREW 11
-BREW 6
-BREW 7
-# turn=76 player=0 supply=0,13,16,0,12,15,0,10,16,5 removed=7,1,74,7,4,1,7,81,7,72,1 rng=00300c014f7baa16
-  lane=0  p0 白雪公主 life=10/34 def=1/6 energy=1 cell=1 (中毒牌庫 5 張)
-    hand=1,7 deck=7,29,7,6,27,26,28,30,30 discard=7,25,5,23,3,2,4,4,25,8,10,4,1,1,1,7,24,1,27,6,4 play=24,10,4,34 meta=139,141,140 ultimates=32,33 skills=2,3,4
-  lane=0  p1 愛麗絲 life=0/32 def=0/6 energy=0 cell=2 (身份：柴郡貓)
-    hand=5,10,51,4,10,52 deck=1,132,56,53,51,132,5,10,10,52,10,1,54,8,7,132,131,10,7,48,50,48 discard=10,10,47,49,54,1,4,4,8,133 meta=148,147,149 ultimates=57,58 skills=3,2,4
-  lane=1  p2 花木蘭 life=16/34 def=3/3 energy=0 cell=2 (氣 TOKEN 1)
-    hand=3,2,7,1,4,68 deck=66,62,2,5,10,66,8,60,5,5,7,61,10,65,8,60,1,1,4,67,59,7,61,1,7,4,8 meta=151,153 ultimates=69,70 skills=2,7,3
-  lane=1  p3 輝夜姬 life=0/32 def=0/8 energy=0 cell=0
-    hand=7,8,9,131,131,4 deck=78,77,6,9,4 discard=4,10,2,1,1,78,7,131,72,8,4,75,7,131,1,132,131,2,71,73,4,4,132,132 meta=155,157 ultimates=80,82 skills=3,6,4
-result easy teams 1 3 4 5 12 winner=0 turns=76 steps=940 hash=e989f69347438e05
+MOVE_DIRECTION -1
+APPLY_EFFECT 1
+MENU 6
+BUY 10
+MENU 10
+# turn=47 player=0 supply=0,11,18,0,16,18,0,15,18,10 removed=7,4,7,2,4 rng=c8b6528204ff9516
+  lane=0  p0 白雪公主 life=3/34 def=0/6 energy=0 cell=7 (中毒牌庫 14 張)
+    hand=23,30,10,4,24,31 deck=30,7,1,1,26,1,29,1,7,32,4,4,7,7,2,4 meta=141 ultimates=33,34 skills=6,7,3
+  lane=1  p1 愛麗絲 life=22/32 def=0/6 energy=0 cell=5 (身份：瘋帽子)
+    hand=49,1,1,7,47,1 deck=1,4,1,50,4,4,7,48,5,54,53 discard=55,48,54,7,7,8,7 meta=147,149 ultimates=56,57,58 skills=3,7,3
+  lane=1  p2 花木蘭 life=0/34 def=0/3 energy=0 cell=8 (氣 TOKEN 12)
+    hand=7,7,1,2,62,7 deck=10,4,63,63,1,59,1,69,66,4,4,7,4,8,7,1,65,60 discard=1 meta=152 ultimates=68,70 skills=6,4,6
+  lane=0  p3 輝夜姬 life=15/32 def=0/9 energy=0 cell=6
+    hand=2,1,5,78,2,75 deck=131,75,74,4,4,72,71,4 discard=10,131,1,10,78,72,77,10,4,4,131,81,8,2,131,10,2,1,10,10,1,7,7 meta=157,155,156 ultimates=80,82 skills=4,4,4
+MENU 4
+CHOOSE_SKILL 6
+PAY_BASIC 3
+STEP_BESIDE 1
+RETALIATE 5
+MENU 2
+PLAY_BASIC 3
+MENU 10
+# turn=48 player=1 supply=0,11,18,0,16,18,0,15,18,10 removed=7,4,7,2,4 rng=c8b6528204ff9516
+  lane=0  p0 白雪公主 life=1/34 def=1/6 energy=0 cell=7 (中毒牌庫 14 張)
+    hand=4,2,7,7,4,4 deck=30,7,1,1,26,1,29,1,7,32 discard=23,30,24,31,10,4 meta=141 ultimates=33,34 skills=6,7,3
+  lane=1  p1 愛麗絲 life=22/32 def=0/6 energy=0 cell=5 (身份：瘋帽子)
+    hand=49,1,1,7,47,1 deck=1,4,1,50,4,4,7,48,5,54,53 discard=55,48,54,7,7,8,7 meta=147,149 ultimates=56,57,58 skills=3,7,3
+  lane=1  p2 花木蘭 life=0/34 def=0/3 energy=0 cell=8 (氣 TOKEN 12)
+    hand=7,7,1,2,62,7 deck=10,4,63,63,1,59,1,69,66,4,4,7,4,8,7,1,65,60 discard=1 meta=152 ultimates=68,70 skills=6,4,6
+  lane=0  p3 輝夜姬 life=12/32 def=0/9 energy=0 cell=6
+    hand=2,1,5,78,75,4 deck=131,75,74,4,4,72,71 discard=10,131,1,10,78,72,77,10,4,4,131,81,8,2,131,10,2,1,10,10,1,7,7,2 meta=157,155,156 ultimates=80,82 skills=4,4,4
+CHOOSE_IDENTITY 1
+MENU 3
+PLAY_BASIC 4
+MENU 10
+# turn=49 player=0 supply=0,11,18,0,16,18,0,15,18,10 removed=7,4,7,2,4 rng=c8b6528204ff9516
+  lane=0  p0 白雪公主 life=1/34 def=0/6 energy=0 cell=7 (中毒牌庫 14 張)
+    hand=4,2,7,7,4,4 deck=30,7,1,1,26,1,29,1,7,32 discard=23,30,24,31,10,4 meta=141 ultimates=33,34 skills=6,7,3
+  lane=1  p1 愛麗絲 life=22/32 def=0/6 energy=0 cell=5 (身份：紅心皇后)
+    hand=53,54,5,48,7,4 deck=1,4,1,50,4 discard=55,48,54,7,7,8,7,49,1,1,47,1,7 meta=147,149 ultimates=56,57,58 skills=3,7,3
+  lane=1  p2 花木蘭 life=0/34 def=0/3 energy=0 cell=8 (氣 TOKEN 12)
+    hand=7,7,1,2,62,7 deck=10,4,63,63,1,59,1,69,66,4,4,7,4,8,7,1,65,60 discard=1 meta=152 ultimates=68,70 skills=6,4,6
+  lane=0  p3 輝夜姬 life=12/32 def=0/9 energy=0 cell=6
+    hand=2,1,5,78,75,4 deck=131,75,74,4,4,72,71 discard=10,131,1,10,78,72,77,10,4,4,131,81,8,2,131,10,2,1,10,10,1,7,7,2 meta=157,155,156 ultimates=80,82 skills=4,4,4
+MENU 1
+PLAY_BASIC 2
+RETALIATE 2
+# turn=49 player=0 supply=0,11,18,0,16,18,0,15,18,10 removed=7,4,7,2,4 rng=c8b6528204ff9516
+  lane=0  p0 白雪公主 life=0/34 def=0/6 energy=2 cell=7 (中毒牌庫 14 張)
+    hand=4,7,7,4,4 deck=30,7,1,1,26,1,29,1,7,32 discard=23,30,24,31,10,4 play=2 meta=141 ultimates=33,34 skills=6,7,3
+  lane=1  p1 愛麗絲 life=22/32 def=0/6 energy=0 cell=5 (身份：紅心皇后)
+    hand=53,54,5,48,7,4 deck=1,4,1,50,4 discard=55,48,54,7,7,8,7,49,1,1,47,1,7 meta=147,149 ultimates=56,57,58 skills=3,7,3
+  lane=1  p2 花木蘭 life=0/34 def=0/3 energy=0 cell=8 (氣 TOKEN 12)
+    hand=7,7,1,2,62,7 deck=10,4,63,63,1,59,1,69,66,4,4,7,4,8,7,1,65,60 discard=1 meta=152 ultimates=68,70 skills=6,4,6
+  lane=0  p3 輝夜姬 life=10/32 def=0/9 energy=0 cell=6
+    hand=2,5,78,75,4 deck=131,75,74,4,4,72,71 discard=10,131,1,10,78,72,77,10,4,4,131,81,8,2,131,10,2,1,10,10,1,7,7,2,1 meta=157,155,156 ultimates=80,82 skills=4,4,4
+result easy teams 1 3 4 5 12 winner=1 turns=49 steps=632 hash=f822933a9738f232

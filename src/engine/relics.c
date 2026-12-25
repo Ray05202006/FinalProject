@@ -66,13 +66,15 @@ bool tf_can_use_relic(const game* g, int pid) {
     return false;
 }
 
-// Skills and ultimates among the top cards go to the hand, the others to the discard pile.
-static void show_top_cards(game* g, int pid, int count) {
+static bool is_skill_or_ultimate(tf_card card) { return tf_is_skill(card) || tf_info(card)->type == TF_CARD_ULTIMATE; }
+
+// The wanted cards among the top ones go to the hand, the others to the discard pile.
+static void show_top_cards(game* g, int pid, int count, bool (*is_wanted)(tf_card card)) {
     tf_card others[3];
     int left = 0;
     for (int i = 0; i < count && tf_ready_deck(g, pid); i++) {
         tf_card card = tf_take_top(&g->players[pid].deck);
-        bool wanted = tf_is_skill(card) || tf_info(card)->type == TF_CARD_ULTIMATE;
+        bool wanted = is_wanted(card);
         tf_log(g, "玩家 %d 展示 %s，%s", pid + 1, tf_info(card)->name, wanted ? "加入手牌" : "棄掉");
         if (wanted) tf_push(&g->players[pid].hand, card);
         else others[left++] = card;
@@ -92,7 +94,8 @@ static void trigger(game* g, int pid, tf_card relic, int x) {
         case CARD_RELIC_TALES: tf_then(g, TF_RETELL, pid, x, 0, 0); break;
         case CARD_RELIC_SNACK: tf_then(g, TF_TRIM, pid, x, 0, 0); break;
         case CARD_RELIC_DREAMS: tf_then(g, TF_SEEK, pid, x, 0, 0); break;
-        case CARD_RELIC_FAIREST: show_top_cards(g, pid, x); break;
+        case CARD_RELIC_FAIREST: show_top_cards(g, pid, x, is_skill_or_ultimate); break;
+        case CARD_RELIC_SPYING: show_top_cards(g, pid, x, tf_is_basic); break;
         case CARD_RELIC_COW: tf_then(g, TF_SELL, pid, x, 0, 0); break;
         case CARD_RELIC_ENERGY: tf_gain_energy(g, pid, x); break;
         case CARD_RELIC_SHIELD: tf_gain_defense(g, pid, x); break;

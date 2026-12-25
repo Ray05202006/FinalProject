@@ -11,17 +11,23 @@ bool tf_is_basic(tf_card card) { return card >= 1 && card <= TF_BASIC_CARDS; }
 
 enum tf_slot tf_skill_slot(tf_card skill) { return (enum tf_slot)(tf_info(skill)->type - TF_CARD_SKILL_ATTACK); }
 
+bool tf_fits(const game* g, tf_card card, enum tf_slot slot) {
+    int type = tf_info(card)->type;
+    if (type != TF_CARD_MATCH) return type == TF_CARD_ATTACK + (int)slot || type == TF_CARD_GENERAL;
+    for (int other = 0; other < g->player_count; other++)
+        if (g->players[other].life > 0 && tf_ops(g, other)->blocks_basic &&
+            tf_ops(g, other)->blocks_basic(g, other, card, slot)) return false;
+    return true;
+}
+
+bool tf_hand_fits(const game* g, int pid, int32_t value, enum tf_slot slot) {
+    const player* p = &g->players[pid];
+    return value >= 1 && value <= p->hand.size && tf_fits(g, p->hand.at[value - 1], slot);
+}
+
 static int basic_level(const game* g, int pid, tf_card card, enum tf_slot slot) {
     const character_ops* ops = tf_ops(g, pid);
-    int type = tf_info(card)->type;
-    if (type == TF_CARD_ATTACK + (int)slot) return tf_info(card)->level;
-    if (type == TF_CARD_GENERAL) return 1;
-    if (type == TF_CARD_MATCH) {
-        for (int other = 0; other < g->player_count; other++)
-            if (g->players[other].life > 0 && tf_ops(g, other)->blocks_basic &&
-                tf_ops(g, other)->blocks_basic(g, other, card, slot)) return -1;
-        return 1;
-    }
+    if (tf_fits(g, card, slot)) return tf_info(card)->level;
     return ops->basic_level ? ops->basic_level(g, pid, card, slot) : -1;
 }
 
@@ -180,6 +186,18 @@ void tf_run_resolve_skill(game* g, tf_step step) {
 void tf_run_resolve_ultimate(game* g, tf_step step) {
     tf_ops(g, step.player)->ultimate(g, step.player, (tf_card)step.a);
     g->previous.kind = TF_USE_NONE;
+}
+
+void tf_offer(game* g, int pid, tf_card card, int x) { tf_then(g, TF_APPLY_EFFECT, pid, card, x, 0); }
+
+// a: the card, b: x of the character's functions
+bool tf_legal_apply_effect(const game* g, tf_step step, int32_t value) {
+    return value == 0 || tf_ops(g, step.player)->can_apply(g, step.player, (tf_card)step.a, step.b);
+}
+void tf_choose_apply_effect(game* g, tf_step step, int32_t value) {
+    if (value == 0) return;
+    tf_log(g, "玩家 %d 發動 %s", step.player + 1, tf_info((tf_card)step.a)->name);
+    tf_ops(g, step.player)->apply(g, step.player, (tf_card)step.a, step.b);
 }
 
 void tf_run_use_done(game* g, tf_step step) {

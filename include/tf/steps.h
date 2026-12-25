@@ -26,7 +26,10 @@ enum tf_choice {
     TF_CHOICE_ENEMY_SUPPLY, // a supply that the opponents buy from
     TF_CHOICE_SKILL_SUPPLY,
     TF_CHOICE_SHOWN,
+    TF_CHOICE_REVEALED,     // a card lifted from a deck
+    TF_CHOICE_POISON,       // a card of the poison pile, counted from its top
     TF_CHOICE_YES_NO,
+    TF_CHOICE_EFFECT,       // 1 applies the effect of a card
     TF_CHOICE_AMOUNT,
     TF_CHOICE_DISTANCE,     // negative is left
     TF_CHOICE_SIDE,         // -1 left, 1 right
@@ -40,6 +43,7 @@ enum tf_choice {
 
 // X(NAME, name, kind of choice, lowest value, highest value, prompt)
 #define TF_DECISIONS(X)                                                                                  \
+    X(MULLIGAN, mulligan, YES_NO, 0, 1, "把起手牌洗回牌庫，重抽一次？")                                    \
     X(MENU, menu, MENU, 0, 12, "選擇行動")                                                               \
     X(FOCUS, focus, CARD, -255, 255, "專注：移除一張手牌或棄牌")                                         \
     X(PLAY_BASIC, play_basic, BASIC, -3, 255, "打出基本牌")                                              \
@@ -65,6 +69,7 @@ enum tf_choice {
     X(TRIM, trim, CARD, -255, 255, "選擇要移除的手牌或棄牌")                                             \
     X(SEEK, seek, CARD_KIND, 0, TF_CARD_COUNT - 1, "從牌庫找一張牌加入手牌")                             \
     X(SELL, sell, CARD, 0, 255, "選擇要移除的手牌，之後抽相同數量的牌")                                  \
+    X(APPLY_EFFECT, apply_effect, EFFECT, 0, 1, "要發動這張牌的效果嗎？")                                 \
     /* Little Red Riding Hood */                                                                         \
     X(OVERLOAD, overload, CARD, 0, 255, "過載燃燒：棄一張技能牌增加傷害")                                \
     X(SENSE, sense, CARD, 0, 255, "變異感應：棄一張技能牌增加射程")                                      \
@@ -72,7 +77,8 @@ enum tf_choice {
     X(STORE_CARD, store_card, CARD, 1, 255, "板載緩存：選擇要存放的手牌")                                \
     X(DEVOUR, devour, SKILL_SUPPLY, 1, 3, "餓狼吞噬：從哪個技能牌庫拿牌")                                \
     /* Snow White */                                                                                     \
-    X(BURY_POISON, bury_poison, YES_NO, 0, 1, "墮落之劫：將其中一張中毒牌洗入對手牌庫？")                \
+    X(HAND_OUT_POISON, hand_out_poison, AMOUNT, 0, 18, "將幾張中毒牌放入對手棄牌堆？")                   \
+    X(BURY_POISON, bury_poison, POISON, 0, 18, "墮落之劫：選擇其中一張改為洗入對手牌庫")                 \
     X(BREW, brew, ENEMY_DISCARD, 0, 255, "醞釀之災：選擇要洗入對手牌庫的棄牌")                           \
     /* Sleeping Beauty */                                                                                \
     X(HURT_SELF, hurt_self, AMOUNT, 0, 3, "對自己造成幾點傷害來增加傷害？")                              \
@@ -85,7 +91,7 @@ enum tf_choice {
     X(SHOW_CARD, show_card, CARD, 0, 255, "由左至右展示基本牌，每少展示一張，愛麗絲的傷害就會增加")      \
     X(COPY_SHOWN, copy_shown, SHOWN, 0, 8, "從供應牌庫獲得一張與展示的牌相同的牌")                       \
     X(REMOVE_BASIC, remove_basic, CARD, -255, 255, "移除一張基本牌來換取新的基本牌")                     \
-    X(GAIN_BASIC, gain_basic, SUPPLY, 0, TF_SUPPLY_LAST, "選擇要獲得的基本牌")                           \
+    X(GAIN_BASIC, gain_basic, SUPPLY, 1, TF_SUPPLY_LAST, "選擇要獲得的基本牌")                           \
     X(GLIDE, glide, DISTANCE, -10, 10, "選擇移動的方向與格數")                                           \
     X(SEND_CARD, send_card, CARD, -255, 255, "選擇要洗入對手牌庫的基本牌")                               \
     /* Mulan */                                                                                          \
@@ -94,10 +100,12 @@ enum tf_choice {
     X(SWITCH_SIDE, switch_side, YES_NO, 0, 1, "將對手放到你的另一側？")                                  \
     X(REDRAW, redraw, CARD, 0, 255, "主宰命運：棄一張手牌再抽一張")                                      \
     X(KI_GUARD, ki_guard, CARD, 0, 255, "棄一張防禦牌或通用牌來減少傷害並獲得氣")                        \
+    X(DISCARD_AT_EDGE, discard_at_edge, YES_NO, 0, 1, "對手在場地邊緣，隨機棄掉他的一張手牌？")          \
     /* Kaguya */                                                                                         \
     X(PURGE, purge, CARD, -255, 255, "失去 1 點生命來移除一張手牌或棄牌")                                \
     X(RETALIATE, retaliate, CARD, 0, 255, "棄一張攻擊牌或通用牌來反擊，之後抽一張牌")                    \
     X(PULL_BESIDE, pull_beside, SIDE, -1, 1, "躁動的血性：將對手放到你的哪一側")                         \
+    X(STACK_REVEALED, stack_revealed, REVEALED, 0, 8, "將一張展示的牌放回牌庫頂，後放的在上面（不選就棄掉其餘的）") \
     /* Mermaid */                                                                                        \
     X(PLACE_TENTACLE, place_tentacle, CELL, 1, TF_MAX_CELLS, "選擇新觸手的位置")                         \
     X(RIDE_TENTACLE, ride_tentacle, TENTACLE, 0, TF_MAX_TENTACLES, "移動到一個觸手所在的格子並獲得防禦") \
@@ -113,7 +121,7 @@ enum tf_choice {
     /* Dorothy */                                                                                        \
     X(PACK_ULTIMATE, pack_ultimate, ULTIMATE, 1, 3, "選一張必殺牌洗入牌庫")                              \
     X(COMBO, combo, YES_NO, 0, 1, "不打出基本牌，完成一次連擊？")                                        \
-    X(SWAP_BASIC, swap_basic, CARD, 0, 255, "棄掉基本牌，每張都能多抽一張")                              \
+    X(SWAP_BASIC, swap_basic, CARD, 0, 255, "棄掉基本牌來抽牌：棄 X 張，抽 X+1 張")                              \
     X(EXECUTE, execute, CARD, 0, 255, "獲准極刑：棄移動牌或通用牌來移動對手")                            \
     X(SPEND_COMBO, spend_combo, AMOUNT, 0, TF_MAX_COMBO, "花費幾個連擊 TOKEN？")                         \
     /* Scheherazade */                                                                                   \
@@ -142,7 +150,6 @@ enum tf_choice {
     X(STRIKE, strike)                         \
     X(PUSH_BACK, push_back)                   \
     X(PULL, pull)                             \
-    X(DISCARD_AT_EDGE, discard_at_edge)       \
     X(ALICE_STRIKE, alice_strike)             \
     X(TIDE, tide)
 

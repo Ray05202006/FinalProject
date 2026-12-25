@@ -118,15 +118,11 @@ static void turn_end(game* g, int me) {
 
 static void defeated(game* g, int me) { g->players[me].mermaid.tentacle_count = 0; }
 
-static bool is_fuel(tf_card card) {
-    return tf_info(card)->type == TF_CARD_MOVE || tf_info(card)->type == TF_CARD_GENERAL;
-}
-
 static bool can_act(const game* g, int me) {
     const player* p = &g->players[me];
     if (p->mermaid.tentacle_count == 0) return false;
     for (int i = 0; i < p->hand.size; i++)
-        if (is_fuel(p->hand.at[i])) return true;
+        if (tf_fits(g, p->hand.at[i], TF_MOVE)) return true;
     return false;
 }
 
@@ -212,8 +208,7 @@ void tf_choose_move_tentacle(game* g, tf_step step, int32_t value) {
 }
 
 bool tf_legal_tentacle_fuel(const game* g, tf_step step, int32_t value) {
-    const player* p = &g->players[step.player];
-    return value == 0 || (value <= p->hand.size && is_fuel(p->hand.at[value - 1]));
+    return value == 0 || tf_hand_fits(g, step.player, value, TF_MOVE);
 }
 void tf_choose_tentacle_fuel(game* g, tf_step step, int32_t value) {
     if (value == 0) return;

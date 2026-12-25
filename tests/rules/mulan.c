@@ -6,9 +6,21 @@ static void attack_puts_the_enemy_on_the_other_side(void) {
     give(1, CARD_ATTACK_1);
     play_skill(CARD_MULAN_ATTACK_1, CARD_ATTACK_2);
     answer(TF_SWITCH_SIDE, 1);
+    answer(TF_DISCARD_AT_EDGE, 1);
     CHECK_LOSS(FOE, 3);
     CHECK_EQUAL(FOE->cell, 0);
     CHECK_EQUAL(FOE->hand.size, 0);
+
+    // She may let the enemy keep the card, and is not asked away from the edge.
+    give(1, CARD_ATTACK_1);
+    play_skill(CARD_MULAN_ATTACK_1, CARD_ATTACK_1);
+    answer(TF_SWITCH_SIDE, 0);
+    answer(TF_DISCARD_AT_EDGE, 0);
+    CHECK_EQUAL(FOE->hand.size, 1);
+    stand(3, 4);
+    play_skill(CARD_MULAN_ATTACK_1, CARD_ATTACK_1);
+    answer(TF_SWITCH_SIDE, 0);
+    CHECK_EQUAL(tf_state(&g), TF_MENU);
 }
 
 static void ki_strengthens_attacks_and_moves(void) {

@@ -111,6 +111,38 @@ static void buying_costs_energy_and_reveals_metamorphosis(void) {
     CHECK_EQUAL(ME->discard.at[ME->discard.size - 1], CARD_LITTLE_RED_HOOD_ATTACK_2);
 }
 
+static void everyone_may_redraw_the_opening_hand_once(void) {
+    tf_setup setup = {.player_count = 2, .character = {TF_LITTLE_RED_HOOD, TF_SNOW_WHITE}, .seed = 1};
+    tf_new_game(&g, &setup);
+    int first = g.turn_order[0];
+    CHECK_EQUAL(tf_state(&g), TF_MULLIGAN);
+    CHECK_EQUAL(tf_actor(&g), first);
+    CHECK_EQUAL(g.players[first].hand.size, 4);
+    CHECK_EQUAL(g.players[1 - first].hand.size, 6);
+    tf_pile before = g.players[first].hand;
+    answer(TF_MULLIGAN, 1);
+    CHECK_EQUAL(tf_actor(&g), 1 - first);
+    CHECK_EQUAL(g.players[first].hand.size, 4);
+    CHECK_EQUAL(g.players[first].deck.size, 8);
+    int same = 0;
+    for (int i = 0; i < 4; i++) same += g.players[first].hand.at[i] == before.at[i];
+    CHECK(same < 4);
+    before = g.players[1 - first].hand;
+    answer(TF_MULLIGAN, 0);
+    CHECK_EQUAL(tf_state(&g), TF_MENU);
+    for (int i = 0; i < 6; i++) CHECK_EQUAL(g.players[1 - first].hand.at[i], before.at[i]);
+}
+
+static void duels_have_fewer_basic_cards(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    CHECK_EQUAL(tf_supply_left(&g, 0, CARD_ATTACK_1), 12 - 2 * 3);
+    CHECK_EQUAL(tf_supply_left(&g, 0, CARD_MOVE_3), 12);
+    CHECK_EQUAL(tf_supply_left(&g, 0, CARD_GENERAL), 12);
+    team_scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE, TF_ALICE, TF_MULAN);
+    CHECK_EQUAL(tf_supply_left(&g, 0, CARD_ATTACK_1), 18 - 4 * 3);
+    CHECK_EQUAL(tf_supply_left(&g, 0, CARD_GENERAL), 18);
+}
+
 static void focus_removes_a_card_and_ends_the_turn(void) {
     scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
     give(0, CARD_ATTACK_1);
@@ -173,6 +205,8 @@ void test_general(void) {
     moves_go_past_the_enemy_but_never_on_top();
     general_cards_count_as_level_one();
     buying_costs_energy_and_reveals_metamorphosis();
+    everyone_may_redraw_the_opening_hand_once();
+    duels_have_fewer_basic_cards();
     focus_removes_a_card_and_ends_the_turn();
     low_life_gives_one_ultimate_once();
     energy_and_defense_reset();

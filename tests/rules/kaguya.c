@@ -5,6 +5,9 @@ static void attack_counts_her_defense(void) {
     ME->defense = 3;
     play_skill(CARD_KAGUYA_ATTACK_1, CARD_ATTACK_1);
     CHECK_LOSS(FOE, 3);
+    ME->defense = 8;
+    play_skill(CARD_KAGUYA_ATTACK_1, CARD_ATTACK_1);
+    CHECK_LOSS(FOE, 3 + 4);
 }
 
 static void defense_skill_reveals_her_deck(void) {
@@ -15,8 +18,17 @@ static void defense_skill_reveals_her_deck(void) {
     play_skill(CARD_KAGUYA_DEFENSE_3, CARD_DEFENSE_1);
     CHECK_EQUAL(ME->defense, 4);
     CHECK_EQUAL(ME->hand.at[0], CARD_DEFENSE_1);
-    answer(TF_KEEP_REVEALED, 0);  // the deeper card, a move card
-    answer(TF_KEEP_REVEALED, 1);
+    answer(TF_STACK_REVEALED, 1);  // the attack card, which lay above the move card
+    answer(TF_STACK_REVEALED, 1);  // and is now below it
+    CHECK_EQUAL(ME->deck.size, 2);
+    CHECK_EQUAL(ME->deck.at[0], CARD_ATTACK_1);
+    CHECK_EQUAL(ME->deck.at[1], CARD_MOVE_1);
+    CHECK_EQUAL(ME->discard.size, 0);
+
+    // What she does not put back is discarded.
+    play_skill(CARD_KAGUYA_DEFENSE_2, CARD_DEFENSE_1);
+    answer(TF_STACK_REVEALED, 2);
+    answer(TF_STACK_REVEALED, 0);
     CHECK_EQUAL(ME->deck.size, 1);
     CHECK_EQUAL(ME->deck.at[0], CARD_ATTACK_1);
     CHECK_EQUAL(ME->discard.at[0], CARD_MOVE_1);
@@ -44,6 +56,15 @@ static void purification_lasts(void) {
     stand(0, 4);
     answer(TF_MENU, 10);
     CHECK_LOSS(FOE, 9);
+
+    // Level 1 lasts as well: 2 damage beyond range 4 - 2.
+    scene(TF_KAGUYA, TF_LITTLE_RED_HOOD);
+    play_skill(CARD_KAGUYA_MOVE_1, CARD_MOVE_2);
+    CHECK_LOSS(FOE, 1);
+    end_my_turn();
+    stand(4, 7);
+    answer(TF_MENU, 10);
+    CHECK_LOSS(FOE, 3);
 }
 
 static void metamorphosis(void) {

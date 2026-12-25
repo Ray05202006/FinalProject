@@ -16,9 +16,9 @@ static void skills(void) {
 
 static void shields_strike_back_next_turn(void) {
     scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
-    play_skill(CARD_LITTLE_RED_HOOD_DEFENSE_2, CARD_DEFENSE_1);
+    play_skill(CARD_LITTLE_RED_HOOD_DEFENSE_2, CARD_DEFENSE_3);
     CHECK_LOSS(FOE, 2);
-    CHECK_EQUAL(ME->defense, 1);
+    CHECK_EQUAL(ME->defense, 3);
     end_turn();
     CHECK_LOSS(FOE, 6);
     CHECK_EQUAL(ME->lasting_count, 0);
@@ -88,6 +88,7 @@ static void she_answers_when_the_card_is_done(void) {
     give(1, CARD_LITTLE_RED_HOOD_ATTACK_3);
     play_skill(CARD_MULAN_ATTACK_1, CARD_ATTACK_1);
     answer(TF_SWITCH_SIDE, 0);
+    answer(TF_DISCARD_AT_EDGE, 1);
     CHECK_EQUAL(FOE->hand.size, 0);
     CHECK_LOSS(FOE, 2);
 }

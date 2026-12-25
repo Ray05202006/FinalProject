@@ -12,6 +12,9 @@ enum {
     OPENING_TOKENS = 3,
 };
 
+// Where a token may go, apart from the supply that it lies on.
+enum { ANYWHERE, WITHOUT_TOKENS, WITHOUT_TOKENS_BEFORE };
+
 // Tokens lie on supplies as tf_enemy_supply numbers them.
 static int tokens_on(const game* g, int me, int supply) {
     const player* p = &g->players[me];
@@ -32,27 +35,28 @@ static int find_token(const game* g, int me, int supply, bool red) {
     return -1;
 }
 
-static void add_token(game* g, int me, bool on_a_supply_of_its_own) {
+static void add_token(game* g, int me, int where) {
     player* p = &g->players[me];
     if (p->scheherazade.token_count == TF_MAX_DESTINY) return;
     int token = p->scheherazade.token_count++;
     p->scheherazade.token_at[token] = 0;
     p->scheherazade.token_red[token] = false;
-    tf_then(g, TF_PLACE_TOKEN, me, token, on_a_supply_of_its_own, 0);
+    tf_then(g, TF_PLACE_TOKEN, me, token, where, 0);
 }
 
 static void turn_start(game* g, int me) {
     player* p = &g->players[me];
     if (!p->scheherazade.opened) {
         p->scheherazade.opened = true;
-        for (int i = 0; i < OPENING_TOKENS; i++) add_token(g, me, true);
+        for (int i = 0; i < OPENING_TOKENS; i++) add_token(g, me, WITHOUT_TOKENS);
         return;
     }
     int red = 0;
     for (int i = 0; i < p->scheherazade.token_count; i++) {
         red += p->scheherazade.token_red[i];
         p->scheherazade.token_red[i] = false;
-        tf_then(g, TF_PLACE_TOKEN, me, i, 0, 0);
+        p->scheherazade.token_left[i] = p->scheherazade.token_at[i];
+        tf_then(g, TF_PLACE_TOKEN, me, i, WITHOUT_TOKENS_BEFORE, 0);
     }
     if (tf_same_lane(g, me, tf_enemy(g, me))) tf_lose_life(g, tf_enemy(g, me), red);
 }
@@ -140,7 +144,7 @@ static void enemy_bought(game* g, int me, int enemy, int supply) {
 
 static bool unlock(game* g, int me, tf_card card) {
     if (card != TALE_WEAVER) return false;
-    add_token(g, me, false);
+    add_token(g, me, ANYWHERE);
     return true;
 }
 
@@ -172,11 +176,15 @@ const character_ops tf_scheherazade = {
 
 // ---------------------------------------------------------------- decisions
 
-// a: token, b: 1 when it needs a supply without tokens
+// a: token, b: where it may go
 bool tf_legal_place_token(const game* g, tf_step step, int32_t value) {
     const player* p = &g->players[step.player];
     if (!tf_is_enemy_supply(g, step.player, value) || value == p->scheherazade.token_at[step.a]) return false;
-    return !step.b || tokens_on(g, step.player, value) == 0;
+    if (step.b == WITHOUT_TOKENS) return tokens_on(g, step.player, value) == 0;
+    if (step.b == WITHOUT_TOKENS_BEFORE)
+        for (int i = 0; i < p->scheherazade.token_count; i++)
+            if (p->scheherazade.token_left[i] == value) return false;
+    return true;
 }
 void tf_choose_place_token(game* g, tf_step step, int32_t value) {
     g->players[step.player].scheherazade.token_at[step.a] = (int8_t)value;
@@ -200,7 +208,7 @@ bool tf_legal_move_token(const game* g, tf_step step, int32_t value) {
 }
 void tf_choose_move_token(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
-    tf_then(g, TF_PLACE_TOKEN, step.player, value - 1, 0, 0);
+    tf_then(g, TF_PLACE_TOKEN, step.player, value - 1, ANYWHERE, 0);
     if (step.a > 1) tf_then(g, TF_MOVE_TOKEN, step.player, step.a - 1, 0, 0);
 }
 

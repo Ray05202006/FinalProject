@@ -63,7 +63,7 @@ static bool ends_a_card(int kind) {
 // player was looking at go back where they came from.
 static void skip_step(game* g) {
     tf_step step = g->steps[--g->step_count];
-    if (step.kind != TF_KEEP_REVEALED) return;
+    if (step.kind != TF_KEEP_REVEALED && step.kind != TF_STACK_REVEALED) return;
     while (g->revealed.size > 0) tf_push(&g->players[step.a].deck, tf_take_top(&g->revealed));
 }
 
@@ -143,7 +143,7 @@ bool tf_new_game(game* g, const tf_setup* setup) {
     g->player_count = setup->player_count;
     g->cells = (uint8_t)cells;
     g->winner = g->last_fallen = -1;
-    for (int card = 1; card <= TF_BASIC_CARDS; card++) g->supply[card] = 18;
+    for (int card = 1; card <= TF_BASIC_CARDS; card++) g->supply[card] = g->player_count == 2 ? 12 : 18;
     int first = (int)tf_random(g, g->player_count);
     for (int seat = 0; seat < g->player_count; seat++) g->turn_order[seat] = (int8_t)((first + seat) % g->player_count);
     g->turn_player = g->turn_order[0];
@@ -166,6 +166,7 @@ bool tf_new_game(game* g, const tf_setup* setup) {
     if (setup->relics) tf_deal_relics(g, setup->custom_relics);
     for (int seat = 0; seat < g->player_count; seat++)
         tf_then(g, TF_DO_OPENING_HAND, g->turn_order[seat], seat == 0 ? 4 : 6, 0, 0);
+    for (int seat = 0; seat < g->player_count; seat++) tf_then(g, TF_MULLIGAN, g->turn_order[seat], 0, 0, 0);
     tf_then(g, TF_DO_START_TURN, g->turn_player, 0, 0, 0);
     reverse_from(g, 0);
     settle(g);
@@ -219,6 +220,7 @@ tf_card tf_value_card(const game* g, int32_t value) {
     const player* p = &g->players[step.player];
     const player* enemy = &g->players[tf_enemy(g, step.player)];
     int index = (value < 0 ? -value : value) - 1;
+    if (step.kind == TF_APPLY_EFFECT) return (tf_card)step.a;
     if (step.kind == TF_MENU) return value == 11 ? g->relic[p->cell] : TF_NO_CARD;
     switch (STEPS[step.kind].choice) {
         case TF_CHOICE_CARD: return tf_card_at(p, value);
@@ -230,6 +232,8 @@ tf_card tf_value_card(const game* g, int32_t value) {
         case TF_CHOICE_ULTIMATE: return p->ultimates.at[index];
         case TF_CHOICE_METAMORPHOSIS: return p->metamorphosis.at[index];
         case TF_CHOICE_SHOWN: return g->shown.at[index];
+        case TF_CHOICE_REVEALED: return g->revealed.at[index];
+        case TF_CHOICE_POISON: return p->snow_white.poison.at[p->snow_white.poison.size - 1 - index];
         case TF_CHOICE_SUPPLY: return tf_supply_top(g, step.player, value);
         case TF_CHOICE_ENEMY_SUPPLY: return tf_enemy_supply_top(g, step.player, value);
         case TF_CHOICE_SKILL_SUPPLY: return tf_supply_top(g, step.player, -value);
@@ -255,6 +259,8 @@ void tf_describe(const game* g, int32_t value, char* out, size_t cap) {
         snprintf(out, cap, "%s", value == 8 && act_name ? act_name : MENU_NAMES[value]);
     } else if (choice == TF_CHOICE_YES_NO) {
         snprintf(out, cap, "%s", value ? "是" : "否");
+    } else if (choice == TF_CHOICE_EFFECT) {
+        snprintf(out, cap, "%s：%s", tf_info((tf_card)step.a)->name, value ? "發動" : "不發動");
     } else if (choice == TF_CHOICE_AMOUNT) {
         snprintf(out, cap, "%d", value);
     } else if (choice == TF_CHOICE_DISTANCE && value != 0) {

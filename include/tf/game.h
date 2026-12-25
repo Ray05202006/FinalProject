@@ -82,6 +82,7 @@ typedef struct {
         bool wonderful_day;
         bool party;
         uint8_t parties_in_a_row;
+        bool wonderland_used;             // by the defense skill in progress
     } alice;
     struct {
         uint8_t ki;
@@ -107,6 +108,7 @@ typedef struct {
     struct {
         int8_t token_at[TF_MAX_DESTINY];  // supply number, see tf_supply_*
         bool token_red[TF_MAX_DESTINY];
+        int8_t token_left[TF_MAX_DESTINY];  // supplies that all tokens leave this turn
         uint8_t token_count;
         bool opened;
     } scheherazade;

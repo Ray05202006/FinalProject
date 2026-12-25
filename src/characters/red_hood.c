@@ -38,7 +38,7 @@ static void skill(game* g, int me, const tf_use* use) {
         case TF_ATTACK: tf_strike(g, me, use->level + use->range_bonus, use->level + use->o + use->bonus); break;
         case TF_DEFENSE:
             tf_strike(g, me, use->level, use->level);
-            tf_gain_defense(g, me, 1);
+            tf_gain_defense(g, me, use->o);
             tf_make_lasting(g, me);
             break;
         default:

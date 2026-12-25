@@ -89,6 +89,11 @@ typedef struct {
     void (*passed)(game* g, int me, int mover, tf_move_reason reason);
     void (*arrived)(game* g, int me, int who);
 
+    // Effects that say "may": whether using one now would do something, and what it
+    // does. x is whatever tf_offer was given with it.
+    bool (*can_apply)(const game* g, int me, tf_card card, int x);
+    void (*apply)(game* g, int me, tf_card card, int x);
+
     void (*enemy_discarded)(game* g, int me, int enemy, tf_card card, bool from_hand);
     void (*enemy_used)(game* g, int me, int enemy, tf_card card);
     void (*enemy_before_draw)(game* g, int me, int enemy);
@@ -106,6 +111,10 @@ typedef struct {
 extern const character_ops* const tf_characters[TF_CHARACTER_COUNT];
 
 static inline const character_ops* tf_ops(const game* g, int pid) { return tf_characters[g->players[pid].character]; }
+
+// Asks the player whether to use an effect of a card. Nobody is asked about an
+// effect that would do nothing.
+void tf_offer(game* g, int pid, tf_card card, int x);
 
 // Whether the other player is an opponent who is still in the game.
 bool tf_opposes(const game* g, int other, int pid);
@@ -153,6 +162,10 @@ bool tf_is_supply(int supply);
 bool tf_is_skill(tf_card card);
 bool tf_is_basic(tf_card card);
 enum tf_slot tf_skill_slot(tf_card skill);
+// Whether the card is of the slot's type, or a general card or a match in its place.
+bool tf_fits(const game* g, tf_card card, enum tf_slot slot);
+// The same for a value that means a hand card.
+bool tf_hand_fits(const game* g, int pid, int32_t value, enum tf_slot slot);
 // Value of a card played in the slot, or -1 when it cannot be played there.
 int tf_basic_value(const game* g, int pid, tf_card card, enum tf_slot slot);
 int tf_basic_energy(const game* g, int pid, tf_card card, enum tf_slot slot);
