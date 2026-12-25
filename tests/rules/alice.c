@@ -71,6 +71,18 @@ static void glide_draws_for_passing(void) {
     CHECK_EQUAL(ME->alice.identity, TF_RED_QUEEN);
 }
 
+static void all_mad_here_needs_a_move_action(void) {
+    scene(TF_ALICE, TF_LITTLE_RED_HOOD);
+    as(TF_CHESHIRE_CAT);
+    unlock(0, CARD_ALICE_META_MOVE);
+    play_skill(CARD_ALICE_MOVE_1, CARD_MOVE_1);
+    answer(TF_GLIDE, 2);
+    CHECK_EQUAL(ME->hand.size, 1);  // from the skill itself
+    play_action(3, CARD_MOVE_1);
+    answer(TF_MOVE_DIRECTION, -1);
+    CHECK_EQUAL(ME->hand.size, 2);
+}
+
 static void ultimates(void) {
     scene(TF_ALICE, TF_LITTLE_RED_HOOD);
     as(TF_RED_QUEEN);
@@ -103,5 +115,6 @@ void test_alice(void) {
     enemy_shows_cards();
     trick_swaps_a_basic_card();
     glide_draws_for_passing();
+    all_mad_here_needs_a_move_action();
     ultimates();
 }

@@ -53,8 +53,7 @@ static void skill(game* g, int me, const tf_use* use) {
 
 static void passed(game* g, int me, int mover, tf_move_reason reason) {
     (void)mover;
-    (void)reason;
-    if (is(g, me, TF_CHESHIRE_CAT)) tf_draw(g, me, tf_min(1, tf_metas(&g->players[me], ALL_MAD_HERE)));
+    if (reason == TF_BY_ACTION && is(g, me, TF_CHESHIRE_CAT)) tf_draw(g, me, tf_min(1, tf_metas(&g->players[me], ALL_MAD_HERE)));
 }
 
 static bool can_use_ultimate(const game* g, int me, tf_card card) {
