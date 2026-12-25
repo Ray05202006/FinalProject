@@ -320,22 +320,6 @@ bool has_cards_of_type_in_hand(player* p, enum state state) {
         return false;
     }
     
-    // DEBUG: Log hand contents for USE_MOV state
-    if (state == USE_MOV) {
-        FILE* debug_file = fopen("hand_debug.log", "a");
-        if (debug_file) {
-            fprintf(debug_file, "DEBUG: Checking hand for USE_MOV, hand size: %d\n", p->hand.SIZE);
-            for (uint32_t i = 1; i <= p->hand.SIZE; i++) {
-                int32_t card_id = p->hand.array[i];
-                card_type type = get_card_type(card_id);
-                bool valid = is_valid_card_for_state(card_id, state);
-                fprintf(debug_file, "  Card %d: ID %d, type %d, valid for USE_MOV: %s\n", 
-                        i, card_id, type, valid ? "YES" : "NO");
-            }
-            fclose(debug_file);
-        }
-    }
-    
     for (uint32_t i = 1; i <= p->hand.SIZE; i++) {
         if (is_valid_card_for_state(p->hand.array[i], state)) {
             return true;

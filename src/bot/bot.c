@@ -1,7 +1,6 @@
 #include "bot.h"
 #include "../tui/tui_validation.h"
 #include <stdlib.h>
-#include <time.h>
 #include <stdio.h>
 
 static bot_config_t bot_config = {
@@ -16,7 +15,6 @@ void init_bot(bot_config_t* config) {
     if (config) {
         bot_config = *config;
     }
-    srand(time(NULL));
     
     // 初始化角色策略系統
     init_character_strategies();

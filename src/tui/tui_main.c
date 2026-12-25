@@ -4,6 +4,7 @@
 #include <time.h>
 #include "../Interface/interface.h"
 #include "../core/game_engine.h"
+#include "../core/rng.h"
 #include <locale.h>
 
 // Basic TUI initialization
@@ -52,7 +53,7 @@ void close_tui() {
 // Main function for the TUI program
 int main() {
     // Seed the random number generator
-    srand(time(NULL));
+    rng_seed((uint64_t)time(NULL));
     
     // Initialize the TUI
     init_tui();
@@ -66,7 +67,7 @@ int main() {
     // Pick a random AI character (different from player character)
     int ai_character;
     do {
-        ai_character = rand() % 6; // Random character 0-5
+        ai_character = rng_below(6); // Random character 0-5
     } while (ai_character == player_character);
     
     // Display character selections

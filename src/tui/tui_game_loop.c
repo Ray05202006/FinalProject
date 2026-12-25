@@ -2,6 +2,7 @@
 #include "tui_validation.h"
 #include "../Interface/interface.h"
 #include "../bot/bot.h"
+#include "../core/rng.h"
 #include <ncurses.h>
 #include <unistd.h>
 #include <stdbool.h>
@@ -184,7 +185,7 @@ void simulate_ai_turn(game* game_state) {
             
         case BUY_CARD_TYPE:
             // AI chooses a random card type
-            ai_action = 1 + (rand() % 3); // Choose attack, defense, or move
+            ai_action = 1 + rng_below(3); // Choose attack, defense, or move
             send_data(&ai_action, sizeof(ai_action));
             break;
             

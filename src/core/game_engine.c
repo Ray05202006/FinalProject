@@ -1,5 +1,6 @@
 #include "game_engine.h"
 #include "energy_system.h"
+#include "rng.h"
 #include "../util/card.h"
 #include "../util/card_data.h"
 #include "../character/redHood_functions.h"
@@ -22,6 +23,7 @@ static state_handler state_handlers[USE_METAMORPHOSIS + 1];
 
 // Logging system
 static FILE* engine_log_file = NULL;
+static bool engine_log_enabled = true;
 
 // Position system helper functions (forward declarations)
 int coordinates_to_position(uint8_t x, uint8_t y);
@@ -40,6 +42,8 @@ void init_state_machine(state_handler* state_handlers);
 // ========== Logging System Implementation ==========
 
 void init_engine_logging() {
+    if (!engine_log_enabled) return;
+
     engine_log_file = fopen("engine.log", "w");
     if (engine_log_file) {
         // Write initial message directly to avoid circular dependency
@@ -61,7 +65,13 @@ void close_engine_logging() {
     }
 }
 
+void set_engine_log_enabled(bool enabled) {
+    engine_log_enabled = enabled;
+}
+
 void log_engine(const char* format, ...) {
+    if (!engine_log_enabled) return;
+
     va_list args;
     time_t now;
     struct tm* timeinfo;
@@ -102,13 +112,7 @@ void setup_game(uint8_t player0_character, uint8_t player1_character) {
     current_game_state.relicMode = 0;  // 0 for no Relic Mode initially
     
     // 隨機分配先後攻 (0 or 1)
-    // 只在第一次調用時初始化隨機數種子
-    static bool random_initialized = false;
-    if (!random_initialized) {
-        srand(time(NULL));
-        random_initialized = true;
-    }
-    current_game_state.now_turn_player_id = rand() % 2;
+    current_game_state.now_turn_player_id = rng_below(2);
     
     log_engine("Random turn order assigned - Player %d goes first", current_game_state.now_turn_player_id);
 
@@ -264,6 +268,13 @@ void engine_provide_state_to_client_api(game *target_game_state_buffer) {
     if (target_game_state_buffer) {
         memcpy(target_game_state_buffer, &current_game_state, sizeof(game));
     }
+}
+
+// Whether the current state would accept this input, without applying it
+bool is_state_input_legal(void* input_data) {
+    game* g = &current_game_state;
+    state_handler* handler = &state_handlers[g->status];
+    return handler->validate_input && handler->validate_input(g, input_data);
 }
 
 // Process input based on current state

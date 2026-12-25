@@ -2,6 +2,7 @@
 #include "../../API/architecture.h"
 #include "../util/card.h"
 #include "../util/card_data.h"
+#include "../core/rng.h"
 
 // 花木蘭專屬函數實作
 // 花木蘭有氣TOKEN系統和額外抽牌機制
@@ -616,7 +617,7 @@ int mulan_is_at_edge(player* p) {
  */
 void mulan_discard_random_card_from_hand(player* p) {
     if (p->hand.SIZE > 0) {
-        int random_index = rand() % p->hand.SIZE;
+        int random_index = rng_below(p->hand.SIZE);
         int card = p->hand.array[random_index];
         eraseVector(&p->hand, random_index);
         pushbackVector(&p->graveyard, card);

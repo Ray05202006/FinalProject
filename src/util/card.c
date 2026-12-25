@@ -1,6 +1,7 @@
 #include "card.h"
 #include "card_data.h"
 #include "../core/game_engine.h"
+#include "../core/rng.h"
 
 // Function to draw a specific number of cards from deck to hand
 void draw_cards(player* p, int count) {
@@ -47,16 +48,9 @@ void draw_cards(player* p, int count) {
 
 // Function to shuffle a deck (vector)
 void shuffle_deck(vector* deck) {
-    // Seed random if not already done
-    static bool seeded = false;
-    if (!seeded) {
-        srand((unsigned int)time(NULL));
-        seeded = true;
-    }
-    
     for (uint32_t i = deck->SIZE; i > 1; i--) { // 1-based: iterate from SIZE down to 2
         // Generate a random index between 1 and i (inclusive) for 1-based indexing
-        uint32_t j = 1 + (rand() % i);
+        uint32_t j = 1 + rng_below(i);
         
         // Swap elements at indices i and j
         int32_t temp = deck->array[i];

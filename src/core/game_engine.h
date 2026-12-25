@@ -24,6 +24,7 @@ void engine_provide_state_to_client_api(game *target_game_state_buffer);
 void init_engine_logging();
 void close_engine_logging();
 void log_engine(const char* format, ...);
+void set_engine_log_enabled(bool enabled);
 
 // ========== Turn Management ==========
 void next_turn();
@@ -37,6 +38,7 @@ typedef struct {
     enum state (*get_next_state)(game* g, void* input_data);
 } state_handler;
 
+bool is_state_input_legal(void* input_data);
 void process_state_input(void* input_data);
 enum state get_current_state();
 void set_game_state(enum state new_state);
