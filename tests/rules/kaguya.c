@@ -47,6 +47,15 @@ static void purification_lasts(void) {
     stand(0, 4);
     answer(TF_MENU, 10);
     CHECK_LOSS(FOE, 9);
+
+    // Level 1 lasts as well: 2 damage beyond range 4 - 2.
+    scene(TF_KAGUYA, TF_LITTLE_RED_HOOD);
+    play_skill(CARD_KAGUYA_MOVE_1, CARD_MOVE_2);
+    CHECK_LOSS(FOE, 1);
+    end_my_turn();
+    stand(4, 7);
+    answer(TF_MENU, 10);
+    CHECK_LOSS(FOE, 3);
 }
 
 static void metamorphosis(void) {
