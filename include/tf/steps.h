@@ -87,7 +87,7 @@ enum tf_choice {
     X(SHOW_CARD, show_card, CARD, 0, 255, "由左至右展示基本牌，每少展示一張，愛麗絲的傷害就會增加")      \
     X(COPY_SHOWN, copy_shown, SHOWN, 0, 8, "從供應牌庫獲得一張與展示的牌相同的牌")                       \
     X(REMOVE_BASIC, remove_basic, CARD, -255, 255, "移除一張基本牌來換取新的基本牌")                     \
-    X(GAIN_BASIC, gain_basic, SUPPLY, 0, TF_SUPPLY_LAST, "選擇要獲得的基本牌")                           \
+    X(GAIN_BASIC, gain_basic, SUPPLY, 1, TF_SUPPLY_LAST, "選擇要獲得的基本牌")                           \
     X(GLIDE, glide, DISTANCE, -10, 10, "選擇移動的方向與格數")                                           \
     X(SEND_CARD, send_card, CARD, -255, 255, "選擇要洗入對手牌庫的基本牌")                               \
     /* Mulan */                                                                                          \

@@ -52,11 +52,35 @@ static void trick_swaps_a_basic_card(void) {
     as(TF_MAD_HATTER);
     unlock(0, CARD_ALICE_META_DEFENSE);
     give(0, CARD_ATTACK_1);
-    play_skill(CARD_ALICE_DEFENSE_2, CARD_DEFENSE_2);
-    CHECK_EQUAL(ME->defense, 2);
+    play_skill(CARD_ALICE_DEFENSE_1, CARD_DEFENSE_1);  // counts as 2 for the Mad Hatter
+    CHECK_EQUAL(ME->defense, 1);
     answer(TF_REMOVE_BASIC, 1);
-    answer(TF_GAIN_BASIC, CARD_ATTACK_3);
-    CHECK_EQUAL(ME->hand.at[0], CARD_ATTACK_3);
+    CHECK(!tf_is_legal(&g, 0));
+    CHECK(!tf_is_legal(&g, CARD_ATTACK_3));
+    answer(TF_GAIN_BASIC, CARD_ATTACK_2);
+    CHECK_EQUAL(ME->hand.at[0], CARD_ATTACK_2);
+}
+
+static void higher_tricks_swap_more_cards(void) {
+    scene(TF_ALICE, TF_LITTLE_RED_HOOD);
+    as(TF_MAD_HATTER);
+    unlock(0, CARD_ALICE_META_DEFENSE);
+    for (int i = 0; i < 4; i++) give(0, CARD_ATTACK_1);
+    play_skill(CARD_ALICE_DEFENSE_3, CARD_DEFENSE_3);
+    for (int i = 0; i < 3; i++) answer(TF_REMOVE_BASIC, 1);
+    CHECK_EQUAL(ME->hand.size, 1);
+    for (int i = 0; i < 3; i++) answer(TF_GAIN_BASIC, CARD_ATTACK_3);
+    CHECK_EQUAL(tf_state(&g), TF_MENU);
+    // Wonderland brings only one of them into the hand.
+    CHECK_EQUAL(ME->hand.size, 2);
+    CHECK_EQUAL(ME->discard.size, 2);
+
+    // She may stop earlier and gets as many cards as she gave.
+    play_skill(CARD_ALICE_DEFENSE_2, CARD_DEFENSE_1);
+    answer(TF_REMOVE_BASIC, 1);
+    answer(TF_REMOVE_BASIC, 0);
+    answer(TF_GAIN_BASIC, CARD_MOVE_1);
+    CHECK_EQUAL(tf_state(&g), TF_MENU);
 }
 
 static void glide_draws_for_passing(void) {
@@ -114,6 +138,7 @@ void test_alice(void) {
     every_turn_needs_another_identity();
     enemy_shows_cards();
     trick_swaps_a_basic_card();
+    higher_tricks_swap_more_cards();
     glide_draws_for_passing();
     all_mad_here_needs_a_move_action();
     ultimates();

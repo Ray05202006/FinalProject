@@ -709,127 +709,50 @@ MENU 4
 CHOOSE_SKILL 5
 PAY_BASIC 4
 REMOVE_BASIC -23
-GAIN_BASIC 10
-MENU 2
-PLAY_BASIC 4
+REMOVE_BASIC -3
+GAIN_BASIC 5
+GAIN_BASIC 2
 MENU 4
 CHOOSE_SKILL 1
 PAY_BASIC 3
 GLIDE 0
 BECOME 1
-MENU 6
-BUY 10
-MENU 10
-# turn=39 player=1 supply=0,5,12,0,10,12,0,8,12,3 removed=1,10,1,4,4 rng=2ea88b13d3b3c7f0
-  p0 愛麗絲 life=11/32 def=4/6 energy=0 cell=2 (身份：柴郡貓)
-    hand=56,50,7,10,8,48 discard=2,4,1,47,51,5,4,4,7,54,7,4,52,4,2,2,5,7,7,7,2,54,4,10,48,1,2,10,49,1,51,4,10,53,8 meta=147,148,149 ultimates=57,58 skills=3,3,4
-  p1 美人魚 life=9/36 def=0/3 energy=0 cell=1 (觸手：4 )
-    hand=10,10,83,1,1,90 deck=4,7,84,4,8,1,4,10,84,7,7,89,90 discard=2,87,86,1,1,1,7,7,7,10,87,91,8,1,2 meta=161,159,94,160 ultimates=92,93 skills=4,4,3
-MENU 4
-CHOOSE_SKILL 6
-PAY_BASIC 1
-MOVE_TENTACLE 1
-MENU 1
-PLAY_BASIC 4
-PLAY_BASIC 1
+MENU 2
 PLAY_BASIC 2
 MENU 6
 BUY 8
 MENU 10
-# turn=40 player=0 supply=0,5,12,0,10,12,0,7,12,3 removed=1,10,1,4,4 rng=2ea88b13d3b3c7f0
-  p0 愛麗絲 life=11/32 def=1/6 energy=0 cell=2 (身份：柴郡貓)
-    hand=56,50,7,10,8,48 discard=2,4,1,47,51,5,4,4,7,54,7,4,52,4,2,2,5,7,7,7,2,54,4,10,48,1,2,10,49,1,51,4,10,53,8 meta=147,148,149 ultimates=57,58 skills=3,3,4
-  p1 美人魚 life=9/36 def=0/3 energy=0 cell=1 (觸手：5 )
-    hand=90,89,7,7,84,10 deck=4,7,84,4,8,1,4 discard=2,87,86,1,1,1,7,7,7,10,87,91,8,1,2,8,83,90,10,1,10,1 meta=161,159,94,160 ultimates=92,93 skills=4,4,3
-CHOOSE_IDENTITY 2
-MENU 5
-CHOOSE_ULTIMATE 1
-MENU 10
-DISCARD 3
-DISCARD 1
-# turn=41 player=0 supply=0,5,12,0,10,12,0,7,12,3 removed=1,10,1,4,4 rng=e753900fb7572b38
-  p0 愛麗絲 life=11/32 def=0/6 energy=0 cell=2 (身份：瘋帽子)
-    hand=5,2,10,2 deck=8,51,56,4,5,48,50,4,1,4,4,48,2,7,54,4,49,7,2,10,7,8,51,7,10,52,1,7,47,1,2,4,53,4,7 discard=54,10 meta=147,148,149 ultimates=57,58 skills=3,3,4
-  p1 美人魚 life=9/36 def=0/3 energy=0 cell=1 (觸手：5 )
-    hand=90,89,7,7,84,10 deck=4,7,84,4,8,1,4 discard=2,87,86,1,1,1,7,7,7,10,87,91,8,1,2,8,83,90,10,1,10,1 meta=161,159,94,160 ultimates=92,93 skills=4,4,3
-CHOOSE_IDENTITY 3
+# turn=39 player=1 supply=0,4,12,0,9,12,0,7,12,5 removed=1,10,1,4,4,1 rng=2ea88b13d3b3c7f0
+  p0 愛麗絲 life=11/32 def=3/6 energy=0 cell=2 (身份：柴郡貓)
+    hand=56,50,7,10,8,48 discard=2,4,47,51,5,4,4,7,54,7,4,52,4,2,2,5,7,7,7,2,54,4,10,48,1,2,2,8,49,1,51,4,53,8,5 meta=147,148,149 ultimates=57,58 skills=3,3,4
+  p1 美人魚 life=9/36 def=0/3 energy=0 cell=1 (觸手：4 )
+    hand=10,10,83,1,1,90 deck=4,7,84,4,8,1,4,10,84,7,7,89,90 discard=2,87,86,1,1,1,7,7,7,10,87,91,8,1,2 meta=161,159,94,160 ultimates=92,93 skills=4,4,3
+MENU 3
+PLAY_BASIC 2
+PLAY_BASIC 1
+MOVE_DIRECTION 1
+PICK_TENTACLE 1
+MOVE_TENTACLE -1
 MENU 1
 PLAY_BASIC 3
 PLAY_BASIC 2
-PLAY_BASIC 2
-MENU 6
-BUY -1
-MENU 2
-PLAY_BASIC 1
-MENU 6
-BUY 10
 MENU 10
-# turn=42 player=1 supply=0,5,12,0,10,12,0,7,12,2 removed=1,10,1,4,4 rng=e753900fb7572b38
-  p0 愛麗絲 life=11/32 def=1/6 energy=0 cell=2 (身份：柴郡貓)
-    hand=7,4,53,4,2,1 deck=8,51,56,4,5,48,50,4,1,4,4,48,2,7,54,4,49,7,2,10,7,8,51,7,10,52,1,7,47 discard=54,10,49,10,10,2,2,5 meta=147,148,149 ultimates=57,58 skills=2,3,4
-  p1 美人魚 life=4/36 def=0/3 energy=0 cell=1 (觸手：5 )
-    hand=90,89,7,7,84,10 deck=4,7,84,4,8,1,4 discard=2,87,86,1,1,1,7,7,7,10,87,91,8,1,2,8,83,90,10,1,10,1 meta=161,159,94,160 ultimates=92,93 skills=4,4,3
+# turn=40 player=0 supply=0,4,12,0,9,12,0,7,12,5 removed=1,10,1,4,4,1 rng=3206b5b6bb9842ba
+  p0 愛麗絲 life=10/32 def=1/6 energy=0 cell=2 (身份：柴郡貓)
+    hand=56,50,7,10,8,48,2 deck=5,4,1,8,53,7,51,7,2,4,10,1,2,5,4,4,51,2,5,7,4,49,47,54,52,4,8,2,7,4,48,7,54,2 meta=147,148,149 ultimates=57,58 skills=3,3,4
+  p1 美人魚 life=9/36 def=0/3 energy=0 cell=3 (觸手：3 )
+    hand=90,89,7,7,84,10 deck=4,7,84,4,8,1,4 discard=2,87,86,1,1,1,7,7,7,10,87,91,8,1,2,83,90,10,10,1,1 meta=161,159,94,160 ultimates=92,93 skills=4,4,3
+CHOOSE_IDENTITY 1
+MENU 2
+PLAY_BASIC 4
 MENU 4
 CHOOSE_SKILL 5
 PAY_BASIC 6
-MENU 8
-TENTACLE_FUEL 3
-MOVE_TENTACLE 1
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 3
-MOVE_TENTACLE 1
-MENU 10
-# turn=43 player=0 supply=0,5,12,0,10,12,0,7,12,2 removed=1,10,1,4,4 rng=e753900fb7572b38
-  p0 愛麗絲 life=9/32 def=0/6 energy=0 cell=2 (身份：柴郡貓)
-    hand=7,4,53,4,2,1 deck=8,51,56,4,5,48,50,4,1,4,4,48,2,7,54,4,49,7,2,10,7,8,51,7,10,52,1,7,47 discard=54,10,49,10,10,2,2,5 meta=147,148,149 ultimates=57,58 skills=2,3,4
-  p1 美人魚 life=4/36 def=0/3 energy=0 cell=1 (觸手：7 )
-    hand=4,1,8,4,84,7 deck=4 discard=2,87,86,1,1,1,7,7,7,10,87,91,8,1,2,8,83,90,10,1,10,1,7,89,84,10,90,7 meta=161,159,94,160 ultimates=92,93 skills=4,4,3
-CHOOSE_IDENTITY 2
-MENU 4
-CHOOSE_SKILL 3
-PAY_BASIC 1
-GLIDE 2
-BECOME 1
-MENU 2
-PLAY_BASIC 1
-PLAY_BASIC 1
-MENU 10
-# turn=44 player=1 supply=0,5,12,0,10,12,0,7,12,2 removed=1,10,1,4,4 rng=e753900fb7572b38
-  p0 愛麗絲 life=9/32 def=0/6 energy=0 cell=4 (身份：柴郡貓)
-    hand=47,7,1,52,10,7 deck=8,51,56,4,5,48,50,4,1,4,4,48,2,7,54,4,49,7,2,10,7,8,51 discard=54,10,49,10,10,2,2,5,2,1,53,7,4,4 meta=147,148,149 ultimates=57,58 skills=2,3,4
-  p1 美人魚 life=4/36 def=0/3 energy=0 cell=1 (觸手：7 )
-    hand=4,1,8,4,84,7 deck=4 discard=2,87,86,1,1,1,7,7,7,10,87,91,8,1,2,8,83,90,10,1,10,1,7,89,84,10,90,7 meta=161,159,94,160 ultimates=92,93 skills=4,4,3
-MENU 3
-PLAY_BASIC 3
-PLAY_BASIC 5
-MOVE_DIRECTION 1
-PICK_TENTACLE 1
-MOVE_TENTACLE 1
-MENU 2
-PLAY_BASIC 3
-PLAY_BASIC 1
-MENU 6
-BUY -1
-MENU 4
-CHOOSE_SKILL 2
-PAY_BASIC 1
-MENU 10
-# turn=45 player=0 supply=0,5,12,0,10,12,0,7,12,2 removed=1,10,1,4,4 rng=eab1bab29f3ba602
-  p0 愛麗絲 life=6/32 def=0/6 energy=0 cell=4 (身份：柴郡貓)
-    hand=47,7,1,52,10,7 deck=8,51,56,4,5,48,50,4,1,4,4,48,2,7,54,4,49,7,2,10,7,8,51 discard=54,10,49,10,10,2,2,5,2,1,53,7,4,4 meta=147,148,149 ultimates=57,58 skills=2,3,4
-  p1 美人魚 life=4/36 def=2/3 energy=0 cell=3 (觸手：8 )
-    hand=4,86,91,2,1,89 deck=84,7,10,87,1,87,4,1,7,4,2,85,1,90,90,83,10,8,7,7,10,1,10,7,8,84,7,1,8,1 meta=161,159,94,160 ultimates=92,93 skills=3,4,3
-CHOOSE_IDENTITY 1
-MENU 4
-CHOOSE_SKILL 1
-PAY_BASIC 5
-SHOW_CARD 5
-MENU 1
-PLAY_BASIC 2
-# turn=45 player=0 supply=0,5,12,0,10,12,0,7,12,2 removed=1,10,1,4,4 rng=eab1bab29f3ba602
-  p0 愛麗絲 life=6/32 def=0/6 energy=1 cell=4 (身份：紅心皇后)
-    hand=7,52,7 deck=8,51,56,4,5,48,50,4,1,4,4,48,2,7,54,4,49,7,2,10,7,8,51 discard=54,10,49,10,10,2,2,5,2,1,53,7,4,4 play=47,10,1 meta=147,148,149 ultimates=57,58 skills=2,3,4
-  p1 美人魚 life=0/36 def=0/3 energy=0 cell=3 (觸手：8 )
-    hand=4,86,91,2,1,89 deck=84,7,10,87,1,87,4,1,7,4,2,85,1,90,90,83,10,8,7,7,10,1,10,7,8,84,7,1,8,1 meta=161,159,94,160 ultimates=92,93 skills=3,4,3
-result easy 3 6 1 winner=0 turns=45 steps=598 hash=31b4abc69070e207
+SHOW_CARD 6
+COPY_SHOWN 1
+# turn=40 player=0 supply=0,4,12,0,9,12,0,7,12,4 removed=1,10,1,4,4,1 rng=3206b5b6bb9842ba
+  p0 愛麗絲 life=10/32 def=1/6 energy=1 cell=2 (身份：紅心皇后)
+    hand=56,50,7,8,10 deck=5,4,1,8,53,7,51,7,2,4,10,1,2,5,4,4,51,2,5,7,4,49,47,54,52,4,8,2,7,4,48,7,54,2 play=10,48,2 meta=147,148,149 ultimates=57,58 skills=3,3,4
+  p1 美人魚 life=0/36 def=0/3 energy=0 cell=3 (觸手：3 )
+    hand=90,89,7,7,84,10 deck=4,7,84,4,8,1,4 discard=2,87,86,1,1,1,7,7,7,10,87,91,8,1,2,83,90,10,10,1,1 meta=161,159,94,160 ultimates=92,93 skills=4,4,3
+result easy 3 6 1 winner=0 turns=40 steps=546 hash=367fdadc43a9c5fa

@@ -41,7 +41,8 @@ static void skill(game* g, int me, const tf_use* use) {
             break;
         case TF_DEFENSE:
             tf_gain_defense(g, me, use->level);
-            tf_then(g, TF_REMOVE_BASIC, me, use->o, 0, 0);
+            g->players[me].alice.wonderland_used = false;
+            tf_then(g, TF_REMOVE_BASIC, me, use->o, use->level, 0);
             if (!is(g, me, TF_MAD_HATTER)) tf_then(g, TF_BECOME, me, TF_MAD_HATTER, 0, 0);
             break;
         default:
@@ -171,24 +172,39 @@ void tf_choose_copy_shown(game* g, tf_step step, int32_t value) {
     g->shown.size = 0;
 }
 
-// a: highest level of the card in return
+static void gain_basics(game* g, int me, int level, int count) {
+    if (count > 0) tf_then(g, TF_GAIN_BASIC, me, level, count, 0);
+}
+
+// All cards go first, then the new ones come.
+// a: highest level of the cards in return, b: cards that may still go, c: cards that went
 bool tf_legal_remove_basic(const game* g, tf_step step, int32_t value) {
     return value == 0 || tf_is_basic(tf_card_at(&g->players[step.player], value));
 }
 void tf_choose_remove_basic(game* g, tf_step step, int32_t value) {
-    if (value == 0) return;
+    if (value == 0) {
+        gain_basics(g, step.player, step.a, step.c);
+        return;
+    }
     tf_card card = tf_take_card_at(&g->players[step.player], value);
     tf_log(g, "愛麗絲移除 %s", tf_info(card)->name);
     tf_remove_card(g, card);
-    tf_then(g, TF_GAIN_BASIC, step.player, step.a, 0, 0);
+    if (step.b > 1) tf_then(g, TF_REMOVE_BASIC, step.player, step.a, step.b - 1, step.c + 1);
+    else gain_basics(g, step.player, step.a, step.c + 1);
 }
 
+// Without any card left at these levels there is no value, and nothing comes.
+// a: highest level, b: cards still to come
 bool tf_legal_gain_basic(const game* g, tf_step step, int32_t value) {
-    return value == 0 || (g->supply[value] > 0 && tf_info((tf_card)value)->level <= step.a);
+    return value > 0 && g->supply[value] > 0 && tf_info((tf_card)value)->level <= step.a;
 }
 void tf_choose_gain_basic(game* g, tf_step step, int32_t value) {
     int me = step.player;
-    if (value > 0) gain(g, me, (tf_card)value, is(g, me, TF_MAD_HATTER) && tf_metas(&g->players[me], WONDERLAND));
+    player* p = &g->players[me];
+    bool to_hand = !p->alice.wonderland_used && is(g, me, TF_MAD_HATTER) && tf_metas(p, WONDERLAND);
+    if (to_hand) p->alice.wonderland_used = true;
+    gain(g, me, (tf_card)value, to_hand);
+    gain_basics(g, me, step.a, step.b - 1);
 }
 
 // a: cards that may still be sent

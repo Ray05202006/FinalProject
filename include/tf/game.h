@@ -82,6 +82,7 @@ typedef struct {
         bool wonderful_day;
         bool party;
         uint8_t parties_in_a_row;
+        bool wonderland_used;             // by the defense skill in progress
     } alice;
     struct {
         uint8_t ki;
