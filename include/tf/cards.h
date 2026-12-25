@@ -18,7 +18,7 @@ enum tf_character {
     TF_MATCH_GIRL,
     TF_DOROTHY,
     TF_SCHEHERAZADE,
-    TF_CHARACTER_COUNT = 3,  // the ones that the engine has so far
+    TF_CHARACTER_COUNT = 4,  // the ones that the engine has so far
     TF_NO_CHARACTER = 255,
 };
 

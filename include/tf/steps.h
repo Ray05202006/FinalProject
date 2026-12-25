@@ -64,7 +64,16 @@ enum tf_choice {
     X(HURT_SELF, hurt_self, AMOUNT, 0, 3, "對自己造成幾點傷害來增加傷害？")                              \
     X(SPEND_AWAKEN, spend_awaken, AMOUNT, 0, 3, "花費幾個覺醒 TOKEN？")                                  \
     X(BLOOD_GIFT, blood_gift, OWN_DISCARD, 0, 255, "血祭之禮：從棄牌堆拿回一張攻擊牌")                   \
-    X(WAKE_UP, wake_up, YES_NO, 0, 1, "立即進入覺醒狀態？")
+    X(WAKE_UP, wake_up, YES_NO, 0, 1, "立即進入覺醒狀態？")                                              \
+    /* Alice */                                                                                          \
+    X(CHOOSE_IDENTITY, choose_identity, IDENTITY, 1, 3, "選擇身份")                                      \
+    X(BECOME, become, YES_NO, 0, 1, "改變身份？")                                                        \
+    X(SHOW_CARD, show_card, CARD, 0, 255, "由左至右展示基本牌，每少展示一張，愛麗絲的傷害就會增加")      \
+    X(COPY_SHOWN, copy_shown, SHOWN, 0, 8, "從供應牌庫獲得一張與展示的牌相同的牌")                       \
+    X(REMOVE_BASIC, remove_basic, CARD, -255, 255, "移除一張基本牌來換取新的基本牌")                     \
+    X(GAIN_BASIC, gain_basic, SUPPLY, 0, TF_SUPPLY_LAST, "選擇要獲得的基本牌")                           \
+    X(GLIDE, glide, DISTANCE, -9, 9, "選擇移動的方向與格數")                                             \
+    X(SEND_CARD, send_card, CARD, -255, 255, "選擇要洗入對手牌庫的基本牌")
 
 // X(NAME, name): steps without a choice
 #define TF_AUTOMATIC(X)                       \
@@ -84,7 +93,8 @@ enum tf_choice {
     X(DRAW, draw)                             \
     X(STRIKE, strike)                         \
     X(PUSH_BACK, push_back)                   \
-    X(PULL, pull)
+    X(PULL, pull)                             \
+    X(ALICE_STRIKE, alice_strike)
 
 #define TF_STEP_ENUM_DECISION(NAME, name, choice, low, high, prompt) TF_##NAME,
 #define TF_STEP_ENUM_AUTOMATIC(NAME, name) TF_DO_##NAME,
