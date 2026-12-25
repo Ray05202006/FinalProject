@@ -4,7 +4,7 @@ A card battle game written in C, played against the computer in a terminal, one 
 
 The rules are in [TwistedFables_Introduction.md](TwistedFables_Introduction.md), and [docs/rules.md](docs/rules.md) lists how the engine reads the unclear ones (both in Chinese).
 
-In 2v2 the computer plays your partner and both opponents. Relic cards of our own can be switched on; they are off by default and marked 「（自訂）」. What the 50 printed relics do is not known yet, so for now the relic mode needs ours.
+In 2v2 the computer plays your partner and both opponents. The relic deck has nine of the ten kinds of the printed game; one is still missing. Ten relics of our own can be switched on. They are off by default and marked 「（自訂）」.
 
 ## Play
 
@@ -31,7 +31,7 @@ The screen only lists what is legal right now. Any key skips the wait during the
 
 ```sh
 ./tui_test --character 3 --enemy 6 --level 2 --seed 42 --log game.log
-./tui_test --teams 1 --relics 1 --custom-relics 1 --character 3 --partner 4
+./tui_test --teams 1 --relics 1 --custom-relics 0 --character 3 --partner 4
 ```
 
 The same `--seed` and the same choices give the same game.
@@ -39,7 +39,7 @@ The same `--seed` and the same choices give the same game.
 ## Develop
 
 ```sh
-make verify          # rule tests, screen tests and 1040 complete games, needs python3
+make verify          # rule tests, screen tests and 1320 complete games, needs python3
 make install-hooks   # from then on every commit runs make verify first
 ```
 

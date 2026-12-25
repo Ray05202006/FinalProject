@@ -4,7 +4,7 @@
 
 遊戲規則在 [TwistedFables_Introduction.md](TwistedFables_Introduction.md)，引擎對規則的解讀在 [docs/rules.md](docs/rules.md)，各角色的打法在 [docs/strategy.md](docs/strategy.md)。
 
-2v2 由電腦操作你的隊友和兩個對手。自訂的遺跡牌可以開關，預設關閉，名稱後面會標明「（自訂）」。目前還沒有原版遺跡牌的資料，所以遺跡模式要開啟自訂的牌才能玩，詳見 [docs/rules.md](docs/rules.md)。
+2v2 由電腦操作你的隊友和兩個對手。遺跡牌有原版十種中的九種，還缺一種。另外有十種自訂的牌可以開關，預設關閉，名稱後面會標明「（自訂）」，詳見 [docs/rules.md](docs/rules.md)。
 
 ## 開始遊戲
 
@@ -31,7 +31,7 @@ make
 
 ```sh
 ./tui_test --character 3 --enemy 6 --level 2 --seed 42 --log game.log
-./tui_test --teams 1 --relics 1 --custom-relics 1 --character 3 --partner 4
+./tui_test --teams 1 --relics 1 --custom-relics 0 --character 3 --partner 4
 ```
 
 同樣的 `--seed` 和同樣的選擇會得到同一局。
@@ -47,7 +47,7 @@ make serve-web       # 需要 python3 和 Node.js 22 以上，網址是 http://1
 ## 開發
 
 ```sh
-make verify          # 規則測試、畫面測試、1040 局完整對局，需要 python3
+make verify          # 規則測試、畫面測試、1320 局完整對局，需要 python3
 make verify-web      # 網頁的測試，需要 Node.js 和 Chromium
 make install-hooks   # 之後每次 commit 都會先跑 make verify
 ```

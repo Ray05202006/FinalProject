@@ -11,6 +11,19 @@ static uint32_t draw_number(uint64_t* state, uint32_t bound) {
 
 // ---------------------------------------------------------------- rules of thumb
 
+static int card_worth(tf_card card) {
+    const tf_card_info* info = tf_info(card);
+    switch (info->type) {
+        case TF_CARD_POISON: return -4 * info->level;
+        case TF_CARD_MATCH: return -4;
+        case TF_CARD_ULTIMATE: return 14;
+        case TF_CARD_GENERAL: return 3;
+        case TF_CARD_ATTACK: return info->level * info->level + 1;
+        case TF_CARD_DEFENSE:
+        case TF_CARD_MOVE: return info->level * info->level;
+        default: return info->level * info->level * 2;
+    }
+}
 
 static int menu_weight(const game* g, int me, int32_t value) {
     bool close = tf_same_lane(g, me, tf_enemy(g, me)) && tf_distance(g, me, tf_enemy(g, me)) <= 1;
@@ -50,6 +63,10 @@ static int weight(const game* g, int me, int32_t value) {
             return value < 0 ? 1 : 1 + 4 * tf_info(p->hand.at[value - 1])->level;
         case TF_CHOOSE_SKILL: return value == 0 ? 0 : 1 + 3 * tf_info(p->hand.at[value - 1])->level;
         case TF_MOVE_DIRECTION: return (value > 0) == (g->players[tf_enemy(g, me)].cell > p->cell) ? 10 : 1;
+        case TF_TRIM:
+        case TF_SELL: return value == 0 ? 2 : card_worth(tf_value_card(g, value)) <= 2 ? 6 : 0;
+        case TF_RETELL:
+        case TF_SEEK: return value == 0 ? 1 : 1 + (card_worth(tf_value_card(g, value)) > 2 ? 8 : 0);
         case TF_DISCARD: return 5 - tf_info(p->hand.at[value - 1])->level;
         default: return value == 0 ? 1 : 3;
     }
@@ -70,20 +87,6 @@ static int32_t choose_by_rule(const game* g, uint64_t* state) {
 }
 
 // ---------------------------------------------------------------- planning
-
-static int card_worth(tf_card card) {
-    const tf_card_info* info = tf_info(card);
-    switch (info->type) {
-        case TF_CARD_POISON: return -4 * info->level;
-        case TF_CARD_MATCH: return -4;
-        case TF_CARD_ULTIMATE: return 14;
-        case TF_CARD_GENERAL: return 3;
-        case TF_CARD_ATTACK: return info->level * info->level + 1;
-        case TF_CARD_DEFENSE:
-        case TF_CARD_MOVE: return info->level * info->level;
-        default: return info->level * info->level * 2;
-    }
-}
 
 static int pile_worth(const tf_pile* pile) {
     int worth = 0;

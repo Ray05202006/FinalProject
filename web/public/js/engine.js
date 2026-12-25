@@ -17,7 +17,6 @@ export async function loadEngine() {
   return {
     ...JSON.parse(read(wasm.web_catalog())),  // cards and characters
     version: checksum(new Uint8Array(code)),
-    hasRelics: (players, custom) => Boolean(wasm.web_has_relics(players, custom)),
     start({ characters, relics, customRelics, seed }) {
       const [a, b, c = 0, d = 0] = characters;
       return Boolean(wasm.web_start(characters.length, a, b, c, d, relics, customRelics, seed));

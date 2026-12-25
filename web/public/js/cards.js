@@ -36,6 +36,13 @@ export function cardLabel(card) {
   return card.level > 0 ? `${type} LV${card.level}` : type;
 }
 
+// Two characters that tell the relics on the board apart, in Chinese where the
+// card has only a translation behind its English name.
+export function relicMark(card) {
+  const translation = /^[ -~]+（(.+)）/.exec(card.name);
+  return (translation?.[1] ?? card.name).slice(0, 2);
+}
+
 export function typeIcon(card) {
   const mark = icon(cardType(card).icon);
   mark.classList.add(`kind-${cardType(card).icon}`);

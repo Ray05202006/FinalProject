@@ -190,7 +190,16 @@ enum tf_card_id {
     CARD_RELIC_THRONE                 = 184,  // 腐朽王座（自訂）
     CARD_RELIC_FLAME                  = 185,  // 淨化之火（自訂）
     CARD_RELIC_MIRROR                 = 186,  // 記憶之鏡（自訂）
-    TF_CARD_COUNT = 187,
+    CARD_RELIC_COMMAND                = 187,  // His Command（他的命令）
+    CARD_RELIC_THIRST                 = 188,  // 枯渴聖杯
+    CARD_RELIC_TREASURES              = 189,  // 尋寶鑰匙
+    CARD_RELIC_TALES                  = 190,  // Tales Retold（重述的故事）
+    CARD_RELIC_SNACK                  = 191,  // Snicker-Snack（咔嚓一聲）
+    CARD_RELIC_DREAMS                 = 192,  // 夢境導航儀
+    CARD_RELIC_WAND                   = 193,  // Alakazam（魔杖）
+    CARD_RELIC_FAIREST                = 194,  // Fairest of All（最美的人）
+    CARD_RELIC_COW                    = 195,  // 傑克的魔豆
+    TF_CARD_COUNT = 196,
 };
 
 #endif

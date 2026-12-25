@@ -35,8 +35,16 @@ static const int TEAM_GAMES[] = {80, 60, 20, 0};
 static const int TEAM_RELIC_GAMES[] = {40, 30, 10, 0};
 
 // The longer of two names that start alike has to come later.
-typedef enum { MODE_DUEL, MODE_RELICS, MODE_TEAMS, MODE_TEAM_RELICS, MODE_COUNT } game_mode;
-static const char* const MODE_NAMES[] = {"", "relics ", "teams ", "teams relics "};
+typedef enum {
+    MODE_DUEL,
+    MODE_RELICS,
+    MODE_CUSTOM_RELICS,
+    MODE_TEAMS,
+    MODE_TEAM_RELICS,
+    MODE_TEAM_CUSTOM_RELICS,
+    MODE_COUNT
+} game_mode;
+static const char* const MODE_NAMES[] = {"", "relics ", "relics custom ", "teams ", "teams relics ", "teams relics custom "};
 
 typedef struct {
     policy who;
@@ -98,7 +106,8 @@ static uint64_t hash_text(uint64_t hash, const char* text) {
 }
 
 static int players_in(game_mode kind) { return kind < MODE_TEAMS ? 2 : 4; }
-static bool has_relics(game_mode kind) { return kind == MODE_RELICS || kind == MODE_TEAM_RELICS; }
+static bool has_custom_relics(game_mode kind) { return kind == MODE_CUSTOM_RELICS || kind == MODE_TEAM_CUSTOM_RELICS; }
+static bool has_relics(game_mode kind) { return kind != MODE_DUEL && kind != MODE_TEAMS; }
 
 // Mode, characters and seed, as traces and the command line write them.
 static void describe_table(const game_id* id, char* out, size_t cap) {
@@ -132,7 +141,7 @@ static void describe(const game_id* id, char* out, size_t cap) {
 static void start(const game_id* id, game* g) {
     tf_setup setup = {.player_count = (uint8_t)players_in(id->kind),
                       .relics = has_relics(id->kind),
-                      .custom_relics = has_relics(id->kind),
+                      .custom_relics = has_custom_relics(id->kind),
                       .seed = (uint64_t)id->seed};
     for (int pid = 0; pid < setup.player_count; pid++) setup.character[pid] = (uint8_t)id->character[pid];
     if (!tf_new_game(g, &setup)) abort();
@@ -300,15 +309,17 @@ static int all_games(game_id* out) {
                     out[count++] = (game_id){.who = (policy)who, .character = {a, b}, .seed = seed};
     for (int who = 0; who < POLICY_COUNT; who++)
         for (int i = 1; i <= TEAM_GAMES[who]; i++) out[count++] = team_game((policy)who, MODE_TEAMS, i);
-    for (int who = 0; who < POLICY_COUNT; who++)
-        for (int pair = 0; pair < TF_CHARACTER_COUNT * TF_CHARACTER_COUNT * RELIC_SEEDS[who]; pair++)
-            out[count++] = (game_id){.who = (policy)who,
-                                     .kind = MODE_RELICS,
-                                     .character = {pair / TF_CHARACTER_COUNT, pair % TF_CHARACTER_COUNT},
-                                     .seed = 1};
-    for (int who = 0; who < POLICY_COUNT; who++)
-        for (int i = 1; i <= TEAM_RELIC_GAMES[who]; i++)
-            out[count++] = team_game((policy)who, MODE_TEAM_RELICS, 100 + i);
+    for (int custom = 0; custom < 2; custom++) {
+        for (int who = 0; who < POLICY_COUNT; who++)
+            for (int pair = 0; pair < TF_CHARACTER_COUNT * TF_CHARACTER_COUNT * RELIC_SEEDS[who]; pair++)
+                out[count++] = (game_id){.who = (policy)who,
+                                         .kind = custom ? MODE_CUSTOM_RELICS : MODE_RELICS,
+                                         .character = {pair / TF_CHARACTER_COUNT, pair % TF_CHARACTER_COUNT},
+                                         .seed = 1};
+        for (int who = 0; who < POLICY_COUNT; who++)
+            for (int i = 1; i <= TEAM_RELIC_GAMES[who]; i++)
+                out[count++] = team_game((policy)who, custom ? MODE_TEAM_CUSTOM_RELICS : MODE_TEAM_RELICS, 100 + i);
+    }
     return count;
 }
 
@@ -325,7 +336,8 @@ static FILE* open_golden(const char* name, const char* mode) {
 // Readable step by step and replayable: every character once in each seat, and
 // some games of four, the last ones with relics.
 static game_id trace_game(int number) {
-    if (number >= TF_CHARACTER_COUNT + 3) return team_game(POLICY_EASY, MODE_TEAM_RELICS, number);
+    if (number == TF_CHARACTER_COUNT + 4) return team_game(POLICY_EASY, MODE_TEAM_CUSTOM_RELICS, number);
+    if (number == TF_CHARACTER_COUNT + 3) return team_game(POLICY_EASY, MODE_TEAM_RELICS, number);
     if (number >= TF_CHARACTER_COUNT) return team_game(POLICY_EASY, MODE_TEAMS, number);
     return (game_id){.who = POLICY_EASY, .character = {number, (number + 3) % TF_CHARACTER_COUNT}, .seed = 1};
 }
@@ -461,7 +473,7 @@ static int replay(const char* path) {
 static int usage(void) {
     fprintf(stderr,
             "playtest [--golden DIR] [--inject FAULT] check | record | game POLICY TABLE SEED | replay FILE\n"
-            "TABLE: CHAR CHAR | relics CHAR CHAR | teams CHAR CHAR CHAR CHAR | teams relics CHAR CHAR CHAR CHAR\n"
+            "TABLE: [relics [custom]] CHAR CHAR | teams [relics [custom]] CHAR CHAR CHAR CHAR\n"
             "POLICY: fuzz easy normal hard\n"
             "FAULT: crash illegal endless stuck invariant result\n");
     return 2;

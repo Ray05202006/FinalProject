@@ -87,8 +87,6 @@ button.primary:hover, button.start:hover { background: #f2c96c; }
 .segment button { border-radius: 0; margin-left: -1px; min-width: 60px; }
 .segment button:first-of-type { border-radius: 8px 0 0 8px; margin-left: 0; }
 .segment button:last-of-type { border-radius: 0 8px 8px 0; }
-.segment:disabled button:not([aria-pressed="true"]) { opacity: 0.4; }
-.segment:disabled button { cursor: default; }
 .segment button[aria-pressed="true"] { background: var(--paper); color: var(--ink); font-weight: 700; }
 .seat-choices { display: flex; flex-wrap: wrap; gap: 12px; }
 .seat-choice { display: grid; gap: 4px; color: var(--muted); font-size: 14px; }

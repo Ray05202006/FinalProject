@@ -69,15 +69,6 @@ const char* EXPORT(web_catalog)(void) {
     return output;
 }
 
-// Whether enough relics of the kind exist for so many players.
-bool EXPORT(web_has_relics)(int players, bool custom) {
-    static game sample;
-    return tf_new_game(&sample, &(tf_setup){.player_count = (uint8_t)players,
-                                            .character = {0, 1, 2, 3},
-                                            .relics = true,
-                                            .custom_relics = custom});
-}
-
 // ---------------------------------------------------------------- playing
 
 bool EXPORT(web_start)(int players, int a, int b, int c, int d, bool relics, bool custom, uint32_t seed) {

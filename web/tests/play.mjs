@@ -27,8 +27,8 @@ const MENU_WEIGHTS = [1, 30, 10, 15, 30, 15, 12, 8, 8, 6, 10, 10, 6];
 
 const games = [];
 for (let character = 0; character < CHARACTERS; character++) {
-  games.push({ character, teams: false, relics: character % 3 === 0 });
-  games.push({ character, teams: true, relics: character % 3 !== 0 });
+  games.push({ character, teams: false, relics: character % 3 === 0, customRelics: character % 2 === 0 });
+  games.push({ character, teams: true, relics: character % 3 !== 0, customRelics: character % 2 === 0 });
 }
 
 function randomFrom(seed) {
@@ -58,14 +58,11 @@ const readPage = () => ({
   overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
 });
 
-async function setUp(page, { character, teams, relics }) {
+async function setUp(page, { character, teams, relics, customRelics }) {
   await page.getByRole("radio").nth(character).click();
   if (teams) await page.getByRole("button", { name: "2v2" }).click();
-  if (relics) {
-    await page.getByRole("group", { name: "遺跡模式" }).getByRole("button", { name: "開" }).click();
-    const custom = page.getByRole("group", { name: "自訂遺跡牌" }).getByRole("button", { name: "使用", exact: true });
-    if (await custom.isEnabled()) await custom.click();
-  }
+  if (relics) await page.getByRole("group", { name: "遺跡模式" }).getByRole("button", { name: "開" }).click();
+  if (relics && customRelics) await page.getByRole("group", { name: "自訂遺跡牌" }).getByRole("button", { name: "使用", exact: true }).click();
   await page.getByRole("button", { name: "開始對戰" }).click();
 }
 
@@ -162,8 +159,8 @@ async function play(browser, url, number) {
   return { game, steps: trace.length, turns: mirror.turn() };
 }
 
-async function replay({ characters, relics, seed }, trace, expected, number) {
-  const mode = `${characters.length > 2 ? "teams " : ""}${relics ? "relics " : ""}`;
+async function replay({ characters, relics, customRelics, seed }, trace, expected, number) {
+  const mode = `${characters.length > 2 ? "teams " : ""}${relics ? "relics " : ""}${customRelics ? "custom " : ""}`;
   const file = join(folder, `game-${number}.txt`);
   await writeFile(file, `game ${mode}${characters.join(" ")} ${seed}\n${trace.join("\n")}\n`);
   const { stdout } = await run(playtest, ["replay", file]);

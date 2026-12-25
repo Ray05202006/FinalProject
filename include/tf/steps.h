@@ -3,6 +3,8 @@
 
 #include <stdint.h>
 
+#include "tf/card_ids.h"
+
 // Everything the engine does is a step. Decisions wait for a player; automatic
 // steps run by themselves. Steps schedule further steps, so an effect that needs
 // three answers is three decisions and no hidden state in between.
@@ -29,6 +31,7 @@ enum tf_choice {
     TF_CHOICE_DISTANCE,     // negative is left
     TF_CHOICE_SIDE,         // -1 left, 1 right
     TF_CHOICE_CELL,
+    TF_CHOICE_CARD_KIND,    // the id of a card
     TF_CHOICE_RELIC,        // the relic beside this cell, counted from 1
     TF_CHOICE_TENTACLE,
     TF_CHOICE_TOKEN,
@@ -58,6 +61,10 @@ enum tf_choice {
     X(USE_RELIC, use_relic, CARD, 0, 255, "觸發遺跡：棄一張技能牌，等級就是效果的 X")                    \
     X(RELIC_REMOVE, relic_remove, CARD, -255, 255, "淨化之火：選擇要移除的牌")                           \
     X(RELIC_RECALL, relic_recall, OWN_DISCARD, 0, 255, "記憶之鏡：選擇要拿回手牌的基本牌")               \
+    X(RETELL, retell, OWN_DISCARD, 0, 255, "選擇要洗入牌庫的棄牌")                                       \
+    X(TRIM, trim, CARD, -255, 255, "選擇要移除的手牌或棄牌")                                             \
+    X(SEEK, seek, CARD_KIND, 0, TF_CARD_COUNT - 1, "從牌庫找一張牌加入手牌")                             \
+    X(SELL, sell, CARD, 0, 255, "選擇要移除的手牌，之後抽相同數量的牌")                                  \
     /* Little Red Riding Hood */                                                                         \
     X(OVERLOAD, overload, CARD, 0, 255, "過載燃燒：棄一張技能牌增加傷害")                                \
     X(SENSE, sense, CARD, 0, 255, "變異感應：棄一張技能牌增加射程")                                      \

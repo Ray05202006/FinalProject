@@ -1,6 +1,79 @@
 {
-  "note": "The original relics are those of the printed game, the custom ones are our own. X is the level of the skill card that was discarded.",
-  "original": [],
+  "note": "The original relics are those of the printed game, in our own words. Copies are inferred: every card number seen fits ten kinds of five. The tenth kind, Spying the Future, is missing because its text is not confirmed. The custom relics are our own. X is the level of the skill card that was discarded.",
+  "original": [
+    {
+      "id": 187,
+      "key": "command",
+      "english": "His Command",
+      "name": "His Command（他的命令）",
+      "effect": "X為捨棄的技能牌等級：獲得X點能量",
+      "copies": 5
+    },
+    {
+      "id": 188,
+      "key": "thirst",
+      "english": "Thirst No More",
+      "name": "枯渴聖杯",
+      "effect": "X為捨棄的技能牌等級：恢復X點生命",
+      "copies": 5
+    },
+    {
+      "id": 189,
+      "key": "treasures",
+      "english": "Treasures Unlocked",
+      "name": "尋寶鑰匙",
+      "effect": "X為捨棄的技能牌等級：抽取X張牌，再從手牌棄掉X-1張牌",
+      "copies": 5
+    },
+    {
+      "id": 190,
+      "key": "tales",
+      "english": "Tales Retold",
+      "name": "Tales Retold（重述的故事）",
+      "effect": "X為捨棄的技能牌等級：可以選擇棄牌堆中至多X張牌，洗入牌庫",
+      "copies": 5
+    },
+    {
+      "id": 191,
+      "key": "snack",
+      "english": "Snicker-Snack",
+      "name": "Snicker-Snack（咔嚓一聲）",
+      "effect": "X為捨棄的技能牌等級：可以從手牌和棄牌堆移除合計至多X張牌",
+      "copies": 5
+    },
+    {
+      "id": 192,
+      "key": "dreams",
+      "english": "Navigating Dreams",
+      "name": "夢境導航儀",
+      "effect": "X為捨棄的技能牌等級：可以從牌庫找出一張等級不高於X的基本牌或技能牌加入手牌，然後將牌庫洗牌",
+      "copies": 5
+    },
+    {
+      "id": 193,
+      "key": "wand",
+      "english": "Alakazam",
+      "name": "Alakazam（魔杖）",
+      "effect": "使用捨棄的這張技能牌，視為搭配一張它需要的LV1基本牌",
+      "copies": 5
+    },
+    {
+      "id": 194,
+      "key": "fairest",
+      "english": "Fairest of All",
+      "name": "Fairest of All（最美的人）",
+      "effect": "X為捨棄的技能牌等級：展示牌庫頂X張牌，其中的技能牌和必殺牌加入手牌，其餘棄掉",
+      "copies": 5
+    },
+    {
+      "id": 195,
+      "key": "cow",
+      "english": "Sold the Cow",
+      "name": "傑克的魔豆",
+      "effect": "X為捨棄的技能牌等級：可以移除至多X張手牌，然後抽取相同數量的牌",
+      "copies": 5
+    }
+  ],
   "custom": [
     {
       "id": 177,

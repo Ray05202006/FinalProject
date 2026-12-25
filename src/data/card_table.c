@@ -189,4 +189,13 @@ const tf_card_info tf_card_table[TF_CARD_COUNT] = {
     [CARD_RELIC_THRONE] = {"腐朽王座（自訂）", "X為捨棄的技能牌等級：射程3 將對手牌庫頂X張牌棄入棄牌堆", TF_CARD_CUSTOM_RELIC, 0, 0, TF_NO_CHARACTER, 5},
     [CARD_RELIC_FLAME] = {"淨化之火（自訂）", "X為捨棄的技能牌等級：可以移除手牌或棄牌堆中一張等級不高於X的牌", TF_CARD_CUSTOM_RELIC, 0, 0, TF_NO_CHARACTER, 5},
     [CARD_RELIC_MIRROR] = {"記憶之鏡（自訂）", "X為捨棄的技能牌等級：可以將棄牌堆中一張等級不高於X的基本牌加入手牌", TF_CARD_CUSTOM_RELIC, 0, 0, TF_NO_CHARACTER, 5},
+    [CARD_RELIC_COMMAND] = {"His Command（他的命令）", "X為捨棄的技能牌等級：獲得X點能量", TF_CARD_RELIC, 0, 0, TF_NO_CHARACTER, 5},
+    [CARD_RELIC_THIRST] = {"枯渴聖杯", "X為捨棄的技能牌等級：恢復X點生命", TF_CARD_RELIC, 0, 0, TF_NO_CHARACTER, 5},
+    [CARD_RELIC_TREASURES] = {"尋寶鑰匙", "X為捨棄的技能牌等級：抽取X張牌，再從手牌棄掉X-1張牌", TF_CARD_RELIC, 0, 0, TF_NO_CHARACTER, 5},
+    [CARD_RELIC_TALES] = {"Tales Retold（重述的故事）", "X為捨棄的技能牌等級：可以選擇棄牌堆中至多X張牌，洗入牌庫", TF_CARD_RELIC, 0, 0, TF_NO_CHARACTER, 5},
+    [CARD_RELIC_SNACK] = {"Snicker-Snack（咔嚓一聲）", "X為捨棄的技能牌等級：可以從手牌和棄牌堆移除合計至多X張牌", TF_CARD_RELIC, 0, 0, TF_NO_CHARACTER, 5},
+    [CARD_RELIC_DREAMS] = {"夢境導航儀", "X為捨棄的技能牌等級：可以從牌庫找出一張等級不高於X的基本牌或技能牌加入手牌，然後將牌庫洗牌", TF_CARD_RELIC, 0, 0, TF_NO_CHARACTER, 5},
+    [CARD_RELIC_WAND] = {"Alakazam（魔杖）", "使用捨棄的這張技能牌，視為搭配一張它需要的LV1基本牌", TF_CARD_RELIC, 0, 0, TF_NO_CHARACTER, 5},
+    [CARD_RELIC_FAIREST] = {"Fairest of All（最美的人）", "X為捨棄的技能牌等級：展示牌庫頂X張牌，其中的技能牌和必殺牌加入手牌，其餘棄掉", TF_CARD_RELIC, 0, 0, TF_NO_CHARACTER, 5},
+    [CARD_RELIC_COW] = {"傑克的魔豆", "X為捨棄的技能牌等級：可以移除至多X張手牌，然後抽取相同數量的牌", TF_CARD_RELIC, 0, 0, TF_NO_CHARACTER, 5},
 };

@@ -1,4 +1,4 @@
-import { cardFace, CUSTOM_RELIC, showCard, ULTIMATE } from "./cards.js";
+import { cardFace, CUSTOM_RELIC, relicMark, showCard, ULTIMATE } from "./cards.js";
 import { CHARACTERS } from "./characters.js";
 import { h, icon } from "./dom.js";
 import { readEvent } from "./names.js";
@@ -110,7 +110,7 @@ function drawBoard(context) {
     const card = engine.cards[id];
     return h("button", { class: `relic ${me.cell === cell ? "here" : ""}`, type: "button", title: card.name && `${card.name}：${card.text}`,
       onclick: () => showRelics(engine, view) },
-      card.name.slice(0, 2) || "–", card.type === CUSTOM_RELIC && h("sup", {}, "*"));
+      relicMark(card) || "–", card.type === CUSTOM_RELIC && h("sup", {}, "*"));
   }));
 
   const foe = view.players.find((player) => player.team !== me.team && player.lane === me.lane && player.life > 0);

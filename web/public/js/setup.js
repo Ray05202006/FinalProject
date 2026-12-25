@@ -33,11 +33,6 @@ export function drawSetup({ engine, start, resume, seed }) {
     change({ teams, characters });
   };
 
-  // While too few relics of the printed game are known, only a deck with our own
-  // can be played.
-  const needsCustom = () => !engine.hasRelics(seats().length, false);
-  const usesCustom = () => wanted.relics && (wanted.customRelics || needsCustom());
-
   // The seed also draws the random characters, so that it gives the same game again.
   const begin = () => {
     const chosen = seats().map((seat) => wanted.characters[seat]);
@@ -50,11 +45,10 @@ export function drawSetup({ engine, start, resume, seed }) {
       dice = Math.floor(dice / 7) + 1;
       return drawn;
     });
-    start({ characters, relics: wanted.relics, customRelics: usesCustom(), level: wanted.level, seed: number });
+    start({ characters, relics: wanted.relics, customRelics: wanted.relics && wanted.customRelics, level: wanted.level, seed: number });
   };
 
-  const segment = (label, choices, current, pick, fixed = false) => h("fieldset", { class: "segment", disabled: fixed },
-    h("legend", {}, label),
+  const segment = (label, choices, current, pick) => h("fieldset", { class: "segment" }, h("legend", {}, label),
     choices.map(([name, title], index) => h("button", {
       type: "button", title, "aria-pressed": String(index === current), onclick: () => pick(index),
     }, name)));
@@ -86,13 +80,12 @@ export function drawSetup({ engine, start, resume, seed }) {
       h("div", { class: "choices" },
         segment("人數", [["一對一"], ["2v2"]], Number(wanted.teams), (index) => setTeams(index === 1)),
         segment("遺跡模式", [["關"], ["開"]], Number(wanted.relics), (index) => change({ relics: index === 1 })),
-        wanted.relics && segment("自訂遺跡牌", [["不使用"], ["使用"]], Number(usesCustom()), (index) => change({ customRelics: index === 1 }), needsCustom()),
+        wanted.relics && segment("自訂遺跡牌", [["不使用"], ["使用"]], Number(wanted.customRelics), (index) => change({ customRelics: index === 1 })),
         segment("電腦強度", LEVELS, wanted.level, (level) => change({ level })),
         h("div", { class: "seat-choices" },
           wanted.teams && seatChoice(2, "隊友"), seatChoice(1, wanted.teams ? "對手一" : "對手"), wanted.teams && seatChoice(3, "對手二"))),
-      wanted.relics && h("p", { class: "muted relic-note" }, needsCustom()
-        ? "原版遺跡牌的資料還不夠，現在的遺跡模式只能用自訂的遺跡牌。"
-        : "自訂遺跡牌是我們自己設計的，選「使用」會和原版的洗在一起。"),
+      wanted.relics && h("p", { class: "muted relic-note" },
+        "自訂遺跡牌是我們自己設計的，選「使用」會和原版的洗在一起。"),
       h("button", { class: "start", type: "button", onclick: begin }, "開始對戰"));
   }
 

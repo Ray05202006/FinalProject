@@ -53,7 +53,7 @@ function play(engine, line) {
   const characters = numbers.slice(0, -1);
   const seed = numbers.at(-1);
   const policy = POLICIES.indexOf(words[0]);
-  if (!engine.start({ characters, relics: words.includes("relics"), customRelics: true, seed })) return `${key} cannot start`;
+  if (!engine.start({ characters, relics: words.includes("relics"), customRelics: words.includes("custom"), seed })) return `${key} cannot start`;
 
   const random = new Random(seed * 1000003 + characters[0] * 10 + characters[1]);
   const hash = new Hash();

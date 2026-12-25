@@ -44,7 +44,7 @@ def play(program, character, seed, teams, log):
     if child == 0:
         os.environ.update(TERM="xterm-256color", LC_ALL="C.UTF-8")
         os.execv(program, [program, "--character", str(character), "--enemy", str((character + 1) % CHARACTERS),
-                           "--teams", str(teams), "--relics", str(teams), "--custom-relics", str(teams),
+                           "--teams", str(teams), "--relics", str(teams), "--custom-relics", str(seed % 2),
                            "--level", "0", "--delay", "0", "--seed", str(seed), "--log", log])
     resize(terminal, SIZES[1])
     screen, waiting, started = b"", b"", time.monotonic()
