@@ -41,6 +41,13 @@ void scene(int my_character, int enemy_character) {
     stand(4, 5);
 }
 
+void relic_scene(int my_character, int enemy_character) {
+    set_scene((tf_setup){.player_count = 2,
+                         .character = {(uint8_t)my_character, (uint8_t)enemy_character},
+                         .relics = true});
+    stand(4, 5);
+}
+
 void stand(int my_cell, int enemy_cell) {
     ME->cell = (uint8_t)my_cell;
     FOE->cell = (uint8_t)enemy_cell;
@@ -116,7 +123,7 @@ void end_turn(void) {
     X(match_girl) \
     X(dorothy) \
     X(scheherazade) \
-    X(teams)
+    X(teams) X(relics)
 
 #define DECLARE(name) void test_##name(void);
 SCENES(DECLARE)

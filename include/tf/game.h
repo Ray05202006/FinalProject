@@ -152,6 +152,11 @@ typedef struct game {
     tf_pile revealed;      // cards lifted from a deck while someone decides about them
     tf_pile shown;         // cards shown from a hand; the cards themselves stay there
 
+    bool relics;           // whether the relic mode is on
+    bool relic_used;       // once each turn
+    tf_card relic[TF_MAX_CELLS];  // lies beside the cell, for both lanes
+    tf_pile relic_deck, relic_discard;
+
     tf_use use;
     tf_use previous;       // the action or skill used just before, if nothing else happened since
     int16_t incoming;      // damage that is still being answered

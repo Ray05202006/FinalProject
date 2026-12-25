@@ -22,7 +22,7 @@ enum {
     MAX_VALUES = 600,
     MAX_GAMES = 4096,
     FAULT_STEP = 40,
-    TRACES = TF_CHARACTER_COUNT + 3,
+    TRACES = TF_CHARACTER_COUNT + 5,
 };
 
 // The fuzzer picks any legal value, so it reaches corners that no sensible
@@ -30,10 +30,13 @@ enum {
 typedef enum { POLICY_FUZZ, POLICY_EASY, POLICY_NORMAL, POLICY_HARD, POLICY_COUNT } policy;
 static const char* const POLICY_NAMES[] = {"fuzz", "easy", "normal", "hard"};
 static const int SEEDS[] = {3, 2, 1, 0};
+static const int RELIC_SEEDS[] = {1, 1, 0, 0};
 static const int TEAM_GAMES[] = {80, 60, 20, 0};
+static const int TEAM_RELIC_GAMES[] = {40, 30, 10, 0};
 
-typedef enum { MODE_DUEL, MODE_TEAMS, MODE_COUNT } game_mode;
-static const char* const MODE_NAMES[] = {"", "teams "};
+// The longer of two names that start alike has to come later.
+typedef enum { MODE_DUEL, MODE_RELICS, MODE_TEAMS, MODE_TEAM_RELICS, MODE_COUNT } game_mode;
+static const char* const MODE_NAMES[] = {"", "relics ", "teams ", "teams relics "};
 
 typedef struct {
     policy who;
@@ -94,7 +97,8 @@ static uint64_t hash_text(uint64_t hash, const char* text) {
     return hash;
 }
 
-static int players_in(game_mode kind) { return kind == MODE_DUEL ? 2 : 4; }
+static int players_in(game_mode kind) { return kind < MODE_TEAMS ? 2 : 4; }
+static bool has_relics(game_mode kind) { return kind == MODE_RELICS || kind == MODE_TEAM_RELICS; }
 
 // Mode, characters and seed, as traces and the command line write them.
 static void describe_table(const game_id* id, char* out, size_t cap) {
@@ -105,13 +109,10 @@ static void describe_table(const game_id* id, char* out, size_t cap) {
 }
 
 static bool read_table(const char* text, game_id* id) {
-    id->kind = MODE_DUEL;
-    for (int kind = MODE_DUEL + 1; kind < MODE_COUNT; kind++) {
-        size_t length = strlen(MODE_NAMES[kind]);
-        if (strncmp(text, MODE_NAMES[kind], length) != 0) continue;
-        id->kind = (game_mode)kind;
-        text += length;
-    }
+    int kind = MODE_COUNT - 1;
+    while (strncmp(text, MODE_NAMES[kind], strlen(MODE_NAMES[kind])) != 0) kind--;
+    id->kind = (game_mode)kind;
+    text += strlen(MODE_NAMES[kind]);
     for (int pid = 0; pid <= players_in(id->kind); pid++) {
         char* end;
         long value = strtol(text, &end, 10);
@@ -129,7 +130,9 @@ static void describe(const game_id* id, char* out, size_t cap) {
 }
 
 static void start(const game_id* id, game* g) {
-    tf_setup setup = {.player_count = (uint8_t)players_in(id->kind), .seed = (uint64_t)id->seed};
+    tf_setup setup = {.player_count = (uint8_t)players_in(id->kind),
+                      .relics = has_relics(id->kind),
+                      .seed = (uint64_t)id->seed};
     for (int pid = 0; pid < setup.player_count; pid++) setup.character[pid] = (uint8_t)id->character[pid];
     if (!tf_new_game(g, &setup)) abort();
 }
@@ -142,6 +145,7 @@ static void note_coverage(const game* before, const game* g) {
         for (int i = 0; i < p->play.size; i++) results->used[p->play.at[i]] = 1;
         for (int i = 0; i < p->metamorphosis.size; i++) results->used[p->metamorphosis.at[i]] = 1;
     }
+    for (int i = 0; i < g->relic_discard.size; i++) results->used[g->relic_discard.at[i]] = 1;
     for (int i = 0; i < g->removed.size; i++) results->used[g->removed.at[i]] = 1;
 }
 
@@ -273,8 +277,8 @@ static void play_all(const game_id* games, int count) {
 // ---------------------------------------------------------------- the suite
 
 // Four different characters, drawn by the number of the game.
-static game_id team_game(policy who, int number) {
-    game_id id = {.who = who, .kind = MODE_TEAMS, .seed = number};
+static game_id team_game(policy who, game_mode kind, int number) {
+    game_id id = {.who = who, .kind = kind, .seed = number};
     uint64_t state = (uint64_t)number * 7919 + (uint64_t)who;
     int left[TF_CHARACTER_COUNT];
     for (int c = 0; c < TF_CHARACTER_COUNT; c++) left[c] = c;
@@ -294,7 +298,16 @@ static int all_games(game_id* out) {
                 for (int seed = 1; seed <= SEEDS[who]; seed++)
                     out[count++] = (game_id){.who = (policy)who, .character = {a, b}, .seed = seed};
     for (int who = 0; who < POLICY_COUNT; who++)
-        for (int i = 1; i <= TEAM_GAMES[who]; i++) out[count++] = team_game((policy)who, i);
+        for (int i = 1; i <= TEAM_GAMES[who]; i++) out[count++] = team_game((policy)who, MODE_TEAMS, i);
+    for (int who = 0; who < POLICY_COUNT; who++)
+        for (int pair = 0; pair < TF_CHARACTER_COUNT * TF_CHARACTER_COUNT * RELIC_SEEDS[who]; pair++)
+            out[count++] = (game_id){.who = (policy)who,
+                                     .kind = MODE_RELICS,
+                                     .character = {pair / TF_CHARACTER_COUNT, pair % TF_CHARACTER_COUNT},
+                                     .seed = 1};
+    for (int who = 0; who < POLICY_COUNT; who++)
+        for (int i = 1; i <= TEAM_RELIC_GAMES[who]; i++)
+            out[count++] = team_game((policy)who, MODE_TEAM_RELICS, 100 + i);
     return count;
 }
 
@@ -309,9 +322,10 @@ static FILE* open_golden(const char* name, const char* mode) {
 }
 
 // Readable step by step and replayable: every character once in each seat, and
-// some games of four.
+// some games of four, the last ones with relics.
 static game_id trace_game(int number) {
-    if (number >= TF_CHARACTER_COUNT) return team_game(POLICY_EASY, number);
+    if (number >= TF_CHARACTER_COUNT + 3) return team_game(POLICY_EASY, MODE_TEAM_RELICS, number);
+    if (number >= TF_CHARACTER_COUNT) return team_game(POLICY_EASY, MODE_TEAMS, number);
     return (game_id){.who = POLICY_EASY, .character = {number, (number + 3) % TF_CHARACTER_COUNT}, .seed = 1};
 }
 
@@ -446,7 +460,7 @@ static int replay(const char* path) {
 static int usage(void) {
     fprintf(stderr,
             "playtest [--golden DIR] [--inject FAULT] check | record | game POLICY TABLE SEED | replay FILE\n"
-            "TABLE: CHAR CHAR | teams CHAR CHAR CHAR CHAR\n"
+            "TABLE: CHAR CHAR | relics CHAR CHAR | teams CHAR CHAR CHAR CHAR | teams relics CHAR CHAR CHAR CHAR\n"
             "POLICY: fuzz easy normal hard\n"
             "FAULT: crash illegal endless stuck invariant result\n");
     return 2;

@@ -55,6 +55,8 @@ typedef struct {
     bool (*unlock)(game* g, int me, tf_card card);
     bool (*can_use_metamorphosis)(const game* g, int me, int index);
     void (*use_metamorphosis)(game* g, int me, int index);
+    // Relics that count as lying in this player's own cell.
+    bool (*reaches_relic)(const game* g, int me, int cell);
     bool (*can_act)(const game* g, int me);
     void (*act)(game* g, int me);
     const char* act_name;
@@ -158,6 +160,14 @@ void tf_begin_skill(game* g, int pid, int skill_index, int paid_index, int o);
 void tf_repeat_use(game* g, int pid);
 bool tf_has_skill_card(const player* p);
 void tf_make_lasting(game* g, int pid);
+// Anything but an action or a skill breaks the link to the one before it.
+void tf_did_something_else(game* g);
+
+// ---------------------------------------------------------------- relics
+
+void tf_deal_relics(game* g);
+void tf_refill_relics(game* g);
+bool tf_can_use_relic(const game* g, int pid);
 
 // ---------------------------------------------------------------- combat
 

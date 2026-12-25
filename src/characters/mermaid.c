@@ -75,6 +75,10 @@ static int basic_level(const game* g, int me, tf_card card, enum tf_slot slot) {
     return fits ? tf_info(card)->level : -1;
 }
 
+static bool reaches_relic(const game* g, int me, int cell) {
+    return tf_metas(&g->players[me], MYSTIC_RESONANCE) && on_tentacle(g, me, me) && tentacles_at(g, me, cell) > 0;
+}
+
 static int reduce_damage(const game* g, int me) {
     const player* p = &g->players[me];
     return (tf_metas(p, MYSTIC_RESONANCE) && on_tentacle(g, me, me) ? 1 : 0) + p->mermaid.carried;
@@ -147,6 +151,7 @@ const character_ops tf_mermaid = {
     .attacks_anywhere = attacks_anywhere,
     .basic_level = basic_level,
     .skills_are_basics = awakened,
+    .reaches_relic = reaches_relic,
     .reduce_damage = reduce_damage,
     .arrived = arrived,
     .unlock = unlock,

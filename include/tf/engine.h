@@ -10,6 +10,7 @@
 typedef struct {
     uint8_t player_count;  // 2, or 4 for two teams: players 0 and 2 against 1 and 3
     uint8_t character[TF_MAX_PLAYERS];  // four players need four different ones
+    bool relics;           // play with relic cards
     uint64_t seed;         // the same seed and the same answers give the same game
     const tf_listener* listener;
 } tf_setup;

@@ -192,16 +192,6 @@ void tf_choose_gain_basic(game* g, tf_step step, int32_t value) {
     if (value > 0) gain(g, me, (tf_card)value, is(g, me, TF_MAD_HATTER) && tf_metas(&g->players[me], WONDERLAND));
 }
 
-// a: farthest distance, b: cards drawn for passing the enemy
-bool tf_legal_glide(const game* g, tf_step step, int32_t value) {
-    return value >= -step.a && value <= step.a && tf_can_move_by(g, step.player, value);
-}
-void tf_choose_glide(game* g, tf_step step, int32_t value) {
-    int me = step.player, enemy = tf_enemy(g, me), side = tf_toward(g, me, enemy);
-    tf_move(g, me, g->players[me].cell + value, TF_BY_SKILL);
-    if (tf_same_lane(g, me, enemy) && tf_toward(g, me, enemy) != side) tf_draw(g, me, step.b);
-}
-
 // a: cards that may still be sent
 bool tf_legal_send_card(const game* g, tf_step step, int32_t value) {
     return value == 0 || tf_is_basic(tf_card_at(&g->players[step.player], value));

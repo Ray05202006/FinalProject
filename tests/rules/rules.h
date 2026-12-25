@@ -13,6 +13,7 @@ extern game g;
 void scene(int my_character, int enemy_character);
 // Players 0 and 2 against 1 and 3; 0 meets 1 in the first lane, 2 meets 3 in the second.
 void team_scene(int first, int second, int third, int fourth);
+void relic_scene(int my_character, int enemy_character);
 void stand(int my_cell, int enemy_cell);
 void give(int pid, tf_card card);
 void unlock(int pid, tf_card card);

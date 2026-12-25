@@ -14,7 +14,7 @@ void tf_run_start_turn(game* g, tf_step step) {
     const character_ops* ops = tf_ops(g, pid);
     g->turn_player = (int8_t)pid;
     g->turn_number++;
-    g->acted = false;
+    g->acted = g->relic_used = false;
     g->use = g->previous = (tf_use){.kind = TF_USE_NONE, .player = (int8_t)pid};
     tf_log(g, "── 第 %d 回合：玩家 %d（%s）──", g->turn_number, pid + 1, ops->name);
     if (ops->lasting)
@@ -78,6 +78,7 @@ static int player_for_seat(const game* g, int seat) {
 
 void tf_run_next_turn(game* g, tf_step step) {
     const character_ops* ops = tf_ops(g, step.player);
+    tf_refill_relics(g);
     if (g->players[step.player].life > 0 && ops->takes_another_turn && ops->takes_another_turn(g, step.player)) {
         tf_then(g, TF_DO_START_TURN, step.player, 0, 0, 0);
         return;

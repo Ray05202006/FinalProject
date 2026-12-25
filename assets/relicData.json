@@ -1,0 +1,75 @@
+{
+  "note": "The rules document says how relics work but not what the 50 cards do. These ten effects are our own, not those of the printed game. X is the level of the skill card that was discarded.",
+  "relics": [
+    {
+      "id": 177,
+      "key": "energy",
+      "name": "能量之泉",
+      "effect": "X為捨棄的技能牌等級：獲得X點能量",
+      "copies": 5
+    },
+    {
+      "id": 178,
+      "key": "shield",
+      "name": "護盾石碑",
+      "effect": "X為捨棄的技能牌等級：獲得X點防禦",
+      "copies": 5
+    },
+    {
+      "id": 179,
+      "key": "pages",
+      "name": "古書殘頁",
+      "effect": "X為捨棄的技能牌等級：抽取X張牌",
+      "copies": 5
+    },
+    {
+      "id": 180,
+      "key": "chalice",
+      "name": "治癒聖杯",
+      "effect": "X為捨棄的技能牌等級：恢復X點生命",
+      "copies": 5
+    },
+    {
+      "id": 181,
+      "key": "altar",
+      "name": "火焰祭壇",
+      "effect": "X為捨棄的技能牌等級：射程X 傷害X",
+      "copies": 5
+    },
+    {
+      "id": 182,
+      "key": "horn",
+      "name": "狂風號角",
+      "effect": "X為捨棄的技能牌等級：射程3 將對手擊退至多X格",
+      "copies": 5
+    },
+    {
+      "id": 183,
+      "key": "circle",
+      "name": "傳送法陣",
+      "effect": "X為捨棄的技能牌等級：向一個方向移動至多X格",
+      "copies": 5
+    },
+    {
+      "id": 184,
+      "key": "throne",
+      "name": "腐朽王座",
+      "effect": "X為捨棄的技能牌等級：射程3 將對手牌庫頂X張牌棄入棄牌堆",
+      "copies": 5
+    },
+    {
+      "id": 185,
+      "key": "flame",
+      "name": "淨化之火",
+      "effect": "X為捨棄的技能牌等級：可以移除手牌或棄牌堆中一張等級不高於X的牌",
+      "copies": 5
+    },
+    {
+      "id": 186,
+      "key": "mirror",
+      "name": "記憶之鏡",
+      "effect": "X為捨棄的技能牌等級：可以將棄牌堆中一張等級不高於X的基本牌加入手牌",
+      "copies": 5
+    }
+  ]
+}

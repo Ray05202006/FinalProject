@@ -160,6 +160,7 @@ bool tf_new_game(game* g, const tf_setup* setup) {
     for (int pid = 0; pid < g->player_count; pid++) deal(g, pid);
     for (int pid = 0; pid < g->player_count; pid++)
         if (tf_ops(g, pid)->set_up) tf_ops(g, pid)->set_up(g, pid);
+    if (setup->relics) tf_deal_relics(g);
     for (int seat = 0; seat < g->player_count; seat++)
         tf_then(g, TF_DO_OPENING_HAND, g->turn_order[seat], seat == 0 ? 4 : 6, 0, 0);
     tf_then(g, TF_DO_START_TURN, g->turn_player, 0, 0, 0);
@@ -215,8 +216,10 @@ tf_card tf_value_card(const game* g, int32_t value) {
     const player* p = &g->players[step.player];
     const player* enemy = &g->players[tf_enemy(g, step.player)];
     int index = (value < 0 ? -value : value) - 1;
+    if (step.kind == TF_MENU) return value == 11 ? g->relic[p->cell] : TF_NO_CARD;
     switch (STEPS[step.kind].choice) {
         case TF_CHOICE_CARD: return tf_card_at(p, value);
+        case TF_CHOICE_RELIC: return g->relic[index];
         case TF_CHOICE_BASIC: return value < 0 ? TF_NO_CARD : p->hand.at[index];
         case TF_CHOICE_ENEMY_DISCARD: return enemy->discard.at[index];
         case TF_CHOICE_OWN_DISCARD: return p->discard.at[index];
@@ -256,6 +259,8 @@ void tf_describe(const game* g, int32_t value, char* out, size_t cap) {
         snprintf(out, cap, "%s", value < 0 ? "左" : "右");
     } else if (choice == TF_CHOICE_CELL) {
         snprintf(out, cap, "第 %d 格", value);
+    } else if (choice == TF_CHOICE_RELIC) {
+        snprintf(out, cap, "第 %d 格：%s", value, tf_info(g->relic[index])->name);
     } else if (choice == TF_CHOICE_IDENTITY) {
         snprintf(out, cap, "%s", IDENTITY_NAMES[value]);
     } else if (value == 0) {
@@ -301,4 +306,5 @@ void tf_hide(game* g, int viewer, uint64_t seed) {
             tf_shuffle(g, &p->deck);
         }
     }
+    tf_shuffle(g, &g->relic_deck);
 }

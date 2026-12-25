@@ -59,7 +59,7 @@ static bool can_use_meta(const game* g, int pid, int index) {
 }
 
 // Anything but an action or a skill breaks the link to the one before it.
-static void did_something_else(game* g) {
+void tf_did_something_else(game* g) {
     g->acted = true;
     g->previous.kind = TF_USE_NONE;
 }
@@ -87,7 +87,7 @@ bool tf_legal_menu(const game* g, tf_step step, int32_t value) {
         case MENU_CHARACTER: return tf_ops(g, pid)->can_act && tf_ops(g, pid)->can_act(g, pid);
         case MENU_POISON: return hand_has(g, pid, is_poison);
         case MENU_END_TURN: return true;
-        case MENU_RELIC: return false;
+        case MENU_RELIC: return tf_can_use_relic(g, pid);
         case MENU_SWITCH_LANE: return tf_can_switch_lane(g, pid) && hand_has(g, pid, is_step);
     }
     return false;
@@ -109,11 +109,11 @@ void tf_choose_menu(game* g, tf_step step, int32_t value) {
         case MENU_BUY: tf_then(g, TF_BUY, pid, 0, 0, 0); break;
         case MENU_METAMORPHOSIS: tf_then(g, TF_USE_METAMORPHOSIS, pid, 0, 0, 0); break;
         case MENU_CHARACTER:
-            did_something_else(g);
+            tf_did_something_else(g);
             tf_ops(g, pid)->act(g, pid);
             break;
         case MENU_POISON: tf_then(g, TF_USE_POISON, pid, 0, 0, 0); break;
-        case MENU_RELIC: break;
+        case MENU_RELIC: tf_then(g, TF_PICK_RELIC, pid, 0, 0, 0); break;
         case MENU_SWITCH_LANE: tf_then(g, TF_SWITCH_LANE, pid, 0, 0, 0); break;
     }
     tf_then(g, TF_MENU, pid, 0, 0, 0);
@@ -261,7 +261,7 @@ void tf_choose_buy(game* g, tf_step step, int32_t value) {
     int pid = step.player;
     player* p = &g->players[pid];
     p->energy = (uint8_t)(p->energy - tf_supply_cost(g, pid, value));
-    did_something_else(g);
+    tf_did_something_else(g);
     tf_card card = (tf_card)value;
     if (value > 0) {
         g->supply[value]--;
@@ -282,7 +282,7 @@ bool tf_legal_use_poison(const game* g, tf_step step, int32_t value) {
 void tf_choose_use_poison(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
     tf_card card = tf_take(&g->players[step.player].hand, value - 1);
-    did_something_else(g);
+    tf_did_something_else(g);
     tf_log(g, "玩家 %d 使用 %s", step.player + 1, tf_info(card)->name);
     tf_remove_card(g, card);
     tf_lose_life(g, step.player, tf_info(card)->level);
@@ -294,7 +294,7 @@ bool tf_legal_use_metamorphosis(const game* g, tf_step step, int32_t value) {
 
 void tf_choose_use_metamorphosis(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
-    did_something_else(g);
+    tf_did_something_else(g);
     tf_ops(g, step.player)->use_metamorphosis(g, step.player, value - 1);
 }
 
@@ -304,7 +304,7 @@ bool tf_legal_switch_lane(const game* g, tf_step step, int32_t value) {
 
 void tf_choose_switch_lane(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
-    did_something_else(g);
+    tf_did_something_else(g);
     tf_discard_hand_card(g, step.player, value - 1);
     if (g->players[step.player].life > 0) tf_switch_lane(g, g->players[step.player].team);
 }
@@ -362,6 +362,16 @@ void tf_choose_keep_revealed(game* g, tf_step step, int32_t value) {
         tf_to_discard(g, step.a, card);
     }
     if (g->revealed.size > 0) tf_then(g, TF_KEEP_REVEALED, step.player, step.a, 0, 0);
+}
+
+// a: farthest distance, b: cards drawn for passing the enemy
+bool tf_legal_glide(const game* g, tf_step step, int32_t value) {
+    return value >= -step.a && value <= step.a && tf_can_move_by(g, step.player, value);
+}
+void tf_choose_glide(game* g, tf_step step, int32_t value) {
+    int me = step.player, enemy = tf_enemy(g, me), side = tf_toward(g, me, enemy);
+    tf_move(g, me, g->players[me].cell + value, TF_BY_SKILL);
+    if (tf_same_lane(g, me, enemy) && tf_toward(g, me, enemy) != side) tf_draw(g, me, step.b);
 }
 
 // ---------------------------------------------------------------- effects that wait for earlier ones

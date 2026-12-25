@@ -52,6 +52,12 @@ size_t dump_game(const game* g, char* out, size_t cap) {
     put_pile(&w, "removed", &g->removed);
     put_pile(&w, "revealed", &g->revealed);
     put_pile(&w, "shown", &g->shown);
+    if (g->relics) {
+        put(&w, " relics=");
+        for (int cell = 0; cell < g->cells; cell++) put(&w, cell ? ",%d" : "%d", g->relic[cell]);
+        put_pile(&w, "relicdeck", &g->relic_deck);
+        put_pile(&w, "relicdiscard", &g->relic_discard);
+    }
     put(&w, " rng=%016llx\n", (unsigned long long)g->rng);
     for (int pid = 0; pid < g->player_count; pid++) put_player(&w, g, pid);
     return w.length;
@@ -68,6 +74,9 @@ void count_cards(const game* g, int count[TF_CARD_COUNT]) {
     for (int card = 1; card <= TF_BASIC_CARDS; card++) count[card] += g->supply[card];
     count_pile(&g->removed, count);
     count_pile(&g->revealed, count);
+    count_pile(&g->relic_deck, count);
+    count_pile(&g->relic_discard, count);
+    for (int cell = 0; cell < g->cells; cell++) count[g->relic[cell]]++;
     for (int pid = 0; pid < g->player_count; pid++) {
         const player* p = &g->players[pid];
         const tf_pile* piles[] = {&p->hand,          &p->deck,      &p->discard,   &p->play,      &p->snow_white.poison,

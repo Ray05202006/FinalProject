@@ -26,6 +26,7 @@ static int menu_weight(const game* g, int me, int32_t value) {
         case 7: return 3;
         case 8: return 10;
         case 9: return 3;
+        case 11: return 15;
         case 12: return tf_same_lane(g, me, tf_enemy(g, me)) ? 1 : 12;
         default: return 1;
     }
@@ -132,6 +133,7 @@ static bool is_way_back(const game* g, int32_t value) {
         case TF_BUY:
         case TF_USE_POISON:
         case TF_USE_METAMORPHOSIS:
+        case TF_USE_RELIC:
         case TF_SWITCH_LANE:
         case TF_TENTACLE_FUEL: return true;
         case TF_PLAY_BASIC: return g->steps[g->step_count - 1].a == 0;
