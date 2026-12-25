@@ -11,11 +11,13 @@ enum {
     DAYDREAM = CARD_SLEEPING_BEAUTY_ULTIMATE_2,
     BLOODLINE = CARD_SLEEPING_BEAUTY_ULTIMATE_3,
     AWAKEN_LIMIT = 6,
+    DAYDREAM_CARDS = 6,
 };
 
 static void turn_start(game* g, int me) {
     player* p = &g->players[me];
-    p->sleeping_beauty.daydream = p->sleeping_beauty.bled = p->sleeping_beauty.gifted = false;
+    p->sleeping_beauty.bled = p->sleeping_beauty.gifted = false;
+    p->sleeping_beauty.daydream = 0;
     p->sleeping_beauty.burst_count = 0;
 }
 
@@ -76,7 +78,9 @@ static void hurt(game* g, int me, int source, int lost) {
             tf_log(g, "睡美人進入覺醒狀態");
         }
     }
-    if (p->sleeping_beauty.daydream) tf_draw(g, me, tf_min(6, lost));
+    int cards = tf_min(p->sleeping_beauty.daydream, lost);
+    p->sleeping_beauty.daydream = (uint8_t)(p->sleeping_beauty.daydream - cards);
+    tf_draw(g, me, cards);
 }
 
 static void spend_tokens(game* g, int me, int count) {
@@ -94,7 +98,7 @@ static void ultimate(game* g, int me, tf_card card) {
         p->sleeping_beauty.tokens = (uint8_t)(p->sleeping_beauty.tokens + 3);
         if (!p->sleeping_beauty.awake) tf_then(g, TF_WAKE_UP, me, 0, 0, 0);
     } else if (card == DAYDREAM) {
-        p->sleeping_beauty.daydream = true;
+        p->sleeping_beauty.daydream = DAYDREAM_CARDS;
         tf_make_lasting(g, me);
     } else {
         tf_heal(g, me, p->sleeping_beauty.tokens);

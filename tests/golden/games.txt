@@ -342,7 +342,7 @@ easy 2 0 1 winner=1 turns=21 steps=277 hash=7faf828595d3d051
 easy 2 0 2 winner=1 turns=29 steps=342 hash=4f5fbee0ff8b6910
 easy 2 1 1 winner=1 turns=15 steps=179 hash=cba3ecfcb3949761
 easy 2 1 2 winner=1 turns=30 steps=360 hash=ad9f89f73c678d93
-easy 2 2 1 winner=0 turns=14 steps=194 hash=4bf0817ced65a9fe
+easy 2 2 1 winner=1 turns=15 steps=201 hash=cac8acf9a625d8aa
 easy 2 2 2 winner=0 turns=16 steps=221 hash=4e4f59f2a2e6ac85
 easy 2 3 1 winner=1 turns=29 steps=310 hash=5fd39aedaf2febee
 easy 2 3 2 winner=1 turns=29 steps=361 hash=628aa9c7340d9103
