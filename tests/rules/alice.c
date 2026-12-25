@@ -45,6 +45,18 @@ static void enemy_shows_cards(void) {
     answer(TF_BECOME, 1);
     CHECK_EQUAL(ME->alice.identity, TF_RED_QUEEN);
     CHECK_LOSS(FOE, 1 + 2 * 2);
+
+    // Off With Her Head may bring the copy into her hand.
+    unlock(0, CARD_ALICE_META_ATTACK);
+    for (int yes = 0; yes < 2; yes++) {
+        ME->hand.size = 0;
+        play_skill(CARD_ALICE_ATTACK_1, CARD_ATTACK_1);
+        answer(TF_SHOW_CARD, 1);
+        answer(TF_SHOW_CARD, 0);
+        answer(TF_COPY_SHOWN, 1);
+        answer(TF_APPLY_EFFECT, yes);
+        CHECK_EQUAL(ME->hand.size, yes);
+    }
 }
 
 static void trick_swaps_a_basic_card(void) {
@@ -58,6 +70,7 @@ static void trick_swaps_a_basic_card(void) {
     CHECK(!tf_is_legal(&g, 0));
     CHECK(!tf_is_legal(&g, CARD_ATTACK_3));
     answer(TF_GAIN_BASIC, CARD_ATTACK_2);
+    answer(TF_APPLY_EFFECT, 1);
     CHECK_EQUAL(ME->hand.at[0], CARD_ATTACK_2);
 }
 
@@ -69,10 +82,15 @@ static void higher_tricks_swap_more_cards(void) {
     play_skill(CARD_ALICE_DEFENSE_3, CARD_DEFENSE_3);
     for (int i = 0; i < 3; i++) answer(TF_REMOVE_BASIC, 1);
     CHECK_EQUAL(ME->hand.size, 1);
-    for (int i = 0; i < 3; i++) answer(TF_GAIN_BASIC, CARD_ATTACK_3);
-    CHECK_EQUAL(tf_state(&g), TF_MENU);
     // Wonderland brings only one of them into the hand.
+    answer(TF_GAIN_BASIC, CARD_ATTACK_3);
+    answer(TF_APPLY_EFFECT, 0);
+    answer(TF_GAIN_BASIC, CARD_MOVE_3);
+    answer(TF_APPLY_EFFECT, 1);
+    answer(TF_GAIN_BASIC, CARD_ATTACK_3);
+    CHECK_EQUAL(tf_state(&g), TF_MENU);
     CHECK_EQUAL(ME->hand.size, 2);
+    CHECK_EQUAL(ME->hand.at[1], CARD_MOVE_3);
     CHECK_EQUAL(ME->discard.size, 2);
 
     // She may stop earlier and gets as many cards as she gave.
@@ -80,6 +98,7 @@ static void higher_tricks_swap_more_cards(void) {
     answer(TF_REMOVE_BASIC, 1);
     answer(TF_REMOVE_BASIC, 0);
     answer(TF_GAIN_BASIC, CARD_MOVE_1);
+    answer(TF_APPLY_EFFECT, 0);
     CHECK_EQUAL(tf_state(&g), TF_MENU);
 }
 
@@ -104,6 +123,7 @@ static void all_mad_here_needs_a_move_action(void) {
     CHECK_EQUAL(ME->hand.size, 1);  // from the skill itself
     play_action(3, CARD_MOVE_1);
     answer(TF_MOVE_DIRECTION, -1);
+    answer(TF_APPLY_EFFECT, 1);
     CHECK_EQUAL(ME->hand.size, 2);
 }
 

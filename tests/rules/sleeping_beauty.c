@@ -43,6 +43,7 @@ static void awake_she_spends_tokens_and_cannot_defend(void) {
     unlock(0, CARD_SLEEPING_BEAUTY_META_MOVE);
     play_skill(CARD_SLEEPING_BEAUTY_MOVE_2, CARD_MOVE_1);
     answer(TF_SPEND_AWAKEN, 3);
+    answer(TF_APPLY_EFFECT, 1);
     CHECK_LOSS(FOE, 4);
     CHECK_EQUAL(FOE->cell, 4);
     CHECK_EQUAL(ME->defense, 2);

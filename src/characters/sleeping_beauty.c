@@ -52,11 +52,21 @@ static void skill(game* g, int me, const tf_use* use) {
             p->sleeping_beauty.burst_count++;
             break;
         default:
-            if (tf_metas(p, MENTAL_BARRIER)) tf_gain_defense(g, me, use->level);
+            if (tf_metas(p, MENTAL_BARRIER)) tf_offer(g, me, MENTAL_BARRIER, use->level);
             tf_then(g, TF_DO_PULL, me, use->o, 0, 0);
             tf_strike(g, me, use->level + 1, strength);
             break;
     }
+}
+
+static bool can_apply(const game* g, int me, tf_card card, int x) {
+    (void)card;
+    (void)x;
+    return g->players[me].defense < g->players[me].max_defense;
+}
+static void apply(game* g, int me, tf_card card, int x) {
+    (void)card;
+    tf_gain_defense(g, me, x);
 }
 
 static void after_use(game* g, int me) {
@@ -130,6 +140,8 @@ const character_ops tf_sleeping_beauty = {
     .before_use = before_use,
     .skill = skill,
     .after_use = after_use,
+    .can_apply = can_apply,
+    .apply = apply,
     .hurt = hurt,
     .ultimate = ultimate,
     .unlock = unlock,

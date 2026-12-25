@@ -88,6 +88,7 @@ static void she_answers_when_the_card_is_done(void) {
     give(1, CARD_LITTLE_RED_HOOD_ATTACK_3);
     play_skill(CARD_MULAN_ATTACK_1, CARD_ATTACK_1);
     answer(TF_SWITCH_SIDE, 0);
+    answer(TF_DISCARD_AT_EDGE, 1);
     CHECK_EQUAL(FOE->hand.size, 0);
     CHECK_LOSS(FOE, 2);
 }

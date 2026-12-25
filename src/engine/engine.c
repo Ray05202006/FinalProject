@@ -220,6 +220,7 @@ tf_card tf_value_card(const game* g, int32_t value) {
     const player* p = &g->players[step.player];
     const player* enemy = &g->players[tf_enemy(g, step.player)];
     int index = (value < 0 ? -value : value) - 1;
+    if (step.kind == TF_APPLY_EFFECT) return (tf_card)step.a;
     if (step.kind == TF_MENU) return value == 11 ? g->relic[p->cell] : TF_NO_CARD;
     switch (STEPS[step.kind].choice) {
         case TF_CHOICE_CARD: return tf_card_at(p, value);
@@ -257,6 +258,8 @@ void tf_describe(const game* g, int32_t value, char* out, size_t cap) {
         snprintf(out, cap, "%s", value == 8 && act_name ? act_name : MENU_NAMES[value]);
     } else if (choice == TF_CHOICE_YES_NO) {
         snprintf(out, cap, "%s", value ? "是" : "否");
+    } else if (choice == TF_CHOICE_EFFECT) {
+        snprintf(out, cap, "%s：%s", tf_info((tf_card)step.a)->name, value ? "發動" : "不發動");
     } else if (choice == TF_CHOICE_AMOUNT) {
         snprintf(out, cap, "%d", value);
     } else if (choice == TF_CHOICE_DISTANCE && value != 0) {

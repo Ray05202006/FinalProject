@@ -34,7 +34,7 @@ tests/             規則測試、畫面測試、對局測試
 要新增一個效果：
 
 1. 在 `src/characters/` 的角色檔案裡，從 `skill`、`ultimate` 或其他欄位開始寫。
-2. 需要玩家決定時，在 `steps.h` 加一個 row，並寫出 `tf_legal_xxx` 和 `tf_choose_xxx`。
+2. 需要玩家決定時，在 `steps.h` 加一個 row，並寫出 `tf_legal_xxx` 和 `tf_choose_xxx`。只問一張牌「可以」做的事要不要做時，用 `tf_offer`，再填 `can_apply` 和 `apply`。
 3. 在 `tests/rules/` 對照規則文件加上檢查。
 4. 這會改變對局結果，所以執行 `make record-golden`，並在 commit message 說明。
 

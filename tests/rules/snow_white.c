@@ -7,6 +7,8 @@ static void attack_mills_and_coffin_poisons(void) {
     play_skill(CARD_SNOW_WHITE_ATTACK_2, CARD_ATTACK_1);
     CHECK_LOSS(FOE, 3);
     CHECK_EQUAL(FOE->deck.size, deck - 2);
+    CHECK_EQUAL(tf_value_card(&g, 1), CARD_SNOW_WHITE_META_ATTACK);
+    answer(TF_APPLY_EFFECT, 1);
     CHECK_EQUAL(FOE->discard.at[FOE->discard.size - 1], CARD_POISON_1);
     int discard = FOE->discard.size;
     play_action(1, CARD_ATTACK_1);
@@ -47,7 +49,18 @@ static void passing_poisons(void) {
     unlock(0, CARD_SNOW_WHITE_META_MOVE);
     play_action(3, CARD_MOVE_2);
     answer(TF_MOVE_DIRECTION, 1);
+    answer(TF_APPLY_EFFECT, 1);
     CHECK_EQUAL(FOE->discard.size, 1);
+    play_action(3, CARD_MOVE_2);
+    answer(TF_MOVE_DIRECTION, -1);
+    answer(TF_APPLY_EFFECT, 0);
+    CHECK_EQUAL(FOE->discard.size, 1);
+
+    // Nothing is asked once the poison has run out.
+    ME->snow_white.poison.size = 0;
+    play_action(3, CARD_MOVE_2);
+    answer(TF_MOVE_DIRECTION, 1);
+    CHECK_EQUAL(tf_state(&g), TF_MENU);
 }
 
 static void poison_hurts_whenever_it_is_discarded(void) {

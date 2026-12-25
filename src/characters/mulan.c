@@ -31,7 +31,7 @@ static void skill(game* g, int me, const tf_use* use) {
     switch (use->slot) {
         case TF_ATTACK:
             tf_then(g, TF_SWITCH_SIDE, me, 0, 0, 0);
-            tf_then(g, TF_DO_DISCARD_AT_EDGE, me, 0, 0, 0);
+            tf_then(g, TF_DISCARD_AT_EDGE, me, 0, 0, 0);
             tf_strike(g, me, 1, use->level + use->o + use->bonus);
             break;
         case TF_DEFENSE:
@@ -41,7 +41,7 @@ static void skill(game* g, int me, const tf_use* use) {
         default:
             tf_then(g, TF_DO_PUSH_BACK, me, use->o, 0, 0);
             tf_then(g, TF_STEP_BESIDE, me, 0, 0, 0);
-            tf_then(g, TF_DO_DISCARD_AT_EDGE, me, 0, 0, 0);
+            tf_then(g, TF_DISCARD_AT_EDGE, me, 0, 0, 0);
             tf_strike(g, me, 1, use->level);
             break;
     }
@@ -98,13 +98,17 @@ const character_ops tf_mulan = {
     .status = status,
 };
 
-// An enemy at the edge of the board loses a random hand card.
-void tf_run_discard_at_edge(game* g, tf_step step) {
-    int enemy = tf_enemy(g, step.player), cards = g->players[enemy].hand.size;
-    if (tf_at_edge(g, enemy) && cards > 0) tf_discard_hand_card(g, enemy, (int)tf_random(g, (uint32_t)cards));
-}
-
 // ---------------------------------------------------------------- decisions
+
+bool tf_legal_discard_at_edge(const game* g, tf_step step, int32_t value) {
+    int enemy = tf_enemy(g, step.player);
+    return value == 0 || (tf_at_edge(g, enemy) && g->players[enemy].hand.size > 0);
+}
+void tf_choose_discard_at_edge(game* g, tf_step step, int32_t value) {
+    if (value == 0) return;
+    int enemy = tf_enemy(g, step.player);
+    tf_discard_hand_card(g, enemy, (int)tf_random(g, g->players[enemy].hand.size));
+}
 
 bool tf_legal_spend_ki(const game* g, tf_step step, int32_t value) {
     return value <= g->players[step.player].mulan.ki;

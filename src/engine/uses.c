@@ -182,6 +182,18 @@ void tf_run_resolve_ultimate(game* g, tf_step step) {
     g->previous.kind = TF_USE_NONE;
 }
 
+void tf_offer(game* g, int pid, tf_card card, int x) { tf_then(g, TF_APPLY_EFFECT, pid, card, x, 0); }
+
+// a: the card, b: x of the character's functions
+bool tf_legal_apply_effect(const game* g, tf_step step, int32_t value) {
+    return value == 0 || tf_ops(g, step.player)->can_apply(g, step.player, (tf_card)step.a, step.b);
+}
+void tf_choose_apply_effect(game* g, tf_step step, int32_t value) {
+    if (value == 0) return;
+    tf_log(g, "玩家 %d 發動 %s", step.player + 1, tf_info((tf_card)step.a)->name);
+    tf_ops(g, step.player)->apply(g, step.player, (tf_card)step.a, step.b);
+}
+
 void tf_run_use_done(game* g, tf_step step) {
     if (tf_ops(g, step.player)->after_use) tf_ops(g, step.player)->after_use(g, step.player);
     g->previous = g->use;

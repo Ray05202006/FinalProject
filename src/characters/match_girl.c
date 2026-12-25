@@ -42,7 +42,7 @@ static void plant(game* g, int me, int count) {
 
 static void before_use(game* g, int me) {
     if (g->use.kind == TF_USE_ULTIMATE || g->use.slot != TF_ATTACK) return;
-    if (tf_metas(&g->players[me], PAINFUL_RITUAL)) g->use.bonus = (int16_t)(g->use.bonus + take_back(g, me, 1) * 2);
+    if (tf_metas(&g->players[me], PAINFUL_RITUAL)) tf_offer(g, me, PAINFUL_RITUAL, 0);
     if (g->use.kind == TF_USE_SKILL) tf_then(g, TF_BOOST, me, 0, 0, 0);
 }
 
@@ -52,7 +52,7 @@ static void skill(game* g, int me, const tf_use* use) {
         case TF_DEFENSE:
             tf_gain_defense(g, me, 1);
             tf_then(g, TF_TRADE_LIFE, me, use->level, 0, 0);
-            if (tf_metas(&g->players[me], INDULGENT_DESIRE)) tf_then(g, TF_DO_DRAW, me, take_back(g, me, 1), 0, 0);
+            if (tf_metas(&g->players[me], INDULGENT_DESIRE)) tf_offer(g, me, INDULGENT_DESIRE, 0);
             break;
         default:
             tf_then(g, TF_RECYCLE_MATCHES, me, use->o, use->level, 0);
@@ -64,8 +64,21 @@ static void skill(game* g, int me, const tf_use* use) {
 static void hurt(game* g, int me, int source, int lost) {
     (void)lost;
     if (source == me || !tf_metas(&g->players[me], DEVILS_GAZE)) return;
-    take_back(g, me, 1);
+    tf_offer(g, me, DEVILS_GAZE, 0);
     tf_then(g, TF_DRIFT, me, 0, 0, 0);
+}
+
+// All three effects take one match back; two of them give something for it.
+static bool can_apply(const game* g, int me, tf_card card, int x) {
+    (void)card;
+    (void)x;
+    return tf_count(&g->players[tf_enemy(g, me)].discard, CARD_MATCH) > 0;
+}
+static void apply(game* g, int me, tf_card card, int x) {
+    (void)x;
+    take_back(g, me, 1);
+    if (card == PAINFUL_RITUAL) g->use.bonus = (int16_t)(g->use.bonus + 2);
+    if (card == INDULGENT_DESIRE) tf_draw(g, me, 1);
 }
 
 static bool can_act(const game* g, int me) {
@@ -134,6 +147,8 @@ const character_ops tf_match_girl = {
     .before_use = before_use,
     .skill = skill,
     .hurt = hurt,
+    .can_apply = can_apply,
+    .apply = apply,
     .can_act = can_act,
     .act = act,
     .act_name = "放置火柴",

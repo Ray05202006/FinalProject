@@ -28,6 +28,7 @@ enum tf_choice {
     TF_CHOICE_SHOWN,
     TF_CHOICE_REVEALED,     // a card lifted from a deck
     TF_CHOICE_YES_NO,
+    TF_CHOICE_EFFECT,       // 1 applies the effect of a card
     TF_CHOICE_AMOUNT,
     TF_CHOICE_DISTANCE,     // negative is left
     TF_CHOICE_SIDE,         // -1 left, 1 right
@@ -67,6 +68,7 @@ enum tf_choice {
     X(TRIM, trim, CARD, -255, 255, "選擇要移除的手牌或棄牌")                                             \
     X(SEEK, seek, CARD_KIND, 0, TF_CARD_COUNT - 1, "從牌庫找一張牌加入手牌")                             \
     X(SELL, sell, CARD, 0, 255, "選擇要移除的手牌，之後抽相同數量的牌")                                  \
+    X(APPLY_EFFECT, apply_effect, EFFECT, 0, 1, "要發動這張牌的效果嗎？")                                 \
     /* Little Red Riding Hood */                                                                         \
     X(OVERLOAD, overload, CARD, 0, 255, "過載燃燒：棄一張技能牌增加傷害")                                \
     X(SENSE, sense, CARD, 0, 255, "變異感應：棄一張技能牌增加射程")                                      \
@@ -96,6 +98,7 @@ enum tf_choice {
     X(SWITCH_SIDE, switch_side, YES_NO, 0, 1, "將對手放到你的另一側？")                                  \
     X(REDRAW, redraw, CARD, 0, 255, "主宰命運：棄一張手牌再抽一張")                                      \
     X(KI_GUARD, ki_guard, CARD, 0, 255, "棄一張防禦牌或通用牌來減少傷害並獲得氣")                        \
+    X(DISCARD_AT_EDGE, discard_at_edge, YES_NO, 0, 1, "對手在場地邊緣，隨機棄掉他的一張手牌？")          \
     /* Kaguya */                                                                                         \
     X(PURGE, purge, CARD, -255, 255, "失去 1 點生命來移除一張手牌或棄牌")                                \
     X(RETALIATE, retaliate, CARD, 0, 255, "棄一張攻擊牌或通用牌來反擊，之後抽一張牌")                    \
@@ -145,7 +148,6 @@ enum tf_choice {
     X(STRIKE, strike)                         \
     X(PUSH_BACK, push_back)                   \
     X(PULL, pull)                             \
-    X(DISCARD_AT_EDGE, discard_at_edge)       \
     X(ALICE_STRIKE, alice_strike)             \
     X(TIDE, tide)
 

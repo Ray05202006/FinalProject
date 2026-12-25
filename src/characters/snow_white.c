@@ -51,7 +51,19 @@ static void skill(game* g, int me, const tf_use* use) {
 
 static void after_use(game* g, int me) {
     if (g->use.slot == TF_ATTACK && g->use.dealt >= 2 && tf_metas(&g->players[me], CRYSTAL_COFFIN))
-        poison_discard(g, me, 1);
+        tf_offer(g, me, CRYSTAL_COFFIN, 0);
+}
+
+// Both effects put one poison card into the enemy's discard pile.
+static bool can_apply(const game* g, int me, tf_card card, int x) {
+    (void)card;
+    (void)x;
+    return g->players[me].snow_white.poison.size > 0 && g->players[tf_enemy(g, me)].life > 0;
+}
+static void apply(game* g, int me, tf_card card, int x) {
+    (void)card;
+    (void)x;
+    poison_discard(g, me, 1);
 }
 
 static void enemy_discarded(game* g, int me, int enemy, tf_card card, bool from_hand) {
@@ -62,7 +74,7 @@ static void enemy_discarded(game* g, int me, int enemy, tf_card card, bool from_
 
 static void passed(game* g, int me, int mover, tf_move_reason reason) {
     (void)mover;
-    if (reason == TF_BY_ACTION && tf_metas(&g->players[me], TOXIC_ECLIPSE)) poison_discard(g, me, 1);
+    if (reason == TF_BY_ACTION && tf_metas(&g->players[me], TOXIC_ECLIPSE)) tf_offer(g, me, TOXIC_ECLIPSE, 0);
 }
 
 static void ultimate(game* g, int me, tf_card card) {
@@ -100,6 +112,8 @@ const character_ops tf_snow_white = {
     .after_use = after_use,
     .enemy_discarded = enemy_discarded,
     .passed = passed,
+    .can_apply = can_apply,
+    .apply = apply,
     .ultimate = ultimate,
     .defeated = defeated,
     .status = status,
