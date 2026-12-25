@@ -36,10 +36,19 @@ make
 
 同樣的 `--seed` 和同樣的選擇會得到同一局。
 
+## 在瀏覽器裡玩
+
+```sh
+make serve-web       # 需要 python3 和 Node.js 22 以上，網址是 http://127.0.0.1:8080/
+```
+
+網頁使用同一個引擎，部署到 Cloudflare 的方法在 [web/README.md](web/README.md)。
+
 ## 開發
 
 ```sh
 make verify          # 規則測試、畫面測試、1040 局完整對局，需要 python3
+make verify-web      # 網頁的測試，需要 Node.js 和 Chromium
 make install-hooks   # 之後每次 commit 都會先跑 make verify
 ```
 

@@ -7,6 +7,7 @@ src/characters/    每個角色一個檔案
 src/data/          由 tools/gen_cards.py 產生的卡牌表
 src/ai/            bot，只使用 include/tf/ 的介面
 src/ui/tui/        終端機畫面，只使用 include/tf/ 的介面
+web/               網頁，同一個引擎編成 WebAssembly，見 web/README.md
 tests/             規則測試、畫面測試、對局測試
 ```
 
