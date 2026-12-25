@@ -51,4 +51,11 @@ int tf_supply_left(const game* g, int pid, int supply);
 tf_card tf_supply_top(const game* g, int pid, int supply);
 int tf_supply_cost(const game* g, int pid, int supply);
 
+// The supplies that the opponents of a player buy from. The basic cards keep
+// their numbers; the skill supplies count on from -1 with each opponent.
+int tf_enemy_supply(int owner, int supply);
+bool tf_is_enemy_supply(const game* g, int pid, int number);
+tf_card tf_enemy_supply_top(const game* g, int pid, int number);
+void tf_enemy_supply_name(const game* g, int pid, int number, char* out, size_t cap);
+
 #endif

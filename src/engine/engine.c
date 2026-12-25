@@ -192,6 +192,7 @@ tf_card tf_value_card(const game* g, int32_t value) {
         case TF_CHOICE_METAMORPHOSIS: return p->metamorphosis.at[index];
         case TF_CHOICE_SHOWN: return g->shown.at[index];
         case TF_CHOICE_SUPPLY: return tf_supply_top(g, step.player, value);
+        case TF_CHOICE_ENEMY_SUPPLY: return tf_enemy_supply_top(g, step.player, value);
         case TF_CHOICE_SKILL_SUPPLY: return tf_supply_top(g, step.player, -value);
         default: return TF_NO_CARD;
     }
@@ -234,8 +235,11 @@ void tf_describe(const game* g, int32_t value, char* out, size_t cap) {
     } else if (choice == TF_CHOICE_TENTACLE) {
         snprintf(out, cap, "第 %d 格的觸手", p->mermaid.tentacle[index] + 1);
     } else if (choice == TF_CHOICE_TOKEN) {
-        snprintf(out, cap, "%s上的%s色命運", tf_supply_name(p->scheherazade.token_at[index]),
-                 p->scheherazade.token_red[index] ? "紅" : "藍");
+        char supply[64];
+        tf_enemy_supply_name(g, step.player, p->scheherazade.token_at[index], supply, sizeof(supply));
+        snprintf(out, cap, "%s上的%s色命運", supply, p->scheherazade.token_red[index] ? "紅" : "藍");
+    } else if (choice == TF_CHOICE_ENEMY_SUPPLY) {
+        tf_enemy_supply_name(g, step.player, value, out, cap);
     } else {
         snprintf(out, cap, "%s%s", choice == TF_CHOICE_CARD && value < 0 ? "棄牌堆 " : "",
                  tf_info(tf_value_card(g, value))->name);

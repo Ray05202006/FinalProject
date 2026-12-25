@@ -88,7 +88,7 @@ typedef struct {
     void (*enemy_used)(game* g, int me, int enemy, tf_card card);
     void (*enemy_before_draw)(game* g, int me, int enemy);
     bool (*blocks_basic)(const game* g, int me, tf_card card, enum tf_slot slot);
-    int (*buy_surcharge)(const game* g, int me, int supply);
+    int (*buy_surcharge)(const game* g, int me, int enemy, int supply);
     void (*enemy_bought)(game* g, int me, int enemy, int supply);
 
     void (*status)(const game* g, int me, char* out, size_t cap);

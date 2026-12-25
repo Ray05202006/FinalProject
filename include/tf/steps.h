@@ -21,6 +21,7 @@ enum tf_choice {
     TF_CHOICE_ULTIMATE,
     TF_CHOICE_METAMORPHOSIS,
     TF_CHOICE_SUPPLY,
+    TF_CHOICE_ENEMY_SUPPLY, // a supply that the opponents buy from
     TF_CHOICE_SKILL_SUPPLY,
     TF_CHOICE_SHOWN,
     TF_CHOICE_YES_NO,
@@ -103,10 +104,10 @@ enum tf_choice {
     X(EXECUTE, execute, CARD, 0, 255, "獲准極刑：棄移動牌或通用牌來移動對手")                            \
     X(SPEND_COMBO, spend_combo, AMOUNT, 0, TF_MAX_COMBO, "花費幾個連擊 TOKEN？")                         \
     /* Scheherazade */                                                                                   \
-    X(PLACE_TOKEN, place_token, SUPPLY, TF_SUPPLY_FIRST, TF_SUPPLY_LAST, "選擇命運 TOKEN 要放的牌庫")    \
+    X(PLACE_TOKEN, place_token, ENEMY_SUPPLY, -TF_SLOT_COUNT * 2, TF_SUPPLY_LAST, "選擇命運 TOKEN 要放的牌庫") \
     X(FLIP_TOKEN, flip_token, TOKEN, 0, TF_MAX_DESTINY, "選擇要翻成紅色的命運 TOKEN")                    \
     X(MOVE_TOKEN, move_token, TOKEN, 0, TF_MAX_DESTINY, "選擇要移動的命運 TOKEN")                        \
-    X(ERASE_SUPPLY, erase_supply, SUPPLY, TF_SUPPLY_FIRST, TF_SUPPLY_LAST, "選擇一個帶有命運 TOKEN 的牌庫")
+    X(ERASE_SUPPLY, erase_supply, ENEMY_SUPPLY, -TF_SLOT_COUNT * 2, TF_SUPPLY_LAST, "選擇一個帶有命運 TOKEN 的牌庫")
 
 // X(NAME, name): steps without a choice
 #define TF_AUTOMATIC(X)                       \

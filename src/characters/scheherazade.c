@@ -12,11 +12,16 @@ enum {
     OPENING_TOKENS = 3,
 };
 
+// Tokens lie on supplies as tf_enemy_supply numbers them.
 static int tokens_on(const game* g, int me, int supply) {
     const player* p = &g->players[me];
     int count = 0;
     for (int i = 0; i < p->scheherazade.token_count; i++) count += p->scheherazade.token_at[i] == supply;
     return supply == 0 ? 0 : count;
+}
+
+static int supply_of(const game* g, int owner, tf_card card) {
+    return tf_enemy_supply(owner, tf_supply_of(g, owner, card));
 }
 
 // A token of the given colour on the supply, or -1.
@@ -77,7 +82,7 @@ static void skill(game* g, int me, const tf_use* use) {
             if (!tf_strike(g, me, use->level, use->level)) break;
             reveal(g, me, use->o);
             for (int i = 0; i < g->revealed.size; i++) {
-                int token = find_token(g, me, tf_supply_of(g, enemy, g->revealed.at[i]), false);
+                int token = find_token(g, me, supply_of(g, enemy, g->revealed.at[i]), false);
                 if (token >= 0) p->scheherazade.token_red[token] = true;
             }
             tf_then(g, TF_KEEP_REVEALED, me, enemy, 0, 0);
@@ -107,7 +112,7 @@ static void enemy_before_draw(game* g, int me, int enemy) {
     reveal(g, me, 2);
     while (g->revealed.size > 0) {
         tf_card card = tf_take_top(&g->revealed);
-        int tokens = tokens_on(g, me, tf_supply_of(g, enemy, card));
+        int tokens = tokens_on(g, me, supply_of(g, enemy, card));
         if (tokens > 0) {
             tf_lose_life(g, enemy, tokens);
             tf_to_discard(g, enemy, card);
@@ -118,17 +123,18 @@ static void enemy_before_draw(game* g, int me, int enemy) {
 }
 
 // While one of her nets lasts, every token on a supply makes it more expensive.
-static int buy_surcharge(const game* g, int me, int supply) {
+static int buy_surcharge(const game* g, int me, int enemy, int supply) {
     const player* p = &g->players[me];
     for (int i = 0; i < p->lasting_count; i++)
-        if (tf_info(p->lasting[i].card)->type == TF_CARD_SKILL_DEFENSE) return tokens_on(g, me, supply);
+        if (tf_info(p->lasting[i].card)->type == TF_CARD_SKILL_DEFENSE) return tokens_on(g, me, tf_enemy_supply(enemy, supply));
     return 0;
 }
 
 static void enemy_bought(game* g, int me, int enemy, int supply) {
     player* p = &g->players[me];
-    if (tf_metas(p, REWRITTEN_DESIRE)) tf_lose_life(g, enemy, tokens_on(g, me, supply));
-    int token = find_token(g, me, supply, true);
+    int number = tf_enemy_supply(enemy, supply);
+    if (tf_metas(p, REWRITTEN_DESIRE)) tf_lose_life(g, enemy, tokens_on(g, me, number));
+    int token = find_token(g, me, number, true);
     if (token >= 0) p->scheherazade.token_red[token] = false;
 }
 
@@ -141,9 +147,11 @@ static bool unlock(game* g, int me, tf_card card) {
 static void status(const game* g, int me, char* out, size_t cap) {
     const player* p = &g->players[me];
     int length = snprintf(out, cap, "命運：");
-    for (int i = 0; i < p->scheherazade.token_count && p->scheherazade.token_at[i]; i++)
-        length += snprintf(out + length, cap - (size_t)length, "%s%s ", tf_supply_name(p->scheherazade.token_at[i]),
-                           p->scheherazade.token_red[i] ? "（紅）" : "（藍）");
+    for (int i = 0; i < p->scheherazade.token_count && p->scheherazade.token_at[i]; i++) {
+        char supply[64];
+        tf_enemy_supply_name(g, me, p->scheherazade.token_at[i], supply, sizeof(supply));
+        length += snprintf(out + length, cap - (size_t)length, "%s%s ", supply, p->scheherazade.token_red[i] ? "（紅）" : "（藍）");
+    }
 }
 
 const character_ops tf_scheherazade = {
@@ -167,7 +175,7 @@ const character_ops tf_scheherazade = {
 // a: token, b: 1 when it needs a supply without tokens
 bool tf_legal_place_token(const game* g, tf_step step, int32_t value) {
     const player* p = &g->players[step.player];
-    if (!tf_is_supply(value) || value == p->scheherazade.token_at[step.a]) return false;
+    if (!tf_is_enemy_supply(g, step.player, value) || value == p->scheherazade.token_at[step.a]) return false;
     return !step.b || tokens_on(g, step.player, value) == 0;
 }
 void tf_choose_place_token(game* g, tf_step step, int32_t value) {
@@ -204,12 +212,12 @@ void tf_choose_erase_supply(game* g, tf_step step, int32_t value) {
     int me = step.player, enemy = tf_enemy(g, me), found = 0;
     player* target = &g->players[enemy];
     if (step.a == CANNOT_ESCAPE) {
-        for (int i = 0; i < target->discard.size; i++) found += tf_supply_of(g, enemy, target->discard.at[i]) == value;
+        for (int i = 0; i < target->discard.size; i++) found += supply_of(g, enemy, target->discard.at[i]) == value;
         g->use.bonus = (int16_t)(g->use.bonus + found * (find_token(g, me, value, true) >= 0 ? 2 : 1));
         return;
     }
     for (int i = target->deck.size - 1; i >= 0; i--) {
-        if (tf_supply_of(g, enemy, target->deck.at[i]) != value) continue;
+        if (supply_of(g, enemy, target->deck.at[i]) != value) continue;
         tf_to_discard(g, enemy, tf_take(&target->deck, i));
         found++;
     }

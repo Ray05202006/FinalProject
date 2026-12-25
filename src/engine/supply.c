@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 #include "rules.h"
 
 bool tf_is_supply(int supply) { return supply >= TF_SUPPLY_FIRST && supply <= TF_SUPPLY_LAST && supply != 0; }
@@ -19,7 +21,7 @@ int tf_supply_cost(const game* g, int pid, int supply) {
     int cost = tf_info(tf_supply_top(g, pid, supply))->cost;
     for (int other = 0; other < g->player_count; other++)
         if (g->players[other].team != g->players[pid].team && tf_ops(g, other)->buy_surcharge)
-            cost += tf_ops(g, other)->buy_surcharge(g, other, supply);
+            cost += tf_ops(g, other)->buy_surcharge(g, other, pid, supply);
     return cost;
 }
 
@@ -45,4 +47,31 @@ int tf_supply_of(const game* g, int pid, tf_card card) {
     if (card >= 1 && card <= TF_BASIC_CARDS) return card;
     if (tf_is_skill(card) && tf_info(card)->owner == g->players[pid].character) return -(int)tf_skill_slot(card) - 1;
     return 0;
+}
+
+// ---------------------------------------------------------------- the opponents' supplies
+
+int tf_enemy_supply(int owner, int supply) { return supply < 0 ? supply - TF_SLOT_COUNT * (owner / 2) : supply; }
+
+static int own_number(int number) { return number < 0 ? -((-number - 1) % TF_SLOT_COUNT) - 1 : number; }
+
+static int supply_owner(const game* g, int pid, int number) {
+    if (number > 0) return tf_enemy(g, pid);
+    return (-number - 1) / TF_SLOT_COUNT * 2 + (g->players[pid].team == 0 ? 1 : 0);
+}
+
+bool tf_is_enemy_supply(const game* g, int pid, int number) {
+    if (number == 0 || number > TF_SUPPLY_LAST) return false;
+    int owner = supply_owner(g, pid, number);
+    return owner < g->player_count && g->players[owner].life > 0;
+}
+
+tf_card tf_enemy_supply_top(const game* g, int pid, int number) {
+    return tf_supply_top(g, supply_owner(g, pid, number), own_number(number));
+}
+
+void tf_enemy_supply_name(const game* g, int pid, int number, char* out, size_t cap) {
+    if (number < 0 && g->player_count > 2)
+        snprintf(out, cap, "玩家 %d 的%s", supply_owner(g, pid, number) + 1, tf_supply_name(own_number(number)));
+    else snprintf(out, cap, "%s", tf_supply_name(own_number(number)));
 }
