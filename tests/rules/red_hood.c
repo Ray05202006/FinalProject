@@ -16,9 +16,9 @@ static void skills(void) {
 
 static void shields_strike_back_next_turn(void) {
     scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
-    play_skill(CARD_LITTLE_RED_HOOD_DEFENSE_2, CARD_DEFENSE_1);
+    play_skill(CARD_LITTLE_RED_HOOD_DEFENSE_2, CARD_DEFENSE_3);
     CHECK_LOSS(FOE, 2);
-    CHECK_EQUAL(ME->defense, 1);
+    CHECK_EQUAL(ME->defense, 3);
     end_turn();
     CHECK_LOSS(FOE, 6);
     CHECK_EQUAL(ME->lasting_count, 0);

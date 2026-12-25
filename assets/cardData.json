@@ -201,7 +201,6 @@
           "type": "skill_defense",
           "range": 1,
           "base_damage": 1,
-          "base_defense": 1,
           "energy_cost": 0,
           "effect": "射程1 傷害1 防禦O，持續：在你下個回合的開始階段 如果防禦不為0對射程1內的對手造成 2點傷害"
         },
@@ -212,7 +211,6 @@
           "type": "skill_defense",
           "range": 2,
           "base_damage": 2,
-          "base_defense": 2,
           "energy_cost": 2,
           "effect": "射程2 傷害2 防禦O，持續：在你下個回合的開始階段 如果防禦不為0對射程2內的對手造成 4點傷害"
         },
@@ -223,7 +221,6 @@
           "type": "skill_defense",
           "range": 3,
           "base_damage": 3,
-          "base_defense": 3,
           "energy_cost": 4,
           "effect": "射程3 傷害3 防禦O，持續：在你下個回合的開始階段 如果防禦不為0對射程3內的對手造成 6點傷害"
         }
