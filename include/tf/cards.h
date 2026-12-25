@@ -35,7 +35,8 @@ enum tf_card_type {
     TF_CARD_METAMORPHOSIS,
     TF_CARD_POISON,
     TF_CARD_MATCH,
-    TF_CARD_RELIC,
+    TF_CARD_RELIC,         // from the printed game
+    TF_CARD_CUSTOM_RELIC,  // our own
 };
 
 // What a card is played as, and which supply a skill card comes from.

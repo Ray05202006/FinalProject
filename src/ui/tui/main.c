@@ -13,6 +13,7 @@ typedef struct {
     int character, level;          // -1 asks the player
     int enemy, partner;            // -1 picks a random character
     int teams, relics;             // -1 asks the player
+    int custom_relics;             // -1 asks the player of a game with relics
     int delay;                     // milliseconds before each choice of the computer, -1 for the usual
     uint64_t seed;
     const char* log_path;
@@ -57,6 +58,24 @@ static bool ask_mode(options* chosen) {
     chosen->teams = mode / 2;
     chosen->relics = mode % 2;
     return mode >= 0;
+}
+
+// Off comes first. While too few relics of the printed game are known, only a
+// deck with our own can be played.
+static int ask_custom_relics(int player_count) {
+    static const list_item ITEMS[] = {
+        {"不使用", "只有原版的遺跡牌。"},
+        {"使用", "把自訂的遺跡牌和原版的洗在一起。名稱後面會標明「（自訂）」，場地上則是星號。"},
+    };
+    static const list_item ONLY_CUSTOM[] = {
+        {"使用", "原版遺跡牌的資料還不夠，所以現在只能加入自訂的遺跡牌來玩。名稱後面會標明「（自訂）」，場地上則是星號。"},
+    };
+    static game sample;
+    tf_setup setup = {.player_count = (uint8_t)player_count, .character = {0, 1, 2, 3}, .relics = true};
+    bool original = tf_new_game(&sample, &setup);
+    int answer = choose_from_list("自訂遺跡牌", "上下選擇  Enter 確定  q 離開", original ? ITEMS : ONLY_CUSTOM,
+                                  original ? 2 : 1);
+    return answer < 0 || original ? answer : 1;
 }
 
 static int ask_level(void) {
@@ -146,7 +165,10 @@ static bool play(const options* chosen) {
     static int32_t values[MAX_VALUES];
     if (chosen->log_path) log.file = fopen(chosen->log_path, "w");
     tf_listener listener = journal_listener(&log);
-    tf_setup setup = {.relics = chosen->relics == 1, .seed = chosen->seed, .listener = &listener};
+    tf_setup setup = {.relics = chosen->relics == 1,
+                      .custom_relics = chosen->custom_relics == 1,
+                      .seed = chosen->seed,
+                      .listener = &listener};
     fill_table(chosen, &setup);
     if (!tf_new_game(&g, &setup)) return false;
     int delay = chosen->delay >= 0 ? chosen->delay : setup.player_count > 2 ? 200 : 350;
@@ -181,9 +203,10 @@ static bool play(const options* chosen) {
 static int usage(void) {
     fprintf(stderr,
             "tui_test [--character 0-9] [--enemy 0-9] [--partner 0-9] [--teams 0-1] [--relics 0-1]\n"
-            "         [--level 0-2] [--delay MS] [--seed N] [--log FILE]\n"
+            "         [--custom-relics 0-1] [--level 0-2] [--delay MS] [--seed N] [--log FILE]\n"
             "Without options the game asks for the mode, the character and the level.\n"
-            "In a game of four everyone needs a different character.\n");
+            "In a game of four everyone needs a different character. Without custom relics\n"
+            "a relic game needs enough relics of the printed game.\n");
     return 2;
 }
 
@@ -196,6 +219,7 @@ static bool read_options(int argc, char** argv, options* out) {
         else if (strcmp(name, "--partner") == 0) out->partner = atoi(value);
         else if (strcmp(name, "--teams") == 0) out->teams = atoi(value);
         else if (strcmp(name, "--relics") == 0) out->relics = atoi(value);
+        else if (strcmp(name, "--custom-relics") == 0) out->custom_relics = atoi(value);
         else if (strcmp(name, "--level") == 0) out->level = atoi(value);
         else if (strcmp(name, "--delay") == 0) out->delay = atoi(value);
         else if (strcmp(name, "--seed") == 0) out->seed = strtoull(value, NULL, 10);
@@ -208,11 +232,13 @@ static bool read_options(int argc, char** argv, options* out) {
 
 int main(int argc, char** argv) {
     options chosen = {.character = -1, .level = -1, .enemy = -1, .partner = -1, .teams = -1, .relics = -1,
-                      .delay = -1, .seed = (uint64_t)time(NULL)};
+                      .custom_relics = -1, .delay = -1, .seed = (uint64_t)time(NULL)};
     if (!read_options(argc, argv, &chosen)) return usage();
     if (!screen_open()) return 1;
     // Someone who names a character on the command line gets a duel unless told otherwise.
     bool ready = chosen.character >= 0 || chosen.teams >= 0 || chosen.relics >= 0 || ask_mode(&chosen);
+    if (ready && chosen.relics == 1 && chosen.custom_relics < 0)
+        ready = (chosen.custom_relics = ask_custom_relics(chosen.teams == 1 ? 4 : 2)) >= 0;
     if (ready && chosen.character < 0) ready = (chosen.character = ask_character()) >= 0;
     if (ready && chosen.level < 0) ready = (chosen.level = ask_level()) >= 0;
     bool possible = !ready || play(&chosen);

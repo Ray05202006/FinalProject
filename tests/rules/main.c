@@ -44,7 +44,8 @@ void scene(int my_character, int enemy_character) {
 void relic_scene(int my_character, int enemy_character) {
     set_scene((tf_setup){.player_count = 2,
                          .character = {(uint8_t)my_character, (uint8_t)enemy_character},
-                         .relics = true});
+                         .relics = true,
+                         .custom_relics = true});
     stand(4, 5);
 }
 

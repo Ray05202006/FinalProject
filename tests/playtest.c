@@ -132,6 +132,7 @@ static void describe(const game_id* id, char* out, size_t cap) {
 static void start(const game_id* id, game* g) {
     tf_setup setup = {.player_count = (uint8_t)players_in(id->kind),
                       .relics = has_relics(id->kind),
+                      .custom_relics = has_relics(id->kind),
                       .seed = (uint64_t)id->seed};
     for (int pid = 0; pid < setup.player_count; pid++) setup.character[pid] = (uint8_t)id->character[pid];
     if (!tf_new_game(g, &setup)) abort();

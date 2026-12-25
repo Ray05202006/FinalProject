@@ -165,7 +165,7 @@ void tf_did_something_else(game* g);
 
 // ---------------------------------------------------------------- relics
 
-void tf_deal_relics(game* g);
+void tf_deal_relics(game* g, bool custom);
 void tf_refill_relics(game* g);
 bool tf_can_use_relic(const game* g, int pid);
 

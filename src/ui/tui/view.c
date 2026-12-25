@@ -119,11 +119,13 @@ static void draw_board(const view* v, area where) {
     if (g->relics) {
         row++;
         for (int cell = 0; cell < g->cells; cell++) {
-            // The first two characters tell the relics apart.
+            // The first two characters tell the relics apart; a star marks our own.
             area relic = {a.row, a.column, a.height, left + cell * width + RELIC_WIDTH};
             bool own = g->players[v->viewer].cell == cell;
+            const tf_card_info* info = tf_info(g->relic[cell]);
             put_text(relic, row, left + cell * width, COLOR_MAGIC | (own ? STYLE_BOLD : 0), "%s",
-                     g->relic[cell] ? tf_info(g->relic[cell])->name : "--");
+                     g->relic[cell] ? info->name : "--");
+            if (info->type == TF_CARD_CUSTOM_RELIC) put_text(a, row, left + cell * width + RELIC_WIDTH, STYLE_DIM, "*");
         }
     }
     if (g->player_count > 2) draw_lane(v, a, ++row, 1, left, width);
@@ -223,7 +225,7 @@ void show_help(void) {
         {"遺跡",
          "每一格旁邊有一張遺跡牌，兩條軌道共用。每回合一次，棄一張技能牌來觸發你所在位置的遺跡，"
          "技能牌的等級就是效果裡的 X。用掉的遺跡在回合結束時補上。\n\n"
-         "按 p 可以查看場上每張遺跡的效果。"},
+         "按 p 可以查看場上每張遺跡的效果。場地上有星號的是自訂的遺跡牌，不是原版的。"},
         {"購買",
          "用能量從供應牌庫買牌，買來的牌進入棄牌堆。技能牌庫中間和最底下藏有蛻變牌，"
          "翻到時就會解鎖，並持續有效。"},

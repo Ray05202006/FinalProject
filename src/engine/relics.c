@@ -16,10 +16,21 @@ void tf_refill_relics(game* g) {
     }
 }
 
-void tf_deal_relics(game* g) {
+static int copies(int card, bool custom) {
+    const tf_card_info* info = tf_info((tf_card)card);
+    return info->type == TF_CARD_RELIC || (info->type == TF_CARD_CUSTOM_RELIC && custom) ? info->copies : 0;
+}
+
+int tf_relic_count(bool custom_relics) {
+    int count = 0;
+    for (int card = 1; card < TF_CARD_COUNT; card++) count += copies(card, custom_relics);
+    return count;
+}
+
+void tf_deal_relics(game* g, bool custom) {
     g->relics = true;
     for (int card = 1; card < TF_CARD_COUNT; card++)
-        for (int i = 0; i < tf_info((tf_card)card)->copies; i++) tf_push(&g->relic_deck, (tf_card)card);
+        for (int i = 0; i < copies(card, custom); i++) tf_push(&g->relic_deck, (tf_card)card);
     tf_shuffle(g, &g->relic_deck);
     tf_refill_relics(g);
 }

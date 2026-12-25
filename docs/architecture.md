@@ -54,4 +54,6 @@ tests/             規則測試、畫面測試、對局測試
 
 ## 遺跡模式
 
-`src/engine/relics.c` 有完整的流程和每張牌的效果，名稱、說明和張數在 `assets/relicData.json`。要換成其他牌：改 JSON、執行 `make cards`、在 `trigger` 裡寫效果，再更新 `tests/rules/relics.c` 和 golden 檔。
+`src/engine/relics.c` 有完整的流程和每張牌的效果，名稱、說明和張數在 `assets/relicData.json`，分成 `original`（原版）和 `custom`（自訂）兩組。要加牌：改 JSON、執行 `make cards`、在 `trigger` 裡寫效果，再更新 `tests/rules/relics.c` 和 golden 檔。
+
+`tf_setup` 的 `relics` 開啟遺跡模式，`custom_relics` 決定要不要把自訂的牌洗進去，預設都是關閉。遺跡牌比場地格數少時，`tf_new_game` 回傳 false。自訂的牌類型是 `TF_CARD_CUSTOM_RELIC`，名稱由 `tools/gen_cards.py` 加上「（自訂）」，所以每個介面和紀錄都會顯示。

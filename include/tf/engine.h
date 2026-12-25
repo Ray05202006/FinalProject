@@ -11,11 +11,16 @@ typedef struct {
     uint8_t player_count;  // 2, or 4 for two teams: players 0 and 2 against 1 and 3
     uint8_t character[TF_MAX_PLAYERS];  // four players need four different ones
     bool relics;           // play with relic cards
+    bool custom_relics;    // shuffle our own relics in with those of the printed game
     uint64_t seed;         // the same seed and the same answers give the same game
     const tf_listener* listener;
 } tf_setup;
 
+// Returns false for a table that cannot be played, for example with fewer relics
+// than cells.
 bool tf_new_game(game* g, const tf_setup* setup);
+// How many relic cards such a game has.
+int tf_relic_count(bool custom_relics);
 
 // The decision the game waits for and the player who has to make it.
 enum tf_step_kind tf_state(const game* g);

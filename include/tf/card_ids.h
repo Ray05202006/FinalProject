@@ -180,16 +180,16 @@ enum tf_card_id {
     CARD_SCHEHERAZADE_META_DEFENSE    = 174,  // 改寫欲望
     CARD_SCHEHERAZADE_META_MOVE       = 175,  // 重組思想
     CARD_SCHEHERAZADE_META_LAST       = 176,  // 童話編織者
-    CARD_RELIC_ENERGY                 = 177,  // 能量之泉
-    CARD_RELIC_SHIELD                 = 178,  // 護盾石碑
-    CARD_RELIC_PAGES                  = 179,  // 古書殘頁
-    CARD_RELIC_CHALICE                = 180,  // 治癒聖杯
-    CARD_RELIC_ALTAR                  = 181,  // 火焰祭壇
-    CARD_RELIC_HORN                   = 182,  // 狂風號角
-    CARD_RELIC_CIRCLE                 = 183,  // 傳送法陣
-    CARD_RELIC_THRONE                 = 184,  // 腐朽王座
-    CARD_RELIC_FLAME                  = 185,  // 淨化之火
-    CARD_RELIC_MIRROR                 = 186,  // 記憶之鏡
+    CARD_RELIC_ENERGY                 = 177,  // 能量之泉（自訂）
+    CARD_RELIC_SHIELD                 = 178,  // 護盾石碑（自訂）
+    CARD_RELIC_PAGES                  = 179,  // 古書殘頁（自訂）
+    CARD_RELIC_CHALICE                = 180,  // 治癒聖杯（自訂）
+    CARD_RELIC_ALTAR                  = 181,  // 火焰祭壇（自訂）
+    CARD_RELIC_HORN                   = 182,  // 狂風號角（自訂）
+    CARD_RELIC_CIRCLE                 = 183,  // 傳送法陣（自訂）
+    CARD_RELIC_THRONE                 = 184,  // 腐朽王座（自訂）
+    CARD_RELIC_FLAME                  = 185,  // 淨化之火（自訂）
+    CARD_RELIC_MIRROR                 = 186,  // 記憶之鏡（自訂）
     TF_CARD_COUNT = 187,
 };
 

@@ -1,6 +1,7 @@
 {
-  "note": "The rules document says how relics work but not what the 50 cards do. These ten effects are our own, not those of the printed game. X is the level of the skill card that was discarded.",
-  "relics": [
+  "note": "The original relics are those of the printed game, the custom ones are our own. X is the level of the skill card that was discarded.",
+  "original": [],
+  "custom": [
     {
       "id": 177,
       "key": "energy",

@@ -1,5 +1,7 @@
 #include "rules.h"
 
+#include <string.h>
+
 // A new scene in which player 0 has just triggered the relic with a skill card.
 static void trigger(tf_card relic, tf_card skill) {
     relic_scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
@@ -21,6 +23,19 @@ static void they_belong_to_a_mode(void) {
     CHECK(!tf_is_legal(&g, 11));
     give(0, CARD_LITTLE_RED_HOOD_ATTACK_1);
     CHECK(tf_is_legal(&g, 11));
+}
+
+static void custom_ones_are_a_setting(void) {
+    CHECK_EQUAL(tf_relic_count(true) - tf_relic_count(false), 50);
+    for (int custom = 0; custom < 2; custom++) {
+        tf_setup setup = {.player_count = 2, .relics = true, .custom_relics = custom};
+        CHECK_EQUAL(tf_new_game(&g, &setup), tf_relic_count(custom) >= 9);
+    }
+    tf_setup setup = {.player_count = 2, .relics = true, .custom_relics = true};
+    CHECK(tf_new_game(&g, &setup));
+    int count = g.cells + g.relic_deck.size;
+    CHECK_EQUAL(count, tf_relic_count(true));
+    CHECK(strstr(tf_info(CARD_RELIC_ENERGY)->name, "自訂") != NULL);
 }
 
 static void one_each_turn_and_refilled_afterwards(void) {
@@ -107,6 +122,7 @@ static void tentacles_reach_other_relics(void) {
 
 void test_relics(void) {
     they_belong_to_a_mode();
+    custom_ones_are_a_setting();
     one_each_turn_and_refilled_afterwards();
     effects();
     effects_that_choose_a_card();

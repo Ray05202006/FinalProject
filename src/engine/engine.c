@@ -134,11 +134,14 @@ bool tf_new_game(game* g, const tf_setup* setup) {
             if (setup->character[other] == setup->character[pid]) return false;
     }
 
+    int cells = setup->player_count == 2 ? 9 : 11;
+    if (setup->relics && tf_relic_count(setup->custom_relics) < cells) return false;
+
     memset(g, 0, sizeof(*g));
     g->rng = setup->seed;
     g->listener = setup->listener;
     g->player_count = setup->player_count;
-    g->cells = g->player_count == 2 ? 9 : 11;
+    g->cells = (uint8_t)cells;
     g->winner = g->last_fallen = -1;
     for (int card = 1; card <= TF_BASIC_CARDS; card++) g->supply[card] = 18;
     int first = (int)tf_random(g, g->player_count);
@@ -160,7 +163,7 @@ bool tf_new_game(game* g, const tf_setup* setup) {
     for (int pid = 0; pid < g->player_count; pid++) deal(g, pid);
     for (int pid = 0; pid < g->player_count; pid++)
         if (tf_ops(g, pid)->set_up) tf_ops(g, pid)->set_up(g, pid);
-    if (setup->relics) tf_deal_relics(g);
+    if (setup->relics) tf_deal_relics(g, setup->custom_relics);
     for (int seat = 0; seat < g->player_count; seat++)
         tf_then(g, TF_DO_OPENING_HAND, g->turn_order[seat], seat == 0 ? 4 : 6, 0, 0);
     tf_then(g, TF_DO_START_TURN, g->turn_player, 0, 0, 0);
