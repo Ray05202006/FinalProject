@@ -1,0 +1,35 @@
+game 2 5 1
+# turn=1 state=CHOOSE_MOVE atk=0 def=0 mov=0 damage=0 showing=[] tentacles=[] supply=12,18,18,12,18,18,12,18,18,18,0,0
+  p0 char=2 life=42/42 def=0/6 energy=0 at=4 awaken=0,0 rise=0,0 meta=0,0 hand=[7,4,4,1,1,4] deck=[35,41,1,7,38,7] play=[] discard=[] meta=[] atk=[36,36,143,37,37,37,146] dfn=[39,39,144,40,40,40,146] mv=[42,42,145,43,43,43,146] ultra=[40,41,42]
+  p1 char=5 life=32/32 def=0/6 energy=0 at=6 kaguya=0,0 hand=[7,7,4,74] deck=[7,77,1,71,1,1,4,4] play=[] discard=[] meta=[] atk=[72,72,155,73,73,73,158] dfn=[75,75,156,76,76,76,158] mv=[78,78,157,79,79,79,158] ultra=[70,71,72]
+CHOOSE_MOVE 3
+USE_MOV 0
+CHOOSE_MOVE 10
+# turn=0 state=CHOOSE_MOVE atk=0 def=0 mov=0 damage=0 showing=[] tentacles=[] supply=12,18,18,12,18,18,12,18,18,18,0,0
+  p0 char=2 life=42/42 def=0/6 energy=0 at=4 awaken=0,0 rise=0,0 meta=0,0 hand=[7,4,4,1,1,4] deck=[35,41,1,7,38,7] play=[] discard=[] meta=[] atk=[36,36,143,37,37,37,146] dfn=[39,39,144,40,40,40,146] mv=[42,42,145,43,43,43,146] ultra=[40,41,42]
+  p1 char=5 life=32/32 def=0/6 energy=0 at=6 kaguya=0,0 hand=[4,4,1,1,71,1] deck=[7,77] play=[] discard=[7,7,4,74] meta=[] atk=[72,72,155,73,73,73,158] dfn=[75,75,156,76,76,76,158] mv=[78,78,157,79,79,79,158] ultra=[70,71,72]
+CHOOSE_MOVE 1
+USE_ATK 0
+CHOOSE_MOVE 3
+USE_MOV 0
+CHOOSE_MOVE 1
+USE_ATK 0
+CHOOSE_MOVE 10
+# turn=1 state=CHOOSE_MOVE atk=0 def=0 mov=0 damage=0 showing=[] tentacles=[] supply=12,18,18,12,18,18,12,18,18,18,0,0
+  p0 char=2 life=42/42 def=0/6 energy=0 at=4 awaken=0,0 rise=0,0 meta=0,0 hand=[7,38,7,1,41,35] deck=[] play=[] discard=[7,4,4,1,1,4] meta=[] atk=[36,36,143,37,37,37,146] dfn=[39,39,144,40,40,40,146] mv=[42,42,145,43,43,43,146] ultra=[40,41,42]
+  p1 char=5 life=32/32 def=0/6 energy=0 at=6 kaguya=0,0 hand=[4,4,1,1,71,1] deck=[7,77] play=[] discard=[7,7,4,74] meta=[] atk=[72,72,155,73,73,73,158] dfn=[75,75,156,76,76,76,158] mv=[78,78,157,79,79,79,158] ultra=[70,71,72]
+CHOOSE_MOVE 5
+CHOOSE_SPECIAL_CARD 1
+CHOOSE_MOVE 1
+USE_ATK 0
+CHOOSE_MOVE 1
+USE_ATK 0
+CHOOSE_MOVE 1
+USE_ATK 0
+CHOOSE_MOVE 5
+CHOOSE_SPECIAL_CARD 1
+CHOOSE_MOVE 5
+CHOOSE_SPECIAL_CARD 1
+CHOOSE_MOVE 4
+USE_SKILL 6
+result fuzz 2 5 1 FAIL stuck: no legal input in USEBASIC (turn 3, step 24)

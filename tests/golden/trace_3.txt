@@ -1,0 +1,27 @@
+game 3 6 1
+# turn=1 state=CHOOSE_MOVE atk=0 def=0 mov=0 damage=0 showing=[] tentacles=[] supply=12,18,18,12,18,18,12,18,18,18,0,0
+  p0 char=3 life=32/32 def=0/6 energy=0 at=4 identity=0 hand=[7,4,4,1,1,4] deck=[47,53,1,7,50,7] play=[] discard=[] meta=[] atk=[48,48,147,49,49,49,150] dfn=[51,51,148,52,52,52,150] mv=[54,54,149,55,55,55,150] ultra=[50,51,52]
+  p1 char=6 life=36/36 def=0/3 energy=0 at=6 hand=[7,7,4,86] deck=[7,89,1,83,1,1,4,4] play=[] discard=[] meta=[] atk=[84,84,159,85,85,85,162] dfn=[87,87,160,88,88,88,162] mv=[90,90,161,91,91,91,162] ultra=[80,81,82]
+CHOOSE_MOVE 2
+USE_DEF 3
+USE_DEF 0
+CHOOSE_MOVE 10
+# turn=0 state=CHOOSE_MOVE atk=0 def=0 mov=0 damage=0 showing=[] tentacles=[] supply=12,18,18,12,18,18,12,18,18,18,0,0
+  p0 char=3 life=32/32 def=0/6 energy=0 at=4 identity=0 hand=[7,4,4,1,1,4] deck=[47,53,1,7,50,7] play=[] discard=[] meta=[] atk=[48,48,147,49,49,49,150] dfn=[51,51,148,52,52,52,150] mv=[54,54,149,55,55,55,150] ultra=[50,51,52]
+  p1 char=6 life=36/36 def=1/3 energy=0 at=6 hand=[4,4,1,1,83,1] deck=[7,89] play=[] discard=[7,7,86,4] meta=[] atk=[84,84,159,85,85,85,162] dfn=[87,87,160,88,88,88,162] mv=[90,90,161,91,91,91,162] ultra=[80,81,82]
+CHOOSE_MOVE 2
+USE_DEF 6
+USE_DEF 2
+USE_DEF 2
+USE_DEF 0
+CHOOSE_MOVE 1
+USE_ATK 0
+CHOOSE_MOVE 3
+USE_MOV 0
+CHOOSE_MOVE 6
+BUY_CARD_TYPE 7
+CHOOSE_MOVE 1
+USE_ATK 0
+CHOOSE_MOVE 4
+USE_SKILL 1
+result fuzz 3 6 1 FAIL stuck: no legal input in USEBASIC (turn 2, step 19)
