@@ -119,6 +119,8 @@ void tf_shuffle(game* g, tf_pile* pile);
 // The nth card of a type that belongs to the character, counted from 0, or TF_NO_CARD.
 tf_card tf_find_card(int character, enum tf_card_type type, int nth);
 int tf_metas(const player* p, tf_card card);
+// Turns an empty deck into the shuffled discard pile. Returns whether there is a card.
+bool tf_ready_deck(game* g, int pid);
 void tf_draw(game* g, int pid, int count);
 // Every way into a discard pile goes through here, because poison and matches react to it.
 void tf_to_discard(game* g, int pid, tf_card card);

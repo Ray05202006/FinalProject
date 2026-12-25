@@ -50,18 +50,20 @@ tf_card tf_find_card(int character, enum tf_card_type type, int nth) {
 
 int tf_metas(const player* p, tf_card card) { return tf_count(&p->metamorphosis, card); }
 
+bool tf_ready_deck(game* g, int pid) {
+    player* p = &g->players[pid];
+    if (p->deck.size == 0) {
+        p->deck = p->discard;
+        p->discard.size = 0;
+        tf_shuffle(g, &p->deck);
+    }
+    return p->deck.size > 0;
+}
+
 void tf_draw(game* g, int pid, int count) {
     player* p = &g->players[pid];
     int drawn = 0;
-    for (; drawn < count; drawn++) {
-        if (p->deck.size == 0) {
-            p->deck = p->discard;
-            p->discard.size = 0;
-            tf_shuffle(g, &p->deck);
-        }
-        if (p->deck.size == 0) break;
-        tf_push(&p->hand, tf_take_top(&p->deck));
-    }
+    for (; drawn < count && tf_ready_deck(g, pid); drawn++) tf_push(&p->hand, tf_take_top(&p->deck));
     if (drawn > 0) tf_log(g, "玩家 %d 抽 %d 張牌", pid + 1, drawn);
 }
 

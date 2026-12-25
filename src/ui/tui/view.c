@@ -119,7 +119,7 @@ static void draw_board(const view* v, area where) {
     if (g->relics) {
         row++;
         for (int cell = 0; cell < g->cells; cell++) {
-            // The first two characters tell the relics apart; a star marks our own.
+            // The start of the name tells the relics apart; a star marks our own.
             area relic = {a.row, a.column, a.height, left + cell * width + RELIC_WIDTH};
             bool own = g->players[v->viewer].cell == cell;
             const tf_card_info* info = tf_info(g->relic[cell]);

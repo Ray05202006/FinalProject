@@ -47,9 +47,34 @@ bool tf_can_use_relic(const game* g, int pid) {
     return reaches(g, pid, g->players[pid].cell) && !(ops->skills_are_basics && ops->skills_are_basics(g, pid));
 }
 
+// Skills and ultimates among the top cards go to the hand, the others to the discard pile.
+static void show_top_cards(game* g, int pid, int count) {
+    tf_card others[3];
+    int left = 0;
+    for (int i = 0; i < count && tf_ready_deck(g, pid); i++) {
+        tf_card card = tf_take_top(&g->players[pid].deck);
+        bool wanted = tf_is_skill(card) || tf_info(card)->type == TF_CARD_ULTIMATE;
+        tf_log(g, "玩家 %d 展示 %s，%s", pid + 1, tf_info(card)->name, wanted ? "加入手牌" : "棄掉");
+        if (wanted) tf_push(&g->players[pid].hand, card);
+        else others[left++] = card;
+    }
+    for (int i = 0; i < left; i++) tf_to_discard(g, pid, others[i]);
+}
+
 static void trigger(game* g, int pid, tf_card relic, int x) {
     int enemy = tf_enemy(g, pid);
     switch (relic) {
+        case CARD_RELIC_COMMAND: tf_gain_energy(g, pid, x); break;
+        case CARD_RELIC_THIRST: tf_heal(g, pid, x); break;
+        case CARD_RELIC_TREASURES:
+            tf_draw(g, pid, x);
+            if (x > 1) tf_then(g, TF_DISCARD, pid, x - 1, 0, 0);
+            break;
+        case CARD_RELIC_TALES: tf_then(g, TF_RETELL, pid, x, 0, 0); break;
+        case CARD_RELIC_SNACK: tf_then(g, TF_TRIM, pid, x, 0, 0); break;
+        case CARD_RELIC_DREAMS: tf_then(g, TF_SEEK, pid, x, 0, 0); break;
+        case CARD_RELIC_FAIREST: show_top_cards(g, pid, x); break;
+        case CARD_RELIC_COW: tf_then(g, TF_SELL, pid, x, 0, 0); break;
         case CARD_RELIC_ENERGY: tf_gain_energy(g, pid, x); break;
         case CARD_RELIC_SHIELD: tf_gain_defense(g, pid, x); break;
         case CARD_RELIC_PAGES: tf_draw(g, pid, x); break;
@@ -68,6 +93,13 @@ static void trigger(game* g, int pid, tf_card relic, int x) {
     }
 }
 
+// Uses the skill card instead of discarding it, as if a basic card of level 1 went with it.
+static void conjure(game* g, int pid, int hand_index) {
+    enum tf_slot slot = tf_skill_slot(g->players[pid].hand.at[hand_index]);
+    tf_card basic = (tf_card)(CARD_ATTACK_1 + slot * 3);
+    tf_begin_skill(g, pid, hand_index, -1, tf_basic_value(g, pid, basic, slot));
+}
+
 // ---------------------------------------------------------------- decisions
 
 bool tf_legal_pick_relic(const game* g, tf_step step, int32_t value) {
@@ -84,15 +116,80 @@ bool tf_legal_use_relic(const game* g, tf_step step, int32_t value) {
 }
 void tf_choose_use_relic(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
-    int pid = step.player, x = tf_info(g->players[pid].hand.at[value - 1])->level;
+    int pid = step.player;
+    const tf_card_info* skill = tf_info(g->players[pid].hand.at[value - 1]);
     tf_card relic = g->relic[step.a];
     g->relic[step.a] = TF_NO_CARD;
     g->relic_used = true;
     tf_push(&g->relic_discard, relic);
-    tf_log(g, "玩家 %d 觸發遺跡 %s，X 是 %d", pid + 1, tf_info(relic)->name, x);
+    tf_log(g, "玩家 %d 觸發遺跡 %s，X 是 %d", pid + 1, tf_info(relic)->name, skill->level);
     tf_did_something_else(g);
+    if (relic == CARD_RELIC_WAND && skill->owner == g->players[pid].character) {
+        conjure(g, pid, value - 1);
+        return;
+    }
     tf_discard_hand_card(g, pid, value - 1);
-    trigger(g, pid, relic, x);
+    trigger(g, pid, relic, skill->level);
+}
+
+// a: cards still to choose. The deck is shuffled after the last one.
+bool tf_legal_retell(const game* g, tf_step step, int32_t value) {
+    return value <= g->players[step.player].discard.size;
+}
+void tf_choose_retell(game* g, tf_step step, int32_t value) {
+    player* p = &g->players[step.player];
+    if (value > 0) {
+        tf_card card = tf_take(&p->discard, value - 1);
+        tf_log(g, "玩家 %d 將棄牌堆的 %s 放回牌庫", step.player + 1, tf_info(card)->name);
+        tf_push(&p->deck, card);
+    }
+    if (value > 0 && step.a > 1) tf_then(g, TF_RETELL, step.player, step.a - 1, 0, 0);
+    else tf_shuffle(g, &p->deck);
+}
+
+static void remove_chosen(game* g, int pid, int32_t value) {
+    tf_card card = tf_take_card_at(&g->players[pid], value);
+    tf_log(g, "玩家 %d 移除 %s", pid + 1, tf_info(card)->name);
+    tf_remove_card(g, card);
+}
+
+// a: cards still to choose
+bool tf_legal_trim(const game* g, tf_step step, int32_t value) {
+    return value == 0 || tf_card_at(&g->players[step.player], value) != TF_NO_CARD;
+}
+void tf_choose_trim(game* g, tf_step step, int32_t value) {
+    if (value == 0) return;
+    remove_chosen(g, step.player, value);
+    if (step.a > 1) tf_then(g, TF_TRIM, step.player, step.a - 1, 0, 0);
+}
+
+// The value is the card itself, because its place in the deck says nothing to
+// the player. a: highest level
+bool tf_legal_seek(const game* g, tf_step step, int32_t value) {
+    tf_card card = (tf_card)value;
+    return value == 0 || ((tf_is_basic(card) || tf_is_skill(card)) && tf_info(card)->level <= step.a &&
+                          tf_count(&g->players[step.player].deck, card) > 0);
+}
+void tf_choose_seek(game* g, tf_step step, int32_t value) {
+    player* p = &g->players[step.player];
+    for (int i = 0; value > 0 && i < p->deck.size; i++) {
+        if (p->deck.at[i] != value) continue;
+        tf_push(&p->hand, tf_take(&p->deck, i));
+        tf_log(g, "玩家 %d 從牌庫找出 %s", step.player + 1, tf_info((tf_card)value)->name);
+        break;
+    }
+    tf_shuffle(g, &p->deck);
+}
+
+// a: cards still to choose, b: cards removed so far
+bool tf_legal_sell(const game* g, tf_step step, int32_t value) {
+    return value <= g->players[step.player].hand.size;
+}
+void tf_choose_sell(game* g, tf_step step, int32_t value) {
+    int removed = step.b + (value > 0);
+    if (value > 0) remove_chosen(g, step.player, value);
+    if (value > 0 && step.a > 1) tf_then(g, TF_SELL, step.player, step.a - 1, removed, 0);
+    else tf_draw(g, step.player, removed);
 }
 
 // a: highest level
@@ -101,10 +198,7 @@ bool tf_legal_relic_remove(const game* g, tf_step step, int32_t value) {
     return value == 0 || (card != TF_NO_CARD && tf_info(card)->level <= step.a);
 }
 void tf_choose_relic_remove(game* g, tf_step step, int32_t value) {
-    if (value == 0) return;
-    tf_card card = tf_take_card_at(&g->players[step.player], value);
-    tf_log(g, "玩家 %d 移除 %s", step.player + 1, tf_info(card)->name);
-    tf_remove_card(g, card);
+    if (value != 0) remove_chosen(g, step.player, value);
 }
 
 // a: highest level

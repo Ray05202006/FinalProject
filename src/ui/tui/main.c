@@ -60,22 +60,12 @@ static bool ask_mode(options* chosen) {
     return mode >= 0;
 }
 
-// Off comes first. While too few relics of the printed game are known, only a
-// deck with our own can be played.
-static int ask_custom_relics(int player_count) {
+static int ask_custom_relics(void) {
     static const list_item ITEMS[] = {
         {"不使用", "只有原版的遺跡牌。"},
         {"使用", "把自訂的遺跡牌和原版的洗在一起。名稱後面會標明「（自訂）」，場地上則是星號。"},
     };
-    static const list_item ONLY_CUSTOM[] = {
-        {"使用", "原版遺跡牌的資料還不夠，所以現在只能加入自訂的遺跡牌來玩。名稱後面會標明「（自訂）」，場地上則是星號。"},
-    };
-    static game sample;
-    tf_setup setup = {.player_count = (uint8_t)player_count, .character = {0, 1, 2, 3}, .relics = true};
-    bool original = tf_new_game(&sample, &setup);
-    int answer = choose_from_list("自訂遺跡牌", "上下選擇  Enter 確定  q 離開", original ? ITEMS : ONLY_CUSTOM,
-                                  original ? 2 : 1);
-    return answer < 0 || original ? answer : 1;
+    return choose_from_list("自訂遺跡牌", "上下選擇  Enter 確定  q 離開", ITEMS, 2);
 }
 
 static int ask_level(void) {
@@ -205,8 +195,7 @@ static int usage(void) {
             "tui_test [--character 0-9] [--enemy 0-9] [--partner 0-9] [--teams 0-1] [--relics 0-1]\n"
             "         [--custom-relics 0-1] [--level 0-2] [--delay MS] [--seed N] [--log FILE]\n"
             "Without options the game asks for the mode, the character and the level.\n"
-            "In a game of four everyone needs a different character. Without custom relics\n"
-            "a relic game needs enough relics of the printed game.\n");
+            "In a game of four everyone needs a different character.\n");
     return 2;
 }
 
@@ -238,7 +227,7 @@ int main(int argc, char** argv) {
     // Someone who names a character on the command line gets a duel unless told otherwise.
     bool ready = chosen.character >= 0 || chosen.teams >= 0 || chosen.relics >= 0 || ask_mode(&chosen);
     if (ready && chosen.relics == 1 && chosen.custom_relics < 0)
-        ready = (chosen.custom_relics = ask_custom_relics(chosen.teams == 1 ? 4 : 2)) >= 0;
+        ready = (chosen.custom_relics = ask_custom_relics()) >= 0;
     if (ready && chosen.character < 0) ready = (chosen.character = ask_character()) >= 0;
     if (ready && chosen.level < 0) ready = (chosen.level = ask_level()) >= 0;
     bool possible = !ready || play(&chosen);

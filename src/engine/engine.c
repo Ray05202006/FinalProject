@@ -222,6 +222,7 @@ tf_card tf_value_card(const game* g, int32_t value) {
     if (step.kind == TF_MENU) return value == 11 ? g->relic[p->cell] : TF_NO_CARD;
     switch (STEPS[step.kind].choice) {
         case TF_CHOICE_CARD: return tf_card_at(p, value);
+        case TF_CHOICE_CARD_KIND: return (tf_card)value;
         case TF_CHOICE_RELIC: return g->relic[index];
         case TF_CHOICE_BASIC: return value < 0 ? TF_NO_CARD : p->hand.at[index];
         case TF_CHOICE_ENEMY_DISCARD: return enemy->discard.at[index];
