@@ -27,6 +27,7 @@ enum tf_choice {
     TF_CHOICE_SKILL_SUPPLY,
     TF_CHOICE_SHOWN,
     TF_CHOICE_REVEALED,     // a card lifted from a deck
+    TF_CHOICE_POISON,       // a card of the poison pile, counted from its top
     TF_CHOICE_YES_NO,
     TF_CHOICE_EFFECT,       // 1 applies the effect of a card
     TF_CHOICE_AMOUNT,
@@ -76,7 +77,8 @@ enum tf_choice {
     X(STORE_CARD, store_card, CARD, 1, 255, "板載緩存：選擇要存放的手牌")                                \
     X(DEVOUR, devour, SKILL_SUPPLY, 1, 3, "餓狼吞噬：從哪個技能牌庫拿牌")                                \
     /* Snow White */                                                                                     \
-    X(BURY_POISON, bury_poison, YES_NO, 0, 1, "墮落之劫：將其中一張中毒牌洗入對手牌庫？")                \
+    X(HAND_OUT_POISON, hand_out_poison, AMOUNT, 0, 18, "將幾張中毒牌放入對手棄牌堆？")                   \
+    X(BURY_POISON, bury_poison, POISON, 0, 18, "墮落之劫：選擇其中一張改為洗入對手牌庫")                 \
     X(BREW, brew, ENEMY_DISCARD, 0, 255, "醞釀之災：選擇要洗入對手牌庫的棄牌")                           \
     /* Sleeping Beauty */                                                                                \
     X(HURT_SELF, hurt_self, AMOUNT, 0, 3, "對自己造成幾點傷害來增加傷害？")                              \

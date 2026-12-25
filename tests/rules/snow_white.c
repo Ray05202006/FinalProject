@@ -20,9 +20,17 @@ static void purest_poison_adds_up(void) {
     unlock(0, CARD_SNOW_WHITE_META_LAST);
     unlock(0, CARD_SNOW_WHITE_META_LAST);
     play_skill(CARD_SNOW_WHITE_DEFENSE_1, CARD_DEFENSE_3);
+    CHECK(!tf_is_legal(&g, 4));
+    answer(TF_HAND_OUT_POISON, 3);
     CHECK_EQUAL(FOE->discard.size, 3);
     CHECK_LOSS(FOE, 1 + 3 * 2);
     CHECK_EQUAL(ME->snow_white.poison.size, 15);
+}
+
+static int in_foe_deck(tf_card card) {
+    int count = 0;
+    for (int i = 0; i < FOE->deck.size; i++) count += FOE->deck.at[i] == card;
+    return count;
 }
 
 static void fallen_calamity_buries_one(void) {
@@ -30,9 +38,31 @@ static void fallen_calamity_buries_one(void) {
     int deck = FOE->deck.size;
     unlock(0, CARD_SNOW_WHITE_META_DEFENSE);
     play_skill(CARD_SNOW_WHITE_DEFENSE_1, CARD_DEFENSE_2);
+    answer(TF_HAND_OUT_POISON, 2);
     answer(TF_BURY_POISON, 1);
     CHECK_EQUAL(FOE->deck.size, deck + 1);
     CHECK_EQUAL(FOE->discard.size, 1);
+
+    // She chooses which of the cards it is.
+    ME->snow_white.poison.at[ME->snow_white.poison.size - 2] = CARD_POISON_3;
+    play_skill(CARD_SNOW_WHITE_DEFENSE_1, CARD_DEFENSE_2);
+    answer(TF_HAND_OUT_POISON, 2);
+    CHECK_EQUAL(tf_value_card(&g, 2), CARD_POISON_3);
+    CHECK(!tf_is_legal(&g, 3));
+    answer(TF_BURY_POISON, 2);
+    CHECK_EQUAL(in_foe_deck(CARD_POISON_3), 1);
+    CHECK_EQUAL(FOE->discard.at[FOE->discard.size - 1], CARD_POISON_1);
+
+    // Or none of them, or no poison at all.
+    int left = ME->snow_white.poison.size, discard = FOE->discard.size;
+    play_skill(CARD_SNOW_WHITE_DEFENSE_1, CARD_DEFENSE_1);
+    answer(TF_HAND_OUT_POISON, 1);
+    answer(TF_BURY_POISON, 0);
+    CHECK_EQUAL(FOE->discard.size, discard + 1);
+    play_skill(CARD_SNOW_WHITE_DEFENSE_1, CARD_DEFENSE_1);
+    answer(TF_HAND_OUT_POISON, 0);
+    CHECK_EQUAL(tf_state(&g), TF_MENU);
+    CHECK_EQUAL(ME->snow_white.poison.size, left - 1);
 }
 
 static void move_skill_stands_beside(void) {
@@ -91,6 +121,7 @@ static void poison_hurts_whenever_it_is_discarded(void) {
 static void ultimates(void) {
     scene(TF_SNOW_WHITE, TF_LITTLE_RED_HOOD);
     play_skill(CARD_SNOW_WHITE_DEFENSE_1, CARD_DEFENSE_3);
+    answer(TF_HAND_OUT_POISON, 3);
     play_ultimate(CARD_SNOW_WHITE_ULTIMATE_1);
     CHECK_LOSS(FOE, 4);
 

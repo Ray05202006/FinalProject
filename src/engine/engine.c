@@ -233,6 +233,7 @@ tf_card tf_value_card(const game* g, int32_t value) {
         case TF_CHOICE_METAMORPHOSIS: return p->metamorphosis.at[index];
         case TF_CHOICE_SHOWN: return g->shown.at[index];
         case TF_CHOICE_REVEALED: return g->revealed.at[index];
+        case TF_CHOICE_POISON: return p->snow_white.poison.at[p->snow_white.poison.size - 1 - index];
         case TF_CHOICE_SUPPLY: return tf_supply_top(g, step.player, value);
         case TF_CHOICE_ENEMY_SUPPLY: return tf_enemy_supply_top(g, step.player, value);
         case TF_CHOICE_SKILL_SUPPLY: return tf_supply_top(g, step.player, -value);

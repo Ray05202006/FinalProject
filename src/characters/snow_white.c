@@ -35,13 +35,10 @@ static void skill(game* g, int me, const tf_use* use) {
             tf_mill(g, enemy, use->level);
             tf_strike(g, me, 1, use->level + use->o);
             break;
-        case TF_DEFENSE: {
-            int count = tf_min(use->o, g->players[me].snow_white.poison.size);
-            if (count > 0 && tf_metas(&g->players[me], FALLEN_CALAMITY)) tf_then(g, TF_BURY_POISON, me, count, 0, 0);
-            else poison_discard(g, me, count);
+        case TF_DEFENSE:
+            tf_then(g, TF_HAND_OUT_POISON, me, use->o, 0, 0);
             tf_strike(g, me, 1, use->level);
             break;
-        }
         default:
             tf_then(g, TF_STEP_BESIDE, me, 0, 0, 0);
             tf_strike(g, me, use->level - 1 + use->o, use->level);
@@ -121,20 +118,28 @@ const character_ops tf_snow_white = {
 
 // ---------------------------------------------------------------- decisions
 
+// a: most poison cards
+bool tf_legal_hand_out_poison(const game* g, tf_step step, int32_t value) {
+    return value <= step.a && value <= g->players[step.player].snow_white.poison.size;
+}
+void tf_choose_hand_out_poison(game* g, tf_step step, int32_t value) {
+    if (value > 0 && tf_metas(&g->players[step.player], FALLEN_CALAMITY)) tf_then(g, TF_BURY_POISON, step.player, value, 0, 0);
+    else poison_discard(g, step.player, value);
+}
+
 // a: poison cards that the skill hands out
 bool tf_legal_bury_poison(const game* g, tf_step step, int32_t value) {
     (void)g;
-    (void)step;
-    (void)value;
-    return true;
+    return value <= step.a;
 }
 void tf_choose_bury_poison(game* g, tf_step step, int32_t value) {
-    if (value) {
+    if (value > 0) {
+        tf_pile* poison = &g->players[step.player].snow_white.poison;
         tf_pile* deck = &g->players[tf_enemy(g, step.player)].deck;
-        tf_push(deck, tf_take_top(&g->players[step.player].snow_white.poison));
+        tf_push(deck, tf_take(poison, poison->size - value));
         tf_shuffle(g, deck);
     }
-    poison_discard(g, step.player, step.a - value);
+    poison_discard(g, step.player, step.a - (value > 0 ? 1 : 0));
 }
 
 // a: cards that may still be chosen
