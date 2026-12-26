@@ -39,10 +39,6 @@ static bool is_usable_ultimate(const game* g, int pid, int index) {
            (!ops->can_use_ultimate || ops->can_use_ultimate(g, pid, card));
 }
 
-static bool is_poison(const game* g, int pid, int index) {
-    return tf_is_type(g->players[pid].hand.at[index], TF_TYPE(TF_CARD_POISON));
-}
-
 static bool can_use_meta(const game* g, int pid, int index) {
     const character_ops* ops = tf_ops(g, pid);
     return index < g->players[pid].metamorphosis.size && ops->can_use_metamorphosis &&
@@ -329,10 +325,7 @@ void tf_choose_buy(game* g, tf_step step, int32_t value) {
             tf_ops(g, other)->enemy_bought(g, other, pid, value);
 }
 
-bool tf_legal_use_poison(const game* g, tf_step step, int32_t value) {
-    return value == 0 || (in_hand(&g->players[step.player], value) && is_poison(g, step.player, value - 1));
-}
-
+TF_LEGAL_HAND_CARD(use_poison, TF_TYPE(TF_CARD_POISON))
 void tf_choose_use_poison(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
     tf_did_something_else(g);
@@ -350,10 +343,7 @@ void tf_choose_use_metamorphosis(game* g, tf_step step, int32_t value) {
     tf_ops(g, step.player)->use_metamorphosis(g, step.player, value - 1);
 }
 
-bool tf_legal_switch_lane(const game* g, tf_step step, int32_t value) {
-    return value == 0 || tf_hand_fits(g, step.player, value, TF_MOVE);
-}
-
+TF_LEGAL_HAND_CARD(switch_lane, TF_FITTING(TF_MOVE))
 void tf_choose_switch_lane(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
     tf_did_something_else(g);

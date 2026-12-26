@@ -147,7 +147,7 @@ static int32_t choose_from_set(const game* g, tf_set legal, uint64_t* state) {
                                         WHERE(6ULL), WHERE(7ULL), WHERE(8ULL), WHERE(9ULL), WHERE(10ULL), WHERE(11ULL),
                                         WHERE(12ULL), WHERE(13ULL), WHERE(14ULL), WHERE(15ULL)};
 #undef WHERE
-    uint64_t weights[PLACES / 4], sums[PLACES / 4], total = 0, place = 0;
+    uint64_t weights[PLACES / 4], sums[PLACES / 4], total = 0, below = 0;
     if ((legal & (legal - 1)) == 0) return __builtin_ctzll(legal) + TF_SET_FIRST;
     weigh_places(g, tf_actor(g), weights);
     // The product adds to every weight the ones before it.
@@ -158,8 +158,8 @@ static int32_t choose_from_set(const game* g, tf_set legal, uint64_t* state) {
     if (total == 0) return 63 - __builtin_clzll(legal) + TF_SET_FIRST;
     // Counts the sums that are not above the number drawn. All of them are below 1 << 15.
     uint64_t pick = draw_number(state, (uint32_t)total) * EACH | EACH << 15;
-    for (int i = 0; i < PLACES / 4; i++) place += (((pick - sums[i]) >> 15 & EACH) * EACH) >> 48;
-    return (int32_t)place + TF_SET_FIRST;
+    for (int i = 0; i < PLACES / 4; i++) below += (pick - sums[i]) >> 15 & EACH;
+    return (int32_t)(below * EACH >> 48) + TF_SET_FIRST;
 }
 
 // legal: the set of the decision, or an empty one when it is not known yet

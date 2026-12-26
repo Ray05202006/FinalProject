@@ -153,9 +153,7 @@ static int discard_skill(game* g, int me, int32_t value) {
     return level;
 }
 
-bool tf_legal_overload(const game* g, tf_step step, int32_t value) {
-    return is_skill_in_hand(&g->players[step.player], value);
-}
+TF_LEGAL_HAND_CARD(overload, TF_SKILL_TYPES)
 void tf_choose_overload(game* g, tf_step step, int32_t value) {
     g->use.bonus = (int16_t)(g->use.bonus + discard_skill(g, step.player, value));
 }
@@ -171,9 +169,7 @@ void tf_choose_sense(game* g, tf_step step, int32_t value) {
     g->use.range_bonus = (int16_t)(g->use.range_bonus + discard_skill(g, step.player, value));
 }
 
-bool tf_legal_hood(const game* g, tf_step step, int32_t value) {
-    return is_skill_in_hand(&g->players[step.player], value);
-}
+TF_LEGAL_HAND_CARD(hood, TF_SKILL_TYPES)
 void tf_choose_hood(game* g, tf_step step, int32_t value) {
     g->incoming = (int16_t)(g->incoming - discard_skill(g, step.player, value));
 }

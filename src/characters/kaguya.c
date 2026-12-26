@@ -164,9 +164,7 @@ void tf_choose_purge(game* g, tf_step step, int32_t value) {
     tf_lose_life(g, step.player, 1);
 }
 
-bool tf_legal_retaliate(const game* g, tf_step step, int32_t value) {
-    return value == 0 || tf_hand_fits(g, step.player, value, TF_ATTACK);
-}
+TF_LEGAL_HAND_CARD(retaliate, TF_FITTING(TF_ATTACK))
 void tf_choose_retaliate(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
     int me = step.player, level = tf_info(g->players[me].hand.at[value - 1])->level;

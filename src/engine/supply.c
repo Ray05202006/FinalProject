@@ -45,14 +45,19 @@ bool tf_can_buy(const game* g, int pid, int supply) {
 
 // Bit n for each basic card n that is left.
 static uint32_t basics_left(const game* g) {
-    uint32_t left = 0;
-    for (int card = TF_BASIC_CARDS; card >= 1; card--) left = left * 2 + (g->supply[card] != 0);
-    return left << 1;
+    // The first eight at once: adding 0x7F sets the highest bit of a byte unless it is
+    // 0, and the product moves these bits side by side.
+    const uint8_t* s = &g->supply[1];
+    uint64_t eight = (uint64_t)s[0] | (uint64_t)s[1] << 8 | (uint64_t)s[2] << 16 | (uint64_t)s[3] << 24 |
+                     (uint64_t)s[4] << 32 | (uint64_t)s[5] << 40 | (uint64_t)s[6] << 48 | (uint64_t)s[7] << 56;
+    uint64_t some = (eight + 0x7F7F7F7F7F7F7F7FULL) >> 7 & 0x0101010101010101ULL;
+    return (uint32_t)(some * 0x0102040810204080ULL >> 56) << 1 | (uint32_t)(s[8] != 0) << 9 | (uint32_t)(s[9] != 0) << 10;
 }
 
 tf_set tf_affordable(const game* g, int pid) {
     const player* p = &g->players[pid];
     int energy = tf_min(p->energy, TF_ENOUGH_ENERGY);
+    if (energy == 0) return 0;  // nothing is free
     tf_set found = (tf_set)(basics_left(g) & tf_basics_for[energy]) << -TF_SET_FIRST;
     for (int slot = 0; slot < TF_SLOT_COUNT; slot++) {
         const tf_pile* pile = &p->skills[slot];

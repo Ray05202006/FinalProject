@@ -204,9 +204,7 @@ void tf_choose_move_tentacle(game* g, tf_step step, int32_t value) {
     put_tentacle(g, step.player, step.b, g->players[step.player].mermaid.tentacle[step.b] + value);
 }
 
-bool tf_legal_tentacle_fuel(const game* g, tf_step step, int32_t value) {
-    return value == 0 || tf_hand_fits(g, step.player, value, TF_MOVE);
-}
+TF_LEGAL_HAND_CARD(tentacle_fuel, TF_FITTING(TF_MOVE))
 void tf_choose_tentacle_fuel(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
     int cells = tf_info(g->players[step.player].hand.at[value - 1])->level;

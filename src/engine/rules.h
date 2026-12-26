@@ -69,6 +69,16 @@ static inline tf_set tf_set_of(bool legal, int value) { return (tf_set)legal << 
     X(MOVE_DIRECTION, move_direction) \
     X(APPLY_EFFECT, apply_effect) \
     X(PLACE_TOKEN, place_token)   \
+    X(USE_POISON, use_poison)     \
+    X(SWITCH_LANE, switch_lane)   \
+    X(OVERLOAD, overload)         \
+    X(HOOD, hood)                 \
+    X(REDRAW, redraw)             \
+    X(KI_GUARD, ki_guard)         \
+    X(RETALIATE, retaliate)       \
+    X(TENTACLE_FUEL, tentacle_fuel) \
+    X(SWAP_BASIC, swap_basic)     \
+    X(EXECUTE, execute)           \
     X(BUY, buy)                   \
     X(PICK_RELIC, pick_relic)     \
     X(USE_RELIC, use_relic)
@@ -361,14 +371,18 @@ static inline tf_kinds tf_worth(const game* g, int pid, enum tf_slot slot, tf_ki
     return types & FROM_LEVEL[tf_min(tf_max(least, 0), 4)];
 }
 
-// Whether a hand card with this value is of the slot's type, or a general card or a
-// match in its place.
-static inline bool tf_hand_fits(const game* g, int pid, int32_t value, enum tf_slot slot) {
-    const tf_pile* hand = &g->players[pid].hand;
-    if (value < 1 || value > hand->size) return false;
-    tf_kinds kind = tf_card_traits[hand->at[value - 1]];
-    return (kind & tf_fitting_types(g, slot, kind)) != 0;
-}
+// Defines tf_legal_xxx and tf_legal_set_xxx of a decision that takes a hand card of
+// some kinds, or 0 for none. The kinds may depend on g and step.
+#define TF_LEGAL_HAND_CARD(name, kinds)                                                                \
+    bool tf_legal_##name(const game* g, tf_step step, int32_t value) {                                 \
+        const tf_pile* hand = &g->players[step.player].hand;                                           \
+        return value == 0 || (value > 0 && value <= hand->size && tf_is_type(hand->at[value - 1], kinds)); \
+    }                                                                                                  \
+    tf_set tf_legal_set_##name(const game* g, tf_step step) {                                          \
+        return tf_set_of(true, 0) | tf_places_of(&g->players[step.player].hand, kinds) << (1 - TF_SET_FIRST); \
+    }
+// Cards of the slot's type, and what goes in their place.
+#define TF_FITTING(slot) tf_fitting_types(g, slot, TF_TYPE(TF_CARD_MATCH))
 
 // Value of a card played in the slot, or -1 when it cannot be played there.
 static inline int tf_basic_value(const game* g, int pid, tf_card card, enum tf_slot slot) {

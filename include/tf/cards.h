@@ -70,6 +70,7 @@ typedef uint64_t tf_kinds;
 #define TF_TYPE(type) (0xFULL << TF_KIND(type, 0))
 #define TF_LEVEL(level) (0x0011111111111111ULL << (level))
 #define TF_ALL_KINDS ((1ULL << TF_KIND(TF_CARD_CUSTOM_RELIC + 1, 0)) - 1)
+#define TF_BASIC_TYPES (TF_TYPE(TF_CARD_ATTACK) | TF_TYPE(TF_CARD_DEFENSE) | TF_TYPE(TF_CARD_MOVE) | TF_TYPE(TF_CARD_GENERAL))
 #define TF_SKILL_TYPES (TF_TYPE(TF_CARD_SKILL_ATTACK) | TF_TYPE(TF_CARD_SKILL_DEFENSE) | TF_TYPE(TF_CARD_SKILL_MOVE))
 
 // What the rules ask about cards all the time: a bit for the kind, and above the

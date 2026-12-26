@@ -138,16 +138,14 @@ void tf_choose_switch_side(game* g, tf_step step, int32_t value) {
     tf_place(g, tf_enemy(g, step.player), g->players[step.player].cell + other_side(g, step.player));
 }
 
-bool tf_legal_redraw(const game* g, tf_step step, int32_t value) { return value <= g->players[step.player].hand.size; }
+TF_LEGAL_HAND_CARD(redraw, TF_ALL_KINDS)
 void tf_choose_redraw(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
     tf_discard_hand_card(g, step.player, value - 1);
     tf_draw(g, step.player, 1);
 }
 
-bool tf_legal_ki_guard(const game* g, tf_step step, int32_t value) {
-    return value == 0 || tf_hand_fits(g, step.player, value, TF_DEFENSE);
-}
+TF_LEGAL_HAND_CARD(ki_guard, TF_FITTING(TF_DEFENSE))
 void tf_choose_ki_guard(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
     int level = tf_info(g->players[step.player].hand.at[value - 1])->level;
