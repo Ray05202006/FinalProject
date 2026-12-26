@@ -198,6 +198,14 @@ async function play(browser, url, number) {
   return { game, steps: trace.length, turns: mirror.turn() };
 }
 
+async function replay({ characters, relics, customRelics, seed }, trace, expected, number) {
+  const mode = `${characters.length > 2 ? "teams " : ""}${relics ? "relics " : ""}${customRelics ? "custom " : ""}`;
+  const file = join(folder, `game-${number}.txt`);
+  await writeFile(file, `game ${mode}${characters.join(" ")} ${seed}\n${trace.join("\n")}\n`);
+  const { stdout } = await run(playtest, ["replay", file]);
+  check(stdout === `${trace.length} steps replayed\n${expected}`, "the native engine ends in a different state");
+}
+
 // Saved games go on when their choices lead to the same table today, or when they come from
 // the last page that did not write down how the table looked. Others are dropped with a word
 // about it.
