@@ -59,6 +59,32 @@ static void enemy_shows_cards(void) {
     }
 }
 
+// The awakened mermaid can show her skill cards, but no supply has a copy of them.
+static void awakened_mermaid_shows_skill_cards(void) {
+    for (int awakened = 0; awakened < 2; awakened++) {
+        scene(TF_ALICE, TF_MERMAID);
+        as(TF_CHESHIRE_CAT);
+        if (awakened) unlock(1, CARD_MERMAID_ULTIMATE_2);
+        give(1, CARD_MERMAID_MOVE_2);
+        give(1, CARD_DEFENSE_1);
+        give(1, CARD_MERMAID_ULTIMATE_1);
+        play_skill(CARD_ALICE_ATTACK_1, CARD_ATTACK_2);
+        CHECK_EQUAL(tf_state(&g), TF_SHOW_CARD);
+        CHECK_EQUAL(tf_is_legal(&g, 1), awakened);
+        CHECK(!tf_is_legal(&g, 3));
+        if (awakened) answer(TF_SHOW_CARD, 1);
+        answer(TF_SHOW_CARD, 2);
+        if (tf_state(&g) == TF_SHOW_CARD) answer(TF_SHOW_CARD, 0);
+        CHECK_EQUAL(tf_state(&g), TF_COPY_SHOWN);
+        CHECK_EQUAL(tf_is_legal(&g, 1), !awakened);
+        CHECK_EQUAL(tf_is_legal(&g, 2), awakened);
+        answer(TF_COPY_SHOWN, 1 + awakened);
+        CHECK_EQUAL(ME->discard.at[ME->discard.size - 1], CARD_DEFENSE_1);
+        answer(TF_BECOME, 0);
+        CHECK_LOSS(FOE, 1 + (awakened ? 1 : 2) * 2);
+    }
+}
+
 static void trick_swaps_a_basic_card(void) {
     scene(TF_ALICE, TF_LITTLE_RED_HOOD);
     as(TF_MAD_HATTER);
@@ -157,6 +183,7 @@ void test_alice(void) {
     identities_change_card_values_but_not_energy();
     every_turn_needs_another_identity();
     enemy_shows_cards();
+    awakened_mermaid_shows_skill_cards();
     trick_swaps_a_basic_card();
     higher_tricks_swap_more_cards();
     glide_draws_for_passing();

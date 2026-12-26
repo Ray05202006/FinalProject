@@ -90,7 +90,7 @@ static inline __attribute__((always_inline)) bool allows(const game* g, int pid,
         case MENU_POISON: return (held & TF_TYPE(TF_CARD_POISON)) != 0;
         case MENU_END_TURN: return true;
         case MENU_RELIC: return (held & TF_SKILL_TYPES) && tf_can_use_relic(g, pid, held);
-        case MENU_SWITCH_LANE: return g->player_count > 2 && (held & tf_fitting_types(g, TF_MOVE, held)) && tf_can_switch_lane(g, pid);
+        case MENU_SWITCH_LANE: return g->player_count > 2 && (held & tf_basic_types(g, pid, TF_MOVE, held)) && tf_can_switch_lane(g, pid);
     }
     return false;
 }
@@ -343,7 +343,7 @@ void tf_choose_use_metamorphosis(game* g, tf_step step, int32_t value) {
     tf_ops(g, step.player)->use_metamorphosis(g, step.player, value - 1);
 }
 
-TF_LEGAL_HAND_CARD(switch_lane, TF_FITTING(TF_MOVE))
+TF_LEGAL_HAND_CARD(switch_lane, tf_basic_types(g, step.player, TF_MOVE, TF_TYPE(TF_CARD_MATCH)))
 void tf_choose_switch_lane(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
     tf_did_something_else(g);

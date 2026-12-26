@@ -166,7 +166,7 @@ void tf_choose_become(game* g, tf_step step, int32_t value) {
 // a: cards that may still be shown, b: last card shown
 bool tf_legal_show_card(const game* g, tf_step step, int32_t value) {
     const player* p = &g->players[step.player];
-    return value == 0 || (value > step.b && value <= p->hand.size && tf_is_basic(p->hand.at[value - 1]));
+    return value == 0 || (value > step.b && value <= p->hand.size && tf_is_basic_for(g, step.player, p->hand.at[value - 1]));
 }
 void tf_choose_show_card(game* g, tf_step step, int32_t value) {
     if (value == 0) return;
@@ -185,7 +185,10 @@ static void gain(game* g, int me, tf_card card, tf_card metamorphosis) {
 
 bool tf_legal_copy_shown(const game* g, tf_step step, int32_t value) {
     (void)step;
-    return value == 0 || (value <= g->shown.size && g->supply[g->shown.at[value - 1]] > 0);
+    if (value == 0) return true;
+    if (value > g->shown.size) return false;
+    tf_card card = g->shown.at[value - 1];
+    return tf_is_basic(card) && g->supply[card] > 0;
 }
 void tf_choose_copy_shown(game* g, tf_step step, int32_t value) {
     int me = step.player;

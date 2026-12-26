@@ -340,6 +340,10 @@ int tf_supply_of(const game* g, int pid, tf_card card);
 
 static inline bool tf_is_skill(tf_card card) { return tf_is_type(card, TF_SKILL_TYPES); }
 static inline bool tf_is_basic(tf_card card) { return card >= 1 && card <= TF_BASIC_CARDS; }
+// The same for a card in this player's hand, which may count as one by an effect.
+static inline bool tf_is_basic_for(const game* g, int pid, tf_card card) {
+    return tf_is_basic(card) || (tf_is_skill(card) && tf_ops(g, pid)->skills_are_basics && tf_ops(g, pid)->skills_are_basics(g, pid));
+}
 static inline enum tf_slot tf_skill_slot(tf_card skill) {
     return (enum tf_slot)((tf_kind(skill) >> 2) - TF_CARD_SKILL_ATTACK);
 }
