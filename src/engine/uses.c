@@ -34,17 +34,24 @@ static TF_RARE tf_set bleeding(const game* g, int pid, int least) {
     return found;
 }
 
+// The kinds of cards that are worth at least `least` in the slot.
+static inline tf_kinds paying_kinds(const game* g, int pid, enum tf_slot slot, int least) {
+    return tf_worth(g, pid, slot, tf_basic_types(g, pid, slot, TF_TYPE(TF_CARD_MATCH)), least);
+}
+
 tf_set tf_payments(const game* g, int pid, enum tf_slot slot, int least) {
-    tf_kinds kinds = tf_worth(g, pid, slot, tf_basic_types(g, pid, slot, TF_TYPE(TF_CARD_MATCH)), least);
-    tf_set found = tf_places_of(&g->players[pid].hand, kinds) << (1 - TF_SET_FIRST);
+    tf_set found = tf_places_of(&g->players[pid].hand, paying_kinds(g, pid, slot, least)) << (1 - TF_SET_FIRST);
     return tf_ops(g, pid)->can_bleed ? found | bleeding(g, pid, least) : found;
 }
 
 bool tf_can_pay_basic(const game* g, int pid, int skill_index) {
     int least = tf_least_payment(g, pid, skill_index);
     if (least == TF_OUT_OF_REACH) return false;
-    enum tf_slot slot = tf_skill_slot(g->players[pid].hand.at[skill_index]);
-    return (tf_payments(g, pid, slot, least) & ~tf_set_of(true, skill_index + 1)) != 0;
+    const tf_pile* hand = &g->players[pid].hand;
+    tf_kinds kinds = paying_kinds(g, pid, tf_skill_slot(hand->at[skill_index]), least);
+    for (int i = 0; i < hand->size; i++)
+        if (i != skill_index && tf_is_type(hand->at[i], kinds)) return true;
+    return tf_ops(g, pid)->can_bleed && bleeding(g, pid, least) != 0;
 }
 
 bool tf_can_pay(const game* g, int pid, int skill_index) {

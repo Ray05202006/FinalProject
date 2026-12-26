@@ -409,7 +409,8 @@ int tf_least_payment(const game* g, int pid, int skill_index);
 static inline bool tf_skill_reaches(const game* g, int pid, int skill_index, int o) {
     return o >= tf_least_payment(g, pid, skill_index);
 }
-// Everything in the hand, and life, that is worth at least `least` as a basic card in the slot.
+// Everything in the hand, and life, that is worth at least `least` as a basic card in
+// the slot. Like every set of hand cards, only for hands of up to TF_SET_CARDS.
 tf_set tf_payments(const game* g, int pid, enum tf_slot slot, int least);
 // The skills in the hand that something else in it can go with so that they reach the
 // enemy. held: tf_kinds_in of the hand, types: tf_basic_types for each slot
