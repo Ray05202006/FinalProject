@@ -1,5 +1,12 @@
 #include "rules.h"
 
+bool tf_somebody_blocks_matches(const game* g, enum tf_slot slot) {
+    for (int other = 0; other < g->player_count; other++)
+        if (tf_ops(g, other)->blocks_matches && g->players[other].life > 0 && tf_ops(g, other)->blocks_matches(g, other, slot))
+            return true;
+    return false;
+}
+
 // More value never makes the range shorter, so one number says it all.
 // distance: to the enemy, or TF_OUT_OF_REACH in the other lane
 static inline int least_payment(const game* g, int pid, int distance, tf_card skill, int skill_index) {

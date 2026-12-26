@@ -211,10 +211,11 @@ static int score_after(game* plan, int me, int32_t value, uint64_t seed) {
 static void try_all(const game* g, int me, const int32_t* values, int count, uint64_t seed, long* scores) {
     game start, plan;
     tf_plan(&start, g, me, seed);
-    for (int i = 0; i < count; i++) {
+    for (int i = 0; i < count - 1; i++) {
         tf_copy(&plan, &start);
         scores[i] += score_after(&plan, me, values[i], seed);
     }
+    scores[count - 1] += score_after(&start, me, values[count - 1], seed);
 }
 
 // Backing out of a decision leads back to the menu, where the bot would only

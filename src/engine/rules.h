@@ -272,8 +272,10 @@ static inline tf_kinds tf_kinds_in(const tf_pile* pile) {
 
 // The places in a pile where cards of some kinds lie, bit n for index n < 64.
 static inline uint64_t tf_places_of(const tf_pile* pile, tf_kinds kinds) {
-    uint64_t places = 0;
-    for (int i = TF_FEW_CARDS - 1; i >= 0; i--) places = places * 2 + (kinds >> tf_card_kind[pile->at[i]] & 1);
+    // Counting the others is the shorter sum for the processor.
+    uint64_t others = 0;
+    for (int i = TF_FEW_CARDS - 1; i >= 0; i--) others = others * 2 + ((kinds & tf_card_traits[pile->at[i]]) == 0);
+    uint64_t places = ~others & 0xFF;
     if (pile->size < TF_FEW_CARDS) return places & ((1ULL << pile->size) - 1);
     for (int i = TF_FEW_CARDS; i < pile->size && i < 64; i++) places |= (kinds >> tf_card_kind[pile->at[i]] & 1) << i;
     return places;
@@ -345,12 +347,9 @@ static inline tf_kinds tf_slot_types(enum tf_slot slot) {
     return (TF_TYPE(TF_CARD_ATTACK) << 4 * (int)slot) | TF_TYPE(TF_CARD_GENERAL);
 }
 // Matches fit everywhere, unless somebody forbids it.
+TF_RARE bool tf_somebody_blocks_matches(const game* g, enum tf_slot slot);
 static inline bool tf_matches_fit(const game* g, enum tf_slot slot) {
-    if (g->match_blockers == 0) return true;
-    for (int other = 0; other < g->player_count; other++)
-        if (tf_ops(g, other)->blocks_matches && g->players[other].life > 0 && tf_ops(g, other)->blocks_matches(g, other, slot))
-            return false;
-    return true;
+    return g->match_blockers == 0 || !tf_somebody_blocks_matches(g, slot);
 }
 // The types that can be played in a slot by whoever holds cards of these kinds. The
 // value of such a card depends on its level only.

@@ -1,7 +1,7 @@
 # Twisted Fables
 
 CC ?= gcc
-CFLAGS ?= -g -O3 -fno-tree-vectorize -flto=auto -fno-stack-protector -fcf-protection=none -U_FORTIFY_SOURCE
+CFLAGS ?= -g -O3 -mtune=native -fno-tree-vectorize -flto=auto -fno-stack-protector -fcf-protection=none -U_FORTIFY_SOURCE
 CHECK_CFLAGS ?= -g -O1
 LDLIBS = -lncursesw
 BUILD = build
