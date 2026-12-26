@@ -45,7 +45,7 @@ async function measure({ games, levels }) {
     engine.view(1);
     views += 2;
   }
-  return { version: engine.version, loading, rows, view: ((performance.now() - from) / views) * 1000 };
+  return { loading, rows, view: ((performance.now() - from) / views) * 1000 };
 }
 
 const local = process.argv.length > 2 ? null : await serve();
@@ -63,8 +63,8 @@ for (const url of local ? [local.url] : process.argv.slice(2)) {
   await page.waitForLoadState("networkidle");
   const total = [...sizes.values()].reduce((sum, size) => sum + size, 0);
   console.log(`${url}: ${sizes.get("/engine.wasm")} bytes of engine and ${total} bytes in all came over the network`);
-  const { version, loading, rows, view } = await page.evaluate(measure, { games: GAMES, levels });
-  console.log(`  build ${version}, ready after ${loading.toFixed(0)} ms, a view takes ${view.toFixed(0)} microseconds`);
+  const { loading, rows, view } = await page.evaluate(measure, { games: GAMES, levels });
+  console.log(`  ready after ${loading.toFixed(0)} ms, a view takes ${view.toFixed(0)} microseconds`);
   for (const { level, time, decisions, sum } of rows) {
     console.log(`  ${LEVELS[level]}: ${time.toFixed(1)} microseconds for each of ${decisions} decisions, checksum ${sum}`);
   }

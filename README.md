@@ -27,7 +27,7 @@ make
 | h | 說明 |
 | q | 離開 |
 
-畫面只列出目前合法的選擇。電腦行動時按任意鍵可以加快。模式、角色和電腦強度也可以直接指定，角色編號依選單順序從 0 開始：
+畫面只列出目前合法的選擇。電腦行動時按任意鍵可以加快。模式、角色和電腦強度也可以直接指定，角色編號依選單順序從 0 開始，強度 0 到 3 是簡單、普通、困難和[神經網路](docs/neural.md)：
 
 ```sh
 ./tui_test --character 3 --enemy 6 --level 2 --seed 42 --log game.log
@@ -47,7 +47,7 @@ make serve-web       # 需要 python3 和 Node.js 22 以上，網址是 http://1
 ## 開發
 
 ```sh
-make verify          # 規則測試、畫面測試、1320 局完整對局，需要 python3
+make verify          # 規則測試、神經網路、畫面測試、1320 局完整對局，需要 python3
 make verify-web      # 網頁的測試，需要 Node.js 和 Chromium
 make install-hooks   # 之後每次 commit 都會先跑 make verify
 ```
