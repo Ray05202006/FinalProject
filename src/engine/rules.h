@@ -336,6 +336,7 @@ static inline tf_kinds tf_slot_types(enum tf_slot slot) {
 }
 // Matches fit everywhere, unless somebody forbids it.
 static inline bool tf_matches_fit(const game* g, enum tf_slot slot) {
+    if (g->match_blockers == 0) return true;
     for (int other = 0; other < g->player_count; other++)
         if (tf_ops(g, other)->blocks_matches && g->players[other].life > 0 && tf_ops(g, other)->blocks_matches(g, other, slot))
             return false;

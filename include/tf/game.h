@@ -154,6 +154,7 @@ typedef struct game {
     int8_t last_fallen;    // player who was defeated last, or -1
     bool acted;            // focusing is only possible before anything else
     bool is_plan;          // made by tf_plan
+    uint8_t match_blockers;  // players who can ever forbid others to play matches
     uint8_t supply[TF_BASIC_CARDS + 1];  // copies left of basic card 1..10
 
     bool relics;           // whether the relic mode is on

@@ -183,8 +183,30 @@ static TF_RARE bool replaces_step(game* g, tf_step step) {
     return true;
 }
 
+// Decisions that are only scheduled where something can be done about them. Next to
+// that they have a way back, so nobody has to look for a second legal value. The menu
+// always waits, because only its player may end a turn.
+static inline bool always_waits(tf_step step) {
+    switch (step.kind) {
+        case TF_MENU:
+        case TF_FOCUS:
+        case TF_MOVE_DIRECTION:
+        case TF_CHOOSE_SKILL:
+        case TF_PAY_BASIC:
+        case TF_CHOOSE_ULTIMATE:
+        case TF_BUY:
+        case TF_USE_POISON:
+        case TF_USE_METAMORPHOSIS:
+        case TF_SWITCH_LANE:
+        case TF_USE_RELIC:
+        case TF_TENTACLE_FUEL: return true;
+        case TF_PLAY_BASIC: return step.a == 0;
+        default: return false;
+    }
+}
+
 // Runs automatic steps, and decisions that leave no choice, until a player has
-// to decide. The menu always waits, because only its player may end a turn.
+// to decide.
 // Returns the legal values of the decision where they are known already.
 DISPATCH tf_set settle(game* g) {
     while (g->winner < 0) {
@@ -198,7 +220,7 @@ DISPATCH tf_set settle(game* g) {
             reverse_from(g, first);
             continue;
         }
-        if (step.kind == TF_MENU) return 0;
+        if (always_waits(step)) return 0;
         tf_set legal = legal_set(g, step);
         if (legal & (legal - 1)) return legal;
         int32_t values[2];
@@ -267,6 +289,7 @@ bool tf_new_game(game* g, const tf_setup* setup) {
         p->ultimate_gate = ops->ultimate_gate;
     }
     tf_face(g);
+    for (int pid = 0; pid < g->player_count; pid++) g->match_blockers += tf_ops(g, pid)->blocks_matches != NULL;
     for (int pid = 0; pid < g->player_count; pid++) deal(g, pid);
     for (int pid = 0; pid < g->player_count; pid++)
         if (tf_ops(g, pid)->set_up) tf_ops(g, pid)->set_up(g, pid);
