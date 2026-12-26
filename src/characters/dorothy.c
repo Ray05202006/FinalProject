@@ -106,10 +106,7 @@ void tf_choose_combo(game* g, tf_step step, int32_t value) {
 }
 
 // a: cards that may still go, b: cards already gone
-bool tf_legal_swap_basic(const game* g, tf_step step, int32_t value) {
-    const player* p = &g->players[step.player];
-    return value == 0 || (value <= p->hand.size && tf_is_basic(p->hand.at[value - 1]));
-}
+TF_LEGAL_HAND_CARD(swap_basic, TF_BASIC_TYPES)
 void tf_choose_swap_basic(game* g, tf_step step, int32_t value) {
     int gone = step.b;
     if (value > 0) {
@@ -124,9 +121,7 @@ void tf_choose_swap_basic(game* g, tf_step step, int32_t value) {
 }
 
 // a: cells collected so far
-bool tf_legal_execute(const game* g, tf_step step, int32_t value) {
-    return value == 0 || tf_hand_fits(g, step.player, value, TF_MOVE);
-}
+TF_LEGAL_HAND_CARD(execute, TF_FITTING(TF_MOVE))
 void tf_choose_execute(game* g, tf_step step, int32_t value) {
     if (value == 0) {
         if (step.a > 0) tf_then(g, TF_MOVE_ENEMY, step.player, step.a, 0, 0);
