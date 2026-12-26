@@ -109,3 +109,6 @@ Tasks.prompt.md
 web/node_modules/
 web/public/engine.wasm
 .wrangler/
+
+# Lean
+spec/.lake/
