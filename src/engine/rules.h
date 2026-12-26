@@ -161,6 +161,8 @@ bool tf_is_supply(int supply);
 
 bool tf_is_skill(tf_card card);
 bool tf_is_basic(tf_card card);
+// The same for a card in this player's hand, which may count as one by an effect.
+bool tf_is_basic_for(const game* g, int pid, tf_card card);
 enum tf_slot tf_skill_slot(tf_card skill);
 // Whether the card is of the slot's type, or a general card or a match in its place.
 bool tf_fits(const game* g, tf_card card, enum tf_slot slot);

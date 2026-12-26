@@ -43,6 +43,13 @@ int tf_basic_value(const game* g, int pid, tf_card card, enum tf_slot slot) {
     return tf_max(0, level + (ops->basic_bonus ? ops->basic_bonus(g, pid, slot) : 0));
 }
 
+// Some characters come to use their skill cards as basic cards.
+bool tf_is_basic_for(const game* g, int pid, tf_card card) {
+    const character_ops* ops = tf_ops(g, pid);
+    return tf_is_basic(card) || (tf_is_skill(card) && tf_info(card)->owner == g->players[pid].character &&
+                                 ops->skills_are_basics && ops->skills_are_basics(g, pid));
+}
+
 bool tf_has_basic(const game* g, int pid, enum tf_slot slot) {
     const player* p = &g->players[pid];
     for (int i = 0; i < p->hand.size; i++)

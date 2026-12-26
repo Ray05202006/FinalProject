@@ -124,7 +124,6 @@ structure Progress where
   state : State := default
   games : Nat := 0
   decisions : Std.HashMap String Nat := {}
-  differences : Std.HashMap String Nat := {}
   used : Array Nat := Array.replicate 197 0
 
 def numbers (words : List String) : Option (List Int) := words.mapM String.toInt?
@@ -150,27 +149,7 @@ def cardsAtWork (before after : State) (value : Int) : List Card :=
   let poison := pids.flatMap fun p => (after.pile (.discard p)).filter Card.isPoison
   ultimate ++ skill ++ played.filter (¬ ·.isSkill) ++ inForce ++ atOnce ++ poison ++ after.pile .relicDiscard
 
-/-! ## Where the C engine is known to differ from the rules
-
-The specification follows the text of the rules. Where the C engine offers fewer values, the game goes
-on with what it offers, and every such place is counted. Once the engine is corrected the two agree,
-and the entry here can go. -/
-
-/-- What the C engine offers instead, and why. -/
-def known (s : State) (step : Step) (offered : List Int) : Option (String × List Int) :=
-  let p := step.who
-  let isSkill (value : Int) : Bool := (s.handCard p value).any Card.isSkill
-  match step.task with
-  | .placeToken _ _ =>
-    if ¬ s.Alive (s.foe p) then
-      some ("命運 TOKEN: no basic supply right after the enemy in the lane has been defeated", offered.filter (· < 1))
-    else none
-  | .switchLane => some ("遠古甦醒: a skill card does not count as 移動牌 for changing lanes", offered.filter (!isSkill ·))
-  | .menu =>
-    if (s.hand p).any fun card => s.Fits card .move then none
-    else some ("遠古甦醒: a skill card does not count as 移動牌 for changing lanes", offered.filter (· ≠ 12))
-  | .showCard _ _ => some ("遠古甦醒: a skill card does not count as 基本牌 for Alice", offered.filter (!isSkill ·))
-  | _ => none
+/-! ## Checking -/
 
 def characterOf (n : Int) : Character := characters.getD n.toNat .redHood
 
@@ -187,20 +166,15 @@ def checkCard (row : List Int) : Except String Unit := do
 def tick (seen : Std.HashMap String Nat) (name : String) : Std.HashMap String Nat :=
   seen.alter name fun n => some (n.getD 0 + 1)
 
-/-- Compares a decision and its values. Where a known difference leaves the C engine a single value, it
-has not asked at all, and the specification takes that value as well. -/
-partial def ask (now : Progress) (who : String) (values : List Int) : Except String Progress := do
+/-- Compares a decision and its values. -/
+def ask (now : Progress) (who : String) (values : List Int) : Except String Progress := do
   if now.state.isOver then throw "the specification says that the game is over"
   let step :: _ := now.state.agenda | throw s!"the specification has nothing to do, C asks {who}"
   let mine := s!"{nameOf step.task} {step.who.val}"
   let offered := now.state.offered
-  if mine == who && offered == values then return { now with decisions := tick now.decisions (nameOf step.task) }
-  if let some (reason, fewer) := known now.state step offered then
-    let now := { now with differences := tick now.differences reason }
-    if mine == who && fewer == values then return { now with decisions := tick now.decisions (nameOf step.task) }
-    if let [value] := fewer then
-      if step.task ≠ .menu then return ← ask { now with state := tidy (goOn (now.state.answer value)) } who values
-  throw s!"specification: {mine} {offered}\n  C engine:      {who} {values}"
+  unless mine == who && offered == values do
+    throw s!"specification: {mine} {offered}\n  C engine:      {who} {values}"
+  return { now with decisions := tick now.decisions (nameOf step.task) }
 
 def check (now : Progress) (line : String) : Except String Progress := do
   if line.startsWith "table" then
@@ -249,8 +223,7 @@ the results of all parts, and fails when one of them has never turned up. -/
 def report (now : Progress) : List String :=
   s!"games {now.games}" ::
     (now.decisions.toList.map fun (name, n) => s!"decision {n} {name}") ++
-    (now.used.toList.zipIdx.drop 1).map (fun (n, card) => s!"card {n} {card}") ++
-    now.differences.toList.map fun (reason, n) => s!"difference {n} {reason}"
+    (now.used.toList.zipIdx.drop 1).map fun (n, card) => s!"card {n} {card}"
 
 def total (files : List String) : IO UInt32 := do
   let mut games := 0
@@ -269,7 +242,6 @@ def total (files : List String) : IO UInt32 := do
   IO.println s!"{decisions.length} kinds of decisions, the rarest: {", ".intercalate rarest}"
   let cards := of "card"
   IO.println s!"{cards.length} cards, the rarest in use {((cards.head?.map (·.2)).getD 0)} times"
-  for ((_, reason), n) in of "difference" do IO.println s!"known difference, {n} times: {reason}"
   let missing := (decisions ++ cards).filter fun (_, n) => n = 0
   if missing.isEmpty && !decisions.isEmpty then return 0
   IO.eprintln s!"never seen: {missing.map fun ((what, name), _) => s!"{what} {name}"}"

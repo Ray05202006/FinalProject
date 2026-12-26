@@ -60,6 +60,23 @@ static void partners_switch_lanes_together(void) {
     CHECK(!tf_is_legal(&g, 12));
 }
 
+static void awakened_mermaid_switches_with_a_move_skill(void) {
+    team_scene(TF_MERMAID, TF_SNOW_WHITE, TF_MULAN, TF_ALICE);
+    give(0, CARD_MERMAID_MOVE_1);
+    CHECK(!tf_is_legal(&g, 12));
+    unlock(0, CARD_MERMAID_ULTIMATE_2);
+    CHECK(tf_is_legal(&g, 12));
+    ME->hand.size = 0;
+    give(0, CARD_MERMAID_ATTACK_1);
+    CHECK(!tf_is_legal(&g, 12));
+    give(0, CARD_MERMAID_MOVE_1);
+    answer(TF_MENU, 12);
+    CHECK(!tf_is_legal(&g, 1));
+    answer(TF_SWITCH_LANE, 2);
+    CHECK_EQUAL(ME->hand.size, 1);
+    CHECK_EQUAL(tf_enemy(&g, 0), 3);
+}
+
 static void tentacles_come_along(void) {
     team_scene(TF_MERMAID, TF_SNOW_WHITE, TF_MULAN, TF_ALICE);
     unlock(0, CARD_MERMAID_ULTIMATE_3);
@@ -161,6 +178,28 @@ static void destiny_reaches_both_opponents(void) {
     CHECK_LOSS(OTHER_FOE, 1);
 }
 
+// Red tokens can defeat the opponent in the lane before the tokens move. The other
+// opponent still buys from the basic supplies.
+static void destiny_goes_on_after_a_defeat(void) {
+    team_scene(TF_SCHEHERAZADE, TF_SNOW_WHITE, TF_MATCH_GIRL, TF_ALICE);
+    for (int seat = 0; seat < 3; seat++) pass();
+    ME->scheherazade.opened = true;
+    ME->scheherazade.token_count = 1;
+    ME->scheherazade.token_at[0] = 1;
+    ME->scheherazade.token_red[0] = true;
+    FOE->life = 1;
+    answer(TF_MENU, 10);
+    while (tf_state(&g) != TF_PLACE_TOKEN && tf_state(&g) != TF_MENU) tf_apply(&g, 0);
+    CHECK_EQUAL(tf_state(&g), TF_PLACE_TOKEN);
+    CHECK_EQUAL(FOE->life, 0);
+    CHECK(!tf_is_legal(&g, 1));                          // where it was
+    for (int supply = 2; supply <= TF_SUPPLY_LAST; supply++) CHECK(tf_is_legal(&g, supply));
+    CHECK(!tf_is_legal(&g, -1));                         // the supplies of the defeated
+    CHECK(tf_is_legal(&g, -4));
+    answer(TF_PLACE_TOKEN, 2);
+    CHECK_EQUAL(ME->scheherazade.token_at[0], 2);
+}
+
 static void a_bot_does_not_see_its_partners_hand(void) {
     team_scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE, TF_MULAN, TF_ALICE);
     give(2, CARD_MULAN_ULTIMATE_1);
@@ -192,12 +231,14 @@ void test_teams(void) {
     four_players_start_in_two_lanes();
     only_the_own_lane_is_in_reach();
     partners_switch_lanes_together();
+    awakened_mermaid_switches_with_a_move_skill();
     tentacles_come_along();
     a_partner_takes_the_turns_of_the_defeated();
     the_last_two_meet_in_one_lane();
     dying_in_the_own_turn_ends_it();
     things_of_the_defeated_leave_the_game();
     destiny_reaches_both_opponents();
+    destiny_goes_on_after_a_defeat();
     a_bot_does_not_see_its_partners_hand();
     judgment_and_instinct_stay_in_the_lane();
 }

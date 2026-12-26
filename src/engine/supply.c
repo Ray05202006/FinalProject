@@ -61,7 +61,7 @@ static int supply_owner(const game* g, int pid, int number) {
 }
 
 bool tf_is_enemy_supply(const game* g, int pid, int number) {
-    if (number == 0 || number > TF_SUPPLY_LAST) return false;
+    if (number >= 0) return number > 0 && number <= TF_SUPPLY_LAST;
     int owner = supply_owner(g, pid, number);
     return owner < g->player_count && g->players[owner].life > 0;
 }
