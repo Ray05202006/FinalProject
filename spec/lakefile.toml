@@ -1,0 +1,11 @@
+name = "twisted-fables-spec"
+defaultTargets = ["TwistedFables"]
+buildDir = "../build/spec"
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "TwistedFables"
+globs = ["TwistedFables.+"]

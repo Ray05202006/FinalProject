@@ -56,6 +56,27 @@ verify: tui_test check-cards $(BUILD)/rules_test $(BUILD)/tui_checked $(BUILD)/p
 record-golden: $(BUILD)/playtest
 	$(BUILD)/playtest record
 
+# ---------------------------------------------------------------- the specification
+
+# The rules of movement and damage in Lean, see spec/README.md. Linux only.
+LEAN_VERSION = 4.37.1
+LEAN_SHA256 = dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1
+LEAN = $(BUILD)/lean-$(LEAN_VERSION)
+LEAN_URL = https://github.com/leanprover/lean4/releases/download/v$(LEAN_VERSION)/lean-$(LEAN_VERSION)-linux.tar.zst
+LAKE = $(LEAN)/bin/lake
+
+$(LEAN):
+	@mkdir -p $@.part
+	curl -sSfL --retry 3 -o $@.part/lean.tar.zst $(LEAN_URL)
+	echo "$(LEAN_SHA256)  $@.part/lean.tar.zst" | sha256sum -c --quiet
+	tar --zstd -xf $@.part/lean.tar.zst -C $@.part --strip-components=1
+	rm $@.part/lean.tar.zst
+	mv $@.part $@
+
+# Fails when a proof does not hold any more or is missing.
+prove: | $(if $(filter $(LEAN)/%,$(LAKE)),$(LEAN))
+	$(LAKE) --dir spec build
+
 # ---------------------------------------------------------------- the web page
 
 # Compiles C to WebAssembly on every system and needs nothing but Python.
@@ -109,4 +130,4 @@ clean:
 
 -include $(shell find $(BUILD) -name '*.d' 2>/dev/null)
 
-.PHONY: all cards check-cards verify record-golden web verify-web serve-web deploy-web publish-web install-hooks clean
+.PHONY: all cards check-cards verify record-golden prove web verify-web serve-web deploy-web publish-web install-hooks clean
