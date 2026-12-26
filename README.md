@@ -42,7 +42,7 @@ make
 make serve-web       # 需要 python3 和 Node.js 22 以上，網址是 http://127.0.0.1:8080/
 ```
 
-網頁使用同一個引擎，部署到 Cloudflare 的方法在 [web/README.md](web/README.md)。
+網頁使用同一個引擎，詳見 [web/README.md](web/README.md)。網站本身由組合語言版的 repo 部署。
 
 ## 開發
 
