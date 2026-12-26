@@ -152,6 +152,7 @@ typedef struct game {
     uint16_t turn_number;
     int8_t winner;         // winning team, or -1
     int8_t last_fallen;    // player who was defeated last, or -1
+    uint8_t faced;         // who was alive when everybody last looked for an opponent, bit n for player n
     bool acted;            // focusing is only possible before anything else
     bool is_plan;          // made by tf_plan
     uint8_t match_blockers;  // players who can ever forbid others to play matches

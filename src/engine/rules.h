@@ -465,6 +465,11 @@ bool tf_at_edge(const game* g, int pid);
 // Looks for the opponent of every player anew. Between two of these calls "the
 // enemy" stays the same, even when that player is defeated in the middle of a card.
 void tf_face(game* g);
+// Who is still in the game, bit n for player n.
+static inline int tf_alive(const game* g) {
+    const player* p = g->players;
+    return (p[0].life > 0) | (p[1].life > 0) << 1 | (p[2].life > 0) << 2 | (p[3].life > 0) << 3;
+}
 bool tf_can_switch_lane(const game* g, int pid);
 void tf_switch_lane(game* g, int team);
 int tf_starting_cell(const game* g, int team);

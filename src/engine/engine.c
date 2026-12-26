@@ -171,14 +171,11 @@ static bool regroups(game* g) {
     return true;
 }
 
-static bool somebody_fell(const game* g) {
-    return !g->players[0].life | !g->players[1].life | !g->players[2].life | !g->players[3].life;
-}
-
 // Once somebody is defeated and the game goes on, some steps are left out and others
 // come first. Returns whether that has changed which step is next.
 static TF_RARE bool replaces_step(game* g, tf_step step) {
-    if (g->players[step.player].life > 0 || step.kind == TF_DO_NEXT_TURN) return ends_a_card(step.kind) && regroups(g);
+    if (g->players[step.player].life > 0 || step.kind == TF_DO_NEXT_TURN)
+        return g->faced != tf_alive(g) && ends_a_card(step.kind) && regroups(g);
     skip_step(g);
     return true;
 }
@@ -213,7 +210,7 @@ DISPATCH tf_set settle(game* g) {
         // Nothing is left when the player whose turn it was is defeated.
         if (g->step_count == 0) tf_then(g, TF_DO_NEXT_TURN, g->turn_player, 0, 0, 0);
         tf_step step = current_step(g);
-        if (g->player_count > 2 && somebody_fell(g) && replaces_step(g, step)) continue;
+        if (g->player_count > 2 && tf_alive(g) != 0xF && replaces_step(g, step)) continue;
         if (step.kind >= TF_DECISION_COUNT) {
             int first = --g->step_count;
             run(g, step);

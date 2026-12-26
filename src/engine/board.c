@@ -19,6 +19,7 @@ bool tf_opposes(const game* g, int other, int pid) {
 
 void tf_face(game* g) {
     if (g->player_count == 2) return;  // always the other one
+    g->faced = (uint8_t)tf_alive(g);
     for (int pid = 0; pid < g->player_count; pid++) {
         int found = -1;
         for (int other = 0; other < g->player_count; other++)
