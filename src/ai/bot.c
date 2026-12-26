@@ -25,23 +25,26 @@ static const int8_t WORTH[TF_KIND_COUNT] = {
 
 static int card_worth(tf_card card) { return WORTH[tf_kind(card)]; }
 
-static void weigh_menu(const game* g, int me, int weights[13]) {
-    static const uint8_t USUAL[13] = {0, 30, 3, 30, 12, 25, 1, 3, 10, 3, 1, 15, 12};
+// Weights are kept four to a number, 16 bits for each. Bit n of a tf_set belongs to
+// place n, and so does the weight n of a decision that has a set.
+enum { PLACES = 16, FIRST_CARD = 1 - TF_SET_FIRST };
+#define FOUR(a, b, c, d) ((uint64_t)(a) | (uint64_t)(b) << 16 | (uint64_t)(c) << 32 | (uint64_t)(d) << 48)
+#define EACH FOUR(1, 1, 1, 1)
+static int weight_at(const uint64_t* weights, int place) { return (int)(weights[place / 4] >> place % 4 * 16 & 0xFFFF); }
+
+static void weigh_menu(const game* g, int me, uint64_t weights[PLACES / 4]) {
     const player* p = &g->players[me];
-    int enemy = tf_enemy(g, me);
-    for (int value = 0; value < 13; value++) weights[value] = USUAL[value];
-    if (p->defense < p->max_defense) weights[2] = 10;
-    if (p->energy >= 2) weights[6] = p->energy >= 4 ? 20 : 6;
-    if (!tf_same_lane(g, me, enemy)) return;
-    weights[12] = 1;
-    if (tf_distance(g, me, enemy) > 1) return;
-    weights[3] = 2;
-    weights[4] = 40;
+    int enemy = tf_enemy(g, me), distance = tf_distance(g, me, enemy);
+    bool meets = tf_same_lane(g, me, enemy), beside = meets && distance <= 1;
+    int defend = p->defense < p->max_defense ? 10 : 3, buy = p->energy >= 4 ? 20 : p->energy >= 2 ? 6 : 1;
+    weights[0] = 0;
+    weights[1] = FOUR(30, defend, beside ? 2 : 30, beside ? 40 : 12);
+    weights[2] = FOUR(25, buy, 3, 10);
+    weights[3] = FOUR(3, 1, 15, meets ? 1 : 12);
 }
 
-static int buy_weight(const game* g, int me, int32_t supply) {
+static int buy_weight(int32_t supply, int cost) {
     if (supply == 0) return 0;
-    int cost = tf_supply_cost(g, me, supply);
     int kind = supply == -1 || (supply >= 1 && supply <= 3) ? 3 : supply == -2 || (supply >= 4 && supply <= 6) ? 1 : 2;
     return 1 + cost * cost * kind * (supply < 0 ? 2 : 1);
 }
@@ -59,11 +62,11 @@ static int weigh(const game* g, int me, const int32_t* values, int count, int* w
     return total;
     switch (tf_state(g)) {
         case TF_MENU: {
-            int menu[13];
+            uint64_t menu[PLACES / 4];
             weigh_menu(g, me, menu);
-            WEIGH(menu[value])
+            WEIGH(weight_at(menu, value - TF_SET_FIRST))
         }
-        case TF_BUY: WEIGH(buy_weight(g, me, value))
+        case TF_BUY: WEIGH(buy_weight(value, tf_supply_cost(g, me, value)))
         case TF_PLAY_BASIC:
         case TF_PAY_BASIC: WEIGH(value == 0 ? 0 : value < 0 ? 1 : 1 + 4 * tf_level(p->hand.at[value - 1]))
         case TF_CHOOSE_SKILL: WEIGH(value == 0 ? 0 : 1 + 3 * tf_level(p->hand.at[value - 1]))
@@ -99,38 +102,64 @@ static int32_t choose_from_list(const game* g, const int32_t* values, int count,
     return values[count - 1];
 }
 
-// The same for the decisions that have a set, without a single jump that depends on
-// the cards. Bit n of the set belongs to place n.
-enum { PLACES = 16, FIRST_CARD = 1 - TF_SET_FIRST };
-
-static void weigh_places(const game* g, int me, int weights[PLACES]) {
-    const player* p = &g->players[me];
-    int state = tf_state(g);
-    if (state == TF_MENU) {
-        weigh_menu(g, me, weights - TF_SET_FIRST);
-        return;
-    }
-    if (state == TF_BUY) {
-        for (int supply = TF_SUPPLY_FIRST; supply <= TF_SUPPLY_LAST; supply++)
-            weights[supply - TF_SET_FIRST] = buy_weight(g, me, supply);
-        return;
-    }
-    bool pays = state == TF_PLAY_BASIC || state == TF_PAY_BASIC, plain = !pays && state != TF_CHOOSE_SKILL;
-    int each = plain ? 3 : 1, by_level = plain ? 0 : pays ? 4 : 3;
-    for (int i = 0; i < -TF_SET_FIRST; i++) weights[i] = 1;
-    weights[-TF_SET_FIRST] = plain;
-    for (int i = 0; i < PLACES - FIRST_CARD; i++) weights[FIRST_CARD + i] = each + by_level * tf_level(p->hand.at[i]);
+// Each of four hand cards from the index on: its level times a factor.
+static inline uint64_t weigh_levels(const tf_card* card, unsigned factor) {
+    return FOUR(tf_level(card[0]), tf_level(card[1]), tf_level(card[2]), tf_level(card[3])) * factor;
 }
 
+static void weigh_places(const game* g, int me, uint64_t weights[PLACES / 4]) {
+    const player* p = &g->players[me];
+    int state = tf_state(g);
+    unsigned zero = 0, other = 1, factor = 4;  // for the value 0, any other one, and each level of a card
+    switch (state) {
+        case TF_MENU: weigh_menu(g, me, weights); return;
+        case TF_BUY: {
+            uint8_t costs[TF_SUPPLIES];
+            tf_supply_costs(g, me, costs);
+            for (int i = 0; i < PLACES / 4; i++) weights[i] = 0;
+            for (int i = 0; i < TF_SUPPLIES; i++)
+                weights[i / 4] |= (uint64_t)buy_weight(i + TF_SUPPLY_FIRST, costs[i]) << i % 4 * 16;
+            return;
+        }
+        case TF_MOVE_DIRECTION: {
+            bool right = g->players[tf_enemy(g, me)].cell > p->cell;
+            weights[0] = FOUR(0, 0, right ? 1 : 10, 0);
+            weights[1] = FOUR(right ? 10 : 1, 0, 0, 0);
+            weights[2] = weights[3] = 0;
+            return;
+        }
+        case TF_PLAY_BASIC:
+        case TF_PAY_BASIC: break;
+        case TF_CHOOSE_SKILL: factor = 3; break;
+        default: zero = 1; other = 3; factor = 0; break;
+    }
+    _Static_assert(FIRST_CARD == 4, "the hand begins with the second number");
+    weights[0] = FOUR(other, other, other, zero);
+    for (int i = 1; i < PLACES / 4; i++) weights[i] = other * EACH + weigh_levels(&p->hand.at[4 * i - FIRST_CARD], factor);
+}
+
+// The same for a decision that has a set, without a single jump that depends on the
+// cards.
 static int32_t choose_from_set(const game* g, tf_set legal, uint64_t* state) {
-    int weights[PLACES] = {0}, sums[PLACES], total = 0, place = 0;
+    // All 16 bits of the places whose bit is set.
+#define WHERE(set) ((((set) & 1) | ((set) & 2) << 15 | ((set) & 4) << 30 | ((set) & 8) << 45) * 0xFFFF)
+    static const uint64_t CHOSEN[16] = {WHERE(0ULL), WHERE(1ULL), WHERE(2ULL), WHERE(3ULL), WHERE(4ULL), WHERE(5ULL),
+                                        WHERE(6ULL), WHERE(7ULL), WHERE(8ULL), WHERE(9ULL), WHERE(10ULL), WHERE(11ULL),
+                                        WHERE(12ULL), WHERE(13ULL), WHERE(14ULL), WHERE(15ULL)};
+#undef WHERE
+    uint64_t weights[PLACES / 4], sums[PLACES / 4], total = 0, place = 0;
     if ((legal & (legal - 1)) == 0) return __builtin_ctzll(legal) + TF_SET_FIRST;
     weigh_places(g, tf_actor(g), weights);
-    for (int i = 0; i < PLACES; i++) sums[i] = total += weights[i] & -(int)(legal >> i & 1);
+    // The product adds to every weight the ones before it.
+    for (int i = 0; i < PLACES / 4; i++) {
+        sums[i] = ((weights[i] & CHOSEN[legal >> 4 * i & 15]) + total) * EACH;
+        total = sums[i] >> 48;
+    }
     if (total == 0) return 63 - __builtin_clzll(legal) + TF_SET_FIRST;
-    int pick = (int)draw_number(state, (uint32_t)total);
-    for (int i = 0; i < PLACES; i++) place += sums[i] <= pick;
-    return place + TF_SET_FIRST;
+    // Counts the sums that are not above the number drawn. All of them are below 1 << 15.
+    uint64_t pick = draw_number(state, (uint32_t)total) * EACH | EACH << 15;
+    for (int i = 0; i < PLACES / 4; i++) place += (((pick - sums[i]) >> 15 & EACH) * EACH) >> 48;
+    return (int32_t)place + TF_SET_FIRST;
 }
 
 // legal: the set of the decision, or an empty one when it is not known yet

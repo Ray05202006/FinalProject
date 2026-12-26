@@ -1,18 +1,23 @@
 #include "rules.h"
 
 // More value never makes the range shorter, so one number says it all.
-static int least_payment(const game* g, int pid, tf_card skill, int skill_index) {
+// distance: to the enemy, or TF_OUT_OF_REACH in the other lane
+static inline int least_payment(const game* g, int pid, int distance, tf_card skill, int skill_index) {
     const character_ops* ops = tf_ops(g, pid);
     const tf_card_info* info = tf_info(skill);
-    int enemy = tf_enemy(g, pid), range = info->range;
-    int missing = tf_same_lane(g, pid, enemy) | (range == TF_ANY_RANGE) ? tf_distance(g, pid, enemy) - range : TF_OUT_OF_REACH;
-    if (missing > 0 && missing < TF_OUT_OF_REACH && ops->extra_range) missing -= ops->extra_range(g, pid, skill, skill_index);
-    int least = info->range_grows ? missing : TF_OUT_OF_REACH;
+    int missing = info->range == TF_ANY_RANGE ? 0 : distance - info->range;
+    if (ops->extra_range && missing > 0 && distance < TF_OUT_OF_REACH) missing -= ops->extra_range(g, pid, skill, skill_index);
+    int least = info->range_grows && distance < TF_OUT_OF_REACH ? missing : TF_OUT_OF_REACH;
     return missing <= 0 ? 0 : least;
 }
 
+static inline int distance_to_enemy(const game* g, int pid) {
+    int enemy = tf_enemy(g, pid), distance = tf_distance(g, pid, enemy);
+    return tf_same_lane(g, pid, enemy) ? distance : TF_OUT_OF_REACH;
+}
+
 int tf_least_payment(const game* g, int pid, int skill_index) {
-    return least_payment(g, pid, g->players[pid].hand.at[skill_index], skill_index);
+    return least_payment(g, pid, distance_to_enemy(g, pid), g->players[pid].hand.at[skill_index], skill_index);
 }
 
 // Life may stand in for a basic card.
@@ -40,20 +45,20 @@ bool tf_can_pay(const game* g, int pid, int skill_index) {
            (tf_can_skip_basic(g, pid) && tf_skill_reaches(g, pid, skill_index, 0));
 }
 
-tf_set tf_usable_skills(const game* g, int pid, tf_kinds held) {
+tf_set tf_usable_skills(const game* g, int pid, tf_kinds held, const tf_kinds types[TF_SLOT_COUNT]) {
     const character_ops* ops = tf_ops(g, pid);
     const player* p = &g->players[pid];
     tf_set found = 0;
     if (!(held & TF_SKILL_TYPES) || (ops->skills_are_basics && ops->skills_are_basics(g, pid))) return 0;
     uint64_t skills = tf_places_of(&p->hand, TF_SKILL_TYPES) & ((1ULL << TF_SET_CARDS) - 1);
-    int free_of_charge = tf_can_skip_basic(g, pid);
+    int distance = distance_to_enemy(g, pid), skips = tf_can_skip_basic(g, pid);
     for (; skills; skills &= skills - 1) {
-        int i = __builtin_ctzll(skills), least = tf_least_payment(g, pid, i);
+        int i = __builtin_ctzll(skills), least = least_payment(g, pid, distance, p->hand.at[i], i);
         // A skill cannot pay for itself, but no skill is a basic card here.
         enum tf_slot slot = tf_skill_slot(p->hand.at[i]);
-        bool paid = (held & tf_worth(g, pid, slot, tf_basic_types(g, pid, slot, held), least)) != 0;
-        if (!paid && ops->can_bleed) paid = bleeding(g, pid, least) != 0;
-        found |= tf_set_of((paid | (free_of_charge & (least == 0))) & tf_belongs_to(p->hand.at[i], p->character), i + 1);
+        bool paid = (held & tf_worth(g, pid, slot, types[slot], least)) != 0;
+        if (ops->can_bleed) paid |= bleeding(g, pid, least) != 0;
+        found |= tf_set_of((paid | (skips & (least == 0))) & tf_belongs_to(p->hand.at[i], p->character), i + 1);
     }
     return found;
 }
@@ -101,7 +106,7 @@ bool tf_action_reaches(const game* g, int pid, enum tf_slot slot) {
 }
 
 bool tf_can_repeat(const game* g, int pid, const tf_use* use) {
-    if (use->kind == TF_USE_SKILL) return use->o >= least_payment(g, pid, use->card, -1);
+    if (use->kind == TF_USE_SKILL) return use->o >= least_payment(g, pid, distance_to_enemy(g, pid), use->card, -1);
     return use->kind == TF_USE_ACTION && tf_action_reaches(g, pid, (enum tf_slot)use->slot);
 }
 
@@ -164,6 +169,9 @@ void tf_offer(game* g, int pid, tf_card card, int x) { tf_then(g, TF_APPLY_EFFEC
 // a: the card, b: x of the character's functions
 bool tf_legal_apply_effect(const game* g, tf_step step, int32_t value) {
     return value == 0 || tf_ops(g, step.player)->can_apply(g, step.player, (tf_card)step.a, step.b);
+}
+tf_set tf_legal_set_apply_effect(const game* g, tf_step step) {
+    return tf_set_of(true, 0) | tf_set_of(tf_legal_apply_effect(g, step, 1), 1);
 }
 void tf_choose_apply_effect(game* g, tf_step step, int32_t value) {
     if (value == 0) return;

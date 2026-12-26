@@ -79,6 +79,9 @@ int tf_distance(const game* g, int a, int b);
 int tf_supply_left(const game* g, int pid, int supply);
 tf_card tf_supply_top(const game* g, int pid, int supply);
 int tf_supply_cost(const game* g, int pid, int supply);
+// The costs of all supplies, beginning with TF_SUPPLY_FIRST.
+enum { TF_SUPPLIES = TF_SUPPLY_LAST - TF_SUPPLY_FIRST + 1 };
+void tf_supply_costs(const game* g, int pid, uint8_t costs[TF_SUPPLIES]);
 
 // The supplies that the opponents of a player buy from. The basic cards keep
 // their numbers; the skill supplies count on from -1 with each opponent.

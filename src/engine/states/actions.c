@@ -57,7 +57,17 @@ void tf_did_something_else(game* g) {
 
 // ---------------------------------------------------------------- menu
 
-// held: the types of the hand cards, which rule out most of the menu at once
+static inline void find_basic_types(const game* g, int pid, tf_kinds held, tf_kinds types[TF_SLOT_COUNT]) {
+    for (int slot = 0; slot < TF_SLOT_COUNT; slot++) types[slot] = tf_basic_types(g, pid, (enum tf_slot)slot, held);
+}
+
+static tf_set usable_skills(const game* g, int pid, tf_kinds held) {
+    tf_kinds types[TF_SLOT_COUNT];
+    find_basic_types(g, pid, held, types);
+    return tf_usable_skills(g, pid, held, types);
+}
+
+// held: the kinds of the hand cards, which rule out most of the menu at once
 static inline __attribute__((always_inline)) bool allows(const game* g, int pid, tf_kinds held, enum menu_action action) {
     const player* p = &g->players[pid];
     const character_ops* ops = tf_ops(g, pid);
@@ -73,7 +83,7 @@ static inline __attribute__((always_inline)) bool allows(const game* g, int pid,
         }
         case MENU_SKILL:
             return (held & TF_SKILL_TYPES) &&
-                   (p->hand.size > TF_SET_CARDS ? hand_has(g, pid, is_usable_skill) : tf_usable_skills(g, pid, held) != 0);
+                   (p->hand.size > TF_SET_CARDS ? hand_has(g, pid, is_usable_skill) : usable_skills(g, pid, held) != 0);
         case MENU_ULTIMATE: return (held & TF_TYPE(TF_CARD_ULTIMATE)) && hand_has(g, pid, is_usable_ultimate);
         case MENU_BUY: return tf_affordable(g, pid) != 0;
         case MENU_METAMORPHOSIS:
@@ -94,22 +104,23 @@ bool tf_legal_menu(const game* g, tf_step step, int32_t value) {
     return allows(g, step.player, tf_kinds_in(&g->players[step.player].hand), (enum menu_action)value);
 }
 
-// Attack, defend and move.
-static inline tf_set usable_actions(const game* g, int pid, tf_kinds held) {
+// Attack, defend and move. types: what can be played for them
+static inline tf_set usable_actions(const game* g, int pid, tf_kinds held, const tf_kinds types[TF_SLOT_COUNT]) {
     tf_set found = 0;
-    for (int slot = 0; slot < TF_SLOT_COUNT; slot++)
-        found |= tf_set_of((held & tf_basic_types(g, pid, (enum tf_slot)slot, held)) != 0, MENU_ATTACK + slot);
+    for (int slot = 0; slot < TF_SLOT_COUNT; slot++) found |= tf_set_of((held & types[slot]) != 0, MENU_ATTACK + slot);
     if (tf_can_bleed(g, pid, 1)) found = tf_set_of(true, MENU_ATTACK) | tf_set_of(true, MENU_DEFEND) | tf_set_of(true, MENU_MOVE);
     return found & ~tf_set_of(!tf_action_reaches(g, pid, TF_ATTACK), MENU_ATTACK);
 }
 
+// Only called where the hand finds room in a set.
 tf_set tf_legal_set_menu(const game* g, tf_step step) {
     int pid = step.player;
-    tf_kinds held = tf_kinds_in(&g->players[pid].hand);
+    tf_kinds held = tf_kinds_in(&g->players[pid].hand), types[TF_SLOT_COUNT];
+    find_basic_types(g, pid, held, types);
 #define ASK(action) tf_set_of(allows(g, pid, held, action), action)
-    return usable_actions(g, pid, held) | ASK(MENU_FOCUS) | ASK(MENU_SKILL) | ASK(MENU_ULTIMATE) | ASK(MENU_BUY) |
-           ASK(MENU_METAMORPHOSIS) | ASK(MENU_CHARACTER) | ASK(MENU_POISON) | ASK(MENU_END_TURN) | ASK(MENU_RELIC) |
-           ASK(MENU_SWITCH_LANE);
+    return usable_actions(g, pid, held, types) | tf_set_of(tf_usable_skills(g, pid, held, types) != 0, MENU_SKILL) |
+           ASK(MENU_FOCUS) | ASK(MENU_ULTIMATE) | ASK(MENU_BUY) | ASK(MENU_METAMORPHOSIS) | ASK(MENU_CHARACTER) |
+           ASK(MENU_POISON) | ASK(MENU_END_TURN) | ASK(MENU_RELIC) | ASK(MENU_SWITCH_LANE);
 #undef ASK
 }
 
@@ -207,6 +218,12 @@ bool tf_legal_move_direction(const game* g, tf_step step, int32_t value) {
     return value != 0;
 }
 
+tf_set tf_legal_set_move_direction(const game* g, tf_step step) {
+    (void)g;
+    (void)step;
+    return tf_set_of(true, -1) | tf_set_of(true, 1);
+}
+
 void tf_choose_move_direction(game* g, tf_step step, int32_t value) {
     tf_move(g, step.player, landing_cell(g, step.player, value, step.a), TF_BY_ACTION);
 }
@@ -218,7 +235,7 @@ bool tf_legal_choose_skill(const game* g, tf_step step, int32_t value) {
 }
 
 tf_set tf_legal_set_choose_skill(const game* g, tf_step step) {
-    return tf_set_of(true, 0) | tf_usable_skills(g, step.player, tf_kinds_in(&g->players[step.player].hand));
+    return tf_set_of(true, 0) | usable_skills(g, step.player, tf_kinds_in(&g->players[step.player].hand));
 }
 
 void tf_choose_choose_skill(game* g, tf_step step, int32_t value) {

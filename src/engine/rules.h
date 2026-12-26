@@ -66,6 +66,9 @@ static inline tf_set tf_set_of(bool legal, int value) { return (tf_set)legal << 
     X(PLAY_BASIC, play_basic)     \
     X(CHOOSE_SKILL, choose_skill) \
     X(PAY_BASIC, pay_basic)       \
+    X(MOVE_DIRECTION, move_direction) \
+    X(APPLY_EFFECT, apply_effect) \
+    X(PLACE_TOKEN, place_token)   \
     X(BUY, buy)                   \
     X(PICK_RELIC, pick_relic)     \
     X(USE_RELIC, use_relic)
@@ -246,6 +249,8 @@ static inline uint64_t tf_few_cards(const tf_pile* pile) {
     return pile->size >= TF_FEW_CARDS ? cards : cards & kept;
 }
 
+static inline bool tf_has(const tf_pile* pile, tf_card card) { return memchr(pile->at, card, pile->size) != NULL; }
+
 // The kinds of all cards in a pile.
 static inline tf_kinds tf_kinds_in(const tf_pile* pile) {
     tf_kinds kinds = 0;
@@ -391,8 +396,8 @@ static inline bool tf_skill_reaches(const game* g, int pid, int skill_index, int
 // Everything in the hand, and life, that is worth at least `least` as a basic card in the slot.
 tf_set tf_payments(const game* g, int pid, enum tf_slot slot, int least);
 // The skills in the hand that something else in it can go with so that they reach the
-// enemy. held: tf_kinds_in of the hand
-tf_set tf_usable_skills(const game* g, int pid, tf_kinds held);
+// enemy. held: tf_kinds_in of the hand, types: tf_basic_types for each slot
+tf_set tf_usable_skills(const game* g, int pid, tf_kinds held, const tf_kinds types[TF_SLOT_COUNT]);
 // Whether that is so for this skill.
 bool tf_can_pay(const game* g, int pid, int skill_index);
 // The same, but only with a basic card or with life.

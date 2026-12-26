@@ -201,7 +201,7 @@ void tf_choose_trim(game* g, tf_step step, int32_t value) {
 bool tf_legal_seek(const game* g, tf_step step, int32_t value) {
     tf_card card = (tf_card)value;
     return value == 0 || ((tf_is_basic(card) || tf_is_skill(card)) && tf_level(card) <= step.a &&
-                          tf_count(&g->players[step.player].deck, card) > 0);
+                          tf_has(&g->players[step.player].deck, card));
 }
 void tf_choose_seek(game* g, tf_step step, int32_t value) {
     player* p = &g->players[step.player];

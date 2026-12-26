@@ -23,6 +23,18 @@ int tf_supply_cost(const game* g, int pid, int supply) {
     return cost;
 }
 
+void tf_supply_costs(const game* g, int pid, uint8_t costs[TF_SUPPLIES]) {
+    for (int supply = 0; supply <= TF_SUPPLY_LAST; supply++) costs[supply - TF_SUPPLY_FIRST] = (uint8_t)tf_cost((tf_card)supply);
+    for (int slot = 0; slot < TF_SLOT_COUNT; slot++)
+        costs[-slot - 1 - TF_SUPPLY_FIRST] = (uint8_t)tf_cost(tf_supply_top(g, pid, -slot - 1));
+    TF_EACH_OPPONENT(g, other, pid)
+        if (tf_ops(g, other)->surcharged)
+            for (tf_set left = tf_ops(g, other)->surcharged(g, other, pid); left; left &= left - 1) {
+                int supply = __builtin_ctzll(left) + TF_SET_FIRST;
+                costs[supply - TF_SUPPLY_FIRST] = (uint8_t)tf_supply_cost(g, pid, supply);
+            }
+}
+
 static bool can_afford(const game* g, int pid, int supply) {
     return tf_supply_cost(g, pid, supply) <= g->players[pid].energy;
 }

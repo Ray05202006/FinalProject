@@ -199,6 +199,20 @@ bool tf_legal_place_token(const game* g, tf_step step, int32_t value) {
             if (p->scheherazade.token_left[i] == value) return false;
     return true;
 }
+// Partners' supplies have numbers for which a set has no room.
+tf_set tf_legal_set_place_token(const game* g, tf_step step) {
+    const player* p = &g->players[step.player];
+    tf_set all = 0, taken = tf_set_of(true, 0), left = 0;
+    if (g->player_count > 2) return 0;
+    for (int supply = TF_SUPPLY_FIRST; supply <= TF_SUPPLY_LAST; supply++) all |= tf_set_of(true, supply);
+    for (int i = 0; i < p->scheherazade.token_count; i++) {
+        taken |= tf_set_of(true, p->scheherazade.token_at[i]);
+        left |= tf_set_of(true, p->scheherazade.token_left[i]);
+    }
+    if (step.b == WITHOUT_TOKENS) return all & ~taken;
+    return all & ~tf_set_of(true, 0) & ~tf_set_of(true, p->scheherazade.token_at[step.a]) &
+           ~(step.b == WITHOUT_TOKENS_BEFORE ? left : 0);
+}
 void tf_choose_place_token(game* g, tf_step step, int32_t value) {
     g->players[step.player].scheherazade.token_at[step.a] = (int8_t)value;
 }
