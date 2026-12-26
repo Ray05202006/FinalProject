@@ -11,37 +11,32 @@ static uint32_t draw_number(uint64_t* state, uint32_t bound) {
 
 // ---------------------------------------------------------------- rules of thumb
 
-static int card_worth(tf_card card) {
-    int level = tf_level(card);
-    switch (tf_info(card)->type) {
-        case TF_CARD_POISON: return 1 - 4 * level;
-        case TF_CARD_MATCH: return -4;
-        case TF_CARD_ULTIMATE: return 14;
-        case TF_CARD_GENERAL: return 3;
-        case TF_CARD_ATTACK: return level * level + 1;
-        case TF_CARD_DEFENSE:
-        case TF_CARD_MOVE: return level * level;
-        default: return level * level * 2;
-    }
-}
+// By kind of card, see TF_KIND.
+#define BY_LEVEL(type, zero, one, two, three)                                      \
+    [TF_KIND(type, 0)] = zero, [TF_KIND(type, 1)] = one, [TF_KIND(type, 2)] = two, \
+    [TF_KIND(type, 3)] = three
+static const int8_t WORTH[TF_KIND_COUNT] = {
+    BY_LEVEL(TF_CARD_ATTACK, 0, 2, 5, 10),        BY_LEVEL(TF_CARD_DEFENSE, 0, 1, 4, 9),
+    BY_LEVEL(TF_CARD_MOVE, 0, 1, 4, 9),           BY_LEVEL(TF_CARD_GENERAL, 0, 3, 0, 0),
+    BY_LEVEL(TF_CARD_SKILL_ATTACK, 0, 2, 8, 18),  BY_LEVEL(TF_CARD_SKILL_DEFENSE, 0, 2, 8, 18),
+    BY_LEVEL(TF_CARD_SKILL_MOVE, 0, 2, 8, 18),    BY_LEVEL(TF_CARD_ULTIMATE, 14, 0, 0, 0),
+    BY_LEVEL(TF_CARD_POISON, 0, -3, -7, -11),     BY_LEVEL(TF_CARD_MATCH, -4, -4, 0, 0),
+};
 
-static int menu_weight(const game* g, int me, int32_t value, bool close) {
+static int card_worth(tf_card card) { return WORTH[tf_kind(card)]; }
+
+static void weigh_menu(const game* g, int me, int weights[13]) {
+    static const uint8_t USUAL[13] = {0, 30, 3, 30, 12, 25, 1, 3, 10, 3, 1, 15, 12};
     const player* p = &g->players[me];
-    switch (value) {
-        case 0: return 0;
-        case 1: return 30;
-        case 2: return p->defense < p->max_defense ? 10 : 3;
-        case 3: return close ? 2 : 30;
-        case 4: return close ? 40 : 12;
-        case 5: return 25;
-        case 6: return p->energy >= 4 ? 20 : p->energy >= 2 ? 6 : 1;
-        case 7: return 3;
-        case 8: return 10;
-        case 9: return 3;
-        case 11: return 15;
-        case 12: return tf_same_lane(g, me, tf_enemy(g, me)) ? 1 : 12;
-        default: return 1;
-    }
+    int enemy = tf_enemy(g, me);
+    for (int value = 0; value < 13; value++) weights[value] = USUAL[value];
+    if (p->defense < p->max_defense) weights[2] = 10;
+    if (p->energy >= 2) weights[6] = p->energy >= 4 ? 20 : 6;
+    if (!tf_same_lane(g, me, enemy)) return;
+    weights[12] = 1;
+    if (tf_distance(g, me, enemy) > 1) return;
+    weights[3] = 2;
+    weights[4] = 40;
 }
 
 static int buy_weight(const game* g, int me, int32_t supply) {
@@ -64,8 +59,9 @@ static int weigh(const game* g, int me, const int32_t* values, int count, int* w
     return total;
     switch (tf_state(g)) {
         case TF_MENU: {
-            bool close = tf_same_lane(g, me, tf_enemy(g, me)) && tf_distance(g, me, tf_enemy(g, me)) <= 1;
-            WEIGH(menu_weight(g, me, value, close))
+            int menu[13];
+            weigh_menu(g, me, menu);
+            WEIGH(menu[value])
         }
         case TF_BUY: WEIGH(buy_weight(g, me, value))
         case TF_PLAY_BASIC:
@@ -131,15 +127,24 @@ static int score(const game* g, int me) {
 
 // Plays the rest of the turn by rules of thumb and scores the result. A value that
 // ends the turn is judged by the turn that follows.
-static int score_after(const game* start, int me, int32_t value, uint64_t seed) {
-    game plan;
+static int score_after(game* plan, int me, int32_t value, uint64_t seed) {
     int32_t values[MAX_VALUES];
-    tf_copy(&plan, start);
-    tf_apply(&plan, value);
-    int count = tf_legal_values(&plan, values, MAX_VALUES);
+    tf_apply(plan, value);
+    int count = tf_legal_values(plan, values, MAX_VALUES);
     for (int i = 0; i < MAX_PLAN_STEPS && count > 0; i++)
-        count = tf_advance(&plan, choose_by_rule(&plan, values, count, &seed), values, MAX_VALUES);
-    return score(&plan, me);
+        count = tf_advance(plan, choose_by_rule(plan, values, count, &seed), values, MAX_VALUES);
+    return score(plan, me);
+}
+
+// Tries each value and adds what comes of it to the scores. What stays hidden is
+// the same for all of them.
+static void try_all(const game* g, int me, const int32_t* values, int count, uint64_t seed, long* scores) {
+    game start, plan;
+    tf_plan(&start, g, me, seed);
+    for (int i = 0; i < count; i++) {
+        tf_copy(&plan, &start);
+        scores[i] += score_after(&plan, me, values[i], seed);
+    }
 }
 
 // Backing out of a decision leads back to the menu, where the bot would only
@@ -166,32 +171,30 @@ static bool is_way_back(const game* g, int32_t value) {
 // clearly better than going on without.
 static int handicap(const game* g, int32_t value) { return tf_state(g) == TF_MENU && value == 7 ? 15 : 0; }
 
-int32_t tf_bot_choose(const game* g, tf_bot_level level, uint64_t seed) {
-    uint64_t state = seed ^ g->rng;
-    int32_t values[MAX_VALUES];
+static int32_t choose_by_plan(const game* g, int me, int32_t* values, int count, int tries, uint64_t seed) {
     long scores[MAX_VALUES];
-    int count = tf_legal_values(g, values, MAX_VALUES), me = tf_actor(g), options = 0;
-    if (count <= 1) return count == 1 ? values[0] : 0;
-    if (tf_state(g) == TF_MULLIGAN) return is_poor_hand(&g->players[me]);
-    if (level == TF_BOT_EASY) return choose_by_rule(g, values, count, &state);
-
-    int first = values[0], tries = level == TF_BOT_HARD ? 12 : 2;
+    int options = 0, best = 0;
     for (int i = 0; i < count; i++) {
         if (is_way_back(g, values[i])) continue;
+        // The first of several values with the same result wins, whatever the others score.
+        if (i > 0 && tf_same_outcome(g, values[i - 1], values[i])) continue;
         scores[options] = -(long)handicap(g, values[i]) * tries;
         values[options++] = values[i];
     }
-    if (options <= 1) return options == 1 ? values[0] : first;
-
-    // What stays hidden is the same for every value that is tried with one seed.
-    for (int attempt = 0; attempt < tries; attempt++) {
-        game start;
-        uint64_t plan_seed = seed + (uint64_t)attempt * 7919 + g->turn_number;
-        tf_plan(&start, g, me, plan_seed);
-        for (int i = 0; i < options; i++) scores[i] += score_after(&start, me, values[i], plan_seed);
-    }
-    int best = 0;
+    if (options <= 1) return values[0];
+    for (int attempt = 0; attempt < tries; attempt++)
+        try_all(g, me, values, options, seed + (uint64_t)attempt * 7919 + g->turn_number, scores);
     for (int i = 1; i < options; i++)
         if (scores[i] > scores[best]) best = i;
     return values[best];
+}
+
+int32_t tf_bot_choose(const game* g, tf_bot_level level, uint64_t seed) {
+    uint64_t state = seed ^ g->rng;
+    int32_t values[MAX_VALUES];
+    int count = tf_legal_values(g, values, MAX_VALUES), me = tf_actor(g);
+    if (count <= 1) return count == 1 ? values[0] : 0;
+    if (tf_state(g) == TF_MULLIGAN) return is_poor_hand(&g->players[me]);
+    if (level == TF_BOT_EASY) return choose_by_rule(g, values, count, &state);
+    return choose_by_plan(g, me, values, count, level == TF_BOT_HARD ? 12 : 2, seed);
 }

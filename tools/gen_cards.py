@@ -64,6 +64,32 @@ def collect(data, relics):
     return rows
 
 
+def character_cards(rows):
+    """What each character starts with, in the order of enum tf_character."""
+    owners = list(dict.fromkeys(row["owner"] for row in rows if row["owner"] != "TF_NO_CHARACTER"))
+    text = "\nconst tf_character_cards tf_cards_of[TF_CHARACTER_COUNT] = {\n"
+    for owner in owners:
+        def named(kind):
+            return [row["identifier"] for row in rows if row["owner"] == owner and row["kind"] == kind]
+        skills = ", ".join("{" + ", ".join(named(kind)) + "}" for kind in SKILL.values())
+        metas = named("TF_CARD_METAMORPHOSIS")
+        last = metas[3:] * 3 if len(metas) == 4 else metas[3:]
+        text += (f"    [{owner}] = {{.skill = {{{skills}}},\n"
+                 f"        .ultimate = {{{', '.join(named('TF_CARD_ULTIMATE'))}}},\n"
+                 f"        .first_meta = {{{', '.join(metas[:3])}}},\n"
+                 f"        .last_meta = {{{', '.join(last)}}}}},\n")
+    return text + "};\n"
+
+
+def basics_by_energy(rows, enough=7):
+    text = "\nconst uint16_t tf_basics_for[TF_ENOUGH_ENERGY + 1] = {"
+    basics = [row for row in rows if row["kind"] in BASIC.values()]
+    if max(row["cost"] for row in rows) > enough or max(row["level"] for row in rows) > 3:
+        sys.exit("a cost or level does not fit into tf_card_traits")
+    return text + ", ".join(f"{sum(1 << row['id'] for row in basics if row['cost'] <= energy):#x}"
+                            for energy in range(enough + 1)) + "};\n"
+
+
 def quote(text):
     return json.dumps(text, ensure_ascii=False)
 
@@ -83,7 +109,7 @@ def render(rows):
     table += "    [TF_NO_CARD] = TF_TRAITS(TF_CARD_NONE, 0, 0, TF_NO_CHARACTER),\n"
     for row in rows:
         table += f"    [{row['identifier']}] = TF_TRAITS({row['kind']}, {row['level']}, {row['cost']}, {row['owner']}),\n"
-    table += "};\n"
+    table += "};\n" + character_cards(rows) + basics_by_energy(rows)
     return {IDS: ids, TABLE: table}
 
 

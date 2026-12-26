@@ -62,11 +62,14 @@ extern const tf_card_info tf_card_table[TF_CARD_COUNT];
 static inline const tf_card_info* tf_info(tf_card card) { return &tf_card_table[card]; }
 
 // What the rules ask about cards all the time, packed into one number for each
-// card: a bit for its type, then its level, cost and owner. Types are bits so
-// that several of them can be asked about at once.
+// card: a bit for its type, then its level, its type as a number, its cost and its
+// owner. Types are bits so that several of them can be asked about at once.
 #define TF_TYPE(type) (1u << (type))
 #define TF_TRAITS(type, level, cost, owner) \
-    (TF_TYPE(type) | (uint32_t)(level) << 16 | (uint32_t)(cost) << 20 | (uint32_t)(owner) << 24)
+    (TF_TYPE(type) | (uint32_t)TF_KIND(type, level) << 16 | (uint32_t)(cost) << 22 | (uint32_t)((owner) & 127) << 25)
+// Cards of one type and level are of the same kind.
+#define TF_KIND(type, level) ((type) << 2 | (level))
+enum { TF_KIND_COUNT = 64 };
 
 extern const uint32_t tf_card_traits[TF_CARD_COUNT];
 
@@ -74,9 +77,28 @@ enum {
     TF_SKILL_TYPES = TF_TYPE(TF_CARD_SKILL_ATTACK) | TF_TYPE(TF_CARD_SKILL_DEFENSE) | TF_TYPE(TF_CARD_SKILL_MOVE),
 };
 
+// The cards of a character, by slot and level where they have one.
+typedef struct {
+    tf_card skill[TF_SLOT_COUNT][3];
+    tf_card ultimate[3];
+    // Of each skill supply: the metamorphosis card in the middle and the one at the bottom.
+    tf_card first_meta[TF_SLOT_COUNT], last_meta[TF_SLOT_COUNT];
+} tf_character_cards;
+
+extern const tf_character_cards tf_cards_of[TF_CHARACTER_COUNT];
+
 static inline bool tf_is_type(tf_card card, uint32_t types) { return (tf_card_traits[card] & types) != 0; }
-static inline int tf_level(tf_card card) { return (int)(tf_card_traits[card] >> 16 & 15); }
-static inline int tf_cost(tf_card card) { return (int)(tf_card_traits[card] >> 20 & 15); }
-static inline int tf_owner(tf_card card) { return (int)(tf_card_traits[card] >> 24); }
+static inline int tf_kind(tf_card card) { return (int)(tf_card_traits[card] >> 16 & 63); }
+static inline int tf_level(tf_card card) { return (int)(tf_card_traits[card] >> 16 & 3); }
+static inline int tf_cost(tf_card card) { return (int)(tf_card_traits[card] >> 22 & 7); }
+static inline bool tf_belongs_to(tf_card card, int character) {
+    return (int)(tf_card_traits[card] >> 25) == character;
+}
+
+enum { TF_BASIC_CARDS = 10 };  // ids 1..10 are the basic supply
+// The basic cards that some energy pays for, bit n for card n. More energy than
+// that pays for all of them.
+enum { TF_ENOUGH_ENERGY = 7 };
+extern const uint16_t tf_basics_for[TF_ENOUGH_ENERGY + 1];
 
 #endif

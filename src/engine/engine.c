@@ -81,19 +81,27 @@ static inline int lowest(const game* g, int pid, enum tf_choice choice, int low)
     return choice == TF_CHOICE_CARD ? tf_max(low, -g->players[pid].discard.size) : low;
 }
 
-static int list_legal(const game* g, tf_step step, int32_t* out, int cap) {
+static int list_one_by_one(const game* g, tf_step step, int32_t* out, int cap) {
     int count = 0;
-    if (step.kind == TF_MENU) return tf_list_menu(g, step, out, cap);
     switch (step.kind) {
-#define LIST(NAME, name, choice, low, high, prompt)                                       \
-    case TF_##NAME: {                                                                     \
-        int last = highest(g, step.player, TF_CHOICE_##choice, high);                     \
-        for (int32_t value = lowest(g, step.player, TF_CHOICE_##choice, low); value <= last && count < cap; value++) \
-            if (tf_legal_##name(g, step, value)) out[count++] = value;                    \
-        return count;                                                                     \
+#define LIST(NAME, name, choice, low, high, prompt)                                               \
+    case TF_##NAME: {                                                                             \
+        int32_t value = lowest(g, step.player, TF_CHOICE_##choice, low);                          \
+        for (int last = highest(g, step.player, TF_CHOICE_##choice, high); value <= last && count < cap; value++) \
+            if (tf_legal_##name(g, step, value)) out[count++] = value;                            \
+        return count;                                                                             \
     }
         TF_DECISIONS(LIST)
         default: return 0;
+    }
+}
+
+static int list_legal(const game* g, tf_step step, int32_t* out, int cap) {
+    switch (step.kind) {
+#define LISTED(NAME, name) \
+    case TF_##NAME: return tf_list_##name(g, step, out, cap);
+        TF_LISTED_DECISIONS(LISTED)
+        default: return list_one_by_one(g, step, out, cap);
     }
 }
 
@@ -126,9 +134,21 @@ static void skip_step(game* g) {
     while (g->revealed.size > 0) tf_push(&g->players[step.a].deck, tf_take_top(&g->revealed));
 }
 
+// Where the last two players do not meet, one of them has to change lanes first.
+static bool regroups(game* g) {
+    tf_face(g);
+    if (!tf_must_regroup(g)) return false;
+    int fallen = g->players[g->last_fallen].team, pid = 0;
+    while (g->players[pid].team != fallen || g->players[pid].life == 0) pid++;
+    tf_then(g, TF_DO_REGROUP, pid, 0, 0, 0);
+    return true;
+}
+
 // Runs automatic steps, and decisions that leave no choice, until a player has
 // to decide. The menu always waits, because only its player may end a turn.
-static void settle(game* g) {
+// Writes the legal values of that decision, up to cap, and returns how many there
+// are. Those of the menu are only wanted while the turn has the given number.
+static int settle(game* g, int32_t* out, int cap, int turn) {
     while (g->winner < 0) {
         // Nothing is left when the player whose turn it was is defeated.
         if (g->step_count == 0) tf_then(g, TF_DO_NEXT_TURN, g->turn_player, 0, 0, 0);
@@ -137,53 +157,43 @@ static void settle(game* g) {
             skip_step(g);
             continue;
         }
-        if (ends_a_card(step.kind)) {
-            tf_face(g);
-            if (tf_must_regroup(g)) {
-                int fallen = g->players[g->last_fallen].team, pid = 0;
-                while (g->players[pid].team != fallen || g->players[pid].life == 0) pid++;
-                tf_then(g, TF_DO_REGROUP, pid, 0, 0, 0);
-                continue;
-            }
-        }
-        if (step.kind < TF_DECISION_COUNT) {
-            if (step.kind == TF_MENU) return;
-            int32_t values[2];
-            int count = list_legal(g, step, values, 2);
-            if (count > 1) return;
-            if (count == 1) {
-                decide(g, values[0]);
-            } else {
-                g->step_count--;
-            }
-        } else {
+        if (g->player_count > 2 && ends_a_card(step.kind) && regroups(g)) continue;
+        if (step.kind >= TF_DECISION_COUNT) {
             int first = --g->step_count;
             run(g, step);
             reverse_from(g, first);
+            continue;
         }
+        if (step.kind == TF_MENU) return g->turn_number == turn ? tf_list_menu(g, step, out, cap) : 0;
+        int count = list_legal(g, step, out, cap);
+        if (count > 1) return count;
+        if (count == 1) decide(g, out[0]);
+        else g->step_count--;
     }
     g->step_count = 0;
+    return 0;
 }
+
+enum { NO_TURN = -1 };
 
 static void deal(game* g, int pid) {
     player* p = &g->players[pid];
+    const tf_character_cards* cards = &tf_cards_of[p->character];
     // From the bottom: the last metamorphosis card, level 3, the first
     // metamorphosis card, level 2. Level 1 starts in the deck.
     for (int slot = 0; slot < TF_SLOT_COUNT; slot++) {
-        enum tf_card_type type = (enum tf_card_type)(TF_CARD_SKILL_ATTACK + slot);
         tf_pile* supply = &p->skills[slot];
-        tf_card last = tf_find_card(p->character, TF_CARD_METAMORPHOSIS, 3 + slot);
-        tf_push(supply, last ? last : tf_find_card(p->character, TF_CARD_METAMORPHOSIS, 3));
-        for (int i = 0; i < 3; i++) tf_push(supply, tf_find_card(p->character, type, 2));
-        tf_push(supply, tf_find_card(p->character, TF_CARD_METAMORPHOSIS, slot));
-        for (int i = 0; i < 2; i++) tf_push(supply, tf_find_card(p->character, type, 1));
+        tf_push(supply, cards->last_meta[slot]);
+        for (int i = 0; i < 3; i++) tf_push(supply, cards->skill[slot][2]);
+        tf_push(supply, cards->first_meta[slot]);
+        for (int i = 0; i < 2; i++) tf_push(supply, cards->skill[slot][1]);
 
         tf_card basic = (tf_card)(CARD_ATTACK_1 + slot * 3);
-        tf_push(&p->deck, tf_find_card(p->character, type, 0));
+        tf_push(&p->deck, cards->skill[slot][0]);
         for (int i = 0; i < 3; i++) tf_push(&p->deck, basic);
         g->supply[basic] = (uint8_t)(g->supply[basic] - 3);
     }
-    for (int i = 0; i < 3; i++) tf_push(&p->ultimates, tf_find_card(p->character, TF_CARD_ULTIMATE, i));
+    for (int i = 0; i < 3; i++) tf_push(&p->ultimates, cards->ultimate[i]);
 }
 
 bool tf_new_game(game* g, const tf_setup* setup) {
@@ -215,6 +225,7 @@ bool tf_new_game(game* g, const tf_setup* setup) {
         p->team = (uint8_t)(pid % 2);
         p->lane = (uint8_t)(pid / 2);
         p->cell = (uint8_t)tf_starting_cell(g, p->team);
+        p->foe = (int8_t)(pid ^ 1);
         p->life = p->max_life = ops->life;
         p->max_defense = ops->defense;
         p->ultimate_gate = ops->ultimate_gate;
@@ -229,7 +240,8 @@ bool tf_new_game(game* g, const tf_setup* setup) {
     for (int seat = 0; seat < g->player_count; seat++) tf_then(g, TF_MULLIGAN, g->turn_order[seat], 0, 0, 0);
     tf_then(g, TF_DO_START_TURN, g->turn_player, 0, 0, 0);
     reverse_from(g, 0);
-    settle(g);
+    int32_t values[2];
+    settle(g, values, 2, NO_TURN);
     return true;
 }
 
@@ -244,17 +256,18 @@ int tf_legal_values(const game* g, int32_t* out, int cap) {
 }
 
 bool tf_apply(game* g, int32_t value) {
+    int32_t values[2];
     if (!tf_is_legal(g, value)) return false;
     decide(g, value);
-    settle(g);
+    settle(g, values, 2, NO_TURN);
     return true;
 }
 
 int tf_advance(game* g, int32_t value, int32_t* out, int cap) {
     int turn = g->turn_number;
     decide(g, value);
-    settle(g);
-    return g->turn_number == turn ? tf_legal_values(g, out, cap) : 0;
+    int count = settle(g, out, cap, turn);
+    return g->turn_number == turn ? count : 0;
 }
 
 const char* tf_state_name(int state) { return state >= 0 && state < TF_STEP_COUNT ? STEPS[state].name : "UNKNOWN"; }
@@ -296,6 +309,15 @@ tf_card tf_value_card(const game* g, int32_t value) {
         case TF_CHOICE_SKILL_SUPPLY: return tf_supply_top(g, step.player, -value);
         default: return TF_NO_CARD;
     }
+}
+
+// The two decisions that are left out remember where in the hand the card lies.
+bool tf_same_outcome(const game* g, int32_t a, int32_t b) {
+    int kind = tf_state(g), choice = STEPS[kind].choice;
+    if (a == 0 || b != a + 1 || kind == TF_CHOOSE_SKILL || kind == TF_SHOW_CARD) return false;
+    if (choice != TF_CHOICE_CARD && choice != TF_CHOICE_BASIC && choice != TF_CHOICE_OWN_DISCARD &&
+        choice != TF_CHOICE_ENEMY_DISCARD) return false;
+    return a > 0 ? tf_value_card(g, a) == tf_value_card(g, b) : choice == TF_CHOICE_CARD && b < 0 && tf_value_card(g, a) == tf_value_card(g, b);
 }
 
 static void describe_supply(const game* g, int pid, int supply, char* out, size_t cap) {

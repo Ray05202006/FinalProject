@@ -71,7 +71,7 @@ static bool attacks_anywhere(const game* g, int me) {
 static bool awakened(const game* g, int me) { return tf_metas(&g->players[me], ANCIENT_AWAKENING) > 0; }
 
 static int basic_level(const game* g, int me, tf_card card, enum tf_slot slot) {
-    bool fits = awakened(g, me) && tf_is_skill(card) && tf_skill_slot(card) == slot && tf_info(card)->owner == TF_MERMAID;
+    bool fits = awakened(g, me) && tf_is_skill(card) && tf_skill_slot(card) == slot && tf_belongs_to(card, TF_MERMAID);
     return fits ? tf_level(card) : -1;
 }
 

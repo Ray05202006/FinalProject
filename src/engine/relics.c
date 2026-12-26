@@ -43,7 +43,7 @@ static tf_card wand_basic(tf_card skill) { return (tf_card)(CARD_ATTACK_1 + tf_s
 static bool can_give(const game* g, int pid, int cell, int hand_index) {
     tf_card card = g->players[pid].hand.at[hand_index];
     if (!tf_is_skill(card)) return false;
-    if (g->relic[cell] != CARD_RELIC_WAND || tf_owner(card) != g->players[pid].character) return true;
+    if (g->relic[cell] != CARD_RELIC_WAND || !tf_belongs_to(card, g->players[pid].character)) return true;
     return tf_skill_reaches(g, pid, hand_index, tf_basic_value(g, pid, wand_basic(card), tf_skill_slot(card)));
 }
 

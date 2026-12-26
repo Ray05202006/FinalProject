@@ -17,16 +17,38 @@ tf_card tf_supply_top(const game* g, int pid, int supply) {
 
 int tf_supply_cost(const game* g, int pid, int supply) {
     int cost = tf_cost(tf_supply_top(g, pid, supply));
-    for (int other = 0; other < g->player_count; other++)
-        if (tf_ops(g, other)->buy_surcharge && tf_opposes(g, other, pid))
+    TF_EACH_OPPONENT(g, other, pid)
+        if (tf_ops(g, other)->buy_surcharge)
             cost += tf_ops(g, other)->buy_surcharge(g, other, pid, supply);
     return cost;
 }
 
+static bool can_afford(const game* g, int pid, int supply) {
+    return tf_supply_cost(g, pid, supply) <= g->players[pid].energy;
+}
+
 bool tf_can_buy(const game* g, int pid, int supply) {
-    tf_card top = tf_supply_top(g, pid, supply);
-    int energy = g->players[pid].energy;
-    return top != TF_NO_CARD && tf_cost(top) <= energy && tf_supply_cost(g, pid, supply) <= energy;
+    return tf_supply_left(g, pid, supply) > 0 && can_afford(g, pid, supply);
+}
+
+int tf_list_supplies(const game* g, int pid, int32_t* out, int cap) {
+    const player* p = &g->players[pid];
+    int count = 0;
+    bool surcharge = false;
+    TF_EACH_OPPONENT(g, other, pid) surcharge |= tf_ops(g, other)->buy_surcharge != NULL;
+    // A surcharge only makes a price higher, so it is asked for last.
+    for (int slot = TF_SLOT_COUNT - 1; slot >= 0 && count < cap; slot--) {
+        const tf_pile* pile = &p->skills[slot];
+        if (pile->size > 0 && tf_cost(pile->at[pile->size - 1]) <= p->energy &&
+            (!surcharge || can_afford(g, pid, -slot - 1)))
+            out[count++] = -slot - 1;
+    }
+    uint32_t basics = tf_basics_for[tf_min(p->energy, TF_ENOUGH_ENERGY)];
+    for (; basics && count < cap; basics &= basics - 1) {
+        int card = __builtin_ctz(basics);
+        if (g->supply[card] > 0 && (!surcharge || can_afford(g, pid, card))) out[count++] = card;
+    }
+    return count;
 }
 
 void tf_unlock(game* g, int pid, tf_card card) {
@@ -49,7 +71,7 @@ tf_card tf_take_skill(game* g, int pid, enum tf_slot slot) {
 
 int tf_supply_of(const game* g, int pid, tf_card card) {
     if (card >= 1 && card <= TF_BASIC_CARDS) return card;
-    if (tf_is_skill(card) && tf_owner(card) == g->players[pid].character) return -(int)tf_skill_slot(card) - 1;
+    if (tf_is_skill(card) && tf_belongs_to(card, g->players[pid].character)) return -(int)tf_skill_slot(card) - 1;
     return 0;
 }
 

@@ -32,8 +32,16 @@ void tf_write_log(game* g, const char* format, ...) __attribute__((format(printf
     void tf_choose_##name(game* g, tf_step step, int32_t value);
 #define TF_DECLARE_AUTOMATIC(NAME, name) void tf_run_##name(game* g, tf_step step);
 TF_DECISIONS(TF_DECLARE_DECISION)
-// All legal values of the menu in one go. Every other decision is asked value by value.
-int tf_list_menu(const game* g, tf_step step, int32_t* out, int cap);
+// The decisions that come up most list their legal values in one go; the others are
+// asked value by value. X(NAME, name)
+#define TF_LISTED_DECISIONS(X)      \
+    X(MENU, menu)                   \
+    X(PLAY_BASIC, play_basic)       \
+    X(CHOOSE_SKILL, choose_skill)   \
+    X(PAY_BASIC, pay_basic)         \
+    X(BUY, buy)
+#define TF_DECLARE_LIST(NAME, name) int tf_list_##name(const game* g, tf_step step, int32_t* out, int cap);
+TF_LISTED_DECISIONS(TF_DECLARE_LIST)
 TF_AUTOMATIC(TF_DECLARE_AUTOMATIC)
 
 // ---------------------------------------------------------------- characters
@@ -129,6 +137,10 @@ void tf_offer(game* g, int pid, tf_card card, int x);
 
 // Whether the other player is an opponent who is still in the game.
 bool tf_opposes(const game* g, int other, int pid);
+// All of them in turn. The seats go round between the two teams.
+#define TF_EACH_OPPONENT(g, other, pid)                                     \
+    for (int other = 1 - ((pid) & 1); other < (g)->player_count; other += 2) \
+        if ((g)->players[other].life > 0)
 
 // ---------------------------------------------------------------- random numbers
 
@@ -186,7 +198,8 @@ static inline tf_card tf_take(tf_pile* pile, int index) {
 
 static inline void tf_move_all(tf_pile* to, tf_pile* from) {
     if (to->size + from->size > TF_PILE_CAPACITY) abort();
-    memcpy(&to->at[to->size], from->at, from->size);
+    if (from->size <= 16 && to->size <= TF_PILE_CAPACITY - 16) memcpy(&to->at[to->size], from->at, 16);
+    else memcpy(&to->at[to->size], from->at, from->size);
     to->size = (uint16_t)(to->size + from->size);
     from->size = 0;
 }
@@ -198,8 +211,6 @@ static inline uint32_t tf_types_in(const tf_pile* pile) {
     return types & 0xFFFF;
 }
 
-// The nth card of a type that belongs to the character, counted from 0, or TF_NO_CARD.
-tf_card tf_find_card(int character, enum tf_card_type type, int nth);
 static inline int tf_metas(const player* p, tf_card card) { return tf_count(&p->metamorphosis, card); }
 // Turns an empty deck into the shuffled discard pile. Returns whether there is a card.
 static inline bool tf_ready_deck(game* g, int pid) {
@@ -237,6 +248,8 @@ tf_card tf_take_skill(game* g, int pid, enum tf_slot slot);
 void tf_unlock(game* g, int pid, tf_card card);
 // Whether something is left that the player can pay for.
 bool tf_can_buy(const game* g, int pid, int supply);
+// The first supplies for which that is so, in ascending order, up to cap.
+int tf_list_supplies(const game* g, int pid, int32_t* out, int cap);
 // The supply of a player's enemies' or own cards that a card came from, or 0.
 int tf_supply_of(const game* g, int pid, tf_card card);
 
@@ -288,9 +301,13 @@ static inline bool tf_can_bleed(const game* g, int pid, int level) {
 static inline bool tf_can_skip_basic(const game* g, int pid) {
     return tf_ops(g, pid)->can_skip_basic && tf_ops(g, pid)->can_skip_basic(g, pid);
 }
-// Whether the enemy is close enough for the skill at the hand index when the basic
-// card played with it is worth o.
-bool tf_skill_reaches(const game* g, int pid, int skill_index, int o);
+// The least value of a basic card with which the skill at the hand index reaches the
+// enemy, or TF_OUT_OF_REACH.
+enum { TF_OUT_OF_REACH = 1000 };
+int tf_least_payment(const game* g, int pid, int skill_index);
+static inline bool tf_skill_reaches(const game* g, int pid, int skill_index, int o) {
+    return o >= tf_least_payment(g, pid, skill_index);
+}
 // Whether something in the hand can go with the skill so that it reaches the enemy.
 bool tf_can_pay(const game* g, int pid, int skill_index);
 // The same, but only with a basic card or with life.

@@ -15,7 +15,6 @@ enum {
     TF_LANES = 2,
     TF_MAX_CELLS = 11,
     TF_MAX_ENERGY = 25,
-    TF_BASIC_CARDS = 10,      // ids 1..10 are the basic supply
     TF_PILE_CAPACITY = 320,   // more than every card in the box
     TF_MAX_LASTING = 32,
     TF_MAX_STEPS = 256,

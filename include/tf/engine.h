@@ -48,6 +48,10 @@ void tf_copy(game* copy, const game* g);
 // next decision, or 0 when the game or the turn is over.
 int tf_advance(game* g, int32_t value, int32_t* out, int cap);
 
+// Whether two legal values certainly lead to the same game. True for equal cards that
+// lie side by side in one pile; false says nothing.
+bool tf_same_outcome(const game* g, int32_t a, int32_t b);
+
 const char* tf_state_name(int state);
 const char* tf_prompt(const game* g);
 // Writes what a value of the current decision means.

@@ -20,30 +20,32 @@ bool tf_has_basic(const game* g, int pid, enum tf_slot slot) {
     return false;
 }
 
-static bool reaches(const game* g, int pid, tf_card skill, int skill_index, int o) {
+// More value never makes the range shorter, so one number says it all.
+static int least_payment(const game* g, int pid, tf_card skill, int skill_index) {
     const character_ops* ops = tf_ops(g, pid);
     const tf_card_info* info = tf_info(skill);
-    if (info->range == TF_ANY_RANGE) return true;
-    int extra = ops->extra_range ? ops->extra_range(g, pid, skill, skill_index) : 0;
-    return tf_in_range(g, pid, info->range + (info->range_grows ? o : 0) + extra);
+    if (info->range == TF_ANY_RANGE) return 0;
+    int enemy = tf_enemy(g, pid);
+    if (!tf_same_lane(g, pid, enemy)) return TF_OUT_OF_REACH;
+    int missing = tf_distance(g, pid, enemy) - info->range;
+    if (missing > 0 && ops->extra_range) missing -= ops->extra_range(g, pid, skill, skill_index);
+    return missing <= 0 ? 0 : info->range_grows ? missing : TF_OUT_OF_REACH;
 }
 
-bool tf_skill_reaches(const game* g, int pid, int skill_index, int o) {
-    return reaches(g, pid, g->players[pid].hand.at[skill_index], skill_index, o);
+int tf_least_payment(const game* g, int pid, int skill_index) {
+    return least_payment(g, pid, g->players[pid].hand.at[skill_index], skill_index);
 }
 
-// More value never makes the range shorter, so only the best payment counts.
 bool tf_can_pay_basic(const game* g, int pid, int skill_index) {
     const tf_pile* hand = &g->players[pid].hand;
-    tf_card skill = hand->at[skill_index];
-    enum tf_slot slot = tf_skill_slot(skill);
-    int most = -1;
-    if (!tf_info(skill)->range_grows && !tf_skill_reaches(g, pid, skill_index, 0)) return false;
+    int least = tf_least_payment(g, pid, skill_index);
+    if (least == TF_OUT_OF_REACH) return false;
+    enum tf_slot slot = tf_skill_slot(hand->at[skill_index]);
     for (int i = 0; i < hand->size; i++)
-        if (i != skill_index) most = tf_max(most, tf_basic_value(g, pid, hand->at[i], slot));
+        if (i != skill_index && tf_basic_value(g, pid, hand->at[i], slot) >= least) return true;
     for (int level = 1; level <= 3; level++)
-        if (tf_can_bleed(g, pid, level)) most = tf_max(most, level);
-    return most >= 0 && (!tf_info(skill)->range_grows || tf_skill_reaches(g, pid, skill_index, most));
+        if (level >= least && tf_can_bleed(g, pid, level)) return true;
+    return false;
 }
 
 bool tf_can_pay(const game* g, int pid, int skill_index) {
@@ -53,8 +55,8 @@ bool tf_can_pay(const game* g, int pid, int skill_index) {
 
 static void note_use(game* g, int pid, tf_card card) {
     if (!tf_is_type(card, TF_REACTIVE_TYPES)) return;
-    for (int other = 0; other < g->player_count; other++)
-        if (tf_opposes(g, other, pid) && tf_ops(g, other)->enemy_used)
+    TF_EACH_OPPONENT(g, other, pid)
+        if (tf_ops(g, other)->enemy_used)
             tf_ops(g, other)->enemy_used(g, other, pid, card);
 }
 
@@ -95,7 +97,7 @@ bool tf_action_reaches(const game* g, int pid, enum tf_slot slot) {
 }
 
 bool tf_can_repeat(const game* g, int pid, const tf_use* use) {
-    if (use->kind == TF_USE_SKILL) return reaches(g, pid, use->card, -1, use->o);
+    if (use->kind == TF_USE_SKILL) return use->o >= least_payment(g, pid, use->card, -1);
     return use->kind == TF_USE_ACTION && tf_action_reaches(g, pid, (enum tf_slot)use->slot);
 }
 

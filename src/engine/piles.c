@@ -55,27 +55,24 @@ void tf_reshuffle(game* g, tf_pile* pile, tf_pile* from) {
     tf_shuffle(g, pile);
 }
 
-tf_card tf_find_card(int character, enum tf_card_type type, int nth) {
-    for (int card = 1; card < TF_CARD_COUNT; card++)
-        if (tf_owner((tf_card)card) == character && tf_is_type((tf_card)card, TF_TYPE(type)) && nth-- == 0)
-            return (tf_card)card;
-    return TF_NO_CARD;
-}
-
 // ---------------------------------------------------------------- the piles of a player
 
 void tf_draw(game* g, int pid, int count) {
     player* p = &g->players[pid];
     int drawn = 0;
-    for (; drawn < count && tf_ready_deck(g, pid); drawn++) tf_push(&p->hand, tf_take_top(&p->deck));
+    while (drawn < count && tf_ready_deck(g, pid)) {
+        int cards = tf_min(count - drawn, p->deck.size);
+        for (int i = 0; i < cards; i++) tf_push(&p->hand, tf_take_top(&p->deck));
+        drawn += cards;
+    }
     if (drawn > 0) tf_log(g, "玩家 %d 抽 %d 張牌", pid + 1, drawn);
 }
 
 static void put_in_discard(game* g, int pid, tf_card card, bool from_hand) {
     tf_push(&g->players[pid].discard, card);
     if (!tf_is_type(card, TF_REACTIVE_TYPES)) return;
-    for (int other = 0; other < g->player_count; other++)
-        if (tf_opposes(g, other, pid) && tf_ops(g, other)->enemy_discarded)
+    TF_EACH_OPPONENT(g, other, pid)
+        if (tf_ops(g, other)->enemy_discarded)
             tf_ops(g, other)->enemy_discarded(g, other, pid, card, from_hand);
 }
 

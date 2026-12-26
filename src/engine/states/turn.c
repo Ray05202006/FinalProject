@@ -60,8 +60,8 @@ void tf_run_end_turn(game* g, tf_step step) {
     tf_discard_hand(g, pid);
     tf_discard_play(g, pid);
     if (tf_ops(g, pid)->before_draw) tf_ops(g, pid)->before_draw(g, pid);
-    for (int other = 0; other < g->player_count; other++)
-        if (tf_opposes(g, other, pid) && tf_ops(g, other)->enemy_before_draw)
+    TF_EACH_OPPONENT(g, other, pid)
+        if (tf_ops(g, other)->enemy_before_draw)
             tf_ops(g, other)->enemy_before_draw(g, other, pid);
     tf_then(g, TF_DO_DRAW_PHASE, pid, 0, 0, 0);
     tf_then(g, TF_DO_AFTER_DRAW, pid, 0, 0, 0);
