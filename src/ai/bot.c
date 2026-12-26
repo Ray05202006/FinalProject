@@ -33,13 +33,14 @@ enum { PLACES = 16, FIRST_CARD = 1 - TF_SET_FIRST };
 static int weight_at(const uint64_t* weights, int place) { return (int)(weights[place / 4] >> place % 4 * 16 & 0xFFFF); }
 
 static void weigh_menu(const game* g, int me, uint64_t weights[PLACES / 4]) {
+    // By whether the defense is full, whether the enemy stands beside, and the energy.
+    static const uint8_t DEFEND[2] = {10, 3}, MOVE[2] = {30, 2}, SKILL[2] = {12, 40}, BUY[5] = {1, 1, 6, 6, 20};
     const player* p = &g->players[me];
-    int enemy = tf_enemy(g, me), distance = tf_distance(g, me, enemy);
-    bool meets = tf_same_lane(g, me, enemy), beside = meets && distance <= 1;
-    int defend = p->defense < p->max_defense ? 10 : 3, buy = p->energy >= 4 ? 20 : p->energy >= 2 ? 6 : 1;
+    int enemy = tf_enemy(g, me), distance = tf_distance(g, me, enemy), energy = p->energy < 4 ? p->energy : 4;
+    bool meets = tf_same_lane(g, me, enemy), near = distance <= 1, beside = meets & near;
     weights[0] = 0;
-    weights[1] = FOUR(30, defend, beside ? 2 : 30, beside ? 40 : 12);
-    weights[2] = FOUR(25, buy, 3, 10);
+    weights[1] = FOUR(30, DEFEND[p->defense >= p->max_defense], MOVE[beside], SKILL[beside]);
+    weights[2] = FOUR(25, BUY[energy], 3, 10);
     weights[3] = FOUR(3, 1, 15, meets ? 1 : 12);
 }
 

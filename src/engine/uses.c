@@ -52,7 +52,9 @@ bool tf_can_pay(const game* g, int pid, int skill_index) {
            (tf_can_skip_basic(g, pid) && tf_skill_reaches(g, pid, skill_index, 0));
 }
 
-tf_set tf_usable_skills(const game* g, int pid, tf_kinds held, const tf_kinds types[TF_SLOT_COUNT]) {
+// one_is_enough: stops at the first one
+static inline __attribute__((always_inline)) tf_set find_usable_skills(const game* g, int pid, tf_kinds held,
+                                                                        const tf_kinds types[TF_SLOT_COUNT], bool one_is_enough) {
     const character_ops* ops = tf_ops(g, pid);
     const player* p = &g->players[pid];
     tf_set found = 0;
@@ -66,8 +68,17 @@ tf_set tf_usable_skills(const game* g, int pid, tf_kinds held, const tf_kinds ty
         bool paid = (held & tf_worth(g, pid, slot, types[slot], least)) != 0;
         if (ops->can_bleed) paid |= bleeding(g, pid, least) != 0;
         found |= tf_set_of((paid | (skips & (least == 0))) & tf_belongs_to(p->hand.at[i], p->character), i + 1);
+        if (one_is_enough && found) break;
     }
     return found;
+}
+
+tf_set tf_usable_skills(const game* g, int pid, tf_kinds held, const tf_kinds types[TF_SLOT_COUNT]) {
+    return find_usable_skills(g, pid, held, types, false);
+}
+
+bool tf_can_use_a_skill(const game* g, int pid, tf_kinds held, const tf_kinds types[TF_SLOT_COUNT]) {
+    return find_usable_skills(g, pid, held, types, true) != 0;
 }
 
 static TF_RARE void note_use(game* g, int pid, tf_card card) {

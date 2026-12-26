@@ -77,8 +77,9 @@ tf_set tf_affordable(const game* g, int pid) {
 
 bool tf_can_buy_anything(const game* g, int pid) {
     int energy = tf_min(g->players[pid].energy, TF_ENOUGH_ENERGY);
-    if (energy == 0) return false;
-    return (g->price_raisers == 0 && (basics_left(g) & tf_basics_for[energy])) || tf_affordable(g, pid) != 0;
+    // Some basic card is nearly always cheap enough.
+    bool basic = (basics_left(g) & tf_basics_for[energy]) != 0, broke = energy == 0;
+    return g->price_raisers == 0 && (basic | broke) ? basic : tf_affordable(g, pid) != 0;
 }
 
 void tf_unlock(game* g, int pid, tf_card card) {

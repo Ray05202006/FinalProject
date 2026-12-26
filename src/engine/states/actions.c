@@ -89,7 +89,7 @@ static inline __attribute__((always_inline)) bool allows(const game* g, int pid,
         case MENU_CHARACTER: return ops->can_act && ops->can_act(g, pid);
         case MENU_POISON: return (held & TF_TYPE(TF_CARD_POISON)) != 0;
         case MENU_END_TURN: return true;
-        case MENU_RELIC: return (held & TF_SKILL_TYPES) && tf_can_use_relic(g, pid);
+        case MENU_RELIC: return (held & TF_SKILL_TYPES) && tf_can_use_relic(g, pid, held);
         case MENU_SWITCH_LANE: return g->player_count > 2 && (held & tf_fitting_types(g, TF_MOVE, held)) && tf_can_switch_lane(g, pid);
     }
     return false;
@@ -114,7 +114,7 @@ tf_set tf_legal_set_menu(const game* g, tf_step step) {
     tf_kinds held = tf_kinds_in(&g->players[pid].hand), types[TF_SLOT_COUNT];
     find_basic_types(g, pid, held, types);
 #define ASK(action) tf_set_of(allows(g, pid, held, action), action)
-    return usable_actions(g, pid, held, types) | tf_set_of(tf_usable_skills(g, pid, held, types) != 0, MENU_SKILL) |
+    return usable_actions(g, pid, held, types) | tf_set_of(tf_can_use_a_skill(g, pid, held, types), MENU_SKILL) |
            ASK(MENU_FOCUS) | ASK(MENU_ULTIMATE) | ASK(MENU_BUY) | ASK(MENU_METAMORPHOSIS) | ASK(MENU_CHARACTER) |
            ASK(MENU_POISON) | ASK(MENU_END_TURN) | ASK(MENU_RELIC) | ASK(MENU_SWITCH_LANE);
 #undef ASK

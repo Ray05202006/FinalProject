@@ -414,6 +414,8 @@ tf_set tf_payments(const game* g, int pid, enum tf_slot slot, int least);
 // The skills in the hand that something else in it can go with so that they reach the
 // enemy. held: tf_kinds_in of the hand, types: tf_basic_types for each slot
 tf_set tf_usable_skills(const game* g, int pid, tf_kinds held, const tf_kinds types[TF_SLOT_COUNT]);
+// Whether there is any.
+bool tf_can_use_a_skill(const game* g, int pid, tf_kinds held, const tf_kinds types[TF_SLOT_COUNT]);
 // Whether that is so for this skill.
 bool tf_can_pay(const game* g, int pid, int skill_index);
 // The same, but only with a basic card or with life.
@@ -435,7 +437,7 @@ void tf_did_something_else(game* g);
 
 void tf_deal_relics(game* g, bool custom);
 void tf_refill_relics(game* g);
-bool tf_can_use_relic(const game* g, int pid);
+bool tf_can_use_relic(const game* g, int pid, tf_kinds held);
 
 // ---------------------------------------------------------------- combat
 

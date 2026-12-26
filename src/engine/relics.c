@@ -47,27 +47,28 @@ static bool can_give(const game* g, int pid, int cell, int hand_index) {
     return tf_skill_reaches(g, pid, hand_index, tf_basic_value(g, pid, wand_basic(card), tf_skill_slot(card)));
 }
 
-static bool can_trigger(const game* g, int pid, int cell) {
+// held: tf_kinds_in of the hand
+static bool can_trigger(const game* g, int pid, int cell, tf_kinds held) {
     if (!reaches(g, pid, cell)) return false;
     // Only the wand cares which skill it is given.
-    if (g->relic[cell] != CARD_RELIC_WAND) return (tf_kinds_in(&g->players[pid].hand) & TF_SKILL_TYPES) != 0;
+    if (g->relic[cell] != CARD_RELIC_WAND) return (held & TF_SKILL_TYPES) != 0;
     for (int i = 0; i < g->players[pid].hand.size; i++)
         if (can_give(g, pid, cell, i)) return true;
     return false;
 }
 
-static tf_set triggers(const game* g, int pid) {
+static tf_set triggers(const game* g, int pid, tf_kinds held) {
     int cell = g->players[pid].cell;
-    if (!tf_ops(g, pid)->reaches_relic) return tf_set_of(can_trigger(g, pid, cell), cell + 1);
+    if (!tf_ops(g, pid)->reaches_relic) return tf_set_of(can_trigger(g, pid, cell, held), cell + 1);
     tf_set found = 0;
-    for (cell = 0; cell < g->cells; cell++) found |= tf_set_of(can_trigger(g, pid, cell), cell + 1);
+    for (cell = 0; cell < g->cells; cell++) found |= tf_set_of(can_trigger(g, pid, cell, held), cell + 1);
     return found;
 }
 
-bool tf_can_use_relic(const game* g, int pid) {
+bool tf_can_use_relic(const game* g, int pid, tf_kinds held) {
     const character_ops* ops = tf_ops(g, pid);
     if (!g->relics || g->relic_used || (ops->skills_are_basics && ops->skills_are_basics(g, pid))) return false;
-    return triggers(g, pid) != 0;
+    return triggers(g, pid, held) != 0;
 }
 
 static bool is_skill_or_ultimate(tf_card card) { return tf_is_skill(card) || tf_is_type(card, TF_TYPE(TF_CARD_ULTIMATE)); }
@@ -128,9 +129,9 @@ static void conjure(game* g, int pid, int hand_index) {
 // ---------------------------------------------------------------- decisions
 
 bool tf_legal_pick_relic(const game* g, tf_step step, int32_t value) {
-    return value <= g->cells && can_trigger(g, step.player, value - 1);
+    return value <= g->cells && can_trigger(g, step.player, value - 1, tf_kinds_in(&g->players[step.player].hand));
 }
-tf_set tf_legal_set_pick_relic(const game* g, tf_step step) { return triggers(g, step.player); }
+tf_set tf_legal_set_pick_relic(const game* g, tf_step step) { return triggers(g, step.player, tf_kinds_in(&g->players[step.player].hand)); }
 void tf_choose_pick_relic(game* g, tf_step step, int32_t value) {
     tf_then(g, TF_USE_RELIC, step.player, value - 1, 0, 0);
 }
