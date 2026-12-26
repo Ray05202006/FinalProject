@@ -50,13 +50,14 @@ export function typeIcon(card) {
 }
 
 // The front of a card. The corner tells the level and the kind, so that a card can be told in
-// a fan. Its text shows when it is picked up, see loupe.js.
-export function cardFace(card, properties = {}) {
+// a fan, where the name goes down its left edge, one Chinese character below the other. Its
+// text shows when it is picked up, see loupe.js.
+export function cardFace(card, { fanned, ...properties } = {}) {
   const kind = cardType(card).icon;
-  return h(properties.tag ?? "div", { ...properties, tag: null, class: `card kind-${kind} ${properties.class ?? ""}` },
+  return h(properties.tag ?? "div", { ...properties, tag: null, class: `card kind-${kind} ${fanned ? "fanned" : ""} ${properties.class ?? ""}` },
     h("span", { class: "card-corner" }, card.level > 0 && h("b", {}, card.level), icon(kind)),
     h("span", { class: "card-art" }, icon(card.owner >= 0 ? `character-${card.owner}` : kind)),
-    h("strong", { class: "card-name" }, card.name));
+    h("strong", { class: "card-name" }, (fanned ? card.name.match(/[ -~]+|[^ -~]/g) : [card.name]).map((part) => h("span", {}, part))));
 }
 
 export const cardBack = (properties = {}) => h("div", { ...properties, class: `card back ${properties.class ?? ""}` });

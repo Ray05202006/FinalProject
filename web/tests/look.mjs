@@ -1,11 +1,13 @@
 // Takes pictures of positions that are hard to lay out, in both tables and on every size of
-// screen, and measures how smoothly the table moves.
+// screen, checks that the numbers on it can be read (see readable.mjs) and measures how smoothly
+// the table moves.
 //
 // usage: look.mjs ENGINE_TEST_WASM FOLDER
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "playwright";
 import { openEngine } from "./inspect.mjs";
+import { findUnreadable } from "./readable.mjs";
 import { serve } from "./serve.mjs";
 
 const [wasm, folder] = process.argv.slice(2);
@@ -106,11 +108,20 @@ async function openScene(size, game, look) {
 
 const shoot = (page, name) => page.screenshot({ path: join(folder, `${name}.jpg`), type: "jpeg", quality: 82 });
 
+let read = 0;
+let unreadable = 0;
 await Promise.all(Object.keys(SIZES).map(async (size) => {
   for (const [name, game] of scenes) {
     for (const look of LOOKS) {
       const page = await openScene(size, game, look);
       await shoot(page, `${size}-${name}-${look}`);
+      // Cards that are spread out to choose from lie over the table on purpose.
+      if (await page.locator(".spread").count() === 0) {
+        const problems = await findUnreadable(page);
+        for (const problem of problems) console.error(`${size} ${name} ${look}: ${problem}`);
+        unreadable += problems.length;
+        read++;
+      }
       if (["menu", "2v2-relics"].includes(name)) {
         await page.locator(".hand .card.can").first().dispatchEvent("click");
         await page.waitForTimeout(150);
@@ -120,6 +131,8 @@ await Promise.all(Object.keys(SIZES).map(async (size) => {
     }
   }
 }));
+console.log(`${read} tables read, ${unreadable} numbers or names that cannot be read`);
+if (read === 0 || unreadable > 0) process.exitCode = 1;
 // One after another, so that they do not slow each other down.
 for (const size of ["phone", "computer"]) {
   for (const look of LOOKS) {

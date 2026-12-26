@@ -116,7 +116,7 @@ function drawHand(context) {
   const choosing = view.decision && [...things].some(([key, ways]) => key.startsWith("hand:") && isBright(ways));
   return h("section", { class: `hand ${choosing ? "choosing" : ""}`, "data-zone": "hand", "aria-label": `手牌 ${hand.length} 張`, vars: { n: hand.length } },
     hand.length === 0 && h("p", { class: "muted" }, "沒有手牌"),
-    hand.map((id, index) => cardFace(engine.cards[id], { tag: "button", type: "button",
+    hand.map((id, index) => cardFace(engine.cards[id], { tag: "button", type: "button", fanned: true,
       ...touchable(context, `hand:${index}`, { class: index === laid ? "laid" : "", label: engine.cards[id].name }),
       vars: { i: index, d: index - (hand.length - 1) / 2 } })));
 }
