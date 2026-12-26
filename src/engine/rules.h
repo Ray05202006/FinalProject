@@ -20,8 +20,6 @@ static inline int tf_max(int a, int b) { return a > b ? a : b; }
 
 // ---------------------------------------------------------------- steps
 
-// Schedules a step to run after the current one. Steps scheduled by one handler
-// run in the order in which it scheduled them.
 // Steps are written and read in one piece, because the processor has to wait when it
 // reads something that was written in parts.
 typedef union {
@@ -39,6 +37,8 @@ static inline uint64_t tf_pack_step(enum tf_step_kind kind, int pid, int a, int 
 #endif
 }
 
+// Schedules a step to run after the current one. Steps scheduled by one handler
+// run in the order in which it scheduled them.
 static inline void tf_then(game* g, enum tf_step_kind kind, int pid, int a, int b, int c) {
     int count = g->step_count;
     if (count >= TF_MAX_STEPS) abort();
@@ -56,35 +56,36 @@ void tf_write_log(game* g, const char* format, ...) __attribute__((cold, format(
     void tf_choose_##name(game* g, tf_step step, int32_t value);
 #define TF_DECLARE_AUTOMATIC(NAME, name) void tf_run_##name(game* g, tf_step step);
 TF_DECISIONS(TF_DECLARE_DECISION)
+TF_AUTOMATIC(TF_DECLARE_AUTOMATIC)
+
 enum { TF_SET_CARDS = 60 };  // hand cards that find room in a tf_set
 static inline tf_set tf_set_of(bool legal, int value) { return (tf_set)legal << (value - TF_SET_FIRST); }
 
 // The decisions that come up most find all their legal values in one go; the others are
 // asked value by value. X(NAME, name)
-#define TF_SET_DECISIONS(X)       \
-    X(MENU, menu)                 \
-    X(PLAY_BASIC, play_basic)     \
-    X(CHOOSE_SKILL, choose_skill) \
-    X(PAY_BASIC, pay_basic)       \
+#define TF_SET_DECISIONS(X)           \
+    X(MENU, menu)                     \
+    X(PLAY_BASIC, play_basic)         \
+    X(CHOOSE_SKILL, choose_skill)     \
+    X(PAY_BASIC, pay_basic)           \
     X(MOVE_DIRECTION, move_direction) \
-    X(APPLY_EFFECT, apply_effect) \
-    X(PLACE_TOKEN, place_token)   \
-    X(USE_POISON, use_poison)     \
-    X(SWITCH_LANE, switch_lane)   \
-    X(OVERLOAD, overload)         \
-    X(HOOD, hood)                 \
-    X(REDRAW, redraw)             \
-    X(KI_GUARD, ki_guard)         \
-    X(RETALIATE, retaliate)       \
-    X(TENTACLE_FUEL, tentacle_fuel) \
-    X(SWAP_BASIC, swap_basic)     \
-    X(EXECUTE, execute)           \
-    X(BUY, buy)                   \
-    X(PICK_RELIC, pick_relic)     \
+    X(APPLY_EFFECT, apply_effect)     \
+    X(PLACE_TOKEN, place_token)       \
+    X(USE_POISON, use_poison)         \
+    X(SWITCH_LANE, switch_lane)       \
+    X(OVERLOAD, overload)             \
+    X(HOOD, hood)                     \
+    X(REDRAW, redraw)                 \
+    X(KI_GUARD, ki_guard)             \
+    X(RETALIATE, retaliate)           \
+    X(TENTACLE_FUEL, tentacle_fuel)   \
+    X(SWAP_BASIC, swap_basic)         \
+    X(EXECUTE, execute)               \
+    X(BUY, buy)                       \
+    X(PICK_RELIC, pick_relic)         \
     X(USE_RELIC, use_relic)
 #define TF_DECLARE_SET(NAME, name) tf_set tf_legal_set_##name(const game* g, tf_step step);
 TF_SET_DECISIONS(TF_DECLARE_SET)
-TF_AUTOMATIC(TF_DECLARE_AUTOMATIC)
 
 // ---------------------------------------------------------------- characters
 
