@@ -169,7 +169,7 @@ typedef struct game {
 
     // tf_copy copies everything above as one block, and of what follows only the
     // part that is in use.
-    tf_step steps[TF_MAX_STEPS];  // what remains to be done, next step last
+    _Alignas(8) tf_step steps[TF_MAX_STEPS];  // what remains to be done, next step last
     tf_pile revealed;      // cards lifted from a deck while someone decides about them
     tf_pile shown;         // cards shown from a hand; the cards themselves stay there
     tf_pile removed;

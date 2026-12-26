@@ -31,24 +31,31 @@ bool tf_can_buy(const game* g, int pid, int supply) {
     return tf_supply_left(g, pid, supply) > 0 && can_afford(g, pid, supply);
 }
 
-int tf_list_supplies(const game* g, int pid, int32_t* out, int cap) {
+// Bit n for each basic card n that is left.
+static uint32_t basics_left(const game* g) {
+    uint32_t left = 0;
+    for (int card = 1; card <= TF_BASIC_CARDS; card++) left |= (uint32_t)(g->supply[card] != 0) << card;
+    return left;
+}
+
+tf_set tf_affordable(const game* g, int pid) {
     const player* p = &g->players[pid];
-    int count = 0;
-    bool surcharge = false;
-    TF_EACH_OPPONENT(g, other, pid) surcharge |= tf_ops(g, other)->buy_surcharge != NULL;
-    // A surcharge only makes a price higher, so it is asked for last.
-    for (int slot = TF_SLOT_COUNT - 1; slot >= 0 && count < cap; slot--) {
+    int energy = tf_min(p->energy, TF_ENOUGH_ENERGY);
+    tf_set found = 0;
+    for (int slot = 0; slot < TF_SLOT_COUNT; slot++) {
         const tf_pile* pile = &p->skills[slot];
-        if (pile->size > 0 && tf_cost(pile->at[pile->size - 1]) <= p->energy &&
-            (!surcharge || can_afford(g, pid, -slot - 1)))
-            out[count++] = -slot - 1;
+        found |= tf_set_of(pile->size > 0 && tf_cost(pile->at[tf_max(pile->size, 1) - 1]) <= energy, -slot - 1);
     }
-    uint32_t basics = tf_basics_for[tf_min(p->energy, TF_ENOUGH_ENERGY)];
-    for (; basics && count < cap; basics &= basics - 1) {
-        int card = __builtin_ctz(basics);
-        if (g->supply[card] > 0 && (!surcharge || can_afford(g, pid, card))) out[count++] = card;
-    }
-    return count;
+    if (energy > 0) found |= (tf_set)(basics_left(g) & tf_basics_for[energy]) << -TF_SET_FIRST;
+    if (!found) return 0;
+    // A surcharge only makes a price higher.
+    TF_EACH_OPPONENT(g, other, pid)
+        if (tf_ops(g, other)->buy_surcharge)
+            for (tf_set left = found; left; left &= left - 1) {
+                int supply = __builtin_ctzll(left) + TF_SET_FIRST;
+                if (!can_afford(g, pid, supply)) found &= ~tf_set_of(true, supply);
+            }
+    return found;
 }
 
 void tf_unlock(game* g, int pid, tf_card card) {

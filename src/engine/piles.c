@@ -61,19 +61,24 @@ void tf_draw(game* g, int pid, int count) {
     player* p = &g->players[pid];
     int drawn = 0;
     while (drawn < count && tf_ready_deck(g, pid)) {
-        int cards = tf_min(count - drawn, p->deck.size);
-        for (int i = 0; i < cards; i++) tf_push(&p->hand, tf_take_top(&p->deck));
+        int cards = tf_min(count - drawn, p->deck.size), size = p->hand.size;
+        if (size + cards > TF_PILE_CAPACITY) abort();
+        for (int i = 0; i < cards; i++) p->hand.at[size + i] = tf_take_top(&p->deck);
+        p->hand.size = (uint16_t)(size + cards);
         drawn += cards;
     }
     if (drawn > 0) tf_log(g, "玩家 %d 抽 %d 張牌", pid + 1, drawn);
 }
 
-static void put_in_discard(game* g, int pid, tf_card card, bool from_hand) {
-    tf_push(&g->players[pid].discard, card);
-    if (!tf_is_type(card, TF_REACTIVE_TYPES)) return;
+static TF_RARE void note_discard(game* g, int pid, tf_card card, bool from_hand) {
     TF_EACH_OPPONENT(g, other, pid)
         if (tf_ops(g, other)->enemy_discarded)
             tf_ops(g, other)->enemy_discarded(g, other, pid, card, from_hand);
+}
+
+static inline void put_in_discard(game* g, int pid, tf_card card, bool from_hand) {
+    tf_push(&g->players[pid].discard, card);
+    if (tf_is_type(card, TF_REACTIVE_TYPES)) note_discard(g, pid, card, from_hand);
 }
 
 void tf_to_discard(game* g, int pid, tf_card card) { put_in_discard(g, pid, card, false); }
@@ -85,7 +90,9 @@ void tf_discard_hand_card(game* g, int pid, int index) {
 }
 
 static void discard_all(game* g, int pid, tf_pile* pile, bool from_hand) {
-    if (!(tf_types_in(pile) & TF_REACTIVE_TYPES)) {
+    bool answered = false;
+    TF_EACH_OPPONENT(g, other, pid) answered |= tf_ops(g, other)->enemy_discarded != NULL;
+    if (!answered || !(tf_types_in(pile) & TF_REACTIVE_TYPES)) {
         tf_move_all(&g->players[pid].discard, pile);
         return;
     }

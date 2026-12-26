@@ -86,7 +86,7 @@ static bool is_poor_hand(const player* p) {
     return true;
 }
 
-static int32_t choose_by_rule(const game* g, const int32_t* values, int count, uint64_t* state) {
+static int32_t choose_from_list(const game* g, const int32_t* values, int count, uint64_t* state) {
     int weights[MAX_VALUES];
     if (count == 1) return values[0];
     int total = weigh(g, tf_actor(g), values, count, weights);
@@ -97,6 +97,47 @@ static int32_t choose_by_rule(const game* g, const int32_t* values, int count, u
         if (pick < 0) return values[i];
     }
     return values[count - 1];
+}
+
+// The same for the decisions that have a set, without a single jump that depends on
+// the cards. Bit n of the set belongs to place n.
+enum { PLACES = 16, FIRST_CARD = 1 - TF_SET_FIRST };
+
+static void weigh_places(const game* g, int me, int weights[PLACES]) {
+    const player* p = &g->players[me];
+    int state = tf_state(g);
+    if (state == TF_MENU) {
+        weigh_menu(g, me, weights - TF_SET_FIRST);
+        return;
+    }
+    if (state == TF_BUY) {
+        for (int supply = TF_SUPPLY_FIRST; supply <= TF_SUPPLY_LAST; supply++)
+            weights[supply - TF_SET_FIRST] = buy_weight(g, me, supply);
+        return;
+    }
+    bool pays = state == TF_PLAY_BASIC || state == TF_PAY_BASIC, plain = !pays && state != TF_CHOOSE_SKILL;
+    int each = plain ? 3 : 1, by_level = plain ? 0 : pays ? 4 : 3;
+    for (int i = 0; i < -TF_SET_FIRST; i++) weights[i] = 1;
+    weights[-TF_SET_FIRST] = plain;
+    for (int i = 0; i < PLACES - FIRST_CARD; i++) weights[FIRST_CARD + i] = each + by_level * tf_level(p->hand.at[i]);
+}
+
+static int32_t choose_from_set(const game* g, tf_set legal, uint64_t* state) {
+    int weights[PLACES] = {0}, sums[PLACES], total = 0, place = 0;
+    if ((legal & (legal - 1)) == 0) return __builtin_ctzll(legal) + TF_SET_FIRST;
+    weigh_places(g, tf_actor(g), weights);
+    for (int i = 0; i < PLACES; i++) sums[i] = total += weights[i] & -(int)(legal >> i & 1);
+    if (total == 0) return 63 - __builtin_clzll(legal) + TF_SET_FIRST;
+    int pick = (int)draw_number(state, (uint32_t)total);
+    for (int i = 0; i < PLACES; i++) place += sums[i] <= pick;
+    return place + TF_SET_FIRST;
+}
+
+static int32_t choose_by_rule(const game* g, uint64_t* state) {
+    tf_set legal = tf_legal_set(g);
+    if (legal != 0 && legal >> PLACES == 0) return choose_from_set(g, legal, state);
+    int32_t values[MAX_VALUES];
+    return choose_from_list(g, values, tf_legal_values(g, values, MAX_VALUES), state);
 }
 
 // ---------------------------------------------------------------- planning
@@ -128,11 +169,10 @@ static int score(const game* g, int me) {
 // Plays the rest of the turn by rules of thumb and scores the result. A value that
 // ends the turn is judged by the turn that follows.
 static int score_after(game* plan, int me, int32_t value, uint64_t seed) {
-    int32_t values[MAX_VALUES];
-    tf_apply(plan, value);
-    int count = tf_legal_values(plan, values, MAX_VALUES);
-    for (int i = 0; i < MAX_PLAN_STEPS && count > 0; i++)
-        count = tf_advance(plan, choose_by_rule(plan, values, count, &seed), values, MAX_VALUES);
+    tf_advance(plan, value);
+    int turn = plan->turn_number;
+    for (int i = 0; i < MAX_PLAN_STEPS && !tf_is_over(plan) && plan->turn_number == turn; i++)
+        tf_advance(plan, choose_by_rule(plan, &seed));
     return score(plan, me);
 }
 
@@ -191,10 +231,11 @@ static int32_t choose_by_plan(const game* g, int me, int32_t* values, int count,
 
 int32_t tf_bot_choose(const game* g, tf_bot_level level, uint64_t seed) {
     uint64_t state = seed ^ g->rng;
+    if (tf_is_over(g)) return 0;
+    if (level == TF_BOT_EASY && tf_state(g) != TF_MULLIGAN) return choose_by_rule(g, &state);
     int32_t values[MAX_VALUES];
     int count = tf_legal_values(g, values, MAX_VALUES), me = tf_actor(g);
     if (count <= 1) return count == 1 ? values[0] : 0;
     if (tf_state(g) == TF_MULLIGAN) return is_poor_hand(&g->players[me]);
-    if (level == TF_BOT_EASY) return choose_by_rule(g, values, count, &state);
     return choose_by_plan(g, me, values, count, level == TF_BOT_HARD ? 12 : 2, seed);
 }

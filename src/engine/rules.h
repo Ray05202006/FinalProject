@@ -9,6 +9,10 @@
 // What the parts of the engine share with each other. Nothing outside
 // src/engine and src/characters includes this file.
 
+// What only a few characters need stays out of the functions that everybody goes
+// through, so that those are short.
+#define TF_RARE __attribute__((noinline))
+
 #define TF_LENGTH(array) ((int)(sizeof(array) / sizeof((array)[0])))
 
 static inline int tf_min(int a, int b) { return a < b ? a : b; }
@@ -18,12 +22,32 @@ static inline int tf_max(int a, int b) { return a > b ? a : b; }
 
 // Schedules a step to run after the current one. Steps scheduled by one handler
 // run in the order in which it scheduled them.
-static inline void tf_then(game* g, enum tf_step_kind kind, int pid, int a, int b, int c) {
-    if (g->step_count >= TF_MAX_STEPS) abort();
-    g->steps[g->step_count++] = (tf_step){(uint8_t)kind, (int8_t)pid, (int16_t)a, (int16_t)b, (int16_t)c};
+// Steps are written and read in one piece, because the processor has to wait when it
+// reads something that was written in parts.
+typedef union {
+    tf_step step;
+    uint64_t whole;
+} tf_packed_step;
+_Static_assert(sizeof(tf_step) == sizeof(uint64_t), "a step fits into one register");
+
+static inline uint64_t tf_pack_step(enum tf_step_kind kind, int pid, int a, int b, int c) {
+#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+    return (uint64_t)(uint8_t)kind | (uint64_t)(uint8_t)pid << 8 | (uint64_t)(uint16_t)a << 16 |
+           (uint64_t)(uint16_t)b << 32 | (uint64_t)(uint16_t)c << 48;
+#else
+    return (tf_packed_step){.step = {(uint8_t)kind, (int8_t)pid, (int16_t)a, (int16_t)b, (int16_t)c}}.whole;
+#endif
 }
 
-void tf_write_log(game* g, const char* format, ...) __attribute__((format(printf, 2, 3)));
+static inline void tf_then(game* g, enum tf_step_kind kind, int pid, int a, int b, int c) {
+    int count = g->step_count;
+    if (count >= TF_MAX_STEPS) abort();
+    uint64_t whole = tf_pack_step(kind, pid, a, b, c);
+    memcpy(&g->steps[count], &whole, sizeof(whole));
+    g->step_count = (uint16_t)(count + 1);
+}
+
+void tf_write_log(game* g, const char* format, ...) __attribute__((cold, format(printf, 2, 3)));
 // Does not even look at its arguments when nobody reads the log.
 #define tf_log(g, ...) ((g)->listener ? tf_write_log(g, __VA_ARGS__) : (void)0)
 
@@ -32,16 +56,21 @@ void tf_write_log(game* g, const char* format, ...) __attribute__((format(printf
     void tf_choose_##name(game* g, tf_step step, int32_t value);
 #define TF_DECLARE_AUTOMATIC(NAME, name) void tf_run_##name(game* g, tf_step step);
 TF_DECISIONS(TF_DECLARE_DECISION)
-// The decisions that come up most list their legal values in one go; the others are
+enum { TF_SET_CARDS = 60 };  // hand cards that find room in a tf_set
+static inline tf_set tf_set_of(bool legal, int value) { return (tf_set)legal << (value - TF_SET_FIRST); }
+
+// The decisions that come up most find all their legal values in one go; the others are
 // asked value by value. X(NAME, name)
-#define TF_LISTED_DECISIONS(X)      \
-    X(MENU, menu)                   \
-    X(PLAY_BASIC, play_basic)       \
-    X(CHOOSE_SKILL, choose_skill)   \
-    X(PAY_BASIC, pay_basic)         \
-    X(BUY, buy)
-#define TF_DECLARE_LIST(NAME, name) int tf_list_##name(const game* g, tf_step step, int32_t* out, int cap);
-TF_LISTED_DECISIONS(TF_DECLARE_LIST)
+#define TF_SET_DECISIONS(X)       \
+    X(MENU, menu)                 \
+    X(PLAY_BASIC, play_basic)     \
+    X(CHOOSE_SKILL, choose_skill) \
+    X(PAY_BASIC, pay_basic)       \
+    X(BUY, buy)                   \
+    X(PICK_RELIC, pick_relic)     \
+    X(USE_RELIC, use_relic)
+#define TF_DECLARE_SET(NAME, name) tf_set tf_legal_set_##name(const game* g, tf_step step);
+TF_SET_DECISIONS(TF_DECLARE_SET)
 TF_AUTOMATIC(TF_DECLARE_AUTOMATIC)
 
 // ---------------------------------------------------------------- characters
@@ -204,11 +233,29 @@ static inline void tf_move_all(tf_pile* to, tf_pile* from) {
     from->size = 0;
 }
 
+// Hands seldom hold more than eight cards. Going through eight places every time, the
+// empty ones included, is faster than a loop whose end the processor cannot foresee.
+enum { TF_USUAL_HAND = 8 };
+// Traits of the card at the index, or 0 when nothing lies there. index < TF_PILE_CAPACITY
+static inline uint32_t tf_traits_at(const tf_pile* pile, int index) {
+    return index < pile->size ? tf_card_traits[pile->at[index]] : 0;
+}
+
 // The types of all cards in a pile, one bit for each.
 static inline uint32_t tf_types_in(const tf_pile* pile) {
     uint32_t types = 0;
-    for (int i = 0; i < pile->size; i++) types |= tf_card_traits[pile->at[i]];
+    for (int i = 0; i < TF_USUAL_HAND; i++) types |= tf_traits_at(pile, i);
+    for (int i = TF_USUAL_HAND; i < pile->size; i++) types |= tf_card_traits[pile->at[i]];
     return types & 0xFFFF;
+}
+
+// The places in a pile where cards of some types lie, bit n for index n.
+static inline uint64_t tf_places_of(const tf_pile* pile, uint32_t types) {
+    uint64_t places = 0;
+    for (int i = 0; i < TF_USUAL_HAND; i++) places |= (uint64_t)((tf_traits_at(pile, i) & types) != 0) << i;
+    for (int i = TF_USUAL_HAND; i < pile->size && i < 64; i++)
+        places |= (uint64_t)((tf_card_traits[pile->at[i]] & types) != 0) << i;
+    return places;
 }
 
 static inline int tf_metas(const player* p, tf_card card) { return tf_count(&p->metamorphosis, card); }
@@ -248,8 +295,8 @@ tf_card tf_take_skill(game* g, int pid, enum tf_slot slot);
 void tf_unlock(game* g, int pid, tf_card card);
 // Whether something is left that the player can pay for.
 bool tf_can_buy(const game* g, int pid, int supply);
-// The first supplies for which that is so, in ascending order, up to cap.
-int tf_list_supplies(const game* g, int pid, int32_t* out, int cap);
+// All supplies for which that is so.
+tf_set tf_affordable(const game* g, int pid);
 // The supply of a player's enemies' or own cards that a card came from, or 0.
 int tf_supply_of(const game* g, int pid, tf_card card);
 
@@ -267,7 +314,7 @@ static inline enum tf_slot tf_skill_slot(tf_card skill) {
 static inline uint32_t tf_slot_types(enum tf_slot slot) {
     return TF_TYPE(TF_CARD_ATTACK + (int)slot) | TF_TYPE(TF_CARD_GENERAL);
 }
-bool tf_match_fits(const game* g, tf_card match, enum tf_slot slot);
+TF_RARE bool tf_match_fits(const game* g, tf_card match, enum tf_slot slot);
 // Whether the card is of the slot's type, or a general card or a match in its place.
 static inline bool tf_fits(const game* g, tf_card card, enum tf_slot slot) {
     if (tf_is_type(card, tf_slot_types(slot))) return true;
@@ -280,17 +327,19 @@ static inline bool tf_hand_fits(const game* g, int pid, int32_t value, enum tf_s
 }
 
 // Level of a card played in the slot, or -1 when it cannot be played there.
+TF_RARE int tf_unusual_level(const game* g, int pid, tf_card card, enum tf_slot slot);
 static inline int tf_basic_level(const game* g, int pid, tf_card card, enum tf_slot slot) {
-    if (tf_fits(g, card, slot)) return tf_level(card);
-    const character_ops* ops = tf_ops(g, pid);
-    return ops->basic_level ? ops->basic_level(g, pid, card, slot) : -1;
+    return tf_is_type(card, tf_slot_types(slot)) ? tf_level(card) : tf_unusual_level(g, pid, card, slot);
+}
+// The types that tf_unusual_level may find a level for.
+static inline uint32_t tf_unusual_types(const game* g, int pid) {
+    return tf_ops(g, pid)->basic_level ? 0xFFFF : TF_TYPE(TF_CARD_MATCH);
 }
 // Value of a card played in the slot, or -1 when it cannot be played there.
+TF_RARE int tf_changed_value(const game* g, int pid, int level, enum tf_slot slot);
 static inline int tf_basic_value(const game* g, int pid, tf_card card, enum tf_slot slot) {
-    const character_ops* ops = tf_ops(g, pid);
     int level = tf_basic_level(g, pid, card, slot);
-    if (level <= 0) return level;
-    return tf_max(0, level + (ops->basic_bonus ? ops->basic_bonus(g, pid, slot) : 0));
+    return level > 0 && tf_ops(g, pid)->basic_bonus ? tf_changed_value(g, pid, level, slot) : level;
 }
 int tf_basic_energy(const game* g, int pid, tf_card card, enum tf_slot slot);
 bool tf_has_basic(const game* g, int pid, enum tf_slot slot);
@@ -308,7 +357,10 @@ int tf_least_payment(const game* g, int pid, int skill_index);
 static inline bool tf_skill_reaches(const game* g, int pid, int skill_index, int o) {
     return o >= tf_least_payment(g, pid, skill_index);
 }
-// Whether something in the hand can go with the skill so that it reaches the enemy.
+// The skills in the hand that something else in it can go with so that they reach the
+// enemy. held: tf_types_in of the hand
+tf_set tf_usable_skills(const game* g, int pid, uint32_t held);
+// Whether that is so for this skill.
 bool tf_can_pay(const game* g, int pid, int skill_index);
 // The same, but only with a basic card or with life.
 bool tf_can_pay_basic(const game* g, int pid, int skill_index);

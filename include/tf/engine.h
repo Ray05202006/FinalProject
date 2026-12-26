@@ -44,9 +44,15 @@ void tf_hide(game* g, int viewer, uint64_t seed);
 void tf_plan(game* plan, const game* g, int viewer, uint64_t seed);
 // The same as *copy = *g, without the unused room in the piles.
 void tf_copy(game* copy, const game* g);
-// tf_apply for a value that is known to be legal. Returns the legal values of the
-// next decision, or 0 when the game or the turn is over.
-int tf_advance(game* g, int32_t value, int32_t* out, int cap);
+
+// A set of values, bit n for the value n + TF_SET_FIRST.
+typedef uint64_t tf_set;
+enum { TF_SET_FIRST = -3 };
+// The legal values as a set. Only the decisions that come up most have one; for the
+// others, and when it would not fit, it is empty and tf_legal_values has to be asked.
+tf_set tf_legal_set(const game* g);
+// tf_apply for a value that is known to be legal.
+void tf_advance(game* g, int32_t value);
 
 // Whether two legal values certainly lead to the same game. True for equal cards that
 // lie side by side in one pile; false says nothing.

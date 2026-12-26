@@ -8,16 +8,36 @@ bool tf_match_fits(const game* g, tf_card match, enum tf_slot slot) {
     return true;
 }
 
+int tf_unusual_level(const game* g, int pid, tf_card card, enum tf_slot slot) {
+    const character_ops* ops = tf_ops(g, pid);
+    if (tf_is_type(card, TF_TYPE(TF_CARD_MATCH)) && tf_match_fits(g, card, slot)) return tf_level(card);
+    return ops->basic_level ? ops->basic_level(g, pid, card, slot) : -1;
+}
+
+int tf_changed_value(const game* g, int pid, int level, enum tf_slot slot) {
+    return tf_max(0, level + tf_ops(g, pid)->basic_bonus(g, pid, slot));
+}
+
 // Matches work like a general card, but nobody gains energy from playing them.
 int tf_basic_energy(const game* g, int pid, tf_card card, enum tf_slot slot) {
     return tf_is_type(card, TF_TYPE(TF_CARD_MATCH)) ? 0 : tf_max(0, tf_basic_level(g, pid, card, slot));
 }
 
-bool tf_has_basic(const game* g, int pid, enum tf_slot slot) {
+static TF_RARE bool has_unusual_basic(const game* g, int pid, enum tf_slot slot) {
     const tf_pile* hand = &g->players[pid].hand;
     for (int i = 0; i < hand->size; i++)
-        if (tf_basic_level(g, pid, hand->at[i], slot) >= 0) return true;
+        if (tf_unusual_level(g, pid, hand->at[i], slot) >= 0) return true;
     return false;
+}
+
+bool tf_has_basic(const game* g, int pid, enum tf_slot slot) {
+    const tf_pile* hand = &g->players[pid].hand;
+    uint32_t usual = tf_slot_types(slot), held = 0;
+    for (int i = 0; i < hand->size; i++) {
+        held |= tf_card_traits[hand->at[i]];
+        if (held & usual) return true;
+    }
+    return (held & tf_unusual_types(g, pid)) && has_unusual_basic(g, pid, slot);
 }
 
 // More value never makes the range shorter, so one number says it all.
@@ -53,8 +73,29 @@ bool tf_can_pay(const game* g, int pid, int skill_index) {
            (tf_can_skip_basic(g, pid) && tf_skill_reaches(g, pid, skill_index, 0));
 }
 
-static void note_use(game* g, int pid, tf_card card) {
-    if (!tf_is_type(card, TF_REACTIVE_TYPES)) return;
+// Most skills need no more than a card of their slot, whatever it is worth.
+static bool is_usable(const game* g, int pid, int index, uint32_t held) {
+    tf_card card = g->players[pid].hand.at[index];
+    if (!tf_belongs_to(card, g->players[pid].character)) return false;
+    int least = tf_least_payment(g, pid, index);
+    if (least == TF_OUT_OF_REACH) return false;
+    return (least == 0 && (held & tf_slot_types(tf_skill_slot(card)))) || tf_can_pay(g, pid, index);
+}
+
+tf_set tf_usable_skills(const game* g, int pid, uint32_t held) {
+    const character_ops* ops = tf_ops(g, pid);
+    const tf_pile* hand = &g->players[pid].hand;
+    tf_set found = 0;
+    if (!(held & TF_SKILL_TYPES) || (ops->skills_are_basics && ops->skills_are_basics(g, pid))) return 0;
+    uint64_t skills = tf_places_of(hand, TF_SKILL_TYPES) & ((1ULL << TF_SET_CARDS) - 1);
+    for (; skills; skills &= skills - 1) {
+        int i = __builtin_ctzll(skills);
+        found |= tf_set_of(is_usable(g, pid, i, held), i + 1);
+    }
+    return found;
+}
+
+static TF_RARE void note_use(game* g, int pid, tf_card card) {
     TF_EACH_OPPONENT(g, other, pid)
         if (tf_ops(g, other)->enemy_used)
             tf_ops(g, other)->enemy_used(g, other, pid, card);
@@ -64,7 +105,7 @@ void tf_play_from_hand(game* g, int pid, int index) {
     player* p = &g->players[pid];
     tf_card card = tf_take(&p->hand, index);
     tf_push(&p->play, card);
-    note_use(g, pid, card);
+    if (tf_is_type(card, TF_REACTIVE_TYPES)) note_use(g, pid, card);
 }
 
 void tf_begin_skill(game* g, int pid, int skill_index, int paid_index, int o) {

@@ -27,11 +27,18 @@ void tf_write_log(game* g, const char* format, ...) {
     g->listener->write(g->listener->context, text);
 }
 
-static tf_step current_step(const game* g) { return g->steps[g->step_count - 1]; }
+static inline tf_step current_step(const game* g) {
+    tf_packed_step top;
+    memcpy(&top.whole, &g->steps[g->step_count - 1], sizeof(top.whole));
+    return top.step;
+}
 
 // ---------------------------------------------------------------- the functions of a step
 
-static bool is_legal(const game* g, tf_step step, int32_t value) {
+// Every step goes through these, so they become part of their callers.
+#define DISPATCH static inline __attribute__((always_inline))
+
+DISPATCH bool is_legal(const game* g, tf_step step, int32_t value) {
     switch (step.kind) {
 #define LEGAL(NAME, name, choice, low, high, prompt) \
     case TF_##NAME: return value >= (low) && value <= (high) && tf_legal_##name(g, step, value);
@@ -40,7 +47,7 @@ static bool is_legal(const game* g, tf_step step, int32_t value) {
     }
 }
 
-static void choose(game* g, tf_step step, int32_t value) {
+DISPATCH void choose(game* g, tf_step step, int32_t value) {
     switch (step.kind) {
 #define CHOOSE(NAME, name, choice, low, high, prompt) \
     case TF_##NAME: tf_choose_##name(g, step, value); break;
@@ -49,7 +56,7 @@ static void choose(game* g, tf_step step, int32_t value) {
     }
 }
 
-static void run(game* g, tf_step step) {
+DISPATCH void run(game* g, tf_step step) {
     switch (step.kind) {
 #define RUN(NAME, name) \
     case TF_DO_##NAME: tf_run_##name(g, step); break;
@@ -96,27 +103,38 @@ static int list_one_by_one(const game* g, tf_step step, int32_t* out, int cap) {
     }
 }
 
-static int list_legal(const game* g, tf_step step, int32_t* out, int cap) {
+// All legal values, or an empty set when they have to be asked for one by one.
+DISPATCH tf_set legal_set(const game* g, tf_step step) {
+    if (g->players[step.player].hand.size > TF_SET_CARDS) return 0;
     switch (step.kind) {
-#define LISTED(NAME, name) \
-    case TF_##NAME: return tf_list_##name(g, step, out, cap);
-        TF_LISTED_DECISIONS(LISTED)
-        default: return list_one_by_one(g, step, out, cap);
+#define FIND_SET(NAME, name) \
+    case TF_##NAME: return tf_legal_set_##name(g, step);
+        TF_SET_DECISIONS(FIND_SET)
+        default: return 0;
     }
+}
+
+static int list_legal(const game* g, tf_step step, int32_t* out, int cap) {
+    tf_set legal = legal_set(g, step);
+    if (!legal) return list_one_by_one(g, step, out, cap);
+    int count = 0;
+    for (; legal && count < cap; legal &= legal - 1) out[count++] = __builtin_ctzll(legal) + TF_SET_FIRST;
+    return count;
 }
 
 // Handlers schedule steps in the order in which they should run, while the
 // stack runs the last one first.
-static void reverse_from(game* g, int first) {
-    for (int low = first, high = g->step_count - 1; low < high; low++, high--) {
-        tf_step step = g->steps[low];
-        g->steps[low] = g->steps[high];
-        g->steps[high] = step;
+DISPATCH void reverse_from(game* g, int first) {
+    uint64_t low, high;
+    for (int last = g->step_count - 1; first < last; first++, last--) {
+        memcpy(&low, &g->steps[first], sizeof(low));
+        memcpy(&high, &g->steps[last], sizeof(high));
+        memcpy(&g->steps[first], &high, sizeof(high));
+        memcpy(&g->steps[last], &low, sizeof(low));
     }
 }
 
-static void decide(game* g, int32_t value) {
-    tf_step step = current_step(g);
+DISPATCH void decide(game* g, tf_step step, int32_t value) {
     int first = --g->step_count;
     choose(g, step, value);
     reverse_from(g, first);
@@ -135,7 +153,7 @@ static void skip_step(game* g) {
 }
 
 // Where the last two players do not meet, one of them has to change lanes first.
-static bool regroups(game* g) {
+static TF_RARE bool regroups(game* g) {
     tf_face(g);
     if (!tf_must_regroup(g)) return false;
     int fallen = g->players[g->last_fallen].team, pid = 0;
@@ -144,11 +162,14 @@ static bool regroups(game* g) {
     return true;
 }
 
+// Everybody faces the right opponent as long as all are alive, see tf_switch_lane.
+static bool somebody_fell(const game* g) {
+    return g->player_count > 2 && (!g->players[0].life | !g->players[1].life | !g->players[2].life | !g->players[3].life);
+}
+
 // Runs automatic steps, and decisions that leave no choice, until a player has
 // to decide. The menu always waits, because only its player may end a turn.
-// Writes the legal values of that decision, up to cap, and returns how many there
-// are. Those of the menu are only wanted while the turn has the given number.
-static int settle(game* g, int32_t* out, int cap, int turn) {
+DISPATCH void settle(game* g) {
     while (g->winner < 0) {
         // Nothing is left when the player whose turn it was is defeated.
         if (g->step_count == 0) tf_then(g, TF_DO_NEXT_TURN, g->turn_player, 0, 0, 0);
@@ -157,24 +178,25 @@ static int settle(game* g, int32_t* out, int cap, int turn) {
             skip_step(g);
             continue;
         }
-        if (g->player_count > 2 && ends_a_card(step.kind) && regroups(g)) continue;
+        if (somebody_fell(g) && ends_a_card(step.kind) && regroups(g)) continue;
         if (step.kind >= TF_DECISION_COUNT) {
             int first = --g->step_count;
             run(g, step);
             reverse_from(g, first);
             continue;
         }
-        if (step.kind == TF_MENU) return g->turn_number == turn ? tf_list_menu(g, step, out, cap) : 0;
-        int count = list_legal(g, step, out, cap);
-        if (count > 1) return count;
-        if (count == 1) decide(g, out[0]);
+        if (step.kind == TF_MENU) return;
+        tf_set legal = legal_set(g, step);
+        if (legal & (legal - 1)) return;
+        int32_t values[2];
+        int count = legal ? 1 : list_one_by_one(g, step, values, 2);
+        if (count > 1) return;
+        if (legal) values[0] = __builtin_ctzll(legal) + TF_SET_FIRST;
+        if (count == 1) decide(g, step, values[0]);
         else g->step_count--;
     }
     g->step_count = 0;
-    return 0;
 }
-
-enum { NO_TURN = -1 };
 
 static void deal(game* g, int pid) {
     player* p = &g->players[pid];
@@ -240,8 +262,7 @@ bool tf_new_game(game* g, const tf_setup* setup) {
     for (int seat = 0; seat < g->player_count; seat++) tf_then(g, TF_MULLIGAN, g->turn_order[seat], 0, 0, 0);
     tf_then(g, TF_DO_START_TURN, g->turn_player, 0, 0, 0);
     reverse_from(g, 0);
-    int32_t values[2];
-    settle(g, values, 2, NO_TURN);
+    settle(g);
     return true;
 }
 
@@ -255,20 +276,21 @@ int tf_legal_values(const game* g, int32_t* out, int cap) {
     return tf_is_over(g) ? 0 : list_legal(g, current_step(g), out, cap);
 }
 
+static void apply(game* g, tf_step step, int32_t value) {
+    decide(g, step, value);
+    settle(g);
+}
+
 bool tf_apply(game* g, int32_t value) {
-    int32_t values[2];
-    if (!tf_is_legal(g, value)) return false;
-    decide(g, value);
-    settle(g, values, 2, NO_TURN);
+    if (tf_is_over(g)) return false;
+    tf_step step = current_step(g);
+    if (!is_legal(g, step, value)) return false;
+    apply(g, step, value);
     return true;
 }
 
-int tf_advance(game* g, int32_t value, int32_t* out, int cap) {
-    int turn = g->turn_number;
-    decide(g, value);
-    int count = settle(g, out, cap, turn);
-    return g->turn_number == turn ? count : 0;
-}
+void tf_advance(game* g, int32_t value) { apply(g, current_step(g), value); }
+tf_set tf_legal_set(const game* g) { return tf_is_over(g) ? 0 : legal_set(g, current_step(g)); }
 
 const char* tf_state_name(int state) { return state >= 0 && state < TF_STEP_COUNT ? STEPS[state].name : "UNKNOWN"; }
 const char* tf_prompt(const game* g) { return tf_is_over(g) ? "" : STEPS[current_step(g).kind].prompt; }
