@@ -197,10 +197,12 @@ def perform (p : Pid) (task : Task) : Rule Unit :=
   | .tide level => Mermaid.tide p level
   | _ => pure ()
 
-/-- The lowest and the highest value that can make sense for a decision. -/
+/-- The lowest and the highest value that can make sense for a decision. Nothing that is allowed lies
+outside, which `Rules.whatever_is_allowed_is_offered` proves. -/
 def span (s : State) (p : Pid) (task : Task) : Int × Int :=
   let hand := (s.hand p).length
   let own := (s.pile (.discard p)).length
+  let me := s.player p
   match task with
   | .menu => (0, 12)
   | .focus | .relicRemove _ | .trim _ | .removeBasic _ _ _ | .sendCard _ | .purge => (-own, hand)
@@ -208,20 +210,29 @@ def span (s : State) (p : Pid) (task : Task) : Int × Int :=
   | .chooseSkill | .chooseUltimate | .usePoison | .discard _ | .switchLane | .useRelic _ | .sell _ _ | .overload
   | .sense | .hood | .storeCard _ | .showCard _ _ | .redraw | .kiGuard | .retaliate | .tentacleFuel | .swapBasic _ _
   | .execute _ => (0, hand)
-  | .takeUltimate | .packUltimate | .devour _ | .chooseIdentity => (1, 3)
-  | .buy => (-3, 10)
-  | .useMorph => (0, (s.pile (.morphs p)).length)
-  | .knockBack _ | .moveEnemy _ | .glide _ _ | .moveTentacle _ _ => (-s.cells, s.cells)
-  | .stepBeside | .moveDirection _ | .pullBeside _ | .drift => (-1, 1)
-  | .pickRelic | .placeTentacle | .pickTentacle _ _ | .rideTentacle _ => (0, s.cells)
   | .relicRecall _ | .retell _ | .bloodGift _ => (0, own)
   | .brew _ => (0, (s.pile (.discard (s.foe p))).length)
-  | .seek _ => (0, 176)
   | .copyShown => (0, s.shown.length)
-  | .placeToken _ _ | .eraseSupply _ => (-6, 10)
   | .stackRevealed _ => (0, (s.pile .revealed).length)
+  | .useMorph => (0, (s.pile (.morphs p)).length)
+  | .takeUltimate | .packUltimate => (1, (s.pile (.ultimates p)).length)
+  | .devour _ | .chooseIdentity => (1, 3)
+  | .buy => (-3, 10)
+  | .placeToken _ _ | .eraseSupply _ => (-6, 10)
   | .gainBasic _ _ => (1, 10)
-  | _ => (0, 18)
+  | .seek _ => (0, allCards.length)
+  | .knockBack most | .handOutPoison most | .buryPoison most | .hurtSelf most | .kiDraw most | .tradeLife most
+  | .recycleMatches most _ => (0, most)
+  | .moveEnemy most | .glide most _ | .moveTentacle most _ => (-most, most)
+  | .stepBeside | .moveDirection _ | .pullBeside _ | .drift => (-1, 1)
+  | .pickRelic => (1, 11)
+  | .placeTentacle => (1, s.cells)
+  | .rideTentacle _ | .pickTentacle _ _ => (0, me.tentacles.length)
+  | .flipToken _ _ | .moveToken _ => (0, me.tokens.length)
+  | .boost => (0, me.energy)
+  | .spendCombo _ => (0, me.combo)
+  | .spendKi | .spendAwaken | .curse => (0, 3)
+  | _ => (0, 1)
 
 def candidates (s : State) (p : Pid) (task : Task) : List Int :=
   let (low, high) := span s p task

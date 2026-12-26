@@ -19,10 +19,13 @@ can set each other off for ever, whatever they are. -/
 theorem the_game_always_comes_to_a_decision (h : Reachable setup luck s) : ∃ t, Runs s t ∧ t.Waits :=
   comes_to_a_decision h
 
-theorem ending_the_turn_is_always_offered (p : Pid) : (10 : Int) ∈ offeredIn s p .menu := by
-  unfold offeredIn candidates
-  rw [List.mem_filter, List.mem_map]
-  exact ⟨⟨10, by simp [span], by simp [span]⟩, rfl⟩
+/-- A decision offers everything that is allowed, and nothing else. -/
+theorem whatever_is_allowed_is_offered (p : Pid) (task : Task) (value : Int) :
+    value ∈ offeredIn s p task ↔ legal s p task value :=
+  ⟨fun offered => (List.mem_filter.mp offered).2, allowed_is_candidate s p task value⟩
+
+theorem ending_the_turn_is_always_offered (p : Pid) : (10 : Int) ∈ offeredIn s p .menu :=
+  (whatever_is_allowed_is_offered p .menu 10).mpr rfl
 
 /-- And whoever has to decide then has something to choose. -/
 theorem a_decision_always_has_a_choice (waits : s.Waits) (goesOn : ¬ s.isOver) : s.offered ≠ [] := by

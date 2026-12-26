@@ -1,3 +1,4 @@
+import TwistedFables.Proofs.Offers
 import TwistedFables.Proofs.Order
 import TwistedFables.Proofs.Board
 import TwistedFables.Proofs.Lasting
@@ -441,18 +442,10 @@ theorem settle_settles {s : State} (good : Good s) : (settle.after s).Settled �
 /-! ## The agenda gets shorter -/
 
 theorem offered_of_goesOn (s : State) (p : Pid) (task : Task) (h : task.goesOn) : (0 : Int) ∈ offeredIn s p task := by
-  unfold offeredIn candidates
-  rw [List.mem_filter]
-  cases task <;> first | exact absurd (show false = true from h) (by decide) | skip
-  · refine ⟨?_, by simp [legal, Menu.legalPlay]⟩
-    rw [List.mem_map]
-    exact ⟨3, by simp [span]; omega, by simp [span]⟩
-  · refine ⟨?_, by simp [legal, Kaguya.legalRetaliate]⟩
-    rw [List.mem_map]
-    exact ⟨0, by simp [span], by simp [span]⟩
-  · refine ⟨?_, by simp [legal, Dorothy.legalExecute]⟩
-    rw [List.mem_map]
-    exact ⟨0, by simp [span], by simp [span]⟩
+  refine allowed_is_candidate s p task 0 ?_
+  cases task <;> first
+    | exact absurd (show false = true from h) (by decide)
+    | simp [legal, Menu.legalPlay, Kaguya.legalRetaliate, Dorothy.legalExecute]
 
 /-- From here on the table goes on by itself until somebody has to decide, or until only `rest` is
 left to be done. -/

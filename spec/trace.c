@@ -12,7 +12,15 @@
 #include "tf/bot.h"
 #include "tf/engine.h"
 
-enum { MAX_TURNS = 400, MAX_VALUES = 600, FUZZ = 3, FOCUS = 0, END_TURN = 10 };
+// The entries of the menu that the players below ask for by name.
+enum { FOCUS = 0, SKILL = 4, ULTIMATE = 5, BUY = 6, END_TURN = 10 };
+
+enum { MAX_TURNS = 400, MAX_VALUES = 600, SMALL_DECK = 6 };
+
+// Who plays: the three bots, and three players that go where bots do not. FUZZ decides at
+// random. EAGER uses every skill and effect that it can, and an ultimate last of all. THIN
+// removes cards until few are left, buys none, and then plays the same few cards turn after turn.
+enum { FUZZ = 3, EAGER, THIN, WHO_COUNT };
 
 // ---------------------------------------------------------------- the table as text
 
@@ -95,9 +103,67 @@ static uint32_t next_random(uint64_t* state, uint32_t bound) {
     return (uint32_t)(((*state >> 33) * bound) >> 31);
 }
 
+// How many cards of the enemy an ultimate finds that asks for a supply, more or less, and
+// whether a red token makes them count twice.
+static int worth_erasing(const game* g, int pid, int32_t supply) {
+    const player* p = &g->players[pid];
+    const tf_pile* discard = &g->players[p->foe].discard;
+    tf_card top = tf_enemy_supply_top(g, pid, supply);
+    int worth = 0;
+    for (int i = 0; i < discard->size; i++) worth += top != TF_NO_CARD && discard->at[i] == top;
+    for (int i = 0; i < p->scheherazade.token_count; i++)
+        if (p->scheherazade.token_at[i] == supply && p->scheherazade.token_red[i]) return 2 * worth + 1;
+    return worth;
+}
+
+// What a player looks for in a decision. A value that it wants more comes first, and
+// among equals luck decides.
+static int eager_wants(const game* g, int32_t value) {
+    switch (tf_state(g)) {
+        case TF_MENU: return value == SKILL ? 3 : value == ULTIMATE ? 1 : value == FOCUS || value == END_TURN ? 0 : 2;
+        case TF_BUY: return value < 0 ? 2 : value > 0;
+        case TF_HAND_OUT_POISON: return value;
+        case TF_ERASE_SUPPLY: return worth_erasing(g, tf_actor(g), value);
+        default: return value != 0;
+    }
+}
+
+static int thin_wants(const game* g, int32_t value) {
+    const player* p = &g->players[tf_actor(g)];
+    switch (tf_state(g)) {
+        case TF_MENU:
+            if (p->hand.size + p->deck.size + p->discard.size <= SMALL_DECK)
+                return value == BUY ? 0 : eager_wants(g, value);
+            return value == FOCUS ? 2 : value == END_TURN;
+        case TF_FOCUS:
+        case TF_DISCARD: return value != 0 && tf_info(tf_value_card(g, value))->type != TF_CARD_ULTIMATE;
+        default: return eager_wants(g, value);
+    }
+}
+
+static int32_t pick(const game* g, const int32_t* legal, int count, int who, uint64_t* random) {
+    static game plan;
+    if (who < FUZZ) {
+        plan = *g;
+        return tf_bot_choose(&plan, (tf_bot_level)who, *random);
+    }
+    int32_t choice = legal[next_random(random, (uint32_t)count)];
+    if (who == FUZZ) {
+        // It keeps on acting for a while, because it would never win by ending turns.
+        for (int again = 0; again < 4 && tf_state(g) == TF_MENU && (choice == FOCUS || choice == END_TURN); again++)
+            choice = legal[next_random(random, (uint32_t)count)];
+        return choice;
+    }
+    int (*wants)(const game*, int32_t) = who == EAGER ? eager_wants : thin_wants;
+    for (int i = 0, from = (int)next_random(random, (uint32_t)count); i < count; i++) {
+        int32_t other = legal[(from + i) % count];
+        if (wants(g, other) > wants(g, choice)) choice = other;
+    }
+    return choice;
+}
+
 // Plays until the game is over, or for so many turns, and writes every decision.
 static void play(game* g, int who, uint64_t random, int turns) {
-    static game plan;
     int32_t legal[MAX_VALUES];
     int last = g->turn_number + turns;
     while (!tf_is_over(g) && g->turn_number <= last) {
@@ -107,14 +173,9 @@ static void play(game* g, int who, uint64_t random, int turns) {
         for (int i = 0; i < count; i++) printf(" %d", legal[i]);
         printf("\ntable");
         write_table(g);
-        // Random play keeps on acting for a while, because it would never win by ending turns.
-        int32_t choice = legal[next_random(&random, (uint32_t)count)];
-        for (int again = 0; again < 4 && tf_state(g) == TF_MENU && (choice == FOCUS || choice == END_TURN); again++)
-            choice = legal[next_random(&random, (uint32_t)count)];
-        if (who != FUZZ) {
-            plan = *g;
-            choice = tf_bot_choose(&plan, (tf_bot_level)who, random);
-        }
+        next_random(&random, 1);
+        // Somebody has to attack the players with small decks.
+        int32_t choice = pick(g, legal, count, who == THIN && tf_actor(g) % 2 ? EAGER : who, &random);
         printf("\nchosen %d\n", choice);
         if (!tf_apply(g, choice)) abort();
     }
@@ -153,7 +214,7 @@ static void start(game* g, const tf_setup* setup, const char* what, long number)
 static void play_game(long number) {
     static game g;
     uint64_t random = (uint64_t)number * 1000003 + 17;
-    int who = (int)(number / 10 % 4), players = number / 40 % 2 ? 4 : 2, relics = (int)(number / 80 % 3);
+    int who = (int)(number / 10 % WHO_COUNT), players = number / 60 % 2 ? 4 : 2, relics = (int)(number / 120 % 3);
     tf_setup setup = make_setup(&random, number, players, relics);
     start(&g, &setup, "game", number);
     play(&g, who, random, MAX_TURNS);

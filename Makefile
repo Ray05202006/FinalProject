@@ -65,7 +65,7 @@ LEAN = $(BUILD)/lean-$(LEAN_VERSION)
 LEAN_URL = https://github.com/leanprover/lean4/releases/download/v$(LEAN_VERSION)/lean-$(LEAN_VERSION)-linux.tar.zst
 LAKE = $(LEAN)/bin/lake
 COMPARE = $(BUILD)/spec/bin/compare
-SPEC_PARTS = 0 1 2 3
+SPEC_PARTS = 0 1 2 3 4 5 6 7
 
 $(LEAN):
 	@mkdir -p $@.part

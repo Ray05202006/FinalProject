@@ -56,6 +56,7 @@ def rules : List Name := [
   ``Rules.the_game_always_comes_to_a_decision,
   ``Rules.a_decision_always_has_a_choice,
   ``Rules.every_choice_leads_on,
+  ``Rules.whatever_is_allowed_is_offered,
   ``Rules.ending_the_turn_is_always_offered,
   ``Rules.only_the_turn_player_gets_the_menu,
   ``Rules.no_card_touches_the_turn,
