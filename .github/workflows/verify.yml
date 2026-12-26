@@ -24,7 +24,14 @@ jobs:
           node-version: 22
       - run: make -j"$(nproc)" web build/engine_test.wasm build/playtest web/node_modules
       - run: cd web && npx playwright install --with-deps --only-shell chromium
-      - run: make verify-web
+      - run: make verify-web PICTURES=pictures
+      # What the page looked like in these games, for whoever reviews the change.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures
+          path: pictures
+          retention-days: 7
 
   # The proofs, and the C engine against the specification. See spec/README.md.
   spec:

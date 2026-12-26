@@ -1,4 +1,4 @@
-import { h, icon, openDialog } from "./dom.js";
+import { h, icon } from "./dom.js";
 
 // In the order of enum tf_card_type.
 const TYPES = [
@@ -49,13 +49,18 @@ export function typeIcon(card) {
   return mark;
 }
 
-export function cardFace(card, properties = {}) {
-  return h(properties.onclick ? "button" : "div",
-    { type: properties.onclick && "button", ...properties, class: `card kind-${cardType(card).icon} ${properties.class ?? ""}` },
-    h("span", { class: "card-kind" }, typeIcon(card), cardLabel(card)),
-    h("strong", {}, card.name),
-    h("span", { class: "card-text" }, cardText(card)));
+// The front of a card. The corner tells the level and the kind, so that a card can be told in
+// a fan, where the name goes down its left edge, one Chinese character below the other. Its
+// text shows when it is picked up, see loupe.js.
+export function cardFace(card, { fanned, ...properties } = {}) {
+  const kind = cardType(card).icon;
+  return h(properties.tag ?? "div", { ...properties, tag: null, class: `card kind-${kind} ${fanned ? "fanned" : ""} ${properties.class ?? ""}` },
+    h("span", { class: "card-corner" }, card.level > 0 && h("b", {}, card.level), icon(kind)),
+    h("span", { class: "card-art" }, icon(card.owner >= 0 ? `character-${card.owner}` : kind)),
+    h("strong", { class: "card-name" }, (fanned ? card.name.match(/[ -~]+|[^ -~]/g) : [card.name]).map((part) => h("span", {}, part))));
 }
+
+export const cardBack = (properties = {}) => h("div", { ...properties, class: `card back ${properties.class ?? ""}` });
 
 export function cardRow(card, count = 1) {
   return h("li", { class: "card-row" },
@@ -72,8 +77,4 @@ export function cardList(cards, pile, empty = "沒有牌") {
   const counts = new Map();
   for (const id of [...pile].reverse()) counts.set(id, (counts.get(id) ?? 0) + 1);
   return h("ul", { class: "card-list" }, [...counts].map(([id, count]) => cardRow(cards[id], count)));
-}
-
-export function showCard(card) {
-  openDialog(card.name, h("ul", { class: "card-list" }, cardRow(card)));
 }

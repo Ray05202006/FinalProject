@@ -140,9 +140,12 @@ web/node_modules: web/package.json web/package-lock.json
 	touch $@
 
 # The same rules in the browser as everywhere else, then complete games on the page.
+# PICTURES=folder also takes screenshots, of chosen positions and of the games.
 verify-web: web $(BUILD)/engine_test.wasm $(BUILD)/playtest web/node_modules
 	node web/tests/golden.mjs $(BUILD)/engine_test.wasm
-	node web/tests/play.mjs $(BUILD)/engine_test.wasm $(BUILD)/playtest
+	node web/tests/ways.mjs $(BUILD)/engine_test.wasm
+	$(if $(PICTURES),node web/tests/look.mjs $(BUILD)/engine_test.wasm $(PICTURES))
+	node web/tests/play.mjs $(BUILD)/engine_test.wasm $(BUILD)/playtest $(PICTURES)
 	cd web && npx wrangler deploy --dry-run
 
 # How fast the bots are and how large the page is, in the browser. PAGES="URL..." measures

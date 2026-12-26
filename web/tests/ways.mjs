@@ -1,0 +1,58 @@
+// Checks without a browser that everything the engine allows can be done on the table: every
+// legal value belongs to a card, pile, cell or player, or has a button of its own.
+//
+// usage: ways.mjs ENGINE_TEST_WASM
+import { readWays } from "../public/js/ways.js";
+import { openEngine } from "./inspect.mjs";
+
+const GAMES = 300;
+const STEPS = 500;
+const ANSWERS_ONLY = new Set(["YES_NO", "EFFECT", "AMOUNT"]);
+
+const engine = await openEngine(process.argv[2]);
+const problems = new Set();
+const states = new Set();
+let decisions = 0;
+
+// Every value behind an action of the menu, as a path of values. 0 leads back to the menu.
+const pathsBehind = ({ options }, before) => options.filter(({ value }) => value !== 0)
+  .flatMap(({ value, then }) => (then ? pathsBehind(then, [...before, value]) : [[...before, value].join("/")]));
+
+function checkDecision(view) {
+  const { state, choice, options } = view.decision;
+  const { things, answers } = readWays({}, view);
+  const ways = [...[...things.values()].flat(), ...answers];
+  const legal = new Set(options.map(({ value }) => value));
+  for (const value of legal) if (!ways.some(({ path }) => path[0] === value)) problems.add(`${state}: nothing stands for ${value}`);
+  for (const { path, title } of ways) {
+    if (!legal.has(path[0])) problems.add(`${state}: offers ${path}`);
+    if (!title) problems.add(`${state}: no words for ${path}`);
+  }
+  const paths = new Set(ways.map(({ path }) => path.join("/")));
+  for (const { value, then } of options) {
+    if (then) for (const path of pathsBehind(then, [value])) if (!paths.has(path)) problems.add(`${state}: nothing stands for ${path}`);
+  }
+  // Buttons are only for what lies nowhere on the table: skipping, and answers.
+  const needless = answers.filter(({ path }) => path[0] !== 0).length;
+  if (needless > 0 && choice !== "MENU" && !ANSWERS_ONLY.has(choice)) missing.set(state, (missing.get(state) ?? 0) + 1);
+}
+
+const missing = new Map();
+for (let number = 0; number < GAMES; number++) {
+  const characters = [0, 3, 5, 7].map((distance) => (number + distance) % 10);
+  engine.startPage({ characters: number % 2 ? characters : characters.slice(0, 2), relics: number % 3 === 0, customRelics: number % 6 === 0, seed: number + 1 });
+  for (let step = 1; step <= STEPS; step++) {
+    const view = engine.view(0);
+    if (view.over) break;
+    if (view.decision) {
+      decisions++;
+      states.add(view.decision.state);
+      checkDecision(view);
+    }
+    engine.chooseOnPage(engine.adviseOnPage(step % 3, step));
+  }
+}
+for (const problem of problems) console.error(problem);
+console.log(`${decisions} decisions of ${states.size} kinds laid onto the table, ${problems.size} problems`);
+console.log(`choices that needed a button although they are about the table: ${[...missing].map(([state, count]) => `${state} ${count}`).join(", ") || "none"}`);
+process.exitCode = problems.size > 0 ? 1 : 0;
