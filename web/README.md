@@ -40,6 +40,8 @@ make verify-web
 
 ## 部署
 
+https://twistedfable.ray-dev.stream 現在由組合語言版的 repo（twistedfable-asm）建置和更新，這個 repo 的 GitHub Actions 只測試，不會部署。兩個 repo 不能同時更新同一個 Worker，否則會互相覆蓋。下面是改回由這裡部署時的做法：先停掉另一邊的 `publish`，再還原拿掉這裡 `publish` 的那個 commit。
+
 ### 自動
 
 commit 進到 `main`，而且 GitHub Actions 的 `playtest` 和 `web` 都通過之後，`publish` 會把那個 commit 放上網站。其他分支和 pull request 只測試，不會部署。
