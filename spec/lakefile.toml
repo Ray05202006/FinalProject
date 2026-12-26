@@ -1,0 +1,15 @@
+name = "twisted-fables-spec"
+defaultTargets = ["TwistedFables", "compare"]
+buildDir = "../build/spec"
+
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+
+[[lean_lib]]
+name = "TwistedFables"
+globs = ["TwistedFables.+"]
+
+[[lean_exe]]
+name = "compare"
+root = "Compare"

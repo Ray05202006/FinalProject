@@ -18,8 +18,8 @@ static void defeat(game* g, int pid) {
     g->last_fallen = (int8_t)pid;
     tf_log(g, "玩家 %d 被擊敗", pid + 1);
     if (tf_ops(g, pid)->defeated) tf_ops(g, pid)->defeated(g, pid);
-    for (int other = 0; other < g->player_count; other++)
-        if (tf_opposes(g, other, pid) && tf_ops(g, other)->enemy_defeated)
+    TF_EACH_OPPONENT(g, other, pid)
+        if (tf_ops(g, other)->enemy_defeated)
             tf_ops(g, other)->enemy_defeated(g, other, pid);
 }
 

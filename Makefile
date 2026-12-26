@@ -1,7 +1,8 @@
 # Twisted Fables
 
 CC ?= gcc
-CFLAGS ?= -g -O1
+CFLAGS ?= -g -O3 -mtune=native -fno-tree-vectorize -flto=auto -fno-stack-protector -fcf-protection=none -U_FORTIFY_SOURCE
+CHECK_CFLAGS ?= -g -O1
 LDLIBS = -lncursesw
 BUILD = build
 
@@ -21,13 +22,13 @@ tui_test: $(TUI_SRCS:%.c=$(BUILD)/release/%.o)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDLIBS)
 
 $(BUILD)/playtest: $(PLAYTEST_SRCS:%.c=$(BUILD)/checked/%.o)
-	$(CC) $(CFLAGS) $(SANITIZE) -o $@ $^
+	$(CC) $(CHECK_CFLAGS) $(SANITIZE) -o $@ $^
 
 $(BUILD)/rules_test: $(RULES_SRCS:%.c=$(BUILD)/checked/%.o)
-	$(CC) $(CFLAGS) $(SANITIZE) -o $@ $^
+	$(CC) $(CHECK_CFLAGS) $(SANITIZE) -o $@ $^
 
 $(BUILD)/tui_checked: $(TUI_SRCS:%.c=$(BUILD)/checked/%.o)
-	$(CC) $(CFLAGS) $(SANITIZE) -o $@ $^ $(LDLIBS)
+	$(CC) $(CHECK_CFLAGS) $(SANITIZE) -o $@ $^ $(LDLIBS)
 
 $(BUILD)/release/%.o: %.c
 	@mkdir -p $(@D)
@@ -35,7 +36,7 @@ $(BUILD)/release/%.o: %.c
 
 $(BUILD)/checked/%.o: %.c
 	@mkdir -p $(@D)
-	$(CC) $(CFLAGS) $(CORE_FLAGS) $(WERROR) $(SANITIZE) -MMD -MP -c -o $@ $<
+	$(CC) $(CHECK_CFLAGS) $(CORE_FLAGS) $(WERROR) $(SANITIZE) -MMD -MP -c -o $@ $<
 
 # The card table is generated, because the C code never reads the JSON file.
 cards:
@@ -55,6 +56,45 @@ verify: tui_test check-cards $(BUILD)/rules_test $(BUILD)/tui_checked $(BUILD)/p
 # the commit message.
 record-golden: $(BUILD)/playtest
 	$(BUILD)/playtest record
+
+# ---------------------------------------------------------------- the specification
+
+# The rules of movement and damage in Lean, see spec/README.md. Linux only.
+LEAN_VERSION = 4.37.1
+LEAN_SHA256 = dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1
+LEAN = $(BUILD)/lean-$(LEAN_VERSION)
+LEAN_URL = https://github.com/leanprover/lean4/releases/download/v$(LEAN_VERSION)/lean-$(LEAN_VERSION)-linux.tar.zst
+LAKE = $(LEAN)/bin/lake
+COMPARE = $(BUILD)/spec/bin/compare
+SPEC_PARTS = 0 1 2 3
+# Functions of the engine that spec/trace.c listens to.
+WRAPPED = characters lose_life heal gain_defense run_damage run_take_damage run_clean_up place move \
+          choose_move_direction knock_back switch_lane run_regroup face
+
+$(LEAN):
+	@mkdir -p $@.part
+	curl -sSfL --retry 3 -o $@.part/lean.tar.zst $(LEAN_URL)
+	echo "$(LEAN_SHA256)  $@.part/lean.tar.zst" | sha256sum -c --quiet
+	tar --zstd -xf $@.part/lean.tar.zst -C $@.part --strip-components=1
+	rm $@.part/lean.tar.zst
+	mv $@.part $@
+
+$(BUILD)/traced/%.o: %.c
+	@mkdir -p $(@D)
+	$(CC) -O1 $(CORE_FLAGS) $(WERROR) -MMD -MP -c -o $@ $<
+
+$(BUILD)/trace: $(CORE_SRCS:%.c=$(BUILD)/traced/%.o) $(BUILD)/traced/spec/trace.o
+	$(CC) $(WRAPPED:%=-Wl,--wrap=tf_%) -o $@ $^
+
+# Fails when a proof does not hold any more or is missing.
+prove: | $(if $(filter $(LEAN)/%,$(LAKE)),$(LEAN))
+	$(LAKE) --dir spec build
+
+# Fails when the C engine does anything else than the specification says.
+compare-%: prove $(BUILD)/trace
+	$(BUILD)/trace $*00 100 $*0000 10000 | $(COMPARE)
+
+verify-spec: prove $(SPEC_PARTS:%=compare-%)
 
 # ---------------------------------------------------------------- the web page
 
@@ -109,4 +149,4 @@ clean:
 
 -include $(shell find $(BUILD) -name '*.d' 2>/dev/null)
 
-.PHONY: all cards check-cards verify record-golden web verify-web serve-web deploy-web publish-web install-hooks clean
+.PHONY: all cards check-cards verify record-golden prove verify-spec web verify-web serve-web deploy-web publish-web install-hooks clean

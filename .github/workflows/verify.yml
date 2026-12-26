@@ -26,5 +26,12 @@ jobs:
       - run: cd web && npx playwright install --with-deps --only-shell chromium
       - run: make verify-web
 
+  # The proofs, and the C engine against the specification. See spec/README.md.
+  spec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make -j"$(nproc)" verify-spec
+
   # The site follows main, once everything above has passed.
   # That is the main of the assembly version now, so nothing is published here.

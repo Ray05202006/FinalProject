@@ -127,11 +127,23 @@ static void enemy_before_draw(game* g, int me, int enemy) {
 }
 
 // While one of her nets lasts, every token on a supply makes it more expensive.
-static int buy_surcharge(const game* g, int me, int enemy, int supply) {
-    const player* p = &g->players[me];
+static bool has_net(const player* p) {
     for (int i = 0; i < p->lasting_count; i++)
-        if (tf_info(p->lasting[i].card)->type == TF_CARD_SKILL_DEFENSE) return tokens_on(g, me, tf_enemy_supply(enemy, supply));
-    return 0;
+        if (tf_is_type(p->lasting[i].card, TF_TYPE(TF_CARD_SKILL_DEFENSE))) return true;
+    return false;
+}
+
+static tf_set surcharged(const game* g, int me, int enemy) {
+    const player* p = &g->players[me];
+    tf_set found = 0;
+    if (!has_net(p)) return 0;
+    for (int supply = TF_SUPPLY_FIRST; supply <= TF_SUPPLY_LAST; supply++)
+        found |= tf_set_of(tokens_on(g, me, tf_enemy_supply(enemy, supply)) > 0, supply);
+    return found;
+}
+
+static int surcharge(const game* g, int me, int enemy, int supply) {
+    return has_net(&g->players[me]) ? tokens_on(g, me, tf_enemy_supply(enemy, supply)) : 0;
 }
 
 static void enemy_bought(game* g, int me, int enemy, int supply) {
@@ -168,7 +180,8 @@ const character_ops tf_scheherazade = {
     .after_use = after_use,
     .ultimate = ultimate,
     .enemy_before_draw = enemy_before_draw,
-    .buy_surcharge = buy_surcharge,
+    .surcharged = surcharged,
+    .surcharge = surcharge,
     .enemy_bought = enemy_bought,
     .unlock = unlock,
     .status = status,
@@ -185,6 +198,20 @@ bool tf_legal_place_token(const game* g, tf_step step, int32_t value) {
         for (int i = 0; i < p->scheherazade.token_count; i++)
             if (p->scheherazade.token_left[i] == value) return false;
     return true;
+}
+// Partners' supplies have numbers for which a set has no room.
+tf_set tf_legal_set_place_token(const game* g, tf_step step) {
+    const player* p = &g->players[step.player];
+    tf_set all = 0, taken = tf_set_of(true, 0), left = 0;
+    if (g->player_count > 2) return 0;
+    for (int supply = TF_SUPPLY_FIRST; supply <= TF_SUPPLY_LAST; supply++) all |= tf_set_of(true, supply);
+    for (int i = 0; i < p->scheherazade.token_count; i++) {
+        taken |= tf_set_of(true, p->scheherazade.token_at[i]);
+        left |= tf_set_of(true, p->scheherazade.token_left[i]);
+    }
+    if (step.b == WITHOUT_TOKENS) return all & ~taken;
+    return all & ~tf_set_of(true, 0) & ~tf_set_of(true, p->scheherazade.token_at[step.a]) &
+           ~(step.b == WITHOUT_TOKENS_BEFORE ? left : 0);
 }
 void tf_choose_place_token(game* g, tf_step step, int32_t value) {
     g->players[step.player].scheherazade.token_at[step.a] = (int8_t)value;
@@ -224,6 +251,7 @@ void tf_choose_erase_supply(game* g, tf_step step, int32_t value) {
         g->use.bonus = (int16_t)(g->use.bonus + found * (find_token(g, me, value, true) >= 0 ? 2 : 1));
         return;
     }
+    tf_settle(&target->deck);
     for (int i = target->deck.size - 1; i >= 0; i--) {
         if (supply_of(g, enemy, target->deck.at[i]) != value) continue;
         tf_to_discard(g, enemy, tf_take(&target->deck, i));

@@ -38,6 +38,27 @@ bool tf_apply(game* g, int32_t value);
 // random arrangement, so that a bot can plan on a copy without peeking.
 void tf_hide(game* g, int viewer, uint64_t seed);
 
+// For players that plan ahead. A plan is a copy with everything replaced that the
+// viewer cannot see, like tf_hide does it. Its decks are put in order only as far
+// as somebody draws from them, so look at their cards only through the engine.
+void tf_plan(game* plan, const game* g, int viewer, uint64_t seed);
+// The same as *copy = *g, without the unused room in the piles.
+void tf_copy(game* copy, const game* g);
+
+// A set of values, bit n for the value n + TF_SET_FIRST.
+typedef uint64_t tf_set;
+enum { TF_SET_FIRST = -3 };
+// The legal values as a set. Where they do not find room it is empty, and
+// tf_legal_values has to be asked.
+tf_set tf_legal_set(const game* g);
+// tf_apply for a value that is known to be legal. Returns the set of the next
+// decision where it had to be found anyway, or else an empty one.
+tf_set tf_advance(game* g, int32_t value);
+
+// Whether two legal values certainly lead to the same game. True for equal cards that
+// lie side by side in one pile; false says nothing.
+bool tf_same_outcome(const game* g, int32_t a, int32_t b);
+
 const char* tf_state_name(int state);
 const char* tf_prompt(const game* g);
 // Writes what a value of the current decision means.
@@ -58,6 +79,9 @@ int tf_distance(const game* g, int a, int b);
 int tf_supply_left(const game* g, int pid, int supply);
 tf_card tf_supply_top(const game* g, int pid, int supply);
 int tf_supply_cost(const game* g, int pid, int supply);
+// The costs of all supplies, beginning with TF_SUPPLY_FIRST.
+enum { TF_SUPPLIES = TF_SUPPLY_LAST - TF_SUPPLY_FIRST + 1 };
+void tf_supply_costs(const game* g, int pid, uint8_t costs[TF_SUPPLIES]);
 
 // The supplies that the opponents of a player buy from. The basic cards keep
 // their numbers; the skill supplies count on from -1 with each opponent.

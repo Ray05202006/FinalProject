@@ -66,7 +66,7 @@ static void apply(game* g, int me, tf_card card, int x) {
 static void enemy_discarded(game* g, int me, int enemy, tf_card card, bool from_hand) {
     (void)from_hand;
     if (tf_info(card)->type != TF_CARD_POISON) return;
-    tf_lose_life(g, enemy, tf_info(card)->level - 1 + tf_metas(&g->players[me], PUREST_POISON));
+    tf_lose_life(g, enemy, tf_level(card) - 1 + tf_metas(&g->players[me], PUREST_POISON));
 }
 
 static void passed(game* g, int me, int mover, tf_move_reason reason) {

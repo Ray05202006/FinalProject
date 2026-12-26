@@ -117,8 +117,8 @@ static void enemy_discarded(game* g, int me, int enemy, tf_card card, bool from_
     if (from_hand) enemy_used(g, me, enemy, card);
 }
 
-static bool blocks_basic(const game* g, int me, tf_card card, enum tf_slot slot) {
-    return card == CARD_MATCH && tf_metas(&g->players[me], PRANKS[slot]);
+static bool blocks_matches(const game* g, int me, enum tf_slot slot) {
+    return tf_metas(&g->players[me], PRANKS[slot]) > 0;
 }
 
 // Her matches leave the game together with her.
@@ -155,7 +155,7 @@ const character_ops tf_match_girl = {
     .ultimate = ultimate,
     .enemy_used = enemy_used,
     .enemy_discarded = enemy_discarded,
-    .blocks_basic = blocks_basic,
+    .blocks_matches = blocks_matches,
     .defeated = defeated,
     .enemy_defeated = enemy_defeated,
     .status = status,

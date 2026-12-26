@@ -18,6 +18,8 @@ bool tf_opposes(const game* g, int other, int pid) {
 }
 
 void tf_face(game* g) {
+    if (g->player_count == 2) return;  // always the other one
+    g->faced = (uint8_t)tf_alive(g);
     for (int pid = 0; pid < g->player_count; pid++) {
         int found = -1;
         for (int other = 0; other < g->player_count; other++)
@@ -31,12 +33,13 @@ int tf_toward(const game* g, int from, int to) { return g->players[to].cell > g-
 
 bool tf_in_range(const game* g, int pid, int range) {
     int enemy = tf_enemy(g, pid);
-    return tf_same_lane(g, pid, enemy) && tf_distance(g, pid, enemy) <= range;
+    bool meets = tf_same_lane(g, pid, enemy), near = tf_distance(g, pid, enemy) <= range;
+    return meets & near;
 }
 
 static void arrive(game* g, int pid) {
-    for (int other = 0; other < g->player_count; other++)
-        if (tf_opposes(g, other, pid) && tf_same_lane(g, other, pid) && tf_ops(g, other)->arrived)
+    TF_EACH_OPPONENT(g, other, pid)
+        if (tf_ops(g, other)->arrived && tf_same_lane(g, other, pid))
             tf_ops(g, other)->arrived(g, other, pid);
 }
 
