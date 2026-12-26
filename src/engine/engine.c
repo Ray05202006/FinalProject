@@ -175,14 +175,14 @@ static bool ends_a_card(int kind) {
 
 // A defeated player neither decides nor does anything any more. Cards that this
 // player was looking at go back where they came from.
-static void skip_step(game* g) {
+static TF_RARE void skip_step(game* g) {
     tf_step step = g->steps[--g->step_count];
     if (step.kind != TF_KEEP_REVEALED && step.kind != TF_STACK_REVEALED) return;
     while (g->revealed.size > 0) tf_push(&g->players[step.a].deck, tf_take_top(&g->revealed));
 }
 
 // Where the last two players do not meet, one of them has to change lanes first.
-static bool regroups(game* g) {
+static TF_RARE bool regroups(game* g) {
     tf_face(g);
     if (!tf_must_regroup(g)) return false;
     int fallen = g->players[g->last_fallen].team, pid = 0;
@@ -193,11 +193,12 @@ static bool regroups(game* g) {
 
 // Once somebody is defeated and the game goes on, some steps are left out and others
 // come first. Returns whether that has changed which step is next.
-static TF_RARE bool replaces_step(game* g, tf_step step) {
-    if (g->players[step.player].life > 0 || step.kind == TF_DO_NEXT_TURN)
-        return g->faced != tf_alive(g) && ends_a_card(step.kind) && regroups(g);
-    skip_step(g);
-    return true;
+static inline bool replaces_step(game* g, tf_step step) {
+    if (g->players[step.player].life == 0 && step.kind != TF_DO_NEXT_TURN) {
+        skip_step(g);
+        return true;
+    }
+    return ends_a_card(step.kind) && g->faced != tf_alive(g) && regroups(g);
 }
 
 // Decisions that leave a choice wherever they are scheduled, so that nobody has to look
@@ -231,7 +232,7 @@ DISPATCH tf_set settle(game* g) {
         // Nothing is left when the player whose turn it was is defeated.
         if (g->step_count == 0) tf_then(g, TF_DO_NEXT_TURN, g->turn_player, 0, 0, 0);
         tf_step step = current_step(g);
-        if (g->player_count > 2 && tf_alive(g) != 0xF && replaces_step(g, step)) continue;
+        if (g->player_count > 2 && replaces_step(g, step)) continue;
         if (step.kind >= TF_DECISION_COUNT) {
             int first = --g->step_count;
             run(g, step);
