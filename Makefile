@@ -1,7 +1,8 @@
 # Twisted Fables
 
 CC ?= gcc
-CFLAGS ?= -g -O1
+CFLAGS ?= -g -O3 -mtune=native -fno-tree-vectorize -flto=auto -fno-stack-protector -fcf-protection=none -U_FORTIFY_SOURCE
+CHECK_CFLAGS ?= -g -O1
 LDLIBS = -lncursesw
 BUILD = build
 
@@ -21,13 +22,13 @@ tui_test: $(TUI_SRCS:%.c=$(BUILD)/release/%.o)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDLIBS)
 
 $(BUILD)/playtest: $(PLAYTEST_SRCS:%.c=$(BUILD)/checked/%.o)
-	$(CC) $(CFLAGS) $(SANITIZE) -o $@ $^
+	$(CC) $(CHECK_CFLAGS) $(SANITIZE) -o $@ $^
 
 $(BUILD)/rules_test: $(RULES_SRCS:%.c=$(BUILD)/checked/%.o)
-	$(CC) $(CFLAGS) $(SANITIZE) -o $@ $^
+	$(CC) $(CHECK_CFLAGS) $(SANITIZE) -o $@ $^
 
 $(BUILD)/tui_checked: $(TUI_SRCS:%.c=$(BUILD)/checked/%.o)
-	$(CC) $(CFLAGS) $(SANITIZE) -o $@ $^ $(LDLIBS)
+	$(CC) $(CHECK_CFLAGS) $(SANITIZE) -o $@ $^ $(LDLIBS)
 
 $(BUILD)/release/%.o: %.c
 	@mkdir -p $(@D)
@@ -35,7 +36,7 @@ $(BUILD)/release/%.o: %.c
 
 $(BUILD)/checked/%.o: %.c
 	@mkdir -p $(@D)
-	$(CC) $(CFLAGS) $(CORE_FLAGS) $(WERROR) $(SANITIZE) -MMD -MP -c -o $@ $<
+	$(CC) $(CHECK_CFLAGS) $(CORE_FLAGS) $(WERROR) $(SANITIZE) -MMD -MP -c -o $@ $<
 
 # The card table is generated, because the C code never reads the JSON file.
 cards:

@@ -21,7 +21,7 @@ static int extra_range(const game* g, int me, tf_card skill, int skill_index) {
     int most = 0;
     if (tf_skill_slot(skill) == TF_DEFENSE || !tf_metas(p, MUTANT_SENSE)) return 0;
     for (int i = 0; i < p->hand.size; i++)
-        if (i != skill_index && tf_is_skill(p->hand.at[i])) most = tf_max(most, tf_info(p->hand.at[i])->level);
+        if (i != skill_index && tf_is_skill(p->hand.at[i])) most = tf_max(most, tf_level(p->hand.at[i]));
     return most;
 }
 
@@ -50,7 +50,7 @@ static void skill(game* g, int me, const tf_use* use) {
 
 // The shields strike back at the start of the next turn if any defense is left.
 static void lasting(game* g, int me, tf_lasting effect) {
-    int level = tf_info(effect.card)->level;
+    int level = tf_level(effect.card);
     if (g->players[me].defense > 0) tf_strike(g, me, level, level * 2);
 }
 
@@ -153,9 +153,7 @@ static int discard_skill(game* g, int me, int32_t value) {
     return level;
 }
 
-bool tf_legal_overload(const game* g, tf_step step, int32_t value) {
-    return is_skill_in_hand(&g->players[step.player], value);
-}
+TF_LEGAL_HAND_CARD(overload, TF_SKILL_TYPES)
 void tf_choose_overload(game* g, tf_step step, int32_t value) {
     g->use.bonus = (int16_t)(g->use.bonus + discard_skill(g, step.player, value));
 }
@@ -164,16 +162,14 @@ void tf_choose_overload(game* g, tf_step step, int32_t value) {
 bool tf_legal_sense(const game* g, tf_step step, int32_t value) {
     const player* p = &g->players[step.player];
     if (!is_skill_in_hand(p, value)) return false;
-    int extra = value ? tf_info(p->hand.at[value - 1])->level : 0;
+    int extra = value ? tf_level(p->hand.at[value - 1]) : 0;
     return tf_in_range(g, step.player, tf_info(g->use.card)->range + extra);
 }
 void tf_choose_sense(game* g, tf_step step, int32_t value) {
     g->use.range_bonus = (int16_t)(g->use.range_bonus + discard_skill(g, step.player, value));
 }
 
-bool tf_legal_hood(const game* g, tf_step step, int32_t value) {
-    return is_skill_in_hand(&g->players[step.player], value);
-}
+TF_LEGAL_HAND_CARD(hood, TF_SKILL_TYPES)
 void tf_choose_hood(game* g, tf_step step, int32_t value) {
     g->incoming = (int16_t)(g->incoming - discard_skill(g, step.player, value));
 }

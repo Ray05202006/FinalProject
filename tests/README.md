@@ -3,7 +3,7 @@
 `make verify` 做四件事，不需要終端機畫面。任何一項不符，結束碼都不是 0。
 
 1. 確認卡牌表和 `assets/cardData.json` 一致。
-2. `tests/rules/`：每個角色的規則逐條檢查，對照 `TwistedFables_Introduction.md`。
+2. `tests/rules/`：每個角色的規則逐條檢查，對照 `TwistedFables_Introduction.md`。`plans.c` 另外比對兩種列出合法值的寫法，以及 bot 試打用的複本和一般的複本。
 3. `tests/tui_games.py`：透過虛擬終端機用隨機按鍵操作真正的遊戲畫面，每個角色用四個種子各打完一局一對一和一局有遺跡的 2v2，中途會改變視窗大小、打開說明和牌堆頁面。
 4. `tests/playtest.c`：bot 對 bot 打完整局，從開局打到分出勝負。
 

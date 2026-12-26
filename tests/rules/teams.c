@@ -75,6 +75,20 @@ static void awakened_mermaid_switches_with_a_move_skill(void) {
     answer(TF_SWITCH_LANE, 2);
     CHECK_EQUAL(ME->hand.size, 1);
     CHECK_EQUAL(tf_enemy(&g, 0), 3);
+
+    // Behind any number of other cards.
+    for (int cards = 1; cards < 80; cards += 13) {
+        int32_t values[100];
+        team_scene(TF_MERMAID, TF_SNOW_WHITE, TF_MULAN, TF_ALICE);
+        unlock(0, CARD_MERMAID_ULTIMATE_2);
+        for (int i = 0; i < cards; i++) give(0, CARD_DEFENSE_1);
+        CHECK(!tf_is_legal(&g, 12));
+        give(0, CARD_MERMAID_MOVE_1);
+        answer(TF_MENU, 12);
+        CHECK_EQUAL(tf_legal_values(&g, values, 100), 2);
+        CHECK_EQUAL(values[1], cards + 1);
+        CHECK(tf_is_legal(&g, cards + 1));
+    }
 }
 
 static void tentacles_come_along(void) {

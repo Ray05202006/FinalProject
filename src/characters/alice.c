@@ -220,7 +220,7 @@ void tf_choose_remove_basic(game* g, tf_step step, int32_t value) {
 // Without any card left at these levels there is no value, and nothing comes.
 // a: highest level, b: cards still to come
 bool tf_legal_gain_basic(const game* g, tf_step step, int32_t value) {
-    return value > 0 && g->supply[value] > 0 && tf_info((tf_card)value)->level <= step.a;
+    return value > 0 && g->supply[value] > 0 && tf_level((tf_card)value) <= step.a;
 }
 void tf_choose_gain_basic(game* g, tf_step step, int32_t value) {
     gain(g, step.player, (tf_card)value, WONDERLAND);

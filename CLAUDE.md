@@ -32,7 +32,8 @@ make record-golden   # only for a commit that changes the rules on purpose
 ## Rules
 
 - All state belongs in `game`. No global or static variables in the engine, and no pointers to other state in `game`.
-- Whether something is legal is decided only in a `tf_legal_xxx` function. Ask with `tf_legal_values`; do not repeat the check elsewhere.
+- Whether something is legal is decided only in a `tf_legal_xxx` function. Ask with `tf_legal_values`; do not repeat the check elsewhere. The frequent decisions in `TF_SET_DECISIONS` also have a `tf_legal_set_xxx`, which has to agree; `tests/rules/plans.c` compares the two.
+- Decks may be `loose` in a plan. Take cards with `tf_take` or `tf_take_top`, and call `tf_settle` before reading `deck.at`.
 - Everything counts from 0, except the values a player enters, where 0 means none.
 - Use the generated names for cards, never numbers.
 - Do not assume two players: use `tf_enemy`, `tf_opposes`, `tf_same_lane`, `team` and `turn_order`. An effect on a position needs the same lane.

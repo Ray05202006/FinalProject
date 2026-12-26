@@ -124,7 +124,8 @@ void end_turn(void) {
     X(match_girl) \
     X(dorothy) \
     X(scheherazade) \
-    X(teams) X(relics)
+    X(teams) X(relics) \
+    X(plans)
 
 #define DECLARE(name) void test_##name(void);
 SCENES(DECLARE)
