@@ -29,14 +29,21 @@ const WORDED = ["MULLIGAN", "APPLY_EFFECT", "DISCARD_AT_EDGE", "HAND_OUT_POISON"
 // Moves a game forward, while every action stays reachable.
 const MENU_WEIGHTS = [1, 30, 10, 15, 30, 15, 12, 8, 8, 6, 10, 10, 6];
 
+// As in web/public/js/session.js.
+const PAGE_WITHOUT_LOOKS = 2293222315;
+const LEVELS = ["簡單", "普通", "困難", "神經網路"];
+
 const games = [];
 for (let character = 0; character < CHARACTERS; character++) {
-  games.push({ character, teams: false, relics: character % 3 === 0, customRelics: character % 2 === 0 });
-  games.push({ character, teams: true, relics: character % 3 !== 0, customRelics: character % 2 === 0 });
+  const customRelics = character % 2 === 0;
+  games.push({ character, level: character % 4, teams: false, relics: character % 3 === 0, customRelics });
+  games.push({ character, level: (character + 2) % 4, teams: true, relics: character % 3 !== 0, customRelics });
 }
 // Too rare for random choices. The bot plays up to the decision and the page
 // continues from there as from any saved game.
-games.push({ character: 1, until: "BURY_POISON", setup: { characters: [1, 8], relics: false, customRelics: false, level: 1, seed: 497 } });
+for (const [until, characters, seed] of [["APPLY_EFFECT", [2, 1], 105], ["DISCARD_AT_EDGE", [4, 2], 200], ["BURY_POISON", [1, 8], 497]]) {
+  games.push({ character: characters[0], until, setup: { characters, relics: false, customRelics: false, level: 1, seed } });
+}
 
 function randomFrom(seed) {
   let state = seed;
@@ -66,27 +73,27 @@ const readPage = () => ({
   higher: document.documentElement.scrollHeight - document.documentElement.clientHeight,
 });
 
-async function setUp(page, { character, teams, relics, customRelics }) {
+async function setUp(page, { character, level = 1, teams, relics, customRelics }, number) {
   await page.getByRole("radio").nth(character).click();
+  await page.getByRole("group", { name: "電腦強度" }).getByRole("button", { name: LEVELS[level] }).click();
   if (teams) await page.getByRole("button", { name: "2v2" }).click();
   if (relics) await page.getByRole("group", { name: "遺跡模式" }).getByRole("button", { name: "開" }).click();
   if (relics && customRelics) await page.getByRole("group", { name: "自訂遺跡牌" }).getByRole("button", { name: "使用", exact: true }).click();
+  if (pictures) await page.screenshot({ path: join(pictures, `setup-${number}.png`) });
   await page.getByRole("button", { name: "開始對戰" }).click();
 }
 
 async function continueFrom(page, mirror, { setup, until }) {
   const choices = [];
   mirror.start(setup);
-  while (mirror.state() !== until) {
+  while (mirror.state() !== until || mirror.actor() !== 0) {
     const value = mirror.advise(0, BigInt(choices.length + 1));
     check(mirror.choose(value) && mirror.winner() < 0, `the bot does not reach ${until}`);
     choices.push(value);
   }
   await page.locator(".option").first().waitFor();
-  await page.evaluate((game) => {
-    const { version } = JSON.parse(localStorage.getItem("twistedfable.game"));
-    localStorage.setItem("twistedfable.game", JSON.stringify({ version, ...game, finished: false }));
-  }, { setup, choices });
+  await page.evaluate((game) => localStorage.setItem("twistedfable.game", JSON.stringify(game)),
+    { version: PAGE_WITHOUT_LOOKS, setup, choices, finished: false });
   await page.reload();
   await page.getByRole("button", { name: "繼續上一局" }).click();
 }
@@ -131,7 +138,7 @@ async function play(browser, url, number) {
   page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
   await page.goto(`${url}?seed=${number + 1}`);
   if (number > 0) await page.evaluate((speed) => localStorage.setItem("twistedfable.speed", speed), INSTANT);
-  await setUp(page, game);
+  await setUp(page, game, number);
   if (game.until) await continueFrom(page, mirror, game);
 
   const trace = [];
@@ -149,7 +156,10 @@ async function play(browser, url, number) {
     await page.locator(".option, .result").first().waitFor();
     state = await page.evaluate(readPage);
     const { setup, choices } = state.record;
-    if (step === 0) check(mirror.start(setup), "the page started a game that cannot be played");
+    if (step === 0) {
+      check(mirror.start(setup), "the page started a game that cannot be played");
+      check(setup.level === (game.level ?? 1), `the computer plays at level ${setup.level}`);
+    }
     for (; followed < choices.length; followed++) {
       trace.push(`${mirror.state()} ${choices[followed]}`);
       check(mirror.choose(choices[followed]), `illegal choice ${choices[followed]}`);
@@ -188,12 +198,44 @@ async function play(browser, url, number) {
   return { game, steps: trace.length, turns: mirror.turn() };
 }
 
-async function replay({ characters, relics, customRelics, seed }, trace, expected, number) {
-  const mode = `${characters.length > 2 ? "teams " : ""}${relics ? "relics " : ""}${customRelics ? "custom " : ""}`;
-  const file = join(folder, `game-${number}.txt`);
-  await writeFile(file, `game ${mode}${characters.join(" ")} ${seed}\n${trace.join("\n")}\n`);
-  const { stdout } = await run(playtest, ["replay", file]);
-  check(stdout === `${trace.length} steps replayed\n${expected}`, "the native engine ends in a different state");
+// Saved games go on when their choices lead to the same table today, or when they come from
+// the last page that did not write down how the table looked. Others are dropped with a word
+// about it.
+async function checkSaves(browser, url) {
+  const mirror = await openEngine(wasm);
+  const setup = { characters: [6, 9, 3, 1], relics: true, customRelics: false, level: 3, seed: 4711 };
+  const choices = [];
+  mirror.start(setup);
+  while (choices.length < 120 || mirror.actor() !== 0) {
+    choices.push(mirror.advise(1, BigInt(choices.length + 1)));
+    check(mirror.choose(choices.at(-1)) && mirror.winner() < 0, "the saved game is over too soon");
+  }
+  const page = await browser.newPage();
+  const open = async (game) => {
+    await page.goto(url);
+    await page.evaluate((saved) => localStorage.setItem("twistedfable.game", JSON.stringify(saved)), { setup, choices, finished: false, ...game });
+    await page.reload();
+    await page.getByRole("button", { name: "開始對戰" }).waitFor();
+    return page.getByRole("button", { name: "繼續上一局" }).isVisible();
+  };
+  check(await open({ version: PAGE_WITHOUT_LOOKS }), "drops a game of the page before this one");
+  await page.getByRole("button", { name: "繼續上一局" }).click();
+  await page.locator(".option").first().waitFor();
+  const state = await page.evaluate(readPage);
+  const lives = [...mirror.dump().matchAll(/life=(\d+)/g)].map((match) => Number(match[1]));
+  check(lives.sort().join() === state.lives.sort().join(), "the saved game goes on differently");
+  check(state.options.every(({ value }) => mirror.legal().includes(value)), "the saved game offers something else");
+  await page.locator(".option").first().click();
+  await page.locator(".option, .result").first().waitFor();
+  const { record } = await page.evaluate(readPage);
+  check(record.look && await open(record), "the game is lost after one more choice");
+  const others = [{ version: 12345 }, { ...record, look: record.look.replace(/\d+$/, "99") }, { ...record, choices: [...record.choices, 9999] }];
+  for (const game of others) {
+    check(!(await open(game)), "goes on with a game of other rules");
+    check(await page.getByText("上一局是在規則更新之前開始的").isVisible(), "drops a saved game without a word");
+  }
+  if (pictures) await page.screenshot({ path: join(pictures, "outdated.png") });
+  await page.close();
 }
 
 const folder = await mkdtemp(join(tmpdir(), "twistedfable-"));
@@ -214,6 +256,12 @@ await Promise.all(Array.from({ length: Math.min(availableParallelism(), 6) }, as
     }
   }
 }));
+try {
+  await checkSaves(browser, server.url);
+} catch (error) {
+  failures++;
+  console.error(`saved games: ${error.message}`);
+}
 await browser.close();
 server.close();
 await rm(folder, { recursive: true });

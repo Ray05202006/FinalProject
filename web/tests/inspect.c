@@ -27,6 +27,7 @@ const int32_t* EXPORT(test_values)(void) { return values; }
 bool EXPORT(test_is_menu)(void) { return tf_state(&g) == TF_MENU; }
 const char* EXPORT(test_state)(void) { return tf_state_name(tf_state(&g)); }
 int EXPORT(test_turn)(void) { return g.turn_number; }
+int EXPORT(test_actor)(void) { return tf_actor(&g); }
 int EXPORT(test_winner)(void) { return g.winner; }
 
 const char* EXPORT(test_dump)(void) {

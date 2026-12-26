@@ -145,6 +145,11 @@ verify-web: web $(BUILD)/engine_test.wasm $(BUILD)/playtest web/node_modules
 	node web/tests/play.mjs $(BUILD)/engine_test.wasm $(BUILD)/playtest
 	cd web && npx wrangler deploy --dry-run
 
+# How fast the bots are and how large the page is, in the browser. PAGES="URL..." measures
+# other pages.
+speed-web: web web/node_modules
+	node web/tests/speed.mjs $(PAGES)
+
 serve-web: web
 	node web/tests/serve.mjs
 
@@ -166,4 +171,4 @@ clean:
 
 -include $(shell find $(BUILD) -name '*.d' 2>/dev/null)
 
-.PHONY: all cards check-cards verify record-golden prove verify-spec web verify-web serve-web deploy-web publish-web install-hooks clean
+.PHONY: all cards check-cards verify record-golden prove verify-spec web verify-web speed-web serve-web deploy-web publish-web install-hooks clean

@@ -1,5 +1,5 @@
-// Plays every game of tests/golden/games.txt with the WebAssembly build and
-// expects the hashes that the native build has to reach as well.
+// Plays every game of tests/golden/games.txt and tests/golden/neural.txt with the
+// WebAssembly build and expects the hashes that the native build has to reach as well.
 //
 // usage: golden.mjs ENGINE_TEST_WASM
 import { readFile } from "node:fs/promises";
@@ -7,8 +7,10 @@ import { availableParallelism } from "node:os";
 import { isMainThread, parentPort, Worker, workerData } from "node:worker_threads";
 import { openEngine } from "./inspect.mjs";
 
-const GOLDEN = new URL("../../tests/golden/games.txt", import.meta.url);
+const GOLDEN = ["games.txt", "neural.txt"].map((name) => new URL(`../../tests/golden/${name}`, import.meta.url));
 const POLICIES = ["fuzz", "easy", "normal", "hard"];
+const NEURAL = 3;
+const CHARACTERS = 10;
 
 // The choices of tests/playtest.c.
 const MENU_WEIGHTS = [1, 30, 10, 15, 30, 15, 12, 8, 8, 6, 10, 10, 6];
@@ -77,8 +79,36 @@ function play(engine, line) {
   return `${key} winner=${engine.winner()} turns=${engine.turn()} steps=${steps} hash=${hash}`;
 }
 
+// A game of tests/neural/games.c.
+function playNeural(engine, line) {
+  const number = Number(line.split(" ")[1]);
+  const drawn = new Random(number * 7919);
+  const left = Array.from({ length: CHARACTERS }, (_, character) => character);
+  const characters = Array.from({ length: number % 2 ? 4 : 2 }, (_, seat) => {
+    const pick = seat + drawn.next(CHARACTERS - seat);
+    const character = left[pick];
+    left[pick] = left[seat];
+    return character;
+  });
+  const relics = Math.floor(number / 2) % 3;
+  engine.start({ characters, relics: relics > 0, customRelics: relics > 1, seed: number + 1 });
+
+  const random = new Random(number);
+  let hash = 14695981039346656037n;
+  let decisions = 0;
+  while (engine.winner() < 0 && engine.turn() < 1000) {
+    random.next(2);
+    const choice = engine.advise(NEURAL, random.state);
+    if (!engine.choose(choice)) return `game ${number} rejects ${choice} at decision ${decisions}`;
+    hash = BigInt.asUintN(64, (hash ^ BigInt(choice >>> 0)) * 1099511628211n);
+    decisions++;
+  }
+  return `game ${number} winner=${engine.winner()} turns=${engine.turn()} decisions=${decisions} hash=${hash.toString(16).padStart(16, "0")}`;
+}
+
 if (isMainThread) {
-  const lines = (await readFile(GOLDEN, "utf8")).trimEnd().split("\n");
+  const texts = await Promise.all(GOLDEN.map((file) => readFile(file, "utf8")));
+  const lines = texts.flatMap((text) => text.trimEnd().split("\n"));
   const count = Math.min(availableParallelism(), 8);
   const results = await Promise.all(
     Array.from({ length: count }, (_, part) => new Promise((resolve, reject) => {
@@ -94,7 +124,7 @@ if (isMainThread) {
 } else {
   const engine = await openEngine(workerData.path);
   parentPort.postMessage(
-    workerData.lines.map((expected) => ({ expected, actual: play(engine, expected) }))
+    workerData.lines.map((expected) => ({ expected, actual: (expected.startsWith("game ") ? playNeural : play)(engine, expected) }))
       .filter(({ expected, actual }) => expected !== actual),
   );
 }

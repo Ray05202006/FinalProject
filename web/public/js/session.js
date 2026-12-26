@@ -2,6 +2,15 @@ import { load, save } from "./storage.js";
 
 export const ME = 0;
 
+// The last page that saved no look of the table, by the checksum of its engine. It plays
+// by the same rules.
+const PAGE_WITHOUT_LOOKS = 2293222315;
+
+// What everyone sees of the players, in numbers. When the choices of a saved game lead to
+// something else today, other rules have decided them.
+const lookOf = ({ turn, actor, players }) => [turn, actor, ...players.flatMap((player) =>
+  [player.life, player.defense, player.energy, player.lane, player.cell, player.handSize, player.deckSize, player.discard.length])].join();
+
 export const newSeed = () => Math.floor(Math.random() * 2 ** 31);
 
 // One game: what was set up, every choice so far and what the engine told. The
@@ -19,18 +28,21 @@ export class Session {
     this.refresh();
   }
 
-  static resume(engine) {
-    const saved = load("game");
-    if (!saved || saved.version !== engine.version) return null;
-    const session = new Session(engine, saved.setup);
-    for (const value of saved.choices) session.apply(value);
-    session.refresh();
-    return session;
+  static hasSaved() {
+    return load("game")?.finished === false;
   }
 
-  static hasSaved(engine) {
-    const saved = load("game");
-    return saved?.version === engine.version && !saved.finished;
+  // The unfinished game, or null when it cannot go on by the rules of this engine.
+  static resume(engine) {
+    const { version, setup, choices, look } = load("game");
+    if (look === undefined && version !== PAGE_WITHOUT_LOOKS) return null;
+    try {
+      const session = new Session(engine, setup);
+      for (const value of choices) session.apply(value);
+      return look === undefined || look === lookOf(session.view) ? session : null;
+    } catch {
+      return null;
+    }
   }
 
   apply(value) {
@@ -59,7 +71,7 @@ export class Session {
 
   store() {
     const { setup, choices, view } = this;
-    save("game", { version: this.engine.version, setup, choices, finished: view.over });
+    save("game", { setup, choices, look: lookOf(view), finished: view.over });
   }
 
   get waitsForMe() {
