@@ -25,6 +25,14 @@ jobs:
       - run: make -j"$(nproc)" web build/engine_test.wasm build/playtest web/node_modules
       - run: cd web && npx playwright install --with-deps --only-shell chromium
       - run: make verify-web
+      - run: |
+          git fetch -q --depth 1 origin main && git worktree add -q ../main FETCH_HEAD
+          mkdir -p ../main/build && ln -s "$PWD"/build/zig-* ../main/build/
+          make -s -C ../main web
+          node ../main/web/tests/serve.mjs &
+          sleep 1
+          make speed-web
+          make speed-web PAGES=http://127.0.0.1:8080/
 
   # The proofs, and the C engine against the specification. See spec/README.md.
   spec:
