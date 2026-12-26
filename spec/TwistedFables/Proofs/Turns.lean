@@ -21,7 +21,7 @@ theorem Rule.Uses.cardsMoved {α : Type} {rule : Rule α} (h : rule.Uses OnlyCar
   · rintro a b c ⟨p, d, rfl⟩ ⟨p', d', rfl⟩; exact ⟨p', d', rfl⟩
   · intro op h s
     cases op with
-    | moveCard => simp only [Op.apply]; split <;> exact ⟨_, _, rfl⟩
+    | moveCard => simp only [Op.apply]; (repeat' split) <;> exact ⟨_, _, rfl⟩
     | shuffle => exact ⟨_, _, rfl⟩
     | _ => exact absurd h id
 

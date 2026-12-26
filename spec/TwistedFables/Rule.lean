@@ -33,7 +33,7 @@ def tokenLimit : Nat := 6
 
 /-- Everything that a rule can do to the table. -/
 inductive Op where
-  /-- Takes the card at an index and puts it on top of a zone. -/
+  /-- Takes the card at an index and puts it on top of a zone, if `mayMove` allows it. -/
   | moveCard (source : Zone) (index : Nat) (target : Zone)
   | shuffle (zone : Zone)
   /-- Uses up one number of luck. -/
@@ -85,6 +85,21 @@ def mix (luck : Nat → Nat) (cards : List Card) : Nat → List Card
   | 0 => cards
   | i + 1 => mix (fun n => luck (n + 1)) (swap cards (i + 1) (pick (luck 0) (i + 2))) i
 
+/-- Which cards can be moved at all. A removed card never comes back, and what is in force in the
+metamorphosis area stays there. 任何效果都不能移除火柴牌. 板載緩存只能存放至多一張, and there is one relic beside
+each cell. -/
+def State.mayMove (s : State) (source : Zone) (card : Card) (target : Zone) : Bool :=
+  (match source with
+    | .removed | .morphs _ => false
+    | _ => true) &&
+  match target with
+    | .removed => card ≠ .fire
+    | .cache _ _ | .beside _ => (s.pile target).isEmpty
+    | _ => true
+
+/-- 花費所有覺醒標記後，進入沉睡狀態: nobody is awake without a token. -/
+def Things.settled (t : Things) : Things := { t with awake := t.awake && decide (0 < t.awaken) }
+
 namespace Op
 open State
 
@@ -93,8 +108,10 @@ def apply (s : State) : Op → State
     match (s.pile source)[index]? with
     | none => s
     | some card =>
-      let s := s.setPile source ((s.pile source).eraseIdx index)
-      s.setPile target (s.pile target ++ [card])
+      if s.mayMove source card target then
+        let s := s.setPile source ((s.pile source).eraseIdx index)
+        s.setPile target (s.pile target ++ [card])
+      else s
   | shuffle zone =>
     let cards := s.pile zone
     { s.setPile zone (mix (fun n => s.luck (s.drawn + n)) cards (cards.length - 1)) with
@@ -149,7 +166,7 @@ def apply (s : State) : Op → State
     if me.tokens.length < tokenLimit then { me with tokens := me.tokens ++ [{ shop := none, red := false, before := none }] }
     else me
   | token p which change => s.update p fun me => { me with tokens := me.tokens.modify which change }
-  | things p change => s.update p fun me => { me with things := change me.things }
+  | things p change => s.update p fun me => { me with things := (change me.things).settled }
   | use change => { s with use := change s.use }
   | previous change => { s with previous := change s.previous }
   | incoming amount => { s with incoming := amount }

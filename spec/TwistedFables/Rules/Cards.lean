@@ -1,7 +1,7 @@
-import TwistedFables.Proofs.Effects
+import TwistedFables.Proofs.Drawing
 
 /-!
-# Energy and buying
+# Buying, unlocking and drawing
 -/
 
 namespace TwistedFables.Rules
@@ -59,7 +59,7 @@ theorem buying_a_basic_card (s : State) (p : Pid) (kind : Fin 10) (price : Nat)
     rfl
   dsimp only
   rw [run, discardTop_plain u p _ (basicCard kind) top plain.1 (.inl plain.2)]
-  obtain ⟨h1, h2, h3, h4⟩ := takeTop_run u (.supply kind) (.discard p) (by simp) (basicCard kind) top
+  obtain ⟨h1, h2, h3, h4⟩ := takeTop_run u (.supply kind) (.discard p) (by simp) (basicCard kind) top rfl
   exact ⟨by rw [h1]; exact paid, h2, h3, h4⟩
 
 /-! ## 解鎖蛻變牌 -/
@@ -67,23 +67,25 @@ theorem buying_a_basic_card (s : State) (p : Pid) (kind : Fin 10) (price : Nat)
 theorem unlock_shortens (s : State) (p : Pid) (slot : Slot) (card : Card) (morph : card.isMorph)
     (top : (s.pile (.skills p slot)).getLast? = some card) :
     ((unlock p slot).after s).pile (.skills p slot) = (s.pile (.skills p slot)).dropLast := by
-  have one : ∀ (target : Zone) (rest : Unit → Rule Unit), .skills p slot ≠ target → (rest ()).Uses NoCards →
+  have one : ∀ (target : Zone) (rest : Unit → Rule Unit), .skills p slot ≠ target →
+      s.mayMove (.skills p slot) card target → (rest ()).Uses NoCards →
       ((takeTop (.skills p slot) target >>= rest).after s).pile (.skills p slot) = (s.pile (.skills p slot)).dropLast := by
-    intro target rest other uses
+    intro target rest other mayMove uses
     unfold Rule.after
     rw [Rule.run_bind]
     have := uses.noCards ((takeTop (.skills p slot) target).after s)
     unfold Rule.after at this
     rw [this]
-    exact (takeTop_run s _ target other card top).2.2.1
+    exact (takeTop_run s _ target other card top mayMove).2.2.1
+  have notFire : s.mayMove (.skills p slot) card .removed := by cases card <;> simp_all [State.mayMove, Card.isMorph]
   unfold unlock
   rw [show ∀ f : State → Rule Unit, (Rule.table >>= f).after s = (f s).after s from fun _ => rfl]
   simp only [top]
   split
-  · exact one .removed _ (by simp) (by follow_ops)
-  · exact one .removed _ (by simp) (by follow_ops)
-  · exact one .removed _ (by simp) (by follow_ops)
-  · exact one (.morphs p) _ (by simp) (by follow_ops)
+  · exact one .removed _ (by simp) notFire (by follow_ops)
+  · exact one .removed _ (by simp) notFire (by follow_ops)
+  · exact one .removed _ (by simp) notFire (by follow_ops)
+  · exact one (.morphs p) _ (by simp) rfl (by follow_ops)
   · next h => cases card <;> simp_all [Card.isMorph]
 
 theorem unlock_rests (s : State) (p : Pid) (slot : Slot)
@@ -132,5 +134,17 @@ theorem no_metamorphosis_card_stays_on_top (s : State) (p : Pid) (slot : Slot) (
             rw [this, still]; exact ih'
         rw [this]; simpa using morph
   exact all _ _ (Nat.le_refl _)
+
+/-! ## 抽牌 -/
+
+/-- 每當你需要抽取卡牌但牌庫為空時，將棄牌區洗入牌庫中: drawing brings as many cards as asked for, or all that
+are left in the deck and the discard pile together, and touches nothing of anybody else. -/
+theorem drawing_brings_as_many_cards_as_there_are (s : State) (p : Pid) (count : Nat) :
+    let t := (draw p count).after s
+    let there := (s.pile (.deck p)).length + (s.pile (.discard p)).length
+    (t.hand p).length = (s.hand p).length + min count there ∧ t.player = s.player ∧
+      ∀ zone, zone ∉ [Zone.deck p, .discard p, .hand p] → t.pile zone = s.pile zone :=
+  have h := draw_run p count s
+  ⟨h.1, h.2.2.1, h.2.2.2.2.2.2.2⟩
 
 end TwistedFables.Rules

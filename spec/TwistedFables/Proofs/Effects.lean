@@ -37,7 +37,7 @@ theorem harmless_body (op : Op) (h : Harmless op) (s : State) : Body s (op.apply
     by_cases e : q = p <;> simp [State.update, e, h]
   cases op with
   | life | limitLife | defense | raiseDefense | stand | face | swapLanes | joinFoe => exact absurd h id
-  | moveCard => simp only [Op.apply]; split <;> exact .refl _
+  | moveCard => simp only [Op.apply]; (repeat' split) <;> exact .refl _
   | takeUltimate | liftTentacles | token | things => unfold Op.apply; exact update _ _ fun me => by simp
   | count p counter value => unfold Op.apply; exact update _ _ fun me => by cases counter <;> simp
   | tentacle => unfold Op.apply; refine update _ _ fun me => ?_; repeat' split
@@ -272,14 +272,14 @@ theorem erase_last {α : Type} (list : List α) : list.eraseIdx (list.length - 1
 
 /-- Taking the top card of a pile. -/
 theorem takeTop_run (s : State) (source target : Zone) (other : source ≠ target) (card : Card)
-    (top : (s.pile source).getLast? = some card) :
+    (top : (s.pile source).getLast? = some card) (mayMove : s.mayMove source card target) :
     let t := (takeTop source target).after s
     t.player = s.player ∧ t.pile target = s.pile target ++ [card] ∧ t.pile source = (s.pile source).dropLast ∧
       ∀ zone, zone ≠ source → zone ≠ target → t.pile zone = s.pile zone := by
   have run : (takeTop source target).after s = Op.apply s (.moveCard source ((s.pile source).length - 1) target) := rfl
   dsimp only
   rw [run]
-  simp only [Op.apply, last_index top, erase_last]
+  simp only [Op.apply, last_index top, mayMove, ite_true, erase_last]
   refine ⟨rfl, ?_, ?_, ?_⟩
   · simp [setPile, other.symm]
   · simp [setPile, other]

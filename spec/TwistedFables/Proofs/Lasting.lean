@@ -40,7 +40,7 @@ theorem Lasts.op (op : Op) (s : State) : Lasts s (op.apply s) := by
     refine { Lasts.refl s with character := ?_, team := ?_, defeated := ?_, ultimate := ?_ } <;> intro q <;>
       by_cases e : q = p <;> simp_all [State.update, State.Alive]
   cases op with
-  | moveCard source index target => simp only [Op.apply]; split <;> exact { Lasts.refl s with }
+  | moveCard source index target => simp only [Op.apply]; (repeat' split) <;> exact { Lasts.refl s with }
   | life p value =>
     simp only [Op.apply]
     split

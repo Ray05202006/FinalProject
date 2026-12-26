@@ -2,6 +2,7 @@ import TwistedFables.Proofs.Cards
 import TwistedFables.Proofs.Board
 import TwistedFables.Proofs.Limits
 import TwistedFables.Proofs.Lasting
+import TwistedFables.Proofs.Places
 
 /-!
 # What is true at every moment of every game
@@ -25,6 +26,21 @@ theorem cards_never_appear_or_disappear (h : Reachable setup luck s) (card : Car
 theorem every_rule_keeps_the_cards {α : Type} (rule : Rule α) (s : State) (card : Card) :
     (rule.after s).copies card = s.copies card :=
   rule.keeps (Holds := fun t => t.copies card = s.copies card) (fun op t h => (op.copies t card).trans h) s rfl
+
+/-- 任何效果都不能移除火柴牌. -/
+theorem no_match_is_ever_removed (h : Reachable setup luck s) : Card.fire ∉ s.pile .removed :=
+  (placed_invariant.always (placed_start setup luck) h).matches_
+
+/-- 每張板載緩存只能存放至多一張, and never more than one relic lies beside a cell. -/
+theorem one_card_on_a_cache_and_one_relic_beside_a_cell (h : Reachable setup luck s) (p : Pid) (copy : Fin 3)
+    (cell : Fin 11) : (s.pile (.cache p copy)).length ≤ 1 ∧ (s.pile (.beside cell)).length ≤ 1 :=
+  have placed := placed_invariant.always (placed_start setup luck) h
+  ⟨placed.single _ rfl, placed.single _ rfl⟩
+
+/-- 花費所有覺醒標記後，進入沉睡狀態. -/
+theorem nobody_is_awake_without_a_token (h : Reachable setup luck s) (p : Pid) (awake : (s.things p).awake) :
+    0 < (s.things p).awaken :=
+  (placed_invariant.always (placed_start setup luck) h).awake p awake
 
 /-- 能量上限為25點. The box holds 12 ki tokens and 12 combo tokens for each player. -/
 theorem energy_and_tokens_stay_within_their_limits (h : Reachable setup luck s) (p : Pid) :
@@ -79,6 +95,15 @@ theorem the_winner_stays_the_winner (h : Follows s t) (team : Fin 2) (won : s.wi
 theorem the_ultimate_comes_only_once (h : Follows s t) (p : Pid) (taken : (s.player p).ultimateTaken) :
     (t.player p).ultimateTaken :=
   (lasts_law.follows h).ultimate p taken
+
+/-- 移出遊戲: a removed card never comes back. -/
+theorem removed_cards_never_come_back (h : Follows s t) (card : Card) :
+    (s.pile .removed).count card ≤ (t.pile .removed).count card :=
+  settles_law.follows h .removed rfl card
+
+/-- 蛻變牌 (and the ultimates that the mermaid lays there) stay in force until the end of the game. -/
+theorem metamorphosis_cards_stay_in_force (h : Follows s t) (p : Pid) (card : Card) : s.morphs p card ≤ t.morphs p card :=
+  settles_law.follows h (.morphs p) rfl card
 
 /-- Nobody changes sides or characters. -/
 theorem everybody_stays_who_they_are (h : Follows s t) (p : Pid) :

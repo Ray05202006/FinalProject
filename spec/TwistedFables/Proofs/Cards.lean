@@ -95,7 +95,9 @@ theorem Op.copies (op : Op) (s : State) (card : Card) : (op.apply s).copies card
         ((s.setPile source ((s.pile source).eraseIdx index)).pile target ++ [(s.pile source)[index]]) card
       have h3 := (taken_perm _ _ inside).count_eq card
       simp only [List.count_append, List.count_cons, List.count_nil] at h2 h3
-      omega
+      split
+      · omega
+      · rfl
   | shuffle zone =>
     have h1 := copies_setPile s zone (mix (fun n => s.luck (s.drawn + n)) (s.pile zone) ((s.pile zone).length - 1)) card
     rw [(mix_perm _ _ _).count_eq] at h1

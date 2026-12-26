@@ -34,7 +34,7 @@ theorem carry_agenda {Kind : Task → Prop} {rule : Rule Unit} (plans : rule.Pla
     · intro op kind s
       cases op with
       | later step => exact ⟨rfl, [step], by simpa using (show Kind step.task from kind), rfl⟩
-      | moveCard => simp only [Op.apply]; split <;> exact same _ _ rfl rfl
+      | moveCard => simp only [Op.apply]; (repeat' split) <;> exact same _ _ rfl rfl
       | life =>
         simp only [Op.apply]
         repeat' split
@@ -158,7 +158,7 @@ theorem pays_of_plans {α : Type} {rule : Rule α} (plans : rule.Plans fun _ => 
   refine ⟨Lasts.op op s, .inl ?_⟩
   cases op with
   | later step => exact absurd kind id
-  | moveCard => simp only [Op.apply]; split <;> rfl
+  | moveCard => simp only [Op.apply]; (repeat' split) <;> rfl
   | life =>
     simp only [Op.apply]
     repeat' split
@@ -282,7 +282,7 @@ theorem still_op (op : Op) (keeps : Keeps op) (s : State) : Still s (op.apply s)
     · simp [State.update, State.Alive, e]
   cases op with
   | stand | face | swapLanes | joinFoe => exact absurd keeps id
-  | moveCard => right; intro p; simp only [Op.apply]; split <;> exact ⟨rfl, rfl, .rfl⟩
+  | moveCard => right; intro p; simp only [Op.apply]; (repeat' split) <;> exact ⟨rfl, rfl, .rfl⟩
   | life p value =>
     by_cases alive : s.Alive p
     · by_cases zero : value = 0

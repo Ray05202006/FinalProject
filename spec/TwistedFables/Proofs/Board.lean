@@ -336,7 +336,7 @@ theorem Good.op (op : Op) (s : State) (good : Good s) : Good (op.apply s) := by
     intro t cells winner player
     exact good.of_same cells winner fun p => by rw [player]; exact ⟨rfl, rfl, rfl, rfl, .rfl, life p, defense p⟩
   cases op with
-  | moveCard source index target => unfold Op.apply; dsimp only; split <;> exact plain _ rfl rfl rfl
+  | moveCard source index target => unfold Op.apply; dsimp only; (repeat' split) <;> exact plain _ rfl rfl rfl
   | life p value =>
     by_cases alive : s.Alive p
     · by_cases zero : value = 0

@@ -42,7 +42,7 @@ theorem Within.op (op : Op) (s : State) (within : ∀ p, Within s p) (q : Pid) :
     rw [h1, h2, h3, h4, h5]
     exact ⟨w.energy, w.ki, w.combo, w.tentacles, w.onBoard, w.tokens⟩
   cases op with
-  | moveCard source index target => simp only [Op.apply]; split <;> exact { old with }
+  | moveCard source index target => simp only [Op.apply]; (repeat' split) <;> exact { old with }
   | life p value =>
     simp only [Op.apply]
     split

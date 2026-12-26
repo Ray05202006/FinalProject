@@ -26,7 +26,7 @@ theorem plans_same_turn {α : Type} {Kind : Task → Prop} (notStart : ¬ Kind .
     cases op with
     | startTurn => exact absurd kind notCleanUp
     | nextSeat => exact absurd kind notStart
-    | moveCard => simp only [Op.apply]; split <;> exact ⟨rfl, rfl, rfl⟩
+    | moveCard => simp only [Op.apply]; (repeat' split) <;> exact ⟨rfl, rfl, rfl⟩
     | life =>
       simp only [Op.apply]
       repeat' split

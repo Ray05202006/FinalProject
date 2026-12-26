@@ -3,7 +3,18 @@ import TwistedFables.Rules.Table
 import TwistedFables.Rules.Turns
 import TwistedFables.Rules.Damage
 import TwistedFables.Rules.Moving
-import TwistedFables.Rules.Buying
+import TwistedFables.Rules.Cards
+import TwistedFables.Rules.Relics
+import TwistedFables.Rules.Characters.RedHood
+import TwistedFables.Rules.Characters.SnowWhite
+import TwistedFables.Rules.Characters.SleepingBeauty
+import TwistedFables.Rules.Characters.Alice
+import TwistedFables.Rules.Characters.Mulan
+import TwistedFables.Rules.Characters.Kaguya
+import TwistedFables.Rules.Characters.Mermaid
+import TwistedFables.Rules.Characters.MatchGirl
+import TwistedFables.Rules.Characters.Dorothy
+import TwistedFables.Rules.Characters.Scheherazade
 
 /-!
 # No proof is missing
@@ -24,6 +35,9 @@ def rules : List Name := [
   -- at every moment of every game
   ``Rules.cards_never_appear_or_disappear,
   ``Rules.every_rule_keeps_the_cards,
+  ``Rules.no_match_is_ever_removed,
+  ``Rules.one_card_on_a_cache_and_one_relic_beside_a_cell,
+  ``Rules.nobody_is_awake_without_a_token,
   ``Rules.energy_and_tokens_stay_within_their_limits,
   ``Rules.life_and_defense_stay_within_their_limits,
   ``Rules.nobody_shares_a_cell,
@@ -35,6 +49,8 @@ def rules : List Name := [
   ``Rules.defeated_players_stay_defeated,
   ``Rules.the_winner_stays_the_winner,
   ``Rules.the_ultimate_comes_only_once,
+  ``Rules.removed_cards_never_come_back,
+  ``Rules.metamorphosis_cards_stay_in_force,
   ``Rules.everybody_stays_who_they_are,
   -- turns and decisions
   ``Rules.the_game_always_comes_to_a_decision,
@@ -55,6 +71,7 @@ def rules : List Name := [
   ``Rules.without_nets_a_card_costs_what_is_printed,
   ``Rules.buying_a_basic_card,
   ``Rules.no_metamorphosis_card_stays_on_top,
+  ``Rules.drawing_brings_as_many_cards_as_there_are,
   -- damage and life
   ``Rules.damage_takes_defense_first,
   ``Rules.damage_takes_the_rest_from_life,
@@ -78,7 +95,87 @@ def rules : List Name := [
   ``Rules.moving_is_free_without_effects,
   ``Rules.partners_switch_lanes_together,
   ``Rules.nobody_switches_onto_an_opponent,
-  ``Rules.the_last_two_meet]
+  ``Rules.the_last_two_meet,
+  -- 小紅帽
+  ``Rules.RedHood.the_hood_reduces_the_damage_by_the_level,
+  ``Rules.RedHood.the_hood_asks_for_a_skill_card,
+  ``Rules.RedHood.mutant_sense_always_reaches,
+  ``Rules.RedHood.shields_strike_back_only_with_defense_left,
+  ``Rules.RedHood.the_cache_keeps_a_card_until_the_next_turn,
+  ``Rules.RedHood.an_ultimate_cannot_be_repeated,
+  -- 白雪公主
+  ``Rules.SnowWhite.poison_costs_life_when_it_is_discarded,
+  ``Rules.SnowWhite.wrath_of_seven_serpents,
+  ``Rules.SnowWhite.crystal_coffin_needs_two_points_of_damage,
+  ``Rules.SnowWhite.no_more_poison_than_there_is,
+  -- 睡美人
+  ``Rules.SleepingBeauty.hurting_herself_never_defeats_her,
+  ``Rules.SleepingBeauty.bleeding_never_takes_the_last_life,
+  ``Rules.SleepingBeauty.losing_life_asleep_brings_tokens,
+  ``Rules.SleepingBeauty.bloodline_turns_every_token_into_life,
+  ``Rules.SleepingBeauty.a_burst_ends_after_its_attacks,
+  -- 愛麗絲
+  ``Rules.Alice.every_turn_brings_a_new_identity,
+  ``Rules.Alice.she_can_always_change,
+  ``Rules.Alice.an_identity_gives_as_much_as_it_takes,
+  ``Rules.Alice.no_more_than_three_parties_in_a_row,
+  ``Rules.Alice.no_card_is_shown_twice,
+  ``Rules.Alice.every_shown_card_saves_the_enemy_damage,
+  -- 花木蘭
+  ``Rules.Mulan.a_defense_card_turns_damage_into_ki,
+  ``Rules.Mulan.ki_is_worth_one_point_each,
+  ``Rules.Mulan.thunder_strike_uses_all_ki,
+  ``Rules.Mulan.calm_before_the_storm_adds_up,
+  ``Rules.Mulan.the_random_discard_needs_an_enemy_at_the_edge,
+  ``Rules.Mulan.the_enemy_changes_to_the_other_side,
+  -- 輝夜姬
+  ``Rules.Kaguya.the_next_turn_ends_the_protection,
+  ``Rules.Kaguya.a_defense_card_attacks_once_each_turn,
+  ``Rules.Kaguya.retaliation_does_the_level_of_the_card,
+  ``Rules.Kaguya.removing_a_card_never_takes_the_last_life,
+  ``Rules.Kaguya.inevitable_judgment_takes_the_difference,
+  -- 美人魚
+  ``Rules.Mermaid.tentacles_stay_on_the_board,
+  ``Rules.Mermaid.entering_a_cell_costs_life_for_every_tentacle,
+  ``Rules.Mermaid.a_tentacle_moves_at_least_one_cell,
+  ``Rules.Mermaid.riding_a_tentacle_leads_to_its_cell,
+  ``Rules.Mermaid.the_awakening_takes_the_tentacles_off_the_board,
+  ``Rules.Mermaid.the_revival_lowers_the_limit,
+  -- 火柴女孩
+  ``Rules.MatchGirl.there_are_always_twelve_matches,
+  ``Rules.MatchGirl.a_match_in_the_enemys_hand_brings_her_energy,
+  ``Rules.MatchGirl.every_extra_damage_costs_three_energy,
+  ``Rules.MatchGirl.she_never_trades_her_last_life,
+  ``Rules.MatchGirl.no_more_matches_than_there_are,
+  ``Rules.MatchGirl.hells_fire_does_half_her_energy,
+  -- 桃樂絲
+  ``Rules.Dorothy.the_edge_turns_pushing_into_damage,
+  ``Rules.Dorothy.first_the_push_and_then_the_damage,
+  ``Rules.Dorothy.anything_else_breaks_the_combo,
+  ``Rules.Dorothy.only_a_skill_starts_a_combo,
+  ``Rules.Dorothy.what_a_combo_brings,
+  ``Rules.Dorothy.no_ultimate_without_combo_tokens,
+  ``Rules.Dorothy.the_lion_pays_for_everything,
+  ``Rules.Dorothy.one_card_more_than_she_gave,
+  -- 山魯佐德
+  ``Rules.Scheherazade.a_token_always_goes_somewhere_else,
+  ``Rules.Scheherazade.at_the_start_of_a_turn_tokens_go_to_new_supplies,
+  ``Rules.Scheherazade.a_net_costs_one_energy_for_each_token,
+  ``Rules.Scheherazade.no_net_no_surcharge,
+  ``Rules.Scheherazade.red_tokens_cost_life_and_turn_blue,
+  ``Rules.Scheherazade.buying_from_a_marked_supply_costs_life,
+  ``Rules.Scheherazade.only_a_marked_supply_can_be_erased,
+  -- 遺跡模式
+  ``Rules.Relics.one_relic_each_turn,
+  ``Rules.Relics.a_relic_needs_the_place_and_a_skill_card,
+  ``Rules.Relics.command_and_grail,
+  ``Rules.Relics.the_key_leaves_one_more_card,
+  ``Rules.Relics.the_navigator_finds_only_what_is_there,
+  ``Rules.Relics.the_beans_replace_what_was_sold,
+  ``Rules.Relics.no_relic_removes_a_match,
+  ``Rules.Relics.the_altar_reaches_as_far_as_it_burns,
+  ``Rules.Relics.no_relics_without_the_mode,
+  ``Rules.Relics.every_cell_gets_a_relic]
 
 def trusted : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 
