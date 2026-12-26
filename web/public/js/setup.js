@@ -5,11 +5,12 @@ import { newSeed } from "./session.js";
 import { load, save } from "./storage.js";
 
 const RANDOM = -1;
-const LEVELS = [["簡單", "照簡單的原則出牌"], ["普通", "每個選擇都先試想一次"], ["困難", "每個選擇都多試想幾次"]];
+const LEVELS = [["簡單", "照簡單的原則出牌"], ["普通", "每個選擇都先試想一次"], ["困難", "每個選擇都多試想幾次"],
+  ["神經網路", "從自己的對局學會判斷局面，是最強的電腦"]];
 const START = { teams: false, relics: false, customRelics: false, level: 1, characters: [0, RANDOM, RANDOM, RANDOM] };
 
 // The page before the game. Calls start with a setup that the engine accepts.
-export function drawSetup({ engine, start, resume, seed }) {
+export function drawSetup({ engine, start, resume, outdated, seed }) {
   const wanted = { ...START, ...load("setup") };
   const root = h("div", { class: "setup" });
 
@@ -68,6 +69,7 @@ export function drawSetup({ engine, start, resume, seed }) {
         h("p", {}, "選一個童話角色，和電腦打一場。"),
         h("button", { class: "quiet", type: "button", onclick: showRules }, "怎麼玩")),
       resume && h("button", { class: "resume", type: "button", onclick: resume }, "繼續上一局"),
+      outdated && h("p", { class: "muted outdated" }, "上一局是在規則更新之前開始的，沒辦法接著打。"),
       h("div", { class: "cast", role: "radiogroup", "aria-label": "你的角色" }, engine.characters.map((character, index) => h("button", {
         type: "button", role: "radio", "aria-checked": String(index === mine), class: "actor", vars: { own: CHARACTERS[index].color },
         onclick: () => setSeat(0, index),

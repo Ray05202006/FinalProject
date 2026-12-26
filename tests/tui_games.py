@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Play complete games with every character through the real terminal interface:
-duels, and games of four with relics.
+duels, and games of four with relics. In some duels the opponent is the neural bot,
+chosen in the menu.
 
 usage: tui_games.py PROGRAM
 
@@ -40,14 +41,16 @@ def keys(chance):
 def play(program, character, seed, teams, log):
     """Returns what went wrong, or an empty string."""
     chance = random.Random((seed * CHARACTERS + character) * 2 + teams)
+    neural = not teams and seed == SEEDS - 1
     child, terminal = pty.fork()
     if child == 0:
         os.environ.update(TERM="xterm-256color", LC_ALL="C.UTF-8")
         os.execv(program, [program, "--character", str(character), "--enemy", str((character + 1) % CHARACTERS),
                            "--teams", str(teams), "--relics", str(teams), "--custom-relics", str(seed % 2),
-                           "--level", "0", "--delay", "0", "--seed", str(seed), "--log", log])
+                           *([] if neural else ["--level", "0"]), "--delay", "0", "--seed", str(seed), "--log", log])
     resize(terminal, SIZES[1])
-    screen, waiting, started = b"", b"", time.monotonic()
+    # The menu for the level is the only question that is left, and the neural bot its last answer.
+    screen, waiting, started = b"", DOWN * 3 + ENTER if neural else b"", time.monotonic()
     while time.monotonic() - started < TIMEOUT:
         waiting = waiting or keys(chance)
         readable, writable, _ = select.select([terminal], [terminal], [], 1)

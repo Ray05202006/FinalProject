@@ -27,6 +27,7 @@ export async function openEngine(path) {
     state: () => decoder.decode(bytes(engine.test_state())),
     turn: () => engine.test_turn(),
     winner: () => engine.test_winner(),
+    actor: () => engine.test_actor(),
     dumpBytes: () => bytes(engine.test_dump()),
     dump: () => decoder.decode(bytes(engine.test_dump())),
   };

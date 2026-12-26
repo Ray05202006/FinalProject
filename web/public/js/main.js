@@ -27,13 +27,15 @@ function readSeed() {
 }
 
 function openSetup(engine) {
-  const resume = Session.hasSaved(engine) ? () => play(engine, Session.resume(engine)) : null;
+  const unfinished = Session.hasSaved();
+  const saved = unfinished ? Session.resume(engine) : null;
+  const resume = saved && (() => play(engine, saved));
   const start = (setup) => {
     const session = new Session(engine, setup);
     session.store();
     play(engine, session);
   };
-  app.replaceChildren(drawSetup({ engine, start, resume, seed: readSeed() }));
+  app.replaceChildren(drawSetup({ engine, start, resume, outdated: unfinished && !saved, seed: readSeed() }));
   scrollTo(0, 0);
 }
 
