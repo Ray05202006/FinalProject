@@ -58,7 +58,7 @@ record-golden: $(BUILD)/playtest
 
 # ---------------------------------------------------------------- the specification
 
-# The rules of movement and damage in Lean, see spec/README.md. Linux only.
+# The rules of the whole game in Lean, see spec/README.md. Linux only.
 LEAN_VERSION = 4.37.1
 LEAN_SHA256 = dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1
 LEAN = $(BUILD)/lean-$(LEAN_VERSION)
@@ -66,9 +66,6 @@ LEAN_URL = https://github.com/leanprover/lean4/releases/download/v$(LEAN_VERSION
 LAKE = $(LEAN)/bin/lake
 COMPARE = $(BUILD)/spec/bin/compare
 SPEC_PARTS = 0 1 2 3
-# Functions of the engine that spec/trace.c listens to.
-WRAPPED = characters lose_life heal gain_defense run_damage run_take_damage run_clean_up place move \
-          choose_move_direction knock_back switch_lane run_regroup face
 
 $(LEAN):
 	@mkdir -p $@.part
@@ -83,7 +80,7 @@ $(BUILD)/traced/%.o: %.c
 	$(CC) -O1 $(CORE_FLAGS) $(WERROR) -MMD -MP -c -o $@ $<
 
 $(BUILD)/trace: $(CORE_SRCS:%.c=$(BUILD)/traced/%.o) $(BUILD)/traced/spec/trace.o
-	$(CC) $(WRAPPED:%=-Wl,--wrap=tf_%) -o $@ $^
+	$(CC) -o $@ $^
 
 # Fails when a proof does not hold any more or is missing.
 prove: | $(if $(filter $(LEAN)/%,$(LAKE)),$(LEAN))
@@ -91,9 +88,11 @@ prove: | $(if $(filter $(LEAN)/%,$(LAKE)),$(LEAN))
 
 # Fails when the C engine does anything else than the specification says.
 compare-%: prove $(BUILD)/trace
-	$(BUILD)/trace $*00 100 $*0000 10000 | $(COMPARE)
+	$(BUILD)/trace $*00 100 | $(COMPARE) > $(BUILD)/seen-$*
 
+# Fails also when a card or a decision has never turned up.
 verify-spec: prove $(SPEC_PARTS:%=compare-%)
+	$(COMPARE) total $(SPEC_PARTS:%=$(BUILD)/seen-%)
 
 # ---------------------------------------------------------------- the web page
 

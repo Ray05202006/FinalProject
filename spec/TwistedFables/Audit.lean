@@ -1,5 +1,9 @@
 import Lean
-import TwistedFables.Rules
+import TwistedFables.Rules.Table
+import TwistedFables.Rules.Turns
+import TwistedFables.Rules.Damage
+import TwistedFables.Rules.Moving
+import TwistedFables.Rules.Buying
 
 /-!
 # No proof is missing
@@ -15,38 +19,66 @@ open Lean Elab Command
 
 namespace TwistedFables
 
-/-- The rules that are proven, as a reader looks them up in `Rules.lean`. -/
+/-- The rules that are proven, as a reader looks them up in the files of `Rules/`. -/
 def rules : List Name := [
+  -- at every moment of every game
+  ``Rules.cards_never_appear_or_disappear,
+  ``Rules.every_rule_keeps_the_cards,
+  ``Rules.energy_and_tokens_stay_within_their_limits,
+  ``Rules.life_and_defense_stay_within_their_limits,
+  ``Rules.nobody_shares_a_cell,
+  ``Rules.nobody_leaves_the_board,
+  ``Rules.partners_never_share_a_lane,
+  ``Rules.the_enemy_is_an_opponent,
+  ``Rules.winner_exactly_when_one_team_is_left,
+  ``Rules.somebody_is_always_left,
+  ``Rules.defeated_players_stay_defeated,
+  ``Rules.the_winner_stays_the_winner,
+  ``Rules.the_ultimate_comes_only_once,
+  ``Rules.everybody_stays_who_they_are,
+  -- turns and decisions
+  ``Rules.the_game_always_comes_to_a_decision,
+  ``Rules.a_decision_always_has_a_choice,
+  ``Rules.every_choice_leads_on,
+  ``Rules.ending_the_turn_is_always_offered,
+  ``Rules.only_the_turn_player_gets_the_menu,
+  ``Rules.no_card_touches_the_turn,
+  ``Rules.the_turn_passes_to_the_next_seat,
+  ``Rules.the_party_gives_another_turn,
+  ``Rules.the_defeated_are_skipped,
+  ``Rules.teams_take_turns,
+  ``Rules.hidden_cards_do_not_influence_the_choices,
+  ``Rules.of_other_hands_only_the_size_is_known,
+  ``Rules.the_order_of_the_own_deck_is_unknown,
+  -- energy and buying
+  ``Rules.what_is_offered_can_be_paid,
+  ``Rules.without_nets_a_card_costs_what_is_printed,
+  ``Rules.buying_a_basic_card,
+  ``Rules.no_metamorphosis_card_stays_on_top,
   -- damage and life
-  ``State.damage_takes_defense_first,
-  ``State.damage_takes_the_rest_from_life,
-  ``State.damage_is_paid_exactly_once,
-  ``State.damage_hurts_only_the_target,
-  ``State.damage_never_grows,
-  ``State.damage_to_oneself_is_not_reduced,
-  ``State.losing_life_ignores_defense,
-  ``State.untouchable_loses_nothing,
-  ``State.healing_stops_at_the_limit,
-  ``State.defense_stops_at_the_limit,
-  ``State.ultimate_comes_at_the_gate,
+  ``Rules.damage_takes_defense_first,
+  ``Rules.damage_takes_the_rest_from_life,
+  ``Rules.damage_is_paid_exactly_once,
+  ``Rules.damage_hurts_only_the_target,
+  ``Rules.damage_never_grows,
+  ``Rules.damage_to_oneself_is_not_reduced,
+  ``Rules.losing_life_ignores_defense,
+  ``Rules.losing_life_takes_exactly_the_amount,
+  ``Rules.untouchable_loses_nothing,
+  ``Rules.healing_stops_at_the_limit,
+  ``Rules.healing_does_not_bring_back,
+  ``Rules.defense_stops_at_the_limit,
+  ``Rules.ultimate_comes_at_the_gate,
   -- movement
-  ``State.a_move_goes_the_full_distance,
-  ``State.a_move_goes_as_far_as_possible,
-  ``State.move_action_lands,
-  ``State.knock_back_opens_the_distance,
-  ``State.moving_is_free_without_effects,
-  ``State.partners_switch_lanes_together,
-  ``State.the_last_two_meet,
-  -- whole games
-  ``State.life_and_defense_stay_within_their_limits,
-  ``State.nobody_shares_a_cell,
-  ``State.nobody_leaves_the_board,
-  ``State.partners_never_share_a_lane,
-  ``State.winner_exactly_when_one_team_is_left,
-  ``State.somebody_is_always_left,
-  ``State.defeated_players_stay_defeated,
-  ``State.the_winner_stays_the_winner,
-  ``State.the_ultimate_comes_only_once]
+  ``Rules.a_move_goes_the_full_distance,
+  ``Rules.a_move_goes_as_far_as_possible,
+  ``Rules.landing_is_free,
+  ``Rules.move_action_lands,
+  ``Rules.knock_back_opens_the_distance,
+  ``Rules.moving_is_free_without_effects,
+  ``Rules.partners_switch_lanes_together,
+  ``Rules.nobody_switches_onto_an_opponent,
+  ``Rules.the_last_two_meet]
 
 def trusted : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 
