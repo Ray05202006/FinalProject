@@ -45,7 +45,10 @@ def moveTo (s : State) (toll : Toll) (p : Pid) (cell : Int) : State :=
     (s.update p fun me => { me with cell := cell.toNat }).arrive toll p
   else s
 
-/-- Whether the way from the cell of `p` to the given one leads past the enemy. -/
+/-- Whether the way from the cell of `p` to the given one leads past the enemy. A defeated
+enemy is no longer on the board. The C engine does not ask about that, which makes a
+difference only when somebody moves after the same card has defeated the enemy. No card
+does so now, and the comparison would fail with the first one that does. -/
 def GoesPast (s : State) (p : Pid) (cell : Int) : Prop :=
   let me := s.player p
   let foe := s.player me.foe

@@ -65,7 +65,9 @@ run_cmd
       if let some other := Compiler.getImplementedBy? env name then
         unless other == name ++ `_impl do throwError "{name} runs {other}, not what is proven"
       if info matches .thmInfo _ then proven := proven + 1
-  if proven < rules.length then throwError "the specification was not found"
+  if proven = 0 then throwError "the specification was not found"
+  for rule in rules do
+    unless (env.find? rule) matches some (.thmInfo _) do throwError "{rule} is not a theorem"
   logInfo m!"{rules.length} rules proven, no axiom but {trusted}"
 
 end TwistedFables
