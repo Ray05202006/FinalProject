@@ -9,7 +9,7 @@
 
 #define EXPORT(name) __attribute__((export_name(#name))) name
 
-enum { OUTPUT_SIZE = 1 << 18, LOG_SIZE = 1 << 16, MAX_VALUES = 600, GUESSES = 3 };
+enum { OUTPUT_SIZE = 1 << 19, LOG_SIZE = 1 << 16, MAX_VALUES = 600, GUESSES = 3 };
 
 // The page plays one game at a time.
 static game current;
@@ -171,9 +171,81 @@ static void write_forecast(json* j, const game* g, const forecast* f) {
     json_close(j, ']');
 }
 
-static void write_options(json* j, const game* g) {
-    int32_t values[MAX_VALUES];
+// Whose skill supply a number of tf_enemy_supply stands for. The basic cards belong to
+// everyone, which is -1.
+static void write_place(json* j, const game* g, int pid, int number) {
+    int owner = -1, supply = number;
+    for (int other = 0; number < 0 && other < g->player_count; other++)
+        for (int own = TF_SUPPLY_FIRST; own < 0; own++)
+            if (g->players[other].team != g->players[pid].team && tf_enemy_supply(other, own) == number) {
+                owner = other;
+                supply = own;
+            }
+    json_number(j, "owner", owner);
+    json_number(j, "supply", supply);
+}
+
+// Whether the value has done nothing yet but ask the same player what to do it with.
+static bool only_asks(const game* g, const game* next) {
+    if (tf_is_over(next) || tf_actor(next) != tf_actor(g) || next->turn_number != g->turn_number) return false;
+    if (tf_state(next) == TF_MENU || g->revealed.size != next->revealed.size) return false;
+    for (int pid = 0; pid < g->player_count; pid++) {
+        const player *p = &g->players[pid], *q = &next->players[pid];
+        visible before = look_at(p), after = look_at(q);
+        if (memcmp(&before, &after, sizeof(before)) != 0) return false;
+        if (p->hand.size != q->hand.size || p->deck.size != q->deck.size || p->discard.size != q->discard.size) return false;
+    }
+    return true;
+}
+
+// The card that the current decision is about, when it is not the one in use.
+static tf_card subject(const game* g) {
+    const tf_step* step = &g->steps[g->step_count - 1];
+    switch (tf_state(g)) {
+        case TF_APPLY_EFFECT: return (tf_card)step->a;
+        case TF_BURY_POISON: return CARD_SNOW_WHITE_META_DEFENSE;
+        case TF_PAY_BASIC: return g->players[step->player].hand.at[step->a];
+        case TF_KEEP_REVEALED: return g->revealed.size > 0 ? g->revealed.at[g->revealed.size - 1] : TF_NO_CARD;
+        default: return TF_NO_CARD;
+    }
+}
+
+// What the player has to know besides the card: how often they may still choose and have
+// already chosen, which new card an effect of Alice takes, whose deck the revealed cards
+// come from, or where the relic lies.
+static void write_details(json* j, const game* g) {
+    const tf_step* step = &g->steps[g->step_count - 1];
+    const tf_pile* discard = &g->players[step->player].discard;
+    switch (tf_state(g)) {
+        case TF_REMOVE_BASIC:
+            json_number(j, "left", step->b);
+            json_number(j, "done", step->c);
+            break;
+        case TF_SWAP_BASIC:
+            json_number(j, "left", step->a);
+            json_number(j, "done", step->b);
+            break;
+        case TF_GAIN_BASIC: json_number(j, "left", step->b); break;
+        case TF_APPLY_EFFECT:
+            if (step->a == CARD_ALICE_META_ATTACK || step->a == CARD_ALICE_META_DEFENSE)
+                json_number(j, "gained", discard->at[discard->size - 1]);
+            break;
+        case TF_KEEP_REVEALED: json_number(j, "owner", step->a); break;
+        case TF_USE_RELIC: json_number(j, "cell", step->a); break;
+        default: break;
+    }
+}
+
+enum { MAX_DEPTH = 3 };
+
+// An action of the menu comes with what the engine would ask next, so that the player can
+// begin with the card. `depth` counts the actions that lead here.
+static void write_options(json* j, const game* g, int depth) {
+    static game following[MAX_DEPTH];
+    static int32_t found[MAX_DEPTH + 1][MAX_VALUES];
+    int32_t* values = found[depth];
     int count = tf_legal_values(g, values, MAX_VALUES);
+    int state = tf_state(g);
     json_open(j, "options", '[');
     for (int i = 0; i < count; i++) {
         char label[256];
@@ -183,7 +255,23 @@ static void write_options(json* j, const game* g) {
         json_number(j, "value", values[i]);
         json_text(j, "label", label);
         json_number(j, "card", tf_value_card(g, values[i]));
+        if (state == TF_PLACE_TOKEN || state == TF_ERASE_SUPPLY) write_place(j, g, tf_actor(g), values[i]);
+        if ((state == TF_FLIP_TOKEN || state == TF_MOVE_TOKEN) && values[i] > 0)
+            write_place(j, g, tf_actor(g), g->players[tf_actor(g)].scheherazade.token_at[values[i] - 1]);
         if (f.known) write_forecast(j, g, &f);
+        if (depth < MAX_DEPTH && (state == TF_MENU || state == TF_PICK_RELIC)) {
+            game* next = &following[depth];
+            *next = *g;
+            next->listener = NULL;
+            if (tf_apply(next, values[i]) && only_asks(g, next)) {
+                json_open(j, "then", '{');
+                json_text(j, "state", tf_state_name(tf_state(next)));
+                json_text(j, "choice", CHOICES[tf_state(next)]);
+                write_details(j, next);
+                write_options(j, next, depth + 1);
+                json_close(j, '}');
+            }
+        }
         json_close(j, '}');
     }
     json_close(j, ']');
@@ -237,43 +325,17 @@ static void write_player(json* j, const game* g, int pid, int viewer) {
     json_open(j, "tentacles", '[');
     for (int i = 0; i < p->mermaid.tentacle_count; i++) json_number(j, NULL, p->mermaid.tentacle[i]);
     json_close(j, ']');
+    json_open(j, "tokens", '[');
+    for (int i = 0; i < p->scheherazade.token_count; i++) {
+        if (p->scheherazade.token_at[i] == 0) continue;
+        json_open(j, NULL, '{');
+        write_place(j, g, pid, p->scheherazade.token_at[i]);
+        json_flag(j, "red", p->scheherazade.token_red[i]);
+        json_close(j, '}');
+    }
+    json_close(j, ']');
     write_supplies(j, "skills", g, pid, TF_SUPPLY_FIRST, -1);
     json_close(j, '}');
-}
-
-// The card that the current decision is about, when it is not the one in use.
-static tf_card subject(const game* g) {
-    const tf_step* step = &g->steps[g->step_count - 1];
-    switch (tf_state(g)) {
-        case TF_APPLY_EFFECT: return (tf_card)step->a;
-        case TF_BURY_POISON: return CARD_SNOW_WHITE_META_DEFENSE;
-        case TF_PAY_BASIC: return g->players[step->player].hand.at[step->a];
-        case TF_KEEP_REVEALED: return g->revealed.size > 0 ? g->revealed.at[g->revealed.size - 1] : TF_NO_CARD;
-        default: return TF_NO_CARD;
-    }
-}
-
-// What the player has to know besides the card: how often they may still choose
-// and have already chosen, or which new card an effect of Alice takes.
-static void write_details(json* j, const game* g) {
-    const tf_step* step = &g->steps[g->step_count - 1];
-    const tf_pile* discard = &g->players[step->player].discard;
-    switch (tf_state(g)) {
-        case TF_REMOVE_BASIC:
-            json_number(j, "left", step->b);
-            json_number(j, "done", step->c);
-            break;
-        case TF_SWAP_BASIC:
-            json_number(j, "left", step->a);
-            json_number(j, "done", step->b);
-            break;
-        case TF_GAIN_BASIC: json_number(j, "left", step->b); break;
-        case TF_APPLY_EFFECT:
-            if (step->a == CARD_ALICE_META_ATTACK || step->a == CARD_ALICE_META_DEFENSE)
-                json_number(j, "gained", discard->at[discard->size - 1]);
-            break;
-        default: break;
-    }
 }
 
 static void write_decision(json* j, const game* g) {
@@ -284,7 +346,7 @@ static void write_decision(json* j, const game* g) {
     json_number(j, "subject", subject(g));
     json_flag(j, "started", tf_state(g) == TF_PLAY_BASIC && g->steps[g->step_count - 1].a > 0);
     write_details(j, g);
-    write_options(j, g);
+    write_options(j, g, 0);
     json_close(j, '}');
 }
 
