@@ -12,10 +12,16 @@ export async function openEngine(path) {
     return memory.subarray(address, memory.indexOf(0, address));
   }
 
+  const four = ([a, b, c = 0, d = 0]) => [a, b, c, d];
   return {
+    // What the page itself is told, for one player.
+    startPage: ({ characters, relics, customRelics, seed }) =>
+      Boolean(engine.web_start(characters.length, ...four(characters), relics, customRelics, seed)),
+    chooseOnPage: (value) => Boolean(engine.web_choose(value)),
+    adviseOnPage: (level, seed) => engine.web_advise(level, seed),
+    view: (viewer) => JSON.parse(decoder.decode(bytes(engine.web_view(viewer)))),
     start({ characters, relics, customRelics, seed }) {
-      const [a, b, c = 0, d = 0] = characters;
-      return Boolean(engine.test_start(characters.length, a, b, c, d, relics, customRelics, seed));
+      return Boolean(engine.test_start(characters.length, ...four(characters), relics, customRelics, seed));
     },
     choose: (value) => Boolean(engine.test_choose(value)),
     advise: (level, seed) => engine.test_advise(level, seed),

@@ -1,196 +1,302 @@
-import { cardFace, CUSTOM_RELIC, relicMark, showCard, ULTIMATE } from "./cards.js";
+import { cardBack, cardFace, CUSTOM_RELIC, relicMark, ULTIMATE } from "./cards.js";
 import { CHARACTERS } from "./characters.js";
 import { h, icon } from "./dom.js";
-import { readEvent } from "./names.js";
-import { boardTargets, PLAYS_ULTIMATE, readEffects, readOptions } from "./options.js";
-import { eventList, marketView, showLog, showPiles, showRelics } from "./pages.js";
+import { isHeading, readEvent } from "./names.js";
+import { eventList } from "./pages.js";
 import { ME } from "./session.js";
+import { hintOf, readEffects } from "./ways.js";
+
+// Draws the table from what the engine shows the player. Everything that can be touched
+// carries its key (data-key, see ways.js) and what it can be used for (data-does), and
+// every place where something can be dropped its name (data-zone).
 
 const NEWS_ROWS = 3;
+const MOST_PLAYED = 7;  // cards that stay visible in the middle
+const PILE_LAYERS = 14;
 
-// Draws the whole table from what the engine shows the player. `before` is the
-// view drawn last, so that changes can be pointed out.
-export function drawTable({ engine, session, names, before, act, skip, bar, result }) {
-  const { view } = session;
-  const legal = new Set(view.decision?.options.map((option) => option.value));
-  const context = { engine, session, view, names, before, act, skip, legal };
-  const others = view.players.map((_, pid) => pid).filter((pid) => pid !== ME);
-  const relevant = others.sort((a, b) => names[a].side.localeCompare(names[b].side) * -1);
-  return h("div", { class: `table players-${view.players.length}` },
+// Where the piles lie: column and row on a narrow table, then on a wide one.
+const PLACES = {
+  1: [1, 1, 1, 1], 2: [2, 1, 1, 2], 3: [3, 1, 1, 3],
+  4: [1, 2, 2, 1], 5: [2, 2, 2, 2], 6: [3, 2, 2, 3],
+  7: [4, 1, 3, 1], 8: [5, 1, 3, 2], 9: [6, 1, 3, 3],
+  10: [7, 1, 2, 4],
+  "-1": [4, 2, 1, 1], "-2": [5, 2, 2, 1], "-3": [6, 2, 3, 1],
+  out: [7, 2, 1, 2], deck: [8, 1, 2, 2], discard: [8, 2, 3, 2],
+};
+
+const pathsOf = (ways) => ways.map(({ path }) => path.join("/")).join(" ");
+const isBright = (ways) => ways.some(({ focus }) => !focus);
+
+// What a thing on the table needs to be touched: its key and its ways.
+export function touchable(context, key, { aliases = [], label, ...properties } = {}) {
+  const ways = [key, ...aliases].flatMap((name) => context.things.get(name) ?? []);
+  return { "data-key": key, "data-does": ways.length > 0 && pathsOf(ways), "aria-label": label,
+    ...properties, class: `${properties.class ?? ""} ${ways.length > 0 ? (isBright(ways) ? "can" : "could") : ""}`.trim() };
+}
+
+export function drawTable(context) {
+  const { view, session, names, bar, result, spread } = context;
+  const others = view.players.map((_, pid) => pid).filter((pid) => pid !== ME)
+    .sort((a, b) => names[b].side.localeCompare(names[a].side));
+  return h("div", { class: `table players-${view.players.length} view-${context.look}`, "data-state": view.decision?.state },
     bar,
-    h("div", { class: "scene" },
-      h("div", { class: "seats others" }, relevant.map((pid) => drawSeat(context, pid))),
-      drawBoard(context),
-      h("div", { class: "seats" }, drawSeat(context, ME)),
-      drawHand(context)),
-    h("section", { class: "market", "aria-label": "供應牌庫" }, marketView(engine, view)),
-    h("section", { class: "dock", "aria-label": "你的選擇" }, result ?? (view.decision ? drawDecision(context) : drawWaiting(context))),
+    h("div", { class: "seats others" }, others.map((pid) => drawSeat(context, pid))),
+    h("div", { class: "room" },
+      h("div", { class: "view" },
+        h("div", { class: "plane" }, drawBoard(context), drawPlayed(context), drawSupplies(context))),
+      spread && drawSpread(context)),
+    h("div", { class: "seats own" }, drawSeat(context, ME)),
+    h("section", { class: "dock", "aria-label": "你的選擇" },
+      h("div", { class: "dock-page" }, result ?? (view.decision ? drawDecision(context) : drawWaiting(context)))),
+    drawHand(context),
     h("section", { class: "journal", "aria-label": "對局紀錄" },
       h("h3", {}, "對局紀錄"), h("ol", { class: "log" }, eventList(session.events, names))));
 }
 
 // ---------------------------------------------------------------- players
 
-function changed(context, pid, key) {
-  const old = context.before?.players[pid];
-  const difference = old ? context.view.players[pid][key] - old[key] : 0;
+function changed({ before, view }, pid, key) {
+  const old = before?.players[pid];
+  const difference = old ? view.players[pid][key] - old[key] : 0;
   if (difference === 0) return null;
   return h("span", { class: `change ${difference < 0 ? "down" : "up"}` }, difference < 0 ? `−${-difference}` : `+${difference}`);
 }
 
 function drawSeat(context, pid) {
-  const { engine, view, names } = context;
+  const { engine, view, names, things } = context;
   const player = view.players[pid];
   const { name, side, role } = names[pid];
-  const { color } = CHARACTERS[player.character];
   const active = !view.over && view.turn > 0 && view.turnPlayer === pid;
-  const open = () => showPiles(engine, view, names, pid);
   const gate = !player.ultimateTaken && player.life > 0;
-  return h("article", { class: `seat ${side} ${active ? "active" : ""} ${player.life === 0 ? "defeated" : ""}`, vars: { own: color } },
-    h("div", { class: "portrait" }, icon(`character-${player.character}`)),
-    h("header", {}, h("strong", {}, name), h("span", { class: "role" }, role), active && h("span", { class: "turn" }, "回合中")),
-    h("div", { class: "life" },
-      icon("life", "生命"),
-      h("div", { class: "meter" },
-        h("i", { vars: { part: player.life / player.maxLife } }),
-        gate && h("b", { vars: { part: player.gate / player.maxLife }, title: `必殺閥值 ${player.gate}` })),
-      h("span", { class: "number" }, h("strong", {}, player.life), `/${player.maxLife}`, changed(context, pid, "life"))),
-    h("div", { class: "numbers" },
-      h("span", { class: "defense" }, icon("defense", "防禦"), h("strong", {}, player.defense), `/${player.maxDefense}`, changed(context, pid, "defense")),
-      h("span", { class: "energy" }, icon("energy", "能量"), h("strong", {}, player.energy), changed(context, pid, "energy")),
-      pid !== ME && h("span", { class: "plain" }, "手牌 ", h("strong", {}, player.handSize)),
-      h("span", { class: "plain deck" }, "牌庫 ", h("strong", {}, player.deckSize)),
-      h("button", { class: "link", type: "button", onclick: open }, `棄牌 ${player.discard.length}`),
-      player.metamorphosis.length > 0 && h("button", { class: "link", type: "button", onclick: open }, `蛻變 ${player.metamorphosis.length}`)),
-    (player.status || player.lasting.length > 0) && h("p", { class: "status" }, readEvent(names, player.status),
-      player.lasting.length > 0 && h("span", {}, "持續：", player.lasting.map((id) => engine.cards[id].name).join("、"))));
+  const actions = (things.get(`seat:${pid}`) ?? []).filter(({ action }) => action);
+  const heap = (kind, word, count) => {
+    const holds = inside(context, kind, pid);
+    return count > 0 && h("button",
+      { type: "button", ...touchable(context, `pile:${kind}:${pid}`, { ...holds, label: `${name}的${word}，${count} 張`, class: `heap ${holds.class ?? ""}` }) },
+      word, h("b", {}, count));
+  };
+  return h("article", { ...touchable(context, `seat:${pid}`, { class: `seat ${side} ${active ? "active" : ""} ${player.life === 0 ? "defeated" : ""}` }),
+    vars: { own: CHARACTERS[player.character].color } },
+    h("button", { class: "seat-main", type: "button", "aria-label": `${role}${name}，生命 ${player.life}，防禦 ${player.defense}，能量 ${player.energy}` },
+      h("span", { class: "portrait" }, icon(`character-${player.character}`)),
+      h("span", { class: "who" }, h("strong", {}, name), h("span", { class: "role" }, role), active && h("span", { class: "turn" }, "回合中")),
+      h("span", { class: "life" },
+        icon("life"),
+        h("span", { class: "meter" },
+          h("i", { vars: { part: player.life / player.maxLife } }),
+          gate && h("b", { vars: { part: player.gate / player.maxLife }, title: `必殺閥值 ${player.gate}` })),
+        h("span", { class: "number" }, h("strong", {}, player.life), `/${player.maxLife}`, changed(context, pid, "life"))),
+      h("span", { class: "numbers" },
+        h("span", { class: "defense" }, icon("defense"), h("strong", {}, player.defense), `/${player.maxDefense}`, changed(context, pid, "defense")),
+        h("span", { class: "energy" }, icon("energy"), h("strong", {}, player.energy), changed(context, pid, "energy")))),
+    h("div", { class: "heaps" },
+      pid !== ME && h("span", { class: "heap still" }, "手牌", h("b", {}, player.handSize)),
+      pid !== ME && h("button", { type: "button", ...touchable(context, `pile:deck:${pid}`, { class: "heap deck-heap" }) }, "牌庫", h("b", {}, player.deckSize)),
+      pid !== ME && heap("discard", "棄牌", player.discard.length),
+      heap("meta", "蛻變", player.metamorphosis.length),
+      pid === ME && heap("ultimate", "必殺", player.ultimates.length),
+      actions.map((way) => h("button", { type: "button", class: "heap action", "data-way": way.path.join("/"), "data-does": way.path.join("/") }, way.title)),
+      (player.status || player.lasting.length > 0) && h("span", { class: "status" }, [readEvent(names, player.status),
+        player.lasting.length > 0 && `持續：${player.lasting.map((id) => engine.cards[id].name).join("、")}`].filter(Boolean).join("　"))));
 }
 
+// A closed pile shows on its outside that something in it can be used.
+function inside({ things }, kind, pid) {
+  if (kind !== "discard" && pid !== ME) return {};
+  const start = kind === "discard" ? `discard:${pid}:` : `${kind}:`;
+  const ways = [...things].flatMap(([key, found]) => (key.startsWith(start) ? found : []));
+  return ways.length === 0 ? {} : { "data-holds": pathsOf(ways), class: isBright(ways) ? "can" : "could" };
+}
+
+// ---------------------------------------------------------------- the hand
+
 function drawHand(context) {
-  const { engine, view, act, legal } = context;
+  const { engine, view, things, laid } = context;
   const { hand } = view.players[ME];
-  const choosing = ["CARD", "BASIC"].includes(view.decision?.choice);
-  return h("section", { class: "hand", "aria-label": "手牌" },
+  const choosing = view.decision && [...things].some(([key, ways]) => key.startsWith("hand:") && isBright(ways));
+  return h("section", { class: `hand ${choosing ? "choosing" : ""}`, "data-zone": "hand", "aria-label": `手牌 ${hand.length} 張`, vars: { n: hand.length } },
     hand.length === 0 && h("p", { class: "muted" }, "沒有手牌"),
-    hand.map((id, index) => {
-      const usable = choosing && legal.has(index + 1);
-      return cardFace(engine.cards[id], {
-        class: usable ? "usable" : choosing ? "unusable" : "",
-        onclick: (event) => (usable ? act(index + 1, event) : showCard(engine.cards[id])),
-      });
-    }));
+    hand.map((id, index) => cardFace(engine.cards[id], { tag: "button", type: "button",
+      ...touchable(context, `hand:${index}`, { class: index === laid ? "laid" : "", label: engine.cards[id].name }),
+      vars: { i: index, d: index - (hand.length - 1) / 2 } })));
+}
+
+// ---------------------------------------------------------------- piles on the table
+
+function drawPile(context, key, place, { count, word, price, aliases, class: kind = "", tokens = [], ...properties }, top) {
+  const [column, row, wideColumn, wideRow] = PLACES[place];
+  return h("div", { ...touchable(context, key, { aliases, class: `pile ${kind} ${count === 0 ? "empty" : ""}`, role: "button", tabindex: 0, ...properties }),
+    vars: { c: column, r: row, wc: wideColumn, wr: wideRow, h: Math.min(count, PILE_LAYERS) } },
+    h("div", { class: "top" }, top,
+      h("span", { class: "pile-count" }, word, h("b", {}, count)),
+      price !== undefined && h("span", { class: "price", "aria-hidden": "true" }, price),
+      tokens.length > 0 && h("span", { class: "tokens" }, tokens.map(({ red }) => h("i", { class: red ? "red" : "blue" })))));
+}
+
+// The fates of Scheherazade on a supply of the player.
+const tokensOn = (view, supply) => view.players.flatMap(({ tokens }) => tokens)
+  .filter((token) => token.supply === supply && (supply > 0 || token.owner === ME));
+
+export function drawSupply(context, { card, left, cost, supply, name }, key = `supply:${supply}`, tokens = tokensOn(context.view, supply)) {
+  const top = context.engine.cards[card || Math.max(supply, 0)];
+  return drawPile(context, key, supply, { count: left, price: left > 0 ? cost : undefined, tokens,
+    label: `${left > 0 ? top.name : name}，${cost} 能量，剩 ${left} 張` },
+    left > 0 ? cardFace(top) : h("div", { class: "card none" }));
+}
+
+function drawSupplies(context) {
+  const { engine, view, before } = context;
+  const me = view.players[ME];
+  const last = me.discard.at(-1);
+  const grown = before && me.discard.length > before.players[ME].discard.length;
+  return h("section", { class: "supplies" },
+    h("div", { class: "basics", "aria-label": "基本牌庫" }, view.basics.map((supply) => drawSupply(context, supply))),
+    h("div", { class: "own-piles", "aria-label": "你的牌庫" },
+      me.skills.map((supply) => drawSupply(context, supply)),
+      h("div", { class: "out", "data-zone": "out", vars: { c: 7, r: 2, wc: 1, wr: 2 } }, h("span", {}, "移出遊戲")),
+      drawPile(context, "pile:deck:0", "deck", { count: me.deckSize, word: "牌庫 ", label: `你的牌庫，${me.deckSize} 張` },
+        me.deckSize > 0 ? cardBack() : h("div", { class: "card none" })),
+      drawPile(context, "pile:discard:0", "discard",
+        { count: me.discard.length, word: "棄牌 ", ...inside(context, "discard", ME), label: `你的棄牌堆，${me.discard.length} 張` },
+        last === undefined ? h("div", { class: "card none" }) : cardFace(engine.cards[last], { class: grown ? "arrives" : "" }))));
+}
+
+// ---------------------------------------------------------------- cards in the middle
+
+function drawPlayed(context) {
+  const { engine, view, names, before, staged } = context;
+  const owner = view.turn > 0 ? view.turnPlayer : ME;
+  const { play } = view.players[owner];
+  const { decision } = view;
+  const old = before && before.turnPlayer === view.turnPlayer && before.turn === view.turn ? before.players[owner].play.length : 0;
+  const pending = staged ? play.length - staged : play.length;
+  const first = Math.max(0, pending - MOST_PLAYED);
+  const lying = play.slice(first, pending).map((id, index) => cardFace(engine.cards[id], { tag: "button", type: "button",
+    ...touchable(context, `play:${owner}:${first + index}`), class: first + index >= old ? "arrives" : "" }));
+  const laid = decision?.state === "PAY_BASIC" ? [decision.subject] : play.slice(pending);
+  const offered = decision?.state === "APPLY_EFFECT" && decision.subject;
+  return h("section", { class: "played", "data-zone": "play", "aria-label": "打出的牌" },
+    lying.length > 0 && h("div", { class: "row lying" }, lying),
+    laid.length > 0 && h("div", { ...touchable(context, "played", { class: "row laid-out", role: "button", tabindex: 0, label: "剛放上桌的牌" }) },
+      laid.map((id) => cardFace(engine.cards[id], { class: "arrives" })),
+      staged > 0 && h("span", { class: "sum" }, "等級 ", h("b", {}, view.use.o))),
+    offered && h("div", { class: "row" }, cardFace(engine.cards[offered], { tag: "button", type: "button", ...touchable(context, "subject") })),
+    lying.length + laid.length === 0 && !offered && h("p", { class: "nothing" }, owner === ME ? "把牌放到這裡" : `${names[owner].name}打出的牌會放在這裡`));
+}
+
+// Cards that are spread out over the table to choose from or to read.
+function drawSpread(context) {
+  const { engine, spread } = context;
+  const items = spread.items;
+  return h("section", { class: `spread ${items.some(({ supply }) => supply) ? "of-piles" : ""}`, "aria-label": spread.title },
+    h("header", {}, h("strong", {}, spread.title), h("span", { class: "muted" }, spread.note),
+      h("button", { class: "quiet", type: "button", "data-close": "spread" }, "收起")),
+    items.length === 0 && h("p", { class: "muted" }, "沒有牌"),
+    h("div", { class: "spread-cards" }, items.map(({ key, card, aliases = [], count = 1, supply, tokens, caption }) => (supply
+      ? drawSupply(context, supply, key, tokens)
+      : h("div", { class: "spread-card" },
+        cardFace(card ?? engine.cards[0], { tag: "button", type: "button", ...touchable(context, key, { aliases }) }),
+        (count > 1 || caption) && h("span", { class: "pile-count" }, caption ?? `×${count}`))))));
 }
 
 // ---------------------------------------------------------------- the board
 
 function drawBoard(context) {
-  const { engine, view, names, act } = context;
+  const { engine, view, names, things } = context;
   const lanes = view.players.length > 2 ? [0, 1] : [0];
-  const targets = boardTargets(view);
   const me = view.players[ME];
-  const numbers = Array.from({ length: view.cells }, (_, cell) => h("span", { class: "cell-number" }, cell + 1));
+  const movers = new Set([...things.values()].flat().map(({ mover }) => mover));
 
   const cellOf = (lane, cell) => {
-    const key = `${lane} ${cell}`;
-    const target = targets.has(key);
+    const key = `cell:${lane}:${cell}`;
+    const target = things.has(key);
     const people = view.players.map((player, pid) => ({ player, pid }))
       .filter(({ player }) => player.life > 0 && player.lane === lane && player.cell === cell);
     const tentacles = view.players.flatMap((player) => (player.lane === lane && player.life > 0 ? player.tentacles : []))
       .filter((at) => at === cell).length;
-    return h(target ? "button" : "div",
-      { class: `cell ${target ? "target" : ""}`, type: target && "button", onclick: target && ((event) => act(targets.get(key), event)),
-        "aria-label": target && `選擇第 ${cell + 1} 格` },
+    return h("div", { ...touchable(context, key, { class: "cell", role: target && "button", tabindex: target && 0, label: target && `第 ${cell + 1} 格` }) },
+      h("span", { class: "cell-number" }, cell + 1),
       tentacles > 0 && h("span", { class: "tentacle", title: "觸手" }, icon("character-6", "觸手"), tentacles > 1 && tentacles),
-      people.map(({ player, pid }) => h("span", { class: `piece ${names[pid].side}`, vars: { own: CHARACTERS[player.character].color } },
-        icon(`character-${player.character}`, names[pid].short))));
+      people.map(({ player, pid }) => h("span", { class: `piece ${names[pid].side} ${movers.has(`piece:${pid}`) ? "movable" : ""}`, "data-key": `piece:${pid}`, vars: { own: CHARACTERS[player.character].color } },
+        h("span", { class: "figure" }, icon(`character-${player.character}`, names[pid].short), changed(context, pid, "life")))));
   };
-  const laneRow = (lane) => h("div", { class: `lane ${lanes.length > 1 && me.lane === lane ? "own" : ""}` },
+  const laneRow = (lane) => h("div", { class: `lane ${lanes.length > 1 && me.lane === lane ? "mine" : ""}`, "data-zone": me.lane === lane ? "board" : null },
     Array.from({ length: view.cells }, (_, cell) => cellOf(lane, cell)));
   const relicRow = view.relics && h("div", { class: "relics" }, view.relics.map((id, cell) => {
     const card = engine.cards[id];
-    return h("button", { class: `relic ${me.cell === cell ? "here" : ""}`, type: "button", title: card.name && `${card.name}：${card.text}`,
-      onclick: () => showRelics(engine, view) },
+    return h("button", { type: "button", ...touchable(context, `relic:${cell}`, { class: `relic ${me.cell === cell ? "here" : ""}`, label: card.name ? `遺跡：${card.name}` : "沒有遺跡" }) },
       relicMark(card) || "–", card.type === CUSTOM_RELIC && h("sup", {}, "*"));
   }));
 
   const foe = view.players.find((player) => player.team !== me.team && player.lane === me.lane && player.life > 0);
   return h("section", { class: "stage", "aria-label": "場地", vars: { cells: view.cells } },
-    h("div", { class: "cell-numbers" }, numbers),
     laneRow(0), relicRow, lanes.length > 1 && laneRow(1),
     h("p", { class: "distance" }, view.over ? "對戰結束" : me.life === 0 ? "你已被擊敗，隊友繼續作戰"
-      : foe ? `你和${view.players.length > 2 ? "同軌道的" : ""}對手相距 ${Math.abs(foe.cell - me.cell)} 格` : "同軌道沒有對手"));
+      : foe ? `和${view.players.length > 2 ? "同軌道的" : ""}對手相距 ${Math.abs(foe.cell - me.cell)} 格` : "同軌道沒有對手"));
 }
 
 // ---------------------------------------------------------------- the decision
 
-function drawNews({ session, names }) {
-  const news = session.news;
-  if (news.length === 0) return null;
-  return h("div", { class: "news" },
-    h("ol", { class: "log" }, eventList(news.slice(-NEWS_ROWS), names)),
-    news.length > NEWS_ROWS && h("button", { class: "link", type: "button", onclick: () => showLog(session.events, names) }, `剛才共 ${news.length} 件事，看全部`));
-}
-
-function drawContext({ engine, session, view }) {
+// The card that the decision is about, with its text, or what threatens the player.
+function readContext({ engine, session, view }) {
   const { decision, use, incoming } = view;
-  if (["HOOD", "KI_GUARD"].includes(decision.state)) return h("p", { class: "context" }, `即將受到 ${incoming} 點傷害`);
-  if (decision.state === "PLAY_BASIC" && decision.started) return h("p", { class: "context" }, `目前等級總和 ${use.o}，可以繼續加牌`);
-  if (decision.subject) return drawCardText(engine.cards[decision.subject]);
-  const playing = decision.choice !== "MENU" && use.card && use.player === view.actor
-    && (use.running || session.action === PLAYS_ULTIMATE);
-  return playing ? drawCardText(engine.cards[use.card], use.o) : null;
+  if (["HOOD", "KI_GUARD"].includes(decision.state)) return { text: `即將受到 ${incoming} 點傷害` };
+  if (decision.state === "PAY_BASIC") return {};
+  const playing = decision.choice !== "MENU" && use.card && use.player === view.actor && (use.running || session.action === PLAYS_ULTIMATE);
+  const id = decision.subject || (playing ? use.card : 0);
+  if (!id) return {};
+  const { name, text, type } = engine.cards[id];
+  return { id, text: [h("strong", {}, name), `　${text}${!decision.subject && type < ULTIMATE ? `（O＝${use.o}）` : ""}`] };
 }
 
+// The action of the menu that plays an ultimate card.
+const PLAYS_ULTIMATE = 5;
 const PROGRESS = { REMOVE_BASIC: "最多還能移除", GAIN_BASIC: "還要拿", SWAP_BASIC: "最多還能棄" };
 
-function drawDetails({ engine, view: { decision } }) {
-  const words = decision.gained ? `剛拿到的牌：${engine.cards[decision.gained].name}`
-    : PROGRESS[decision.state] && `${PROGRESS[decision.state]} ${decision.left} 張`;
-  return words && h("p", { class: "context" }, h("strong", {}, words));
+function readDetails({ engine, view: { decision } }) {
+  return decision.gained ? `剛拿到的牌：${engine.cards[decision.gained].name}`
+    : PROGRESS[decision.state] ? `${PROGRESS[decision.state]} ${decision.left} 張` : "";
 }
 
-const drawCardText = (card, o) => h("p", { class: "context" }, h("strong", {}, card.name),
-  `　${card.text}${o !== undefined && card.type < ULTIMATE ? `（O＝${o}）` : ""}`);
-
-function drawOption(context, option, index) {
-  const { names, act } = context;
-  const effects = readEffects(names, option);
-  return h("button", {
-    class: `option ${option.layout} ${option.back ? "back" : ""} ${option.last ? "last" : ""}`,
-    type: "button",
-    "data-value": option.value,
-    onclick: (event) => act(option.value, event),
-  },
-  h("span", { class: "option-title" }, h("strong", {}, option.title),
-    option.count > 1 && h("span", { class: "count" }, `有 ${option.count} 張`),
-    option.tag && h("small", {}, option.tag),
-    index < 9 && h("kbd", {}, index + 1)),
-  option.detail && h("span", { class: "option-detail" }, option.detail),
-  option.ends && h("span", { class: `effect ${option.ends === "win" ? "me" : "foe"}` }, option.ends === "win" ? "這一步就會獲勝" : "這一步就會落敗"),
-  effects.map(({ side, text }) => h("span", { class: `effect ${side}` }, text)),
-  option.answered && h("span", { class: "option-detail" }, "接著由對手決定，結果可能再變"));
-}
-
-function drawDecision(context) {
-  const { engine, view, names } = context;
-  const { decision } = view;
-  const options = readOptions(engine, view);
-  const title = decision.choice === "MENU" ? "輪到你了" : decision.prompt;
+// What a way will do, below its title.
+export function drawOutcome(names, way) {
   return [
-    drawNews(context),
-    h("h2", { class: "prompt" }, view.turn > 0 && view.turnPlayer !== ME && h("small", {}, `${names[view.turnPlayer].name}的回合，你要回應`), title),
-    drawContext(context),
-    drawDetails(context),
-    h("div", { class: `options ${options.every((option) => option.layout !== "with-card") ? "short" : ""}` },
-      options.map((option, index) => drawOption(context, option, index))),
+    way.detail && h("span", { class: "detail" }, way.detail),
+    way.ends && h("span", { class: `effect ${way.ends === "win" ? "me" : "foe"}` }, way.ends === "win" ? "這一步就會獲勝" : "這一步就會落敗"),
+    readEffects(names, way).map(({ side, text }) => h("span", { class: `effect ${side}` }, text)),
+    way.answered && h("span", { class: "detail" }, "接著由對手決定，結果可能再變"),
   ];
 }
 
-function drawWaiting(context) {
-  const { view, names, session } = context;
+function drawAnswer({ names }, way, index) {
+  return h("button", { type: "button", "data-way": way.path.join("/"), "data-does": way.path.join("/"),
+    class: `answer ${way.amount ? "amount" : ""} ${way.back ? "back" : ""} ${way.last ? "last" : ""} ${way.main ? "main" : ""}` },
+  h("strong", {}, way.title), drawOutcome(names, way), index < 9 && h("kbd", {}, way.last ? "E" : index + 1));
+}
+
+function drawDecision(context) {
+  const { view, names, answers, session } = context;
+  const { decision } = view;
+  const { id, text } = readContext(context);
+  const details = readDetails(context);
+  const news = session.news.findLast((text) => !isHeading(text));
   return [
-    h("h2", { class: "prompt waiting" }, `${names[view.actor].name}${view.turn === 0 ? "正在看起手牌" : view.actor === view.turnPlayer ? "行動中" : "回應中"}`),
-    h("ol", { class: "log" }, eventList(session.news.slice(-6), names)),
-    h("button", { class: "skip", type: "button", onclick: context.skip }, "直接跳到我的選擇"),
+    h("div", { class: "words" },
+      h("h2", { class: "prompt" }, view.turn > 0 && view.turnPlayer !== ME && h("small", {}, `${names[view.turnPlayer].name}的回合，你要回應`),
+        decision.choice === "MENU" ? "輪到你了" : decision.prompt),
+      h("p", { class: "hint" }, hintOf(decision)),
+      text && (id ? h("button", { class: "context", type: "button", "data-key": "about" }, h("span", {}, text)) : h("p", { class: "context" }, text)),
+      details && h("p", { class: "context" }, h("strong", {}, details)),
+      news && h("button", { class: "link news", type: "button", "data-open": "log" }, `剛才：${readEvent(names, news)}`)),
+    h("div", { class: "answers" }, answers.map((way, index) => drawAnswer(context, way, index))),
+  ];
+}
+
+function drawWaiting({ view, names, session }) {
+  return [
+    h("div", { class: "words" },
+      h("h2", { class: "prompt waiting" }, `${names[view.actor].name}${view.turn === 0 ? "正在看起手牌" : view.actor === view.turnPlayer ? "行動中" : "回應中"}`),
+      h("ol", { class: "log" }, eventList(session.news.slice(-NEWS_ROWS), names))),
+    h("div", { class: "answers" }, h("button", { class: "skip", type: "button", "data-open": "skip" }, "跳到我的選擇")),
   ];
 }
