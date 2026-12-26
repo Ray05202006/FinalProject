@@ -2,8 +2,6 @@
 
 #include "rules.h"
 
-bool tf_is_supply(int supply) { return supply >= TF_SUPPLY_FIRST && supply <= TF_SUPPLY_LAST && supply != 0; }
-
 static const tf_pile* skill_supply(const game* g, int pid, int supply) { return &g->players[pid].skills[-supply - 1]; }
 
 int tf_supply_left(const game* g, int pid, int supply) {
@@ -18,11 +16,17 @@ tf_card tf_supply_top(const game* g, int pid, int supply) {
 }
 
 int tf_supply_cost(const game* g, int pid, int supply) {
-    int cost = tf_info(tf_supply_top(g, pid, supply))->cost;
+    int cost = tf_cost(tf_supply_top(g, pid, supply));
     for (int other = 0; other < g->player_count; other++)
-        if (tf_opposes(g, other, pid) && tf_ops(g, other)->buy_surcharge)
+        if (tf_ops(g, other)->buy_surcharge && tf_opposes(g, other, pid))
             cost += tf_ops(g, other)->buy_surcharge(g, other, pid, supply);
     return cost;
+}
+
+bool tf_can_buy(const game* g, int pid, int supply) {
+    tf_card top = tf_supply_top(g, pid, supply);
+    int energy = g->players[pid].energy;
+    return top != TF_NO_CARD && tf_cost(top) <= energy && tf_supply_cost(g, pid, supply) <= energy;
 }
 
 void tf_unlock(game* g, int pid, tf_card card) {
@@ -38,14 +42,14 @@ void tf_unlock(game* g, int pid, tf_card card) {
 tf_card tf_take_skill(game* g, int pid, enum tf_slot slot) {
     tf_pile* pile = &g->players[pid].skills[slot];
     tf_card card = tf_take_top(pile);
-    while (pile->size > 0 && tf_info(pile->at[pile->size - 1])->type == TF_CARD_METAMORPHOSIS)
+    while (pile->size > 0 && tf_is_type(pile->at[pile->size - 1], TF_TYPE(TF_CARD_METAMORPHOSIS)))
         tf_unlock(g, pid, tf_take_top(pile));
     return card;
 }
 
 int tf_supply_of(const game* g, int pid, tf_card card) {
     if (card >= 1 && card <= TF_BASIC_CARDS) return card;
-    if (tf_is_skill(card) && tf_info(card)->owner == g->players[pid].character) return -(int)tf_skill_slot(card) - 1;
+    if (tf_is_skill(card) && tf_owner(card) == g->players[pid].character) return -(int)tf_skill_slot(card) - 1;
     return 0;
 }
 

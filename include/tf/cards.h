@@ -61,4 +61,22 @@ extern const tf_card_info tf_card_table[TF_CARD_COUNT];
 
 static inline const tf_card_info* tf_info(tf_card card) { return &tf_card_table[card]; }
 
+// What the rules ask about cards all the time, packed into one number for each
+// card: a bit for its type, then its level, cost and owner. Types are bits so
+// that several of them can be asked about at once.
+#define TF_TYPE(type) (1u << (type))
+#define TF_TRAITS(type, level, cost, owner) \
+    (TF_TYPE(type) | (uint32_t)(level) << 16 | (uint32_t)(cost) << 20 | (uint32_t)(owner) << 24)
+
+extern const uint32_t tf_card_traits[TF_CARD_COUNT];
+
+enum {
+    TF_SKILL_TYPES = TF_TYPE(TF_CARD_SKILL_ATTACK) | TF_TYPE(TF_CARD_SKILL_DEFENSE) | TF_TYPE(TF_CARD_SKILL_MOVE),
+};
+
+static inline bool tf_is_type(tf_card card, uint32_t types) { return (tf_card_traits[card] & types) != 0; }
+static inline int tf_level(tf_card card) { return (int)(tf_card_traits[card] >> 16 & 15); }
+static inline int tf_cost(tf_card card) { return (int)(tf_card_traits[card] >> 20 & 15); }
+static inline int tf_owner(tf_card card) { return (int)(tf_card_traits[card] >> 24); }
+
 #endif

@@ -224,6 +224,7 @@ void tf_choose_erase_supply(game* g, tf_step step, int32_t value) {
         g->use.bonus = (int16_t)(g->use.bonus + found * (find_token(g, me, value, true) >= 0 ? 2 : 1));
         return;
     }
+    tf_settle(&target->deck);
     for (int i = target->deck.size - 1; i >= 0; i--) {
         if (supply_of(g, enemy, target->deck.at[i]) != value) continue;
         tf_to_discard(g, enemy, tf_take(&target->deck, i));

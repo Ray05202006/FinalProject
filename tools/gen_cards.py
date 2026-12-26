@@ -79,6 +79,10 @@ def render(rows):
     for row in rows:
         table += (f"    [{row['identifier']}] = {{{quote(row['name'])}, {quote(row['text'])}, {row['kind']}, "
                   f"{row['level']}, {row['cost']}, {row['owner']}, {row['copies']}, {row['range']}, {row['range_grows']}}},\n")
+    table += "};\n\nconst uint32_t tf_card_traits[TF_CARD_COUNT] = {\n"
+    table += "    [TF_NO_CARD] = TF_TRAITS(TF_CARD_NONE, 0, 0, TF_NO_CHARACTER),\n"
+    for row in rows:
+        table += f"    [{row['identifier']}] = TF_TRAITS({row['kind']}, {row['level']}, {row['cost']}, {row['owner']}),\n"
     table += "};\n"
     return {IDS: ids, TABLE: table}
 

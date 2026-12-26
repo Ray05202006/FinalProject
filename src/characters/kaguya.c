@@ -22,13 +22,13 @@ static bool untouchable(const game* g, int me) { return g->players[me].kaguya.un
 // Once each turn a defense card counts as an attack card of its level.
 static int basic_level(const game* g, int me, tf_card card, enum tf_slot slot) {
     const player* p = &g->players[me];
-    bool fits = slot == TF_ATTACK && tf_info(card)->type == TF_CARD_DEFENSE && g->turn_player == me &&
+    bool fits = slot == TF_ATTACK && tf_is_type(card, TF_TYPE(TF_CARD_DEFENSE)) && g->turn_player == me &&
                 !p->kaguya.judged && tf_metas(p, MOMENT_OF_PUNISHMENT);
-    return fits ? tf_info(card)->level : -1;
+    return fits ? tf_level(card) : -1;
 }
 
 static void played_basic(game* g, int me, tf_card card, enum tf_slot slot) {
-    if (slot == TF_ATTACK && tf_info(card)->type == TF_CARD_DEFENSE) g->players[me].kaguya.judged = true;
+    if (slot == TF_ATTACK && tf_is_type(card, TF_TYPE(TF_CARD_DEFENSE))) g->players[me].kaguya.judged = true;
 }
 
 // Defense cards on top of the deck go to the hand; the rest wait for a decision.
@@ -37,7 +37,7 @@ static void reveal(game* g, int me, int count) {
     for (int i = 0; i < count && tf_ready_deck(g, me); i++) {
         tf_card card = tf_take_top(&p->deck);
         tf_log(g, "輝夜姬展示 %s", tf_info(card)->name);
-        tf_push(tf_info(card)->type == TF_CARD_DEFENSE ? &p->hand : &g->revealed, card);
+        tf_push(tf_is_type(card, TF_TYPE(TF_CARD_DEFENSE)) ? &p->hand : &g->revealed, card);
     }
     tf_then(g, TF_STACK_REVEALED, me, me, 0, 0);
 }
@@ -61,7 +61,7 @@ static void skill(game* g, int me, const tf_use* use) {
 // All of them mean an enemy in her own lane.
 static void lasting(game* g, int me, tf_lasting effect) {
     if (!tf_same_lane(g, me, tf_enemy(g, me))) return;
-    int enemy = tf_enemy(g, me), level = tf_info(effect.card)->level;
+    int enemy = tf_enemy(g, me), level = tf_level(effect.card);
     if (effect.card == DESTINED_JUDGMENT) {
         tf_lose_life(g, enemy, g->players[me].defense - g->players[enemy].defense);
     } else if (effect.card == RESTLESS_BLOOD) {

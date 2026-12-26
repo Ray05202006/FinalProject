@@ -72,7 +72,7 @@ static bool awakened(const game* g, int me) { return tf_metas(&g->players[me], A
 
 static int basic_level(const game* g, int me, tf_card card, enum tf_slot slot) {
     bool fits = awakened(g, me) && tf_is_skill(card) && tf_skill_slot(card) == slot && tf_info(card)->owner == TF_MERMAID;
-    return fits ? tf_info(card)->level : -1;
+    return fits ? tf_level(card) : -1;
 }
 
 static bool reaches_relic(const game* g, int me, int cell) {

@@ -29,6 +29,11 @@ enum {
 
 // The top of a deck or supply is its last card.
 typedef struct {
+    // In a plan (see tf_plan) a shuffled pile is put in order only as far as its
+    // cards are taken. The lowest `loose` cards still wait for that, and rng is
+    // where their random numbers go on. Anywhere else loose is 0.
+    uint64_t rng;
+    uint16_t loose;
     uint16_t size;
     tf_card at[TF_PILE_CAPACITY];
 } tf_pile;
@@ -52,21 +57,12 @@ typedef struct {
     uint8_t energy;
     uint8_t ultimate_gate;
     bool ultimate_taken;
-
-    tf_pile hand, deck, discard, play;
-    tf_pile metamorphosis;
-    tf_pile skills[TF_SLOT_COUNT];
-    tf_pile ultimates;
-    tf_lasting lasting[TF_MAX_LASTING];
     uint8_t lasting_count;
 
     struct {
         tf_card cache[TF_CACHES];
         bool filled[TF_CACHES];           // stored something this turn
     } red_hood;
-    struct {
-        tf_pile poison;
-    } snow_white;
     struct {
         uint8_t tokens;
         bool awake;
@@ -112,6 +108,17 @@ typedef struct {
         uint8_t token_count;
         bool opened;
     } scheherazade;
+
+    // tf_copy copies everything above as one block, and of what follows only the
+    // part that is in use.
+    tf_lasting lasting[TF_MAX_LASTING];
+    tf_pile hand, deck, discard, play;
+    tf_pile metamorphosis;
+    tf_pile skills[TF_SLOT_COUNT];
+    tf_pile ultimates;
+    struct {
+        tf_pile poison;
+    } snow_white;
 } player;
 
 enum tf_use_kind { TF_USE_NONE, TF_USE_ACTION, TF_USE_SKILL, TF_USE_ULTIMATE };
@@ -147,26 +154,28 @@ typedef struct game {
     int8_t winner;         // winning team, or -1
     int8_t last_fallen;    // player who was defeated last, or -1
     bool acted;            // focusing is only possible before anything else
-
-    player players[TF_MAX_PLAYERS];
+    bool is_plan;          // made by tf_plan
     uint8_t supply[TF_BASIC_CARDS + 1];  // copies left of basic card 1..10
-    tf_pile removed;
-    tf_pile revealed;      // cards lifted from a deck while someone decides about them
-    tf_pile shown;         // cards shown from a hand; the cards themselves stay there
 
     bool relics;           // whether the relic mode is on
     bool relic_used;       // once each turn
     tf_card relic[TF_MAX_CELLS];  // lies beside the cell, for both lanes
-    tf_pile relic_deck, relic_discard;
 
     tf_use use;
     tf_use previous;       // the action or skill used just before, if nothing else happened since
     int16_t incoming;      // damage that is still being answered
 
-    tf_step steps[TF_MAX_STEPS];  // what remains to be done, next step last
+    const tf_listener* listener;  // NULL when nobody reads the log
     uint16_t step_count;
 
-    const tf_listener* listener;  // NULL when nobody reads the log
+    // tf_copy copies everything above as one block, and of what follows only the
+    // part that is in use.
+    tf_step steps[TF_MAX_STEPS];  // what remains to be done, next step last
+    tf_pile revealed;      // cards lifted from a deck while someone decides about them
+    tf_pile shown;         // cards shown from a hand; the cards themselves stay there
+    tf_pile removed;
+    tf_pile relic_deck, relic_discard;
+    player players[TF_MAX_PLAYERS];
 } game;
 
 // Supplies are numbered like the values of the buy decision: 1..10 for the

@@ -7,11 +7,7 @@ void tf_refill_relics(game* g) {
     if (!g->relics) return;
     for (int cell = 0; cell < g->cells; cell++) {
         if (g->relic[cell] != TF_NO_CARD) continue;
-        if (g->relic_deck.size == 0) {
-            g->relic_deck = g->relic_discard;
-            g->relic_discard.size = 0;
-            tf_shuffle(g, &g->relic_deck);
-        }
+        if (g->relic_deck.size == 0) tf_reshuffle(g, &g->relic_deck, &g->relic_discard);
         g->relic[cell] = tf_take_top(&g->relic_deck);
     }
 }
@@ -47,7 +43,7 @@ static tf_card wand_basic(tf_card skill) { return (tf_card)(CARD_ATTACK_1 + tf_s
 static bool can_give(const game* g, int pid, int cell, int hand_index) {
     tf_card card = g->players[pid].hand.at[hand_index];
     if (!tf_is_skill(card)) return false;
-    if (g->relic[cell] != CARD_RELIC_WAND || tf_info(card)->owner != g->players[pid].character) return true;
+    if (g->relic[cell] != CARD_RELIC_WAND || tf_owner(card) != g->players[pid].character) return true;
     return tf_skill_reaches(g, pid, hand_index, tf_basic_value(g, pid, wand_basic(card), tf_skill_slot(card)));
 }
 
@@ -61,12 +57,13 @@ static bool can_trigger(const game* g, int pid, int cell) {
 bool tf_can_use_relic(const game* g, int pid) {
     const character_ops* ops = tf_ops(g, pid);
     if (!g->relics || g->relic_used || (ops->skills_are_basics && ops->skills_are_basics(g, pid))) return false;
+    if (!ops->reaches_relic) return can_trigger(g, pid, g->players[pid].cell);
     for (int cell = 0; cell < g->cells; cell++)
         if (can_trigger(g, pid, cell)) return true;
     return false;
 }
 
-static bool is_skill_or_ultimate(tf_card card) { return tf_is_skill(card) || tf_info(card)->type == TF_CARD_ULTIMATE; }
+static bool is_skill_or_ultimate(tf_card card) { return tf_is_skill(card) || tf_is_type(card, TF_TYPE(TF_CARD_ULTIMATE)); }
 
 // The wanted cards among the top ones go to the hand, the others to the discard pile.
 static void show_top_cards(game* g, int pid, int count, bool (*is_wanted)(tf_card card)) {
@@ -187,11 +184,12 @@ void tf_choose_trim(game* g, tf_step step, int32_t value) {
 // the player. a: highest level
 bool tf_legal_seek(const game* g, tf_step step, int32_t value) {
     tf_card card = (tf_card)value;
-    return value == 0 || ((tf_is_basic(card) || tf_is_skill(card)) && tf_info(card)->level <= step.a &&
+    return value == 0 || ((tf_is_basic(card) || tf_is_skill(card)) && tf_level(card) <= step.a &&
                           tf_count(&g->players[step.player].deck, card) > 0);
 }
 void tf_choose_seek(game* g, tf_step step, int32_t value) {
     player* p = &g->players[step.player];
+    tf_settle(&p->deck);
     for (int i = 0; value > 0 && i < p->deck.size; i++) {
         if (p->deck.at[i] != value) continue;
         tf_push(&p->hand, tf_take(&p->deck, i));
@@ -226,7 +224,7 @@ bool tf_legal_relic_recall(const game* g, tf_step step, int32_t value) {
     const tf_pile* discard = &g->players[step.player].discard;
     if (value == 0) return true;
     return value <= discard->size && tf_is_basic(discard->at[value - 1]) &&
-           tf_info(discard->at[value - 1])->level <= step.a;
+           tf_level(discard->at[value - 1]) <= step.a;
 }
 void tf_choose_relic_recall(game* g, tf_step step, int32_t value) {
     if (value == 0) return;

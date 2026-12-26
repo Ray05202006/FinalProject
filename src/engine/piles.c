@@ -3,62 +3,66 @@
 
 #include "rules.h"
 
-// splitmix64
-uint32_t tf_random(game* g, uint32_t bound) {
-    uint64_t z = (g->rng += 0x9E3779B97F4A7C15ULL);
-    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ULL;
-    z = (z ^ (z >> 27)) * 0x94D049BB133111EBULL;
-    return (uint32_t)(((z ^ (z >> 31)) >> 32) * bound >> 32);
-}
-
-void tf_push(tf_pile* pile, tf_card card) {
-    if (pile->size >= TF_PILE_CAPACITY) abort();
-    pile->at[pile->size++] = card;
-}
-
-tf_card tf_take(tf_pile* pile, int index) {
-    if (index < 0 || index >= pile->size) abort();
-    tf_card card = pile->at[index];
-    memmove(&pile->at[index], &pile->at[index + 1], (size_t)(pile->size - index - 1) * sizeof(pile->at[0]));
-    pile->size--;
-    return card;
-}
-
-tf_card tf_take_top(tf_pile* pile) { return tf_take(pile, pile->size - 1); }
-
 int tf_count(const tf_pile* pile, tf_card card) {
     int count = 0;
     for (int i = 0; i < pile->size; i++) count += pile->at[i] == card;
     return count;
 }
 
-void tf_shuffle(game* g, tf_pile* pile) {
-    for (int i = pile->size - 1; i > 0; i--) {
-        int j = (int)tf_random(g, (uint32_t)i + 1);
+void tf_copy_pile(tf_pile* copy, const tf_pile* pile) {
+    enum { FIRST = 32 - offsetof(tf_pile, at) };  // nearly every pile fits into the first 32 bytes
+    memcpy(copy, pile, 32);
+    if (pile->size > FIRST) memcpy(&copy->at[FIRST], &pile->at[FIRST], (size_t)(pile->size - FIRST));
+}
+
+// ---------------------------------------------------------------- shuffling
+
+// The shuffle settles one place after the other, beginning with the top. So the
+// top cards of a loose pile are known before anything has to be done for the rest.
+void tf_settle_top(tf_pile* pile) {
+    int i = pile->loose - 1, j = (int)tf_next_random(&pile->rng, (uint32_t)pile->loose);
+    tf_card card = pile->at[i];
+    pile->at[i] = pile->at[j];
+    pile->at[j] = card;
+    pile->loose = (uint16_t)(i > 1 ? i : 0);
+}
+
+void tf_settle(tf_pile* pile) {
+    uint64_t rng = pile->rng;
+    for (int i = pile->loose - 1; i > 0; i--) {
+        int j = (int)tf_next_random(&rng, (uint32_t)i + 1);
         tf_card card = pile->at[i];
         pile->at[i] = pile->at[j];
         pile->at[j] = card;
     }
+    pile->loose = 0;
+}
+
+void tf_shuffle(game* g, tf_pile* pile) {
+    tf_settle(pile);
+    if (pile->size < 2) return;
+    pile->loose = pile->size;
+    pile->rng = g->rng;
+    tf_skip_random(g, pile->size - 1);
+    if (!g->is_plan) tf_settle(pile);
+}
+
+// An empty pile takes over the cards of another one, shuffled.
+void tf_reshuffle(game* g, tf_pile* pile, tf_pile* from) {
+    pile->size = from->size;
+    memcpy(pile->at, from->at, from->size);
+    from->size = 0;
+    tf_shuffle(g, pile);
 }
 
 tf_card tf_find_card(int character, enum tf_card_type type, int nth) {
     for (int card = 1; card < TF_CARD_COUNT; card++)
-        if (tf_info((tf_card)card)->owner == character && tf_info((tf_card)card)->type == type && nth-- == 0)
+        if (tf_owner((tf_card)card) == character && tf_is_type((tf_card)card, TF_TYPE(type)) && nth-- == 0)
             return (tf_card)card;
     return TF_NO_CARD;
 }
 
-int tf_metas(const player* p, tf_card card) { return tf_count(&p->metamorphosis, card); }
-
-bool tf_ready_deck(game* g, int pid) {
-    player* p = &g->players[pid];
-    if (p->deck.size == 0) {
-        p->deck = p->discard;
-        p->discard.size = 0;
-        tf_shuffle(g, &p->deck);
-    }
-    return p->deck.size > 0;
-}
+// ---------------------------------------------------------------- the piles of a player
 
 void tf_draw(game* g, int pid, int count) {
     player* p = &g->players[pid];
@@ -69,6 +73,7 @@ void tf_draw(game* g, int pid, int count) {
 
 static void put_in_discard(game* g, int pid, tf_card card, bool from_hand) {
     tf_push(&g->players[pid].discard, card);
+    if (!tf_is_type(card, TF_REACTIVE_TYPES)) return;
     for (int other = 0; other < g->player_count; other++)
         if (tf_opposes(g, other, pid) && tf_ops(g, other)->enemy_discarded)
             tf_ops(g, other)->enemy_discarded(g, other, pid, card, from_hand);
@@ -82,10 +87,16 @@ void tf_discard_hand_card(game* g, int pid, int index) {
     put_in_discard(g, pid, card, true);
 }
 
-void tf_discard_hand(game* g, int pid) {
-    player* p = &g->players[pid];
-    while (p->hand.size > 0) put_in_discard(g, pid, tf_take(&p->hand, 0), true);
+static void discard_all(game* g, int pid, tf_pile* pile, bool from_hand) {
+    if (!(tf_types_in(pile) & TF_REACTIVE_TYPES)) {
+        tf_move_all(&g->players[pid].discard, pile);
+        return;
+    }
+    while (pile->size > 0) put_in_discard(g, pid, tf_take(pile, 0), from_hand);
 }
+
+void tf_discard_hand(game* g, int pid) { discard_all(g, pid, &g->players[pid].hand, true); }
+void tf_discard_play(game* g, int pid) { discard_all(g, pid, &g->players[pid].play, false); }
 
 void tf_mill(game* g, int pid, int count) {
     player* p = &g->players[pid];
@@ -100,6 +111,7 @@ void tf_remove_card(game* g, tf_card card) { tf_push(&g->removed, card); }
 
 static int take_all(tf_pile* pile, tf_card card) {
     int taken = 0;
+    tf_settle(pile);
     for (int i = pile->size - 1; i >= 0; i--) {
         if (pile->at[i] != card) continue;
         tf_take(pile, i);
@@ -119,17 +131,6 @@ int tf_confiscate(game* g, int pid, tf_card card) {
         taken++;
     }
     return taken + (tf_ops(g, pid)->give_up ? tf_ops(g, pid)->give_up(g, pid, card) : 0);
-}
-
-tf_card tf_card_at(const player* p, int32_t value) {
-    const tf_pile* pile = value > 0 ? &p->hand : &p->discard;
-    int index = (value > 0 ? value : -value) - 1;
-    return index >= 0 && index < pile->size ? pile->at[index] : TF_NO_CARD;
-}
-
-bool tf_can_remove(const player* p, int32_t value) {
-    int type = tf_info(tf_card_at(p, value))->type;
-    return type != TF_CARD_NONE && type != TF_CARD_MATCH;
 }
 
 tf_card tf_take_card_at(player* p, int32_t value) {

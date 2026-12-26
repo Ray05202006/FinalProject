@@ -1,6 +1,9 @@
 #ifndef TF_RULES_H
 #define TF_RULES_H
 
+#include <stdlib.h>
+#include <string.h>
+
 #include "tf/engine.h"
 
 // What the parts of the engine share with each other. Nothing outside
@@ -15,14 +18,22 @@ static inline int tf_max(int a, int b) { return a > b ? a : b; }
 
 // Schedules a step to run after the current one. Steps scheduled by one handler
 // run in the order in which it scheduled them.
-void tf_then(game* g, enum tf_step_kind kind, int pid, int a, int b, int c);
-void tf_log(game* g, const char* format, ...) __attribute__((format(printf, 2, 3)));
+static inline void tf_then(game* g, enum tf_step_kind kind, int pid, int a, int b, int c) {
+    if (g->step_count >= TF_MAX_STEPS) abort();
+    g->steps[g->step_count++] = (tf_step){(uint8_t)kind, (int8_t)pid, (int16_t)a, (int16_t)b, (int16_t)c};
+}
+
+void tf_write_log(game* g, const char* format, ...) __attribute__((format(printf, 2, 3)));
+// Does not even look at its arguments when nobody reads the log.
+#define tf_log(g, ...) ((g)->listener ? tf_write_log(g, __VA_ARGS__) : (void)0)
 
 #define TF_DECLARE_DECISION(NAME, name, choice, low, high, prompt) \
     bool tf_legal_##name(const game* g, tf_step step, int32_t value); \
     void tf_choose_##name(game* g, tf_step step, int32_t value);
 #define TF_DECLARE_AUTOMATIC(NAME, name) void tf_run_##name(game* g, tf_step step);
 TF_DECISIONS(TF_DECLARE_DECISION)
+// All legal values of the menu in one go. Every other decision is asked value by value.
+int tf_list_menu(const game* g, tf_step step, int32_t* out, int cap);
 TF_AUTOMATIC(TF_DECLARE_AUTOMATIC)
 
 // ---------------------------------------------------------------- characters
@@ -119,59 +130,164 @@ void tf_offer(game* g, int pid, tf_card card, int x);
 // Whether the other player is an opponent who is still in the game.
 bool tf_opposes(const game* g, int other, int pid);
 
+// ---------------------------------------------------------------- random numbers
+
+// splitmix64. The state counts up by the same number each time, so that skipping
+// random numbers is a multiplication.
+#define TF_RANDOM_STEP 0x9E3779B97F4A7C15ULL
+
+static inline uint32_t tf_next_random(uint64_t* rng, uint32_t bound) {
+    uint64_t z = (*rng += TF_RANDOM_STEP);
+    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ULL;
+    z = (z ^ (z >> 27)) * 0x94D049BB133111EBULL;
+    return (uint32_t)(((z ^ (z >> 31)) >> 32) * bound >> 32);
+}
+static inline uint32_t tf_random(game* g, uint32_t bound) { return tf_next_random(&g->rng, bound); }
+static inline void tf_skip_random(game* g, int count) { g->rng += (uint64_t)count * TF_RANDOM_STEP; }
+
 // ---------------------------------------------------------------- piles
 
-uint32_t tf_random(game* g, uint32_t bound);
-void tf_push(tf_pile* pile, tf_card card);
-tf_card tf_take(tf_pile* pile, int index);
-tf_card tf_take_top(tf_pile* pile);
+enum {
+    // Every card that does something when it is used or discarded.
+    TF_REACTIVE_TYPES = TF_TYPE(TF_CARD_POISON) | TF_TYPE(TF_CARD_MATCH),
+};
+
 int tf_count(const tf_pile* pile, tf_card card);
+// Copies the part of a pile that is in use.
+void tf_copy_pile(tf_pile* copy, const tf_pile* pile);
 void tf_shuffle(game* g, tf_pile* pile);
+void tf_reshuffle(game* g, tf_pile* pile, tf_pile* from);
+// Puts the top card, or every card, of a loose pile in its place. Taking a card
+// does this by itself; only code that looks at a deck has to ask for it.
+void tf_settle_top(tf_pile* pile);
+void tf_settle(tf_pile* pile);
+
+static inline void tf_push(tf_pile* pile, tf_card card) {
+    if (pile->size >= TF_PILE_CAPACITY) abort();
+    pile->at[pile->size++] = card;
+}
+
+static inline tf_card tf_take_top(tf_pile* pile) {
+    if (pile->size == 0) abort();
+    if (pile->loose == pile->size) tf_settle_top(pile);
+    return pile->at[--pile->size];
+}
+
+static inline tf_card tf_take(tf_pile* pile, int index) {
+    if (index < 0 || index >= pile->size) abort();
+    if (index < pile->loose) tf_settle(pile);
+    tf_card card = pile->at[index];
+    int behind = --pile->size - index;
+    tf_card* place = &pile->at[index];
+    if (behind <= 8 && index < TF_PILE_CAPACITY - 8) memmove(place, place + 1, 8);
+    else memmove(place, place + 1, (size_t)behind);
+    return card;
+}
+
+static inline void tf_move_all(tf_pile* to, tf_pile* from) {
+    if (to->size + from->size > TF_PILE_CAPACITY) abort();
+    memcpy(&to->at[to->size], from->at, from->size);
+    to->size = (uint16_t)(to->size + from->size);
+    from->size = 0;
+}
+
+// The types of all cards in a pile, one bit for each.
+static inline uint32_t tf_types_in(const tf_pile* pile) {
+    uint32_t types = 0;
+    for (int i = 0; i < pile->size; i++) types |= tf_card_traits[pile->at[i]];
+    return types & 0xFFFF;
+}
 
 // The nth card of a type that belongs to the character, counted from 0, or TF_NO_CARD.
 tf_card tf_find_card(int character, enum tf_card_type type, int nth);
-int tf_metas(const player* p, tf_card card);
+static inline int tf_metas(const player* p, tf_card card) { return tf_count(&p->metamorphosis, card); }
 // Turns an empty deck into the shuffled discard pile. Returns whether there is a card.
-bool tf_ready_deck(game* g, int pid);
+static inline bool tf_ready_deck(game* g, int pid) {
+    player* p = &g->players[pid];
+    if (p->deck.size == 0) tf_reshuffle(g, &p->deck, &p->discard);
+    return p->deck.size > 0;
+}
 void tf_draw(game* g, int pid, int count);
 // Every way into a discard pile goes through here, because poison and matches react to it.
 void tf_to_discard(game* g, int pid, tf_card card);
 void tf_discard_hand_card(game* g, int pid, int index);
 void tf_discard_hand(game* g, int pid);
+void tf_discard_play(game* g, int pid);
 void tf_mill(game* g, int pid, int count);
 void tf_remove_card(game* g, tf_card card);
 // Takes every copy of a card away from a player, wherever it is; returns how many.
 int tf_confiscate(game* g, int pid, tf_card card);
 
 // Values of TF_CHOICE_CARD: hand card n or discard card -n.
-tf_card tf_card_at(const player* p, int32_t value);
+static inline tf_card tf_card_at(const player* p, int32_t value) {
+    const tf_pile* pile = value > 0 ? &p->hand : &p->discard;
+    int index = (value > 0 ? value : -value) - 1;
+    return index >= 0 && index < pile->size ? pile->at[index] : TF_NO_CARD;
+}
 tf_card tf_take_card_at(player* p, int32_t value);
 // Whether there is such a card and an effect may remove it from the game. Matches stay.
-bool tf_can_remove(const player* p, int32_t value);
+enum { TF_REMOVABLE_TYPES = 0xFFFF & ~(TF_TYPE(TF_CARD_NONE) | TF_TYPE(TF_CARD_MATCH)) };
+static inline bool tf_can_remove(const player* p, int32_t value) {
+    return tf_is_type(tf_card_at(p, value), TF_REMOVABLE_TYPES);
+}
 
 // ---------------------------------------------------------------- supplies
 
 tf_card tf_take_skill(game* g, int pid, enum tf_slot slot);
 void tf_unlock(game* g, int pid, tf_card card);
+// Whether something is left that the player can pay for.
+bool tf_can_buy(const game* g, int pid, int supply);
 // The supply of a player's enemies' or own cards that a card came from, or 0.
 int tf_supply_of(const game* g, int pid, tf_card card);
-bool tf_is_supply(int supply);
 
 // ---------------------------------------------------------------- cards in use
 
-bool tf_is_skill(tf_card card);
-bool tf_is_basic(tf_card card);
-enum tf_slot tf_skill_slot(tf_card skill);
+static inline bool tf_is_skill(tf_card card) { return tf_is_type(card, TF_SKILL_TYPES); }
+static inline bool tf_is_basic(tf_card card) { return card >= 1 && card <= TF_BASIC_CARDS; }
+static inline enum tf_slot tf_skill_slot(tf_card skill) {
+    return tf_is_type(skill, TF_TYPE(TF_CARD_SKILL_ATTACK))    ? TF_ATTACK
+           : tf_is_type(skill, TF_TYPE(TF_CARD_SKILL_DEFENSE)) ? TF_DEFENSE
+                                                               : TF_MOVE;
+}
+
+// The types that fit into a slot wherever they are played.
+static inline uint32_t tf_slot_types(enum tf_slot slot) {
+    return TF_TYPE(TF_CARD_ATTACK + (int)slot) | TF_TYPE(TF_CARD_GENERAL);
+}
+bool tf_match_fits(const game* g, tf_card match, enum tf_slot slot);
 // Whether the card is of the slot's type, or a general card or a match in its place.
-bool tf_fits(const game* g, tf_card card, enum tf_slot slot);
+static inline bool tf_fits(const game* g, tf_card card, enum tf_slot slot) {
+    if (tf_is_type(card, tf_slot_types(slot))) return true;
+    return tf_is_type(card, TF_TYPE(TF_CARD_MATCH)) && tf_match_fits(g, card, slot);
+}
 // The same for a value that means a hand card.
-bool tf_hand_fits(const game* g, int pid, int32_t value, enum tf_slot slot);
+static inline bool tf_hand_fits(const game* g, int pid, int32_t value, enum tf_slot slot) {
+    const tf_pile* hand = &g->players[pid].hand;
+    return value >= 1 && value <= hand->size && tf_fits(g, hand->at[value - 1], slot);
+}
+
+// Level of a card played in the slot, or -1 when it cannot be played there.
+static inline int tf_basic_level(const game* g, int pid, tf_card card, enum tf_slot slot) {
+    if (tf_fits(g, card, slot)) return tf_level(card);
+    const character_ops* ops = tf_ops(g, pid);
+    return ops->basic_level ? ops->basic_level(g, pid, card, slot) : -1;
+}
 // Value of a card played in the slot, or -1 when it cannot be played there.
-int tf_basic_value(const game* g, int pid, tf_card card, enum tf_slot slot);
+static inline int tf_basic_value(const game* g, int pid, tf_card card, enum tf_slot slot) {
+    const character_ops* ops = tf_ops(g, pid);
+    int level = tf_basic_level(g, pid, card, slot);
+    if (level <= 0) return level;
+    return tf_max(0, level + (ops->basic_bonus ? ops->basic_bonus(g, pid, slot) : 0));
+}
 int tf_basic_energy(const game* g, int pid, tf_card card, enum tf_slot slot);
 bool tf_has_basic(const game* g, int pid, enum tf_slot slot);
-bool tf_can_bleed(const game* g, int pid, int level);
-bool tf_can_skip_basic(const game* g, int pid);
+
+static inline bool tf_can_bleed(const game* g, int pid, int level) {
+    return tf_ops(g, pid)->can_bleed && tf_ops(g, pid)->can_bleed(g, pid, level);
+}
+static inline bool tf_can_skip_basic(const game* g, int pid) {
+    return tf_ops(g, pid)->can_skip_basic && tf_ops(g, pid)->can_skip_basic(g, pid);
+}
 // Whether the enemy is close enough for the skill at the hand index when the basic
 // card played with it is worth o.
 bool tf_skill_reaches(const game* g, int pid, int skill_index, int o);

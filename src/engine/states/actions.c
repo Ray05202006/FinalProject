@@ -27,41 +27,36 @@ static bool in_hand(const player* p, int32_t value) { return value > 0 && value 
 static bool is_usable_skill(const game* g, int pid, int index) {
     const character_ops* ops = tf_ops(g, pid);
     tf_card card = g->players[pid].hand.at[index];
-    return tf_is_skill(card) && tf_info(card)->owner == g->players[pid].character &&
+    return tf_is_skill(card) && tf_owner(card) == g->players[pid].character &&
            !(ops->skills_are_basics && ops->skills_are_basics(g, pid)) && tf_can_pay(g, pid, index);
 }
 
 static bool is_usable_ultimate(const game* g, int pid, int index) {
     tf_card card = g->players[pid].hand.at[index];
     const character_ops* ops = tf_ops(g, pid);
-    return tf_info(card)->type == TF_CARD_ULTIMATE && tf_info(card)->owner == g->players[pid].character &&
+    return tf_is_type(card, TF_TYPE(TF_CARD_ULTIMATE)) && tf_owner(card) == g->players[pid].character &&
            (tf_info(card)->range == TF_ANY_RANGE || tf_in_range(g, pid, tf_info(card)->range)) &&
            (!ops->can_use_ultimate || ops->can_use_ultimate(g, pid, card));
 }
 
 static bool is_poison(const game* g, int pid, int index) {
-    return tf_info(g->players[pid].hand.at[index])->type == TF_CARD_POISON;
-}
-
-static bool has_removable_card(const player* p) {
-    for (int i = -p->discard.size; i <= p->hand.size; i++)
-        if (tf_can_remove(p, i)) return true;
-    return false;
+    return tf_is_type(g->players[pid].hand.at[index], TF_TYPE(TF_CARD_POISON));
 }
 
 static bool is_step(const game* g, int pid, int index) {
     return tf_fits(g, g->players[pid].hand.at[index], TF_MOVE);
 }
 
-static bool can_buy_from(const game* g, int pid, int supply) {
-    return tf_is_supply(supply) && tf_supply_left(g, pid, supply) > 0 &&
-           tf_supply_cost(g, pid, supply) <= g->players[pid].energy;
-}
-
 static bool can_use_meta(const game* g, int pid, int index) {
     const character_ops* ops = tf_ops(g, pid);
     return index < g->players[pid].metamorphosis.size && ops->can_use_metamorphosis &&
            ops->can_use_metamorphosis(g, pid, index);
+}
+
+static bool has_any(const tf_pile* pile, uint32_t types) {
+    for (int i = 0; i < pile->size; i++)
+        if (tf_is_type(pile->at[i], types)) return true;
+    return false;
 }
 
 // Anything but an action or a skill breaks the link to the one before it.
@@ -72,34 +67,67 @@ void tf_did_something_else(game* g) {
 
 // ---------------------------------------------------------------- menu
 
-bool tf_legal_menu(const game* g, tf_step step, int32_t value) {
-    int pid = step.player;
+// held: the types of the hand cards, which rule out most of the menu at once
+static inline __attribute__((always_inline)) bool allows(const game* g, int pid, uint32_t held, enum menu_action action) {
     const player* p = &g->players[pid];
-    switch ((enum menu_action)value) {
-        case MENU_FOCUS: return !g->acted && has_removable_card(p);
+    const character_ops* ops = tf_ops(g, pid);
+    switch (action) {
+        case MENU_FOCUS:
+            return !g->acted && ((held & TF_REMOVABLE_TYPES) || has_any(&p->discard, TF_REMOVABLE_TYPES));
         case MENU_ATTACK:
         case MENU_DEFEND:
         case MENU_MOVE: {
-            enum tf_slot slot = (enum tf_slot)(value - MENU_ATTACK);
-            return tf_action_reaches(g, pid, slot) && (tf_has_basic(g, pid, slot) || tf_can_bleed(g, pid, 1));
+            enum tf_slot slot = (enum tf_slot)(action - MENU_ATTACK);
+            return tf_action_reaches(g, pid, slot) &&
+                   ((held & tf_slot_types(slot)) || tf_has_basic(g, pid, slot) || tf_can_bleed(g, pid, 1));
         }
-        case MENU_SKILL: return hand_has(g, pid, is_usable_skill);
-        case MENU_ULTIMATE: return hand_has(g, pid, is_usable_ultimate);
+        case MENU_SKILL: return (held & TF_SKILL_TYPES) && hand_has(g, pid, is_usable_skill);
+        case MENU_ULTIMATE: return (held & TF_TYPE(TF_CARD_ULTIMATE)) && hand_has(g, pid, is_usable_ultimate);
         case MENU_BUY:
-            for (int supply = TF_SUPPLY_FIRST; supply <= TF_SUPPLY_LAST; supply++)
-                if (can_buy_from(g, pid, supply)) return true;
+            for (int supply = TF_SUPPLY_LAST; supply >= TF_SUPPLY_FIRST; supply--)
+                if (supply != 0 && tf_can_buy(g, pid, supply)) return true;
             return false;
         case MENU_METAMORPHOSIS:
-            for (int i = 0; i < p->metamorphosis.size; i++)
+            for (int i = 0; ops->can_use_metamorphosis && i < p->metamorphosis.size; i++)
                 if (can_use_meta(g, pid, i)) return true;
             return false;
-        case MENU_CHARACTER: return tf_ops(g, pid)->can_act && tf_ops(g, pid)->can_act(g, pid);
-        case MENU_POISON: return hand_has(g, pid, is_poison);
+        case MENU_CHARACTER: return ops->can_act && ops->can_act(g, pid);
+        case MENU_POISON: return held & TF_TYPE(TF_CARD_POISON);
         case MENU_END_TURN: return true;
-        case MENU_RELIC: return tf_can_use_relic(g, pid);
+        case MENU_RELIC: return (held & TF_SKILL_TYPES) && tf_can_use_relic(g, pid);
         case MENU_SWITCH_LANE: return tf_can_switch_lane(g, pid) && hand_has(g, pid, is_step);
     }
     return false;
+}
+
+bool tf_legal_menu(const game* g, tf_step step, int32_t value) {
+    return allows(g, step.player, tf_types_in(&g->players[step.player].hand), (enum menu_action)value);
+}
+
+int tf_list_menu(const game* g, tf_step step, int32_t* out, int cap) {
+    int pid = step.player, count = 0;
+    uint32_t held = tf_types_in(&g->players[pid].hand);
+    int32_t all[MENU_SWITCH_LANE + 1];
+#define LIST(action)                       \
+    all[count] = action;                   \
+    count += allows(g, pid, held, action);
+    LIST(MENU_FOCUS)
+    LIST(MENU_ATTACK)
+    LIST(MENU_DEFEND)
+    LIST(MENU_MOVE)
+    LIST(MENU_SKILL)
+    LIST(MENU_ULTIMATE)
+    LIST(MENU_BUY)
+    LIST(MENU_METAMORPHOSIS)
+    LIST(MENU_CHARACTER)
+    LIST(MENU_POISON)
+    LIST(MENU_END_TURN)
+    LIST(MENU_RELIC)
+    LIST(MENU_SWITCH_LANE)
+#undef LIST
+    count = tf_min(count, cap);
+    for (int i = 0; i < count; i++) out[i] = all[i];
+    return count;
 }
 
 void tf_choose_menu(game* g, tf_step step, int32_t value) {
@@ -151,7 +179,7 @@ bool tf_legal_play_basic(const game* g, tf_step step, int32_t value) {
     const player* p = &g->players[step.player];
     if (value == 0) return true;
     if (value < 0) return tf_can_bleed(g, step.player, -value);
-    return in_hand(p, value) && tf_basic_value(g, step.player, p->hand.at[value - 1], (enum tf_slot)g->use.slot) >= 0;
+    return in_hand(p, value) && tf_basic_level(g, step.player, p->hand.at[value - 1], (enum tf_slot)g->use.slot) >= 0;
 }
 
 void tf_choose_play_basic(game* g, tf_step step, int32_t value) {
@@ -263,7 +291,7 @@ void tf_choose_take_ultimate(game* g, tf_step step, int32_t value) {
 // ---------------------------------------------------------------- the rest of the menu
 
 bool tf_legal_buy(const game* g, tf_step step, int32_t value) {
-    return value == 0 || can_buy_from(g, step.player, value);
+    return value == 0 || tf_can_buy(g, step.player, value);
 }
 
 void tf_choose_buy(game* g, tf_step step, int32_t value) {

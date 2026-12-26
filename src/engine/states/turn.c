@@ -41,15 +41,10 @@ void tf_run_start_turn(game* g, tf_step step) {
     tf_then(g, TF_MENU, pid, 0, 0, 0);
 }
 
-static void clear_play(game* g, int pid) {
-    player* p = &g->players[pid];
-    while (p->play.size > 0) tf_to_discard(g, pid, tf_take(&p->play, 0));
-}
-
 void tf_run_clean_up(game* g, tf_step step) {
     int pid = step.player;
     player* p = &g->players[pid];
-    clear_play(g, pid);
+    tf_discard_play(g, pid);
     while (p->lasting_count > 0) {
         tf_lasting ended = p->lasting[--p->lasting_count];
         tf_to_discard(g, pid, ended.card);
@@ -63,7 +58,7 @@ void tf_run_end_turn(game* g, tf_step step) {
     int pid = step.player;
     g->players[pid].energy = 0;
     tf_discard_hand(g, pid);
-    clear_play(g, pid);
+    tf_discard_play(g, pid);
     if (tf_ops(g, pid)->before_draw) tf_ops(g, pid)->before_draw(g, pid);
     for (int other = 0; other < g->player_count; other++)
         if (tf_opposes(g, other, pid) && tf_ops(g, other)->enemy_before_draw)
@@ -100,7 +95,7 @@ void tf_run_next_turn(game* g, tf_step step) {
         tf_then(g, TF_DO_START_TURN, step.player, 0, 0, 0);
         return;
     }
-    g->turn_index = (uint8_t)((g->turn_index + 1) % g->player_count);
+    g->turn_index = (uint8_t)(g->turn_index + 1 < g->player_count ? g->turn_index + 1 : 0);
     tf_then(g, TF_DO_START_TURN, player_for_seat(g, g->turn_index), 0, 0, 0);
 }
 

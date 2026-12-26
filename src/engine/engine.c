@@ -10,19 +10,15 @@ typedef struct {
     const char* prompt;
     uint8_t choice;
     int16_t low, high;
-    bool (*legal)(const game* g, tf_step step, int32_t value);
-    void (*choose)(game* g, tf_step step, int32_t value);
-    void (*run)(game* g, tf_step step);
 } step_definition;
 
 #define DEFINE_DECISION(NAME, name, choice, low, high, prompt) \
-    [TF_##NAME] = {#NAME, prompt, TF_CHOICE_##choice, low, high, tf_legal_##name, tf_choose_##name, NULL},
-#define DEFINE_AUTOMATIC(NAME, name) [TF_DO_##NAME] = {#NAME, "", 0, 0, 0, NULL, NULL, tf_run_##name},
+    [TF_##NAME] = {#NAME, prompt, TF_CHOICE_##choice, low, high},
+#define DEFINE_AUTOMATIC(NAME, name) [TF_DO_##NAME] = {#NAME, "", 0, 0, 0},
 
 static const step_definition STEPS[TF_STEP_COUNT] = {TF_DECISIONS(DEFINE_DECISION) TF_AUTOMATIC(DEFINE_AUTOMATIC)};
 
-void tf_log(game* g, const char* format, ...) {
-    if (!g->listener) return;
+void tf_write_log(game* g, const char* format, ...) {
     char text[512];
     va_list args;
     va_start(args, format);
@@ -31,12 +27,75 @@ void tf_log(game* g, const char* format, ...) {
     g->listener->write(g->listener->context, text);
 }
 
-void tf_then(game* g, enum tf_step_kind kind, int pid, int a, int b, int c) {
-    if (g->step_count >= TF_MAX_STEPS) abort();
-    g->steps[g->step_count++] = (tf_step){(uint8_t)kind, (int8_t)pid, (int16_t)a, (int16_t)b, (int16_t)c};
+static tf_step current_step(const game* g) { return g->steps[g->step_count - 1]; }
+
+// ---------------------------------------------------------------- the functions of a step
+
+static bool is_legal(const game* g, tf_step step, int32_t value) {
+    switch (step.kind) {
+#define LEGAL(NAME, name, choice, low, high, prompt) \
+    case TF_##NAME: return value >= (low) && value <= (high) && tf_legal_##name(g, step, value);
+        TF_DECISIONS(LEGAL)
+        default: return false;
+    }
 }
 
-static tf_step current_step(const game* g) { return g->steps[g->step_count - 1]; }
+static void choose(game* g, tf_step step, int32_t value) {
+    switch (step.kind) {
+#define CHOOSE(NAME, name, choice, low, high, prompt) \
+    case TF_##NAME: tf_choose_##name(g, step, value); break;
+        TF_DECISIONS(CHOOSE)
+        default: break;
+    }
+}
+
+static void run(game* g, tf_step step) {
+    switch (step.kind) {
+#define RUN(NAME, name) \
+    case TF_DO_##NAME: tf_run_##name(g, step); break;
+        TF_AUTOMATIC(RUN)
+        default: break;
+    }
+}
+
+// Values that stand for a card or a cell are only worth asking about when there
+// is one with that number.
+static inline int highest(const game* g, int pid, enum tf_choice choice, int high) {
+    const player* p = &g->players[pid];
+    switch (choice) {
+        case TF_CHOICE_CARD:
+        case TF_CHOICE_BASIC: return tf_min(high, p->hand.size);
+        case TF_CHOICE_ENEMY_DISCARD: return tf_min(high, g->players[tf_enemy(g, pid)].discard.size);
+        case TF_CHOICE_OWN_DISCARD: return tf_min(high, p->discard.size);
+        case TF_CHOICE_ULTIMATE: return tf_min(high, p->ultimates.size);
+        case TF_CHOICE_METAMORPHOSIS: return tf_min(high, p->metamorphosis.size);
+        case TF_CHOICE_SHOWN: return tf_min(high, g->shown.size);
+        case TF_CHOICE_REVEALED: return tf_min(high, g->revealed.size);
+        case TF_CHOICE_RELIC:
+        case TF_CHOICE_CELL: return tf_min(high, g->cells);
+        default: return high;
+    }
+}
+
+static inline int lowest(const game* g, int pid, enum tf_choice choice, int low) {
+    return choice == TF_CHOICE_CARD ? tf_max(low, -g->players[pid].discard.size) : low;
+}
+
+static int list_legal(const game* g, tf_step step, int32_t* out, int cap) {
+    int count = 0;
+    if (step.kind == TF_MENU) return tf_list_menu(g, step, out, cap);
+    switch (step.kind) {
+#define LIST(NAME, name, choice, low, high, prompt)                                       \
+    case TF_##NAME: {                                                                     \
+        int last = highest(g, step.player, TF_CHOICE_##choice, high);                     \
+        for (int32_t value = lowest(g, step.player, TF_CHOICE_##choice, low); value <= last && count < cap; value++) \
+            if (tf_legal_##name(g, step, value)) out[count++] = value;                    \
+        return count;                                                                     \
+    }
+        TF_DECISIONS(LIST)
+        default: return 0;
+    }
+}
 
 // Handlers schedule steps in the order in which they should run, while the
 // stack runs the last one first.
@@ -51,7 +110,7 @@ static void reverse_from(game* g, int first) {
 static void decide(game* g, int32_t value) {
     tf_step step = current_step(g);
     int first = --g->step_count;
-    STEPS[step.kind].choose(g, step, value);
+    choose(g, step, value);
     reverse_from(g, first);
 }
 
@@ -88,9 +147,10 @@ static void settle(game* g) {
             }
         }
         if (step.kind < TF_DECISION_COUNT) {
+            if (step.kind == TF_MENU) return;
             int32_t values[2];
-            int count = tf_legal_values(g, values, 2);
-            if (step.kind == TF_MENU || count > 1) return;
+            int count = list_legal(g, step, values, 2);
+            if (count > 1) return;
             if (count == 1) {
                 decide(g, values[0]);
             } else {
@@ -98,7 +158,7 @@ static void settle(game* g) {
             }
         } else {
             int first = --g->step_count;
-            STEPS[step.kind].run(g, step);
+            run(g, step);
             reverse_from(g, first);
         }
     }
@@ -177,20 +237,10 @@ bool tf_is_over(const game* g) { return g->winner >= 0; }
 enum tf_step_kind tf_state(const game* g) { return tf_is_over(g) ? TF_MENU : (enum tf_step_kind)current_step(g).kind; }
 int tf_actor(const game* g) { return tf_is_over(g) ? g->turn_player : current_step(g).player; }
 
-bool tf_is_legal(const game* g, int32_t value) {
-    if (tf_is_over(g)) return false;
-    tf_step step = current_step(g);
-    const step_definition* definition = &STEPS[step.kind];
-    return value >= definition->low && value <= definition->high && definition->legal(g, step, value);
-}
+bool tf_is_legal(const game* g, int32_t value) { return !tf_is_over(g) && is_legal(g, current_step(g), value); }
 
 int tf_legal_values(const game* g, int32_t* out, int cap) {
-    if (tf_is_over(g)) return 0;
-    const step_definition* definition = &STEPS[current_step(g).kind];
-    int count = 0;
-    for (int32_t value = definition->low; value <= definition->high && count < cap; value++)
-        if (definition->legal(g, current_step(g), value)) out[count++] = value;
-    return count;
+    return tf_is_over(g) ? 0 : list_legal(g, current_step(g), out, cap);
 }
 
 bool tf_apply(game* g, int32_t value) {
@@ -198,6 +248,13 @@ bool tf_apply(game* g, int32_t value) {
     decide(g, value);
     settle(g);
     return true;
+}
+
+int tf_advance(game* g, int32_t value, int32_t* out, int cap) {
+    int turn = g->turn_number;
+    decide(g, value);
+    settle(g);
+    return g->turn_number == turn ? tf_legal_values(g, out, cap) : 0;
 }
 
 const char* tf_state_name(int state) { return state >= 0 && state < TF_STEP_COUNT ? STEPS[state].name : "UNKNOWN"; }
@@ -302,7 +359,7 @@ void tf_character_status(const game* g, int pid, char* out, size_t cap) {
 
 // ---------------------------------------------------------------- hiding
 
-void tf_hide(game* g, int viewer, uint64_t seed) {
+static void hide(game* g, int viewer, uint64_t seed) {
     g->rng = seed;
     g->listener = NULL;
     for (int pid = 0; pid < g->player_count; pid++) {
@@ -317,4 +374,36 @@ void tf_hide(game* g, int viewer, uint64_t seed) {
         }
     }
     tf_shuffle(g, &g->relic_deck);
+}
+
+void tf_hide(game* g, int viewer, uint64_t seed) { hide(g, viewer, seed); }
+
+void tf_copy(game* copy, const game* g) {
+    memcpy(copy, g, offsetof(game, steps));
+    memcpy(copy->steps, g->steps, g->step_count * sizeof(g->steps[0]));
+    tf_copy_pile(&copy->revealed, &g->revealed);
+    tf_copy_pile(&copy->shown, &g->shown);
+    tf_copy_pile(&copy->removed, &g->removed);
+    tf_copy_pile(&copy->relic_deck, &g->relic_deck);
+    tf_copy_pile(&copy->relic_discard, &g->relic_discard);
+    for (int pid = 0; pid < g->player_count; pid++) {
+        const player* from = &g->players[pid];
+        player* to = &copy->players[pid];
+        memcpy(to, from, offsetof(player, lasting));
+        memcpy(to->lasting, from->lasting, from->lasting_count * sizeof(from->lasting[0]));
+        tf_copy_pile(&to->hand, &from->hand);
+        tf_copy_pile(&to->deck, &from->deck);
+        tf_copy_pile(&to->discard, &from->discard);
+        tf_copy_pile(&to->play, &from->play);
+        tf_copy_pile(&to->metamorphosis, &from->metamorphosis);
+        for (int slot = 0; slot < TF_SLOT_COUNT; slot++) tf_copy_pile(&to->skills[slot], &from->skills[slot]);
+        tf_copy_pile(&to->ultimates, &from->ultimates);
+        tf_copy_pile(&to->snow_white.poison, &from->snow_white.poison);
+    }
+}
+
+void tf_plan(game* plan, const game* g, int viewer, uint64_t seed) {
+    tf_copy(plan, g);
+    plan->is_plan = true;
+    hide(plan, viewer, seed);
 }

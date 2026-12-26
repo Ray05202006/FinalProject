@@ -38,6 +38,16 @@ bool tf_apply(game* g, int32_t value);
 // random arrangement, so that a bot can plan on a copy without peeking.
 void tf_hide(game* g, int viewer, uint64_t seed);
 
+// For players that plan ahead. A plan is a copy with everything replaced that the
+// viewer cannot see, like tf_hide does it. Its decks are put in order only as far
+// as somebody draws from them, so look at their cards only through the engine.
+void tf_plan(game* plan, const game* g, int viewer, uint64_t seed);
+// The same as *copy = *g, without the unused room in the piles.
+void tf_copy(game* copy, const game* g);
+// tf_apply for a value that is known to be legal. Returns the legal values of the
+// next decision, or 0 when the game or the turn is over.
+int tf_advance(game* g, int32_t value, int32_t* out, int cap);
+
 const char* tf_state_name(int state);
 const char* tf_prompt(const game* g);
 // Writes what a value of the current decision means.

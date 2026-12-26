@@ -1,61 +1,23 @@
-#include <string.h>
-
 #include "rules.h"
 
-bool tf_is_skill(tf_card card) {
-    int type = tf_info(card)->type;
-    return type >= TF_CARD_SKILL_ATTACK && type <= TF_CARD_SKILL_MOVE;
-}
-
-bool tf_is_basic(tf_card card) { return card >= 1 && card <= TF_BASIC_CARDS; }
-
-enum tf_slot tf_skill_slot(tf_card skill) { return (enum tf_slot)(tf_info(skill)->type - TF_CARD_SKILL_ATTACK); }
-
-bool tf_fits(const game* g, tf_card card, enum tf_slot slot) {
-    int type = tf_info(card)->type;
-    if (type != TF_CARD_MATCH) return type == TF_CARD_ATTACK + (int)slot || type == TF_CARD_GENERAL;
+// Matches fit everywhere, unless somebody forbids it.
+bool tf_match_fits(const game* g, tf_card match, enum tf_slot slot) {
     for (int other = 0; other < g->player_count; other++)
         if (g->players[other].life > 0 && tf_ops(g, other)->blocks_basic &&
-            tf_ops(g, other)->blocks_basic(g, other, card, slot)) return false;
+            tf_ops(g, other)->blocks_basic(g, other, match, slot)) return false;
     return true;
-}
-
-bool tf_hand_fits(const game* g, int pid, int32_t value, enum tf_slot slot) {
-    const player* p = &g->players[pid];
-    return value >= 1 && value <= p->hand.size && tf_fits(g, p->hand.at[value - 1], slot);
-}
-
-static int basic_level(const game* g, int pid, tf_card card, enum tf_slot slot) {
-    const character_ops* ops = tf_ops(g, pid);
-    if (tf_fits(g, card, slot)) return tf_info(card)->level;
-    return ops->basic_level ? ops->basic_level(g, pid, card, slot) : -1;
 }
 
 // Matches work like a general card, but nobody gains energy from playing them.
 int tf_basic_energy(const game* g, int pid, tf_card card, enum tf_slot slot) {
-    return tf_info(card)->type == TF_CARD_MATCH ? 0 : tf_max(0, basic_level(g, pid, card, slot));
-}
-
-int tf_basic_value(const game* g, int pid, tf_card card, enum tf_slot slot) {
-    const character_ops* ops = tf_ops(g, pid);
-    int level = basic_level(g, pid, card, slot);
-    if (level <= 0) return level;
-    return tf_max(0, level + (ops->basic_bonus ? ops->basic_bonus(g, pid, slot) : 0));
+    return tf_is_type(card, TF_TYPE(TF_CARD_MATCH)) ? 0 : tf_max(0, tf_basic_level(g, pid, card, slot));
 }
 
 bool tf_has_basic(const game* g, int pid, enum tf_slot slot) {
-    const player* p = &g->players[pid];
-    for (int i = 0; i < p->hand.size; i++)
-        if (tf_basic_value(g, pid, p->hand.at[i], slot) >= 0) return true;
+    const tf_pile* hand = &g->players[pid].hand;
+    for (int i = 0; i < hand->size; i++)
+        if (tf_basic_level(g, pid, hand->at[i], slot) >= 0) return true;
     return false;
-}
-
-bool tf_can_bleed(const game* g, int pid, int level) {
-    return tf_ops(g, pid)->can_bleed && tf_ops(g, pid)->can_bleed(g, pid, level);
-}
-
-bool tf_can_skip_basic(const game* g, int pid) {
-    return tf_ops(g, pid)->can_skip_basic && tf_ops(g, pid)->can_skip_basic(g, pid);
 }
 
 static bool reaches(const game* g, int pid, tf_card skill, int skill_index, int o) {
@@ -70,16 +32,18 @@ bool tf_skill_reaches(const game* g, int pid, int skill_index, int o) {
     return reaches(g, pid, g->players[pid].hand.at[skill_index], skill_index, o);
 }
 
+// More value never makes the range shorter, so only the best payment counts.
 bool tf_can_pay_basic(const game* g, int pid, int skill_index) {
-    const player* p = &g->players[pid];
-    enum tf_slot slot = tf_skill_slot(p->hand.at[skill_index]);
-    for (int i = 0; i < p->hand.size; i++) {
-        int o = i == skill_index ? -1 : tf_basic_value(g, pid, p->hand.at[i], slot);
-        if (o >= 0 && tf_skill_reaches(g, pid, skill_index, o)) return true;
-    }
+    const tf_pile* hand = &g->players[pid].hand;
+    tf_card skill = hand->at[skill_index];
+    enum tf_slot slot = tf_skill_slot(skill);
+    int most = -1;
+    if (!tf_info(skill)->range_grows && !tf_skill_reaches(g, pid, skill_index, 0)) return false;
+    for (int i = 0; i < hand->size; i++)
+        if (i != skill_index) most = tf_max(most, tf_basic_value(g, pid, hand->at[i], slot));
     for (int level = 1; level <= 3; level++)
-        if (tf_can_bleed(g, pid, level) && tf_skill_reaches(g, pid, skill_index, level)) return true;
-    return false;
+        if (tf_can_bleed(g, pid, level)) most = tf_max(most, level);
+    return most >= 0 && (!tf_info(skill)->range_grows || tf_skill_reaches(g, pid, skill_index, most));
 }
 
 bool tf_can_pay(const game* g, int pid, int skill_index) {
@@ -88,6 +52,7 @@ bool tf_can_pay(const game* g, int pid, int skill_index) {
 }
 
 static void note_use(game* g, int pid, tf_card card) {
+    if (!tf_is_type(card, TF_REACTIVE_TYPES)) return;
     for (int other = 0; other < g->player_count; other++)
         if (tf_opposes(g, other, pid) && tf_ops(g, other)->enemy_used)
             tf_ops(g, other)->enemy_used(g, other, pid, card);
@@ -110,7 +75,7 @@ void tf_begin_skill(game* g, int pid, int skill_index, int paid_index, int o) {
                       .slot = (uint8_t)slot,
                       .card = skill,
                       .paid = paid,
-                      .level = tf_info(skill)->level,
+                      .level = (uint8_t)tf_level(skill),
                       .o = (int16_t)o};
     g->acted = true;
     tf_log(g, "玩家 %d 使用技能 %s（%s）", pid + 1, tf_info(skill)->name, paid ? tf_info(paid)->name : "沒有基本牌");
