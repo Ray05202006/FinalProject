@@ -10,9 +10,10 @@ CORE_SRCS := $(wildcard src/engine/*.c src/engine/states/*.c src/characters/*.c 
 TUI_SRCS := $(CORE_SRCS) $(wildcard src/ui/tui/*.c)
 PLAYTEST_SRCS := $(CORE_SRCS) $(wildcard tests/*.c)
 RULES_SRCS := $(CORE_SRCS) $(wildcard tests/rules/*.c)
+NEURAL_SRCS := $(CORE_SRCS) $(wildcard tests/neural/*.c)
 
 # The checks run instrumented, so an out-of-range access fails the game.
-CORE_FLAGS = -std=c11 -D_GNU_SOURCE -Iinclude -Isrc -Wall -Wextra -Wshadow
+CORE_FLAGS = -std=c11 -D_GNU_SOURCE -Iinclude -Isrc -I$(BUILD) -Wall -Wextra -Wshadow
 WERROR = -Werror
 SANITIZE = -fsanitize=address,undefined -fno-sanitize-recover=all
 
@@ -27,8 +28,15 @@ $(BUILD)/playtest: $(PLAYTEST_SRCS:%.c=$(BUILD)/checked/%.o)
 $(BUILD)/rules_test: $(RULES_SRCS:%.c=$(BUILD)/checked/%.o)
 	$(CC) $(CHECK_CFLAGS) $(SANITIZE) -o $@ $^
 
+$(BUILD)/neural_test: $(NEURAL_SRCS:%.c=$(BUILD)/checked/%.o)
+	$(CC) $(CHECK_CFLAGS) $(SANITIZE) -o $@ $^
+
 $(BUILD)/tui_checked: $(TUI_SRCS:%.c=$(BUILD)/checked/%.o)
 	$(CC) $(CHECK_CFLAGS) $(SANITIZE) -o $@ $^ $(LDLIBS)
+
+# One bot against another, see tools/match.c.
+$(BUILD)/match: $(CORE_SRCS:%.c=$(BUILD)/release/%.o) $(BUILD)/release/tools/match.o
+	$(CC) $(CFLAGS) -o $@ $^ -lm -lpthread
 
 $(BUILD)/release/%.o: %.c
 	@mkdir -p $(@D)
@@ -37,6 +45,14 @@ $(BUILD)/release/%.o: %.c
 $(BUILD)/checked/%.o: %.c
 	@mkdir -p $(@D)
 	$(CC) $(CHECK_CFLAGS) $(CORE_FLAGS) $(WERROR) $(SANITIZE) -MMD -MP -c -o $@ $<
+
+# The numbers of the neural bot, as a list that every C compiler can include.
+NETWORK = $(BUILD)/neural_network.inc
+$(NETWORK): src/data/neural_network.bin
+	@mkdir -p $(@D)
+	od -An -v -tu1 $< | sed 's/  *\([0-9]\)/\1/; s/  */,/g; s/$$/,/' > $@
+
+$(BUILD)/release/src/ai/neural.o $(BUILD)/checked/src/ai/neural.o $(BUILD)/traced/src/ai/neural.o: $(NETWORK)
 
 # The card table is generated, because the C code never reads the JSON file.
 cards:
@@ -47,15 +63,17 @@ check-cards:
 
 # The gate for every commit: the rules one by one, complete games through the
 # terminal, then complete bot games against the golden results.
-verify: tui_test check-cards $(BUILD)/rules_test $(BUILD)/tui_checked $(BUILD)/playtest
+verify: tui_test check-cards $(BUILD)/rules_test $(BUILD)/neural_test $(BUILD)/tui_checked $(BUILD)/playtest
 	$(BUILD)/rules_test
+	$(BUILD)/neural_test check
 	python3 tests/tui_games.py $(BUILD)/tui_checked
 	$(BUILD)/playtest check
 
-# Only for a commit that changes the rules on purpose. Explain the change in
-# the commit message.
-record-golden: $(BUILD)/playtest
+# Only for a commit that changes the rules or the neural bot on purpose. Explain the
+# change in the commit message.
+record-golden: $(BUILD)/playtest $(BUILD)/neural_test
 	$(BUILD)/playtest record
+	$(BUILD)/neural_test record
 
 # ---------------------------------------------------------------- the specification
 
@@ -103,7 +121,7 @@ ZIG = $(BUILD)/zig-$(ZIG_VERSION)
 WASM_CC = PYTHONPATH=$(ZIG) python3 -m ziglang cc --target=wasm32-wasi
 WASM_FLAGS = -Os -s $(CORE_FLAGS) -Itests -mexec-model=reactor
 BRIDGE_SRCS := $(CORE_SRCS) $(wildcard web/bridge/*.c)
-HEADERS := $(wildcard include/tf/*.h src/engine/*.h web/bridge/*.h tests/*.h)
+HEADERS := $(wildcard include/tf/*.h src/engine/*.h src/ai/*.h web/bridge/*.h tests/*.h)
 
 web: web/public/engine.wasm
 
@@ -111,10 +129,10 @@ $(ZIG):
 	python3 -m pip install --quiet --target $@.part ziglang==$(ZIG_VERSION)
 	mv $@.part $@
 
-web/public/engine.wasm: $(BRIDGE_SRCS) $(HEADERS) | $(ZIG)
+web/public/engine.wasm: $(BRIDGE_SRCS) $(HEADERS) $(NETWORK) | $(ZIG)
 	$(WASM_CC) $(WASM_FLAGS) $(WERROR) -o $@ $(BRIDGE_SRCS)
 
-$(BUILD)/engine_test.wasm: $(BRIDGE_SRCS) $(HEADERS) web/tests/inspect.c tests/dump.c | $(ZIG)
+$(BUILD)/engine_test.wasm: $(BRIDGE_SRCS) $(HEADERS) $(NETWORK) web/tests/inspect.c tests/dump.c | $(ZIG)
 	$(WASM_CC) $(WASM_FLAGS) $(WERROR) -o $@ $(BRIDGE_SRCS) web/tests/inspect.c tests/dump.c
 
 web/node_modules: web/package.json web/package-lock.json

@@ -19,7 +19,7 @@ typedef struct {
     const char* log_path;
 } options;
 
-static const char* const LEVEL_NAMES[TF_BOT_LEVELS] = {"簡單", "普通", "困難"};
+static const char* const LEVEL_NAMES[TF_BOT_LEVELS] = {"簡單", "普通", "困難", "神經網路"};
 static const char* const CHARACTER_NOTES[TF_CHARACTER_COUNT] = {
     [TF_LITTLE_RED_HOOD] = "棄掉多餘的技能牌來增加傷害和射程，還能把手牌存到之後的回合。",
     [TF_SNOW_WHITE] = "把中毒牌塞進對手的牌庫，讓對手的抽牌越來越差。",
@@ -70,7 +70,8 @@ static int ask_custom_relics(void) {
 
 static int ask_level(void) {
     static const char* const NOTES[TF_BOT_LEVELS] = {"照簡單的原則出牌。", "每個選擇都先試想一次結果。",
-                                                      "每個選擇都多試想幾次結果。"};
+                                                      "每個選擇都多試想幾次結果。",
+                                                      "和困難一樣會試想，但好壞是從自己的對局學來的，最強。"};
     list_item items[TF_BOT_LEVELS];
     for (int i = 0; i < TF_BOT_LEVELS; i++) items[i] = (list_item){LEVEL_NAMES[i], NOTES[i]};
     return choose_from_list("電腦的強度", "上下選擇  Enter 確定  q 離開", items, TF_BOT_LEVELS);
@@ -193,7 +194,7 @@ static bool play(const options* chosen) {
 static int usage(void) {
     fprintf(stderr,
             "tui_test [--character 0-9] [--enemy 0-9] [--partner 0-9] [--teams 0-1] [--relics 0-1]\n"
-            "         [--custom-relics 0-1] [--level 0-2] [--delay MS] [--seed N] [--log FILE]\n"
+            "         [--custom-relics 0-1] [--level 0-3] [--delay MS] [--seed N] [--log FILE]\n"
             "Without options the game asks for the mode, the character and the level.\n"
             "In a game of four everyone needs a different character.\n");
     return 2;

@@ -1,13 +1,6 @@
-#include "tf/bot.h"
-
-#include <stdlib.h>
+#include "ai.h"
 
 enum { MAX_VALUES = 600, MAX_PLAN_STEPS = 150, WIN = 1000000 };
-
-static uint32_t draw_number(uint64_t* state, uint32_t bound) {
-    *state = *state * 6364136223846793005ULL + 1442695040888963407ULL;
-    return (uint32_t)(((*state >> 33) * bound) >> 31);
-}
 
 // ---------------------------------------------------------------- rules of thumb
 
@@ -90,17 +83,20 @@ static bool is_poor_hand(const player* p) {
     return true;
 }
 
-static int32_t choose_from_list(const game* g, const int32_t* values, int count, uint64_t* state) {
-    int weights[MAX_VALUES];
+// The values of a set, or all legal ones when it is empty. Returns how many there are.
+static int list_values(const game* g, tf_set legal, int32_t values[MAX_VALUES]) {
+    int count = 0;
+    if (legal == 0) return tf_legal_values(g, values, MAX_VALUES);
+    for (tf_set left = legal; left; left &= left - 1) values[count++] = __builtin_ctzll(left) + TF_SET_FIRST;
+    return count;
+}
+
+static int32_t choose_from_list(const game* g, tf_set legal, bool learned, uint64_t* state) {
+    int32_t values[MAX_VALUES];
+    int weights[MAX_VALUES], count = list_values(g, legal, values);
     if (count == 1) return values[0];
-    int total = weigh(g, tf_actor(g), values, count, weights);
-    if (total == 0) return values[count - 1];
-    int pick = (int)draw_number(state, (uint32_t)total);
-    for (int i = 0; i < count; i++) {
-        pick -= weights[i];
-        if (pick < 0) return values[i];
-    }
-    return values[count - 1];
+    int total = learned ? tf_neural_weigh(g, values, count, weights) : weigh(g, tf_actor(g), values, count, weights);
+    return values[total == 0 ? count - 1 : tf_draw_weighted(state, weights, total)];
 }
 
 // Each of four hand cards from the index on: its level times a factor.
@@ -160,7 +156,7 @@ static int32_t choose_from_set(const game* g, tf_set legal, uint64_t* state) {
     }
     if (total == 0) return 63 - __builtin_clzll(legal) + TF_SET_FIRST;
     // Counts the sums that are not above the number drawn. All of them are below 1 << 15.
-    uint64_t pick = draw_number(state, (uint32_t)total) * EACH | EACH << 15;
+    uint64_t pick = tf_draw_number(state, (uint32_t)total) * EACH | EACH << 15;
     for (int i = 0; i < parts; i++) below += (pick - sums[i]) >> 15 & EACH;
     return (int32_t)(below * EACH >> 48) + TF_SET_FIRST;
 }
@@ -174,11 +170,21 @@ static bool weighs_worth(int state) {
 static int32_t choose_by_rule(const game* g, tf_set legal, uint64_t* state) {
     if (legal == 0) legal = tf_legal_set(g);
     if (legal != 0 && legal >> PLACES == 0 && !weighs_worth(tf_state(g))) return choose_from_set(g, legal, state);
-    int32_t values[MAX_VALUES];
-    int count = 0;
-    for (tf_set left = legal; left; left &= left - 1) values[count++] = __builtin_ctzll(left) + TF_SET_FIRST;
-    if (legal == 0) count = tf_legal_values(g, values, MAX_VALUES);
-    return choose_from_list(g, values, count, state);
+    return choose_from_list(g, legal, false, state);
+}
+
+// How the neural bot goes on in a turn. A few decisions it still makes by rules of thumb.
+static int32_t choose_by_habit(const game* g, tf_set legal, uint64_t* state) {
+    if (legal == 0) legal = tf_legal_set(g);
+    int decision = tf_state(g);
+    switch (decision) {
+        case TF_MENU: return tf_neural_menu(g, legal, state);
+        case TF_BUY: return tf_neural_buy(g, legal, state);
+        case TF_MULLIGAN:
+        case TF_PLAY_BASIC:
+        case TF_PAY_BASIC: return choose_by_rule(g, legal, state);
+        default: return weighs_worth(decision) ? choose_by_rule(g, legal, state) : choose_from_list(g, legal, true, state);
+    }
 }
 
 // ---------------------------------------------------------------- planning
@@ -207,26 +213,34 @@ static int score(const game* g, int me) {
     return total - (distance > 2 ? distance * 2 : 0);
 }
 
-// Plays the rest of the turn by rules of thumb and scores the result. A value that
-// ends the turn is judged by the turn that follows.
-static int score_after(game* plan, int me, int32_t value, uint64_t seed) {
+// To the neural bot the chance to win matters, and the score only a little. When the win
+// is as good as certain, the network sees no difference between the options any more, and
+// only the score still wants the game to end.
+static int neural_score(const game* g, int me) {
+    enum { SCORE_SHARE = 40 };  // of TF_CERTAIN, for each point
+    return tf_neural_chance(g, me) + SCORE_SHARE * score(g, me);
+}
+
+// Plays the rest of the turn the way the bot usually goes on and scores the result. A
+// value that ends the turn is judged by the turn that follows.
+static int score_after(game* plan, int me, int32_t value, bool neural, uint64_t seed) {
     tf_set legal = tf_advance(plan, value);
     int turn = plan->turn_number;
     for (int i = 0; i < MAX_PLAN_STEPS && !tf_is_over(plan) && plan->turn_number == turn; i++)
-        legal = tf_advance(plan, choose_by_rule(plan, legal, &seed));
-    return score(plan, me);
+        legal = tf_advance(plan, neural ? choose_by_habit(plan, legal, &seed) : choose_by_rule(plan, legal, &seed));
+    return neural ? neural_score(plan, me) : score(plan, me);
 }
 
 // Tries each value and adds what comes of it to the scores. What stays hidden is
 // the same for all of them.
-static void try_all(const game* g, int me, const int32_t* values, int count, uint64_t seed, long* scores) {
+static void try_all(const game* g, int me, const int32_t* values, int count, bool neural, uint64_t seed, long* scores) {
     game start, plan;
     tf_plan(&start, g, me, seed);
     for (int i = 0; i < count - 1; i++) {
         tf_copy(&plan, &start);
-        scores[i] += score_after(&plan, me, values[i], seed);
+        scores[i] += score_after(&plan, me, values[i], neural, seed);
     }
-    scores[count - 1] += score_after(&start, me, values[count - 1], seed);
+    scores[count - 1] += score_after(&start, me, values[count - 1], neural, seed);
 }
 
 // Backing out of a decision leads back to the menu, where the bot would only
@@ -251,21 +265,25 @@ static bool is_way_back(const game* g, int32_t value) {
 
 // Metamorphosis cards can be used again and again, so using one has to be
 // clearly better than going on without.
-static int handicap(const game* g, int32_t value) { return tf_state(g) == TF_MENU && value == 7 ? 15 : 0; }
+static int handicap(const game* g, int32_t value, bool neural) {
+    return tf_state(g) != TF_MENU || value != 7 ? 0 : neural ? 197 : 15;
+}
 
-static int32_t choose_by_plan(const game* g, int me, int32_t* values, int count, int tries, uint64_t seed) {
+static int32_t choose_by_plan(const game* g, int me, int32_t* values, int count, tf_bot_level level, uint64_t seed) {
+    int tries = level == TF_BOT_NORMAL ? 2 : 12;
+    bool neural = level == TF_BOT_NEURAL;
     long scores[MAX_VALUES];
     int options = 0, best = 0;
     for (int i = 0; i < count; i++) {
         if (is_way_back(g, values[i])) continue;
         // The first of several values with the same result wins, whatever the others score.
         if (i > 0 && tf_same_outcome(g, values[i - 1], values[i])) continue;
-        scores[options] = -(long)handicap(g, values[i]) * tries;
+        scores[options] = -(long)handicap(g, values[i], neural) * tries;
         values[options++] = values[i];
     }
     if (options <= 1) return values[0];
     for (int attempt = 0; attempt < tries; attempt++)
-        try_all(g, me, values, options, seed + (uint64_t)attempt * 7919 + g->turn_number, scores);
+        try_all(g, me, values, options, neural, seed + (uint64_t)attempt * 7919 + g->turn_number, scores);
     for (int i = 1; i < options; i++)
         if (scores[i] > scores[best]) best = i;
     return values[best];
@@ -279,5 +297,5 @@ int32_t tf_bot_choose(const game* g, tf_bot_level level, uint64_t seed) {
     int count = tf_legal_values(g, values, MAX_VALUES), me = tf_actor(g);
     if (count <= 1) return count == 1 ? values[0] : 0;
     if (tf_state(g) == TF_MULLIGAN) return is_poor_hand(&g->players[me]);
-    return choose_by_plan(g, me, values, count, level == TF_BOT_HARD ? 12 : 2, seed);
+    return choose_by_plan(g, me, values, count, level, seed);
 }
