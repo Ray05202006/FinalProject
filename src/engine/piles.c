@@ -94,6 +94,7 @@ void tf_discard_hand_card(game* g, int pid, int index) {
 }
 
 static void discard_all(game* g, int pid, tf_pile* pile, bool from_hand) {
+    if (pile->size == 0) return;
     bool answered = false;
     TF_EACH_OPPONENT(g, other, pid) answered |= tf_ops(g, other)->enemy_discarded != NULL;
     if (!answered || !(tf_kinds_in(pile) & TF_REACTIVE_TYPES)) {
