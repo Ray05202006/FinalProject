@@ -199,9 +199,10 @@ static TF_RARE bool replaces_step(game* g, tf_step step) {
     return true;
 }
 
-// Decisions that are only scheduled where something can be done about them. Next to
-// that they have a way back, so nobody has to look for a second legal value. The menu
-// always waits, because only its player may end a turn.
+// Decisions that leave a choice wherever they are scheduled, so that nobody has to look
+// for a second legal value: moves go both ways, and the others are only offered when
+// something can be done, next to the way back. The menu always waits, because only its
+// player may end a turn.
 static inline bool always_waits(tf_step step) {
     switch (step.kind) {
         case TF_MENU:
