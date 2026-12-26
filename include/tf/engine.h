@@ -48,8 +48,8 @@ void tf_copy(game* copy, const game* g);
 // A set of values, bit n for the value n + TF_SET_FIRST.
 typedef uint64_t tf_set;
 enum { TF_SET_FIRST = -3 };
-// The legal values as a set. Only the decisions that come up most have one; for the
-// others, and when it would not fit, it is empty and tf_legal_values has to be asked.
+// The legal values as a set. Where they do not find room it is empty, and
+// tf_legal_values has to be asked.
 tf_set tf_legal_set(const game* g);
 // tf_apply for a value that is known to be legal. Returns the set of the next
 // decision where it had to be found anyway, or else an empty one.

@@ -114,6 +114,25 @@ DISPATCH tf_set legal_set(const game* g, tf_step step) {
     }
 }
 
+// The same for the other decisions, by asking for every value. Empty as well when the
+// values do not find room in a set.
+static tf_set ask_for_set(const game* g, tf_step step) {
+    tf_set legal = 0;
+    switch (step.kind) {
+#define ASK_FOR_SET(NAME, name, choice, low, high, prompt)                                       \
+    case TF_##NAME: {                                                                            \
+        int32_t first = lowest(g, step.player, TF_CHOICE_##choice, low);                         \
+        int32_t last = highest(g, step.player, TF_CHOICE_##choice, high);                        \
+        if (first < TF_SET_FIRST || last > TF_SET_CARDS) return 0;                               \
+        for (int32_t value = first; value <= last; value++)                                      \
+            legal |= tf_set_of(tf_legal_##name(g, step, value), value);                          \
+        return legal;                                                                            \
+    }
+        TF_DECISIONS(ASK_FOR_SET)
+        default: return 0;
+    }
+}
+
 static int list_legal(const game* g, tf_step step, int32_t* out, int cap) {
     tf_set legal = legal_set(g, step);
     if (!legal) return list_one_by_one(g, step, out, cap);
@@ -204,8 +223,9 @@ static inline bool always_waits(tf_step step) {
 
 // Runs automatic steps, and decisions that leave no choice, until a player has
 // to decide.
-// Returns the legal values of the decision where they are known already.
-DISPATCH tf_set settle(game* g) {
+// Returns the legal values of the decision where they are known already. `plans` says
+// that somebody is going to ask for them.
+DISPATCH tf_set settle(game* g, bool plans) {
     while (g->winner < 0) {
         // Nothing is left when the player whose turn it was is defeated.
         if (g->step_count == 0) tf_then(g, TF_DO_NEXT_TURN, g->turn_player, 0, 0, 0);
@@ -219,6 +239,7 @@ DISPATCH tf_set settle(game* g) {
         }
         if (always_waits(step)) return 0;
         tf_set legal = legal_set(g, step);
+        if (!legal && plans) legal = ask_for_set(g, step);
         if (legal & (legal - 1)) return legal;
         int32_t values[2];
         int count = legal ? 1 : list_one_by_one(g, step, values, 2);
@@ -286,7 +307,10 @@ bool tf_new_game(game* g, const tf_setup* setup) {
         p->ultimate_gate = ops->ultimate_gate;
     }
     tf_face(g);
-    for (int pid = 0; pid < g->player_count; pid++) g->match_blockers += tf_ops(g, pid)->blocks_matches != NULL;
+    for (int pid = 0; pid < g->player_count; pid++) {
+        g->match_blockers += tf_ops(g, pid)->blocks_matches != NULL;
+        g->price_raisers += tf_ops(g, pid)->surcharged != NULL;
+    }
     for (int pid = 0; pid < g->player_count; pid++) deal(g, pid);
     for (int pid = 0; pid < g->player_count; pid++)
         if (tf_ops(g, pid)->set_up) tf_ops(g, pid)->set_up(g, pid);
@@ -296,7 +320,7 @@ bool tf_new_game(game* g, const tf_setup* setup) {
     for (int seat = 0; seat < g->player_count; seat++) tf_then(g, TF_MULLIGAN, g->turn_order[seat], 0, 0, 0);
     tf_then(g, TF_DO_START_TURN, g->turn_player, 0, 0, 0);
     reverse_from(g, 0);
-    settle(g);
+    settle(g, false);
     return true;
 }
 
@@ -310,21 +334,26 @@ int tf_legal_values(const game* g, int32_t* out, int cap) {
     return tf_is_over(g) ? 0 : list_legal(g, current_step(g), out, cap);
 }
 
-static tf_set apply(game* g, tf_step step, int32_t value) {
+static tf_set apply(game* g, tf_step step, int32_t value, bool plans) {
     decide(g, step, value);
-    return settle(g);
+    return settle(g, plans);
 }
 
 bool tf_apply(game* g, int32_t value) {
     if (tf_is_over(g)) return false;
     tf_step step = current_step(g);
     if (!is_legal(g, step, value)) return false;
-    apply(g, step, value);
+    apply(g, step, value, false);
     return true;
 }
 
-tf_set tf_advance(game* g, int32_t value) { return apply(g, current_step(g), value); }
-tf_set tf_legal_set(const game* g) { return tf_is_over(g) ? 0 : legal_set(g, current_step(g)); }
+tf_set tf_advance(game* g, int32_t value) { return apply(g, current_step(g), value, true); }
+
+tf_set tf_legal_set(const game* g) {
+    if (tf_is_over(g)) return 0;
+    tf_set legal = legal_set(g, current_step(g));
+    return legal ? legal : ask_for_set(g, current_step(g));
+}
 
 const char* tf_state_name(int state) { return state >= 0 && state < TF_STEP_COUNT ? STEPS[state].name : "UNKNOWN"; }
 const char* tf_prompt(const game* g) { return tf_is_over(g) ? "" : STEPS[current_step(g).kind].prompt; }

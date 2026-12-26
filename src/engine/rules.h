@@ -210,9 +210,9 @@ static inline void tf_skip_random(game* g, int count) { g->rng += (uint64_t)coun
 void tf_copy_pile(tf_pile* copy, const tf_pile* pile);
 void tf_shuffle(game* g, tf_pile* pile);
 void tf_reshuffle(game* g, tf_pile* pile, tf_pile* from);
-// Puts the top card, or every card, of a loose pile in its place. Taking a card
+// Puts the top cards, or every card, of a loose pile in their places. Taking a card
 // does this by itself; only code that looks at a deck has to ask for it.
-void tf_settle_top(tf_pile* pile);
+void tf_settle_top(tf_pile* pile, int cards);
 void tf_settle(tf_pile* pile);
 
 static inline void tf_push(tf_pile* pile, tf_card card) {
@@ -222,7 +222,7 @@ static inline void tf_push(tf_pile* pile, tf_card card) {
 
 static inline tf_card tf_take_top(tf_pile* pile) {
     if (pile->size == 0) abort();
-    if (pile->loose == pile->size) tf_settle_top(pile);
+    if (pile->loose == pile->size) tf_settle_top(pile, 1);
     return pile->at[--pile->size];
 }
 
@@ -332,6 +332,7 @@ void tf_unlock(game* g, int pid, tf_card card);
 bool tf_can_buy(const game* g, int pid, int supply);
 // All supplies for which that is so.
 tf_set tf_affordable(const game* g, int pid);
+bool tf_can_buy_anything(const game* g, int pid);
 // The supply of a player's enemies' or own cards that a card came from, or 0.
 int tf_supply_of(const game* g, int pid, tf_card card);
 

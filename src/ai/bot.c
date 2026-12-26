@@ -107,7 +107,7 @@ static inline uint64_t weigh_levels(const tf_card* card, unsigned factor) {
     return FOUR(tf_level(card[0]), tf_level(card[1]), tf_level(card[2]), tf_level(card[3])) * factor;
 }
 
-static void weigh_places(const game* g, int me, uint64_t weights[PLACES / 4]) {
+static void weigh_places(const game* g, int me, uint64_t weights[PLACES / 4], int parts) {
     const player* p = &g->players[me];
     int state = tf_state(g);
     unsigned zero = 0, other = 1, factor = 4;  // for the value 0, any other one, and each level of a card
@@ -135,7 +135,7 @@ static void weigh_places(const game* g, int me, uint64_t weights[PLACES / 4]) {
     }
     _Static_assert(FIRST_CARD == 4, "the hand begins with the second number");
     weights[0] = FOUR(other, other, other, zero);
-    for (int i = 1; i < PLACES / 4; i++) weights[i] = other * EACH + weigh_levels(&p->hand.at[4 * i - FIRST_CARD], factor);
+    for (int i = 1; i < parts; i++) weights[i] = other * EACH + weigh_levels(&p->hand.at[4 * i - FIRST_CARD], factor);
 }
 
 // The same for a decision that has a set, without a single jump that depends on the
@@ -149,25 +149,35 @@ static int32_t choose_from_set(const game* g, tf_set legal, uint64_t* state) {
 #undef WHERE
     uint64_t weights[PLACES / 4], sums[PLACES / 4], total = 0, below = 0;
     if ((legal & (legal - 1)) == 0) return __builtin_ctzll(legal) + TF_SET_FIRST;
-    weigh_places(g, tf_actor(g), weights);
+    // Hands of more than eight cards are rare.
+    int parts = legal >> 12 ? 4 : 3;
+    weigh_places(g, tf_actor(g), weights, parts);
     // The product adds to every weight the ones before it.
-    for (int i = 0; i < PLACES / 4; i++) {
+    for (int i = 0; i < parts; i++) {
         sums[i] = ((weights[i] & CHOSEN[legal >> 4 * i & 15]) + total) * EACH;
         total = sums[i] >> 48;
     }
     if (total == 0) return 63 - __builtin_clzll(legal) + TF_SET_FIRST;
     // Counts the sums that are not above the number drawn. All of them are below 1 << 15.
     uint64_t pick = draw_number(state, (uint32_t)total) * EACH | EACH << 15;
-    for (int i = 0; i < PLACES / 4; i++) below += (pick - sums[i]) >> 15 & EACH;
+    for (int i = 0; i < parts; i++) below += (pick - sums[i]) >> 15 & EACH;
     return (int32_t)(below * EACH >> 48) + TF_SET_FIRST;
+}
+
+// These look at more than the level of a card.
+static bool weighs_worth(int state) {
+    return state == TF_TRIM || state == TF_SELL || state == TF_RETELL || state == TF_SEEK || state == TF_DISCARD;
 }
 
 // legal: the set of the decision, or an empty one when it is not known yet
 static int32_t choose_by_rule(const game* g, tf_set legal, uint64_t* state) {
     if (legal == 0) legal = tf_legal_set(g);
-    if (legal != 0 && legal >> PLACES == 0) return choose_from_set(g, legal, state);
+    if (legal != 0 && legal >> PLACES == 0 && !weighs_worth(tf_state(g))) return choose_from_set(g, legal, state);
     int32_t values[MAX_VALUES];
-    return choose_from_list(g, values, tf_legal_values(g, values, MAX_VALUES), state);
+    int count = 0;
+    for (tf_set left = legal; left; left &= left - 1) values[count++] = __builtin_ctzll(left) + TF_SET_FIRST;
+    if (legal == 0) count = tf_legal_values(g, values, MAX_VALUES);
+    return choose_from_list(g, values, count, state);
 }
 
 // ---------------------------------------------------------------- planning

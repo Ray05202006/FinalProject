@@ -81,7 +81,7 @@ static inline __attribute__((always_inline)) bool allows(const game* g, int pid,
             return (held & TF_SKILL_TYPES) &&
                    (p->hand.size > TF_SET_CARDS ? hand_has(g, pid, is_usable_skill) : usable_skills(g, pid, held) != 0);
         case MENU_ULTIMATE: return (held & TF_TYPE(TF_CARD_ULTIMATE)) && hand_has(g, pid, is_usable_ultimate);
-        case MENU_BUY: return tf_affordable(g, pid) != 0;
+        case MENU_BUY: return tf_can_buy_anything(g, pid);
         case MENU_METAMORPHOSIS:
             for (int i = 0; ops->can_use_metamorphosis && i < p->metamorphosis.size; i++)
                 if (can_use_meta(g, pid, i)) return true;

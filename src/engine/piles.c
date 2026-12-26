@@ -19,23 +19,25 @@ void tf_copy_pile(tf_pile* copy, const tf_pile* pile) {
 
 // The shuffle settles one place after the other, beginning with the top. So the
 // top cards of a loose pile are known before anything has to be done for the rest.
-void tf_settle_top(tf_pile* pile) {
-    int i = pile->loose - 1, j = (int)tf_next_random(&pile->rng, (uint32_t)pile->loose);
-    tf_card card = pile->at[i];
-    pile->at[i] = pile->at[j];
-    pile->at[j] = card;
-    pile->loose = (uint16_t)(i > 1 ? i : 0);
-}
-
-void tf_settle(tf_pile* pile) {
+static inline void settle_down_to(tf_pile* pile, int loose) {
     uint64_t rng = pile->rng;
-    for (int i = pile->loose - 1; i > 0; i--) {
+    for (int i = pile->loose - 1; i >= loose && i > 0; i--) {
         int j = (int)tf_next_random(&rng, (uint32_t)i + 1);
         tf_card card = pile->at[i];
         pile->at[i] = pile->at[j];
         pile->at[j] = card;
     }
-    pile->loose = 0;
+    pile->rng = rng;
+    pile->loose = (uint16_t)(loose > 1 ? loose : 0);
+}
+
+void tf_settle_top(tf_pile* pile, int cards) {
+    int loose = pile->size - cards;
+    if (loose < pile->loose) settle_down_to(pile, loose);
+}
+
+void tf_settle(tf_pile* pile) {
+    if (pile->loose > 0) settle_down_to(pile, 0);
 }
 
 void tf_shuffle(game* g, tf_pile* pile) {
@@ -63,7 +65,9 @@ void tf_draw(game* g, int pid, int count) {
     while (drawn < count && tf_ready_deck(g, pid)) {
         int cards = tf_min(count - drawn, p->deck.size), size = p->hand.size;
         if (size + cards > TF_PILE_CAPACITY) abort();
-        for (int i = 0; i < cards; i++) p->hand.at[size + i] = tf_take_top(&p->deck);
+        tf_settle_top(&p->deck, cards);
+        for (int i = 0; i < cards; i++) p->hand.at[size + i] = p->deck.at[p->deck.size - 1 - i];
+        p->deck.size = (uint16_t)(p->deck.size - cards);
         p->hand.size = (uint16_t)(size + cards);
         drawn += cards;
     }

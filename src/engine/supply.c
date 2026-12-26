@@ -65,6 +65,7 @@ tf_set tf_affordable(const game* g, int pid) {
         found |= tf_set_of((size > 0) & (cost <= energy), -slot - 1);
     }
     // A surcharge only makes a price higher.
+    if (g->price_raisers == 0) return found;
     TF_EACH_OPPONENT(g, other, pid)
         if (tf_ops(g, other)->surcharged)
             for (tf_set left = found & tf_ops(g, other)->surcharged(g, other, pid); left; left &= left - 1) {
@@ -72,6 +73,12 @@ tf_set tf_affordable(const game* g, int pid) {
                 if (!can_afford(g, pid, supply)) found &= ~tf_set_of(true, supply);
             }
     return found;
+}
+
+bool tf_can_buy_anything(const game* g, int pid) {
+    int energy = tf_min(g->players[pid].energy, TF_ENOUGH_ENERGY);
+    if (energy == 0) return false;
+    return (g->price_raisers == 0 && (basics_left(g) & tf_basics_for[energy])) || tf_affordable(g, pid) != 0;
 }
 
 void tf_unlock(game* g, int pid, tf_card card) {
