@@ -133,8 +133,9 @@ static int32_t choose_from_set(const game* g, tf_set legal, uint64_t* state) {
     return place + TF_SET_FIRST;
 }
 
-static int32_t choose_by_rule(const game* g, uint64_t* state) {
-    tf_set legal = tf_legal_set(g);
+// legal: the set of the decision, or an empty one when it is not known yet
+static int32_t choose_by_rule(const game* g, tf_set legal, uint64_t* state) {
+    if (legal == 0) legal = tf_legal_set(g);
     if (legal != 0 && legal >> PLACES == 0) return choose_from_set(g, legal, state);
     int32_t values[MAX_VALUES];
     return choose_from_list(g, values, tf_legal_values(g, values, MAX_VALUES), state);
@@ -169,10 +170,10 @@ static int score(const game* g, int me) {
 // Plays the rest of the turn by rules of thumb and scores the result. A value that
 // ends the turn is judged by the turn that follows.
 static int score_after(game* plan, int me, int32_t value, uint64_t seed) {
-    tf_advance(plan, value);
+    tf_set legal = tf_advance(plan, value);
     int turn = plan->turn_number;
     for (int i = 0; i < MAX_PLAN_STEPS && !tf_is_over(plan) && plan->turn_number == turn; i++)
-        tf_advance(plan, choose_by_rule(plan, &seed));
+        legal = tf_advance(plan, choose_by_rule(plan, legal, &seed));
     return score(plan, me);
 }
 
@@ -232,7 +233,7 @@ static int32_t choose_by_plan(const game* g, int me, int32_t* values, int count,
 int32_t tf_bot_choose(const game* g, tf_bot_level level, uint64_t seed) {
     uint64_t state = seed ^ g->rng;
     if (tf_is_over(g)) return 0;
-    if (level == TF_BOT_EASY && tf_state(g) != TF_MULLIGAN) return choose_by_rule(g, &state);
+    if (level == TF_BOT_EASY && tf_state(g) != TF_MULLIGAN) return choose_by_rule(g, 0, &state);
     int32_t values[MAX_VALUES];
     int count = tf_legal_values(g, values, MAX_VALUES), me = tf_actor(g);
     if (count <= 1) return count == 1 ? values[0] : 0;

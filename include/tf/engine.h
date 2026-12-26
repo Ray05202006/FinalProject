@@ -51,8 +51,9 @@ enum { TF_SET_FIRST = -3 };
 // The legal values as a set. Only the decisions that come up most have one; for the
 // others, and when it would not fit, it is empty and tf_legal_values has to be asked.
 tf_set tf_legal_set(const game* g);
-// tf_apply for a value that is known to be legal.
-void tf_advance(game* g, int32_t value);
+// tf_apply for a value that is known to be legal. Returns the set of the next
+// decision where it had to be found anyway, or else an empty one.
+tf_set tf_advance(game* g, int32_t value);
 
 // Whether two legal values certainly lead to the same game. True for equal cards that
 // lie side by side in one pile; false says nothing.

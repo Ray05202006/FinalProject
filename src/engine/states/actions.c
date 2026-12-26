@@ -43,10 +43,6 @@ static bool is_poison(const game* g, int pid, int index) {
     return tf_is_type(g->players[pid].hand.at[index], TF_TYPE(TF_CARD_POISON));
 }
 
-static bool is_step(const game* g, int pid, int index) {
-    return tf_fits(g, g->players[pid].hand.at[index], TF_MOVE);
-}
-
 static bool can_use_meta(const game* g, int pid, int index) {
     const character_ops* ops = tf_ops(g, pid);
     return index < g->players[pid].metamorphosis.size && ops->can_use_metamorphosis &&
@@ -62,19 +58,18 @@ void tf_did_something_else(game* g) {
 // ---------------------------------------------------------------- menu
 
 // held: the types of the hand cards, which rule out most of the menu at once
-static inline __attribute__((always_inline)) bool allows(const game* g, int pid, uint32_t held, enum menu_action action) {
+static inline __attribute__((always_inline)) bool allows(const game* g, int pid, tf_kinds held, enum menu_action action) {
     const player* p = &g->players[pid];
     const character_ops* ops = tf_ops(g, pid);
     switch (action) {
         case MENU_FOCUS:
-            return !g->acted && ((held & TF_REMOVABLE_TYPES) || (tf_types_in(&p->discard) & TF_REMOVABLE_TYPES));
+            return !g->acted && ((held & TF_REMOVABLE_TYPES) || (tf_kinds_in(&p->discard) & TF_REMOVABLE_TYPES));
         case MENU_ATTACK:
         case MENU_DEFEND:
         case MENU_MOVE: {
             enum tf_slot slot = (enum tf_slot)(action - MENU_ATTACK);
             if (!tf_action_reaches(g, pid, slot)) return false;
-            if (held & tf_slot_types(slot)) return true;
-            return ((held & tf_unusual_types(g, pid)) && tf_has_basic(g, pid, slot)) || tf_can_bleed(g, pid, 1);
+            return (held & tf_slot_types(slot)) || (held & tf_basic_types(g, pid, slot, held)) || tf_can_bleed(g, pid, 1);
         }
         case MENU_SKILL:
             return (held & TF_SKILL_TYPES) &&
@@ -89,23 +84,32 @@ static inline __attribute__((always_inline)) bool allows(const game* g, int pid,
         case MENU_POISON: return (held & TF_TYPE(TF_CARD_POISON)) != 0;
         case MENU_END_TURN: return true;
         case MENU_RELIC: return (held & TF_SKILL_TYPES) && tf_can_use_relic(g, pid);
-        case MENU_SWITCH_LANE: return g->player_count > 2 && hand_has(g, pid, is_step) && tf_can_switch_lane(g, pid);
+        case MENU_SWITCH_LANE: return g->player_count > 2 && (held & tf_fitting_types(g, TF_MOVE, held)) && tf_can_switch_lane(g, pid);
     }
     return false;
 }
 
 bool tf_legal_menu(const game* g, tf_step step, int32_t value) {
     if (value == MENU_END_TURN) return true;
-    return allows(g, step.player, tf_types_in(&g->players[step.player].hand), (enum menu_action)value);
+    return allows(g, step.player, tf_kinds_in(&g->players[step.player].hand), (enum menu_action)value);
+}
+
+// Attack, defend and move.
+static inline tf_set usable_actions(const game* g, int pid, tf_kinds held) {
+    tf_set found = 0;
+    for (int slot = 0; slot < TF_SLOT_COUNT; slot++)
+        found |= tf_set_of((held & tf_basic_types(g, pid, (enum tf_slot)slot, held)) != 0, MENU_ATTACK + slot);
+    if (tf_can_bleed(g, pid, 1)) found = tf_set_of(true, MENU_ATTACK) | tf_set_of(true, MENU_DEFEND) | tf_set_of(true, MENU_MOVE);
+    return found & ~tf_set_of(!tf_action_reaches(g, pid, TF_ATTACK), MENU_ATTACK);
 }
 
 tf_set tf_legal_set_menu(const game* g, tf_step step) {
     int pid = step.player;
-    uint32_t held = tf_types_in(&g->players[pid].hand);
+    tf_kinds held = tf_kinds_in(&g->players[pid].hand);
 #define ASK(action) tf_set_of(allows(g, pid, held, action), action)
-    return ASK(MENU_FOCUS) | ASK(MENU_ATTACK) | ASK(MENU_DEFEND) | ASK(MENU_MOVE) | ASK(MENU_SKILL) |
-           ASK(MENU_ULTIMATE) | ASK(MENU_BUY) | ASK(MENU_METAMORPHOSIS) | ASK(MENU_CHARACTER) | ASK(MENU_POISON) |
-           ASK(MENU_END_TURN) | ASK(MENU_RELIC) | ASK(MENU_SWITCH_LANE);
+    return usable_actions(g, pid, held) | ASK(MENU_FOCUS) | ASK(MENU_SKILL) | ASK(MENU_ULTIMATE) | ASK(MENU_BUY) |
+           ASK(MENU_METAMORPHOSIS) | ASK(MENU_CHARACTER) | ASK(MENU_POISON) | ASK(MENU_END_TURN) | ASK(MENU_RELIC) |
+           ASK(MENU_SWITCH_LANE);
 #undef ASK
 }
 
@@ -153,48 +157,16 @@ void tf_choose_focus(game* g, tf_step step, int32_t value) {
 
 // ---------------------------------------------------------------- attack, defend, move
 
-// Life that may be paid in place of a basic card of at least that level.
-static TF_RARE tf_set bleeding(const game* g, int pid, int least) {
-    tf_set legal = 0;
-    for (int level = tf_max(least, 1); level <= 3; level++) legal |= tf_set_of(tf_can_bleed(g, pid, level), -level);
-    return legal;
-}
-
-static TF_RARE tf_set unusual_basics(const game* g, int pid, enum tf_slot slot, int least) {
-    const tf_pile* hand = &g->players[pid].hand;
-    tf_set legal = 0;
-    for (int i = 0; i < hand->size; i++)
-        legal |= tf_set_of(tf_basic_value(g, pid, hand->at[i], slot) >= least, i + 1);
-    return legal;
-}
-
-// 0, and every way to pay with a value of at least `least`.
-static inline tf_set payments(const game* g, int pid, enum tf_slot slot, int least) {
-    const tf_pile* hand = &g->players[pid].hand;
-    const character_ops* ops = tf_ops(g, pid);
-    uint32_t usual = tf_slot_types(slot), held = 0;
-    tf_set legal = tf_set_of(true, 0);
-    for (int i = 0; i < tf_max(hand->size, TF_USUAL_HAND); i++) {
-        uint32_t traits = tf_traits_at(hand, i);
-        held |= traits;
-        legal |= tf_set_of(((traits & usual) != 0) & ((int)(traits >> 16 & 3) >= least), i + 1);
-    }
-    if ((held & tf_unusual_types(g, pid)) || (least > 0 && ops->basic_bonus))
-        legal = tf_set_of(true, 0) | unusual_basics(g, pid, slot, least);
-    if (ops->can_bleed) legal |= bleeding(g, pid, least);
-    return legal;
-}
-
 // a: cards played so far
 bool tf_legal_play_basic(const game* g, tf_step step, int32_t value) {
     const player* p = &g->players[step.player];
     if (value == 0) return true;
     if (value < 0) return tf_can_bleed(g, step.player, -value);
-    return in_hand(p, value) && tf_basic_level(g, step.player, p->hand.at[value - 1], (enum tf_slot)g->use.slot) >= 0;
+    return in_hand(p, value) && tf_basic_value(g, step.player, p->hand.at[value - 1], (enum tf_slot)g->use.slot) >= 0;
 }
 
 tf_set tf_legal_set_play_basic(const game* g, tf_step step) {
-    return payments(g, step.player, (enum tf_slot)g->use.slot, 0);
+    return tf_set_of(true, 0) | tf_payments(g, step.player, (enum tf_slot)g->use.slot, 0);
 }
 
 void tf_choose_play_basic(game* g, tf_step step, int32_t value) {
@@ -212,7 +184,7 @@ void tf_choose_play_basic(game* g, tf_step step, int32_t value) {
     } else {
         tf_card card = p->hand.at[value - 1];
         g->use.o = (int16_t)(g->use.o + tf_basic_value(g, pid, card, slot));
-        g->use.energy = (int16_t)(g->use.energy + tf_basic_energy(g, pid, card, slot));
+        g->use.energy = (int16_t)(g->use.energy + tf_basic_energy(card));
         if (tf_ops(g, pid)->played_basic) tf_ops(g, pid)->played_basic(g, pid, card, slot);
         tf_play_from_hand(g, pid, value - 1);
     }
@@ -246,7 +218,7 @@ bool tf_legal_choose_skill(const game* g, tf_step step, int32_t value) {
 }
 
 tf_set tf_legal_set_choose_skill(const game* g, tf_step step) {
-    return tf_set_of(true, 0) | tf_usable_skills(g, step.player, tf_types_in(&g->players[step.player].hand));
+    return tf_set_of(true, 0) | tf_usable_skills(g, step.player, tf_kinds_in(&g->players[step.player].hand));
 }
 
 void tf_choose_choose_skill(game* g, tf_step step, int32_t value) {
@@ -267,8 +239,8 @@ bool tf_legal_pay_basic(const game* g, tf_step step, int32_t value) {
 
 tf_set tf_legal_set_pay_basic(const game* g, tf_step step) {
     enum tf_slot slot = tf_skill_slot(g->players[step.player].hand.at[step.a]);
-    tf_set legal = payments(g, step.player, slot, tf_least_payment(g, step.player, step.a));
-    return legal & ~tf_set_of(true, step.a + 1);
+    tf_set found = tf_payments(g, step.player, slot, tf_least_payment(g, step.player, step.a));
+    return tf_set_of(true, 0) | (found & ~tf_set_of(true, step.a + 1));
 }
 
 void tf_choose_pay_basic(game* g, tf_step step, int32_t value) {
@@ -362,7 +334,7 @@ void tf_choose_use_metamorphosis(game* g, tf_step step, int32_t value) {
 }
 
 bool tf_legal_switch_lane(const game* g, tf_step step, int32_t value) {
-    return value == 0 || (in_hand(&g->players[step.player], value) && is_step(g, step.player, value - 1));
+    return value == 0 || tf_hand_fits(g, step.player, value, TF_MOVE);
 }
 
 void tf_choose_switch_lane(game* g, tf_step step, int32_t value) {

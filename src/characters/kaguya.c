@@ -20,11 +20,10 @@ static void turn_start(game* g, int me) {
 static bool untouchable(const game* g, int me) { return g->players[me].kaguya.untouchable; }
 
 // Once each turn a defense card counts as an attack card of its level.
-static int basic_level(const game* g, int me, tf_card card, enum tf_slot slot) {
+static tf_kinds more_basics(const game* g, int me, enum tf_slot slot) {
     const player* p = &g->players[me];
-    bool fits = slot == TF_ATTACK && tf_is_type(card, TF_TYPE(TF_CARD_DEFENSE)) && g->turn_player == me &&
-                !p->kaguya.judged && tf_metas(p, MOMENT_OF_PUNISHMENT);
-    return fits ? tf_level(card) : -1;
+    if (slot != TF_ATTACK || g->turn_player != me || p->kaguya.judged || !tf_metas(p, MOMENT_OF_PUNISHMENT)) return 0;
+    return TF_TYPE(TF_CARD_DEFENSE);
 }
 
 static void played_basic(game* g, int me, tf_card card, enum tf_slot slot) {
@@ -119,7 +118,7 @@ const character_ops tf_kaguya = {
     .ultimate_gate = 16,
     .turn_start = turn_start,
     .untouchable = untouchable,
-    .basic_level = basic_level,
+    .more_basics = more_basics,
     .played_basic = played_basic,
     .skill = skill,
     .lasting = lasting,

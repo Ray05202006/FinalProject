@@ -118,6 +118,15 @@ static int list_legal(const game* g, tf_step step, int32_t* out, int cap) {
     tf_set legal = legal_set(g, step);
     if (!legal) return list_one_by_one(g, step, out, cap);
     int count = 0;
+    // Eight at a time, although there may be fewer, so that one round is nearly always enough.
+    for (; legal && count + 8 <= cap; ) {
+        int32_t* next = &out[count];
+        for (int i = 0; i < 8; i++) {
+            next[i] = __builtin_ctzll(legal | 1ULL << 63) + TF_SET_FIRST;
+            count += legal != 0;
+            legal &= legal - 1;
+        }
+    }
     for (; legal && count < cap; legal &= legal - 1) out[count++] = __builtin_ctzll(legal) + TF_SET_FIRST;
     return count;
 }
@@ -153,7 +162,7 @@ static void skip_step(game* g) {
 }
 
 // Where the last two players do not meet, one of them has to change lanes first.
-static TF_RARE bool regroups(game* g) {
+static bool regroups(game* g) {
     tf_face(g);
     if (!tf_must_regroup(g)) return false;
     int fallen = g->players[g->last_fallen].team, pid = 0;
@@ -162,40 +171,45 @@ static TF_RARE bool regroups(game* g) {
     return true;
 }
 
-// Everybody faces the right opponent as long as all are alive, see tf_switch_lane.
 static bool somebody_fell(const game* g) {
-    return g->player_count > 2 && (!g->players[0].life | !g->players[1].life | !g->players[2].life | !g->players[3].life);
+    return !g->players[0].life | !g->players[1].life | !g->players[2].life | !g->players[3].life;
+}
+
+// Once somebody is defeated and the game goes on, some steps are left out and others
+// come first. Returns whether that has changed which step is next.
+static TF_RARE bool replaces_step(game* g, tf_step step) {
+    if (g->players[step.player].life > 0 || step.kind == TF_DO_NEXT_TURN) return ends_a_card(step.kind) && regroups(g);
+    skip_step(g);
+    return true;
 }
 
 // Runs automatic steps, and decisions that leave no choice, until a player has
 // to decide. The menu always waits, because only its player may end a turn.
-DISPATCH void settle(game* g) {
+// Returns the legal values of the decision where they are known already.
+DISPATCH tf_set settle(game* g) {
     while (g->winner < 0) {
         // Nothing is left when the player whose turn it was is defeated.
         if (g->step_count == 0) tf_then(g, TF_DO_NEXT_TURN, g->turn_player, 0, 0, 0);
         tf_step step = current_step(g);
-        if (g->players[step.player].life == 0 && step.kind != TF_DO_NEXT_TURN) {
-            skip_step(g);
-            continue;
-        }
-        if (somebody_fell(g) && ends_a_card(step.kind) && regroups(g)) continue;
+        if (g->player_count > 2 && somebody_fell(g) && replaces_step(g, step)) continue;
         if (step.kind >= TF_DECISION_COUNT) {
             int first = --g->step_count;
             run(g, step);
             reverse_from(g, first);
             continue;
         }
-        if (step.kind == TF_MENU) return;
+        if (step.kind == TF_MENU) return 0;
         tf_set legal = legal_set(g, step);
-        if (legal & (legal - 1)) return;
+        if (legal & (legal - 1)) return legal;
         int32_t values[2];
         int count = legal ? 1 : list_one_by_one(g, step, values, 2);
-        if (count > 1) return;
+        if (count > 1) return 0;
         if (legal) values[0] = __builtin_ctzll(legal) + TF_SET_FIRST;
         if (count == 1) decide(g, step, values[0]);
         else g->step_count--;
     }
     g->step_count = 0;
+    return 0;
 }
 
 static void deal(game* g, int pid) {
@@ -276,9 +290,9 @@ int tf_legal_values(const game* g, int32_t* out, int cap) {
     return tf_is_over(g) ? 0 : list_legal(g, current_step(g), out, cap);
 }
 
-static void apply(game* g, tf_step step, int32_t value) {
+static tf_set apply(game* g, tf_step step, int32_t value) {
     decide(g, step, value);
-    settle(g);
+    return settle(g);
 }
 
 bool tf_apply(game* g, int32_t value) {
@@ -289,7 +303,7 @@ bool tf_apply(game* g, int32_t value) {
     return true;
 }
 
-void tf_advance(game* g, int32_t value) { apply(g, current_step(g), value); }
+tf_set tf_advance(game* g, int32_t value) { return apply(g, current_step(g), value); }
 tf_set tf_legal_set(const game* g) { return tf_is_over(g) ? 0 : legal_set(g, current_step(g)); }
 
 const char* tf_state_name(int state) { return state >= 0 && state < TF_STEP_COUNT ? STEPS[state].name : "UNKNOWN"; }

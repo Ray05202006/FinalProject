@@ -32,7 +32,7 @@ int tf_toward(const game* g, int from, int to) { return g->players[to].cell > g-
 
 bool tf_in_range(const game* g, int pid, int range) {
     int enemy = tf_enemy(g, pid);
-    return tf_same_lane(g, pid, enemy) && tf_distance(g, pid, enemy) <= range;
+    return tf_same_lane(g, pid, enemy) & (tf_distance(g, pid, enemy) <= range);
 }
 
 static void arrive(game* g, int pid) {

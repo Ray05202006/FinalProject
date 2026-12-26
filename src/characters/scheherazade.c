@@ -127,11 +127,23 @@ static void enemy_before_draw(game* g, int me, int enemy) {
 }
 
 // While one of her nets lasts, every token on a supply makes it more expensive.
-static int buy_surcharge(const game* g, int me, int enemy, int supply) {
-    const player* p = &g->players[me];
+static bool has_net(const player* p) {
     for (int i = 0; i < p->lasting_count; i++)
-        if (tf_info(p->lasting[i].card)->type == TF_CARD_SKILL_DEFENSE) return tokens_on(g, me, tf_enemy_supply(enemy, supply));
-    return 0;
+        if (tf_is_type(p->lasting[i].card, TF_TYPE(TF_CARD_SKILL_DEFENSE))) return true;
+    return false;
+}
+
+static tf_set surcharged(const game* g, int me, int enemy) {
+    const player* p = &g->players[me];
+    tf_set found = 0;
+    if (!has_net(p)) return 0;
+    for (int supply = TF_SUPPLY_FIRST; supply <= TF_SUPPLY_LAST; supply++)
+        found |= tf_set_of(tokens_on(g, me, tf_enemy_supply(enemy, supply)) > 0, supply);
+    return found;
+}
+
+static int surcharge(const game* g, int me, int enemy, int supply) {
+    return has_net(&g->players[me]) ? tokens_on(g, me, tf_enemy_supply(enemy, supply)) : 0;
 }
 
 static void enemy_bought(game* g, int me, int enemy, int supply) {
@@ -168,7 +180,8 @@ const character_ops tf_scheherazade = {
     .after_use = after_use,
     .ultimate = ultimate,
     .enemy_before_draw = enemy_before_draw,
-    .buy_surcharge = buy_surcharge,
+    .surcharged = surcharged,
+    .surcharge = surcharge,
     .enemy_bought = enemy_bought,
     .unlock = unlock,
     .status = status,

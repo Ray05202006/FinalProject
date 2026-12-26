@@ -70,9 +70,8 @@ static bool attacks_anywhere(const game* g, int me) {
 
 static bool awakened(const game* g, int me) { return tf_metas(&g->players[me], ANCIENT_AWAKENING) > 0; }
 
-static int basic_level(const game* g, int me, tf_card card, enum tf_slot slot) {
-    bool fits = awakened(g, me) && tf_is_skill(card) && tf_skill_slot(card) == slot && tf_belongs_to(card, TF_MERMAID);
-    return fits ? tf_level(card) : -1;
+static tf_kinds more_basics(const game* g, int me, enum tf_slot slot) {
+    return awakened(g, me) ? TF_TYPE(TF_CARD_SKILL_ATTACK) << 4 * (int)slot : 0;
 }
 
 static bool reaches_relic(const game* g, int me, int cell) {
@@ -120,10 +119,8 @@ static void defeated(game* g, int me) { g->players[me].mermaid.tentacle_count = 
 
 static bool can_act(const game* g, int me) {
     const player* p = &g->players[me];
-    if (p->mermaid.tentacle_count == 0) return false;
-    for (int i = 0; i < p->hand.size; i++)
-        if (tf_fits(g, p->hand.at[i], TF_MOVE)) return true;
-    return false;
+    tf_kinds held = tf_kinds_in(&p->hand);
+    return p->mermaid.tentacle_count > 0 && (held & tf_fitting_types(g, TF_MOVE, held));
 }
 
 static void act(game* g, int me) { tf_then(g, TF_TENTACLE_FUEL, me, 0, 0, 0); }
@@ -145,7 +142,7 @@ const character_ops tf_mermaid = {
     .skill = skill,
     .after_use = after_use,
     .attacks_anywhere = attacks_anywhere,
-    .basic_level = basic_level,
+    .more_basics = more_basics,
     .skills_are_basics = awakened,
     .reaches_relic = reaches_relic,
     .reduce_damage = reduce_damage,

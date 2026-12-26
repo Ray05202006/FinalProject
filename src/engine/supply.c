@@ -18,8 +18,8 @@ tf_card tf_supply_top(const game* g, int pid, int supply) {
 int tf_supply_cost(const game* g, int pid, int supply) {
     int cost = tf_cost(tf_supply_top(g, pid, supply));
     TF_EACH_OPPONENT(g, other, pid)
-        if (tf_ops(g, other)->buy_surcharge)
-            cost += tf_ops(g, other)->buy_surcharge(g, other, pid, supply);
+        if (tf_ops(g, other)->surcharge)
+            cost += tf_ops(g, other)->surcharge(g, other, pid, supply);
     return cost;
 }
 
@@ -34,24 +34,23 @@ bool tf_can_buy(const game* g, int pid, int supply) {
 // Bit n for each basic card n that is left.
 static uint32_t basics_left(const game* g) {
     uint32_t left = 0;
-    for (int card = 1; card <= TF_BASIC_CARDS; card++) left |= (uint32_t)(g->supply[card] != 0) << card;
-    return left;
+    for (int card = TF_BASIC_CARDS; card >= 1; card--) left = left * 2 + (g->supply[card] != 0);
+    return left << 1;
 }
 
 tf_set tf_affordable(const game* g, int pid) {
     const player* p = &g->players[pid];
     int energy = tf_min(p->energy, TF_ENOUGH_ENERGY);
-    tf_set found = 0;
+    tf_set found = (tf_set)(basics_left(g) & tf_basics_for[energy]) << -TF_SET_FIRST;
     for (int slot = 0; slot < TF_SLOT_COUNT; slot++) {
         const tf_pile* pile = &p->skills[slot];
-        found |= tf_set_of(pile->size > 0 && tf_cost(pile->at[tf_max(pile->size, 1) - 1]) <= energy, -slot - 1);
+        int size = pile->size, cost = tf_cost(pile->at[size - (size > 0)]);
+        found |= tf_set_of((size > 0) & (cost <= energy), -slot - 1);
     }
-    if (energy > 0) found |= (tf_set)(basics_left(g) & tf_basics_for[energy]) << -TF_SET_FIRST;
-    if (!found) return 0;
     // A surcharge only makes a price higher.
     TF_EACH_OPPONENT(g, other, pid)
-        if (tf_ops(g, other)->buy_surcharge)
-            for (tf_set left = found; left; left &= left - 1) {
+        if (tf_ops(g, other)->surcharged)
+            for (tf_set left = found & tf_ops(g, other)->surcharged(g, other, pid); left; left &= left - 1) {
                 int supply = __builtin_ctzll(left) + TF_SET_FIRST;
                 if (!can_afford(g, pid, supply)) found &= ~tf_set_of(true, supply);
             }

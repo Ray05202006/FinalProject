@@ -3,7 +3,7 @@
 
 #include "rules.h"
 
-int tf_count(const tf_pile* pile, tf_card card) {
+int tf_count_many(const tf_pile* pile, tf_card card) {
     int count = 0;
     for (int i = 0; i < pile->size; i++) count += pile->at[i] == card;
     return count;
@@ -92,7 +92,7 @@ void tf_discard_hand_card(game* g, int pid, int index) {
 static void discard_all(game* g, int pid, tf_pile* pile, bool from_hand) {
     bool answered = false;
     TF_EACH_OPPONENT(g, other, pid) answered |= tf_ops(g, other)->enemy_discarded != NULL;
-    if (!answered || !(tf_types_in(pile) & TF_REACTIVE_TYPES)) {
+    if (!answered || !(tf_kinds_in(pile) & TF_REACTIVE_TYPES)) {
         tf_move_all(&g->players[pid].discard, pile);
         return;
     }

@@ -50,7 +50,7 @@ static bool can_give(const game* g, int pid, int cell, int hand_index) {
 static bool can_trigger(const game* g, int pid, int cell) {
     if (!reaches(g, pid, cell)) return false;
     // Only the wand cares which skill it is given.
-    if (g->relic[cell] != CARD_RELIC_WAND) return (tf_types_in(&g->players[pid].hand) & TF_SKILL_TYPES) != 0;
+    if (g->relic[cell] != CARD_RELIC_WAND) return (tf_kinds_in(&g->players[pid].hand) & TF_SKILL_TYPES) != 0;
     for (int i = 0; i < g->players[pid].hand.size; i++)
         if (can_give(g, pid, cell, i)) return true;
     return false;
