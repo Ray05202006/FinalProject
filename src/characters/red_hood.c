@@ -73,8 +73,9 @@ static void ultimate(game* g, int me, tf_card card) {
     }
 }
 
+// Damage that is 0 already cannot get any less.
 static void answer_damage(game* g, int me) {
-    if (tf_metas(&g->players[me], HOOD_SYSTEM)) tf_then(g, TF_HOOD, me, 0, 0, 0);
+    if (g->incoming > 0 && tf_metas(&g->players[me], HOOD_SYSTEM)) tf_then(g, TF_HOOD, me, 0, 0, 0);
 }
 
 // Each copy of the cache has a slot of its own.

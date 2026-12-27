@@ -20,7 +20,7 @@ game 18 winner=0 turns=20 decisions=284 hash=0574224f473441ba
 game 19 winner=1 turns=70 decisions=917 hash=77a1f74465baf18c
 game 20 winner=1 turns=32 decisions=279 hash=51d38e38dc5d9ba6
 game 21 winner=0 turns=52 decisions=890 hash=ccb55f0cc932d7e1
-game 22 winner=0 turns=22 decisions=399 hash=6e2ede9c7fd2cf90
+game 22 winner=0 turns=26 decisions=456 hash=ac569fb921b6f32a
 game 23 winner=0 turns=81 decisions=1028 hash=22ffaad44b69ce12
 game 24 winner=1 turns=35 decisions=426 hash=4faa10dcaa2c797b
 game 25 winner=1 turns=69 decisions=977 hash=1ec888db9c34e585
@@ -33,7 +33,7 @@ game 31 winner=1 turns=87 decisions=947 hash=9043dde8342d7a6c
 game 32 winner=0 turns=25 decisions=432 hash=b79817cb36a534c0
 game 33 winner=0 turns=77 decisions=1069 hash=834d8c7ab227c82c
 game 34 winner=1 turns=22 decisions=340 hash=1d1d1c13424fd80f
-game 35 winner=0 turns=120 decisions=779 hash=0febfa35fba5a84d
+game 35 winner=0 turns=120 decisions=798 hash=539dc7533120cf7a
 game 36 winner=1 turns=36 decisions=418 hash=a1b30b16b1e74377
 game 37 winner=0 turns=52 decisions=678 hash=1fc9abde5a9ba44f
 game 38 winner=0 turns=27 decisions=419 hash=bbe95ff30875e5e1
@@ -47,7 +47,7 @@ game 45 winner=1 turns=80 decisions=975 hash=27052b12a6d06e4f
 game 46 winner=0 turns=29 decisions=411 hash=5f39ef7e3b10b436
 game 47 winner=0 turns=63 decisions=940 hash=b559d3dd21cf5ac6
 game 48 winner=1 turns=20 decisions=281 hash=527deac9d70ef2e8
-game 49 winner=0 turns=79 decisions=811 hash=eebb5527c147e74f
+game 49 winner=0 turns=79 decisions=811 hash=7ecff8d5f89f6de1
 game 50 winner=0 turns=43 decisions=601 hash=1bada0a9f5c8611e
 game 51 winner=1 turns=211 decisions=2068 hash=acfc31b22a9ab0ea
 game 52 winner=0 turns=17 decisions=236 hash=ab4a8d1a7c81f1a5
