@@ -132,7 +132,7 @@ function drawPile(context, key, place, { count, word, price, aliases, class: kin
   return h("div", { ...touchable(context, key, { aliases, class: `pile ${kind} ${count === 0 ? "empty" : ""}`, role: "button", tabindex: 0, ...properties }),
     vars: { c: column, r: row, wc: wideColumn, wr: wideRow, h: Math.min(count, PILE_LAYERS) } },
     h("div", { class: "top" }, top,
-      h("span", { class: "pile-count" }, word, h("b", {}, count)),
+      h("span", { class: "pile-count" }, word && h("span", {}, word), h("b", {}, count)),
       price !== undefined && h("span", { class: "price", "aria-hidden": "true" }, price),
       tokens.length > 0 && h("span", { class: "tokens" }, tokens.map((token) => drawToken(context, token)))));
 }
@@ -170,10 +170,10 @@ function drawSupplies(context) {
     h("div", { class: "own-piles", "aria-label": "你的牌庫" },
       me.skills.map((supply) => drawSupply(context, supply)),
       h("div", { class: "out", "data-zone": "out", vars: { c: 7, r: 2, wc: 1, wr: 2 } }, h("span", {}, "移出遊戲")),
-      drawPile(context, "pile:deck:0", "deck", { count: me.deckSize, word: "牌庫 ", label: `你的牌庫，${me.deckSize} 張` },
+      drawPile(context, "pile:deck:0", "deck", { count: me.deckSize, word: "牌庫", label: `你的牌庫，${me.deckSize} 張` },
         me.deckSize > 0 ? cardBack() : h("div", { class: "card none" })),
       drawPile(context, "pile:discard:0", "discard",
-        { count: me.discard.length, word: "棄牌 ", ...inside(context, "discard", ME), label: `你的棄牌堆，${me.discard.length} 張` },
+        { count: me.discard.length, word: "棄牌", ...inside(context, "discard", ME), label: `你的棄牌堆，${me.discard.length} 張` },
         last === undefined ? h("div", { class: "card none" }) : cardFace(engine.cards[last]))));
 }
 

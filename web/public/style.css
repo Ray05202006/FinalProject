@@ -246,8 +246,10 @@ button.heap { text-decoration: underline; text-decoration-color: var(--line); te
 .pile .card.none { box-shadow: none; }
 :is(.pile .card, .ghost.of-pile) .card-name { display: none; }
 .pile .card-corner { font-size: max(1.15em, 8px); }
-.pile-count { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 10px; line-height: 1.5; color: var(--ink); background: rgb(221 231 220 / 0.88); border-radius: 0 0 4px 4px; white-space: nowrap; overflow: hidden; }
-.pile-count b { font-size: 12px; }
+/* On a narrow pile the word gives way and never the number. */
+.pile-count { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: baseline; gap: 0.3em; font-size: 10px; line-height: 1.5; color: var(--ink); background: rgb(221 231 220 / 0.88); border-radius: 0 0 4px 4px; white-space: nowrap; overflow: hidden; }
+.pile-count span { min-width: 0; overflow: hidden; }
+.pile-count b { flex: none; font-size: 12px; }
 .price { --size: clamp(17px, calc(var(--pile) * 0.25), 28px); position: absolute; right: 4%; top: 3%; display: grid; place-items: center; min-width: var(--size); height: var(--size); border-radius: 50%; background: #d8cfa2; color: #22190a; font-size: calc(var(--size) * 0.68); font-weight: 700; line-height: 1; box-shadow: 0 1px 2px rgb(0 0 0 / 0.5); }
 .pile.can .price { background: var(--brass); }
 .tokens { position: absolute; left: -3px; top: 42%; display: grid; gap: 1px; }
@@ -479,7 +481,7 @@ button.zone { pointer-events: auto; }
    keep a size at which their numbers can be read, and the cards in the middle give way. */
 @media (max-width: 639px) {
   @container (max-height: 330px) {
-    .players-2.view-2d .pile-count { font-size: 9px; letter-spacing: -0.5px; word-spacing: -1px; }
+    .players-2.view-2d .pile-count { gap: 1px; font-size: 9px; letter-spacing: -0.5px; }
   }
   @container (max-height: 292px) {
     .players-2.view-2d .plane { --stage: calc(var(--cell) + var(--relic) + 14px); --pile: min(calc((100cqw - 16px - 7 * 5px) / 8), calc((100cqh - var(--stage) - 78px) / 2.8)); }
@@ -492,7 +494,7 @@ button.zone { pointer-events: auto; }
     .players-4.view-2d .plane:has(.relics) { --relic: 28px; }
     .players-4.view-2d .relic { height: 22px; }
     .players-4.view-2d :is(.played, .abilities) { --lying: 24px; }
-    .players-4.view-2d .pile-count { word-spacing: -1.5px; }
+    .players-4.view-2d .pile-count { gap: 1px; }
     .players-4.view-2d .pile-count b { font-size: 11px; }
   }
 }
