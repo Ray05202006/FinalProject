@@ -212,7 +212,7 @@ static tf_card subject(const game* g) {
 
 // What the player has to know besides the card: how often they may still choose and have
 // already chosen, which new card an effect of Alice takes, whose deck the revealed cards
-// come from, or where the relic lies.
+// come from, where the relic lies, or which token or tentacle it is about.
 static void write_details(json* j, const game* g) {
     const tf_step* step = &g->steps[g->step_count - 1];
     const tf_pile* discard = &g->players[step->player].discard;
@@ -232,14 +232,22 @@ static void write_details(json* j, const game* g) {
             break;
         case TF_KEEP_REVEALED: json_number(j, "owner", step->a); break;
         case TF_USE_RELIC: json_number(j, "cell", step->a); break;
+        case TF_PLACE_TOKEN: json_number(j, "token", step->a); break;
+        case TF_MOVE_TENTACLE: json_number(j, "tentacle", step->b); break;
         default: break;
     }
 }
 
 enum { MAX_DEPTH = 3 };
 
+// Decisions that only pick what the next one is about.
+static bool leads_on(int state) {
+    return state == TF_MENU || state == TF_PICK_RELIC || state == TF_PICK_TENTACLE || state == TF_MOVE_TOKEN;
+}
+
 // An action of the menu comes with what the engine would ask next, so that the player can
-// begin with the card. `depth` counts the actions that lead here.
+// begin with the card, and a token or tentacle can be carried straight to its new place.
+// `depth` counts the actions that lead here.
 static void write_options(json* j, const game* g, int depth) {
     static game following[MAX_DEPTH];
     static int32_t found[MAX_DEPTH + 1][MAX_VALUES];
@@ -259,7 +267,7 @@ static void write_options(json* j, const game* g, int depth) {
         if ((state == TF_FLIP_TOKEN || state == TF_MOVE_TOKEN) && values[i] > 0)
             write_place(j, g, tf_actor(g), g->players[tf_actor(g)].scheherazade.token_at[values[i] - 1]);
         if (f.known) write_forecast(j, g, &f);
-        if (depth < MAX_DEPTH && (state == TF_MENU || state == TF_PICK_RELIC)) {
+        if (depth < MAX_DEPTH && leads_on(state)) {
             game* next = &following[depth];
             *next = *g;
             next->listener = NULL;
@@ -329,6 +337,7 @@ static void write_player(json* j, const game* g, int pid, int viewer) {
     for (int i = 0; i < p->scheherazade.token_count; i++) {
         if (p->scheherazade.token_at[i] == 0) continue;
         json_open(j, NULL, '{');
+        json_number(j, "token", i);
         write_place(j, g, pid, p->scheherazade.token_at[i]);
         json_flag(j, "red", p->scheherazade.token_red[i]);
         json_close(j, '}');
