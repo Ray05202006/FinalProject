@@ -54,6 +54,83 @@ static void discarded_skills_add_damage_and_range(void) {
     CHECK_EQUAL(ME->hand.at[0], CARD_LITTLE_RED_HOOD_DEFENSE_1);
 }
 
+static void sense_is_for_an_enemy_out_of_range(void) {
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    unlock(0, CARD_LITTLE_RED_HOOD_META_MOVE);
+    give(0, CARD_LITTLE_RED_HOOD_DEFENSE_2);
+    play_skill(CARD_LITTLE_RED_HOOD_ATTACK_1, CARD_ATTACK_1);
+    CHECK_EQUAL(tf_state(&g), TF_MENU);
+    CHECK_LOSS(FOE, 2);
+    CHECK_EQUAL(ME->hand.size, 1);
+    stand(2, 5);
+    give(0, CARD_LITTLE_RED_HOOD_DEFENSE_1);
+    play_skill(CARD_LITTLE_RED_HOOD_ATTACK_2, CARD_ATTACK_1);
+    answer(TF_SENSE, 1);
+    CHECK_LOSS(FOE, 5);
+
+    // Overload is another question.
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    unlock(0, CARD_LITTLE_RED_HOOD_META_ATTACK);
+    unlock(0, CARD_LITTLE_RED_HOOD_META_MOVE);
+    give(0, CARD_LITTLE_RED_HOOD_DEFENSE_2);
+    play_skill(CARD_LITTLE_RED_HOOD_ATTACK_1, CARD_ATTACK_1);
+    answer(TF_OVERLOAD, 1);
+    CHECK_LOSS(FOE, 4);
+
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    play_by_first_rules();
+    unlock(0, CARD_LITTLE_RED_HOOD_META_MOVE);
+    give(0, CARD_LITTLE_RED_HOOD_DEFENSE_2);
+    play_skill(CARD_LITTLE_RED_HOOD_ATTACK_1, CARD_ATTACK_1);
+    answer(TF_SENSE, 0);
+    CHECK_LOSS(FOE, 2);
+}
+
+// In range as well, she gains something by the discarded card when a relic brings it back.
+static void sense_feeds_a_relic(void) {
+    static const struct {
+        tf_card relic;
+        int deck, skills;
+        bool used, cached, devours, asks;
+    } CASES[] = {
+        {CARD_RELIC_TALES, 6, 2, false, false, false, true},
+        {CARD_RELIC_TALES, 6, 1, false, false, false, false},  // nothing left to give for the relic
+        {CARD_RELIC_TALES, 6, 1, false, true, false, true},
+        {CARD_RELIC_TALES, 6, 1, false, false, true, true},
+        {CARD_RELIC_TALES, 6, 2, true, false, false, false},
+        {CARD_RELIC_THIRST, 0, 2, false, false, false, false},
+        {CARD_RELIC_TREASURES, 2, 2, false, false, false, true},
+        {CARD_RELIC_TREASURES, 3, 2, false, false, false, false},
+        {CARD_RELIC_COW, 2, 2, false, false, false, true},
+        {CARD_RELIC_PAGES, 2, 2, false, false, false, true},
+        {CARD_RELIC_FAIREST, 2, 2, false, false, false, true},
+        {CARD_RELIC_SPYING, 2, 2, false, false, false, true},
+    };
+    for (size_t i = 0; i < sizeof(CASES) / sizeof(CASES[0]); i++) {
+        relic_scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+        for (int cell = 0; cell < g.cells; cell++) g.relic[cell] = CARD_RELIC_COMMAND;
+        g.relic[ME->cell] = CASES[i].relic;
+        g.relic_used = CASES[i].used;
+        ME->deck.size = 0;
+        for (int card = 0; card < CASES[i].deck; card++) ME->deck.at[ME->deck.size++] = CARD_MOVE_1;
+        ME->discard.size = 0;
+        unlock(0, CARD_LITTLE_RED_HOOD_META_MOVE);
+        for (int card = 0; card < CASES[i].skills; card++) give(0, CARD_LITTLE_RED_HOOD_DEFENSE_2);
+        if (CASES[i].cached) ME->red_hood.cache[0] = CARD_LITTLE_RED_HOOD_DEFENSE_1;
+        if (CASES[i].devours) give(0, CARD_LITTLE_RED_HOOD_ULTIMATE_1);
+        play_skill(CARD_LITTLE_RED_HOOD_ATTACK_1, CARD_ATTACK_1);
+        CHECK_EQUAL(tf_state(&g), CASES[i].asks ? TF_SENSE : TF_MENU);
+        if (i > 0) continue;
+        answer(TF_SENSE, 1);
+        answer(TF_MENU, 11);
+        answer(TF_USE_RELIC, 1);
+        CHECK_EQUAL(ME->discard.size, 2);
+        answer(TF_RETELL, 1);
+        answer(TF_RETELL, 1);
+        CHECK_EQUAL(ME->deck.size, 8);
+    }
+}
+
 static void hood_system_reduces_damage(void) {
     scene(TF_SNOW_WHITE, TF_LITTLE_RED_HOOD);
     unlock(1, CARD_LITTLE_RED_HOOD_META_DEFENSE);
@@ -78,6 +155,12 @@ static void hood_system_needs_damage(void) {
     CHECK_EQUAL(tf_state(&g), TF_MENU);
     CHECK_LOSS(FOE, 1);
     CHECK_EQUAL(FOE->hand.size, 1);
+    play_by_first_rules();
+    give(0, CARD_DOROTHY_DEFENSE_3);
+    answer(TF_MENU, 4);
+    answer(TF_CHOOSE_SKILL, 1);
+    answer(TF_HOOD, 1);
+    CHECK_LOSS(FOE, 1);
 
     // The same goes for any other card.
     scene(TF_ALICE, TF_LITTLE_RED_HOOD);
@@ -174,6 +257,8 @@ void test_red_hood(void) {
     skills();
     shields_strike_back_next_turn();
     discarded_skills_add_damage_and_range();
+    sense_is_for_an_enemy_out_of_range();
+    sense_feeds_a_relic();
     hood_system_reduces_damage();
     hood_system_needs_damage();
     she_answers_when_the_card_is_done();

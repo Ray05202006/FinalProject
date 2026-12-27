@@ -35,7 +35,6 @@ const MENU_WEIGHTS = [1, 30, 10, 15, 30, 15, 12, 8, 8, 6, 10, 10, 6];
 
 // As in web/public/js/session.js.
 const PAGE_WITHOUT_LOOKS = 2293222315;
-const RULES = 2;
 const USES_METAMORPHOSIS = 7;
 const LEVELS = ["簡單", "普通", "困難", "神經網路"];
 
@@ -55,7 +54,7 @@ for (const [until, characters, seed] of [["APPLY_EFFECT", [2, 1], 105], ["DISCAR
 // both tables, with the characters who have tentacles and tokens to carry.
 for (const character of [6, 9, 0, 9, 6, 4]) games.push({ character, level: 1, teams: character === 4, relics: true, customRelics: false, carrying: true });
 // Little Red Hood unlocks her cache late, so these games begin when the bot stores a card.
-for (const [seed, ...characters] of [[11, 0, 1], [34, 0, 1], [3, 0, 3], [26, 0, 3], [17, 0, 8], [4, 0, 4, 5, 1]]) {
+for (const [seed, ...characters] of [[11, 0, 1], [34, 0, 1], [3, 0, 3], [4, 0, 3], [17, 0, 8], [4, 0, 4, 5, 1]]) {
   games.push({ character: 0, until: "STORE_CARD", carrying: true, setup: { characters, relics: false, customRelics: false, level: 1, seed } });
 }
 
@@ -129,7 +128,7 @@ async function continueFrom(page, mirror, { setup, until }) {
   }
   await page.locator(".table[data-state]").waitFor();
   await page.evaluate((game) => localStorage.setItem("twistedfable.game", JSON.stringify(game)),
-    { version: PAGE_WITHOUT_LOOKS, rules: RULES, setup, choices, finished: false });
+    { version: PAGE_WITHOUT_LOOKS, rules: mirror.rules, setup, choices, finished: false });
   await page.reload();
   await page.getByRole("button", { name: "繼續上一局" }).click();
 }
@@ -357,10 +356,11 @@ async function playGame(browser, url, number, context) {
     // Cards that close up in the hand cover each other on the way.
     if (moving) await page.waitForFunction(() => document.getAnimations().every(({ effect, playState }) => playState === "finished" || effect.getTiming().iterations === Infinity || effect.target?.matches(".change")));
     state = await page.evaluate(readPage);
-    const { setup, choices } = state.record;
+    const { setup, choices, rules } = state.record;
     if (step === 0) {
       check(mirror.start(setup), "the page started a game that cannot be played");
       check(setup.level === (game.level ?? 1), `the computer plays at level ${setup.level}`);
+      check(rules === mirror.rules, `the page plays by rules ${rules}`);
     }
     if (choices.length < followed) {
       check(mirror.start(setup), "the game cannot be played again");
@@ -434,58 +434,58 @@ async function replay({ characters, relics, customRelics, seed }, trace, expecte
 
 // Saved games go on when their choices lead to the same table today, or when they come from
 // the last page that did not write down how the table looked. Others are dropped with a word
-// about it. An answer that nobody asks for any more is left out when it did nothing.
+// about it. Whatever has been left out since, they are still asked what they were asked then.
 async function checkSaves(browser, url) {
   const mirror = await openEngine(wasm);
-  const setup = { characters: [6, 9, 3, 1], relics: true, customRelics: false, level: 3, seed: 4711 };
-  const choices = [];
-  mirror.start(setup);
-  while (choices.length < 120 || mirror.actor() !== 0) {
-    choices.push(mirror.advise(1, BigInt(choices.length + 1)));
-    check(mirror.choose(choices.at(-1)) && mirror.winner() < 0, "the saved game is over too soon");
-  }
+  // Up to a choice of the player, by the rules of that time.
+  const begin = (setup, rules, length) => {
+    const choices = [];
+    mirror.start(setup, rules);
+    while (choices.length < length || mirror.actor() !== 0) {
+      choices.push(mirror.advise(1, BigInt(choices.length + 1)));
+      check(mirror.choose(choices.at(-1)) && mirror.winner() < 0, "the saved game is over too soon");
+    }
+    return { setup, choices, finished: false };
+  };
   const page = await browser.newPage();
   const open = async (game) => {
     await page.goto(url);
-    await page.evaluate((saved) => localStorage.setItem("twistedfable.game", JSON.stringify(saved)), { setup, choices, finished: false, ...game });
+    await page.evaluate((saved) => localStorage.setItem("twistedfable.game", JSON.stringify(saved)), game);
     await page.reload();
     await page.getByRole("button", { name: "開始對戰" }).waitFor();
     return page.getByRole("button", { name: "繼續上一局" }).isVisible();
   };
-  check(await open({ version: PAGE_WITHOUT_LOOKS }), "drops a game of the page before this one");
-  await page.getByRole("button", { name: "繼續上一局" }).click();
-  await page.locator(".table[data-state]").waitFor();
-  const state = await page.evaluate(readPage);
-  const lives = [...mirror.dump().matchAll(/life=(\d+)/g)].map((match) => Number(match[1]));
-  check(lives.sort().join() === state.lives.sort().join(), "the saved game goes on differently");
-  check(nextValues([...state.does, ...state.holds], []).join() === mirror.legal().join(), "the saved game offers something else");
-  await choose(page, await openPointer(page, false), state, randomFrom(1));
-  await page.waitForFunction((count) => JSON.parse(localStorage.getItem("twistedfable.game")).choices.length !== count, choices.length);
-  await page.locator(".table[data-state], .result").first().waitFor();
-  const { record } = await page.evaluate(readPage);
-  check(record.look && await open(record), "the game is lost after one more choice");
-  const others = [{ version: 12345 }, { ...record, look: record.look.replace(/\d+$/, "99") }, { ...record, choices: [...record.choices, 9999] }];
+  const setup = { characters: [3, 0, 6, 9], relics: true, customRelics: false, level: 3, seed: 4711 };
+  let record;
+  // The first rules had no number yet.
+  for (const [rules, mark] of [[1, {}], [2, { rules: 2 }], [mirror.rules, { rules: mirror.rules }]]) {
+    const game = begin(setup, rules, 120);
+    const table = mirror.dump();
+    const legal = mirror.legal();
+    mirror.start(setup);
+    const sameToday = game.choices.every((value) => mirror.choose(value)) && mirror.dump() === table;
+    check(sameToday === (rules === mirror.rules), `rules ${rules} make no difference to this game`);
+    check(await open({ ...game, ...mark, version: PAGE_WITHOUT_LOOKS }), `drops a game of rules ${rules}`);
+    await page.getByRole("button", { name: "繼續上一局" }).click();
+    await page.locator(".table[data-state]").waitFor();
+    const state = await page.evaluate(readPage);
+    const lives = [...table.matchAll(/life=(\d+)/g)].map((match) => Number(match[1]));
+    check(lives.sort().join() === state.lives.sort().join(), "the saved game goes on differently");
+    check(nextValues([...state.does, ...state.holds], []).join() === legal.join(), "the saved game offers something else");
+    await choose(page, await openPointer(page, false), state, randomFrom(1));
+    await page.waitForFunction((count) => JSON.parse(localStorage.getItem("twistedfable.game")).choices.length !== count, game.choices.length);
+    await page.locator(".table[data-state], .result").first().waitFor();
+    ({ record } = await page.evaluate(readPage));
+    check(record.rules === rules, `goes on by rules ${record.rules} instead of ${rules}`);
+    check(record.look && await open(record), "the game is lost after one more choice");
+  }
+  const others = [{ ...record, look: undefined, version: 12345 }, { ...record, look: record.look.replace(/\d+$/, "99") },
+    { ...record, choices: [...record.choices, 9999] }, { ...record, rules: mirror.rules + 1 }];
   for (const game of others) {
     check(!(await open(game)), "goes on with a game of other rules");
     check(await page.getByText("上一局是在規則更新之前開始的").isVisible(), "drops a saved game without a word");
   }
   if (pictures) await page.screenshot({ path: join(pictures, "outdated.png") });
-
-  // Dorothy waits for the question after damage of 0. The first rules asked Little Red Hood
-  // before that, and what she answered is the last choice.
-  const before = { setup: { characters: [8, 0], relics: false, customRelics: false, level: 1, seed: 1473 }, version: PAGE_WITHOUT_LOOKS };
-  const answers = [];
-  mirror.start(before.setup);
-  while (answers.length < 71) {
-    answers.push(mirror.advise(0, BigInt(answers.length + 1)));
-    mirror.choose(answers.at(-1));
-  }
-  check(mirror.state() === "EXECUTE" && mirror.actor() === 0, "the game before the change does not come to the question");
-  check(await open({ ...before, choices: [...answers, 0] }), "drops a game because of an answer that did nothing");
-  await page.getByRole("button", { name: "繼續上一局" }).click();
-  await page.locator(".table[data-state]").waitFor();
-  check((await page.evaluate(readPage)).state === "EXECUTE", "takes an answer of Little Red Hood for one of Dorothy");
-  check(!(await open({ ...before, choices: [...answers, 5] })), "goes on although a card has been discarded against damage of 0");
   await page.close();
 }
 

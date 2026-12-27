@@ -79,4 +79,18 @@ theorem every_shown_card_saves_the_enemy_damage (s : State) (p : Pid) (inRange :
   rw [Nat.add_sub_assoc this, ← Nat.sub_mul]
   rfl
 
+/-- With O = 0 the attack does its level, whatever the enemy shows. -/
+theorem without_o_cards_save_nothing (s : State) (p : Pid) (inRange : s.InRange p s.use.level)
+    (few : s.shown.length ≤ 2 + s.use.level) (none : s.use.o = 0) :
+    ∃ before, ((strikeAfterShowing p).after s).coming = before ++ [⟨s.foe p, .damage p s.use.level⟩] := by
+  simpa [none] using every_shown_card_saves_the_enemy_damage s p inRange few
+
+/-- So the enemy is asked for them only when O is more than 0. -/
+theorem cards_are_shown_when_they_save_something (s : State) (p : Pid) (u : Use) (attack : u.slot = .attack) :
+    ((Alice.skill p u).after s).coming =
+      s.coming ++ (if 0 < u.o then [⟨s.foe p, .showCard (2 + u.level) 0⟩] else []) ++ [⟨p, .aliceStrike⟩] := by
+  unfold Alice.skill Rule.after
+  simp only [attack, Rule.run_bind]
+  split <;> simp [later, Rule.run_bind, Op.apply] <;> rfl
+
 end TwistedFables.Rules.Alice

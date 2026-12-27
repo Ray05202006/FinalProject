@@ -86,6 +86,42 @@ static void moves_go_past_the_enemy_but_never_on_top(void) {
     CHECK_EQUAL(ME->cell, 8);
 }
 
+static void nobody_chooses_a_way_that_is_blocked(void) {
+    for (int left = 0; left < 2; left++) {
+        scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+        stand(left ? 0 : 8, left ? 1 : 7);
+        play_action(3, CARD_MOVE_1);
+        CHECK_EQUAL(tf_state(&g), TF_MENU);
+        CHECK_EQUAL(ME->cell, left ? 0 : 8);
+        CHECK_EQUAL(ME->energy, 1);
+        play_by_first_rules();
+        play_action(3, CARD_MOVE_1);
+        answer(TF_MOVE_DIRECTION, left ? 1 : -1);
+        CHECK_EQUAL(ME->cell, left ? 0 : 8);
+        // Two cells lead past the enemy.
+        g.rules = TF_RULES;
+        play_action(3, CARD_MOVE_2);
+        answer(TF_MOVE_DIRECTION, left ? 1 : -1);
+        CHECK_EQUAL(ME->cell, left ? 2 : 6);
+    }
+    // One free side is enough of a choice, because staying is the other one.
+    scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
+    play_action(3, CARD_MOVE_1);
+    answer(TF_MOVE_DIRECTION, 1);
+    CHECK_EQUAL(ME->cell, 4);
+
+    // In the other lane nobody is in the way.
+    team_scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE, TF_ALICE, TF_MULAN);
+    stand(0, 5);
+    g.players[3].cell = 1;
+    play_action(3, CARD_MOVE_1);
+    answer(TF_MOVE_DIRECTION, 1);
+    CHECK_EQUAL(ME->cell, 1);
+
+    tf_setup setup = {.player_count = 2, .rules = TF_RULES + 1};
+    CHECK(!tf_new_game(&g, &setup));
+}
+
 static void general_cards_count_as_level_one(void) {
     scene(TF_LITTLE_RED_HOOD, TF_SNOW_WHITE);
     play_action(1, CARD_GENERAL);
@@ -203,6 +239,7 @@ void test_general(void) {
     ultimates_need_an_enemy_in_range();
     defense_is_capped_and_absorbs_damage();
     moves_go_past_the_enemy_but_never_on_top();
+    nobody_chooses_a_way_that_is_blocked();
     general_cards_count_as_level_one();
     buying_costs_energy_and_reveals_metamorphosis();
     everyone_may_redraw_the_opening_hand_once();

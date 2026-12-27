@@ -199,15 +199,7 @@ void tf_choose_play_basic(game* g, tf_step step, int32_t value) {
     tf_then(g, TF_PLAY_BASIC, pid, step.a + 1, 0, 0);
 }
 
-// A move goes the full distance and past an enemy, but stops at the edge of the
-// board, or one cell early instead of on top of someone. a: distance
-static int landing_cell(const game* g, int pid, int side, int distance) {
-    const player* p = &g->players[pid];
-    int cell = tf_max(0, tf_min(g->cells - 1, p->cell + side * distance));
-    while (cell != p->cell && tf_occupant(g, p->lane, cell) >= 0) cell -= side;
-    return cell;
-}
-
+// a: distance
 bool tf_legal_move_direction(const game* g, tf_step step, int32_t value) {
     (void)g;
     (void)step;
@@ -221,7 +213,7 @@ tf_set tf_legal_set_move_direction(const game* g, tf_step step) {
 }
 
 void tf_choose_move_direction(game* g, tf_step step, int32_t value) {
-    tf_move(g, step.player, landing_cell(g, step.player, value, step.a), TF_BY_ACTION);
+    tf_move(g, step.player, tf_landing(g, step.player, value, step.a), TF_BY_ACTION);
 }
 
 // ---------------------------------------------------------------- skills and ultimates

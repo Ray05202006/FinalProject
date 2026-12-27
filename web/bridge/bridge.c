@@ -65,19 +65,22 @@ const char* EXPORT(web_catalog)(void) {
         json_close(&j, '}');
     }
     json_close(&j, ']');
+    json_number(&j, "rules", TF_RULES);
     json_close(&j, '}');
     return output;
 }
 
 // ---------------------------------------------------------------- playing
 
-bool EXPORT(web_start)(int players, int a, int b, int c, int d, bool relics, bool custom, uint32_t seed) {
+// rules: those with which the game began, see TF_RULES
+bool EXPORT(web_start)(int players, int a, int b, int c, int d, bool relics, bool custom, uint32_t seed, int rules) {
     events_length = 0;
     events[0] = '\0';
     return tf_new_game(&current, &(tf_setup){.player_count = (uint8_t)players,
                                              .character = {(uint8_t)a, (uint8_t)b, (uint8_t)c, (uint8_t)d},
                                              .relics = relics,
                                              .custom_relics = custom,
+                                             .rules = (uint8_t)rules,
                                              .seed = seed,
                                              .listener = &LISTENER});
 }

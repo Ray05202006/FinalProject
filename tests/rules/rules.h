@@ -18,6 +18,7 @@ void stand(int my_cell, int enemy_cell);
 void give(int pid, tf_card card);
 void unlock(int pid, tf_card card);
 void play_action(int menu_action, tf_card card);          // attack 1, defend 2, move 3
+void play_by_first_rules(void);                         // asks everything, as games that began then
 void play_skill(tf_card skill, tf_card basic);
 void play_ultimate(tf_card card);
 void answer(enum tf_step_kind expected, int32_t value);

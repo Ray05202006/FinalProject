@@ -41,12 +41,24 @@ def ultimate (p : Pid) (number : Nat) : Rule Unit := do
     later (s.foe p) (.discard 3)
     strike p 3 3
 
+/-- 餓狼吞噬 brings two skill cards. -/
+def skillsAtHand (s : State) (p : Pid) : Nat :=
+  let cached := (List.finRange 3).filter (· ∉ (s.things p).stored) |>.flatMap fun copy => s.pile (.cache p copy)
+  (s.hand p ++ cached).countP Card.isSkill + if .ultimate .redHood 1 ∈ s.hand p then 2 else 0
+
+/-- A skill card in the discard pile can be worth more than one in the hand, which is discarded at the
+end of the turn anyway: a relic may bring it back into the deck. That takes a second one. -/
+def GainsByDiscarding (s : State) (p : Pid) : Prop := 1 < skillsAtHand s p ∧ s.MayRecycle p
+
+instance (s : State) (p : Pid) : Decidable (GainsByDiscarding s p) := inferInstanceAs (Decidable (_ ∧ _))
+
 /-- When an attack or move skill is used: first the range, because without it the skill
-may not reach the enemy at all. -/
+may not reach the enemy at all. An enemy who is in range already is no reason to ask. -/
 def beforeUse (p : Pid) : Rule Unit := do
   let s ← table
   if s.use.kind = .skill ∧ s.use.slot ≠ .defense then
-    if s.Has p .mutantSense then later p .sense
+    let reaches := s.InRange p ((s.use.card.range s.use.o).getD 0)
+    if s.Has p .mutantSense ∧ (¬ reaches ∨ GainsByDiscarding s p) then later p .sense
     if s.Has p .overloadBurn then later p .overload
 
 /-! ## 過載燃燒, 變異感應, 兜帽系統 -/

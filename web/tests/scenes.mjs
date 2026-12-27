@@ -65,7 +65,7 @@ async function reach(wasm, { setup, when }) {
     for (let step = 0; step < MAX_STEPS; step++) {
       const view = mirror.view(0);
       if (view.over) break;
-      if (when(view)) return { version: 2293222315, setup: game, choices, finished: false };
+      if (when(view)) return { version: 2293222315, rules: mirror.rules, setup: game, choices, finished: false };
       const value = mirror.adviseOnPage(1, choices.length + 1);
       choices.push(value);
       mirror.chooseOnPage(value);

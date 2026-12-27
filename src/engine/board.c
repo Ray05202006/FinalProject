@@ -69,6 +69,15 @@ bool tf_can_move_by(const game* g, int pid, int distance) {
     return occupant < 0 || occupant == pid;
 }
 
+// A move goes the full distance and past an enemy, but stops at the edge of the
+// board, or one cell early instead of on top of someone.
+int tf_landing(const game* g, int pid, int side, int distance) {
+    const player* p = &g->players[pid];
+    int cell = tf_max(0, tf_min(g->cells - 1, p->cell + side * distance));
+    while (cell != p->cell && tf_occupant(g, p->lane, cell) >= 0) cell -= side;
+    return cell;
+}
+
 // Cells behind the enemy, seen from pid.
 int tf_room_behind(const game* g, int pid, int enemy) {
     int cell = g->players[enemy].cell;

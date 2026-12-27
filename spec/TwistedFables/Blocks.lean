@@ -233,6 +233,13 @@ def State.landing (s : State) (p : Pid) (side : Side) : Nat → Nat
     let cell := side.step (s.player p).cell (distance + 1)
     if s.CanStand p (s.player p).lane cell then cell.toNat else s.landing p side distance
 
+/-- Whether a move ends where it began, whichever way it goes. -/
+def State.Blocked (s : State) (p : Pid) (distance : Nat) : Prop :=
+  ∀ side ∈ [Side.left, .right], s.landing p side distance = (s.player p).cell
+
+instance (s : State) (p : Pid) (distance : Nat) : Decidable (s.Blocked p distance) :=
+  inferInstanceAs (Decidable (∀ _ ∈ _, _))
+
 /-- The move action. 你可以穿過對手. -/
 def moveAction (p : Pid) (side : Side) (distance : Nat) : Rule Unit := do
   let s ← table

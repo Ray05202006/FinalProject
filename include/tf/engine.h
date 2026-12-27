@@ -7,17 +7,26 @@
 
 // The whole interface that front ends, bots and tests use.
 
+// Questions that no answer can make a difference to are left out, and each time that more
+// of them are, this number goes up. A game keeps the number with which it began, because
+// its answers only fit the questions of that time.
+// 2: Little Red Hood about damage of 0.
+// 3: Little Red Hood about more range when the enemy is in range already, the enemy of Alice
+//    about cards to show when they are worth nothing, and which way to move when both are blocked.
+enum { TF_RULES = 3 };
+
 typedef struct {
     uint8_t player_count;  // 2, or 4 for two teams: players 0 and 2 against 1 and 3
     uint8_t character[TF_MAX_PLAYERS];  // four players need four different ones
     bool relics;           // play with relic cards
     bool custom_relics;    // shuffle our own relics in with those of the printed game
+    uint8_t rules;         // for a game that began before, or 0 for the present TF_RULES
     uint64_t seed;         // the same seed and the same answers give the same game
     const tf_listener* listener;
 } tf_setup;
 
 // Returns false for a table that cannot be played, for example with fewer relics
-// than cells.
+// than cells, and for rules that do not exist.
 bool tf_new_game(game* g, const tf_setup* setup);
 // How many relic cards such a game has.
 int tf_relic_count(bool custom_relics);

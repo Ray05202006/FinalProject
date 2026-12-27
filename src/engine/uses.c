@@ -173,9 +173,14 @@ void tf_run_resolve_action(game* g, tf_step step) {
             tf_log(g, "玩家 %d 防禦 %d", pid + 1, use->o);
             tf_gain_defense(g, pid, use->o);
             break;
-        default:
-            if (use->o + use->bonus > 0) tf_then(g, TF_MOVE_DIRECTION, pid, use->o + use->bonus, 0, 0);
+        default: {
+            int cells = use->o + use->bonus;
+            if (cells <= 0) break;
+            bool stuck = tf_landing(g, pid, -1, cells) == g->players[pid].cell && tf_landing(g, pid, 1, cells) == g->players[pid].cell;
+            if (tf_leaves_out(g, 3, stuck)) tf_log(g, "玩家 %d 兩邊都走不動，留在原地", pid + 1);
+            else tf_then(g, TF_MOVE_DIRECTION, pid, cells, 0, 0);
             break;
+        }
     }
 }
 

@@ -25,11 +25,23 @@ static int extra_range(const game* g, int me, tf_card skill, int skill_index) {
     return most;
 }
 
+// A skill card in the discard pile can be worth more than one in the hand, which is discarded at
+// the end of the turn anyway: a relic may bring it back into the deck. That takes a second one.
+static bool gains_by_discarding(const game* g, int me) {
+    const player* p = &g->players[me];
+    int skills = tf_has(&p->hand, WOLF_DEVOURS) ? 2 : 0;
+    for (int i = 0; i < p->hand.size; i++) skills += tf_is_skill(p->hand.at[i]);
+    for (int slot = 0; slot < TF_CACHES; slot++) skills += tf_is_skill(p->red_hood.cache[slot]) && !p->red_hood.filled[slot];
+    return skills > 1 && tf_may_recycle(g, me);
+}
+
 static void before_use(game* g, int me) {
     const player* p = &g->players[me];
     if (g->use.kind != TF_USE_SKILL || g->use.slot == TF_DEFENSE) return;
     // The range first, because without it the skill may not reach the enemy at all.
-    if (tf_metas(p, MUTANT_SENSE)) tf_then(g, TF_SENSE, me, 0, 0, 0);
+    bool in_range = tf_in_range(g, me, tf_info(g->use.card)->range);
+    if (tf_metas(p, MUTANT_SENSE) && !tf_leaves_out(g, 3, in_range && !gains_by_discarding(g, me)))
+        tf_then(g, TF_SENSE, me, 0, 0, 0);
     if (tf_metas(p, OVERLOAD_BURN)) tf_then(g, TF_OVERLOAD, me, 0, 0, 0);
 }
 
@@ -75,7 +87,7 @@ static void ultimate(game* g, int me, tf_card card) {
 
 // Damage that is 0 already cannot get any less.
 static void answer_damage(game* g, int me) {
-    if (g->incoming > 0 && tf_metas(&g->players[me], HOOD_SYSTEM)) tf_then(g, TF_HOOD, me, 0, 0, 0);
+    if (!tf_leaves_out(g, 2, g->incoming <= 0) && tf_metas(&g->players[me], HOOD_SYSTEM)) tf_then(g, TF_HOOD, me, 0, 0, 0);
 }
 
 // Each copy of the cache has a slot of its own.
