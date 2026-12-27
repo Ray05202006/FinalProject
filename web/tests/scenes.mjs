@@ -40,7 +40,7 @@ const SCENES = {
   fates: { setup: { characters: [9, 1], relics: false, seed: 4 }, when: ({ decision, turn }) => decision?.state === "PLACE_TOKEN" && turn > 4 },
   step: { setup: { characters: [7, 1], relics: false, seed: 3 }, when: ({ decision, turn }) => decision?.state === "MOVE_DIRECTION" && decision.options.length > 1 && turn > 2 },
   tentacle: { setup: { characters: [6, 3], relics: false, seed: 2 }, when: ({ decision }) => decision?.state === "PICK_TENTACLE" },
-  offer: { setup: { characters: [3, 8], relics: false, seed: 6 }, when: ({ decision }) => decision?.state === "APPLY_EFFECT" },
+  offer: { setup: { characters: [3, 8], relics: false, seed: 106 }, when: ({ decision }) => decision?.state === "APPLY_EFFECT" },
   discard: { setup: { characters: [6, 0], relics: true, seed: 16 }, when: ({ decision, players }) => decision?.state === "TRIM" && players[0].discard.length > 5 },
   cache: { setup: { characters: [0, 1], relics: false, seed: 1 }, when: (view) => hasCaches(view, 2, 1) && view.players[0].hand.length > 3 },
   "three-caches": { setup: { characters: [0, 4, 5, 1], relics: true, seed: 3 }, when: (view) => hasCaches(view, 3, 1) && view.players[0].hand.length > 4 },
