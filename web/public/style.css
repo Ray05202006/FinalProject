@@ -331,7 +331,8 @@ button.zone { pointer-events: auto; }
 .zone.faint { border-color: var(--muted); background: rgb(159 182 182 / 0.12); }
 .zone.hot { border-style: solid; background: rgb(230 183 80 / 0.42); }
 .zone-words { display: grid; justify-items: center; padding: 2px 9px; border-radius: 9px; background: rgb(14 28 34 / 0.92); color: var(--text); font-size: 13px; line-height: 1.35; white-space: nowrap; }
-.zone.crowded:not(.hot) .zone-words { display: none; }
+.zone.hot .zone-words { visibility: hidden; }
+.zone-words.caption { position: absolute; left: 0; top: 0; max-width: calc(100vw - 16px); font-size: 15px; box-shadow: 0 0 0 1.5px var(--brass); }
 
 /* What is in the hand of the player or on its way over the table, see motion.js. */
 .air { position: fixed; inset: 0; z-index: 11; pointer-events: none; overflow: hidden; }

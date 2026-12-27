@@ -25,6 +25,7 @@ const CARRIES = {
     { name: "discard pile", thing: '[data-key="pile:discard:0"]' },
     { name: "piece that cannot move", thing: '[data-key="piece:0"]' },
     { name: "opponent's piece", thing: '[data-key="piece:1"]' },
+    { name: "card over the place for removed cards", thing: ".hand .card.can", over: "[data-zone=out]" },
     { name: "card, then a cancelled touch", thing: ".hand .card.can", cancelled: true },
     { name: "skill", thing: '.hand .card[data-does*="4/"]', to: "middle", ends: ".played .card" },
   ],
@@ -49,7 +50,7 @@ function watch([thing, ends]) {
   const markOf = (element) => element.querySelector(".mark") ?? element;
   const wholeOf = (element) => (element.matches(".pile") ? element.querySelector(".card") : element.querySelector(".figure") ?? element);
   const choices = () => localStorage.getItem("twistedfable.game");
-  const log = window.watched = { frames: [], moves: [], pointer: null, before: choices(), acted: null, going: true };
+  const log = window.watched = { frames: [], moves: [], pointer: null, before: choices(), acted: null, going: true, words: new Set() };
   const find = () => {
     const ghosts = document.querySelectorAll(".ghost");
     return ghosts[ghosts.length - 1] ?? [...document.querySelectorAll(log.released && ends ? ends : thing)].at(log.released ? -1 : 0);
@@ -63,7 +64,23 @@ function watch([thing, ends]) {
     log.acted = choices() !== log.before;
     log.released = performance.now();
   }, { once: true });
+  // The words beside the places where the thing can go: whole, on the screen, each inside its
+  // place or above the thing, and not over each other.
+  const readWords = () => {
+    const words = [...document.querySelectorAll(".zone-words")].filter((element) => getComputedStyle(element).visibility === "visible" && element.getClientRects().length > 0)
+      .map((element) => ({ text: element.textContent, rect: element.getBoundingClientRect(), zone: element.closest(".zone")?.getBoundingClientRect() }));
+    const inside = (a, b) => a.left >= b.left - 1 && a.right <= b.right + 1 && a.top >= b.top - 1 && a.bottom <= b.bottom + 1;
+    const screen = { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
+    const complain = (text, problem) => log.words.add(`"${text}" ${problem}`);
+    for (const { text, rect, zone } of words) {
+      if (!inside(rect, screen)) complain(text, "runs off the screen");
+      if (zone && !inside(rect, zone)) complain(text, "covers what lies beside its place");
+    }
+    const held = document.querySelector(".ghost.held, .ghost.dragged")?.getBoundingClientRect();
+    if (document.querySelector(".zone.hot") && held && !words.some(({ rect }) => rect.bottom <= held.top || rect.top >= held.bottom)) complain("the lit place", "is not named where the hand does not hide it");
+  };
   const draw = () => {
+    if (!log.released) readWords();
     const element = find();
     if (element) log.frames.push({ time: performance.now(), pointer: log.pointer, mark: middle(markOf(element)), whole: middle(wholeOf(element)), held: Boolean(document.querySelector(".ghost")) });
     if (log.going) requestAnimationFrame(draw);
@@ -159,6 +176,15 @@ async function carryThing(page, where, carry, touch, film) {
     const shown = await page.evaluate(() => [...document.querySelectorAll(".ghost, .below")].map((element) => element.textContent + (element.dataset.card ?? "")).join(""));
     if (shown) problems.push(`${where}: the ${carry.name} shows "${shown}"`);
   }
+  if (carry.over) {
+    const place = await page.locator(carry.over).boundingBox();
+    const above = { x: place.x + place.width / 2, y: place.y + place.height / 2 };
+    await walk(page, hand, out, above, 16, film);
+    await page.waitForTimeout(60);
+    if (await page.locator(".zone.hot").count() === 0) problems.push(`${where}, ${carry.name}: the place is not lit`);
+    if (film) await film();
+    Object.assign(out, above);
+  }
   let goal = { x: 4, y: 4 };
   if (carry.to === "lit") {
     const zone = await page.locator("div.zone").first().boundingBox();
@@ -174,8 +200,9 @@ async function carryThing(page, where, carry, touch, film) {
   if (film) await film();
   await page.waitForTimeout(500);
   const after = await saved();
-  const log = await page.evaluate(() => { window.watched.going = false; return window.watched; });
+  const log = await page.evaluate(() => { window.watched.going = false; return { ...window.watched, words: [...window.watched.words] }; });
   if (film) await film();
+  for (const words of log.words) problems.push(`${where}, ${carry.name}: ${words}`);
   if (carry.cancelled && touch) {
     if (after !== before) problems.push(`${where}: a cancelled touch changes the game`);
   } else judge(where, carry, log, start, after !== before);

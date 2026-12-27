@@ -159,6 +159,8 @@ export function createMotion() {
 
   const middleOf = ({ room, pose }) => seen(room, heldAt(pose, 0.5, 0.5));
 
+  const boundsOf = ({ ghost }) => ghost.getBoundingClientRect();
+
   // The hand lets go: from now on the thing is where it is.
   function letGo(held) {
     cancelAnimationFrame(held.frame);
@@ -288,5 +290,5 @@ export function createMotion() {
     return pointAt(room, poseOf(room, table.querySelector(".played")), x, y);
   };
 
-  return { lift, follow, middleOf, letGo, putBack, restOn, restOf, travel, finish };
+  return { lift, follow, middleOf, boundsOf, letGo, putBack, restOn, restOf, travel, finish };
 }

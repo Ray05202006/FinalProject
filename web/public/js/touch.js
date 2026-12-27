@@ -20,7 +20,6 @@ const NEAR = 14;           // a card dropped this close to a place still lands t
 const CAMERA = { yaw: 0, tilt: null };
 const MAX_YAW = 14;
 const MIN_ARM = 140;       // how near to its middle the table can be taken to turn it
-const MANY = 4;            // more places than this are named only when the hand is over them
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -61,13 +60,11 @@ export function createTouch({ app, motion, act, takeBack, openPile, closeSpread,
   function zonesOf(key, ways) {
     const zones = [];
     for (const way of ways) {
-      let labelled = false;
       for (const place of way.to) {
         for (const element of app.querySelectorAll(`[data-key="${place}"], [data-zone="${place}"]`)) {
           const rect = (element.matches(".pile") ? cardIn(element) : element).getBoundingClientRect();
           if (rect.width === 0 || zones.some((zone) => zone.element === element)) continue;
-          zones.push({ way, element, rect, labelled: !labelled });
-          labelled = true;
+          zones.push({ way, element, rect });
         }
       }
     }
@@ -75,23 +72,31 @@ export function createTouch({ app, motion, act, takeBack, openPile, closeSpread,
     const table = app.querySelector("[data-zone=play]");
     const open = ways.filter(({ focus }) => !focus);
     if (key.startsWith("hand:") && open.length > 1 && !zones.some(({ element }) => element === table)) {
-      zones.push({ ask: true, element: table, rect: table.getBoundingClientRect(), labelled: true });
+      zones.push({ ask: true, element: table, rect: table.getBoundingClientRect() });
     }
     return zones;
   }
 
+  const nameZone = ({ ask, way }) => h("span", { class: "zone-words" }, ask ? h("strong", {}, "放下再選") : [h("strong", {}, way.title),
+    readEffects(context.names, way).slice(0, 1).map(({ side, text }) => h("span", { class: `effect ${side}` }, text))]);
+
   function drawZones(key, ways, { live }) {
     const zones = zonesOf(key, ways);
-    const crowded = zones.length > MANY && !zones.some(({ element }) => element?.matches(".cell"));
+    const named = new Set();
     for (const zone of zones) {
-      const { way, rect, labelled } = zone;
-      const words = labelled && (zone.ask ? [h("strong", {}, "放下再選")] : [h("strong", {}, way.title),
-        ...readEffects(context.names, way).slice(0, 1).map(({ side, text }) => h("span", { class: `effect ${side}` }, text))]);
-      const properties = { class: `zone ${way?.focus ? "faint" : ""} ${crowded ? "crowded" : ""}`, "data-path": way?.path.join("/"), vars: { x: `${rect.left}px`, y: `${rect.top}px`, w: `${rect.width}px`, h: `${rect.height}px` } };
+      const { way, rect } = zone;
+      const properties = { class: `zone ${way?.focus ? "faint" : ""}`, "data-path": way?.path.join("/"), vars: { x: `${rect.left}px`, y: `${rect.top}px`, w: `${rect.width}px`, h: `${rect.height}px` } };
       zone.mark = live
-        ? h("div", properties, words && h("span", { class: "zone-words" }, words))
-        : h("button", { ...properties, type: "button", tabindex: -1, "aria-hidden": "true", onclick: () => !zone.ask && commit(way, key) }, words && h("span", { class: "zone-words" }, words));
-      if (!zone.ask || live) over.append(zone.mark);
+        ? h("div", properties)
+        : h("button", { ...properties, type: "button", tabindex: -1, "aria-hidden": "true", onclick: () => !zone.ask && commit(way, key) });
+      if (zone.ask && !live) continue;
+      over.append(zone.mark);
+      // The first place that has room for the words names the way.
+      if (named.has(way)) continue;
+      const words = nameZone(zone);
+      zone.mark.append(words);
+      if (words.offsetWidth <= zone.mark.clientWidth && words.offsetHeight <= zone.mark.clientHeight) named.add(way);
+      else words.remove();
     }
     return zones;
   }
@@ -225,10 +230,27 @@ export function createTouch({ app, motion, act, takeBack, openPile, closeSpread,
         hot ??= press.zones.filter((zone) => holds(zone, point, extra)).sort((a, b) => a.rect.width * a.rect.height - b.rect.width * b.rect.height)[0];
       }
     }
-    if (hot === press.hot) return;
-    press.hot?.mark.classList.remove("hot");
-    hot?.mark.classList.add("hot");
-    press.hot = hot;
+    if (hot !== press.hot) {
+      press.hot?.mark.classList.remove("hot");
+      press.caption?.remove();
+      press.hot = hot;
+      hot?.mark.classList.add("hot");
+      press.caption = hot && nameZone(hot);
+      if (hot) {
+        press.caption.classList.add("caption");
+        over.append(press.caption);
+      }
+    }
+    if (hot) placeCaption(press.caption, motion.boundsOf(press.held));
+  }
+
+  // What letting go would do stands above the thing in the hand, where no finger hides it, and
+  // never leaves the screen.
+  function placeCaption(caption, { left, right, top, bottom }) {
+    const [width, height] = [caption.offsetWidth, caption.offsetHeight];
+    const x = Math.max(MARGIN, Math.min(innerWidth - width - MARGIN, (left + right - width) / 2));
+    const y = top - height - MARGIN;
+    caption.style.translate = `${x}px ${y >= MARGIN ? y : Math.min(innerHeight - height - MARGIN, bottom + MARGIN)}px`;
   }
 
   // A finger slides along the cards of the hand and has the one below it, or it draws a long
