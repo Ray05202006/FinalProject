@@ -16,18 +16,19 @@ const BESIDE_FINGER = [[".card", 72], [".figure", 56], [".token, .tentacle, .rel
 
 const FRESH = { width: 84, height: 118 };  // a card that lies nowhere yet
 
-const PILES = { discard: "pile:discard", meta: "pile:meta", deck: "pile:deck" };
+const PILES = { discard: "pile:discard", meta: "pile:meta", deck: "pile:deck", cache: "pile:cache" };
 const THINGS = ".card:not(.none), .token, .tentacle, .relic, .figure";
 const COUNTED = ["hand", "ultimate", "supply", "revealed"];  // spots with a number that is no player
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const shows = (element) => element?.getClientRects().length > 0;
 
-// What can be lifted of something that has a key, if anything: the top card of a pile, the
-// figure of a player. The cards that were just laid down go together.
+// What can be lifted of something that has a key, if anything: the top card of a pile or of
+// the cache, the figure of a player. The cards that were just laid down go together.
 export function thingIn(element) {
   if (!element || element.matches(".cell, .seat, .heap, .context, .laid")) return null;
   if (element.matches(`${THINGS}, .laid-out`)) return element.matches(".relic:not([aria-label*='：'])") ? null : element;
+  if (element.matches(".cache")) return [...element.querySelectorAll(".card")].at(-1);
   return element.querySelector(element.matches(".pile") ? ".top > .card:not(.none, .below)" : THINGS);
 }
 

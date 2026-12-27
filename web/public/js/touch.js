@@ -156,7 +156,7 @@ export function createTouch({ app, motion, act, takeBack, openPile, closeSpread,
     if (byKeyboard) loupe?.querySelector(".chip")?.focus();
   }
 
-  const PILES = /^pile:(discard|meta|ultimate):/;
+  const PILES = /^pile:(discard|meta|ultimate|cache):/;
 
   function tap(key, byKeyboard) {
     if (/^(piece|token|tentacle):/.test(key)) key = find(key).closest(".cell, .pile")?.dataset.key ?? key;

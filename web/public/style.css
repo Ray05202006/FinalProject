@@ -211,7 +211,7 @@ button.heap { text-decoration: underline; text-decoration-color: var(--line); te
 .distance { text-align: center; font-size: 12px; line-height: 1.5; color: var(--ink-muted); }
 
 .played { grid-area: played; position: relative; display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 0; border-radius: 10px; border: 1.5px dashed rgb(230 238 233 / 0.2); }
-.played { --lying: min(64px, calc((100cqh * 0.25) / 1.4)); }
+:is(.played, .caches) { --lying: min(64px, calc((100cqh * 0.25) / 1.4)); }
 .played .card { --w: var(--lying); margin: 0 -7px; }
 .played .rests { position: absolute; margin: 0; translate: -50% -50%; left: clamp(var(--lying) / 2, var(--u) * 100%, 100% - var(--lying) / 2); top: clamp(var(--lying) * 0.7, var(--v) * 100%, 100% - var(--lying) * 0.7); }
 :is(.played, .spread header) > .token { --size: 30px; }
@@ -223,6 +223,17 @@ button.heap { text-decoration: underline; text-decoration-color: var(--line); te
 .sum { position: absolute; left: 50%; bottom: -8px; translate: -50% 0; padding: 0 10px; border-radius: 10px; background: var(--brass); color: #22190a; font-size: 12px; white-space: nowrap; }
 .sum b { font-size: 15px; }
 .nothing { font-size: 13px; color: rgb(230 238 233 / 0.5); }
+
+/* The cache of Little Red Hood: what is stored lies on the card that stores it. */
+.plane:has(.caches) { grid-template: "stage stage" auto "played caches" minmax(0, 1fr) "supplies supplies" auto / minmax(0, 1fr) auto; }
+.caches { grid-area: caches; align-self: center; display: grid; grid-auto-flow: column; justify-content: center; gap: 5px 8px; }
+.caches h3 { justify-self: start; font-size: 11px; line-height: 1.2; font-weight: 600; white-space: nowrap; color: rgb(230 238 233 / 0.75); }
+.cache { grid-row: 2; position: relative; width: var(--lying); border-radius: 5px; text-align: center; cursor: pointer; }
+.cache .card { --w: var(--lying); }
+.cache:not(.full) .card { filter: saturate(0.5) brightness(0.75); }
+.cache .stored { position: absolute; left: 3px; top: -3px; cursor: grab; }
+.cache-words { position: absolute; inset: auto 0 0; padding: 1px 0; border-radius: 0 0 5px 5px; background: rgb(221 231 220 / 0.93); color: var(--ink); font-size: 11px; line-height: 1.2; word-break: keep-all; }
+.cache-words b { position: absolute; right: 2px; bottom: calc(100% + 2px); padding: 0 4px; border-radius: 6px; background: rgb(221 231 220 / 0.93); }
 
 .supplies { grid-area: supplies; display: grid; grid-template-columns: repeat(8, var(--pile)); gap: 5px; }
 .basics, .own-piles { display: contents; }
@@ -247,7 +258,7 @@ button.heap { text-decoration: underline; text-decoration-color: var(--line); te
 .out { grid-column: var(--c); grid-row: var(--r); display: grid; place-items: center; width: var(--pile); height: calc(var(--pile) * var(--ratio, 1.4)); border-radius: 5px; border: 1.5px dashed rgb(230 238 233 / 0.28); font-size: 11px; line-height: 1.3; text-align: center; color: rgb(230 238 233 / 0.55); }
 
 /* What can be used now. */
-.card.can, .pile.can .card, .seat.can { outline: 2.5px solid var(--brass); outline-offset: 0; }
+.card.can, .pile.can .card, .cache.can, .seat.can { outline: 2.5px solid var(--brass); outline-offset: 0; }
 .heap.can { background: rgb(230 183 80 / 0.24); color: var(--text); }
 
 /* ---- the hand: a fan at the bottom of the screen */
@@ -351,6 +362,7 @@ button.zone { pointer-events: auto; }
 .person .icon { width: 64px; height: 64px; }
 .loupe h3 { font: 700 18px/1.3 var(--title); }
 .loupe .label { font-size: 13px; color: var(--muted); }
+.loupe .note { padding-top: 4px; color: var(--brass); }
 .chips { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); gap: 7px; }
 .chip { position: relative; display: grid; align-content: center; min-height: 48px; padding: 6px 12px; text-align: left; line-height: 1.35; border-color: var(--brass); background: var(--raised); }
 .chip.quiet-chip { border-color: var(--line); background: none; }
@@ -363,7 +375,7 @@ button.zone { pointer-events: auto; }
 .view-3d .view { perspective: calc(100cqh * 3); perspective-origin: 50% 100%; }
 .view-3d .plane { --length: calc(3 / (3 * cos(var(--tilt)) - sin(var(--tilt)))); --tall: 1.3; --cell: clamp(50px, 21cqh, 110px); inset: auto 0 16px; height: calc((100% - 34px) * var(--length)); transform-origin: 50% 100%;
   transform: rotateX(var(--tilt)) translateY(-50%) rotateZ(var(--yaw)) translateY(50%); }
-.view-3d :is(.plane, .stage, .lane, .cell, .piece, .played, .row, .supplies, .pile) { transform-style: preserve-3d; }
+.view-3d :is(.plane, .stage, .lane, .cell, .piece, .played, .caches, .cache, .row, .supplies, .pile) { transform-style: preserve-3d; }
 .view-3d .plane::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 22px; transform-origin: top; transform: rotateX(-90deg); background: linear-gradient(#4b3a26, #2c2116); border-radius: 0 0 8px 8px; }
 .view-3d.players-4 .plane { --cell: clamp(42px, 15cqh, 84px); }
 .view-3d .supplies { row-gap: 16px; }
@@ -382,6 +394,10 @@ button.zone { pointer-events: auto; }
 .view-3d .pile:not(.empty)::before { --sheets: 90deg; top: 1px; bottom: 1px; right: 0; width: var(--high); transform-origin: right; transform: rotateY(90deg); }
 .view-3d .from-left .pile:not(.empty)::before { right: auto; left: 0; transform-origin: left; transform: rotateY(-90deg); }
 .view-3d .played .card { transform: translateZ(3px); box-shadow: 0 5px 7px rgb(0 0 0 / 0.45); }
+.view-3d .caches { row-gap: 10px; }
+.view-3d .cache .card { transform: translateZ(1px); }
+.view-3d .cache .stored { transform: translateZ(4px); box-shadow: 0 5px 7px rgb(0 0 0 / 0.45); }
+.view-3d .cache-words { transform: translateZ(5px); }
 .view-3d .laid-out { transform: translateZ(14px); }
 .view-3d .laid-out .card { transform: none; }
 
@@ -418,6 +434,14 @@ button.zone { pointer-events: auto; }
   .view-3d .pile-count, .view-3d .pile-count b { font-size: 15px; }
   .supplies { gap: 10px; }
   .pile-count, .pile-count b { font-size: 12px; }
+  .heap-names { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+}
+
+/* Where there is room, the words stand below the card. */
+@media (min-width: 640px) and (min-height: 481px) {
+  .caches h3 { font-size: 13px; }
+  .cache-words { position: static; display: block; padding: 4px 0 0; background: none; color: var(--text); font-size: 13px; }
+  .cache-words b { position: static; margin-right: 3px; padding: 0; background: none; }
 }
 
 @media (max-width: 639px) {
@@ -430,7 +454,11 @@ button.zone { pointer-events: auto; }
   .players-4 .others .heap { min-height: 28px; }
   .players-4 .distance { display: none; }
   .players-4 .plane { --ratio: 1.12; --stage: calc(2 * (var(--cell) + 3px) + var(--relic) + 10px); --pile: min(calc((100cqw - 16px - 7 * 5px) / 8), calc((100cqh * var(--tall) - var(--stage) - 72px) / 2.24)); }
-  .players-4 .played { --lying: 38px; }
+  .players-4 :is(.played, .caches) { --lying: 38px; }
+  .players-4 .pile-count { font-size: 9px; letter-spacing: -0.5px; }
+  .heap-names { display: none; }
+  .view-3d .cache-words { font-size: 13px; }
+  .view-3d.players-4 .cache-words { font-size: 12.5px; }
 }
 
 /* ------------------------------------------------------------ lying screens: tablets, computers, turned phones */
@@ -461,7 +489,9 @@ button.zone { pointer-events: auto; }
   .pile, .out { grid-column: var(--wc); grid-row: var(--wr); }
   .stage, .played { max-width: 1000px; }
   .played { height: 100%; }
-  .played { --lying: min(100px, calc((100cqh * 0.32) / 1.4)); }
+  :is(.played, .caches) { --lying: min(100px, calc((100cqh * 0.32) / 1.4)); }
+  .plane:has(.caches) { grid-template: "basics stage own" auto "basics played own" minmax(0, 1fr) "basics caches own" auto / auto minmax(0, 1fr) auto; }
+  .players-4 .plane:has(.caches) > :is(.played, .caches) { --lying: min(88px, 16cqh); }
   .pile-count, .pile-count b { font-size: 12px; }
   .spread, .spread.of-piles { inset: auto auto 10px 50%; translate: -50% 0; width: max-content; max-width: 48%; }
   .of-piles .spread-cards { --pile: 88px; }
@@ -470,6 +500,7 @@ button.zone { pointer-events: auto; }
   .view-3d .view { --tilt: 28deg; }
   .view-3d .plane { --tall: 1.25; --cell: clamp(48px, 32cqh, 200px); --pile: min(calc((100cqh * var(--tall) - 24px - 3 * 22px) / 5.6), 9.4cqw, 128px); grid-template: "basics stage stage" auto "basics played own" minmax(0, 1fr) / auto minmax(0, 1fr) auto; }
   .view-3d.players-4 .plane { --cell: clamp(42px, 19cqh, 130px); }
+  .view-3d .plane:has(.caches) { grid-template: "basics stage stage" auto "basics played own" minmax(0, 1fr) "basics caches own" auto / auto minmax(0, 1fr) auto; }
   .view-3d :is(.basics, .own-piles) { row-gap: 22px; }
   .view-3d .relic { height: 34px; font-size: 17px; }
   .view-3d .plane:has(.relics) { --relic: 40px; }
@@ -499,6 +530,8 @@ button.zone { pointer-events: auto; }
   .own-piles { gap: 6px; }
   .distance { display: none; }
   .view-3d .plane { --tall: 1.2; grid-template: "basics stage own" auto "basics played own" minmax(0, 1fr) / auto minmax(0, 1fr) auto; }
+  .players-4 .plane:has(.caches) > :is(.played, .caches) { --lying: 22cqh; }
+  .plane:has(.caches), .view-3d .plane:has(.caches) { grid-template: "basics stage stage own" auto "basics played caches own" minmax(0, 1fr) / auto minmax(0, 1fr) auto auto; }
   .view-3d :is(.basics, .own-piles) { row-gap: 12px; }
   .view-3d .cell-number { font-size: 15px; }
   .view-3d :is(.out, .nothing, .relic) { font-size: 12px; }

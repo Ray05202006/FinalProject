@@ -35,6 +35,7 @@ const DISCARDS = { title: "棄掉", to: ["pile:discard:0"] };
 const REMOVES = { title: "移除", to: ["out"] };
 const TO_HAND = { title: "拿到手上", to: ["hand", "seat:0"] };
 const TO_MY_DECK = { title: "洗入牌庫", to: ["pile:deck:0"] };
+const FROM_CACHE = { title: "取回手上", to: ["hand", "seat:0"] };
 const TO_ENEMY_DECK = { title: "洗入對手牌庫", to: ["foe deck", "foe"] };
 
 // What touching a card means in each decision about cards.
@@ -60,7 +61,6 @@ const VERBS = {
   OVERLOAD: { title: "棄掉，增加傷害", to: ["pile:discard:0"] },
   SENSE: { title: "棄掉，增加射程", to: ["pile:discard:0"] },
   HOOD: { title: "棄掉，減少傷害", to: ["pile:discard:0"] },
-  STORE_CARD: { title: "存起來", to: ["seat:0"] },
   DEVOUR: { title: "拿這張", to: ["hand", "pile:discard:0", "seat:0"] },
   BURY_POISON: TO_ENEMY_DECK,
   BREW: TO_ENEMY_DECK,
@@ -98,7 +98,7 @@ const THINGS = {
   ENEMY_DISCARD: (value, _, view) => `discard:${enemyOf(view)}:${value - 1}`,
   CARD_KIND: (value) => `kind:${value}`,
   ULTIMATE: (value) => `ultimate:${value - 1}`,
-  METAMORPHOSIS: (value) => `meta:${value - 1}`,
+  METAMORPHOSIS: (value, _, view) => (slotOf(view, value - 1) < 0 ? `meta:${value - 1}` : `cache:${slotOf(view, value - 1)}`),
   SHOWN: (value) => `shown:${value - 1}`,
   REVEALED: (value) => `revealed:${value - 1}`,
   POISON: (value) => `poison:${value - 1}`,
@@ -135,6 +135,9 @@ const EXPLANATIONS = {
   MULLIGAN: (value, { players }) => (value ? `全部洗回牌庫，再抽 ${players[ME].hand.length} 張，抽到的一定要留下` : ""),
 };
 
+// The slot of the cache that a metamorphosis card of the player is, or -1.
+const slotOf = ({ players }, index) => players[ME].caches.findIndex(({ meta }) => meta === index);
+
 const placeKey = ({ owner, supply }) => (owner < 0 ? `supply:${supply}` : `foeskill:${owner}:${supply}`);
 
 // The opponent that the cards mean: the one in the same lane, or whoever is left.
@@ -147,13 +150,14 @@ export function enemyOf({ players }) {
 export const allyOf = ({ players }) => players.findIndex((player, pid) => pid !== ME && player.team === players[ME].team);
 
 // Turns the places of a way that depend on who plays into keys.
-function placesOf(view, to, relicCell) {
+function placesOf(view, to, { cell = view.players[ME].cell, slot } = {}) {
   const foe = enemyOf(view);
   const ally = allyOf(view);
   const known = {
     foe: [`piece:${foe}`, `seat:${foe}`],
     "foe deck": [`pile:deck:${foe}`],
-    relic: [`relic:${relicCell ?? view.players[ME].cell}`],
+    relic: [`relic:${cell}`],
+    cache: [`cache:${slot}`],
     ally: [`piece:${ally}`, `seat:${ally}`],
   };
   return to.flatMap((place) => known[place] ?? [place]);
@@ -163,12 +167,13 @@ function titleOfZero(state) {
   return WAYS_BACK.has(state) ? "返回" : "不選，繼續";
 }
 
-function wayOf(view, path, option, { title, detail = "", to = [], relicCell }) {
+// `about` tells which relic or slot the decision is about.
+function wayOf(view, path, option, { title, detail = "", to = [] }, about) {
   return {
     path,
     title: title ?? option.label,
     detail,
-    to: placesOf(view, to, relicCell),
+    to: placesOf(view, to, about),
     effects: option.effects ?? [],
     ends: option.ends,
     answered: option.answered,
@@ -220,7 +225,7 @@ export function readWays(engine, view) {
   if (choice === "MENU") {
     for (const option of options) {
       if (option.value === END_TURN) answers.push({ ...wayOf(view, [END_TURN], option, { title: ANSWERS.END() }), last: true });
-      else if (option.then) addFollowing(view, add, option);
+      else if (option.then) addFollowing(view, add, option, ACTIONS[option.value]);
       else add("seat:0", { ...wayOf(view, [option.value], option, {}), action: true });
     }
     return { things, answers };
@@ -238,7 +243,8 @@ export function readWays(engine, view) {
     if (onCells.has(value)) continue;
     const words = ANSWERS[state]?.(value, view);
     const thing = THINGS[choice];
-    if (thing && value !== 0) {
+    if (state === "USE_METAMORPHOSIS" && option.then) addFollowing(view, add, option, VERBS[state]);
+    else if (thing && value !== 0) {
       add(thing(value, option, view), describeThing(view, [value], option, state, decision));
     } else {
       const title = words || (value === 0 && !ANSWERED.has(choice) ? titleOfZero(state) : option.label);
@@ -253,30 +259,40 @@ export function readWays(engine, view) {
   return { things, answers };
 }
 
-function describeThing(view, path, option, state, { cell } = {}) {
+// What a card means that goes into the cache or comes out of it.
+function cacheVerb(view, state, { value }, { slot }) {
+  if (state === "USE_METAMORPHOSIS" && slotOf(view, value - 1) >= 0) return FROM_CACHE;
+  return state === "STORE_CARD" ? { title: `存進${cacheName(view, slot)}`, to: ["cache"] } : null;
+}
+
+// Several copies of the cache are told apart by their numbers.
+export const cacheName = ({ players }, slot) => `緩存${players[ME].caches.length > 1 ? ` ${slot + 1}` : ""}`;
+
+function describeThing(view, path, option, state, decision) {
   const { value } = option;
   if (value < 0 && ["PLAY_BASIC", "PAY_BASIC"].includes(state)) return wayOf(view, path, option, { title: option.label, to: [] });
-  const verb = VERBS[state] ?? {};
-  return wayOf(view, path, option, { ...verb, relicCell: cell });
+  return wayOf(view, path, option, cacheVerb(view, state, option, decision) ?? VERBS[state] ?? {}, decision);
 }
 
 // The cards that an action of the menu can be done with.
-function addFollowing(view, add, option, before = []) {
+function addFollowing(view, add, option, action, before = []) {
   const path = [...before, option.value];
-  const action = before[0] ?? option.value;
-  const { state, choice, cell, options } = option.then;
+  const { state, choice, cell, slot, options } = option.then;
+  const listed = new Set();
   for (const next of options) {
     if (next.value === 0) continue;
     if (next.then) {
-      addFollowing(view, add, next, path);
+      addFollowing(view, add, next, action, path);
       continue;
     }
-    const { title, to } = ACTIONS[action];
+    const { title, to } = cacheVerb(view, state, next, option.then) ?? action;
     const bleeds = choice === "BASIC" && next.value < 0;
     const words = bleeds ? `${title}：${next.label}` : title ?? option.label;
-    const way = { ...wayOf(view, [...path, next.value], next, { title: words, to: bleeds ? [] : to, relicCell: cell }), focus: state === "FOCUS" };
+    const way = { ...wayOf(view, [...path, next.value], next, { title: words, to: bleeds ? [] : to }, option.then), focus: state === "FOCUS" };
     add(THINGS[choice](next.value, next, view), way);
     if (state === "USE_RELIC") add(`relic:${cell}`, { ...way, title: `棄掉「${next.label}」來觸發`, to: [] });
+    if (state === "STORE_CARD" && !listed.has(next.card)) add(`cache:${slot}`, { ...way, title: `存「${next.label}」`, to: [] });
+    listed.add(next.card);
   }
 }
 
