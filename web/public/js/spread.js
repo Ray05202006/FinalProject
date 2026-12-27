@@ -1,4 +1,5 @@
 import { ME } from "./session.js";
+import { tokensOn } from "./table.js";
 import { enemyOf } from "./ways.js";
 
 // Which cards lie spread out over the table: those of the decision, or those of a pile that
@@ -24,7 +25,7 @@ function pileItems({ cards }, pile, keyOf, group = true) {
 function skillPiles(view) {
   return view.players.flatMap((player, pid) => (player.team === view.players[ME].team || player.life === 0 ? []
     : player.skills.map((supply) => ({ key: `foeskill:${pid}:${supply.supply}`, supply,
-      tokens: view.players.flatMap(({ tokens }) => tokens).filter((token) => token.owner === pid && token.supply === supply.supply) }))));
+      tokens: tokensOn(view, supply.supply, pid) }))));
 }
 
 export function pileSpread({ engine, view, names }, key) {

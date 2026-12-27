@@ -185,7 +185,7 @@ button.heap { text-decoration: underline; text-decoration-color: var(--line); te
 .players-4 .plane { --lanes: 2; --cell: clamp(34px, 11cqh, 66px); }
 .plane:has(.relics) { --relic: 34px; }
 
-.stage { grid-area: stage; width: 100%; padding: 4px 4px 2px; border-radius: 8px; background: var(--paper); color: var(--ink); box-shadow: 0 2px 5px rgb(0 0 0 / 0.4); }
+.stage { grid-area: stage; position: relative; width: 100%; padding: 4px 4px 2px; border-radius: 8px; background: var(--paper); color: var(--ink); box-shadow: 0 2px 5px rgb(0 0 0 / 0.4); }
 .lane, .relics { position: relative; display: grid; grid-template-columns: repeat(var(--cells), minmax(0, 1fr)); gap: 3px; }
 .cell { position: relative; display: grid; place-items: center; height: var(--cell); border-radius: 6px; background: var(--paper-shade); }
 .lane.mine .cell { background: #b5c8bb; }
@@ -194,15 +194,16 @@ button.heap { text-decoration: underline; text-decoration-color: var(--line); te
 @keyframes beckon { to { background: #f4d385; } }
 .piece { position: absolute; bottom: 3px; display: grid; place-items: center; width: min(86%, 64px, calc(var(--cell) - 8px)); }
 .figure { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--house); border: 3px solid var(--side); box-shadow: 0 2px 4px rgb(0 0 0 / 0.45); }
-/* A finger next to a piece means the cell or the relic below it, unless the piece can move. */
-.piece:not(.movable) { pointer-events: none; }
-.piece.movable { cursor: grab; }
+.piece { cursor: grab; }
 .piece.me { --side: #c9921f; }
 .piece.ally { --side: #1f8c73; }
 .piece.foe { --side: var(--attack); }
 .figure .icon { width: 64%; height: 64%; color: var(--own); }
-.tentacle { position: absolute; right: 1px; top: 0; z-index: 1; display: flex; font-size: 13px; font-weight: 700; color: #0d6a62; }
-.tentacle .icon { width: 18px; height: 18px; }
+.tentacles { position: absolute; right: 1px; top: 0; z-index: 1; display: flex; }
+.tentacle { position: relative; display: grid; width: 18px; height: 18px; color: #0d6a62; cursor: grab; }
+.tentacle + .tentacle { margin-left: -9px; }
+.tentacle .icon { width: 100%; height: 100%; }
+.tentacle.can { border-radius: 50%; background: var(--brass); }
 .relics { margin: 3px 0; }
 .relic { min-height: 0; height: 28px; padding: 0; border: 0; border-radius: 4px; background: #cdd6c4; color: var(--ink-muted); font-size: 12px; white-space: nowrap; }
 .relic.here { color: var(--ink); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--ink-muted); }
@@ -210,7 +211,11 @@ button.heap { text-decoration: underline; text-decoration-color: var(--line); te
 .distance { text-align: center; font-size: 12px; line-height: 1.5; color: var(--ink-muted); }
 
 .played { grid-area: played; position: relative; display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 0; border-radius: 10px; border: 1.5px dashed rgb(230 238 233 / 0.2); }
-.played .card { --w: min(64px, calc((100cqh * 0.25) / 1.4)); margin: 0 -7px; }
+.played { --lying: min(64px, calc((100cqh * 0.25) / 1.4)); }
+.played .card { --w: var(--lying); margin: 0 -7px; }
+.played .rests { position: absolute; margin: 0; translate: -50% -50%; left: clamp(var(--lying) / 2, var(--u) * 100%, 100% - var(--lying) / 2); top: clamp(var(--lying) * 0.7, var(--v) * 100%, 100% - var(--lying) * 0.7); }
+:is(.played, .spread header) > .token { --size: 30px; }
+.played > .tentacle { width: 38px; height: 38px; color: #6fd3c4; }
 .row { position: relative; display: flex; align-items: center; padding: 0 7px; }
 .lying .card { opacity: 0.88; }
 .laid-out { cursor: pointer; }
@@ -218,8 +223,6 @@ button.heap { text-decoration: underline; text-decoration-color: var(--line); te
 .sum { position: absolute; left: 50%; bottom: -8px; translate: -50% 0; padding: 0 10px; border-radius: 10px; background: var(--brass); color: #22190a; font-size: 12px; white-space: nowrap; }
 .sum b { font-size: 15px; }
 .nothing { font-size: 13px; color: rgb(230 238 233 / 0.5); }
-.arrives { animation: arrive 0.3s both ease-out; }
-@keyframes arrive { from { transform: translateY(-34px) scale(1.25); opacity: 0; } }
 
 .supplies { grid-area: supplies; display: grid; grid-template-columns: repeat(8, var(--pile)); gap: 5px; }
 .basics, .own-piles { display: contents; }
@@ -228,16 +231,19 @@ button.heap { text-decoration: underline; text-decoration-color: var(--line); te
 .top { position: relative; }
 .pile .card { box-shadow: 0 1px 0 #93a59a, 0 calc(var(--h) * 0.18px) 0 1px #6f8077, 0 calc(var(--h) * 0.18px + 2px) 4px 1px rgb(0 0 0 / 0.5); }
 .pile .card.none { box-shadow: none; }
-.pile .card-name { display: none; }
+:is(.pile .card, .ghost.of-pile) .card-name { display: none; }
 .pile .card-corner { font-size: max(1.15em, 8px); }
 .pile-count { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 10px; line-height: 1.5; color: var(--ink); background: rgb(221 231 220 / 0.88); border-radius: 0 0 4px 4px; white-space: nowrap; overflow: hidden; }
 .pile-count b { font-size: 12px; }
 .price { --size: clamp(17px, calc(var(--pile) * 0.25), 28px); position: absolute; right: 4%; top: 3%; display: grid; place-items: center; min-width: var(--size); height: var(--size); border-radius: 50%; background: #d8cfa2; color: #22190a; font-size: calc(var(--size) * 0.68); font-weight: 700; line-height: 1; box-shadow: 0 1px 2px rgb(0 0 0 / 0.5); }
 .pile.can .price { background: var(--brass); }
 .tokens { position: absolute; left: -3px; top: 42%; display: grid; gap: 1px; }
-.tokens i { --size: clamp(8px, calc(var(--pile) * 0.18), 16px); width: var(--size); height: var(--size); border-radius: 50%; border: calc(var(--size) * 0.13) solid #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.6); }
-.tokens .red { background: #d3352b; }
-.tokens .blue { background: #2f77d0; }
+.token { position: relative; width: var(--size); height: var(--size); border-radius: 50%; border: calc(var(--size) * 0.13) solid #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.6); cursor: grab; }
+.token::after { content: ""; position: absolute; inset: calc(var(--size) * -0.45); }
+.tokens .token { --size: clamp(8px, calc(var(--pile) * 0.18), 16px); }
+.token.red { background: #d3352b; }
+.token.blue { background: #2f77d0; }
+.token.can { outline: 2px solid var(--brass); outline-offset: 1px; }
 .out { grid-column: var(--c); grid-row: var(--r); display: grid; place-items: center; width: var(--pile); height: calc(var(--pile) * var(--ratio, 1.4)); border-radius: 5px; border: 1.5px dashed rgb(230 238 233 / 0.28); font-size: 11px; line-height: 1.3; text-align: center; color: rgb(230 238 233 / 0.55); }
 
 /* What can be used now. */
@@ -257,9 +263,13 @@ button.heap { text-decoration: underline; text-decoration-color: var(--line); te
 .fanned .card-name { position: absolute; left: 4%; top: 4.1em; width: 2.1em; padding: 0; display: grid; justify-items: center; }
 .fanned .card-name span { font-size: 1.16em; line-height: 1.12; white-space: nowrap; }
 .hand.choosing .card:not(.can) .card-art, .hand.choosing .card:not(.can) .card-name { opacity: 0.5; }
-.hand .card.selected, .hand .card.peek { transform: translateY(-22px) scale(1.1); z-index: 5; }
-.hand .card.laid { opacity: 0.25; }
-.card.lifted, .pile.lifted .card, .piece.lifted { opacity: 0.25; }
+.hand .card.selected { transform: translateY(-22px) scale(1.1); z-index: 5; }
+.hand .card.laid { opacity: 0; }
+/* The place of a thing that is in the hand of the player or on its way. */
+.away { opacity: 0; }
+.hand .card.away { transition: none; }
+.piece:has(.away)::after { opacity: 0; }
+.pile .card.below { position: absolute; left: 0; top: 0; }
 
 /* ---- the decision */
 
@@ -310,7 +320,7 @@ kbd { display: none; position: absolute; right: 6px; top: 4px; font: 11px var(--
 /* The enemy's piles leave the supplies free, which are chosen from at the same time. */
 .spread.of-piles { inset: 4px 6px auto; }
 .of-piles .spread-cards { --pile: 54px; }
-.spread .card { --w: var(--pile); cursor: pointer; touch-action: pan-x; }
+.spread .card { --w: var(--pile); cursor: grab; touch-action: none; }
 .spread .pile-count { bottom: auto; top: 4px; left: auto; right: 4px; border-radius: 8px; padding: 0 6px; font-weight: 700; }
 
 /* ---- what lies over everything while something is picked up */
@@ -321,9 +331,17 @@ button.zone { pointer-events: auto; }
 .zone.faint { border-color: var(--muted); background: rgb(159 182 182 / 0.12); }
 .zone.hot { border-style: solid; background: rgb(230 183 80 / 0.42); }
 .zone-words { display: grid; justify-items: center; padding: 2px 9px; border-radius: 9px; background: rgb(14 28 34 / 0.92); color: var(--text); font-size: 13px; line-height: 1.35; white-space: nowrap; }
-.ghost { position: absolute; left: var(--x); top: var(--y); margin: 0; transform: none; }
-.ghost.dragged { left: 0; top: 0; translate: var(--x) var(--y); rotate: -3deg; box-shadow: 0 14px 28px rgb(0 0 0 / 0.55); z-index: 3; will-change: translate; }
-.ghost.figure { width: var(--w); height: var(--w); }
+.zone.crowded:not(.hot) .zone-words { display: none; }
+
+/* What is in the hand of the player or on its way over the table, see motion.js. */
+.air { position: fixed; inset: 0; z-index: 11; pointer-events: none; overflow: hidden; }
+.air .ghost { position: absolute; left: 0; top: 0; margin: 0; transform-origin: 0 0; transition: none; animation: none; }
+.ghost.held:not(.row) { box-shadow: 0 14px 28px rgb(0 0 0 / 0.5); }
+.view-3d .ghost.held:not(.row) { box-shadow: 0 1px 2px rgb(0 0 0 / 0.45); }
+.shade { position: absolute; left: 0; top: 0; transform-origin: 0 0; border-radius: 8px; background: rgb(0 0 0 / 0.42); filter: blur(7px); }
+.shade.round { border-radius: 50%; }
+.table.holding * { cursor: grabbing; }
+.coming { visibility: hidden; }
 
 .loupe { position: absolute; left: var(--x, 0); top: var(--y, 0); z-index: 4; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; width: min(400px, calc(100vw - 16px)); padding: 12px; border-radius: 14px; background: var(--panel); box-shadow: 0 0 0 1.5px var(--brass), 0 12px 34px rgb(0 0 0 / 0.6); pointer-events: auto; font-size: 14px; }
 .loupe.passive { pointer-events: none; box-shadow: 0 0 0 1px var(--line), 0 12px 34px rgb(0 0 0 / 0.6); }
@@ -363,9 +381,8 @@ button.zone { pointer-events: auto; }
 .view-3d .pile:not(.empty)::before { --sheets: 90deg; top: 1px; bottom: 1px; right: 0; width: var(--high); transform-origin: right; transform: rotateY(90deg); }
 .view-3d .from-left .pile:not(.empty)::before { right: auto; left: 0; transform-origin: left; transform: rotateY(-90deg); }
 .view-3d .played .card { transform: translateZ(3px); box-shadow: 0 5px 7px rgb(0 0 0 / 0.45); }
-.view-3d .laid-out .card { transform: translateZ(14px); }
-.view-3d .arrives { animation-name: arrive-3d; }
-@keyframes arrive-3d { from { transform: translateZ(120px); opacity: 0; } }
+.view-3d .laid-out { transform: translateZ(14px); }
+.view-3d .laid-out .card { transform: none; }
 
 /* The figures stand up and face the player. */
 .view-3d .piece { width: min(92%, 88px, calc(var(--cell) * 0.55)); bottom: 12%; transform-origin: 50% 100%; transform: translateZ(2px) rotateZ(calc(-1 * var(--yaw))) rotateX(calc(-1 * var(--tilt))); }
@@ -412,7 +429,7 @@ button.zone { pointer-events: auto; }
   .players-4 .others .heap { min-height: 28px; }
   .players-4 .distance { display: none; }
   .players-4 .plane { --ratio: 1.12; --stage: calc(2 * (var(--cell) + 3px) + var(--relic) + 10px); --pile: min(calc((100cqw - 16px - 7 * 5px) / 8), calc((100cqh * var(--tall) - var(--stage) - 72px) / 2.24)); }
-  .players-4 .played .card { --w: 38px; }
+  .players-4 .played { --lying: 38px; }
 }
 
 /* ------------------------------------------------------------ lying screens: tablets, computers, turned phones */
@@ -443,7 +460,7 @@ button.zone { pointer-events: auto; }
   .pile, .out { grid-column: var(--wc); grid-row: var(--wr); }
   .stage, .played { max-width: 1000px; }
   .played { height: 100%; }
-  .played .card { --w: min(100px, calc((100cqh * 0.32) / 1.4)); }
+  .played { --lying: min(100px, calc((100cqh * 0.32) / 1.4)); }
   .pile-count, .pile-count b { font-size: 12px; }
   .spread, .spread.of-piles { inset: auto auto 10px 50%; translate: -50% 0; width: max-content; max-width: 48%; }
   .of-piles .spread-cards { --pile: 88px; }
@@ -503,19 +520,19 @@ button.zone { pointer-events: auto; }
 /* A mouse can point without touching, and there is a keyboard. */
 @media (hover: hover) and (pointer: fine) {
   .answer kbd, .chip kbd { display: block; }
-  .hand .card:hover { transform: translateY(-22px) scale(1.1); z-index: 4; }
-  .hand .card:hover::after { inset: 100% 0 auto; height: 44px; }
+  .table:not(.holding) .hand .card:hover { transform: translateY(-22px) scale(1.1); z-index: 4; }
+  .table:not(.holding) .hand .card:hover::after { inset: 100% 0 auto; height: 44px; }
   .hand .card { overflow: visible; }
   .pile:hover .card, .spread .card:hover { filter: brightness(1.12); }
   .spread-cards { flex-wrap: wrap; max-height: 46dvh; overflow: hidden auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cell.can, .change, .table .arrives { animation: none; }
+  .cell.can, .change { animation: none; }
   .hand .card { transition: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .view-3d .plane, .view-2d .plane { transition: transform 0.45s ease; }
+  .view:not(.turning) .plane { transition: transform 0.45s ease; }
 }
 
 /* ------------------------------------------------------------ pages over the game */
