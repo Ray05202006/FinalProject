@@ -45,7 +45,7 @@ export function createTouch({ app, motion, act, takeBack, openPile, closeSpread,
     if (key === "played" && context.staged) return [{ path: [], title: "收回手上", to: ["hand"], effects: [], takeBack: true }];
     const aliases = context.spread?.items.find((item) => item.key === key)?.aliases ?? [];
     const name = [key, ...aliases].find((other) => context.things.has(other));
-    return name ? [...context.things.get(name)].sort((a, b) => a.focus - b.focus) : [];
+    return name ? [...context.things.get(name)].sort((a, b) => a.quiet - b.quiet) : [];
   }
 
   // Moving a piece is the same as touching the cell that it goes to, and the top card of the
@@ -68,10 +68,11 @@ export function createTouch({ app, motion, act, takeBack, openPile, closeSpread,
         }
       }
     }
-    // Where it is not clear what the card is played as, the table asks.
-    const table = app.querySelector("[data-zone=play]");
-    const open = ways.filter(({ focus }) => !focus);
-    if (key.startsWith("hand:") && open.length > 1 && !zones.some(({ element }) => element === table)) {
+    // Where it is not clear what the card is played as, the table asks. The instinct asks when it
+    // is put on the piece that it moves.
+    const table = app.querySelector(key === "instinct" ? ".piece.can" : "[data-zone=play]");
+    const open = ways.filter(({ quiet }) => !quiet);
+    if (table && (key === "instinct" || (key.startsWith("hand:") && open.length > 1)) && !zones.some(({ element }) => element === table)) {
       zones.push({ ask: true, element: table, rect: table.getBoundingClientRect() });
     }
     return zones;
@@ -85,7 +86,7 @@ export function createTouch({ app, motion, act, takeBack, openPile, closeSpread,
     const named = new Set();
     for (const zone of zones) {
       const { way, rect } = zone;
-      const properties = { class: `zone ${way?.focus ? "faint" : ""}`, "data-path": way?.path.join("/"), vars: { x: `${rect.left}px`, y: `${rect.top}px`, w: `${rect.width}px`, h: `${rect.height}px` } };
+      const properties = { class: `zone ${way?.quiet ? "faint" : ""}`, "data-path": way?.path.join("/"), vars: { x: `${rect.left}px`, y: `${rect.top}px`, w: `${rect.width}px`, h: `${rect.height}px` } };
       zone.mark = live
         ? h("div", properties)
         : h("button", { ...properties, type: "button", tabindex: -1, "aria-hidden": "true", onclick: () => !zone.ask && commit(way, key) });
@@ -159,7 +160,8 @@ export function createTouch({ app, motion, act, takeBack, openPile, closeSpread,
   const PILES = /^pile:(discard|meta|ultimate|cache):/;
 
   function tap(key, byKeyboard) {
-    if (/^(piece|token|tentacle):/.test(key)) key = find(key).closest(".cell, .pile")?.dataset.key ?? key;
+    const usable = key.startsWith("piece:") && waysOf(key).length > 0;
+    if (/^(piece|token|tentacle):/.test(key) && !usable) key = find(key).closest(".cell, .pile")?.dataset.key ?? key;
     // A cell with nothing to do there tells about whoever stands on it.
     if (key.startsWith("cell:") && waysOf(key).length === 0) key = find(key).querySelector(".piece")?.dataset.key.replace("piece", "seat") ?? key;
     if (PILES.test(key) && waysOf(key).length === 0) {
@@ -171,7 +173,7 @@ export function createTouch({ app, motion, act, takeBack, openPile, closeSpread,
       select(key, byKeyboard);
       return;
     }
-    const open = waysOf(key).filter(({ focus }) => !focus);
+    const open = waysOf(key).filter(({ quiet }) => !quiet);
     if (open.length === 1) commit(open[0], key, byKeyboard);
     else clear();
   }
@@ -187,7 +189,7 @@ export function createTouch({ app, motion, act, takeBack, openPile, closeSpread,
 
   // The end of a turn cannot be taken back, so it asks once more while something can be done.
   function endTurn(button) {
-    const left = [...context.things.values()].some((ways) => ways.some(({ focus }) => !focus));
+    const left = [...context.things.values()].some((ways) => ways.some(({ quiet }) => !quiet));
     if (!left || armed) return true;
     armed = true;
     button.classList.add("armed");
@@ -217,15 +219,18 @@ export function createTouch({ app, motion, act, takeBack, openPile, closeSpread,
   function takeOut() {
     clear();
     press.out = true;
+    press.home = find(press.key).closest(".cell")?.getBoundingClientRect();
     press.zones = drawZones(press.key, dragWays(press.key), { live: true });
   }
 
-  // The place below the hand, or else below the middle of what it holds.
+  // The place below the hand, or else below the middle of what it holds. A piece that has not
+  // left its cell goes nowhere yet, however near the next cell is.
   function aim({ clientX, clientY }) {
     const middle = motion.middleOf(press.held);
     const holds = ({ rect }, { x, y }, extra) => x >= rect.left - extra && x <= rect.right + extra && y >= rect.top - extra && y <= rect.bottom + extra;
     let hot = null;
-    for (const extra of [0, NEAR]) {
+    const stays = press.home && holds({ rect: press.home }, { x: clientX, y: clientY }, 0);
+    for (const extra of stays ? [0] : [0, NEAR]) {
       for (const point of [{ x: clientX, y: clientY }, middle]) {
         hot ??= press.zones.filter((zone) => holds(zone, point, extra)).sort((a, b) => a.rect.width * a.rect.height - b.rect.width * b.rect.height)[0];
       }
@@ -466,7 +471,7 @@ export function createTouch({ app, motion, act, takeBack, openPile, closeSpread,
     clearTimeout(hoverTimer);
     if (hovering) over.replaceChildren();  // only what the pointer has shown, a button may still wait for its second tap
     hovering = key ?? null;
-    if (key && !key.startsWith("piece:")) hoverTimer = setTimeout(() => hovering === key && !press && !selected && showLoupe(key, true), HOVER_DELAY);
+    if (key && (!key.startsWith("piece:") || waysOf(key).length > 0)) hoverTimer = setTimeout(() => hovering === key && !press && !selected && showLoupe(key, true), HOVER_DELAY);
   });
 
   // ---------------------------------------------------------------- keys

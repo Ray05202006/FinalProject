@@ -58,6 +58,11 @@ for (const [seed, ...characters] of [[11, 0, 1], [34, 0, 1], [3, 0, 3], [26, 0, 
   games.push({ character: 0, until: "STORE_CARD", carrying: true, setup: { characters, relics: false, customRelics: false, level: 1, seed } });
 }
 
+// The same for the instinct of Kaguya, from the first time that the bot uses it.
+for (const [seed, ...characters] of [[24, 5, 1], [23, 5, 0], [23, 5, 3], [40, 5, 8], [33, 5, 0, 4, 1], [31, 5, 7, 6, 9]]) {
+  games.push({ character: 5, until: "MOVE_ENEMY", carrying: true, setup: { characters, relics: false, customRelics: false, level: 1, seed } });
+}
+
 function randomFrom(seed) {
   let state = seed;
   return (bound) => {
@@ -345,8 +350,7 @@ async function playGame(browser, url, number, context) {
     if (number === 0 && step === 20) await page.getByLabel("電腦速度").last().selectOption(String(INSTANT));
     if (number === 0 && step < 20) {
       await page.locator(".table[data-state], .skip").first().waitFor();
-      const skip = page.locator(".skip");
-      if (await skip.isVisible()) await skip.click();
+      await page.evaluate(() => document.querySelector(".skip")?.click());  // unless the computer is done by now
     }
     await page.locator(".table[data-state], .result").first().waitFor();
     // Cards that close up in the hand cover each other on the way.
@@ -399,6 +403,7 @@ async function playGame(browser, url, number, context) {
     }
     if (pictures && [25, 90].includes(step)) await page.screenshot({ path: join(pictures, `game-${number}-${step}.png`) });
     if (path[0] === USES_METAMORPHOSIS && game.character === 0) cached.set(path.length, (cached.get(path.length) ?? 0) + 1);
+    if (path[0] === USES_METAMORPHOSIS && game.character === 5) instincts++;
     const back = state.state === "PLAY_BASIC" && random(6) === 0 && await takeBack(page, pointer, game.carrying);
     const way = back ? "taken back" : await choose(page, pointer, state, random, game.carrying);
     ways.set(way, (ways.get(way) ?? 0) + 1);
@@ -475,6 +480,7 @@ let steps = 0;
 let failures = 0;
 const decided = new Set();
 const ways = new Map();
+let instincts = 0;  // how often the page has used the instinct
 const cached = new Map();  // how often the page has stored a card (3 choices) or taken one back (2)
 await Promise.all(Array.from({ length: Math.min(availableParallelism(), 6) }, async () => {
   while (next < games.length) {
@@ -497,9 +503,10 @@ await browser.close();
 server.close();
 await rm(folder, { recursive: true });
 console.log(`cards stored in the cache ${cached.get(3) ?? 0}, taken back ${cached.get(2) ?? 0}`);
+console.log(`the instinct used ${instincts} times`);
 console.log(`chosen by ${[...ways].map(([way, count]) => `${way} ${count}`).join(", ")}`);
 console.log(`${games.length} games on the page, ${failures} failed, ${steps} steps, ${decided.size} kinds of decisions`);
 const missed = [...WORDED.filter((state) => !decided.has(state)), ...WAYS.filter((way) => !ways.has(way)),
-  ...[[3, "storing in the cache"], [2, "taking back from the cache"]].filter(([length]) => !cached.has(length)).map(([, words]) => words)];
+  ...[[3, "storing in the cache"], [2, "taking back from the cache"]].filter(([length]) => !cached.has(length)).map(([, words]) => words), ...(instincts > 0 ? [] : ["the instinct"])];
 if (missed.length > 0) console.error(`never happened on the page: ${missed.join(", ")}`);
 process.exitCode = failures > 0 || missed.length > 0 ? 1 : 0;

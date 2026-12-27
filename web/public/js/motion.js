@@ -24,11 +24,12 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const shows = (element) => element?.getClientRects().length > 0;
 
 // What can be lifted of something that has a key, if anything: the top card of a pile or of
-// the cache, the figure of a player. The cards that were just laid down go together.
+// a metamorphosis card on the table, the figure of a player. The cards that were just laid
+// down go together.
 export function thingIn(element) {
   if (!element || element.matches(".cell, .seat, .heap, .context, .laid")) return null;
   if (element.matches(`${THINGS}, .laid-out`)) return element.matches(".relic:not([aria-label*='：'])") ? null : element;
-  if (element.matches(".cache")) return [...element.querySelectorAll(".card")].at(-1);
+  if (element.matches(".ability")) return [...element.querySelectorAll(".card")].at(-1);
   return element.querySelector(element.matches(".pile") ? ".top > .card:not(.none, .below)" : THINGS);
 }
 
@@ -238,7 +239,7 @@ export function createMotion() {
 
     if (held && !held.used) {
       // It went where nobody can see it, or into the place that it came from.
-      const home = held.parts.length === 0 && held.thing.matches(".figure, .token, .tentacle") && next.querySelector(`[data-spot="${held.spots[0]}"]`);
+      const home = held.parts.length === 0 && held.thing.matches(".figure, .token, .tentacle, .instinct > .card") && next.querySelector(`[data-spot="${held.spots[0]}"]`);
       if (home) start({ from: held.spots[0], to: held.spots[0] }, 0);
       else held.ghost.remove();
     }

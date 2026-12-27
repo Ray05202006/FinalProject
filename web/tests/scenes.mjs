@@ -18,6 +18,16 @@ const MAX_GAMES = 40;
 const hasCaches = ({ decision, players: [{ caches }] }, count, stored) => decision?.state === "MENU" && caches.length === count
   && caches.filter(({ card }) => card).length === stored && !caches.some(({ fresh }) => fresh) && caches[0].card > 0;
 
+// Kaguya may act and has unlocked her instinct, which has so many ways to be used now: one for
+// each direction, or a single one that moves nobody (`stuck`).
+function hasInstinct({ decision, players: [{ instinct, hand }] }, directions, stuck = false) {
+  if (decision?.state !== "MENU" || !instinct || hand.length < 3) return false;
+  const uses = decision.options.find(({ value }) => value === 7)?.then.options.filter(({ value }) => value !== 0) ?? [];
+  return stuck ? uses.length === 1 && !uses[0].then : uses.flatMap(({ then }) => then?.options ?? []).filter(({ value }) => value !== 0).length === directions && (directions > 0 || uses.length === 0);
+}
+
+const opponentOf = ({ players: [me, ...others] }) => others.find(({ team, lane, life }) => team !== me.team && lane === me.lane && life > 0);
+
 // The first position of a game played by the bot in which the page has to show this.
 const SCENES = {
   menu: { setup: { characters: [0, 1], relics: false, seed: 5 }, when: ({ decision, turn, players }) => decision?.state === "MENU" && turn > 8 && players[0].hand.length > 5 },
@@ -34,6 +44,15 @@ const SCENES = {
   discard: { setup: { characters: [6, 0], relics: true, seed: 16 }, when: ({ decision, players }) => decision?.state === "TRIM" && players[0].discard.length > 5 },
   cache: { setup: { characters: [0, 1], relics: false, seed: 1 }, when: (view) => hasCaches(view, 2, 1) && view.players[0].hand.length > 3 },
   "three-caches": { setup: { characters: [0, 4, 5, 1], relics: true, seed: 3 }, when: (view) => hasCaches(view, 3, 1) && view.players[0].hand.length > 4 },
+  instinct: { setup: { characters: [5, 1], relics: false, seed: 1 }, when: (view) => hasInstinct(view, 2) && view.players[0].metamorphosis.length > 1 },
+  "2v2-instinct": { setup: { characters: [5, 6, 3, 2], relics: true, seed: 2 }, when: (view) => hasInstinct(view, 2) },
+  "instinct-at-edge": { setup: { characters: [5, 0], relics: false, seed: 3 }, when: (view) => hasInstinct(view, 1) },
+  "instinct-stuck": { setup: { characters: [5, 0], relics: false, seed: 4 }, when: (view) => hasInstinct(view, 0, true) },
+  "instinct-used": { setup: { characters: [5, 1], relics: false, seed: 5 }, when: (view) => hasInstinct(view, 0) && view.players[0].instinct.used },
+  "instinct-too-weak": { setup: { characters: [5, 0], relics: false, seed: 6 }, when: (view) => hasInstinct(view, 0) && !view.players[0].instinct.used && opponentOf(view) },
+  "instinct-alone": { setup: { characters: [5, 6, 3, 2], relics: true, seed: 7 }, when: (view) => hasInstinct(view, 0) && !view.players[0].instinct.used && !opponentOf(view) },
+  "instinct-locked": { setup: { characters: [5, 1], relics: false, seed: 8 }, when: ({ decision, turn, players }) => decision?.state === "MENU" && turn > 4 && !players[0].instinct },
+  "opponent's-instinct": { setup: { characters: [1, 5], relics: false, seed: 9 }, when: ({ decision, players }) => decision?.state === "MENU" && players[1].instinct },
   "opponent's-cache": { setup: { characters: [1, 0], relics: false, seed: 1 }, when: ({ decision, players }) => decision?.state === "MENU" && players[1].caches.some(({ card }) => card) },
 };
 

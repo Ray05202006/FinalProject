@@ -1,11 +1,15 @@
 // Checks without a browser that everything the engine allows can be done on the table: every
-// legal value belongs to a card, pile, cell or player, or has a button of its own.
+// legal value belongs to a card, pile, cell or player, or has a button of its own. What the
+// table says about the instinct of Kaguya has to be true.
 //
 // usage: ways.mjs ENGINE_TEST_WASM
+import { readInstinct } from "../public/js/table.js";
 import { readWays } from "../public/js/ways.js";
 import { openEngine } from "./inspect.mjs";
 
 const GAMES = 300;
+const WITH_KAGUYA = 40;  // more games, which reach everything that her instinct can say
+const SAYINGS = 5;
 const STEPS = 500;
 const ANSWERS_ONLY = new Set(["YES_NO", "EFFECT", "AMOUNT"]);
 
@@ -37,10 +41,23 @@ function checkDecision(view) {
   if (needless > 0 && choice !== "MENU" && !ANSWERS_ONLY.has(choice)) missing.set(state, (missing.get(state) ?? 0) + 1);
 }
 
+const said = new Map();
+function checkInstinct(view) {
+  const [me] = view.players;
+  if (!me.instinct || view.decision.choice !== "MENU") return;
+  const foe = view.players.find(({ team, lane, life }) => team !== me.team && lane === me.lane && life > 0);
+  const free = [-1, 1].some((side) => foe && foe.cell + side >= 0 && foe.cell + side < view.cells
+    && !view.players.some(({ lane, cell, life }) => life > 0 && lane === foe.lane && cell === foe.cell + side));
+  const truth = me.instinct.used ? "本回合已用" : !foe ? "沒有對手" : foe.defense >= me.defense ? "防禦不夠高" : free ? "可發動" : "對手動不了";
+  const words = readInstinct({ view, names: view.players.map(() => ({ name: "" })), ...readWays({}, view) }).words.join("");
+  said.set(words, (said.get(words) ?? 0) + 1);
+  if (words !== truth) problems.add(`the instinct says ${words}, not ${truth}`);
+}
+
 const missing = new Map();
-for (let number = 0; number < GAMES; number++) {
+for (let number = 0; number < GAMES + WITH_KAGUYA; number++) {
   const characters = [0, 3, 5, 7].map((distance) => (number + distance) % 10);
-  engine.startPage({ characters: number % 2 ? characters : characters.slice(0, 2), relics: number % 3 === 0, customRelics: number % 6 === 0, seed: number + 1 });
+  engine.startPage({ characters: number >= GAMES ? [5, number % 5] : number % 2 ? characters : characters.slice(0, 2), relics: number % 3 === 0, customRelics: number % 6 === 0, seed: number + 1 });
   for (let step = 1; step <= STEPS; step++) {
     const view = engine.view(0);
     if (view.over) break;
@@ -48,6 +65,7 @@ for (let number = 0; number < GAMES; number++) {
       decisions++;
       states.add(view.decision.state);
       checkDecision(view);
+      checkInstinct(view);
     }
     engine.chooseOnPage(engine.adviseOnPage(step % 3, step));
   }
@@ -55,4 +73,5 @@ for (let number = 0; number < GAMES; number++) {
 for (const problem of problems) console.error(problem);
 console.log(`${decisions} decisions of ${states.size} kinds laid onto the table, ${problems.size} problems`);
 console.log(`choices that needed a button although they are about the table: ${[...missing].map(([state, count]) => `${state} ${count}`).join(", ") || "none"}`);
-process.exitCode = problems.size > 0 ? 1 : 0;
+console.log(`what the table says about the instinct: ${[...said].map(([words, count]) => `${words} ${count}`).join(", ")}`);
+process.exitCode = problems.size > 0 || said.size < SAYINGS ? 1 : 0;

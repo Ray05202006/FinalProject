@@ -10,6 +10,7 @@ import { ME } from "./session.js";
 //   title    what it does, in a few words
 //   to       where the thing can be dragged for it, the best place first
 //   mover    the thing that goes to this cell, which can be dragged there as well
+//   quiet    true for what nobody has to be reminded of
 
 const FOCUS = 0;
 const END_TURN = 10;
@@ -36,6 +37,7 @@ const REMOVES = { title: "移除", to: ["out"] };
 const TO_HAND = { title: "拿到手上", to: ["hand", "seat:0"] };
 const TO_MY_DECK = { title: "洗入牌庫", to: ["pile:deck:0"] };
 const FROM_CACHE = { title: "取回手上", to: ["hand", "seat:0"] };
+const MOVES_NOBODY = { title: "發動，但對手不會動", quiet: true };
 const TO_ENEMY_DECK = { title: "洗入對手牌庫", to: ["foe deck", "foe"] };
 
 // What touching a card means in each decision about cards.
@@ -98,7 +100,7 @@ const THINGS = {
   ENEMY_DISCARD: (value, _, view) => `discard:${enemyOf(view)}:${value - 1}`,
   CARD_KIND: (value) => `kind:${value}`,
   ULTIMATE: (value) => `ultimate:${value - 1}`,
-  METAMORPHOSIS: (value, _, view) => (slotOf(view, value - 1) < 0 ? `meta:${value - 1}` : `cache:${slotOf(view, value - 1)}`),
+  METAMORPHOSIS: (value, _, view) => (slotOf(view, value - 1) >= 0 ? `cache:${slotOf(view, value - 1)}` : isInstinct(view, value - 1) ? "instinct" : `meta:${value - 1}`),
   SHOWN: (value) => `shown:${value - 1}`,
   REVEALED: (value) => `revealed:${value - 1}`,
   POISON: (value) => `poison:${value - 1}`,
@@ -138,6 +140,11 @@ const EXPLANATIONS = {
 // The slot of the cache that a metamorphosis card of the player is, or -1.
 const slotOf = ({ players }, index) => players[ME].caches.findIndex(({ meta }) => meta === index);
 
+const isInstinct = ({ players }, index) => players[ME].instinct?.meta === index;
+
+// The places of the metamorphosis cards that the player has on the table and not in the pile.
+export const metasOnTable = ({ caches, instinct }) => [...caches, ...(instinct ? [instinct] : [])].map(({ meta }) => meta);
+
 const placeKey = ({ owner, supply }) => (owner < 0 ? `supply:${supply}` : `foeskill:${owner}:${supply}`);
 
 // The opponent that the cards mean: the one in the same lane, or whoever is left.
@@ -168,7 +175,7 @@ function titleOfZero(state) {
 }
 
 // `about` tells which relic or slot the decision is about.
-function wayOf(view, path, option, { title, detail = "", to = [] }, about) {
+function wayOf(view, path, option, { title, detail = "", to = [], quiet }, about) {
   return {
     path,
     title: title ?? option.label,
@@ -177,7 +184,7 @@ function wayOf(view, path, option, { title, detail = "", to = [] }, about) {
     effects: option.effects ?? [],
     ends: option.ends,
     answered: option.answered,
-    focus: path.length > 1 && path[0] === FOCUS,
+    quiet: quiet ?? (path.length > 1 && path[0] === FOCUS),
   };
 }
 
@@ -259,9 +266,11 @@ export function readWays(engine, view) {
   return { things, answers };
 }
 
-// What a card means that goes into the cache or comes out of it.
-function cacheVerb(view, state, { value }, { slot }) {
+// What a card means that goes into the cache or comes out of it, and the instinct when the
+// engine has nothing to ask about it.
+function metaVerb(view, state, { value }, { slot }) {
   if (state === "USE_METAMORPHOSIS" && slotOf(view, value - 1) >= 0) return FROM_CACHE;
+  if (state === "USE_METAMORPHOSIS" && isInstinct(view, value - 1)) return MOVES_NOBODY;
   return state === "STORE_CARD" ? { title: `存進${cacheName(view, slot)}`, to: ["cache"] } : null;
 }
 
@@ -271,7 +280,17 @@ export const cacheName = ({ players }, slot) => `緩存${players[ME].caches.leng
 function describeThing(view, path, option, state, decision) {
   const { value } = option;
   if (value < 0 && ["PLAY_BASIC", "PAY_BASIC"].includes(state)) return wayOf(view, path, option, { title: option.label, to: [] });
-  return wayOf(view, path, option, cacheVerb(view, state, option, decision) ?? VERBS[state] ?? {}, decision);
+  return wayOf(view, path, option, metaVerb(view, state, option, decision) ?? VERBS[state] ?? {}, decision);
+}
+
+// The instinct of Kaguya moves the piece of the opponent, which can be carried for it just as
+// the card can.
+function addInstinct(view, add, path, option) {
+  const foe = enemyOf(view);
+  const cell = option.effects?.find(({ pid }) => pid === foe)?.cell;
+  const way = wayOf(view, [...path, option.value], option, { title: `靈性本能：${option.label}`, to: cell === undefined ? [] : [`cell:${view.players[foe].lane}:${cell}`] });
+  add("instinct", way);
+  add(`piece:${foe}`, way);
 }
 
 // The cards that an action of the menu can be done with.
@@ -285,10 +304,14 @@ function addFollowing(view, add, option, action, before = []) {
       addFollowing(view, add, next, action, path);
       continue;
     }
-    const { title, to } = cacheVerb(view, state, next, option.then) ?? action;
+    if (state === "MOVE_ENEMY") {
+      addInstinct(view, add, path, next);
+      continue;
+    }
+    const { title, to, quiet } = metaVerb(view, state, next, option.then) ?? action;
     const bleeds = choice === "BASIC" && next.value < 0;
     const words = bleeds ? `${title}：${next.label}` : title ?? option.label;
-    const way = { ...wayOf(view, [...path, next.value], next, { title: words, to: bleeds ? [] : to }, option.then), focus: state === "FOCUS" };
+    const way = wayOf(view, [...path, next.value], next, { title: words, to: bleeds ? [] : to, quiet }, option.then);
     add(THINGS[choice](next.value, next, view), way);
     if (state === "USE_RELIC") add(`relic:${cell}`, { ...way, title: `棄掉「${next.label}」來觸發`, to: [] });
     if (state === "STORE_CARD" && !listed.has(next.card)) add(`cache:${slot}`, { ...way, title: `存「${next.label}」`, to: [] });

@@ -185,7 +185,8 @@ static void write_place(json* j, const game* g, int pid, int number) {
     json_number(j, "supply", supply);
 }
 
-// Whether the value has done nothing yet but ask the same player what to do it with.
+// Whether the value has done nothing yet but ask the same player what to do it with. The
+// instinct of Kaguya counts as used from here on, but the page sends the answer along with it.
 static bool only_asks(const game* g, const game* next) {
     if (tf_is_over(next) || tf_actor(next) != tf_actor(g) || next->turn_number != g->turn_number) return false;
     if (tf_state(next) == TF_MENU || g->revealed.size != next->revealed.size) return false;
@@ -194,7 +195,6 @@ static bool only_asks(const game* g, const game* next) {
         visible before = look_at(p), after = look_at(q);
         if (memcmp(&before, &after, sizeof(before)) != 0) return false;
         if (p->hand.size != q->hand.size || p->deck.size != q->deck.size || p->discard.size != q->discard.size) return false;
-        if (p->kaguya.instinct_used != q->kaguya.instinct_used) return false;
     }
     return true;
 }
@@ -321,6 +321,19 @@ static void write_caches(json* j, const player* p) {
     json_close(j, ']');
 }
 
+// The instinct of Kaguya, once it is unlocked: its place among the metamorphosis cards, and
+// whether she has used it in this turn.
+static void write_instinct(json* j, const player* p) {
+    for (int i = 0; i < p->metamorphosis.size; i++) {
+        if (p->metamorphosis.at[i] != CARD_KAGUYA_META_MOVE) continue;
+        json_open(j, "instinct", '{');
+        json_number(j, "meta", i);
+        json_flag(j, "used", p->kaguya.instinct_used);
+        json_close(j, '}');
+        return;
+    }
+}
+
 static void write_player(json* j, const game* g, int pid, int viewer) {
     const player* p = &g->players[pid];
     char status[256] = "";
@@ -349,6 +362,7 @@ static void write_player(json* j, const game* g, int pid, int viewer) {
     json_pile(j, "play", &p->play);
     json_pile(j, "metamorphosis", &p->metamorphosis);
     write_caches(j, p);
+    write_instinct(j, p);
     json_open(j, "lasting", '[');
     for (int i = 0; i < p->lasting_count; i++) json_number(j, NULL, p->lasting[i].card);
     json_close(j, ']');
