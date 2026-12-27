@@ -46,10 +46,11 @@ async function meetQuestions() {
 const findHiddenCounts = () => ["pile:deck:0", "pile:discard:0"].filter((key) => {
   const count = document.querySelector(`.table [data-key="${key}"] .pile-count`);
   const { left, top, width, height } = count.querySelector("b").getBoundingClientRect();
-  return [0.1, 0.5, 0.9].some((x) => [0.2, 0.5, 0.8].some((y) => {
+  // Not the corners, since on the table in 3D the number leans within its box.
+  return [[0.5, 0.5], [0.1, 0.5], [0.9, 0.5], [0.5, 0.2], [0.5, 0.8]].some(([x, y]) => {
     const hit = document.elementFromPoint(left + width * x, top + height * y);
     return !hit?.closest(".spread") && !count.contains(hit);
-  }));
+  });
 });
 
 // Runs in the page: draws each question with the page's own modules, as main.js does.
