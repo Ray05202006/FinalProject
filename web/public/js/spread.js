@@ -1,6 +1,6 @@
 import { ME } from "./session.js";
 import { tokensOn } from "./table.js";
-import { enemyOf } from "./ways.js";
+import { enemyOf, metasOnTable } from "./ways.js";
 
 // Which cards lie spread out over the table: those of the decision, or those of a pile that
 // the player has opened. Equal cards lie on each other; `aliases` are the keys of the others.
@@ -35,7 +35,7 @@ export function pileSpread({ engine, view, names }, key) {
   const of = pid === ME ? "你的" : `${names[pid].name}的`;
   if (kind === "discard") return { title: `${of}棄牌堆`, note: `${player.discard.length} 張，新的在前面`, items: pileItems(engine, player.discard, (index) => `discard:${pid}:${index}`) };
   if (kind === "meta") {
-    const onTable = new Set(pid === ME ? player.caches.map(({ meta }) => `meta:${meta}`) : []);
+    const onTable = new Set(pid === ME ? metasOnTable(player).map((meta) => `meta:${meta}`) : []);
     return { title: `${of}蛻變牌`, note: "持續有效", items: pileItems(engine, player.metamorphosis, (index) => (pid === ME ? `meta:${index}` : `foemeta:${pid}:${index}`), false).filter(({ key }) => !onTable.has(key)) };
   }
   if (kind === "cache") {

@@ -2,7 +2,7 @@ import { cardFace, cardLabel, cardText } from "./cards.js";
 import { h, icon } from "./dom.js";
 import { readEvent } from "./names.js";
 import { ME } from "./session.js";
-import { drawOutcome, readCache } from "./table.js";
+import { drawOutcome, readCache, readInstinct } from "./table.js";
 
 // What a thing on the table is, large enough to read, together with everything that can be
 // done with it now.
@@ -17,6 +17,7 @@ function cardOf({ view, engine, spread }, key) {
     about: () => view.decision.subject || view.use.card,
     relic: () => view.relics[a],
     cache: () => me.caches[a].card || me.metamorphosis[me.caches[a].meta],
+    instinct: () => me.metamorphosis[me.instinct.meta],
     played: () => (view.decision?.state === "PAY_BASIC" ? view.decision.subject : view.players[view.turnPlayer].play.at(-1)),
   }[kind]?.();
   if (id !== undefined) return engine.cards[id];
@@ -47,8 +48,9 @@ export function describe(context, key) {
     const stored = view.players[ME].caches[a].card > 0;
     return { title: card.name, label: `${cardLabel(card)}${stored ? "　存在板載緩存裡" : ""}`, text: cardText(card), note: readCache(context, a).note, card };
   }
+  if (kind === "instinct") return { title: card.name, label: cardLabel(card), text: cardText(card), note: readInstinct(context).note, card };
   if (card) return { title: card.name || "空的遺跡", label: cardLabel(card), text: card.name ? cardText(card) : "回合結束時補上", card: card.name ? card : null };
-  if (kind === "seat") {
+  if (kind === "seat" || kind === "piece") {
     const player = view.players[a];
     return { title: names[a].name, label: names[a].role, person: player.character,
       text: [`生命 ${player.life}/${player.maxLife}，防禦 ${player.defense}/${player.maxDefense}，能量 ${player.energy}。`,
@@ -71,7 +73,7 @@ export function drawLoupe(context, about, ways, passive) {
     about.person !== undefined && h("div", { class: "person" }, icon(`character-${about.person}`)),
     h("div", { class: "loupe-words" },
       h("h3", {}, about.title), about.label && h("p", { class: "label" }, about.label), about.text && h("p", {}, about.text), about.note && h("p", { class: "note" }, about.note)),
-    ways.length > 0 && h("div", { class: "chips" }, ways.map((way, index) => h("button", { type: "button", class: `chip ${way.focus ? "quiet-chip" : ""}`,
+    ways.length > 0 && h("div", { class: "chips" }, ways.map((way, index) => h("button", { type: "button", class: `chip ${way.quiet ? "quiet-chip" : ""}`,
       "data-chip": index, "data-path": way.path.join("/") },
     h("strong", {}, way.title), drawOutcome(names, way), !passive && index < 9 && h("kbd", {}, index + 1)))));
 }

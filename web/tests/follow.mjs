@@ -36,6 +36,12 @@ const CARRIES = {
   discard: [{ name: "spread card", thing: ".spread .card.can", to: "lit" }],
   fates: [{ name: "token", thing: ".token.can", to: "lit" }],
   tentacle: [{ name: "tentacle", thing: ".tentacle.can", to: "lit" }],
+  instinct: [
+    { name: "opponent's piece in its cell", thing: ".piece.can" },
+    { name: "opponent's piece", thing: ".piece.can", to: "lit", ends: ".piece.foe" },
+    { name: "card that was used", thing: '[data-key="instinct"]' },
+  ],
+  "2v2-instinct": [{ name: "card for the opponent's piece", thing: '[data-key="instinct"]', to: "lit", ends: '[data-key="instinct"]' }],
   cache: [
     { name: "card for the cache", thing: ".hand .card.can", to: '[data-key="cache:1"]', ends: '[data-key="cache:1"] .stored' },
     { name: "card stored in this turn", thing: '[data-key="cache:1"]' },
@@ -54,12 +60,15 @@ function watch([thing, ends]) {
     return { x: left + width / 2, y: top + height / 2 };
   };
   const markOf = (element) => element.querySelector(".mark") ?? element;
-  const wholeOf = (element) => (element.matches(".pile, .cache") ? element.querySelector(".stored, .card") : element.querySelector(".figure") ?? element);
+  const wholeOf = (element) => (element.matches(".pile, .ability") ? element.querySelector(".stored, .card") : element.querySelector(".figure") ?? element);
   const choices = () => localStorage.getItem("twistedfable.game");
-  const log = window.watched = { frames: [], moves: [], pointer: null, before: choices(), acted: null, going: true, words: new Set() };
+  const log = window.watched = { frames: [], moves: [], pointer: null, marked: false, before: choices(), acted: null, going: true, words: new Set() };
   const find = () => {
-    const ghosts = document.querySelectorAll(".ghost");
-    return ghosts[ghosts.length - 1] ?? [...document.querySelectorAll(log.released && ends ? ends : thing)].at(log.released ? -1 : 0);
+    // Something else may move at the same time, like the piece that a card is used for.
+    const ghosts = [...document.querySelectorAll(".ghost")];
+    const carried = ghosts.find((ghost) => ghost.querySelector(".mark"));
+    log.marked ||= Boolean(carried);
+    return carried ?? (log.marked ? null : ghosts.at(-1)) ?? [...document.querySelectorAll(log.released && ends ? ends : thing)].at(log.released ? -1 : 0);
   };
   const onMove = ({ clientX: x, clientY: y }) => {
     log.pointer = { x, y };

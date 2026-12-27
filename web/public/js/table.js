@@ -4,7 +4,7 @@ import { h, icon } from "./dom.js";
 import { isHeading, readEvent } from "./names.js";
 import { eventList } from "./pages.js";
 import { ME } from "./session.js";
-import { cacheName, hintOf, readEffects } from "./ways.js";
+import { cacheName, hintOf, metasOnTable, readEffects } from "./ways.js";
 
 // Draws the table from what the engine shows the player. Everything that can be touched
 // carries its key (data-key, see ways.js) and what it can be used for (data-does), every
@@ -26,7 +26,7 @@ const PLACES = {
 };
 
 const pathsOf = (ways) => ways.map(({ path }) => path.join("/")).join(" ");
-const isBright = (ways) => ways.some(({ focus }) => !focus);
+const isBright = (ways) => ways.some(({ quiet }) => !quiet);
 
 // What a thing on the table needs to be touched: its key and its ways.
 export function touchable(context, key, { aliases = [], label, ...properties } = {}) {
@@ -44,7 +44,7 @@ export function drawTable(context) {
     h("div", { class: "seats others" }, others.map((pid) => drawSeat(context, pid))),
     h("div", { class: "room" },
       h("div", { class: "view" },
-        h("div", { class: "plane" }, drawBoard(context), drawPlayed(context), drawCaches(context), drawSupplies(context))),
+        h("div", { class: "plane" }, drawBoard(context), drawPlayed(context), drawAbilities(context), drawSupplies(context))),
       spread && drawSpread(context)),
     h("div", { class: "seats own" }, drawSeat(context, ME)),
     h("section", { class: "dock", "aria-label": "你的選擇" },
@@ -95,7 +95,7 @@ function drawSeat(context, pid) {
       pid !== ME && h("span", { class: "heap still", "data-spot": `foehand:${pid}` }, "手牌", h("b", {}, player.handSize)),
       pid !== ME && h("button", { type: "button", ...touchable(context, `pile:deck:${pid}`, { class: "heap deck-heap" }) }, "牌庫", h("b", {}, player.deckSize)),
       pid !== ME && heap("discard", "棄牌", player.discard.length),
-      heap("meta", "蛻變", player.metamorphosis.length - (pid === ME ? player.caches.length : 0)),
+      heap("meta", "蛻變", player.metamorphosis.length - (pid === ME ? metasOnTable(player).length : 0)),
       pid !== ME && heap("cache", "緩存", stored.length, player.caches.length > 0, stored.map(({ card }) => engine.cards[card].name)),
       pid === ME && heap("ultimate", "必殺", player.ultimates.length),
       actions.map((way) => h("button", { type: "button", class: "heap action", "data-way": way.path.join("/"), "data-does": way.path.join("/") }, way.title)),
@@ -176,7 +176,7 @@ function drawSupplies(context) {
         last === undefined ? h("div", { class: "card none" }) : cardFace(engine.cards[last]))));
 }
 
-// ---------------------------------------------------------------- the cache
+// ---------------------------------------------------------------- metamorphosis cards on the table
 
 // What a slot of the cache can do now: in a few words, and in a sentence that also gives the
 // reason when it can do nothing.
@@ -190,20 +190,39 @@ export function readCache({ view, things }, slot) {
   return { words: ["空"], note: view.decision?.choice === "MENU" ? "沒有手牌可以存。" : "輪到你行動時可以存一張手牌。" };
 }
 
-// Every unlocked copy of the cache lies on the table, with the card that is stored on it.
-function drawCaches(context) {
+// The same for the instinct of Kaguya. The engine decides whether it can be used, and what is
+// left when it was not used and has an opponent to move is that opponent's defense.
+export function readInstinct({ view, things, names }) {
+  const me = view.players[ME];
+  const ways = things.get("instinct");
+  if (ways) {
+    return isBright(ways) ? { words: ["可發動"], note: "把對手的棋子拿到旁邊發亮的格子，就會移動他。" }
+      : { words: ["對手", "動不了"], note: "對手的兩邊都沒有空位，發動也沒有作用。" };
+  }
+  if (view.turnPlayer !== ME) return { words: ["等你的", "回合"], note: "只能在你的回合發動，每回合一次。" };
+  if (me.instinct.used) return { words: ["本回合", "已用"], note: "這回合已經發動過了，下個回合可以再用。" };
+  if (view.decision?.choice !== "MENU") return { words: ["未使用"], note: "這回合還沒發動過，輪到你行動時再看能不能用。" };
+  const foe = opponentOf(view);
+  if (!foe) return { words: ["沒有", "對手"], note: "同軌道沒有對手，所以不能發動。" };
+  return { words: ["防禦", "不夠高"], note: `你的防禦要高於對手才能發動。現在你是 ${me.defense}，${names[view.players.indexOf(foe)].name}是 ${foe.defense}。` };
+}
+
+// Metamorphosis cards that the player uses lie on the table: every unlocked copy of the cache,
+// with the card that is stored on it, and the instinct.
+function drawAbilities(context) {
   const { engine, view } = context;
-  const { caches, metamorphosis } = view.players[ME];
-  return caches.length > 0 && h("section", { class: "caches", "aria-label": "板載緩存" },
-    h("h3", {}, "板載緩存"),
-    caches.map(({ meta, card }, slot) => {
-      const { words } = readCache(context, slot);
-      return h("div", touchable(context, `cache:${slot}`, { class: `cache ${card ? "full" : ""}`, role: "button", tabindex: 0, "data-spot": null,
-        label: `${cacheName(view, slot)}：${card ? `${engine.cards[card].name}，` : ""}${words.join("")}` }),
-      cardFace(engine.cards[metamorphosis[meta]], { "data-spot": `meta:${ME}:${meta}` }),
-      card > 0 && cardFace(engine.cards[card], { class: "stored", "data-spot": `cache:${ME}:${slot}` }),
-      h("span", { class: "cache-words" }, caches.length > 1 && h("b", {}, slot + 1), words.flatMap((part, index) => [index > 0 && h("wbr"), part])));
-    }));
+  const { caches, instinct, metamorphosis } = view.players[ME];
+  const drawAbility = (key, meta, { kind, name, words, number, stored }) => h("div",
+    touchable(context, key, { class: `ability ${kind}`, role: "button", tabindex: 0, "data-spot": null, label: `${name}：${words.join("")}` }),
+    cardFace(engine.cards[metamorphosis[meta]], { "data-spot": `meta:${ME}:${meta}` }),
+    stored,
+    h("span", { class: "ability-words" }, number && h("b", {}, number), words.flatMap((part, index) => [index > 0 && h("wbr"), part])));
+  const slots = caches.map(({ meta, card }, slot) => drawAbility(`cache:${slot}`, meta, { ...readCache(context, slot), kind: `cache ${card ? "full" : ""}`,
+    name: `${cacheName(view, slot)}${card ? `，${engine.cards[card].name}` : ""}`, number: caches.length > 1 && slot + 1,
+    stored: card > 0 && cardFace(engine.cards[card], { class: "stored", "data-spot": `cache:${ME}:${slot}` }) }));
+  if (instinct) slots.push(drawAbility("instinct", instinct.meta, { ...readInstinct(context), kind: "instinct", name: "靈性本能" }));
+  const title = instinct ? "靈性本能" : "板載緩存";
+  return slots.length > 0 && h("section", { class: "abilities", "aria-label": title }, h("h3", {}, title), slots);
 }
 
 // ---------------------------------------------------------------- cards in the middle
@@ -264,11 +283,24 @@ function drawSpread(context) {
 
 const drawTentacle = (context, pid, index) => h("span", touchable(context, `tentacle:${pid}:${index}`, { class: "tentacle", title: "觸手" }), icon("character-6", "觸手"));
 
+// The opponent in the lane of the player, if there is one.
+const opponentOf = ({ players }) => players.find(({ team, lane, life }) => team !== players[ME].team && lane === players[ME].lane && life > 0);
+
 function drawBoard(context) {
   const { engine, view, names, things } = context;
   const lanes = view.players.length > 2 ? [0, 1] : [0];
   const me = view.players[ME];
   const movers = new Set([...things.values()].flat().map(({ mover }) => mover));
+  const drawPiece = (player, pid) => {
+    const key = `piece:${pid}`;
+    const usable = things.has(key);
+    return h("span", touchable(context, key, { class: `piece ${names[pid].side} ${usable || movers.has(key) ? "movable" : ""}`, role: usable && "button", tabindex: usable && 0,
+      label: usable && `${names[pid].name}的棋子，可以移動`, vars: { own: CHARACTERS[player.character].color } }),
+    h("span", { class: "figure" }, icon(`character-${player.character}`, names[pid].short), changed(context, pid, "life")));
+  };
+
+  // Arrows show where the instinct can move the opponent, before anything is touched.
+  const pushes = new Set((things.get("instinct") ?? []).flatMap(({ to }) => to));
 
   const cellOf = (lane, cell) => {
     const key = `cell:${lane}:${cell}`;
@@ -279,9 +311,9 @@ function drawBoard(context) {
       .flatMap((at, index) => (at === cell ? [{ pid, index }] : [])));
     return h("div", { ...touchable(context, key, { class: "cell", role: target && "button", tabindex: target && 0, label: target && `第 ${cell + 1} 格` }) },
       h("span", { class: "cell-number" }, cell + 1),
+      pushes.has(key) && h("span", { class: `push ${cell < opponentOf(view).cell ? "left" : ""}` }, icon("move")),
       tentacles.length > 0 && h("span", { class: "tentacles" }, tentacles.map(({ pid, index }) => drawTentacle(context, pid, index))),
-      people.map(({ player, pid }) => h("span", { class: `piece ${names[pid].side} ${movers.has(`piece:${pid}`) ? "movable" : ""}`, "data-key": `piece:${pid}`, "data-spot": `piece:${pid}`, vars: { own: CHARACTERS[player.character].color } },
-        h("span", { class: "figure" }, icon(`character-${player.character}`, names[pid].short), changed(context, pid, "life")))));
+      people.map(({ player, pid }) => drawPiece(player, pid)));
   };
   const laneRow = (lane) => h("div", { class: `lane ${lanes.length > 1 && me.lane === lane ? "mine" : ""}`, "data-zone": me.lane === lane ? "board" : null },
     Array.from({ length: view.cells }, (_, cell) => cellOf(lane, cell)));
@@ -291,7 +323,7 @@ function drawBoard(context) {
       relicMark(card) || "–", card.type === CUSTOM_RELIC && h("sup", {}, "*"));
   }));
 
-  const foe = view.players.find((player) => player.team !== me.team && player.lane === me.lane && player.life > 0);
+  const foe = opponentOf(view);
   return h("section", { class: "stage", "aria-label": "場地", vars: { cells: view.cells } },
     laneRow(0), relicRow, lanes.length > 1 && laneRow(1),
     h("p", { class: "distance" }, view.over ? "對戰結束" : me.life === 0 ? "你已被擊敗，隊友繼續作戰"
