@@ -49,6 +49,9 @@ for (const [until, characters, seed] of [["APPLY_EFFECT", [2, 1], 105], ["DISCAR
   ["KEEP_REVEALED", [9, 4], 59]]) {
   games.push({ character: characters[0], until, setup: { characters, relics: false, customRelics: false, level: 1, seed } });
 }
+// Whole games in which everything that can be carried is carried, on every size of screen and
+// both tables, with the characters who have tentacles and tokens to carry.
+for (const character of [6, 9, 0, 9, 6, 4]) games.push({ character, level: 1, teams: character === 4, relics: true, customRelics: false, carrying: true });
 
 function randomFrom(seed) {
   let state = seed;
@@ -125,10 +128,12 @@ const findPoint = (element) => {
   element.closest(".spread-cards")?.contains(element) && element.scrollIntoView({ block: "nearest", inline: "center" });
   const rect = element.getBoundingClientRect();
   const own = element.closest("[data-key], [data-way], .chip, .zone");
+  // A tap goes through figures that cannot move.
+  const topAt = (x, y) => document.elementsFromPoint(x, y).find((one) => (one.closest(".piece:not(.movable)") ?? own) === own);
   for (const y of [0.5, 0.25, 0.75, 0.1, 0.9]) {
     for (const x of [0.5, 0.25, 0.75, 0.08, 0.92, 0.15]) {
       const point = { x: rect.left + rect.width * x, y: rect.top + rect.height * y };
-      if (document.elementFromPoint(point.x, point.y)?.closest("[data-key], [data-way], .chip, .zone") === own) return point;
+      if (topAt(point.x, point.y)?.closest("[data-key], [data-way], .chip, .zone") === own) return point;
     }
   }
   return null;
@@ -154,6 +159,8 @@ async function tap(page, pointer, locator, what) {
 
 const middle = ({ x, y, width, height }) => [x + width / 2, y + height / 2];
 
+const waitForRest = (page) => page.waitForFunction(() => !document.querySelector(".ghost"));
+
 // Drops the thing on a place that is lit for it. Returns false when there is none.
 async function drag(page, pointer, thing, path) {
   const from = await thing.evaluate(findPoint);
@@ -165,7 +172,7 @@ async function drag(page, pointer, thing, path) {
   if (await zone.count() === 0) {
     await pointer.move(3, 3);
     await pointer.up();
-    await page.locator(".ghost").waitFor({ state: "detached" });
+    await waitForRest(page);
     return false;
   }
   const [x, y] = middle(await zone.boundingBox());
@@ -175,7 +182,7 @@ async function drag(page, pointer, thing, path) {
   if (await page.locator(".zone.hot").getAttribute("data-path") !== path) {
     await pointer.move(3, 3);
     await pointer.up();
-    await page.locator(".ghost").waitFor({ state: "detached" });
+    await waitForRest(page);
     return false;
   }
   await pointer.up();
@@ -184,7 +191,7 @@ async function drag(page, pointer, thing, path) {
 
 // Chooses in one of the ways a player can: a tap and what it offers, a second tap, a drag or
 // the keyboard. Returns the way.
-async function choose(page, pointer, state, random) {
+async function choose(page, pointer, state, random, carrying = false) {
   const { does, holds } = state;
   let paths = [...does, ...holds];
   if (state.state === "MENU") {
@@ -209,7 +216,14 @@ async function choose(page, pointer, state, random) {
   const things = page.locator(`[data-key][data-does~="${path}"]`);
   const thing = things.nth(random(await things.count()));
   const way = random(4);
-  if (way === 0 && await drag(page, pointer, thing, path)) return "drag";
+  if (carrying && await thing.evaluate((element) => element.matches(".cell"))) {
+    const movers = page.locator(".piece.movable, .tentacle.can").filter({ visible: true });
+    for (let index = 0; index < await movers.count(); index++) if (await drag(page, pointer, movers.nth(index), path)) return "drag";
+  }
+  // Tokens and tentacles are only carried. A tap means the pile or the cell where they lie.
+  const small = await thing.evaluate((element) => element.matches(".token, .tentacle"));
+  if ((way === 0 || carrying || small) && await drag(page, pointer, thing, path)) return "drag";
+  if (small) return choose(page, pointer, state, random);
   if (way === 1) {
     await thing.evaluate((element) => (element.matches(".seat") ? element.querySelector(".seat-main") : element).focus());
     await page.keyboard.press("Enter");
@@ -243,9 +257,10 @@ async function choose(page, pointer, state, random) {
 }
 
 // Cards that were laid down for an attack, a defense or a move go back to the hand.
-async function takeBack(page, pointer) {
+async function takeBack(page, pointer, carrying) {
   const laid = page.locator('[data-key="played"]');
   if (await laid.count() === 0) return false;
+  if (carrying && await drag(page, pointer, laid, "")) return true;
   await tap(page, pointer, laid, "what was laid down");
   const chip = page.locator('.chip[data-path=""]');
   if (await chip.count() === 0) {
@@ -287,7 +302,7 @@ async function play(browser, url, number) {
     return await playGame(browser, url, number, context);
   } catch (error) {
     const heard = await context.page?.evaluate(() => window.heard.join("\n  ")).catch(() => "");
-    error.message += `\n  ${heard}`;
+    error.message += `\n  ${[...context.problems ?? [], heard].join("\n  ")}`;
     if (pictures) await context.page?.screenshot({ path: join(pictures, `game-${number}-failed.png`) }).catch(() => {});
     throw error;
   }
@@ -298,12 +313,13 @@ async function playGame(browser, url, number, context) {
   const random = randomFrom(number + 1);
   const mirror = await openEngine(wasm);
   const size = SIZES[number % SIZES.length];
+  const moving = number % 5 === 0 || game.carrying;
   const look = LOOKS[Math.floor(number / SIZES.length) % 2];
-  const page = await browser.newPage({ viewport: { width: size.width, height: size.height }, hasTouch: size.touch, reducedMotion: number % 5 === 0 ? "no-preference" : "reduce" });
+  const page = await browser.newPage({ viewport: { width: size.width, height: size.height }, hasTouch: size.touch, reducedMotion: moving ? "no-preference" : "reduce" });
   context.page = page;
   const pointer = await openPointer(page, size.touch);
   page.setDefaultTimeout(10000);
-  const problems = [];
+  const problems = context.problems = [];
   page.on("pageerror", (error) => problems.push(error.message));
   page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
   await page.addInitScript(listen);
@@ -328,6 +344,8 @@ async function playGame(browser, url, number, context) {
       if (await skip.isVisible()) await skip.click();
     }
     await page.locator(".table[data-state], .result").first().waitFor();
+    // Cards that close up in the hand cover each other on the way.
+    if (moving) await page.waitForFunction(() => document.getAnimations().every(({ effect, playState }) => playState === "finished" || effect.getTiming().iterations === Infinity || effect.target?.matches(".change")));
     state = await page.evaluate(readPage);
     const { setup, choices } = state.record;
     if (step === 0) {
@@ -375,8 +393,8 @@ async function playGame(browser, url, number, context) {
       check(JSON.stringify(again) === JSON.stringify(state), "the game is different after a reload");
     }
     if (pictures && [25, 90].includes(step)) await page.screenshot({ path: join(pictures, `game-${number}-${step}.png`) });
-    const back = state.state === "PLAY_BASIC" && random(6) === 0 && await takeBack(page, pointer);
-    const way = back ? "taken back" : await choose(page, pointer, state, random);
+    const back = state.state === "PLAY_BASIC" && random(6) === 0 && await takeBack(page, pointer, game.carrying);
+    const way = back ? "taken back" : await choose(page, pointer, state, random, game.carrying);
     ways.set(way, (ways.get(way) ?? 0) + 1);
     if (back) offered = [];
     await page.waitForFunction((count) => JSON.parse(localStorage.getItem("twistedfable.game")).choices.length !== count, choices.length)

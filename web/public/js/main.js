@@ -1,5 +1,7 @@
 import { fill, h, openDialog } from "./dom.js";
 import { loadEngine } from "./engine.js";
+import { createMotion, isCarried } from "./motion.js";
+import { movesBetween } from "./moves.js";
 import { seatNames } from "./names.js";
 import { showLog, showRelics, showRules } from "./pages.js";
 import { ME, newSeed, Session } from "./session.js";
@@ -12,10 +14,13 @@ import { readWays } from "./ways.js";
 
 const SPEEDS = [["慢", 1000], ["普通", 500], ["快", 150], ["立即", 0]];
 const LOOKS = [["2d", "2D"], ["3d", "3D"]];
+// The part of its time in which the computer moves things, and the most milliseconds for that.
+const MOVING = 0.6;
+const LONGEST_MOVE = 420;
 
 const app = document.getElementById("app");
 const announcer = h("p", { class: "announcer", role: "status" });
-const still = matchMedia("(prefers-reduced-motion: reduce)");
+const motion = createMotion();
 
 const pause = (time) => new Promise((resolve) => setTimeout(resolve, time));
 
@@ -23,8 +28,9 @@ const pause = (time) => new Promise((resolve) => setTimeout(resolve, time));
 let game = null;
 const touch = createTouch({
   app,
+  motion,
   act: (...values) => game.act(...values),
-  takeBack: (byKeyboard) => game.takeBack(byKeyboard),
+  takeBack: (...values) => game.takeBack(...values),
   openPile: (key) => game.openPile(key),
   closeSpread: () => game.closeSpread(),
   openLog: () => game.openLog(),
@@ -39,6 +45,7 @@ function readSeed() {
 
 function openSetup(engine) {
   touch.stop();
+  motion.finish();
   const unfinished = Session.hasSaved();
   const saved = unfinished ? Session.resume(engine) : null;
   const resume = saved && (() => play(engine, saved));
@@ -51,27 +58,15 @@ function openSetup(engine) {
   scrollTo(0, 0);
 }
 
-// A piece slides from the cell where it stood before.
-function slidePieces(table, before, view) {
-  if (!before || still.matches) return;
-  const cell = ({ lane, cell: at }) => table.querySelector(`[data-key="cell:${lane}:${at}"]`);
-  view.players.forEach((player, pid) => {
-    const old = before.players[pid];
-    if (player.life === 0 || (old.lane === player.lane && old.cell === player.cell)) return;
-    const [from, to] = [cell(old), cell(player)];
-    const y = from.offsetTop + from.parentElement.offsetTop - to.offsetTop - to.parentElement.offsetTop;
-    table.querySelector(`[data-key="piece:${pid}"]`)?.animate(
-      [{ translate: `${from.offsetLeft - to.offsetLeft}px ${y}px` }, { translate: "0 0" }], { duration: 320, easing: "ease-out" });
-  });
-}
-
 function play(engine, session) {
   const names = seatNames(engine, session.view);
   let speed = load("speed") ?? 1;
   let look = load("look") === "3d" ? "3d" : "2d";
   let hurrying = false;
   let left = false;
-  let before = null;
+  let shown = null;  // what the table on the screen shows
+  let drawings = 0;
+  let rests = new Map();  // where the cards lie that a hand has put down in the middle, by spot
   let opened = null;  // the pile that the player looks through
   let closed = false;  // whether the cards of the decision were put aside
 
@@ -138,20 +133,63 @@ function play(engine, session) {
       h("button", { class: "link", type: "button", onclick: openLog }, "看整局紀錄"));
   };
 
-  function draw(byKeyboard = false) {
+  // Cards that a hand has put down stay there until they leave the middle.
+  function keepRests(table, now, { moves, stay }, held) {
+    const kept = new Map();
+    const inMiddle = (spot) => spot === "laid" || spot.startsWith(`play:${ME}:`);
+    for (const move of [...stay, ...moves]) {
+      if (!inMiddle(move.to)) continue;
+      const joins = now.staged > 1;  // it goes to the cards that were laid down before it
+      const rest = held?.rest && !joins && moves.includes(move) && isCarried(held, move) ? held.rest : rests.get(move.from);
+      if (rest) kept.set(move.to, rest);
+    }
+    // Cards that lay side by side for an action keep their places when it is carried out.
+    const { play } = shown.view.players[ME];
+    if (shown.staged > 1 && now.staged === 0 && rests.has(`play:${ME}:${play.length - shown.staged}`)) {
+      for (const { from, to } of stay) if (inMiddle(to) && Number(from.split(":")[2]) >= play.length - shown.staged) kept.set(to, motion.restOf(table, from));
+    }
+    rests = kept;
+  }
+
+  // Shows the table as it is now. What has been moved goes there from its old place, or from
+  // the hand that held it. With `time` that is how it happens: the table changes when things
+  // have arrived.
+  async function draw({ byKeyboard = false, held = null, time = 0 } = {}) {
+    const drawing = ++drawings;
+    motion.finish();
+    app.querySelector(".coming")?.remove();
+    const last = shown && app.querySelector(".table");
     const { view } = session;
+    const now = { view, staged: session.staged, laid: session.laid };
+    const moved = last ? movesBetween(shown, now) : null;
+    if (moved) keepRests(last, now, moved, held);
+
     const scrolled = app.querySelector(".spread-cards")?.scrollLeft;
-    const context = { engine, session, view, names, before, look, ...readWays(engine, view), staged: session.staged, laid: session.laid };
+    const context = { engine, session, names, before: shown?.view, look, rests, ...now, ...readWays(engine, view) };
     context.spread = opened ? pileSpread(context, opened) : closed ? null : decisionSpread(context);
     context.bar = drawBar();
     context.result = view.over ? drawResult() : null;
     const table = drawTable(context);
-    app.replaceChildren(table);
-    if (scrolled) app.querySelector(".spread-cards")?.scrollTo(scrolled, 0);
+    touch.applyCamera(table.querySelector(".view"));
+    if (last) app.append(table);
+    else app.replaceChildren(table);
+    if (scrolled) table.querySelector(".spread-cards")?.scrollTo(scrolled, 0);
     const journal = table.querySelector(".journal .log");
     journal.scrollTop = journal.scrollHeight;
-    slidePieces(table, before, view);
-    before = view;
+
+    if (last) {
+      table.classList.add("coming");
+      const { arrived, close } = motion.travel(last, table, moved, { held, cards: engine.cards, ...(time > 0 && { time }) });
+      if (time > 0) {
+        await arrived;
+        while (touch.holding && !left) await pause(20);
+        if (left || drawing !== drawings) return;
+      }
+      last.remove();
+      table.classList.remove("coming");
+      close();
+    }
+    shown = now;
     announcer.textContent = table.querySelector(view.over ? ".result h2" : ".prompt").textContent;
     touch.refresh(context, byKeyboard && !document.querySelector("dialog"));
   }
@@ -172,32 +210,40 @@ function play(engine, session) {
     },
     skip() {
       hurrying = true;
+      motion.finish();
     },
-    act(path, byKeyboard) {
+    act(path, byKeyboard, held) {
       opened = null;
       closed = false;
       session.choose(path);
-      run(byKeyboard);
+      run(byKeyboard, held);
     },
-    takeBack(byKeyboard) {
+    takeBack(byKeyboard, held) {
       session.takeBack();
-      draw(byKeyboard);
+      draw({ byKeyboard, held });
     },
   };
 
-  // Lets the computer play until the player has to decide or the game ends.
-  async function run(byKeyboard) {
+  // Lets the computer play until the player has to decide or the game ends. Without time for
+  // its moves only the end of them is shown.
+  async function run(byKeyboard, held) {
     hurrying = false;
-    while (!left && !session.view.over && !session.waitsForMe) {
-      const time = hurrying ? 0 : SPEEDS[speed][1];
+    const playing = () => !left && !session.view.over && !session.waitsForMe;
+    const paceOf = () => (hurrying ? 0 : SPEEDS[speed][1]);
+    let drawn = !playing() || paceOf() > 0;
+    if (drawn) draw({ byKeyboard, held });
+    while (playing()) {
+      const time = paceOf();
+      const moving = Math.min(time * MOVING, LONGEST_MOVE);
       if (time > 0) {
-        draw();
-        for (const end = Date.now() + time; touch.holding || (Date.now() < end && !hurrying);) await pause(20);
+        for (const end = Date.now() + time - moving; touch.holding || (Date.now() < end && !hurrying);) await pause(20);
         if (left) return;
       }
       session.playComputer();
+      drawn = paceOf() > 0;
+      if (drawn) await draw({ byKeyboard: byKeyboard && session.waitsForMe, time: moving });
     }
-    if (!left) draw(byKeyboard);
+    if (!left && !drawn) draw({ byKeyboard, held });
   }
 
   run();

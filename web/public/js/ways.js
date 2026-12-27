@@ -9,6 +9,7 @@ import { ME } from "./session.js";
 //   path     the values to give to the engine, one after another
 //   title    what it does, in a few words
 //   to       where the thing can be dragged for it, the best place first
+//   mover    the thing that goes to this cell, which can be dragged there as well
 
 const FOCUS = 0;
 const END_TURN = 10;
@@ -187,12 +188,15 @@ function cellWays(view) {
   for (const option of decision.options) {
     const { value, effects, label } = option;
     if (value === 0) continue;
-    if (decision.choice === "CELL") add(me.lane, value - 1, option, "放在這一格");
-    else if (decision.choice === "TENTACLE") add(me.lane, me.tentacles[value - 1], option, "選這個觸手");
+    if (decision.choice === "CELL") add(me.lane, value - 1, option, "放在這一格", `tentacle:${ME}:${me.tentacles.length}`);
+    else if (decision.choice === "TENTACLE") {
+      const rides = decision.state === "RIDE_TENTACLE";
+      add(me.lane, me.tentacles[value - 1], option, rides ? "移到這個觸手" : "選這個觸手", rides && `piece:${ME}`);
+    }
     else if (effects && ["DISTANCE", "SIDE", "AMOUNT"].includes(decision.choice)) {
       const moved = effects.filter((effect) => effect.cell !== undefined || effect.tentacle !== undefined);
       const [{ pid, cell, tentacle } = {}] = moved;
-      if (moved.length === 1 && cell === undefined) add(players[pid].lane, tentacle, option, "觸手移到這裡");
+      if (moved.length === 1 && cell === undefined) add(players[pid].lane, tentacle, option, "觸手移到這裡", `tentacle:${pid}:${decision.tentacle}`);
       else if (moved.length === 1) add(players[pid].lane, cell, option, pid === ME ? "移到這裡" : "把對手移到這裡", `piece:${pid}`);
       else if (moved.length === 0 && MOVERS[decision.state]) {
         const mover = MOVERS[decision.state](view);
@@ -243,6 +247,7 @@ export function readWays(engine, view) {
         amount: choice === "AMOUNT" && !words, main: state === "PLAY_BASIC" && decision.started });
     }
   }
+  addCarried(view, add);
   if (ANSWERED.has(choice) && choice !== "AMOUNT") answers.sort((a, b) => b.path[0] - a.path[0]);
   addDoubles(view, add, answers);
   return { things, answers };
@@ -272,6 +277,24 @@ function addFollowing(view, add, option, before = []) {
     const way = { ...wayOf(view, [...path, next.value], next, { title: words, to: bleeds ? [] : to, relicCell: cell }), focus: state === "FOCUS" };
     add(THINGS[choice](next.value, next, view), way);
     if (state === "USE_RELIC") add(`relic:${cell}`, { ...way, title: `棄掉「${next.label}」來觸發`, to: [] });
+  }
+}
+
+// Tokens and tentacles are carried to where they go. When the engine first asks which one,
+// that is two choices at once.
+function addCarried(view, add) {
+  const { state, token, options } = view.decision;
+  if (state === "PLACE_TOKEN") {
+    for (const option of options) add(`token:${ME}:${token}`, wayOf(view, [option.value], option, { title: VERBS.PLACE_TOKEN.title, to: [placeKey(option)] }));
+  }
+  for (const { value, then } of options) {
+    if (!then) continue;
+    for (const next of then.options) {
+      const path = [value, next.value];
+      if (state === "MOVE_TOKEN") add(`token:${ME}:${value - 1}`, wayOf(view, path, next, { title: VERBS.PLACE_TOKEN.title, to: [placeKey(next)] }));
+      const cell = next.effects?.find(({ tentacle }) => tentacle !== undefined)?.tentacle;
+      if (state === "PICK_TENTACLE") add(`tentacle:${ME}:${value - 1}`, wayOf(view, path, next, { title: "觸手移到這裡", to: cell === undefined ? [] : [`cell:${view.players[ME].lane}:${cell}`] }));
+    }
   }
 }
 
@@ -313,6 +336,10 @@ const HINTS = {
   MENU: "碰一張牌看能做什麼，或直接拖到桌上",
   PLAY_BASIC: "可以再加牌，拖回手上就是收回",
   PAY_BASIC: "把一張發亮的基本牌放到技能上",
+  PLACE_TOKEN: "把命運拿到發亮的牌庫上，或直接碰牌庫",
+  MOVE_TOKEN: "把命運拿到另一個牌庫，或先碰它的牌庫",
+  PLACE_TENTACLE: "把觸手放到一個格子上，或直接碰格子",
+  PICK_TENTACLE: "把觸手拿到另一個格子，或先碰它的格子",
 };
 const KIND_HINTS = {
   CARD: "碰發亮的牌", BASIC: "碰發亮的牌", OWN_DISCARD: "碰攤開的牌", ENEMY_DISCARD: "碰攤開的牌", CARD_KIND: "碰攤開的牌",

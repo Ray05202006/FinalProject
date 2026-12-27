@@ -14,8 +14,10 @@ export async function loadEngine() {
     return decoder.decode(memory.subarray(address, memory.indexOf(0, address)));
   }
 
+  const { cards, characters } = JSON.parse(read(wasm.web_catalog()));
   return {
-    ...JSON.parse(read(wasm.web_catalog())),  // cards and characters
+    cards: cards.map((card, id) => ({ ...card, id })),
+    characters,
     start({ characters, relics, customRelics, seed }) {
       const [a, b, c = 0, d = 0] = characters;
       return Boolean(wasm.web_start(characters.length, a, b, c, d, relics, customRelics, seed));

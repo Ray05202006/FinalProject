@@ -54,7 +54,7 @@ export function typeIcon(card) {
 // text shows when it is picked up, see loupe.js.
 export function cardFace(card, { fanned, ...properties } = {}) {
   const kind = cardType(card).icon;
-  return h(properties.tag ?? "div", { ...properties, tag: null, class: `card kind-${kind} ${fanned ? "fanned" : ""} ${properties.class ?? ""}` },
+  return h(properties.tag ?? "div", { "data-card": card.id, ...properties, tag: null, class: `card kind-${kind} ${fanned ? "fanned" : ""} ${properties.class ?? ""}` },
     h("span", { class: "card-corner" }, card.level > 0 && h("b", {}, card.level), icon(kind)),
     h("span", { class: "card-art" }, icon(card.owner >= 0 ? `character-${card.owner}` : kind)),
     h("strong", { class: "card-name" }, (fanned ? card.name.match(/[ -~]+|[^ -~]/g) : [card.name]).map((part) => h("span", {}, part))));

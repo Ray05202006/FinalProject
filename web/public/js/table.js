@@ -7,8 +7,9 @@ import { ME } from "./session.js";
 import { hintOf, readEffects } from "./ways.js";
 
 // Draws the table from what the engine shows the player. Everything that can be touched
-// carries its key (data-key, see ways.js) and what it can be used for (data-does), and
-// every place where something can be dropped its name (data-zone).
+// carries its key (data-key, see ways.js) and what it can be used for (data-does), every
+// place where something can be dropped its name (data-zone), and every place where one thing
+// lies its spot (data-spot, see moves.js).
 
 const NEWS_ROWS = 3;
 const MOST_PLAYED = 7;  // cards that stay visible in the middle
@@ -30,7 +31,7 @@ const isBright = (ways) => ways.some(({ focus }) => !focus);
 // What a thing on the table needs to be touched: its key and its ways.
 export function touchable(context, key, { aliases = [], label, ...properties } = {}) {
   const ways = [key, ...aliases].flatMap((name) => context.things.get(name) ?? []);
-  return { "data-key": key, "data-does": ways.length > 0 && pathsOf(ways), "aria-label": label,
+  return { "data-key": key, "data-spot": [key, ...aliases].join(" "), "data-does": ways.length > 0 && pathsOf(ways), "aria-label": label,
     ...properties, class: `${properties.class ?? ""} ${ways.length > 0 ? (isBright(ways) ? "can" : "could") : ""}`.trim() };
 }
 
@@ -90,7 +91,7 @@ function drawSeat(context, pid) {
         h("span", { class: "defense" }, icon("defense"), h("strong", {}, player.defense), `/${player.maxDefense}`, changed(context, pid, "defense")),
         h("span", { class: "energy" }, icon("energy"), h("strong", {}, player.energy), changed(context, pid, "energy")))),
     h("div", { class: "heaps" },
-      pid !== ME && h("span", { class: "heap still" }, "手牌", h("b", {}, player.handSize)),
+      pid !== ME && h("span", { class: "heap still", "data-spot": `foehand:${pid}` }, "手牌", h("b", {}, player.handSize)),
       pid !== ME && h("button", { type: "button", ...touchable(context, `pile:deck:${pid}`, { class: "heap deck-heap" }) }, "牌庫", h("b", {}, player.deckSize)),
       pid !== ME && heap("discard", "棄牌", player.discard.length),
       heap("meta", "蛻變", player.metamorphosis.length),
@@ -117,7 +118,7 @@ function drawHand(context) {
   return h("section", { class: `hand ${choosing ? "choosing" : ""}`, "data-zone": "hand", "aria-label": `手牌 ${hand.length} 張`, vars: { n: hand.length } },
     hand.length === 0 && h("p", { class: "muted" }, "沒有手牌"),
     hand.map((id, index) => cardFace(engine.cards[id], { tag: "button", type: "button", fanned: true,
-      ...touchable(context, `hand:${index}`, { class: index === laid ? "laid" : "", label: engine.cards[id].name }),
+      ...touchable(context, `hand:${index}`, { label: engine.cards[id].name, ...(index === laid && { class: "laid", "data-spot": null }) }),
       vars: { i: index, d: index - (hand.length - 1) / 2 } })));
 }
 
@@ -130,12 +131,25 @@ function drawPile(context, key, place, { count, word, price, aliases, class: kin
     h("div", { class: "top" }, top,
       h("span", { class: "pile-count" }, word, h("b", {}, count)),
       price !== undefined && h("span", { class: "price", "aria-hidden": "true" }, price),
-      tokens.length > 0 && h("span", { class: "tokens" }, tokens.map(({ red }) => h("i", { class: red ? "red" : "blue" })))));
+      tokens.length > 0 && h("span", { class: "tokens" }, tokens.map((token) => drawToken(context, token)))));
 }
 
-// The fates of Scheherazade on a supply of the player.
-const tokensOn = (view, supply) => view.players.flatMap(({ tokens }) => tokens)
-  .filter((token) => token.supply === supply && (supply > 0 || token.owner === ME));
+const drawToken = (context, { pid, token, red }) => h("i", touchable(context, `token:${pid}:${token}`, { class: `token ${red ? "red" : "blue"}` }));
+
+// The fates of Scheherazade on a supply of the player, or of `owner`.
+export const tokensOn = ({ players }, supply, owner = ME) => players.flatMap(({ tokens }, pid) => tokens.map((token) => ({ pid, ...token })))
+  .filter((token) => token.supply === supply && (supply > 0 || token.owner === owner));
+
+// What shows on a pile when its top card has been lifted: the next card if everyone knows it.
+export function drawBelow({ engine, view }, key) {
+  const [kind, name, number] = key.split(":");
+  const supply = kind === "supply" && [...view.basics, ...view.players[ME].skills].find((pile) => pile.supply === Number(name));
+  const count = name === "deck" ? view.players[number].deckSize : name === "discard" ? view.players[number].discard.length
+    : (supply || view.players[name].skills.find((pile) => pile.supply === Number(number))).left;
+  if (count < 2) return h("div", { class: "card none" });
+  if (name === "discard") return cardFace(engine.cards[view.players[number].discard.at(-2)]);
+  return supply.supply > 0 ? cardFace(engine.cards[supply.card]) : cardBack();
+}
 
 export function drawSupply(context, { card, left, cost, supply, name }, key = `supply:${supply}`, tokens = tokensOn(context.view, supply)) {
   const top = context.engine.cards[card || Math.max(supply, 0)];
@@ -145,10 +159,9 @@ export function drawSupply(context, { card, left, cost, supply, name }, key = `s
 }
 
 function drawSupplies(context) {
-  const { engine, view, before } = context;
+  const { engine, view } = context;
   const me = view.players[ME];
   const last = me.discard.at(-1);
-  const grown = before && me.discard.length > before.players[ME].discard.length;
   return h("section", { class: "supplies" },
     h("div", { class: "basics", "aria-label": "基本牌庫" }, view.basics.map((supply) => drawSupply(context, supply))),
     h("div", { class: "own-piles", "aria-label": "你的牌庫" },
@@ -158,31 +171,46 @@ function drawSupplies(context) {
         me.deckSize > 0 ? cardBack() : h("div", { class: "card none" })),
       drawPile(context, "pile:discard:0", "discard",
         { count: me.discard.length, word: "棄牌 ", ...inside(context, "discard", ME), label: `你的棄牌堆，${me.discard.length} 張` },
-        last === undefined ? h("div", { class: "card none" }) : cardFace(engine.cards[last], { class: grown ? "arrives" : "" }))));
+        last === undefined ? h("div", { class: "card none" }) : cardFace(engine.cards[last]))));
 }
 
 // ---------------------------------------------------------------- cards in the middle
 
+// A card that a hand has put down here stays where it was let go (`rests`), the others lie in
+// a row.
 function drawPlayed(context) {
-  const { engine, view, names, before, staged } = context;
+  const { engine, view, names, staged, rests } = context;
   const owner = view.turn > 0 ? view.turnPlayer : ME;
   const { play } = view.players[owner];
   const { decision } = view;
-  const old = before && before.turnPlayer === view.turnPlayer && before.turn === view.turn ? before.players[owner].play.length : 0;
   const pending = staged ? play.length - staged : play.length;
   const first = Math.max(0, pending - MOST_PLAYED);
-  const lying = play.slice(first, pending).map((id, index) => cardFace(engine.cards[id], { tag: "button", type: "button",
-    ...touchable(context, `play:${owner}:${first + index}`), class: first + index >= old ? "arrives" : "" }));
-  const laid = decision?.state === "PAY_BASIC" ? [decision.subject] : play.slice(pending);
+  const restOf = (spot) => { const rest = rests.get(spot); return rest && { class: "rests", vars: { u: rest.u, v: rest.v } }; };
+  const lying = play.slice(first, pending).map((id, index) => {
+    const spot = `play:${owner}:${first + index}`;
+    return { rests: rests.has(spot), card: cardFace(engine.cards[id], { tag: "button", type: "button", ...touchable(context, spot, restOf(spot)) }) };
+  });
+  const row = lying.filter((one) => !one.rests).map(({ card }) => card);
+  const laid = decision?.state === "PAY_BASIC" ? [{ id: decision.subject, spot: "laid" }]
+    : play.slice(pending).map((id, index) => ({ id, spot: `play:${owner}:${pending + index}` }));
+  const place = laid.map(({ spot }) => restOf(spot)).find(Boolean);
   const offered = decision?.state === "APPLY_EFFECT" && decision.subject;
+  const token = !context.spread && isNewToken(view);
+  const nothing = lying.length + laid.length === 0 && !offered && !token && decision?.state !== "PLACE_TENTACLE";
   return h("section", { class: "played", "data-zone": "play", "aria-label": "打出的牌" },
-    lying.length > 0 && h("div", { class: "row lying" }, lying),
-    laid.length > 0 && h("div", { ...touchable(context, "played", { class: "row laid-out", role: "button", tabindex: 0, label: "剛放上桌的牌" }) },
-      laid.map((id) => cardFace(engine.cards[id], { class: "arrives" })),
+    row.length > 0 && h("div", { class: "row lying" }, row),
+    lying.filter((one) => one.rests).map(({ card }) => card),
+    laid.length > 0 && h("div", { ...touchable(context, "played", { class: `row laid-out ${place?.class ?? ""}`, role: "button", tabindex: 0, label: "剛放上桌的牌" }), vars: place?.vars },
+      laid.map(({ id, spot }) => cardFace(engine.cards[id], { "data-spot": spot })),
       staged > 0 && h("span", { class: "sum" }, "等級 ", h("b", {}, view.use.o))),
     offered && h("div", { class: "row" }, cardFace(engine.cards[offered], { tag: "button", type: "button", ...touchable(context, "subject") })),
-    lying.length + laid.length === 0 && !offered && h("p", { class: "nothing" }, owner === ME ? "把牌放到這裡" : `${names[owner].name}打出的牌會放在這裡`));
+    token && drawToken(context, { pid: ME, token: decision.token }),
+    decision?.state === "PLACE_TENTACLE" && drawTentacle(context, ME, view.players[ME].tentacles.length),
+    nothing && h("p", { class: "nothing" }, owner === ME ? "把牌放到這裡" : `${names[owner].name}打出的牌會放在這裡`));
 }
+
+// A token that lies nowhere yet waits next to the piles that it can go to.
+const isNewToken = ({ players, decision }) => decision?.state === "PLACE_TOKEN" && !players[ME].tokens.some(({ token }) => token === decision.token);
 
 // Cards that are spread out over the table to choose from or to read.
 function drawSpread(context) {
@@ -190,6 +218,7 @@ function drawSpread(context) {
   const items = spread.items;
   return h("section", { class: `spread ${items.some(({ supply }) => supply) ? "of-piles" : ""}`, "aria-label": spread.title },
     h("header", {}, h("strong", {}, spread.title), h("span", { class: "muted" }, spread.note),
+      isNewToken(context.view) && drawToken(context, { pid: ME, token: context.view.decision.token }),
       h("button", { class: "quiet", type: "button", "data-close": "spread" }, "收起")),
     items.length === 0 && h("p", { class: "muted" }, "沒有牌"),
     h("div", { class: "spread-cards" }, items.map(({ key, card, aliases = [], count = 1, supply, tokens, caption }) => (supply
@@ -200,6 +229,8 @@ function drawSpread(context) {
 }
 
 // ---------------------------------------------------------------- the board
+
+const drawTentacle = (context, pid, index) => h("span", touchable(context, `tentacle:${pid}:${index}`, { class: "tentacle", title: "觸手" }), icon("character-6", "觸手"));
 
 function drawBoard(context) {
   const { engine, view, names, things } = context;
@@ -212,12 +243,12 @@ function drawBoard(context) {
     const target = things.has(key);
     const people = view.players.map((player, pid) => ({ player, pid }))
       .filter(({ player }) => player.life > 0 && player.lane === lane && player.cell === cell);
-    const tentacles = view.players.flatMap((player) => (player.lane === lane && player.life > 0 ? player.tentacles : []))
-      .filter((at) => at === cell).length;
+    const tentacles = view.players.flatMap((player, pid) => (player.lane === lane && player.life > 0 ? player.tentacles : [])
+      .flatMap((at, index) => (at === cell ? [{ pid, index }] : [])));
     return h("div", { ...touchable(context, key, { class: "cell", role: target && "button", tabindex: target && 0, label: target && `第 ${cell + 1} 格` }) },
       h("span", { class: "cell-number" }, cell + 1),
-      tentacles > 0 && h("span", { class: "tentacle", title: "觸手" }, icon("character-6", "觸手"), tentacles > 1 && tentacles),
-      people.map(({ player, pid }) => h("span", { class: `piece ${names[pid].side} ${movers.has(`piece:${pid}`) ? "movable" : ""}`, "data-key": `piece:${pid}`, vars: { own: CHARACTERS[player.character].color } },
+      tentacles.length > 0 && h("span", { class: "tentacles" }, tentacles.map(({ pid, index }) => drawTentacle(context, pid, index))),
+      people.map(({ player, pid }) => h("span", { class: `piece ${names[pid].side} ${movers.has(`piece:${pid}`) ? "movable" : ""}`, "data-key": `piece:${pid}`, "data-spot": `piece:${pid}`, vars: { own: CHARACTERS[player.character].color } },
         h("span", { class: "figure" }, icon(`character-${player.character}`, names[pid].short), changed(context, pid, "life")))));
   };
   const laneRow = (lane) => h("div", { class: `lane ${lanes.length > 1 && me.lane === lane ? "mine" : ""}`, "data-zone": me.lane === lane ? "board" : null },
