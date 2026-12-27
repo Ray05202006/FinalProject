@@ -99,6 +99,7 @@ def rules : List Name := [
   ``Rules.the_last_two_meet,
   -- 小紅帽
   ``Rules.RedHood.the_hood_reduces_the_damage_by_the_level,
+  ``Rules.RedHood.the_hood_is_for_damage_that_is_left,
   ``Rules.RedHood.the_hood_asks_for_a_skill_card,
   ``Rules.RedHood.mutant_sense_always_reaches,
   ``Rules.RedHood.shields_strike_back_only_with_defense_left,

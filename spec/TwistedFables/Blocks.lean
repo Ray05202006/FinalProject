@@ -140,14 +140,15 @@ def offer (p : Pid) (card : Card) (x : Nat := 0) : Rule Unit := later p (.applyE
 
 /-- Damage from an enemy is reduced first by what always applies, and then by what the
 target decides to do about it.
-兜帽系統: 每當對手對你造成傷害時，可以捨棄至多一張技能牌來將傷害減少X.
+兜帽系統: 每當對手對你造成傷害時，可以捨棄至多一張技能牌來將傷害減少X. Damage that is 0 already
+cannot get any less, so nobody is asked about it.
 Mulan: 在你對手的回合每當他對你造成傷害時（包含0點傷害）. -/
 def announceDamage (target source : Pid) (amount : Nat) : Rule Unit := do
   let s ← table
   if (s.player source).team = (s.player target).team then Op.incoming amount
   else
     Op.incoming (amount - s.reduction target)
-    if s.Has target .hoodSystem then later target .hood
+    if s.Has target .hoodSystem ∧ s.reduction target < amount then later target .hood
     if (s.player target).character = .mulan ∧ s.turnPlayer ≠ target then later target .kiGuard
   later target (.takeDamage source)
 

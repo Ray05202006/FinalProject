@@ -20,6 +20,15 @@ theorem the_hood_reduces_the_damage_by_the_level (s : State) (p : Pid) (value : 
   show ((discardSkill p value).after s).incoming - _ = _
   rw [(uses.aside s).1]
 
+/-- She is asked about damage from an enemy as long as some of it is left, and never about damage of 0. -/
+theorem the_hood_is_for_damage_that_is_left (s : State) (p source : Pid) (amount : Nat) (red : (s.player p).character = .redHood)
+    (hood : s.Has p .hoodSystem) (enemy : (s.player source).team ≠ (s.player p).team) :
+    ((announceDamage p source amount).after s).coming =
+      s.coming ++ (if s.reduction p < amount then [⟨p, .hood⟩] else []) ++ [⟨p, .takeDamage source⟩] := by
+  unfold announceDamage Rule.after
+  simp only [↓Rule.run_table_bind, enemy, ite_false, hood, true_and, red, reduceCtorEq, false_and]
+  split <;> simp [later, Rule.run_bind, Op.apply]
+
 /-- Only one skill card can be given for it, or none. Every card that is offered has a level. -/
 theorem the_hood_asks_for_a_skill_card (s : State) (p : Pid) (value : Int) (offered : value ∈ offeredIn s p .hood) :
     value = 0 ∨ ∃ card, s.handCard p value = some card ∧ card.isSkill := by

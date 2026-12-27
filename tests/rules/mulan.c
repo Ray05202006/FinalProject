@@ -63,6 +63,15 @@ static void guard_only_in_the_enemy_turn(void) {
     answer(TF_KI_GUARD, 1);
     CHECK_LOSS(FOE, 1);
     CHECK_EQUAL(FOE->mulan.ki, 2);
+
+    // Ki comes from damage of 0 as well.
+    scene(TF_ALICE, TF_MULAN);
+    ME->alice.identity = TF_MAD_HATTER;
+    give(1, CARD_DEFENSE_2);
+    play_action(1, CARD_ATTACK_1);
+    answer(TF_KI_GUARD, 1);
+    CHECK_LOSS(FOE, 0);
+    CHECK_EQUAL(FOE->mulan.ki, 2);
 }
 
 static void calm_and_fate(void) {

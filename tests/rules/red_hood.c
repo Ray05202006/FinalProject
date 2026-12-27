@@ -64,6 +64,33 @@ static void hood_system_reduces_damage(void) {
     CHECK_LOSS(FOE, 1);
 }
 
+static void hood_system_needs_damage(void) {
+    // Without a basic card the search of Dorothy hurts nobody.
+    scene(TF_DOROTHY, TF_LITTLE_RED_HOOD);
+    unlock(1, CARD_LITTLE_RED_HOOD_META_DEFENSE);
+    give(1, CARD_LITTLE_RED_HOOD_ATTACK_2);
+    play_skill(CARD_DOROTHY_DEFENSE_1, CARD_DEFENSE_1);
+    answer(TF_HOOD, 0);
+    CHECK_LOSS(FOE, 1);
+    give(0, CARD_DOROTHY_DEFENSE_2);
+    answer(TF_MENU, 4);
+    answer(TF_CHOOSE_SKILL, 1);
+    CHECK_EQUAL(tf_state(&g), TF_MENU);
+    CHECK_LOSS(FOE, 1);
+    CHECK_EQUAL(FOE->hand.size, 1);
+
+    // The same goes for any other card.
+    scene(TF_ALICE, TF_LITTLE_RED_HOOD);
+    unlock(1, CARD_LITTLE_RED_HOOD_META_DEFENSE);
+    give(1, CARD_LITTLE_RED_HOOD_ATTACK_2);
+    ME->alice.identity = TF_MAD_HATTER;
+    play_action(1, CARD_ATTACK_1);
+    CHECK_EQUAL(tf_state(&g), TF_MENU);
+    play_action(1, CARD_ATTACK_2);
+    answer(TF_HOOD, 1);
+    CHECK_LOSS(FOE, 0);
+}
+
 static void she_answers_when_the_card_is_done(void) {
     // She has to discard three cards before she may use one to reduce the damage.
     scene(TF_LITTLE_RED_HOOD, TF_LITTLE_RED_HOOD);
@@ -148,6 +175,7 @@ void test_red_hood(void) {
     shields_strike_back_next_turn();
     discarded_skills_add_damage_and_range();
     hood_system_reduces_damage();
+    hood_system_needs_damage();
     she_answers_when_the_card_is_done();
     cache_keeps_a_card();
     ultimates();

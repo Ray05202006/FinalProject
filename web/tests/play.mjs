@@ -35,6 +35,7 @@ const MENU_WEIGHTS = [1, 30, 10, 15, 30, 15, 12, 8, 8, 6, 10, 10, 6];
 
 // As in web/public/js/session.js.
 const PAGE_WITHOUT_LOOKS = 2293222315;
+const RULES = 2;
 const USES_METAMORPHOSIS = 7;
 const LEVELS = ["簡單", "普通", "困難", "神經網路"];
 
@@ -128,7 +129,7 @@ async function continueFrom(page, mirror, { setup, until }) {
   }
   await page.locator(".table[data-state]").waitFor();
   await page.evaluate((game) => localStorage.setItem("twistedfable.game", JSON.stringify(game)),
-    { version: PAGE_WITHOUT_LOOKS, setup, choices, finished: false });
+    { version: PAGE_WITHOUT_LOOKS, rules: RULES, setup, choices, finished: false });
   await page.reload();
   await page.getByRole("button", { name: "繼續上一局" }).click();
 }
@@ -433,7 +434,7 @@ async function replay({ characters, relics, customRelics, seed }, trace, expecte
 
 // Saved games go on when their choices lead to the same table today, or when they come from
 // the last page that did not write down how the table looked. Others are dropped with a word
-// about it.
+// about it. An answer that nobody asks for any more is left out when it did nothing.
 async function checkSaves(browser, url) {
   const mirror = await openEngine(wasm);
   const setup = { characters: [6, 9, 3, 1], relics: true, customRelics: false, level: 3, seed: 4711 };
@@ -469,6 +470,22 @@ async function checkSaves(browser, url) {
     check(await page.getByText("上一局是在規則更新之前開始的").isVisible(), "drops a saved game without a word");
   }
   if (pictures) await page.screenshot({ path: join(pictures, "outdated.png") });
+
+  // Dorothy waits for the question after damage of 0. The first rules asked Little Red Hood
+  // before that, and what she answered is the last choice.
+  const before = { setup: { characters: [8, 0], relics: false, customRelics: false, level: 1, seed: 1473 }, version: PAGE_WITHOUT_LOOKS };
+  const answers = [];
+  mirror.start(before.setup);
+  while (answers.length < 71) {
+    answers.push(mirror.advise(0, BigInt(answers.length + 1)));
+    mirror.choose(answers.at(-1));
+  }
+  check(mirror.state() === "EXECUTE" && mirror.actor() === 0, "the game before the change does not come to the question");
+  check(await open({ ...before, choices: [...answers, 0] }), "drops a game because of an answer that did nothing");
+  await page.getByRole("button", { name: "繼續上一局" }).click();
+  await page.locator(".table[data-state]").waitFor();
+  check((await page.evaluate(readPage)).state === "EXECUTE", "takes an answer of Little Red Hood for one of Dorothy");
+  check(!(await open({ ...before, choices: [...answers, 5] })), "goes on although a card has been discarded against damage of 0");
   await page.close();
 }
 

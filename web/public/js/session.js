@@ -1,15 +1,30 @@
+import { isSkill } from "./cards.js";
 import { load, save } from "./storage.js";
 
 export const ME = 0;
 
 // The last page that saved no look of the table, by the checksum of its engine. It plays
-// by the same rules.
+// by the first of the rules below.
 const PAGE_WITHOUT_LOOKS = 2293222315;
+
+// Goes up when the engine asks for other choices than before. Games that were saved without
+// a number come from before the second change:
+// 2: Little Red Hood is not asked to discard a skill card against damage of 0.
+const RULES = 2;
 
 // What everyone sees of the players, in numbers. When the choices of a saved game lead to
 // something else today, other rules have decided them.
 const lookOf = ({ turn, actor, players }) => [turn, actor, ...players.flatMap((player) =>
   [player.life, player.defense, player.energy, player.lane, player.cell, player.handSize, player.deckSize, player.discard.length])].join();
+
+// Who had to answer damage of 0 by the first rules, right after the choice of `actor` that
+// did it. Whoever answered more than 0 has already been asked.
+function askedInVain({ engine, view }, actor, news) {
+  const holds = (pile, fits) => pile.some((id) => fits(engine.cards[id]));
+  return news.map((event) => event.match(/^玩家 (\d) 受到 0 點傷害/)).filter(Boolean).map(([, number]) => number - 1)
+    .find((pid) => pid !== actor && holds(view.players[pid].metamorphosis, ({ name }) => name === "兜帽系統") &&
+      holds(engine.view(pid).players[pid].hand, isSkill));
+}
 
 export const newSeed = () => Math.floor(Math.random() * 2 ** 31);
 
@@ -33,14 +48,26 @@ export class Session {
     return load("game")?.finished === false;
   }
 
-  // The unfinished game, or null when it cannot go on by the rules of this engine.
+  // The unfinished game, or null when it cannot go on by the rules of this engine. An answer
+  // that is no longer asked for is left out, unless it did something.
   static resume(engine) {
-    const { version, setup, choices, look } = load("game");
+    const { version, setup, choices, look, rules } = load("game");
     if (look === undefined && version !== PAGE_WITHOUT_LOOKS) return null;
     try {
       const session = new Session(engine, setup);
-      for (const value of choices) session.apply(value);
-      return look === undefined || look === lookOf(session.view) ? session : null;
+      let asked;
+      for (const value of choices) {
+        if (asked !== undefined) {
+          if (value !== 0) return null;
+          asked = undefined;
+          continue;
+        }
+        const { view: { actor }, events: { length } } = session;
+        session.apply(value);
+        if (rules !== RULES) asked = askedInVain(session, actor, session.events.slice(length));
+      }
+      const view = { ...session.view, actor: asked ?? session.view.actor };
+      return look === undefined || look === lookOf(view) ? session : null;
     } catch {
       return null;
     }
@@ -100,7 +127,7 @@ export class Session {
 
   store() {
     const { setup, choices, view } = this;
-    save("game", { setup, choices, look: lookOf(view), finished: view.over });
+    save("game", { setup, choices, look: lookOf(view), rules: RULES, finished: view.over });
   }
 
   get waitsForMe() {
