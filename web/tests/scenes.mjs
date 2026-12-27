@@ -13,6 +13,11 @@ export const LOOKS = ["2d", "3d"];
 const MAX_STEPS = 1500;
 const MAX_GAMES = 40;
 
+// Little Red Hood may act and has unlocked so many copies of her cache, of which so many hold
+// a card that she can take back.
+const hasCaches = ({ decision, players: [{ caches }] }, count, stored) => decision?.state === "MENU" && caches.length === count
+  && caches.filter(({ card }) => card).length === stored && !caches.some(({ fresh }) => fresh) && caches[0].card > 0;
+
 // The first position of a game played by the bot in which the page has to show this.
 const SCENES = {
   menu: { setup: { characters: [0, 1], relics: false, seed: 5 }, when: ({ decision, turn, players }) => decision?.state === "MENU" && turn > 8 && players[0].hand.length > 5 },
@@ -27,6 +32,9 @@ const SCENES = {
   tentacle: { setup: { characters: [6, 3], relics: false, seed: 2 }, when: ({ decision }) => decision?.state === "PICK_TENTACLE" },
   offer: { setup: { characters: [3, 8], relics: false, seed: 6 }, when: ({ decision }) => decision?.state === "APPLY_EFFECT" },
   discard: { setup: { characters: [6, 0], relics: true, seed: 16 }, when: ({ decision, players }) => decision?.state === "TRIM" && players[0].discard.length > 5 },
+  cache: { setup: { characters: [0, 1], relics: false, seed: 1 }, when: (view) => hasCaches(view, 2, 1) && view.players[0].hand.length > 3 },
+  "three-caches": { setup: { characters: [0, 4, 5, 1], relics: true, seed: 3 }, when: (view) => hasCaches(view, 3, 1) && view.players[0].hand.length > 4 },
+  "opponent's-cache": { setup: { characters: [1, 0], relics: false, seed: 1 }, when: ({ decision, players }) => decision?.state === "MENU" && players[1].caches.some(({ card }) => card) },
 };
 
 async function reach(wasm, { setup, when }) {

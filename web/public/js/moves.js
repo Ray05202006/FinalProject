@@ -19,6 +19,7 @@ function cardsOf({ view, laid }) {
     add(`meta:${pid}`, player.metamorphosis);
     add(`discard:${pid}`, player.discard);
     add(`lasting:${pid}`, player.lasting);
+    player.caches.forEach(({ card }, slot) => zones.set(`cache:${pid}:${slot}`, card ? [{ spot: `cache:${pid}:${slot}`, zone: `cache:${pid}:${slot}`, card }] : []));
   });
   return zones;
 }
@@ -75,7 +76,12 @@ export function movesBetween(before, after) {
     return drawn.length > 0 ? `deck:${drawn.includes(pid) ? pid : drawn[0]}` : null;
   };
   const moves = come.map((card) => ({ from: originOf(card), to: card.spot, card: card.card })).filter(({ from }) => from);
-  moves.push(...left.map(({ spot, card }) => ({ from: spot, to: filled.length > 0 ? `deck:${filled[0]}` : "out", card })));
+  const goalOf = (zone) => {
+    const [kind, pid] = zone.split(":");
+    if (kind === "cache" && players[pid].now.handSize > players[pid].was.handSize) return `foehand:${pid}`;
+    return filled.length > 0 ? `deck:${filled[0]}` : "out";
+  };
+  moves.push(...left.map(({ spot, zone, card }) => ({ from: spot, to: goalOf(zone), card })));
 
   for (const { pid, now, was } of players) {
     if (now.life > 0 && (now.cell !== was.cell || now.lane !== was.lane)) moves.push({ from: `piece:${pid}`, to: `piece:${pid}` });

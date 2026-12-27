@@ -35,6 +35,7 @@ const MENU_WEIGHTS = [1, 30, 10, 15, 30, 15, 12, 8, 8, 6, 10, 10, 6];
 
 // As in web/public/js/session.js.
 const PAGE_WITHOUT_LOOKS = 2293222315;
+const USES_METAMORPHOSIS = 7;
 const LEVELS = ["簡單", "普通", "困難", "神經網路"];
 
 const games = [];
@@ -52,6 +53,10 @@ for (const [until, characters, seed] of [["APPLY_EFFECT", [2, 1], 105], ["DISCAR
 // Whole games in which everything that can be carried is carried, on every size of screen and
 // both tables, with the characters who have tentacles and tokens to carry.
 for (const character of [6, 9, 0, 9, 6, 4]) games.push({ character, level: 1, teams: character === 4, relics: true, customRelics: false, carrying: true });
+// Little Red Hood unlocks her cache late, so these games begin when the bot stores a card.
+for (const [seed, ...characters] of [[11, 0, 1], [34, 0, 1], [3, 0, 3], [26, 0, 3], [17, 0, 8], [4, 0, 4, 5, 1]]) {
+  games.push({ character: 0, until: "STORE_CARD", carrying: true, setup: { characters, relics: false, customRelics: false, level: 1, seed } });
+}
 
 function randomFrom(seed) {
   let state = seed;
@@ -393,6 +398,7 @@ async function playGame(browser, url, number, context) {
       check(JSON.stringify(again) === JSON.stringify(state), "the game is different after a reload");
     }
     if (pictures && [25, 90].includes(step)) await page.screenshot({ path: join(pictures, `game-${number}-${step}.png`) });
+    if (path[0] === USES_METAMORPHOSIS && game.character === 0) cached.set(path.length, (cached.get(path.length) ?? 0) + 1);
     const back = state.state === "PLAY_BASIC" && random(6) === 0 && await takeBack(page, pointer, game.carrying);
     const way = back ? "taken back" : await choose(page, pointer, state, random, game.carrying);
     ways.set(way, (ways.get(way) ?? 0) + 1);
@@ -469,6 +475,7 @@ let steps = 0;
 let failures = 0;
 const decided = new Set();
 const ways = new Map();
+const cached = new Map();  // how often the page has stored a card (3 choices) or taken one back (2)
 await Promise.all(Array.from({ length: Math.min(availableParallelism(), 6) }, async () => {
   while (next < games.length) {
     const number = next++;
@@ -489,8 +496,10 @@ try {
 await browser.close();
 server.close();
 await rm(folder, { recursive: true });
+console.log(`cards stored in the cache ${cached.get(3) ?? 0}, taken back ${cached.get(2) ?? 0}`);
 console.log(`chosen by ${[...ways].map(([way, count]) => `${way} ${count}`).join(", ")}`);
 console.log(`${games.length} games on the page, ${failures} failed, ${steps} steps, ${decided.size} kinds of decisions`);
-const missed = [...WORDED.filter((state) => !decided.has(state)), ...WAYS.filter((way) => !ways.has(way))];
+const missed = [...WORDED.filter((state) => !decided.has(state)), ...WAYS.filter((way) => !ways.has(way)),
+  ...[[3, "storing in the cache"], [2, "taking back from the cache"]].filter(([length]) => !cached.has(length)).map(([, words]) => words)];
 if (missed.length > 0) console.error(`never happened on the page: ${missed.join(", ")}`);
 process.exitCode = failures > 0 || missed.length > 0 ? 1 : 0;

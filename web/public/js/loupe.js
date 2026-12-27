@@ -2,7 +2,7 @@ import { cardFace, cardLabel, cardText } from "./cards.js";
 import { h, icon } from "./dom.js";
 import { readEvent } from "./names.js";
 import { ME } from "./session.js";
-import { drawOutcome } from "./table.js";
+import { drawOutcome, readCache } from "./table.js";
 
 // What a thing on the table is, large enough to read, together with everything that can be
 // done with it now.
@@ -16,6 +16,7 @@ function cardOf({ view, engine, spread }, key) {
     subject: () => view.decision.subject,
     about: () => view.decision.subject || view.use.card,
     relic: () => view.relics[a],
+    cache: () => me.caches[a].card || me.metamorphosis[me.caches[a].meta],
     played: () => (view.decision?.state === "PAY_BASIC" ? view.decision.subject : view.players[view.turnPlayer].play.at(-1)),
   }[kind]?.();
   if (id !== undefined) return engine.cards[id];
@@ -29,9 +30,9 @@ function supplyOf({ view }, key) {
   return (a > 0 ? view.basics : view.players[ME].skills).find(({ supply }) => supply === Number(a));
 }
 
-const PILES = { discard: "棄牌堆", meta: "蛻變牌", ultimate: "必殺牌" };
+const PILES = { discard: "棄牌堆", meta: "蛻變牌", ultimate: "必殺牌", cache: "板載緩存" };
 
-// { title, label, text, card } or null when there is nothing to say about it.
+// { title, label, text, note, card } or null when there is nothing to say about it.
 export function describe(context, key) {
   const { engine, view, names } = context;
   const [kind, a] = key.split(":");
@@ -42,6 +43,10 @@ export function describe(context, key) {
     return { title: card.name, label: `${cardLabel(card)}　費用 ${supply.cost}　剩 ${supply.left} 張`, text: cardText(card), card };
   }
   const card = cardOf(context, key);
+  if (kind === "cache") {
+    const stored = view.players[ME].caches[a].card > 0;
+    return { title: card.name, label: `${cardLabel(card)}${stored ? "　存在板載緩存裡" : ""}`, text: cardText(card), note: readCache(context, a).note, card };
+  }
   if (card) return { title: card.name || "空的遺跡", label: cardLabel(card), text: card.name ? cardText(card) : "回合結束時補上", card: card.name ? card : null };
   if (kind === "seat") {
     const player = view.players[a];
@@ -65,7 +70,7 @@ export function drawLoupe(context, about, ways, passive) {
     about.card && cardFace(about.card, { "aria-hidden": "true" }),
     about.person !== undefined && h("div", { class: "person" }, icon(`character-${about.person}`)),
     h("div", { class: "loupe-words" },
-      h("h3", {}, about.title), about.label && h("p", { class: "label" }, about.label), about.text && h("p", {}, about.text)),
+      h("h3", {}, about.title), about.label && h("p", { class: "label" }, about.label), about.text && h("p", {}, about.text), about.note && h("p", { class: "note" }, about.note)),
     ways.length > 0 && h("div", { class: "chips" }, ways.map((way, index) => h("button", { type: "button", class: `chip ${way.focus ? "quiet-chip" : ""}`,
       "data-chip": index, "data-path": way.path.join("/") },
     h("strong", {}, way.title), drawOutcome(names, way), !passive && index < 9 && h("kbd", {}, index + 1)))));

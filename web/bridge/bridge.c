@@ -194,6 +194,7 @@ static bool only_asks(const game* g, const game* next) {
         visible before = look_at(p), after = look_at(q);
         if (memcmp(&before, &after, sizeof(before)) != 0) return false;
         if (p->hand.size != q->hand.size || p->deck.size != q->deck.size || p->discard.size != q->discard.size) return false;
+        if (p->kaguya.instinct_used != q->kaguya.instinct_used) return false;
     }
     return true;
 }
@@ -212,7 +213,7 @@ static tf_card subject(const game* g) {
 
 // What the player has to know besides the card: how often they may still choose and have
 // already chosen, which new card an effect of Alice takes, whose deck the revealed cards
-// come from, where the relic lies, or which token or tentacle it is about.
+// come from, where the relic lies, or which token, tentacle or slot it is about.
 static void write_details(json* j, const game* g) {
     const tf_step* step = &g->steps[g->step_count - 1];
     const tf_pile* discard = &g->players[step->player].discard;
@@ -234,6 +235,7 @@ static void write_details(json* j, const game* g) {
         case TF_USE_RELIC: json_number(j, "cell", step->a); break;
         case TF_PLACE_TOKEN: json_number(j, "token", step->a); break;
         case TF_MOVE_TENTACLE: json_number(j, "tentacle", step->b); break;
+        case TF_STORE_CARD: json_number(j, "slot", step->a); break;
         default: break;
     }
 }
@@ -242,7 +244,8 @@ enum { MAX_DEPTH = 3 };
 
 // Decisions that only pick what the next one is about.
 static bool leads_on(int state) {
-    return state == TF_MENU || state == TF_PICK_RELIC || state == TF_PICK_TENTACLE || state == TF_MOVE_TOKEN;
+    return state == TF_MENU || state == TF_PICK_RELIC || state == TF_PICK_TENTACLE || state == TF_MOVE_TOKEN ||
+           state == TF_USE_METAMORPHOSIS;
 }
 
 // An action of the menu comes with what the engine would ask next, so that the player can
@@ -301,10 +304,28 @@ static void write_supplies(json* j, const char* key, const game* g, int pid, int
     json_close(j, ']');
 }
 
+// The cards that Little Red Hood can store something on, in the order of their slots.
+// `meta` is the place of such a card among the metamorphosis cards.
+static void write_caches(json* j, const player* p) {
+    json_open(j, "caches", '[');
+    for (int i = 0, slot = 0; i < p->metamorphosis.size; i++) {
+        if (p->metamorphosis.at[i] != CARD_LITTLE_RED_HOOD_META_LAST) continue;
+        tf_card card = p->red_hood.cache[slot];
+        json_open(j, NULL, '{');
+        json_number(j, "meta", i);
+        json_number(j, "card", card);
+        json_flag(j, "fresh", card != TF_NO_CARD && p->red_hood.filled[slot]);
+        json_close(j, '}');
+        slot++;
+    }
+    json_close(j, ']');
+}
+
 static void write_player(json* j, const game* g, int pid, int viewer) {
     const player* p = &g->players[pid];
-    char status[256];
-    tf_character_status(g, pid, status, sizeof(status));
+    char status[256] = "";
+    // Her status only tells what `caches` holds.
+    if (p->character != TF_LITTLE_RED_HOOD) tf_character_status(g, pid, status, sizeof(status));
     json_open(j, NULL, '{');
     json_number(j, "character", p->character);
     json_number(j, "team", p->team);
@@ -327,6 +348,7 @@ static void write_player(json* j, const game* g, int pid, int viewer) {
     json_pile(j, "discard", &p->discard);
     json_pile(j, "play", &p->play);
     json_pile(j, "metamorphosis", &p->metamorphosis);
+    write_caches(j, p);
     json_open(j, "lasting", '[');
     for (int i = 0; i < p->lasting_count; i++) json_number(j, NULL, p->lasting[i].card);
     json_close(j, ']');

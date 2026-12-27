@@ -9,6 +9,7 @@ const NUMBERS = {
   ".plane .pile-count b": { covered: true },
   ".cell-number": { covered: false },  // a figure may stand in front of it
   ".life .number": { covered: true },
+  ".cache-words": { covered: true },
 };
 
 // Where every number lies, and which of them something else covers.

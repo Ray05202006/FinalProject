@@ -7,6 +7,7 @@
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "playwright";
+import { openHand, walk } from "./hand.mjs";
 import { LOOKS, openScene, reachScenes, SIZES } from "./scenes.mjs";
 import { serve } from "./serve.mjs";
 
@@ -17,7 +18,7 @@ const FIRST_STEP = 3;      // pixels, less than any tap may wander
 const FILMED = { "phone 3d": ["skill"], "computer 3d": ["skill", "piece"], "phone 2d": ["skill"] };
 
 // What is carried in each scene, one after another. `to` tells where it goes: to the middle of
-// the table, to the first lit place, or nowhere (it is let go beside everything).
+// the table, to the first lit place, to the place with this name, or nowhere (it is let go beside everything).
 const CARRIES = {
   menu: [
     { name: "supply", thing: '[data-key="supply:1"]' },
@@ -35,6 +36,11 @@ const CARRIES = {
   discard: [{ name: "spread card", thing: ".spread .card.can", to: "lit" }],
   fates: [{ name: "token", thing: ".token.can", to: "lit" }],
   tentacle: [{ name: "tentacle", thing: ".tentacle.can", to: "lit" }],
+  cache: [
+    { name: "card for the cache", thing: ".hand .card.can", to: '[data-key="cache:1"]', ends: '[data-key="cache:1"] .stored' },
+    { name: "card stored in this turn", thing: '[data-key="cache:1"]' },
+    { name: "stored card", thing: '[data-key="cache:0"]', to: "[data-zone=hand]", ends: ".hand .card:last-child" },
+  ],
 };
 
 const problems = [];
@@ -48,7 +54,7 @@ function watch([thing, ends]) {
     return { x: left + width / 2, y: top + height / 2 };
   };
   const markOf = (element) => element.querySelector(".mark") ?? element;
-  const wholeOf = (element) => (element.matches(".pile") ? element.querySelector(".card") : element.querySelector(".figure") ?? element);
+  const wholeOf = (element) => (element.matches(".pile, .cache") ? element.querySelector(".stored, .card") : element.querySelector(".figure") ?? element);
   const choices = () => localStorage.getItem("twistedfable.game");
   const log = window.watched = { frames: [], moves: [], pointer: null, before: choices(), acted: null, going: true, words: new Set() };
   const find = () => {
@@ -94,7 +100,7 @@ function watch([thing, ends]) {
 const markPoint = (element) => {
   let mark = element.querySelector(".mark");
   if (!mark) {
-    const whole = element.matches(".pile") ? element.querySelector(".top > .card") : element.querySelector(".figure, .card") ?? element;
+    const whole = element.matches(".pile") ? element.querySelector(".top > .card") : element.matches(".cache") ? element.querySelector(".stored") : element.querySelector(".figure, .card") ?? element;
     mark = document.createElement("i");
     mark.className = "mark";
     mark.style.cssText = `position: absolute; width: 0; height: 0; ${whole.matches(".card") ? "left: 14%; top: 40%" : "left: 50%; top: 50%"}`;
@@ -105,23 +111,7 @@ const markPoint = (element) => {
   return { x, y };
 };
 
-async function openHand(page, touch) {
-  if (!touch) return { down: async ({ x, y }) => { await page.mouse.move(x, y); await page.mouse.down(); }, move: ({ x, y }) => page.mouse.move(x, y), up: () => page.mouse.up() };
-  const session = await page.context().newCDPSession(page);
-  const send = (type, points) => session.send("Input.dispatchTouchEvent", { type, touchPoints: points });
-  return { down: (point) => send("touchStart", [point]), move: (point) => send("touchMove", [point]), up: () => send("touchEnd", []), cancel: () => send("touchCancel", []) };
-}
-
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-
-// Moves in small steps, slowly enough that every step is drawn.
-async function walk(page, hand, from, to, steps, film) {
-  for (let step = 1; step <= steps; step++) {
-    await hand.move({ x: from.x + (to.x - from.x) * step / steps, y: from.y + (to.y - from.y) * step / steps });
-    await page.waitForTimeout(10);
-    if (film && step % 4 === 0) await film();
-  }
-}
 
 function judge(where, carry, log, start, chosen) {
   const { frames, moves, released, acted } = log;
@@ -192,6 +182,9 @@ async function carryThing(page, where, carry, touch, film) {
   } else if (carry.to === "middle") {
     const area = await page.locator("[data-zone=play]").boundingBox();
     goal = { x: area.x + area.width * 0.3, y: area.y + area.height * 0.5 };
+  } else if (carry.to) {
+    const place = await page.locator(carry.to).boundingBox();
+    goal = { x: place.x + place.width / 2, y: place.y + place.height / 2 };
   }
   await walk(page, hand, out, goal, 24, film);
   await page.waitForTimeout(60);

@@ -34,7 +34,14 @@ export function pileSpread({ engine, view, names }, key) {
   const player = view.players[pid];
   const of = pid === ME ? "你的" : `${names[pid].name}的`;
   if (kind === "discard") return { title: `${of}棄牌堆`, note: `${player.discard.length} 張，新的在前面`, items: pileItems(engine, player.discard, (index) => `discard:${pid}:${index}`) };
-  if (kind === "meta") return { title: `${of}蛻變牌`, note: "持續有效", items: pileItems(engine, player.metamorphosis, (index) => (pid === ME ? `meta:${index}` : `foemeta:${pid}:${index}`), false) };
+  if (kind === "meta") {
+    const onTable = new Set(pid === ME ? player.caches.map(({ meta }) => `meta:${meta}`) : []);
+    return { title: `${of}蛻變牌`, note: "持續有效", items: pileItems(engine, player.metamorphosis, (index) => (pid === ME ? `meta:${index}` : `foemeta:${pid}:${index}`), false).filter(({ key }) => !onTable.has(key)) };
+  }
+  if (kind === "cache") {
+    const stored = player.caches.flatMap(({ card }) => (card ? [card] : []));
+    return { title: `${of}板載緩存`, note: `${player.caches.length} 格，存了 ${stored.length} 張`, items: pileItems(engine, stored, (index) => `foecache:${pid}:${index}`, false) };
+  }
   return { title: player.ultimateTaken ? "沒有選的必殺牌" : "你的必殺牌", note: player.ultimateTaken ? "" : `生命降到 ${player.gate} 時選一張`, items: pileItems(engine, player.ultimates, (index) => `ultimate:${index}`, false) };
 }
 

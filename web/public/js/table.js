@@ -4,7 +4,7 @@ import { h, icon } from "./dom.js";
 import { isHeading, readEvent } from "./names.js";
 import { eventList } from "./pages.js";
 import { ME } from "./session.js";
-import { hintOf, readEffects } from "./ways.js";
+import { cacheName, hintOf, readEffects } from "./ways.js";
 
 // Draws the table from what the engine shows the player. Everything that can be touched
 // carries its key (data-key, see ways.js) and what it can be used for (data-does), every
@@ -44,7 +44,7 @@ export function drawTable(context) {
     h("div", { class: "seats others" }, others.map((pid) => drawSeat(context, pid))),
     h("div", { class: "room" },
       h("div", { class: "view" },
-        h("div", { class: "plane" }, drawBoard(context), drawPlayed(context), drawSupplies(context))),
+        h("div", { class: "plane" }, drawBoard(context), drawPlayed(context), drawCaches(context), drawSupplies(context))),
       spread && drawSpread(context)),
     h("div", { class: "seats own" }, drawSeat(context, ME)),
     h("section", { class: "dock", "aria-label": "你的選擇" },
@@ -70,11 +70,12 @@ function drawSeat(context, pid) {
   const active = !view.over && view.turn > 0 && view.turnPlayer === pid;
   const gate = !player.ultimateTaken && player.life > 0;
   const actions = (things.get(`seat:${pid}`) ?? []).filter(({ action }) => action);
-  const heap = (kind, word, count) => {
+  const stored = player.caches.filter(({ card }) => card);
+  const heap = (kind, word, count, shown = count > 0, names = []) => {
     const holds = inside(context, kind, pid);
-    return count > 0 && h("button",
+    return shown && h("button",
       { type: "button", ...touchable(context, `pile:${kind}:${pid}`, { ...holds, label: `${name}的${word}，${count} 張`, class: `heap ${holds.class ?? ""}` }) },
-      word, h("b", {}, count));
+      word, h("b", {}, count), names.length > 0 && h("span", { class: "heap-names" }, names.join("、")));
   };
   return h("article", { ...touchable(context, `seat:${pid}`, { class: `seat ${side} ${active ? "active" : ""} ${player.life === 0 ? "defeated" : ""}` }),
     vars: { own: CHARACTERS[player.character].color } },
@@ -94,7 +95,8 @@ function drawSeat(context, pid) {
       pid !== ME && h("span", { class: "heap still", "data-spot": `foehand:${pid}` }, "手牌", h("b", {}, player.handSize)),
       pid !== ME && h("button", { type: "button", ...touchable(context, `pile:deck:${pid}`, { class: "heap deck-heap" }) }, "牌庫", h("b", {}, player.deckSize)),
       pid !== ME && heap("discard", "棄牌", player.discard.length),
-      heap("meta", "蛻變", player.metamorphosis.length),
+      heap("meta", "蛻變", player.metamorphosis.length - (pid === ME ? player.caches.length : 0)),
+      pid !== ME && heap("cache", "緩存", stored.length, player.caches.length > 0, stored.map(({ card }) => engine.cards[card].name)),
       pid === ME && heap("ultimate", "必殺", player.ultimates.length),
       actions.map((way) => h("button", { type: "button", class: "heap action", "data-way": way.path.join("/"), "data-does": way.path.join("/") }, way.title)),
       (player.status || player.lasting.length > 0) && h("span", { class: "status" }, [readEvent(names, player.status),
@@ -172,6 +174,36 @@ function drawSupplies(context) {
       drawPile(context, "pile:discard:0", "discard",
         { count: me.discard.length, word: "棄牌 ", ...inside(context, "discard", ME), label: `你的棄牌堆，${me.discard.length} 張` },
         last === undefined ? h("div", { class: "card none" }) : cardFace(engine.cards[last]))));
+}
+
+// ---------------------------------------------------------------- the cache
+
+// What a slot of the cache can do now: in a few words, and in a sentence that also gives the
+// reason when it can do nothing.
+export function readCache({ view, things }, slot) {
+  const { card, fresh } = view.players[ME].caches[slot];
+  if (things.has(`cache:${slot}`)) {
+    return card ? { words: ["可取回"], note: "拿回手牌就是取回。" } : { words: ["可存牌"], note: "把一張手牌放到這裡就會存起來。" };
+  }
+  if (fresh) return { words: ["下回合", "取回"], note: "這張牌這回合才存進來，要到你的下個回合才能取回。" };
+  if (card) return { words: ["已存牌"], note: "輪到你行動時可以取回。" };
+  return { words: ["空"], note: view.decision?.choice === "MENU" ? "沒有手牌可以存。" : "輪到你行動時可以存一張手牌。" };
+}
+
+// Every unlocked copy of the cache lies on the table, with the card that is stored on it.
+function drawCaches(context) {
+  const { engine, view } = context;
+  const { caches, metamorphosis } = view.players[ME];
+  return caches.length > 0 && h("section", { class: "caches", "aria-label": "板載緩存" },
+    h("h3", {}, "板載緩存"),
+    caches.map(({ meta, card }, slot) => {
+      const { words } = readCache(context, slot);
+      return h("div", touchable(context, `cache:${slot}`, { class: `cache ${card ? "full" : ""}`, role: "button", tabindex: 0, "data-spot": null,
+        label: `${cacheName(view, slot)}：${card ? `${engine.cards[card].name}，` : ""}${words.join("")}` }),
+      cardFace(engine.cards[metamorphosis[meta]], { "data-spot": `meta:${ME}:${meta}` }),
+      card > 0 && cardFace(engine.cards[card], { class: "stored", "data-spot": `cache:${ME}:${slot}` }),
+      h("span", { class: "cache-words" }, caches.length > 1 && h("b", {}, slot + 1), words.flatMap((part, index) => [index > 0 && h("wbr"), part])));
+    }));
 }
 
 // ---------------------------------------------------------------- cards in the middle

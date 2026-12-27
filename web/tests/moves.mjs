@@ -6,10 +6,11 @@ import { movesBetween } from "../public/js/moves.js";
 import { openEngine } from "./inspect.mjs";
 
 const GAMES = 200;
+const AGAINST_RED_HOOD = 40;  // more games, in which the computer plays her cache
 const STEPS = 500;
 const KNOWN = { hand: (view) => view.players[0].hand, ultimate: (view) => view.players[0].ultimates, revealed: (view) => view.revealed,
   play: (view, pid) => view.players[pid].play, meta: (view, pid) => view.players[pid].metamorphosis, discard: (view, pid) => view.players[pid].discard,
-  lasting: (view, pid) => view.players[pid].lasting };
+  lasting: (view, pid) => view.players[pid].lasting, cache: (view, pid) => view.players[pid].caches.map(({ card }) => card || undefined) };
 
 // The card on a spot, or undefined when nobody can tell it.
 function cardOn(view, spot) {
@@ -25,9 +26,9 @@ let steps = 0;
 let count = 0;
 const report = (text) => problems.set(text, (problems.get(text) ?? 0) + 1);
 
-for (let number = 0; number < GAMES; number++) {
+for (let number = 0; number < GAMES + AGAINST_RED_HOOD; number++) {
   const characters = [0, 3, 5, 7].map((distance) => (number + distance) % 10);
-  engine.startPage({ characters: number % 2 ? characters : characters.slice(0, 2), relics: number % 3 === 0, customRelics: number % 6 === 0, seed: number + 1 });
+  engine.startPage({ characters: number >= GAMES ? [number % 9 + 1, 0] : number % 2 ? characters : characters.slice(0, 2), relics: number % 3 === 0, customRelics: number % 6 === 0, seed: number + 1 });
   let before = { view: engine.view(0), laid: -1 };
   for (let step = 1; step <= STEPS && !before.view.over; step++) {
     const choice = engine.adviseOnPage(step % 3, step);
