@@ -8,7 +8,7 @@ import { ME, newSeed, Session } from "./session.js";
 import { drawSetup } from "./setup.js";
 import { decisionSpread, pileSpread } from "./spread.js";
 import { load, save } from "./storage.js";
-import { drawTable } from "./table.js";
+import { drawTable, fitDecision } from "./table.js";
 import { createTouch } from "./touch.js";
 import { readWays } from "./ways.js";
 
@@ -36,7 +36,17 @@ const touch = createTouch({
   openLog: () => game.openLog(),
   skip: () => game.skip(),
   switchLook: () => game.switchLook(),
+  turned: fitWhenStill,
 });
+addEventListener("resize", fitWhenStill);
+
+// The decision keeps off the piles, so it is fitted again when they have come to rest elsewhere.
+async function fitWhenStill() {
+  const table = app.querySelector(".table");
+  if (!table) return;
+  await Promise.allSettled(table.querySelector(".plane").getAnimations().map(({ finished }) => finished));
+  if (table.isConnected) fitDecision(table);
+}
 
 function readSeed() {
   const text = new URLSearchParams(location.search).get("seed");
@@ -99,6 +109,7 @@ function play(engine, session) {
     touch.clear();
     app.querySelector(".table").classList.replace(look === "3d" ? "view-2d" : "view-3d", `view-${look}`);
     for (const button of app.querySelectorAll(".looks button")) button.setAttribute("aria-pressed", String(button.value === look));
+    fitWhenStill();
   };
 
   const drawSpeed = () => h("label", { class: "speed" }, h("span", {}, "電腦速度"),
@@ -173,6 +184,7 @@ function play(engine, session) {
     touch.applyCamera(table.querySelector(".view"));
     if (last) app.append(table);
     else app.replaceChildren(table);
+    fitDecision(table);
     if (scrolled) table.querySelector(".spread-cards")?.scrollTo(scrolled, 0);
     const journal = table.querySelector(".journal .log");
     journal.scrollTop = journal.scrollHeight;

@@ -42,6 +42,8 @@ const SCENES = {
   tentacle: { setup: { characters: [6, 3], relics: false, seed: 2 }, when: ({ decision }) => decision?.state === "PICK_TENTACLE" },
   offer: { setup: { characters: [3, 8], relics: false, seed: 106 }, when: ({ decision }) => decision?.state === "APPLY_EFFECT" },
   discard: { setup: { characters: [6, 0], relics: true, seed: 16 }, when: ({ decision, players }) => decision?.state === "TRIM" && players[0].discard.length > 5 },
+  question: { setup: { characters: [3, 1], relics: true, seed: 1 }, when: ({ decision, players }) => decision?.state === "APPLY_EFFECT" && decision.gained && players[0].discard.length > 5 },
+  amounts: { setup: { characters: [7, 2, 8, 6], relics: true, seed: 1 }, when: ({ decision }) => decision?.state === "BOOST" && decision.options.length > 3 },
   cache: { setup: { characters: [0, 1], relics: false, seed: 1 }, when: (view) => hasCaches(view, 2, 1) && view.players[0].hand.length > 3 },
   "three-caches": { setup: { characters: [0, 4, 5, 1], relics: true, seed: 3 }, when: (view) => hasCaches(view, 3, 1) && view.players[0].hand.length > 4 },
   instinct: { setup: { characters: [5, 1], relics: false, seed: 1 }, when: (view) => hasInstinct(view, 2) && view.players[0].metamorphosis.length > 1 },

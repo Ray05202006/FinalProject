@@ -23,7 +23,7 @@ const MIN_ARM = 140;       // how near to its middle the table can be taken to t
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
-export function createTouch({ app, motion, act, takeBack, openPile, closeSpread, openLog, skip, switchLook }) {
+export function createTouch({ app, motion, act, takeBack, openPile, closeSpread, openLog, skip, switchLook, turned }) {
   const over = h("div", { class: "over" });
   document.body.append(over);
   let context = null;
@@ -420,7 +420,10 @@ export function createTouch({ app, motion, act, takeBack, openPile, closeSpread,
     const touch = press;
     const { held, hand, key, again, far, out, turning, row, speed } = touch;
     press = null;
-    turning?.view.classList.remove("turning");
+    if (turning) {
+      turning.view.classList.remove("turning");
+      turned();
+    }
     if (out) putDown(touch);
     else if (hand) {
       if (far || !again) select(key);
@@ -442,6 +445,7 @@ export function createTouch({ app, motion, act, takeBack, openPile, closeSpread,
     if (event.target.closest("[data-key], [data-way]") || !event.target.closest(".view-3d .room")) return;
     Object.assign(camera, CAMERA);
     applyCamera();
+    turned();
   });
 
   app.addEventListener("click", (event) => {

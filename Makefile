@@ -147,6 +147,7 @@ verify-web: web $(BUILD)/engine_test.wasm $(BUILD)/playtest web/node_modules
 	node web/tests/moves.mjs $(BUILD)/engine_test.wasm
 	node web/tests/cache.mjs $(BUILD)/engine_test.wasm
 	node web/tests/instinct.mjs $(BUILD)/engine_test.wasm
+	node web/tests/questions.mjs $(BUILD)/engine_test.wasm
 	node web/tests/follow.mjs $(BUILD)/engine_test.wasm $(PICTURES)
 	$(if $(PICTURES),node web/tests/look.mjs $(BUILD)/engine_test.wasm $(PICTURES))
 	node web/tests/play.mjs $(BUILD)/engine_test.wasm $(BUILD)/playtest $(PICTURES)

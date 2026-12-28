@@ -355,18 +355,19 @@ function addDoubles(view, add, answers) {
   }
 }
 
+// A number stays on the line of its word.
 const signed = (number) => (number > 0 ? `+${number}` : `−${-number}`);
 
 // Lost life comes first, because it is what most choices are about.
 export function readEffects(names, { effects }) {
   return [...effects].sort((a, b) => (a.life ?? 0) - (b.life ?? 0)).map((effect) => {
     const parts = [];
-    if (effect.life) parts.push(`生命 ${signed(effect.life)}`);
-    if (effect.defense) parts.push(`防禦 ${signed(effect.defense)}`);
-    if (effect.energy) parts.push(`能量 ${signed(effect.energy)}`);
+    if (effect.life) parts.push(`生命\u00a0${signed(effect.life)}`);
+    if (effect.defense) parts.push(`防禦\u00a0${signed(effect.defense)}`);
+    if (effect.energy) parts.push(`能量\u00a0${signed(effect.energy)}`);
     if (effect.lane !== undefined) parts.push(`換到軌道 ${effect.lane + 1}`);
-    if (effect.cell !== undefined) parts.push(`到第 ${effect.cell + 1} 格`);
-    if (effect.tentacle !== undefined) parts.push(`觸手到第 ${effect.tentacle + 1} 格`);
+    if (effect.cell !== undefined) parts.push(`到第\u00a0${effect.cell + 1}\u00a0格`);
+    if (effect.tentacle !== undefined) parts.push(`觸手到第\u00a0${effect.tentacle + 1}\u00a0格`);
     return { side: names[effect.pid].side, text: `${names[effect.pid].short}：${parts.join("、")}` };
   });
 }

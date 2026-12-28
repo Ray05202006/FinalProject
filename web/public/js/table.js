@@ -14,6 +14,7 @@ import { cacheName, hintOf, metasOnTable, readEffects } from "./ways.js";
 const NEWS_ROWS = 3;
 const MOST_PLAYED = 7;  // cards that stay visible in the middle
 const PILE_LAYERS = 14;
+const PILE_GAP = 6;  // pixels between the piles of the player and the decision
 
 // Where the piles lie: column and row on a narrow table, then on a wide one.
 const PLACES = {
@@ -131,7 +132,7 @@ function drawPile(context, key, place, { count, word, price, aliases, class: kin
   return h("div", { ...touchable(context, key, { aliases, class: `pile ${kind} ${count === 0 ? "empty" : ""}`, role: "button", tabindex: 0, ...properties }),
     vars: { c: column, r: row, wc: wideColumn, wr: wideRow, h: Math.min(count, PILE_LAYERS) } },
     h("div", { class: "top" }, top,
-      h("span", { class: "pile-count" }, word, h("b", {}, count)),
+      h("span", { class: "pile-count" }, word && h("span", {}, word), h("b", {}, count)),
       price !== undefined && h("span", { class: "price", "aria-hidden": "true" }, price),
       tokens.length > 0 && h("span", { class: "tokens" }, tokens.map((token) => drawToken(context, token)))));
 }
@@ -169,10 +170,10 @@ function drawSupplies(context) {
     h("div", { class: "own-piles", "aria-label": "你的牌庫" },
       me.skills.map((supply) => drawSupply(context, supply)),
       h("div", { class: "out", "data-zone": "out", vars: { c: 7, r: 2, wc: 1, wr: 2 } }, h("span", {}, "移出遊戲")),
-      drawPile(context, "pile:deck:0", "deck", { count: me.deckSize, word: "牌庫 ", label: `你的牌庫，${me.deckSize} 張` },
+      drawPile(context, "pile:deck:0", "deck", { count: me.deckSize, word: "牌庫", label: `你的牌庫，${me.deckSize} 張` },
         me.deckSize > 0 ? cardBack() : h("div", { class: "card none" })),
       drawPile(context, "pile:discard:0", "discard",
-        { count: me.discard.length, word: "棄牌 ", ...inside(context, "discard", ME), label: `你的棄牌堆，${me.discard.length} 張` },
+        { count: me.discard.length, word: "棄牌", ...inside(context, "discard", ME), label: `你的棄牌堆，${me.discard.length} 張` },
         last === undefined ? h("div", { class: "card none" }) : cardFace(engine.cards[last]))));
 }
 
@@ -353,13 +354,15 @@ function readDetails({ engine, view: { decision } }) {
     : PROGRESS[decision.state] ? `${PROGRESS[decision.state]} ${decision.left} 張` : "";
 }
 
+const OPEN_END = "接著由對手決定，結果可能再變";
+
 // What a way will do, below its title.
 export function drawOutcome(names, way) {
   return [
     way.detail && h("span", { class: "detail" }, way.detail),
     way.ends && h("span", { class: `effect ${way.ends === "win" ? "me" : "foe"}` }, way.ends === "win" ? "這一步就會獲勝" : "這一步就會落敗"),
     readEffects(names, way).map(({ side, text }) => h("span", { class: `effect ${side}` }, text)),
-    way.answered && h("span", { class: "detail" }, "接著由對手決定，結果可能再變"),
+    way.answered && h("span", { class: "detail" }, OPEN_END),
   ];
 }
 
@@ -375,6 +378,9 @@ function drawDecision(context) {
   const { id, text } = readContext(context);
   const details = readDetails(context);
   const news = session.news.findLast((text) => !isHeading(text));
+  // What is true of every answer is said once.
+  const open = answers.length > 1 && answers.every(({ answered }) => answered);
+  const ways = open ? answers.map((way) => ({ ...way, answered: false })) : answers;
   return [
     h("div", { class: "words" },
       h("h2", { class: "prompt" }, view.turn > 0 && view.turnPlayer !== ME && h("small", {}, `${names[view.turnPlayer].name}的回合，你要回應`),
@@ -382,9 +388,21 @@ function drawDecision(context) {
       h("p", { class: "hint" }, hintOf(decision)),
       text && (id ? h("button", { class: "context", type: "button", "data-key": "about" }, h("span", {}, text)) : h("p", { class: "context" }, text)),
       details && h("p", { class: "context" }, h("strong", {}, details)),
+      open && h("p", { class: "context" }, OPEN_END),
       news && h("button", { class: "link news", type: "button", "data-open": "log" }, `剛才：${readEvent(names, news)}`)),
-    h("div", { class: "answers" }, answers.map((way, index) => drawAnswer(context, way, index))),
+    h("div", { class: "answers" }, ways.map((way, index) => drawAnswer(context, way, index))),
   ];
+}
+
+// Gives the decision the room that the piles of the player leave free. One that needs more
+// gets another shape, see .long in style.css. Has to be called when the piles have moved.
+export function fitDecision(table) {
+  const page = table.querySelector(".dock-page");
+  table.classList.remove("long");
+  if (page.querySelector(".result")) return;
+  const piles = [...table.querySelectorAll(".own-piles :is(.pile, .pile-count)")].map((pile) => pile.getBoundingClientRect().bottom);
+  page.style.setProperty("--free", `${Math.floor(page.getBoundingClientRect().bottom - Math.max(...piles) - PILE_GAP)}px`);
+  table.classList.toggle("long", page.scrollHeight > page.clientHeight);
 }
 
 function drawWaiting({ view, names, session }) {
