@@ -43,6 +43,29 @@ theorem mutant_sense_always_reaches (s : State) (p : Pid) (value : Int) (offered
   simp only [legal, legalSense, decide_eq_true_eq] at h
   exact h.2
 
+/-- More range adds nothing when the enemy is in range already. -/
+theorem more_range_adds_nothing_in_range (s : State) (p : Pid) (range more amount : Nat) (reaches : s.InRange p range) :
+    (strike p (range + more) amount).after s = (strike p range amount).after s := by
+  have farther : s.InRange p (range + more) := ⟨reaches.1, Nat.le_add_right_of_le reaches.2⟩
+  rw [strike_run, strike_run, ite_eq_left farther, ite_eq_left reaches]
+
+/-- So she is asked about it only when the enemy is out of range, or when a relic can still make use of the
+card that she discards. -/
+theorem mutant_sense_is_for_an_enemy_out_of_range (s : State) (p : Pid) (skill : s.use.kind = .skill)
+    (slot : s.use.slot ≠ .defense) :
+    ((RedHood.beforeUse p).after s).coming = s.coming ++
+      (if s.Has p .mutantSense ∧ (¬ s.InRange p ((s.use.card.range s.use.o).getD 0) ∨ GainsByDiscarding s p)
+        then [⟨p, .sense⟩] else []) ++
+      (if s.Has p .overloadBurn then [⟨p, .overload⟩] else []) := by
+  unfold RedHood.beforeUse Rule.after
+  simp only [↓Rule.run_table_bind, skill, slot, ne_eq, not_false_eq_true, and_self, ite_true]
+  split <;> split <;> simp [later, Op.apply]
+
+/-- Without a relic that can, one skill card is never asked for in range. -/
+theorem without_relics_nothing_comes_back (s : State) (p : Pid) (none : ∀ cell, s.pile (.beside cell) = []) :
+    ¬ GainsByDiscarding s p := by
+  simp [GainsByDiscarding, State.MayRecycle, none]
+
 /-- 緊急屏障 and its higher levels: 如果防禦不為0，對射程X內的對手造成2X點傷害. Without defense nothing comes of them. -/
 theorem shields_strike_back_only_with_defense_left (s : State) (p : Pid) (effect : Effect) :
     (lasting p effect).after s =

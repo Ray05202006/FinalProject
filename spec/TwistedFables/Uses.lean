@@ -81,14 +81,17 @@ def useDone (p : Pid) : Rule Unit := do
   let u := (← table).use
   Op.previous fun _ => u
 
-/-- Sleeping Beauty awake: 你不能透過防禦行動獲得防禦值. -/
+/-- Sleeping Beauty awake: 你不能透過防禦行動獲得防禦值. Nobody is asked which way to move when both
+are blocked. -/
 def resolveAction (p : Pid) : Rule Unit := do
   let s ← table
   gain p .energy s.use.energy
   match s.use.slot with
   | .attack => strike p (s.attackRange p) (s.use.o + s.use.bonus)
   | .defense => unless (s.things p).awake do gainDefense p s.use.o
-  | .move => if 0 < s.use.o + s.use.bonus then later p (.moveDirection (s.use.o + s.use.bonus))
+  | .move =>
+    let cells := s.use.o + s.use.bonus
+    if 0 < cells ∧ ¬ s.Blocked p cells then later p (.moveDirection cells)
 
 /-- 懲戒時刻 is used up by a defense card that is played as an attack card. -/
 def noteJudged (p : Pid) (card : Option Card) (slot : Slot) : Rule Unit := do

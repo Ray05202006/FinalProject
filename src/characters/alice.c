@@ -36,7 +36,8 @@ static void skill(game* g, int me, const tf_use* use) {
     switch (use->slot) {
         case TF_ATTACK:
             g->shown.size = 0;
-            tf_then(g, TF_SHOW_CARD, tf_enemy(g, me), 2 + use->level, 0, 0);
+            // Cards that are not shown add nothing to the damage when o is 0.
+            if (!tf_leaves_out(g, 3, use->o == 0)) tf_then(g, TF_SHOW_CARD, tf_enemy(g, me), 2 + use->level, 0, 0);
             tf_then(g, TF_DO_ALICE_STRIKE, me, 0, 0, 0);
             break;
         case TF_DEFENSE:

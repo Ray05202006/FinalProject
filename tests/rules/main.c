@@ -49,6 +49,8 @@ void relic_scene(int my_character, int enemy_character) {
     stand(4, 5);
 }
 
+void play_by_first_rules(void) { g.rules = 1; }
+
 void stand(int my_cell, int enemy_cell) {
     ME->cell = (uint8_t)my_cell;
     FOE->cell = (uint8_t)enemy_cell;

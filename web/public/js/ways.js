@@ -53,6 +53,7 @@ const VERBS = {
   USE_METAMORPHOSIS: ACTIONS[7],
   DISCARD: DISCARDS,
   SWITCH_LANE: ACTIONS[12],
+  PICK_RELIC: ACTIONS[11],
   USE_RELIC: ACTIONS[11],
   RELIC_REMOVE: REMOVES,
   RELIC_RECALL: TO_HAND,
@@ -250,7 +251,7 @@ export function readWays(engine, view) {
     if (onCells.has(value)) continue;
     const words = ANSWERS[state]?.(value, view);
     const thing = THINGS[choice];
-    if (state === "USE_METAMORPHOSIS" && option.then) addFollowing(view, add, option, VERBS[state]);
+    if (["USE_METAMORPHOSIS", "PICK_RELIC"].includes(state) && option.then) addFollowing(view, add, option, VERBS[state]);
     else if (thing && value !== 0) {
       add(thing(value, option, view), describeThing(view, [value], option, state, decision));
     } else {

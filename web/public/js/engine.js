@@ -14,13 +14,14 @@ export async function loadEngine() {
     return decoder.decode(memory.subarray(address, memory.indexOf(0, address)));
   }
 
-  const { cards, characters } = JSON.parse(read(wasm.web_catalog()));
+  const { cards, characters, rules } = JSON.parse(read(wasm.web_catalog()));
   return {
     cards: cards.map((card, id) => ({ ...card, id })),
     characters,
-    start({ characters, relics, customRelics, seed }) {
+    rules,
+    start({ characters, relics, customRelics, seed }, rules) {
       const [a, b, c = 0, d = 0] = characters;
-      return Boolean(wasm.web_start(characters.length, a, b, c, d, relics, customRelics, seed));
+      return Boolean(wasm.web_start(characters.length, a, b, c, d, relics, customRelics, seed, rules));
     },
     choose: (value) => Boolean(wasm.web_choose(value)),
     advise: (level, seed) => wasm.web_advise(level, seed),

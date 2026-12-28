@@ -29,7 +29,6 @@ const BASIC_TEXTS = {
 };
 
 export const cardType = (card) => TYPES[card.type];
-export const isSkill = (card) => cardType(card).label.endsWith("技能");
 export const cardText = (card) => card.text || BASIC_TEXTS[card.type] || "";
 
 export function cardLabel(card) {

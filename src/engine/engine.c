@@ -275,6 +275,7 @@ static void deal(game* g, int pid) {
 }
 
 bool tf_new_game(game* g, const tf_setup* setup) {
+    if (setup->rules > TF_RULES) return false;
     if (setup->player_count != 2 && setup->player_count != 4) return false;
     for (int pid = 0; pid < setup->player_count; pid++) {
         if (setup->character[pid] >= TF_CHARACTER_COUNT) return false;
@@ -288,6 +289,7 @@ bool tf_new_game(game* g, const tf_setup* setup) {
     memset(g, 0, sizeof(*g));
     g->rng = setup->seed;
     g->listener = setup->listener;
+    g->rules = setup->rules ? setup->rules : TF_RULES;
     g->player_count = setup->player_count;
     g->cells = (uint8_t)cells;
     g->winner = g->last_fallen = -1;

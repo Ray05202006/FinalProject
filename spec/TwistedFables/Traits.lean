@@ -207,6 +207,18 @@ def SkillReaches (s : State) (p : Pid) (index o : Nat) : Prop :=
 instance (s : State) (p : Pid) (index o : Nat) : Decidable (s.SkillReaches p index o) := by
   unfold SkillReaches; split <;> infer_instance
 
+/-! ## Relics -/
+
+/-- Whether a relic can still bring cards of the discard pile back into the deck in this turn, either by its
+effect or because it takes more cards than the deck has. -/
+def MayRecycle (s : State) (p : Pid) : Bool :=
+  !s.relicUsed && (List.finRange 11).any fun cell =>
+    match s.pile (.beside cell) with
+    | [.relic .tales] => true
+    | [.relic relic] =>
+      relic ∈ [.treasures, .cow, .pages, .fairest, .spying] ∧ (s.pile (.deck p)).length < 3
+    | _ => false
+
 /-! ## Scheherazade -/
 
 /-- 多個命運標記可以被放置到同一個供應牌庫上. -/

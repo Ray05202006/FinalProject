@@ -59,6 +59,24 @@ static void enemy_shows_cards(void) {
     }
 }
 
+// With X = 0 a card that is not shown costs the enemy nothing.
+static void nobody_shows_cards_for_nothing(void) {
+    for (int first_rules = 0; first_rules < 2; first_rules++) {
+        scene(TF_ALICE, TF_LITTLE_RED_HOOD);
+        if (first_rules) play_by_first_rules();
+        as(TF_MAD_HATTER);
+        give(1, CARD_ATTACK_2);
+        play_skill(CARD_ALICE_ATTACK_1, CARD_ATTACK_1);
+        if (first_rules) answer(TF_SHOW_CARD, 0);
+        answer(TF_BECOME, 0);
+        CHECK_LOSS(FOE, 1);
+        play_skill(CARD_ALICE_ATTACK_1, CARD_ATTACK_2);
+        answer(TF_SHOW_CARD, 0);
+        answer(TF_BECOME, 0);
+        CHECK_LOSS(FOE, 1 + 1 + 3);
+    }
+}
+
 // The awakened mermaid can show her skill cards, but no supply has a copy of them.
 static void awakened_mermaid_shows_skill_cards(void) {
     for (int awakened = 0; awakened < 2; awakened++) {
@@ -183,6 +201,7 @@ void test_alice(void) {
     identities_change_card_values_but_not_energy();
     every_turn_needs_another_identity();
     enemy_shows_cards();
+    nobody_shows_cards_for_nothing();
     awakened_mermaid_shows_skill_cards();
     trick_swaps_a_basic_card();
     higher_tricks_swap_more_cards();

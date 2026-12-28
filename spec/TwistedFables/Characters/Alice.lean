@@ -12,7 +12,8 @@ def mayBecome (p : Pid) (identity : Identity) : Rule Unit := do
   if ((← table).things p).identity ≠ some identity then later p (.become identity)
 
 /-- 攻擊: 射程X 傷害X，對手展示X+2張基本牌. 每有一張他不能或不願意展示，你獲得傷害+O. 你可以選擇一張展示的牌，從基礎
-供應牌庫獲得一張相同的牌放入棄牌堆. 之後你的身份可以變為紅心皇后.
+供應牌庫獲得一張相同的牌放入棄牌堆. 之後你的身份可以變為紅心皇后. Nobody is asked to show cards
+when O is 0, because then they save nothing.
 防禦: 防禦X，可以從手牌、棄牌堆移除至多X張基本牌. 每移除一張牌，將一張等級不高於O的基本牌從基本牌庫放入棄牌堆.
 之後可以將身份變成瘋帽子.
 移動: 向一個方向移動至多X+O格. 在此過程中穿過對手，抽X張牌. 之後可以將身份變成柴郡貓. -/
@@ -20,7 +21,7 @@ def skill (p : Pid) (u : Use) : Rule Unit := do
   match u.slot with
   | .attack =>
     Op.shown []
-    later ((← table).foe p) (.showCard (2 + u.level) 0)
+    if 0 < u.o then later ((← table).foe p) (.showCard (2 + u.level) 0)
     later p .aliceStrike
   | .defense =>
     gainDefense p u.level

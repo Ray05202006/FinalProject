@@ -10,11 +10,12 @@ enum { MAX_VALUES = 600 };
 static game g;
 static int32_t values[MAX_VALUES];
 
-bool EXPORT(test_start)(int players, int a, int b, int c, int d, bool relics, bool custom, uint32_t seed) {
+bool EXPORT(test_start)(int players, int a, int b, int c, int d, bool relics, bool custom, uint32_t seed, int rules) {
     return tf_new_game(&g, &(tf_setup){.player_count = (uint8_t)players,
                                        .character = {(uint8_t)a, (uint8_t)b, (uint8_t)c, (uint8_t)d},
                                        .relics = relics,
                                        .custom_relics = custom,
+                                       .rules = (uint8_t)rules,
                                        .seed = seed});
 }
 

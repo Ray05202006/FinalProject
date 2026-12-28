@@ -8,9 +8,9 @@ import { readWays } from "../public/js/ways.js";
 import { openEngine } from "./inspect.mjs";
 
 const GAMES = 300;
-const WITH_KAGUYA = 40;  // more games, which reach everything that her instinct can say
+const WITH_KAGUYA = 80;  // more games, which reach everything that her instinct can say
 const SAYINGS = 5;
-const STEPS = 500;
+const STEPS = 1200;
 const ANSWERS_ONLY = new Set(["YES_NO", "EFFECT", "AMOUNT"]);
 
 const engine = await openEngine(process.argv[2]);
@@ -56,8 +56,8 @@ function checkInstinct(view) {
 
 const missing = new Map();
 for (let number = 0; number < GAMES + WITH_KAGUYA; number++) {
-  const characters = [0, 3, 5, 7].map((distance) => (number + distance) % 10);
-  engine.startPage({ characters: number >= GAMES ? [5, number % 5] : number % 2 ? characters : characters.slice(0, 2), relics: number % 3 === 0, customRelics: number % 6 === 0, seed: number + 1 });
+  const characters = number >= GAMES ? [5, number % 5, 6 + number % 4, (number + 1) % 5] : [0, 3, 5, 7].map((distance) => (number + distance) % 10);
+  engine.startPage({ characters: number % 2 ? characters : characters.slice(0, 2), relics: number % 3 === 0, customRelics: number % 6 === 0, seed: number + 1 });
   for (let step = 1; step <= STEPS; step++) {
     const view = engine.view(0);
     if (view.over) break;

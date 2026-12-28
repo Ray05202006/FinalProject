@@ -40,6 +40,8 @@ spec/              整個遊戲的 Lean 規格與證明，見 spec/README.md
 3. 在 `tests/rules/` 對照規則文件加上檢查。
 4. 這會改變對局結果，所以執行 `make record-golden`，並在 commit message 說明。
 
+不管怎麼回答都一樣的問題就不要問。原本會問、現在不問時，把 `TF_RULES` 加一，並用 `tf_leaves_out` 寫出條件：一局遊戲從頭到尾照開始時的編號（`game.rules`）問問題，網頁保存的舊對局才能接著打。
+
 ## 卡牌
 
 `assets/cardData.json` 是卡牌的唯一來源。改過之後執行 `make cards`，程式碼用 `CARD_ALICE_ULTIMATE_2` 這樣的名稱，不寫數字。

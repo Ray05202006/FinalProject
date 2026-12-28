@@ -71,6 +71,20 @@ bool tf_can_use_relic(const game* g, int pid, tf_kinds held) {
     return triggers(g, pid, held) != 0;
 }
 
+// Whether a relic can still bring cards of the discard pile back into the deck in this turn,
+// either by its effect or because it takes more cards than the deck has.
+bool tf_may_recycle(const game* g, int pid) {
+    enum { MOST_CARDS = 3 };
+    bool runs_out = g->players[pid].deck.size < MOST_CARDS, found = false;
+    for (int cell = 0; cell < g->cells; cell++) {
+        int relic = g->relic[cell];
+        bool takes_cards = relic == CARD_RELIC_TREASURES || relic == CARD_RELIC_COW || relic == CARD_RELIC_PAGES ||
+                           relic == CARD_RELIC_FAIREST || relic == CARD_RELIC_SPYING;
+        found |= relic == CARD_RELIC_TALES || (takes_cards && runs_out);
+    }
+    return found && !g->relic_used;
+}
+
 static bool is_skill_or_ultimate(tf_card card) { return tf_is_skill(card) || tf_is_type(card, TF_TYPE(TF_CARD_ULTIMATE)); }
 
 // The wanted cards among the top ones go to the hand, the others to the discard pile.

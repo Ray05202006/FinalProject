@@ -78,6 +78,23 @@ theorem move_action_lands (h : Reachable setup luck s) (p q : Pid) (alive : s.Al
   rw [rest, ((uses.body _).2 q).2.2.2.2.1, placed]
   simp
 
+/-- A move that is blocked on a side does nothing at all. -/
+theorem a_blocked_move_changes_nothing (s : State) (p : Pid) (side : Side) (distance : Nat)
+    (blocked : s.landing p side distance = (s.player p).cell) : (moveAction p side distance).after s = s := by
+  have stays : ¬ s.GoesPast p (s.player p).cell := by unfold State.GoesPast; dsimp only; omega
+  unfold moveAction place Rule.after
+  simp [blocked, stays]
+
+/-- 向任意方向移動X格: the player chooses the way unless both are blocked, and gets the energy in any case. -/
+theorem the_way_is_a_choice_unless_both_are_blocked (s : State) (p : Pid) (move : s.use.slot = .move) :
+    let cells := s.use.o + s.use.bonus
+    (resolveAction p).after s = if 0 < cells ∧ ¬ s.Blocked p cells
+      then (later p (.moveDirection cells)).after ((gain p .energy s.use.energy).after s)
+      else (gain p .energy s.use.energy).after s := by
+  unfold resolveAction Rule.after
+  simp only [↓Rule.run_table_bind, Rule.run_bind, move]
+  split <;> rfl
+
 /-- 擊退: the distance grows by the full number of cells, or up to the edge of the board, and the player
 who pushes stays. -/
 theorem knock_back_opens_the_distance (h : Reachable setup luck s) (p : Pid) (alive : s.Alive p)

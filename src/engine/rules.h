@@ -179,6 +179,9 @@ static inline const character_ops* tf_ops(const game* g, int pid) { return tf_ch
 // effect that would do nothing.
 void tf_offer(game* g, int pid, tf_card card, int x);
 
+// Whether to leave out a question that is pointless now. since: the first TF_RULES that do
+static inline bool tf_leaves_out(const game* g, int since, bool pointless) { return pointless && g->rules >= since; }
+
 // Whether the other player is an opponent who is still in the game.
 bool tf_opposes(const game* g, int other, int pid);
 // All of them in turn. The seats go round between the two teams.
@@ -443,6 +446,7 @@ void tf_did_something_else(game* g);
 void tf_deal_relics(game* g, bool custom);
 void tf_refill_relics(game* g);
 bool tf_can_use_relic(const game* g, int pid, tf_kinds held);
+bool tf_may_recycle(const game* g, int pid);
 
 // ---------------------------------------------------------------- combat
 
@@ -465,6 +469,7 @@ int tf_occupant(const game* g, int lane, int cell);
 void tf_place(game* g, int pid, int cell);
 void tf_move(game* g, int pid, int cell, tf_move_reason reason);
 bool tf_can_move_by(const game* g, int pid, int distance);
+int tf_landing(const game* g, int pid, int side, int distance);
 // The direction from one player to another, -1 or 1.
 int tf_toward(const game* g, int from, int to);
 int tf_room_behind(const game* g, int pid, int enemy);
